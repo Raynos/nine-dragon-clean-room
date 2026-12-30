@@ -23,7 +23,17 @@ export const streetNormal = (): N => Fn((builder: { material: THREE.Material }) 
   return vec4(packNormalToRGB(normalView), film ? film.oneMinus() : float(1));
 })();
 
-export const waterF0 = ((1.333 - 1) / (1.333 + 1)) ** 2;
+const IOR = 1.333;
+export const waterF0 = ((IOR - 1) / (IOR + 1)) ** 2;
+// Diffuse sky entering the pool, then leaving towards an overhead eye.
+// The cosine-weighted mean of Schlick's (1-cos theta)^5 is 1/21.
+// At a grazing angle the reflection pass takes the extra share.
+const meanIn = (1 - waterF0) * (1 - 1/21);
+export const throughWater = meanIn * (1 - waterF0);
+// A Lambertian floor sends sin²(critical angle) of its energy into
+// the escape cone. The rest and the internally reflected share return.
+export const escapeCone = 1 / (IOR * IOR);
+export const backToStone = 1 - meanIn * escapeCone;
 const FIRST = .055;
 export const reflectionSteps = Array.from({ length: 17 }, (_, i) => FIRST * (i + 1) ** 2);
 

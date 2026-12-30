@@ -23,7 +23,7 @@ import { RAIN_METRES, RAIN_OFFSET } from './runs';
 import streaksUrl from '../painted/streaks.webp?url';
 import { normalWorld } from 'three/tsl';
 import { CALM, everWet, smooth, streaks, water, wetness as howWet } from '../near/wet';
-import { receiveFilm } from '../light/reflections';
+import { receiveFilm, throughWater, escapeCone, backToStone } from '../light/reflections';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -177,11 +177,24 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   const soaks: N = smoothstep(.25, .75, relief.b);
   // (what is only damp, without rain, stays as light as it was: by lamplight a darker floor looked dirty, not wet)
   const rained: N = kept ? float(1) : clamp(paint.a.mul(sky.wet).div(max(rain, .001)), 0, 1);
-  base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)).mul(rained.mul(.8).add(.2)))).mul(float(1).sub(pool.mul(soaked ? .2 : .42)));
+  // Water inside the stone darkens its pores. Clear water above an
+  // already saturated slab loses light at the two interfaces.
+  const stone = !!extra.damp?.stone;
+  const into: N = clamp(dot(normalWorldGeometry, cameraPosition.sub(P).normalize()), 0, 1);
+  base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)).mul(rained.mul(.8).add(.2))));
+  if (stone) {
+    // Sum the trips between the surface and the slab per colour channel.
+    // The exit angle also partitions the light with the mirror above.
+    const exit = float(throughWater * escapeCone).mul(pow(into.oneMinus(), 5).oneMinus());
+    const returns = clamp(base, 0, 1).mul(backToStone);
+    base = base.mul(mix(vec3(1), vec3(exit).div(returns.oneMinus()), pool));
+  } else {
+    base = base.mul(float(1).sub(pool.mul(soaked ? .2 : .42)));
+  }
 
-  // (soaked stone is dark, and gives back lamps rather than the air's pale light: that comes from every side and made it look dry)
-  // how soaked it is: soaked stone is dark, glossy, and gets little of the sky's light; hardly damp stone is stone (only for ground that asks for it by `stone`: other streets were looked at with little of the sky)
-  const wetness: N = smoothstep(.15, .6, paint.a), soak: N = extra.damp?.stone ? mix(wetness, float(1), pool) : float(1);
+  // The smooth film throws back the lamps, but a puddle doesn't block
+  // the sky. Keep the local shade determined by the underlying stone.
+  const wetness: N = smoothstep(.15, .6, paint.a), soak: N = stone ? mix(wetness, float(1), pool) : float(1);
   if (kept) base = base.mul(soaked ? soaked().mul(.34) : mix(float(.95), float(.42), wetness)).mul(extra.damp!.stone ? mix(float(.6), float(extra.damp!.stone), clamp(sky.power, 0, 1).mul(sky.day ? sky.day.oneMinus() : float(1))) : /* (paints are tuned by lamplight: in the noon sun they were plain white, joints and all) */ sky.day ? mix(float(1), float(.7), sky.day) : float(1));
   const ribs: N = ribbed.mul(rust.oneMinus());
   // Paint without a scan was one colour from edge to edge, and whole walls and doors wear it. From .4 m up it is quiet plaster on what is higher or lower than a door, and gloss paint on doors and wood, darker at its rim and foot and where hands push it. A piece tells its
@@ -207,12 +220,12 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1)).mul(ribs.mul(.42).oneMinus());
 
   // a tube is coloured glass round a hot core: nearly white where one looks straight into it, deep colour at its edge
-  const into: N = clamp(dot(normalWorldGeometry, cameraPosition.sub(P).normalize()), 0, 1), core: N = into.mul(into).mul(into).mul(step(.35, surf.z));
+  const core: N = into.mul(into).mul(into).mul(step(.35, surf.z));
   const own: N = mix(tint, mix(tint, vec3(1), .07), core).mul(mix(float(1), float(.62).add(core.mul(.5)), step(.35, surf.z))).mul(surf.z).mul(BRIGHTEST).mul(sky.power);
   mat.colorNode = mix(base, mix(tint.mul(float(1).sub(step(.01, surf.z).mul(.85))), painted, coat), plain);
   mat.roughnessNode = mix(rough, mix(float(.75), float(.2), paint.a).add(coat.mul(wall.oneMinus().mul(-.2).add(worn.mul(.2).add(soiled.mul(.25))))).clamp(.05, 1), plain);
   mat.metalnessNode = max(surf.w, ribs.mul(.28).mul(grime.mul(.7).oneMinus()));
-  mat.aoNode = mix(kept ? flat.mul(mix(float(1), sky.day ? mix(float(.16), float(1), sky.day) : float(.16), soak)) : flat, float(1), plain);
+  mat.aoNode = mix(kept ? flat.mul(mix(float(1), sky.day ? mix(float(.16), float(1), sky.day) : float(.16), stone ? wetness : soak)) : flat, float(1), plain);
   mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
   const { through } = extra;
   if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }
