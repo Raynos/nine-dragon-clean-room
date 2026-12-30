@@ -46,7 +46,10 @@ export function earOf(p: BodyParams, side: number) {
       const x = c * rx * r - 1 - 1.65 * (1 - r);
       const y = s * (s > 0 ? top : bottom) * r * (1 + .31 * skew) - 3.1 * (1 - r);
       const h = relief[row][row ? i : 0] * fold;
-      out.set(side * (.078 + .012 * skew), .039, -.009)
+      // The floor under the fork follows the convex temple. Let the
+      // helix roll into the skin at its outer edge, past the crease.
+      const base = .0045 * ss(2, 5.5, i) * ss(8.5, 6, i) * ss(.21, .57, r) * ss(1, .918, r);
+      out.set(side * (.078 + .012 * skew + base), .039, -.009)
         .addScaledVector(back, x * .001).addScaledVector(up, y * .001).addScaledVector(normal, h * .001 + inset);
       return .001 * (h - (row === 0 ? 5 : row === 1 ? 1.8 : 0));
     },
