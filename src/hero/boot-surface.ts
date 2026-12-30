@@ -22,8 +22,11 @@ export function bootSurface(kind: N, grain: N) {
   const line = seam.x.sub(2.8).abs();
   const join = smoothstep(.36, .05, line).mul(smoothstep(1, .22, fwidth(line))).mul(upper);
   const edge = smoothstep(.48, .13, abs(line.sub(.52))).mul(upper);
-  const nick = sin(z.mul(392).add(seam.y.mul(1.19))).mul(.16).add(grain);
-  const rub = smoothstep(.51, .8, nick).mul(wax).mul(smoothstep(.016, .002, fwidth(z)));
+  // Thin cuts take the wax off in streaks. Keep the wider flecks of
+  // natural colour much closer to the tanned hide beneath.
+  const nick = sin(z.mul(421).add(seam.y.mul(.79)).add(grain.mul(3.8)));
+  const nicked = smoothstep(.41, .09, abs(nick)).mul(smoothstep(.53, .77, grain));
+  const rub = nicked.add(grain.mul(.39)).mul(wax).mul(smoothstep(.014, .002, fwidth(z)));
   return {
     wax, height: rubberRise.sub(join.mul(.0015)).add(edge.mul(.00047)),
     // A trace of light from the road remains on the worn faces of the
@@ -31,7 +34,7 @@ export function bootSurface(kind: N, grain: N) {
     returnLight: vec3(.021, .018, .014).mul(tread).mul(grain.add(.54)),
     dye(base: N): N {
       const leather = base.mul(wax.mul(-.27).add(1)).mul(join.mul(-.57).add(1));
-      const worn = leather.add(vec3(.094, .055, .03).mul(rub)).add(vec3(.024, .014, .009).mul(edge));
+      const worn = leather.add(vec3(.027, .015, .009).mul(rub)).add(vec3(.024, .014, .009).mul(edge));
       const sole = vec3(.012, .011, .01).add(vec3(.052, .047, .038).mul(tread).mul(grain.add(.47)));
       return mix(worn, sole, contact);
     },
