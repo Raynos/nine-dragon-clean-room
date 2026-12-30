@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { vec3, vec4 } from 'three/tsl';
+import { float, vec3, vec4 } from 'three/tsl';
 import { slabs } from '../../src/districts/dragon-gate/slabs';
 import { filmOf } from '../../src/look/light/reflections';
 import { ROWS, REPEAT } from '../../src/look/scans/flagstones';
@@ -37,9 +37,11 @@ it('carries the same settlement into the grain and the water without another tex
   const tile = new THREE.PlaneGeometry(1,1), t = new THREE.Texture(), a = new THREE.DataArrayTexture(new Uint8Array(4),1,1,1);
   for (const [key,n] of [['aSurf',4],['aTint',4],['aRun',2]] as const)
     tile.setAttribute(key,new THREE.Float32BufferAttribute(new Float32Array(4*n),n));
-  const program = (gate: boolean): string => {
+  const program = (gate: boolean, rain = true): string => {
     const damp = Object.assign(() => vec3(0),gate ? {stone:1.38} : {});
-    const mat = scanMaterial({colour:a,relief:a} as never,{streaks:t,noise:t},weather(),{damp});
+    const sky = weather();
+    if (rain) { sky.seconds = float(12); sky.runoff = vec4(1); }
+    const mat = scanMaterial({colour:a,relief:a} as never,{streaks:t,noise:t},sky,{damp});
     const m = new THREE.MeshBasicNodeMaterial();
     m.colorNode = vec4(mat.roughnessNode as any,filmOf(mat),(mat.normalNode as any).x,1);
     const floor = new THREE.Mesh(tile,m);
@@ -56,6 +58,11 @@ it('carries the same settlement into the grain and the water without another tex
     expect(square).toContain('slabDownhill =');
     expect(square).toContain('puddleCrown =');
     expect(elsewhere).not.toContain('slabDownhill');
+    expect(square).toContain('rainFront =');
+    expect(square).toContain('pavementRain =');
+    expect(square).toContain('rainCell =');
+    expect(elsewhere).not.toContain('rainFront');
+    expect(program(true,false)).not.toContain('rainFront');
     const bindings = (s: string) => s.match(/: texture_/g)?.length;
     expect(bindings(square)).toBe(bindings(elsewhere));
   } finally { tile.dispose(); t.dispose(); a.dispose(); }

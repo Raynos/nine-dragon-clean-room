@@ -10,7 +10,7 @@
 //
 // Bible 1.3 (one node material), 4.5 (little mirror on dry stone), 4.6 (wet: darker, glossier, puddles), 4.12 (wear with a cause).
 import { common, commonList } from '../common';
-import { settlement } from './settlement';
+import { drops, settlement } from './settlement';
 import * as THREE from 'three/webgpu';
 import { twin } from '../one-text';
 import {
@@ -220,13 +220,23 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22).mul(rained);
   const bent: N = relief.rg.mul(2).sub(1).mul(ribs.mul(1.5).add(1)).add(grain).mul(float(1).sub(pool.mul(kept ? .6 : .86))).mul(mix(float(1), coat.mul(mix(float(.12), float(.42), wall)), plain));
-  const slope: N = settled ? bent.mul(.32).add(settled.tilt.mul(pool.mul(.91).oneMinus())) : kept ? bent.mul(.32) : bent;
+  let slope: N = settled ? bent.mul(.32).add(settled.tilt.mul(pool.mul(.91).oneMinus())) : kept ? bent.mul(.32) : bent;
+  if (settled && sky.seconds && sky.runoff) {
+    // Air.wet already includes the five shelter probes. The market
+    // stays damp under cover, but only exposed puddles receive drops.
+    const supply = sky.runoff.w.mul(smoothstep(.36,.75,sky.wet))
+      .mul(smoothstep(.12,.84,pool)).mul(slabs).toVar('pavementRain');
+    slope = slope.add(drops(P.xz,settled.pixel,sky.seconds,supply));
+  }
   const flat: N = float(1).sub(relief.a).mul(.85).oneMinus();
   let rough: N = mix(mix(relief.b, float(.95), grime.mul(.75)), float(.92), rust);
   rough = mix(rough, float(.62), bare);
   rough = mix(rough, rough.mul(.42).add(.05), film.mul(rained.mul(.85).add(.15))); // (mere damp leaves the grain as quiet as it was: every grain of it caught the lamps)
   rough = kept ? mix(mix(float(soaked ? .46 : .32), float(soaked ? .6 : .44), smoothstep(.2, .9, rough)), float(soaked ? .4 : .28), pool).add(soak.oneMinus().mul(.2)) : mix(rough, float(.07), pool);
-  if (settled) rough = rough.mul(settled.finish.add(1)).clamp(.17,.69);
+  if (settled) {
+    const worn = rough.mul(settled.finish.add(1)).clamp(.17,.69);
+    rough = mix(worn,.133,smoothstep(.56,.98,pool).mul(.85));
+  }
   // slopes that change within a pixel (Tokuyoshi and Kaplanyan)
   const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16).mul(ribs.mul(.9).oneMinus());
   rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1)).mul(ribs.mul(.42).oneMinus());
