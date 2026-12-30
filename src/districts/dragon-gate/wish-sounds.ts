@@ -11,8 +11,9 @@ export class Festival {
   private folds = 0;
   constructor(private readonly sound: (id: SfxId, at: Vec) => void) {}
   readonly sky = (cue: SkyCall, at: Vec): void => {
-    if (cue === 'charge') this.sound('firework_launch', at);
-    if (cue === 'break') this.sound('firework_burst', at);
+    if (cue === 'charge') this.sound('sky-climb', at);
+    if (cue === 'break') this.sound('sky-burst', at);
+    if (cue === 'embers') this.sound('sky-spark', { x: at.x + 1.7, y: at.y - 3.7, z: at.z });
   };
   trigger(at: Vec): void {
     this.folds = this.hooks = 0;

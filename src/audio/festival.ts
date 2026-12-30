@@ -1,9 +1,30 @@
 import type { Recipe } from './sfx';
 import { rand } from './voice';
+import { thump } from './synth';
 
 // Short-lived, spatial sound sources. The little metal escapement is
 // at the viewer. Each rattle and rustle belongs to its own moving bank.
 export const festival = {
+  'sky-climb': { g: .53, sp: 1.12, ref: 26, fn: s => {
+    thump(s, .004, 136, 66, .23, .46);
+    s.noise({ t: .021, dur: .87, a: .104, f: 576, f2: 3328, peak: .147, q: 1.55, type: 'bandpass' });
+    s.noise({ t: .098, dur: .75, a: .18, f: 1486, f2: 2717, peak: .065, q: 13, type: 'bandpass' });
+  } },
+  // Same envelopes in a cold cache. A combat firework is much nearer,
+  // and a separate voice, so its whistle stays easy to locate.
+  'sky-burst': { g: .82, sp: .69, ref: 37, duck: .12, fn: s => {
+    s.noise({ dur: .093, peak: .75, f: 1958, type: 'highpass', q: .58 });
+    thump(s, .014, 109, 38, .46, .77);
+    s.noise({ t: .024, dur: 1.46, a: .024, color: 'b', f: 317, f2: 115, peak: .49, type: 'lowpass', q: .61 });
+    s.noise({ t: .169, dur: .74, a: .036, f: 962, f2: 468, peak: .17, type: 'bandpass', q: .91 });
+  } },
+  'sky-spark': { g: .56, sp: .96, ref: 32, fn: s => {
+    s.noise({ a: .147, dur: 1.63, f: 3970, f2: 2500, peak: .085, type: 'bandpass', q: 1.3 });
+    for (let i = 0; i < 16; i++) {
+      const t = rand(.1, 1.62);
+      s.noise({ t, dur: rand(.02, .09), f: rand(1700, 5300), peak: .17 - .08 * t, type: 'bandpass', q: .84 });
+    }
+  } },
   'lantern-catch': { g: .51, sp: .42, ref: 2.7, fn: s => {
     for (const t of [0, .038, .087]) {
       s.noise({ t, dur: .037, type: 'bandpass', f: rand(1552, 2058), peak: .191, q: 1.7 });

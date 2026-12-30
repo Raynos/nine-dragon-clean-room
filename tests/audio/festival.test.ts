@@ -10,6 +10,25 @@ import { takes } from '../../src/sound/book';
 const ground = { x: -9.1, y: 251.8, z: 117.5 };
 const past = { x: -5, y: 254, z: 115 };
 
+it('keeps the distant salute distinct from combat, and places the tail below the burst', () => {
+  const heard: [string, Vec][] = [];
+  const audio = new Festival((id, at) => heard.push([id, at]));
+  const high = { x: -17, y: 275, z: 73 };
+  audio.sky('charge', ground);
+  audio.sky('break', high);
+  audio.sky('embers', high);
+  expect(heard.map(v => v[0])).toEqual(['sky-climb', 'sky-burst', 'sky-spark']);
+  expect(heard[0]![1]).toEqual(ground);
+  expect(heard[1]![1]).toEqual(high);
+  expect(heard[2]![1].y).toBeLessThan(274);
+  expect(takes('effects', RECORDED['sky-burst']?.[0] ?? '')).toHaveLength(3);
+  expect(takes('effects', RECORDED['sky-spark']?.[0] ?? '')).toHaveLength(2);
+  for (const cue of ['sky-climb', 'sky-burst', 'sky-spark'] as const) {
+    expect(SFX_IDS).toContain(cue);
+    expect(RECIPES[cue].ref).toBeGreaterThan(20);
+  }
+});
+
 it('has three separate paper takes for the two levels and a fallback in the effect bank', () => {
   const id = 'lantern-paper';
   expect(new Set(takes('effects', RECORDED[id]?.[0] ?? '')).size).toBe(3);
