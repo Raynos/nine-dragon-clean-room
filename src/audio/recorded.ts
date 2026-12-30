@@ -12,12 +12,13 @@ export const RECORDED: Partial<Record<SfxId, readonly [take: string, lift: numbe
   step_stone: ['step-stone', 6.2], step_wet: ['step-water', 4.8], step_wood: ['step-wood', 3.7], step_metal: ['step-metal', 7.2], step_tile: ['step-tile', 6.8], step_dirt: ['step-dirt', 7.6],
   land_heavy: ['land-stone', 4.1], grapple_fire: ['hook-throw', -4.9], grapple_hit: ['hook-bite', -0.8], grapple_zip: ['hook-reel', -9.9], umbrella_open: ['umbrella-open', -3.7],
   blade_air: ['sword-swing', 1], blade_cut: ['sword-hit', -1.5], blade_clash: ['sword-clash', -1],
+  'cabin-seal': ['door-steel', .3],
   duel_breath: ['one-duel_breath', 3], duel_touch: ['one-duel_touch', 4], duel_roll: ['one-duel_roll', 3], duel_point: ['one-duel_point', 4],
   door: ['door-steel', 0.3], lift: ['lift-run', 8.1], wall_crack: ['wall-crack', 1.4], wall_fall: ['wall-fall', -1.0], tower_fall: ['tower-fall', -1.4],
   ui_tap: ['menu-move', 6.3], ui_confirm: ['menu-pick', 5.8], ui_close: ['menu-back', 1.5],
 };
 /** wanted at once by whoever moves: fetched as soon as there is sound at all */
-const FIRST: readonly SfxId[] = ['step_stone', 'land_heavy', 'grapple_fire', 'grapple_hit', 'grapple_zip', 'umbrella_open'];
+const FIRST: readonly SfxId[] = ['step_stone', 'land_heavy', 'grapple_fire', 'grapple_hit', 'grapple_zip', 'umbrella_open', 'cabin-seal'];
 
 export class Recorded {
   private readonly got = new Map<SfxId, readonly AudioBuffer[]>(); private readonly asked = new Set<SfxId>(); private readonly last = new Map<SfxId, number>();
