@@ -30,3 +30,23 @@ it.each([['sell', 0.02, 330], ['sit', 0.02, 330], ['drum', 0.06, 900]] as const)
   }
   expect(poses).toBeLessThanOrEqual(most); if (job === 'drum') expect(poses).toBeGreaterThan(700); expect(far).toBeLessThan(off);
 }, 60000);
+
+it('an off-axis sitter with hands clasped behind him still meets the lens', async () => {
+  const c = new THREE.PerspectiveCamera(24.43, 1.6, .1, 120);
+  c.position.set(4.45, 1.56, 2.05); c.lookAt(0, 1.49, 0); c.updateMatrixWorld();
+  const a = somebody('stall', 0, 0), eye = c.position;
+  a.facing = Math.PI / 2; a.far = 4.9; a.pose = 'behind'; a.expression = { smile: .55 };
+  a.look = a.gaze = eye;
+  const roster = nightRoster(24).filter(o => o.look === lookOf('shop')).slice(0, 1);
+  const view = new CrowdView(new THREE.Scene(), c, { bodies: 1, roster, most: 8, dye: nightDye, night: true, player: () => eye });
+  await view.make();
+  const b = (view as unknown as { pool: import('../../src/crowd/body').Body[] }).pool[0]!;
+  for (let i = 0; i < 69; i++) view.draw(1 / 30, i / 30, eye, [a]);
+  expect(b.pose).toBe('behind');
+  const target = eye.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), -a.facing);
+  for (const id of [b.rig.id.eyeL, b.rig.id.eyeR]) {
+    const direction = new THREE.Vector3(0, 0, 1).applyQuaternion(b.doll.wq[id]!);
+    expect(direction.angleTo(target.clone().sub(b.doll.wp[id]!))).toBeLessThan(.055);
+  }
+  view.stop();
+}, 60_000);

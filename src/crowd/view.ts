@@ -361,10 +361,11 @@ export class CrowdView {
     st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;
     st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.gaze ?? (a.stare ? a.look : null); st.action = a.act; st.seat = a.seat;
     st.face = a.expression ?? null;
-    // A raised shoulder moves the head after the animator set the eyes.
+    // A raised shoulder or a lean over the counter moves the head after
+    // the animator set the eyes, even if a sitter has his hands full.
     // Resolve the common target again, preserving any separate eye cue.
     b.serving = !!this.o.player && (!!a.body || a.pose === 'pot' || a.pose === 'bowl'
-      || (typeof a.pose === 'function' && !!a.gaze && a.gaze === a.look));
+      || ((!!a.expression || typeof a.pose === 'function') && !!a.gaze && a.gaze === a.look));
     b.pose = a.pose ?? null;
     b.job = pace > 2.6 ? (a.job === 'parcel' ? 'parcel' : null) : pace > 0.25 && a.job !== 'carry' && a.job !== 'parcel' ? null : a.job;
     // (whoever is new begins in turn, so that not all of them come in the same picture)
