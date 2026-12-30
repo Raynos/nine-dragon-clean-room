@@ -23,7 +23,7 @@ import { raisedBed } from '../../../things/raised-beds';
 import { shadeAt } from '../../../things/potters-shade';
 import { RINGS, ringThings, type Own, type Placed } from '../../../things/ring';
 import { OPEN_BACK, THIN_BACK } from '../../../things/turned';
-import { airBox, crates, drum, flag, line, washing } from '../../../things/small';
+import { airBox, crates, drum, flag, line, linen, washing } from '../../../things/small';
 import { booth, stall, tentDye } from '../../../things/stall';
 import type { Field } from '../../../things/wall';
 import { Walls } from '../../../things/walls';
@@ -64,7 +64,13 @@ const CUTS: Partial<Record<Kind, Cut>> = {
   drum: { far2: 'box', near: 9, middle: 34, far: 100, h: 0.3, many: [2, 1], l: [0.6], w: [0.3], form: (l, w, seed, level) => drum(l, 0.3, w, seed, level, 2) },
   tank: { far2: 'box', near: 14, middle: 60, far: 170, h: 1.5, many: [2, 1], l: [1.8], w: [1.5], form: (l, w, seed, level) => drum(l, 1.5, w, seed + 5, level, 4) },
 };
-/** (a loose cloth that lies is a small tarpaulin) */ const cutOf = (p: Placed): [Kind | Own, Cut] => { const own = p.own ?? (p.kind === 'street stall' && OPEN_BACK.has(p.no) ? 'open stall' : undefined); if (own) return [own, OWN[own]]; if (p.kind === 'planter') return ['planter', raisedBed(p)]; if (p.kind === 'tent') { const shade = shadeAt(p); if (shade) return ['tent', shade]; } const kind = p.kind === 'cloth' && (p.h < 0.12 || p.w > 0.3) ? 'porch cloth' : p.kind; return [kind, CUTS[kind]!]; };
+const SHEETS: Cut = {
+  address: 'ward linen', l: [1.5], w: [1], h: 2.1, many: [5, 2], middle: 59, far: 196,
+  form: (l, _, seed, level) => linen(l, 2.1, seed, level),
+};
+/** (a loose cloth that lies is a small tarpaulin) */ const cutOf = (p: Placed): [Kind | Own, Cut] => { const own = p.own ?? (p.kind === 'street stall' && OPEN_BACK.has(p.no) ? 'open stall' : undefined); if (own) return [own, OWN[own]];
+  if (p.kind === 'cloth' && p.l >= 1.2 && p.h >= 2 && p.w <= .3) return ['cloth', SHEETS];
+  if (p.kind === 'planter') return ['planter', raisedBed(p)]; if (p.kind === 'tent') { const shade = shadeAt(p); if (shade) return ['tent', shade]; } const kind = p.kind === 'cloth' && (p.h < 0.12 || p.w > 0.3) ? 'porch cloth' : p.kind; return [kind, CUTS[kind]!]; };
 /** kinds whose cloth has no depth of its own: what stands in the city as a thin board */ const THIN = new Set<Kind | Own>(['washing', 'pennant', 'cloth']);
 const SELLS = new Set<Kind | Own>(['street stall', 'open stall', 'market stall', 'tent']);
 /** a form as it stands in the city: cloth with its goods and poles, or tin. -1: it has none of that */ interface Made { cloth: number; solid: number }

@@ -29,7 +29,33 @@ export function washing(l: number, h: number, seed: number, level: Level): Form 
 /** A long flag from a line, its foot cut to a point, in two tails or straight */
 export function flag(l: number, h: number, seed: number, level: Level): Form {
   const cloth = new Cloth(); cloth.lit = { clean: 0.5 }; const way = seed * 2.3, cut = seed % 3, rough = level < 2 ? 1 : 0, foot = (u: number): number => (cut === 0 ? 0.78 + 0.22 * (1 - Math.abs(2 * u - 1)) : cut === 1 ? 0.8 + 0.2 * Math.abs(2 * u - 1) : 0.97);
-  cloth.sheet([6, 2, 1][level]!, [8, 3, 1][level]!, (u, v) => { const y = v * (level === 2 ? 0.92 : foot(u)), fold = Math.sin(v * 5 + u * 3 + way); return { at: [(u - 0.5) * l * (1 - 0.06 * v), h / 2 - y * h, rough * 0.035 * fold * v], u: u * l, v: y * h, shade: 0.82 + 0.18 * (0.5 + 0.5 * fold), wet: smooth(0.7, 1, v) * 0.5, loose: v, pale: Math.abs(u - 0.5) > 0.4 || y > 0.9 ? 1 : 0 }; });
+  cloth.sheet([6, 2, 1][level]!, [8, 3, 1][level]!, (u, v) => { const y = v * (level === 2 ? 0.92 : foot(u)), fold = Math.sin(v * 5 + u * 3 + way); return { at: [(u - 0.5) * l * (1 - 0.06 * v), h / 2 - y * h, rough * 0.035 * fold * v], u: u * l, v: y * h, shade: 0.82 + 0.18 * (0.5 + 0.5 * fold), wet: smooth(0.7, 1, v) * 0.5, loose: v, pale: level === 2 ? .16 : Math.abs(u - 0.5) > 0.4 || y > 0.9 ? 1 : 0 }; });
+  return { cloth };
+}
+
+/** Broad linen on the ward tower. Pinned at two corners. The weight below each
+ * peg gathers the warp and leaves the centre of the line with some slack. */
+export function linen(l: number, h: number, seed: number, level: Level): Form {
+  const cloth = new Cloth();
+  const turn = seed * 1.72, handed = seed % 2 ? -1 : 1;
+  const rows = [24, 8, 3][level]!, cols = [18, 8, 4][level]!;
+  cloth.sheet(cols, rows, (u, v) => {
+    const a = u - .5, loose = v * (.73 + .27*v), slack = 1 - 4*a*a;
+    const billow = Math.sin(v*3.7 + u + turn) * slack;
+    const pleat = Math.sin(u*10 + turn + Math.sin(3*v + u)*.85);
+    const ripple = Math.sin(u*32 - 5*v + turn);
+    const fold = pleat * .78 + ripple * .22;
+    const x = l*a*(.95 - .055*v) + v*(.038*pleat + handed*.05*v);
+    const y = h*(.5 - .947*v) - slack*.052 - v*(.026*fold + handed*a*.065);
+    const z = (fold * (.069 + .053*v) + billow*.12) * (1 - (1-slack)*(1-v));
+    const edging = Math.abs(a) > .478 || v === 1;
+    const band = level === 0 && Math.abs(v - .917) < .01;
+    cloth.lit = { clean: .76, hue: band ? [.19, .36, .4] : edging ? [.72, .735, .69] : [.91, .96, .96] };
+    return {
+      at: [x, y, z], u: u*l, v: v*h,
+      shade: .565 + .126*fold - .096*v + .05*billow, wet: .11 + v*v*.46, loose,
+    };
+  });
   return { cloth };
 }
 
