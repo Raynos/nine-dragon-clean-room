@@ -91,6 +91,24 @@ export class Cut {
     }
   }
 
+  // The tube follows the sloping tarsus. Rolled edges keep a small
+  // highlight when the stamped number is too far away to resolve.
+  private band(x:number):void {
+    const sides=16, brass:Colour=[.91,.49,.076];
+    for(const [r,t,radius] of [
+      [0,0,.0052],[1,.06,.0067],[2,.11,.00635],[3,.89,.00635],[4,.94,.0067],[5,1,.0052],
+    ] as const) {
+      for(let i=0;i<=sides;i++) {
+        const a=i*2*PI/sides, u=cos(a), v=sin(a);
+        const rim=r===0?-1:r===5?1:0;
+        const n = new Vector3(u,.5145*v-.8575*rim,.8575*v+.5145*rim).normalize();
+        const k=this.vertex([x+radius*u,.026-.009*t+radius*.5145*v,-.0082+.0054*t+radius*.8575*v],
+          [n.x,n.y,n.z],brass);
+        this.surface.splice(this.surface.length-4,4,1-i/sides,t,-1,0);
+        if(i&&r) this.cell(k-sides-2,k-sides-1,k,k-1);
+      }
+    }
+  }
   private wing(e:number,base: Colour,bar:Colour,mottled:boolean):void {
     const edge = [0,.14,.21,.32,.36,.48,.52,.64,.69,.86,1];
     const across = [0,.16,.42,.65,.88,1];
@@ -155,10 +173,7 @@ export class Cut {
         const x=e*.016;
         this.quill([x,.077,0],[x,.029,-.01],.008,.003,blush);
         this.quill([x,.029,-.01],[x,.004,.005],.0035,.003,blush);
-        if(e>0&&ring) {
-          this.quill([x,.026,-.0082],[x,.017,-.0028],.006,.006,gold,8);
-          this.quill([x,.022,-.0058],[x,.021,-.0052],.0061,.0061,dark,8);
-        }
+        if(e>0&&ring) this.band(x);
         for(const t of [-1,0,1]) {
           const reach = .034-.010*Math.abs(t);
           this.quill([x,.004,.005],[x+t*.012,-.004,reach],.0024,.0014,blush,4);

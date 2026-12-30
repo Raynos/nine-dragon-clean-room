@@ -29,6 +29,24 @@ function vanes(): Uint8Array {
       a[k+3]=255;
     }
   }
+  // Keep the stamp in the unused channel of the feather sheet. Repeat
+  // it on opposite sides so the leg can be read from either shoulder.
+  const die = (x:number, step:number, digits:number[][])=>{
+    for(const glyph of digits) {
+      for(let row=0;row<5;row++) for(let col=0;col<3;col++) {
+        if(!(glyph[row]! & (4>>col))) continue;
+        for(let j=0;j<21;j++) for(let i=0;i<step;i++) {
+          const u=(x+col*step+i+n)%n;
+          a[4*((43+row*21+j)*n+u)+3]=18;
+        }
+      }
+      x+=4*step;
+    }
+  };
+  for(const side of [0,96]) {
+    die(side-17,5,[[2,6,2,2,7],[7,5,7,1,7]]); // 19
+    die(side+26,3,[[7,4,7,1,7],[2,5,7,5,5],[5,7,7,7,5],[7,4,5,5,7]]); // SANG
+  }
   cover=a;
   return a;
 }
@@ -41,12 +59,14 @@ export function coat(): THREE.MeshStandardNodeMaterial {
   patch.needsUpdate=true;
   const m=new THREE.MeshStandardNodeMaterial({vertexColors:true,side:THREE.DoubleSide});
   const surface=attribute('aQuill','vec4'), v=texture(patch,surface.xy);
-  const down=surface.z, silk=surface.w, body=mix(1,v.r.mul(1.43),down);
+  const band=surface.z.mul(-1).max(0), down=surface.z.max(0), silk=surface.w;
+  const body=mix(mix(1,v.r.mul(1.43),down),v.a,band);
   const d=abs(dot(normalViewGeometry,positionViewDirection));
   const shine=mix(vec3(2.4,.52,1.85),vec3(.38,1.96,1.02),d.mul(d));
   m.colorNode=vec3(body).mul(mix(vec3(1),shine,silk));
   m.normalNode=bumpNormal(v.g.mul(down).mul(.00041));
-  m.roughnessNode=mix(.56,v.b.mul(.5).add(.43),down).sub(silk.mul(.30));
+  m.metalnessNode=band.mul(v.a).mul(.67);
+  m.roughnessNode=mix(.56,v.b.mul(.5).add(.43),down).sub(silk.mul(.30)).sub(band.mul(v.a).mul(.27));
   m.addEventListener('dispose',()=>patch.dispose());
   return m;
 }

@@ -108,3 +108,25 @@ it('keeps the whole flock in a single indexed draw with correct culling through 
   flock.end();
   expect(flock.mesh.parent).toBeNull();
 });
+
+it('wraps one readable band around the right leg only of the returning bird',()=>{
+  const lead=new Homing(rail,0),second=new Homing(rail,1);
+  for (const bird of [lead,second]) {
+    bird.yaw=0;
+    const view=new LoftView([bird],bird.at);
+    const g=view.mesh.geometry,p=g.getAttribute('position'),down=g.getAttribute('aQuill');
+    let lo=1, hi=0, total=0;
+    for(let i=0;i<p.count;i++) if(down.getZ(i)<0) {
+      lo=Math.min(lo,down.getX(i)); hi=Math.max(hi,down.getX(i));
+      expect(p.getX(i)).toBeGreaterThan(.007);
+      expect(p.getY(i)).toBeGreaterThan(.011);
+      expect(p.getY(i)).toBeLessThan(.031);
+      total++;
+    }
+    if(bird===lead) {
+      expect(hi-lo).toBeCloseTo(1);
+      expect(total).toBeGreaterThan(12);
+    } else expect(total).toBe(0);
+    view.end();
+  }
+});
