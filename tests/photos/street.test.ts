@@ -17,3 +17,9 @@ it('separates a failed exposure from a full or unsaved one', () => {
   expect(receipt('failed',5)).toContain('failed');
   expect(receipt('full',12)).toContain('full');
 });
+
+it('gives a captured pair its darkroom address without displacing save warnings', () => {
+  expect(receipt('kept',3,'swallows')).toContain('West Market');
+  expect(receipt('full',12,'swallows')).toContain('full');
+  expect(receipt('session',4,'swallows')).toContain('tab');
+});

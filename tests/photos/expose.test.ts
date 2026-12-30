@@ -1,6 +1,13 @@
 import { expect, it } from 'vitest';
 import { Album } from '../../src/photos/album';
-import { CameraBack, filename } from '../../src/photos/expose';
+import { CameraBack, filename, inscription } from '../../src/photos/expose';
+
+it('tracks the journey on a swallow negative only', () => {
+  expect(inscription({})).toBe('');
+  expect(inscription({subject:'swallows'})).toContain('West Market');
+  expect(inscription({subject:'swallows',paper:{exposure:.61}})).toContain('kite seller');
+  expect(inscription({subject:'swallows',paper:{exposure:.61,given:371}})).toContain('Given');
+});
 
 const jpg = (value: string) => new Blob([value], { type:'image/jpeg' });
 

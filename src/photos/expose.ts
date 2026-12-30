@@ -3,6 +3,13 @@ import { album, type Album, type Photograph, type Receipt } from './album';
 export type Print = { status: Receipt | 'failed'; photo?: Photograph };
 type Canvas = Pick<HTMLCanvasElement, 'toBlob' | 'width' | 'height'>;
 
+export function inscription(p: Pick<Photograph,'subject'|'paper'>): string {
+  if (p.subject !== 'swallows') return '';
+  if (p.paper?.given) return 'Given to the kite seller at Dragon Gate';
+  if (p.paper) return 'Take the print to the kite seller at Dragon Gate';
+  return 'Develop at No. 20, West Market';
+}
+
 export function filename(p: Photograph): string {
   const place = p.place.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const time = new Date(p.taken).toISOString().replace(/[:.]/g,'-');

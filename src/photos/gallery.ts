@@ -1,5 +1,5 @@
 import { EXPOSURES, type Photograph } from './album';
-import { filename, type CameraBack } from './expose';
+import { filename, inscription, type CameraBack } from './expose';
 import { contactKeys, contactSize } from './contact';
 import './film.css';
 
@@ -47,7 +47,7 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
   };
   const print = (p: Photograph) => {
     const img = el('img');
-    img.alt = p.place;
+    img.alt = p.subject === 'swallows' ? 'Two swallows above ' + p.place : p.place;
     img.src = url(p);
     img.draggable = false;
     return img;
@@ -103,7 +103,7 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
         const moment = new Date(p.taken);
         const time = number(moment.getHours()) + ':' + number(moment.getMinutes());
         cell.title = p.place + ' · ' + time;
-        cell.append(print(p),el('span','sequence',number(roll.length - i)),el('span','place',p.place),el('time','time',time));
+        cell.append(print(p),el('span','sequence',number(roll.length - i)),el('span','place',p.subject === 'swallows' ? 'Two swallows' : p.place),el('time','time',time));
         if (temporary(p)) cell.append(el('em','','This tab'));
         strip.append(cell);
       });
@@ -159,7 +159,8 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
       before.disabled = after.disabled = true;
       const cancel = button('Cancel',back);
       const remove = button('Remove photo',() => void discard(p),'remove');
-      news.textContent = 'Permanently remove this photograph from the roll?';
+      news.textContent = p.paper?.given ? 'Remove this photograph from your roll and the kite stall?' :
+        'Permanently remove this photograph from the roll?';
       footer.replaceChildren(news,cancel,remove);
       cancel.focus();
     });
@@ -167,7 +168,8 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
     save.href = url(p);
     save.download = filename(p);
     const when = new Date(p.taken).toLocaleDateString(undefined,{ month:'short', day:'numeric', year:'numeric' });
-    news.textContent = (temporary(p) ? 'This tab only' : when) + '   ·   ' + p.width + ' × ' + p.height;
+    const details = inscription(p) || p.width + ' × ' + p.height;
+    news.textContent = (temporary(p) ? 'This tab only' : when) + '   ·   ' + details;
     footer.replaceChildren(news,drop,save);
     (roll.length > 1 ? after : save).focus({ preventScroll:true });
   }

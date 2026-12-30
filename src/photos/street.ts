@@ -4,7 +4,7 @@ import type { Input } from '../core/input';
 import { keyName, type Keys } from '../core/keys';
 import { press, type Device } from '../core/sheet';
 import { EXPOSURES } from './album';
-import { subjectOf } from './subject';
+import { subjectOf, type Subject } from './subject';
 import { CameraBack, type Print } from './expose';
 import { Finder } from './finder';
 import { notice } from './notice';
@@ -22,10 +22,11 @@ export function cameraKeys(device: Device, keys: Keys) {
 }
 
 function counter(count: number): string { return String(count).padStart(2,'0') + ' / ' + EXPOSURES; }
-export function receipt(status: Print['status'], count: number): string {
+export function receipt(status: Print['status'], count: number, subject?: Subject): string {
   if (status === 'full') return 'Roll full  ·  Open Camera to free a frame';
   if (status === 'failed') return 'Photograph failed  ·  Try again';
   if (status === 'session') return 'This tab only  ·  Download before leaving';
+  if (subject === 'swallows') return 'Two swallows  ·  West Market darkroom';
   return 'On film  ·  ' + counter(count);
 }
 
@@ -147,9 +148,10 @@ export class StreetCamera {
       img.alt = '';
       preview.append(img);
     }
-    preview.append(receipt(print.status,this.count));
+    preview.append(receipt(print.status,this.count,print.photo?.subject));
     document.body.append(preview);
-    const timer = setTimeout(() => this.dismiss?.(), print.status === 'kept' ? 1550 : 3200);
+    const brief = print.status === 'kept' && !print.photo?.subject;
+    const timer = setTimeout(() => this.dismiss?.(), brief ? 1550 : 3200);
     this.dismiss = () => {
       clearTimeout(timer);
       if (src) URL.revokeObjectURL(src);
