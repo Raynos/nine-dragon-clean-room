@@ -1,6 +1,6 @@
 // The railing round the roof of mission 1's cable car: whoever dodges, runs, walks or is thrown against it stays up there, on a car that goes and on one that hangs still. He can leap over it; and while a leaf
 // is folded he goes out there and nowhere else.
-import { Group, Scene } from 'three/webgpu';
+import { Group, PerspectiveCamera, Scene } from 'three/webgpu';
 import { beforeAll, expect, it, vi } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { Fight } from '../../src/combat/fight';
@@ -110,4 +110,39 @@ it('sets him back on the roof of the car, wherever that is by then, and not on a
   expect(floors).toHaveLength(4);
   expect(floors[3]).toBeNull();
   expect(live()).toEqual(before);
+});
+
+it('rebuilds the paired cars without leaving a brake guard, plank or stale lamp hooks in the city', async () => {
+  const place = await yard([floor(-250, 900)]);
+  const hero = new Climber(place, { x: X, y: FLOOR + roof + .03, z: STOPS.out }, 0);
+  const fight = new Fight({ level: 1, seed: 3, hero, place, nav: { nearest: p => p, path: (_, to) => [to], lineClear: () => true } });
+  const city = { scene: new Scene(), cam: { ease() {} }, hero, fight, marks: {}, sound() {}, cue() {}, talk() {}, put() {}, camera: new PerspectiveCamera() } as unknown as Game;
+  const before = place.phys.world.bodies.len(), hooks = hero.moreHooks;
+  for (let i = 0; i < 2; i++) {
+    const line = new Line(city);
+    line.stands('out');
+    line.draw(1 / 60); // He can look at the car before choosing to board it.
+    expect(hero.moreHooks).toBe(hooks);
+    line.on(true);
+    const cars = twoCars(line.game);
+    expect(cars.far.ride === line.rides.get('far')).toBe(true);
+    expect(cars.state).toBe('runs');
+    cars.set();
+    cars.tick();
+    const lamp = cars.hooks.get('far-lamp-0')!;
+    const targets = () => hero.moreHooks(lamp).filter(h => h.id === lamp.id);
+    expect(targets()).toHaveLength(1);
+    line.on(false);
+    expect(hero.moreHooks).toBe(hooks);
+    line.on(true);
+    expect(targets()).toHaveLength(1);
+    cars.five(true, () => false);
+    expect(cars.plank).not.toBeNull();
+    const guard = cars.guard!;
+    line.stop();
+    expect(hero.moreHooks).toBe(hooks);
+    expect(cars.plank).toBeNull();
+    expect(guard.gone).toBe(true);
+    expect(place.phys.world.bodies.len()).toBe(before);
+  }
 });

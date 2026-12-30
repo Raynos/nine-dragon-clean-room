@@ -106,7 +106,7 @@ export class TwoCars {
   readonly hooks = new CarHooks();
 
   constructor(readonly o: { fight: Fight; hero: Climber; own: Ride; far: Ride; drift: Drifts; level: number; /** his kind */ kind?: string; /** m: the other car comes from so far; left out: out of the haze */ lead?: number }) {
-    const { own, far, fight, hero } = o, { hooks } = this;
+    const { own, far, fight } = o, { hooks } = this;
     this.own = new Deck(own, 0, roof); this.far = new Deck(far, 0, roof); this.farFight = new DeckFight(fight, this.far);
     this.bridge = new Bridge(this.own, this.far, () => this.plank !== null);
     const lamp = (id: string, z: number, on: () => boolean) => ({ id, car: 0, rail: ROOF_RAIL, at: { x: LAMPS.x, y: LAMPS.up, z }, land: { x: hx - 1.3, y: roof, z }, on });
@@ -114,7 +114,15 @@ export class TwoCars {
     hooks.add(far, LAMPS.far.map((z, i) => lamp(`far-lamp-${i}`, z, () => this.state === 'stands' && !this.plank && !this.over)));
     hooks.add(own, [...LAMPS.own.map((z, i) => lamp(`own-lamp-${i}`, z, () => back() || (this.state === 'stands' && this.over))),
       { id: 'own-end', car: 0, at: END, land: { x: 0, y: 0, z: PLATFORM.z1 + 0.6 }, reach: FAR, on: () => back() && this.late }]);
-    hooks.give(hero); far.spec.speed = () => this.v;
+    far.spec.speed = () => this.v;
+  }
+  /** A return to Dragon Gate can interrupt the boarding fight. The plank
+   *  has its own solid floor, separate from either car's colliders. */
+  stop(): void {
+    this.on = null;
+    if (this.plank) this.lay(false);
+    if (this.guard && !this.guard.gone) this.o.fight.remove(this.guard);
+    this.guard = null;
   }
   /** is he on the other car? */
   get over(): boolean { return this.farFight.aboard; }
@@ -233,10 +241,16 @@ export class TwoCars {
 
 /** what of a game the two cars need: `pages/one`'s has it all */
 export interface CarGame { fight: Fight; hero: Climber; rides: Rides; drift: Drifts; level?: number; /** TwoCars.o.lead */ lead?: number }
-const pairs = new WeakMap<Fight, TwoCars>();
-/** the two cars of this game: the ride `roof` is his own, `far` the other */
-export function twoCars(g: CarGame): TwoCars {
-  let two = pairs.get(g.fight);
-  if (!two) pairs.set(g.fight, (two = new TwoCars({ fight: g.fight, hero: g.hero, own: g.rides.get('roof'), far: g.rides.get('far'), drift: g.drift, level: Math.max(1, (g.level ?? 4) - 1), lead: g.lead })));
+// One city fight can outlast several complete sets of cars.
+const pairs = new WeakMap<Rides, TwoCars>();
+/** The city draws both cars before boarding and lends him the hooks only
+ *  while he is aboard. Standalone rides install theirs immediately. */
+export function twoCars(g: CarGame, hooks: 'install' | 'manual' = 'install'): TwoCars {
+  let two = pairs.get(g.rides);
+  if (!two) {
+    two = new TwoCars({ fight: g.fight, hero: g.hero, own: g.rides.get('roof'), far: g.rides.get('far'), drift: g.drift, level: Math.max(1, (g.level ?? 4) - 1), lead: g.lead });
+    pairs.set(g.rides, two);
+    if (hooks === 'install') two.hooks.give(g.hero);
+  }
   return two;
 }
