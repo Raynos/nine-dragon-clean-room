@@ -227,8 +227,8 @@ export class CrowdView {
       const does = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), clip = !a.holds?.includes('umbrella') ? does : does === 'walk' ? 'shade' : does === 'idle' || does === 'nod' ? 'shaded' : does, tall = (a.tall ?? 1) * x.tall, run = pace > 0.25;
       s.round += run ? (pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       if (shade && a.job !== 'sit') shade.add(x.key, s.x, s.y, s.z, (kit?.tall ?? 1.7) * tall, x.far);
+      const close = !!b && x.seen && x.near < (PHONE ? PLAIN : FINE) && fine < FINEST;
       if (b) {
-        const close = x.seen && x.near < (PHONE ? PLAIN : FINE) && fine < FINEST;
         b.group.visible = x.inSight;
         this.move(b, s, a, dt, x.near, x.inSight, ground);
         if (a.inHands && x.inSight && handsShown(b.group.position)) a.inHands(b);
@@ -242,8 +242,9 @@ export class CrowdView {
         }
       }
       if (!x.inSight || !kit || (PHONE && !b && figures >= FEWER)) continue;
-      // At night a body's own figure is only there for mirrors. A phone has none.
-      if (PHONE && b && this.o.night) { if (!this.o.heldOnPhone) continue; }
+      // A phone needs no duplicate figure for mirrors. Keep what a close
+      // resident holds, or the buyer sees a hand cupped around empty air.
+      if (PHONE && b && this.o.night) { if (!this.o.heldOnPhone && !(player && close)) continue; }
       else kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
       if (!b) figures++;
       if (things) for (const t of a.holds ?? []) {
