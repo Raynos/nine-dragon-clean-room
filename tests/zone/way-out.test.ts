@@ -25,6 +25,7 @@ const OUT: Readonly<Record<string, string>> = {
   'src/zone/open/coil.ts': 'let go, and after 5 s he puts it down; the button says so',
   'src/zone/open/explore.ts': 'ends by itself',
   'src/zone/open/food.ts': 'ends by itself',
+  'src/zone/open/kites.ts': 'both returns end by themselves within ten seconds, including the rise over the rooftops',
   'src/zone/open/kite-fights.ts': 'Leave is a button of its own at the upper right, 48 px high, while a finger is what he plays with; and after 45 s without a cut the wind ends it',
   'src/zone/neighbourhood/hands.ts': 'the lens stays free and keeps the stick. Pull back to leave a dial or bell. The Use prompt will also finish at the mark',
   'src/zone/neighbourhood/engine-row/hands.ts': 'the stick stays free. Pull back to leave the wheel, shade or handover, or wait 16 s without holding the prompt',

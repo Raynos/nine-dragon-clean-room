@@ -8,13 +8,13 @@ import { street } from '../../src/zone/people';
 import type { Mark } from '../../src/mmo/state';
 import { SaveShelf } from './saves/shelf';
 
-function square(book = new SaveShelf(), sceneStarts?: (shot: Playing) => boolean) {
+function square(book = new SaveShelf(), sceneStarts?: (shot: Playing) => boolean, aspect = 1.6) {
   const visit = book.visit(), scene = {};
   const hero = { pos: { x: -11.6, y: 250.03, z: 112.5 }, grounded: true };
   const notes: string[] = [], sounds: string[] = [], pays: string[] = [];
   let offers: readonly Offer[] = [], marks: readonly Mark[] = [], calm = true, saves = 0;
   const zone = {
-    game: { scene, hero, cam: { eye: { x: -11, y: 253, z: 116 } }, camera: { aspect: 1.6 }, sound: (s: string) => sounds.push(s) }, visit,
+    game: { scene, hero, cam: { eye: { x: -11, y: 253, z: 116 } }, camera: { aspect }, sound: (s: string) => sounds.push(s) }, visit,
     fight: { phys: { sweepBall: () => sceneStarts ? Infinity : 0 } },
     plays: sceneStarts,
     haul: { gives: (_: unknown, from: string) => pays.push(from) },
@@ -101,6 +101,24 @@ test('the silk travels to its hook only during the return shot, with ownership s
   expect(c.seller.hook('jade')).toEqual(peg.jade);
   expect(c.seller.parcel?.('jade')).toBeNull();
   c.end();
+});
+
+test('a touch player gets the stick back from both handoffs without tapping or skipping', () => {
+  const shots: Playing[] = [];
+  const a = square(new SaveShelf(), shot => { shots.push(shot); return true; }, 402 / 874);
+  for (const silk of ['jade', 'red'] as const) {
+    a.seller.take(silk); a.land(); a.serves!.press();
+    const shot = shots.shift()!;
+    expect(shot.hands).toBe('none');
+    let steps = 0;
+    while (steps < 240 && shot.tick(1 / 24) === 'on') steps++;
+    expect(steps / 24).toBeGreaterThan(silk === 'jade' ? 3 : 9);
+    expect(steps).toBeLessThan(240);
+    shot.stop();
+    expect(a.seller.parcel?.(silk)).toBeNull();
+    expect(a.seller.hook(silk)).toEqual(peg[silk]);
+  }
+  a.end();
 });
 
 test('two trips pay once, change the invitation and leave both hooks occupied', () => {
