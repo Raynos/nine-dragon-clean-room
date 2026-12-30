@@ -23,7 +23,8 @@ import type { Ways } from '../../ways/bundle';
 import { TileNav } from '../../ways/nav';
 import { Wide } from '../../ways/wide';
 import { Cleared } from './cleared';
-import { inside, spread, type Box, type Card } from './district';
+import { coveredBy } from './blocks';
+import type { Box, Card } from './district';
 import type { Land } from './land';
 import { roomOf } from './cut';
 import { Painted, signed, type Site } from './painted';
@@ -76,12 +77,7 @@ export class CityGround {
     const near = nearbyCovers(mid, boxes);
     return (is) => {
       const b = is.was ?? is;
-      let s: ReturnType<typeof spread> | null = null;
-      for (const box of near(b.x, b.z)) {
-        const { min, max } = box;
-        if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true;
-      }
-      return false;
+      return coveredBy(b, near(b.x, b.z));
     };
   }
   /** How often that has changed, and what it was when a cell was made. A cell waits some ticks between being made and being put in: if a
