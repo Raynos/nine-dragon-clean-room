@@ -2,7 +2,9 @@
 // still turns around its own three joints. Resolve those small rotations
 // once, when writing the skin, outside the repeated whole-body solves.
 import { Quaternion, Vector3 } from 'three/webgpu';
-import { fingerRest, HAND, type Rig } from '../hero/skeleton';
+import { fingerRest, HAND, type Rig, type Side } from '../hero/skeleton';
+import type { Skin } from '../hero/geo';
+import { clamp, lerp, ss } from '../hero/rng';
 import type { Doll } from '../town/jobs';
 import type { Bones } from './body';
 
@@ -14,6 +16,30 @@ const tip = new Vector3();
  * The independently posed thumb already has a pair of its own. */
 export function fingers(rig: Rig): Rig['finger'] {
   return (side, f, k) => f ? rig.names.length + (side === 'R' ? 12 : 0) + (f - 1) * 3 + k : rig.finger(side, f, k);
+}
+
+/** Arch the end of the palm over the metacarpals. The little finger
+ * turns nearly two centimetres behind the middle finger. Carry the
+ * web between them on their nearest two joints as the grasp closes. */
+export function palm(rig: Rig, side: Side, joint: Rig['finger']) {
+  const hand = rig.id['hand' + side], q = rig.restQ[hand], centre = rig.restPos[hand];
+  const across = new Vector3(side === 'L' ? 1 : -1, 0, 0).applyQuaternion(q);
+  const ahead = new Vector3(0, 1, 0).applyQuaternion(q);
+  const back = new Vector3(0, 0, 1).applyQuaternion(q);
+  const offset = new Vector3(), scale = rig.m.hand / .189;
+  return (point: Vector3, skin: Skin, y: number): void => {
+    if (y < .047) return;
+    const x = offset.subVectors(point, centre).dot(across) / scale;
+    const f = x >= HAND.knuckle[2][0] ? 1 : x >= HAND.knuckle[3][0] ? 2 : 3;
+    const a = HAND.knuckle[f], b = HAND.knuckle[f + 1];
+    const u = clamp((x - a[0]) / (b[0] - a[0]), 0, 1);
+    const reach = lerp(a[1], b[1], u) + .002 - .0015 * ss(.03, .042, Math.abs(x));
+    const arch = lerp(a[2], b[2], u);
+    const lift = ss(.047, .108, y) * scale;
+    point.addScaledVector(ahead, (reach - .107) * lift).addScaledVector(back, arch * lift);
+    const carry = .69 * ss(.078, .107, y);
+    if (carry) skin.clear().add(hand, 1 - carry).add(joint(side, f, 0), carry * (1 - u)).add(joint(side, f + 1, 0), carry * u);
+  };
 }
 
 export class Knuckles {

@@ -180,7 +180,8 @@ export const BODY_TINT = 0.76;
  * equally bright). A body that has it says so: `userData.tone` of its skin mesh */
 export const BARE_TONE: readonly [number, number, number] = [1, 0.9, 0.79];
 
-export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, glove?: readonly number[] | null, joint = B.rig.finger) {
+export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, glove?: readonly number[] | null, joint = B.rig.finger,
+  palm?: (point: Vector3, skin: Skin, y: number) => void) {
   const rig = B.rig, sx = SX[side], hb = rig.id['hand' + side], hq = rig.restQ[hb], hp = rig.restPos[hb];
   const hs = rig.m.hand / 0.189, tone = B.skinTone;
   const m0 = g.mark();
@@ -213,9 +214,10 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, g
     c: new Vector3(r[4] * sx, r[0], 0).multiplyScalar(hs).applyQuaternion(hq).add(hp), q: hq, rx: r[1] * hs, rz: r[2] * hs, rzb: r[3] * hs, n: r[5], v: r[0] * hs,
   }));
   // back of the hand darker with tendons and veins, palm paler
-  g.tube(rings, nuP, { mat, uv1: line, skin: (r, _i, _a, _p, o) => {
+  g.tube(rings, nuP, { mat, uv1: line, skin: (r, _i, _a, point, o) => {
     B.limbSkin('arm', side, 2, o);
     o.mix(hb, ss(0, 0.018 * hs, r.v!));
+    palm?.(point, o, r.v / hs);
   },
     col: (r, _i, a, o) => {
       const y = r.v! / hs, back = ss(-0.2, 0.5, Math.cos(a)), tendon = back * ss(0.03, 0.08, y) * Math.pow(Math.abs(Math.sin(a * 4.5)), 3);
