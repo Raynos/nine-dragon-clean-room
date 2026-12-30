@@ -46,6 +46,8 @@ it.each([20, 30, 60])('pegs hold, folds change and a dive lifts the drying cloth
 it.each([20, 30, 60])('a rising canopy pushes the whole wire aside at %s Hz, then the washing settles', hz => {
   const { g, parts } = across(), wash = new Wash(g, parts);
   const p = g.getAttribute('position'), kind = g.getAttribute('aWind');
+  // The moving pegs and wire must fit inside the same budget as the washing on its own.
+  expect(p.count).toBeLessThan(4200);
   const upper = parts[0]!, lower = parts[1]!;
   const wire: number[] = [], pegs: number[] = [], shoulders: number[] = [];
   const anchors: number[] = [], first = p.array.slice();

@@ -66,6 +66,14 @@ export class Wash {
     }
     const tris = g.index!.array;
     normals(p, tris, this.initial);
+    // The wire and pegs share their corners around the entire section.
+    // Take the outward direction there instead of picking one flat side.
+    if (moving) for (let i = 0; i < position.count; i++) if (wind.getZ(i) > .99) {
+      for (let axis = 0; axis < 3; axis++) {
+        const k = 4*i + axis;
+        normal.array[k] = this.detail[k] = Math.round(this.initial[3*i + axis]! * 127);
+      }
+    }
     const edges: number[] = [], opposite = new Map<number, number>();
     const stitch = (a: number, b: number, k: number) => {
       const pull = free[a]! + free[b]!;

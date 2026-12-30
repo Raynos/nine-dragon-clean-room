@@ -74,7 +74,7 @@ export function hang(c: Green, piece: Piece, at: V3, o: { seed: number; near: 0 
 
 const peg = (s: Shape, r: Dice, x: number, y: number, z: number, k = 1): void => s.at([x, y, z], between(r, -12, 12), () => s.box([-.006 * k, -.045 * k, -.012 * k], [.006 * k, .02 * k, .012 * k], k < 1.5 ? WOOD : PALE)); // (the large ones are there to be seen: pale)
 /** a load of washing from x0 to x1, one piece close to the next; `at` gives the height of what holds it */
-function load(c: Green, s: Shape | null, r: Dice, seed: number, x0: number, x1: number, z: number, at: (x: number) => number, o: Wash, row = 0): void {
+function load(c: Green, s: Shape | null, r: Dice, seed: number, x0: number, x1: number, z: number, at: (x: number) => number, o: Wash, row = 0, full?: readonly [number, number]): void {
   const { near, size = 1, smooth } = o, home = o.only === 'faded', sets = home ? HOMELY : o.only === 'whites' ? WHITES : LOADS, drawn = sets[(Math.floor(r() * sets.length) + row * 3) % sets.length]!, pieces = o.only && typeof o.only !== 'string' && o.only.length ? o.only : drawn, many = pieces.length, first = Math.floor(r() * 5); let x = x0;
   for (let i = 0; i < 40; i++) {
     const piece = pieces[(first + i) % many]!, w = span(piece) * size * .92; if (x + w > x1) { if (x1 - x < .5 || i > 8) break; continue; }
@@ -82,7 +82,11 @@ function load(c: Green, s: Shape | null, r: Dice, seed: number, x0: number, x1: 
       const q = dice(seed * 19 + i * 7 + 1), shoulders = SHIRTS.includes(piece) && q() < .8, dye = WHITE.includes(piece) ? HOME[(seed + i * 2) % HOME.length] : undefined;
       x += hang(c, piece, [x, at(x + w / 2), z], { seed: seed * 13 + i, near, size, smooth, shoulders, dye, hem: between(q, .015, .035), patch: q() < .3, pegs: near && s ? { to: s, size: o.pegs ?? 2 } : undefined }) + between(q, .03, .16); continue;
     }
-    const wide = hang(c, piece, [x, at(x + w / 2), z], { seed: seed * 13 + i, near, size, smooth }); if (near && s) for (const q of [.06, .94]) peg(s, r, x + wide * q, at(x + wide * q), z, o.pegs);
+    // Keep the pegs and the same draw of the next piece even where
+    // only the coarse outline of a distant garment will be seen.
+    const atPeg = x + w * .5;
+    const fine = !full || (atPeg >= full[0] && atPeg <= full[1]);
+    const wide = hang(c, piece, [x, at(atPeg), z], { seed: seed * 13 + i, near: fine ? near : 0, size, smooth }); if (near && s) for (const q of [.06, .94]) peg(s, r, x + wide * q, at(x + wide * q), z, o.pegs);
     x += wide + (r() < .2 ? between(r, .15, .4) : between(r, -.05, .06));
   }
 }
@@ -94,8 +98,8 @@ export function poles(c: Green, s: Shape | null, o: Wash & { wide: number; out?:
   for (let j = 0; j < rows; j++) { const z = out - j * .42, lean = between(r, -.05, .05), high = (x: number): number => .03 + lean * x / w; s?.tube([[-w - .2, high(-w - .2), z], [w + .25, high(w + .25), z]], .015, cane, sides); load(c, s, r, o.seed + j * 50, -w + between(r, 0, .2), w, z, high, o, j); }
 }
 /** Washing on a line from a to b, right across a street, with a dip in it. */
-export function line(c: Green, s: Shape | null, a: V3, b: V3, o: Wash & { /** how deep it hangs through, as a part of its length: .05 without it */ sag?: number }): void {
+export function line(c: Green, s: Shape | null, a: V3, b: V3, o: Wash & { /** how deep it hangs through, as a part of its length: .05 without it */ sag?: number; /** metres from the first post for which full cuts are needed */ full?: readonly [number, number] }): void {
   const r = dice(o.seed * 31 + 5), dx = b[0] - a[0], dz = b[2] - a[2], long = Math.hypot(dx, dz), sag = long * (o.sag ?? .05), turn = Math.atan2(-dz, dx) * 180 / Math.PI, high = (x: number): number => (b[1] - a[1]) * x / long - Math.sin(Math.min(1, x / long) * Math.PI) * sag;
-  if (s) wire(s, a, b, sag, o.near ? .005 : .01, undefined, o.near ? 9 : 5); const draw = (): void => { let x = between(r, .3, .9), n = 0; while (x < long - 1.2) { const to = Math.min(long - .3, x + between(r, 1.4, 3) * (o.only && o.only !== 'faded' ? 1.8 * (o.size ?? 1) : 1)); load(c, s, r, o.seed + Math.round(x * 10), x, to, 0, high, o, n++); x = to + between(r, .1, .8); } };
+  if (s) wire(s, a, b, sag, o.near ? .005 : .01, undefined, o.near ? 9 : 5); const draw = (): void => { let x = between(r, .3, .9), n = 0; while (x < long - 1.2) { const to = Math.min(long - .3, x + between(r, 1.4, 3) * (o.only && o.only !== 'faded' ? 1.8 * (o.size ?? 1) : 1)); load(c, s, r, o.seed + Math.round(x * 10), x, to, 0, high, o, n++, o.full); x = to + between(r, .1, .8); } };
   c.at(a, turn, () => { if (s) s.at(a, turn, draw); else draw(); });
 }
