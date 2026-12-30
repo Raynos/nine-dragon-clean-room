@@ -19,6 +19,7 @@ import { Place, type Solid } from '../../src/core/place';
 import { cellMid } from '../../src/core/space';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
+import { Catches, type Soft } from '../../src/move/catches';
 import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { Ways } from '../../src/ways/bundle';
@@ -91,9 +92,14 @@ beforeAll(() => {
 
 /** all that a district draws, for the railings one only sees */ const seenOf = new Map<string, Drawn>();
 /** what a district has set into the city */
+const floorNets = new Map<string, Soft[]>();
 async function solidsOf({ id }: Card): Promise<Solid[]> {
   const had = own.get(id); if (had) return had; const looks = await looksOf(id, { phone: false, done: () => true }), { at = { x: 0, y: 0, z: 0 }, ground } = looks; if (env.DRAWN) { if (tried.some((c) => c.id === id)) seenOf.set(id, drawnOf(looks)); } else if (!env.DROPS && !env.GAPS && !env.STEPS && tried.some((c) => c.id === id && due(c))) drawn.set(id, drawnFloors(looks));
   softs.set(id, (ground?.softs ?? []).map((b) => { const { hx, hy, hz } = spread(b); return { min: { x: b.x + at.x - hx, y: b.y + at.y - hy, z: b.z + at.z - hz }, max: { x: b.x + at.x + hx, y: b.y + at.y + hy, z: b.z + at.z + hz } }; }));
+  // Only a net takes any fall. Keep the real shape for the walking
+  // probe, including its rotation and the district's position.
+  const nets = ground?.softs?.filter(s => s.kind === 'net');
+  if (nets?.length) floorNets.set(id, nets.map(s => ({ ...s, x: s.x + at.x, y: s.y + at.y, z: s.z + at.z })));
   const all = (ground?.solids ?? []).map((b): Solid => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z })); own.set(id, all); return all;
 }
 const near = (b: Solid, areas: readonly Box[]): boolean => { const e = Math.hypot(b.hx, b.hy, b.hz) + ROUND; return areas.some(({ min, max }) => b.x + e > min.x && b.x - e < max.x && b.y + e > min.y && b.y - e < max.y && b.z + e > min.z && b.z - e < max.z); };
@@ -195,6 +201,16 @@ test.skipIf(existsSync(path) || !asked)('the city is here to be tried', () => { 
 function sinks(place: Place, { x, y, z }: Hole['at']): boolean { const h = new Climber(place, { x, y: y + .05, z }, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; for (let t = 0; t < 1; t += M.tick) { pad.now += M.tick; h.tick(pad, look); place.phys.step(); if (h.pos.y < y - .5) return true; } return false; }
 /** the holes in what it draws as a floor, each in words */
 function floorsOf(card: Card, place: Place): string[] {
+  // Dress installs these on the hero when a district enters the city.
+  // Take them back out before checking the exposed railings.
+  const nets = floorNets.get(card.id);
+  if (!nets) return probeFloors(card, place);
+  const catches = new Catches(place.phys);
+  catches.add(card.id, nets);
+  try { return probeFloors(card, place); }
+  finally { catches.drop(card.id); }
+}
+function probeFloors(card: Card, place: Place): string[] {
   const points = drawn.get(card.id) ?? new Float32Array(), { level, away, holes } = floorsIn(points, place, nav, spotsOf(card), areasOf(card)), told = holes.filter((h) => sinks(place, h.at) && !OUTSIDE[card.id]?.[0](h.at)).map(({ size, at, wide, deep }) => `${size.toFixed(1)} m2 round ${at.x.toFixed(1)}, ${at.y.toFixed(2)}, ${at.z.toFixed(1)}, ${wide.toFixed(1)} by ${deep.toFixed(1)} m`);
   if (env.SAYS || env.FLOORS) { console.log(`FLOORS ${card.id}: ${level ? told.length || 'none' : 'NOT JUDGED, nothing it draws lies level with a floor he walks on'} (${points.length / 3} points drawn, ${level} by a floor${away ? `, ${away.toFixed(1)} m2 more where he does not get to on foot` : ''})`); for (const t of told) console.log(`HOLE ${card.id}: ${t}`); } return told;
 }
