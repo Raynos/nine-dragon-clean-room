@@ -15,7 +15,7 @@ import { HANDRAIL, linkHeight, PYLON } from '../move/cars';
 import { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
-import { partsOf } from '../yard/parts';
+import { partsOf, readyParts } from '../yard/parts';
 import { surfaceWater } from '../zone/city/now';
 import { BAND, BRAKE, bucketIn, CREW, cutOn, HO, ringOf } from './clips/crew';
 import type { Foe } from './foe';
@@ -367,7 +367,7 @@ export async function readies(game: Game): Promise<void> {
   const picture = (): Promise<void> => new Promise((r) => { if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => r()); else setTimeout(r); });
   const nobody = { kind: OWN.baton, id: 0, gone: true, struck: null } as unknown as Foe, eye = game.camera, at = new THREE.Vector3();
   // (the workers begin on all of them at once)
-  for (const role of [...CREW, BAND, BRAKE, HO]) if (!stockOf(game, role).length) void partsOf(role);
+  for (const role of [...CREW, BAND, BRAKE, HO]) if (!stockOf(game, role).length) readyParts(role);
   for (const role of [...CREW, BAND, BRAKE, HO, ...CREW]) {
     const all = stockOf(game, role), most = CREW.includes(role) ? 2 : 1;
     if (all.length >= most) continue;

@@ -288,7 +288,7 @@ export function chromeArm(W: Wardrobe) {
 /** Everything of the gang's that an outfit asks for, over the kit's clothes. */
 export const gangPieces = (W: Wardrobe): void => atOnce(gangWork(W));
 /** the same piece by piece (hero.ts, creating) */
-export function* gangWork(W: Wardrobe): Generator<undefined, void> {
+export function* gangWork(W: Wardrobe, issue?: () => void): Generator<undefined, void> {
   const o = W.out, s = W.B.s;
   livery(W);
   if (o.carp) { yield; carp(W); }
@@ -303,7 +303,10 @@ export function* gangWork(W: Wardrobe): Generator<undefined, void> {
   if (o.neon) { yield; neon(W); }
   if (o.helmet) { yield; helmet(W); }
   if (o.riot) { yield; riot(W); }
-  if (o.guard) yield* guard(W);
+  if (o.guard) {
+    if (issue) issue();
+    else yield* guard(W);
+  }
   if (o.visor) { yield; visor(W); }
   if (o.held === 'vibro') { yield; hold(W, vibroGeo(o.visor?.glow ?? NEON.light, s)); }
   if (o.held === 'smg') { yield; hold(W, smgGeo(o.visor?.glow ?? NEON.light, s)); }

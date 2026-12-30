@@ -298,6 +298,8 @@ export interface CreateOptions {
    * Its `geo` and `shade` must be `Geo` objects again by then (their arrays cross as they are; their methods do not).
    */
   head?: HeadWorn;
+  /** A guard may already have his everyday clothes from the tailor. */
+  uniform?: (w: Wardrobe) => (() => void) | undefined;
 }
 
 /**
@@ -351,11 +353,15 @@ export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: 
       if (gear.verts > a) hero.costume.push({ part, mesh: opts.oneBody ? 'skin' : 'gear', first: offset + a, end: offset + gear.verts });
       if (cloth.col.length > b * 4) hero.costume.push({ part, mesh: 'cloth', first: b, end: cloth.col.length / 4 });
     };
-    yield; trousers(W);
-    yield* piece('boots', () => boots(W));
-    const start = gear.idx.length;
-    let collar = start;
-    if (!out.stripped) yield* piece('coat', () => { coatUpper(W); collar = gear.idx.length; }, () => sleeves(W, ['L']), () => sleeves(W, ['R']));
+    yield;
+    let start = 0, collar = 0;
+    const issue = opts.uniform?.(W);
+    if (!issue) {
+      trousers(W);
+      yield* piece('boots', () => boots(W));
+      start = collar = gear.idx.length;
+      if (!out.stripped) yield* piece('coat', () => { coatUpper(W); collar = gear.idx.length; }, () => sleeves(W, ['L']), () => sleeves(W, ['R']));
+    }
     if (out.bracers) yield* piece('bracers', () => bracers(W));
     if (courier && !opts.oneBody) {
       // Keep dye ranges and vertices in the same order. The chest can
@@ -371,7 +377,7 @@ export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: 
     yield; if (out.scarf) scarf(W);
     if (out.hat) { yield* piece('hat', () => hat(W)); hero.brim = out.hat; }
     if (out.hood) hood(W);
-    yield; yield* gangWork(W);
+    yield; yield* gangWork(W, issue);
     yield; tradePieces(W);
     // (skinned into the hands: this says that both have something in them, and are no empty hands)
     if (out.held === 'knives') for (const on of [hero.sockets.gripL, hero.sockets.gripR]) { const held = new THREE.Object3D(); held.name = 'held'; on.add(held); }
