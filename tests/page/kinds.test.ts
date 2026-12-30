@@ -69,3 +69,18 @@ it('a painted corner says at which end of its face it lies, and is of the same k
   }
   expect([...joinMesh([{ x: 0, y: 0, z: 0, hx: 1, hy: 2, hz: 3, tone: 'wall' }], undefined, [0, 0, 0]).nrm].filter((_, i) => i % 4 === 3).every((k) => k === 1)).toBe(true);
 });
+
+it('keeps the window numbers and sign corners on every face of an eight-corner hull', () => {
+  const wall = { x: 73, y: 20, z: -120, hx: 4, hy: 2, hz: 3, paint: { as: 64, tint: 9, pitch: 1 } };
+  const boxes = [
+    wall,
+    { ...wall, x: 71, hx: 2, was: wall },
+    { ...wall, hx: 1, hy: .5, hz: .1, paint: { as: 21, tint: 2, board: true as const } },
+  ];
+  const hulls = boxes.map((b) => ({
+    ...b, rot: { x: 0, y: 0, z: 0, w: 1 },
+    hull: [-b.hz, b.hz].flatMap((z) => [-b.hy, b.hy].flatMap((y) => [-b.hx, b.hx].flatMap((x) => [x, y, z]))),
+  }));
+  const at: [number, number, number] = [96, 32, -96];
+  expect(joinMesh(hulls, undefined, at)).toEqual(joinMesh(boxes, undefined, at));
+});

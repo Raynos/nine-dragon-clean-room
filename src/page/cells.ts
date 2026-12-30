@@ -60,14 +60,15 @@ const FACES = ([[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]] as const).map
   return { n: corner(0, 0), c: sign > 0 ? [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)] : [corner(-1, -1), corner(-1, 1), corner(1, 1), corner(1, -1)] };
 });
 
-/** the same corners in one row: the six faces, four corners each, three numbers a corner */
-const CORNERS = Float64Array.from(FACES.flatMap((f) => f.c.flat()));
-
-/** Does this corner lie at the high end of its face? Up on an upright one, along z on a level one: the way across the other one, which `paint` tells (0 to so many windows). With both a shader
- *  knows how far a dot is from each edge of its face. In the highest bit of the kind's byte: it has to be split off a corner at a time, before anything is blended across the face (pages/city/look.ts) */
+/** The same eight points appear on three faces, each with its own normal
+ * and window coordinates. Keep the offset in a row of eight xyz triples. */
+const OFFSETS = Uint8Array.from(FACES.flatMap((f) => f.c.map(([x, y, z]) =>
+  ((x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0)) * 3)));
+/** High end of an upright face is up, on level ones it is along z.
+ * Split this bit from the kind before interpolation in pages/city/look.ts. */
 const farEnd = (axis: number, y: number, z: number): number => ((axis === 1 ? z : y) > 0 ? 128 : 0);
-/** a hull's corner on this side of its middle (each -1 or 1) */
-const corner = (hull: readonly number[], [x, y, z]: readonly number[]): readonly number[] => { const i = ((x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0)) * 3; return [hull[i], hull[i + 1], hull[i + 2]]; };
+const HIGH = Uint8Array.from(FACES.flatMap(({ n, c }) => c.map((p) => farEnd(n[1] ? 1 : 0, p[1], p[2]))));
+const ACROSS = Uint8Array.from(FACES.flatMap(({ n, c }) => c.map((p) => (n[0] ? p[2] : p[0]) > 0 ? 1 : 0)));
 
 /** A corner of a board with words on it, or of a shop's front, as the two bytes that else are its window's and its own number: four times a number of its own (0 to 63), and four times its shape,
  *  each with 1 to 3 on top for where the corner lies from left to right and from low to high, as one sees it who stands before it. Its shape: how many sixths longer than wide, and 32 more
@@ -88,6 +89,7 @@ function windowAt(b: BoxCol, side: 0 | 2, high: boolean, many: number): number {
 export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 'paint'>>)[], land: TriCol | undefined, at: [number, number, number]): Mesh {
   const lv = land ? land.idx.length : 0, n = boxes.length * 24 + lv, pos = new Float32Array(n * 3), nrm = new Int8Array(n * 4), idx = new Uint32Array(boxes.length * 36 + lv);
   const paint = boxes.some((b) => b.paint) ? new Uint8Array(n * 3) : undefined;
+  const points = new Float32Array(24);
   let v = 0, t = 0;
   for (const b of boxes) {
     const kind = b.paint?.as ?? Math.max(0, TONES.indexOf(b.tone ?? 'wall')), mid = b.was ?? b, own = (Math.abs(Math.round(mid.x * 7.3 + mid.y * 13.7 + mid.z * 5.9)) * 37) % 256, { x: qx, y: qy, z: qz, w: qw } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 };
@@ -105,23 +107,38 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
       }
       continue;
     }
-    // the box's own axes, turned. (Nearly every box of the city comes this way, up to 5,000 in a cell: so no lists are made for them, but for a hull)
+    // Rotate each point once. The three faces that meet there share its
+    // position while keeping separate paint and normals.
     const a0 = 1 - 2 * (qy * qy + qz * qz), a1 = 2 * (qx * qy + qw * qz), a2 = 2 * (qx * qz - qw * qy), a3 = 2 * (qx * qy - qw * qz), a4 = 1 - 2 * (qx * qx + qz * qz), a5 = 2 * (qy * qz + qw * qx), a6 = 2 * (qx * qz + qw * qy), a7 = 2 * (qy * qz - qw * qx), a8 = 1 - 2 * (qx * qx + qy * qy);
     const { x: bx, y: by, z: bz, hx, hy, hz, hull } = b, [mx, my, mz] = at, dye = paint && b.paint;
+    for (let i = 0; i < 8; i++) {
+      const h = i * 3, x = hull ? hull[h] : i & 1 ? hx : -hx, y = hull ? hull[h + 1] : i & 2 ? hy : -hy, z = hull ? hull[h + 2] : i & 4 ? hz : -hz;
+      points[h] = bx + x * a0 + y * a3 + z * a6 - mx;
+      points[h + 1] = by + x * a1 + y * a4 + z * a7 - my;
+      points[h + 2] = bz + x * a2 + y * a5 + z * a8 - mz;
+    }
+    const pitch = dye?.pitch, width = pitch ? Math.min(255, Math.max(1, Math.round(2 * mid.hx / pitch))) : 1;
+    const depth = pitch ? Math.min(255, Math.max(1, Math.round(2 * mid.hz / pitch))) : 1;
     for (let f = 0; f < 6; f++) {
-      const axis = f >> 1, sign = f & 1 ? -1 : 1, first = f * 12; let n0 = axis === 0 ? sign : 0, n1 = axis === 1 ? sign : 0, n2 = axis === 2 ? sign : 0;
+      const axis = f >> 1, sign = f & 1 ? -1 : 1, first = f * 4; let n0 = axis === 0 ? sign : 0, n1 = axis === 1 ? sign : 0, n2 = axis === 2 ? sign : 0;
       if (hull) { // (its sides may lean: from three of their corners)
-        const [p, q, r] = FACES[f].c.map((c) => corner(hull, c)), u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]], c = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(c[0], c[1], c[2]);
-        if (l > 1e-9) { n0 = c[0] / l; n1 = c[1] / l; n2 = c[2] / l; }
+        const p = OFFSETS[first], q = OFFSETS[first + 1], r = OFFSETS[first + 2];
+        const ux = hull[q] - hull[p], uy = hull[q + 1] - hull[p + 1], uz = hull[q + 2] - hull[p + 2];
+        const wx = hull[r] - hull[p], wy = hull[r + 1] - hull[p + 1], wz = hull[r + 2] - hull[p + 2];
+        const x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx, length = Math.hypot(x, y, z);
+        if (length > 1e-9) { n0 = x / length; n1 = y / length; n2 = z / length; }
       }
       const nx = Math.round((n0 * a0 + n1 * a3 + n2 * a6) * 127), ny = Math.round((n0 * a1 + n1 * a4 + n2 * a7) * 127), nz = Math.round((n0 * a2 + n1 * a5 + n2 * a8) * 127);
-      const side = axis === 0 ? 2 : 0, many = !dye ? 0 : dye.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? mid.hz : mid.hx)) / dye.pitch))) : 1;
+      const side = axis === 0 ? 2 : 0, many = side ? depth : width;
+      const low = b.was ? windowAt(b, side, false, many) : 0, high = b.was ? windowAt(b, side, true, many) : many;
       for (let i = 0; i < 4; i++) {
-        const k = first + i * 3, p0 = CORNERS[k], p1 = CORNERS[k + 1], p2 = CORNERS[k + 2], o = (v + i) * 3, q = (v + i) * 4; let x = p0 * hx, y = p1 * hy, z = p2 * hz;
-        if (hull) { const h = ((p0 > 0 ? 1 : 0) + (p1 > 0 ? 2 : 0) + (p2 > 0 ? 4 : 0)) * 3; x = hull[h]; y = hull[h + 1]; z = hull[h + 2]; }
-        pos[o] = bx + x * a0 + y * a3 + z * a6 - mx; pos[o + 1] = by + x * a1 + y * a4 + z * a7 - my; pos[o + 2] = bz + x * a2 + y * a5 + z * a8 - mz;
-        nrm[q] = nx; nrm[q + 1] = ny; nrm[q + 2] = nz; nrm[q + 3] = dye ? kind + farEnd(axis, p1, p2) : kind;
-        if (dye) { paint[o] = dye.tint; paint[o + 1] = b.was ? windowAt(b, side, (side ? p2 : p0) > 0, many) : (side ? p2 : p0) > 0 ? many : 0; paint[o + 2] = own; if (dye.board) [paint[o + 1], paint[o + 2]] = onBoard(FACES[f].n, FACES[f].c[i], hx, hy, hz, own); }
+        const c = first + i, h = OFFSETS[c], o = (v + i) * 3, q = (v + i) * 4;
+        pos[o] = points[h]; pos[o + 1] = points[h + 1]; pos[o + 2] = points[h + 2];
+        nrm[q] = nx; nrm[q + 1] = ny; nrm[q + 2] = nz; nrm[q + 3] = dye ? kind + HIGH[c] : kind;
+        if (dye) {
+          paint[o] = dye.tint; paint[o + 1] = ACROSS[c] ? high : low; paint[o + 2] = own;
+          if (dye.board) [paint[o + 1], paint[o + 2]] = onBoard(FACES[f].n, FACES[f].c[i], hx, hy, hz, own);
+        }
       }
       idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
     }
