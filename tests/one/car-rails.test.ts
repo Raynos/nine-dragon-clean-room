@@ -1,6 +1,6 @@
 // The railing round the roof of mission 1's cable car: whoever dodges, runs, walks or is thrown against it stays up there, on a car that goes and on one that hangs still. He can leap over it; and while a leaf
 // is folded he goes out there and nowhere else.
-import { Group, PerspectiveCamera, Scene } from 'three/webgpu';
+import { Group, type Mesh, PerspectiveCamera, Scene } from 'three/webgpu';
 import { beforeAll, expect, it, vi } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { Fight } from '../../src/combat/fight';
@@ -21,12 +21,75 @@ const { roof, hx, hz } = CABLE_CAR; let look: CableLook; beforeAll(() => { look 
 async function up(speed: number, more: readonly object[] = []) {
   let pace = speed; const place = await yard([floor(-250, 900), ...more as ReturnType<typeof floor>[]]), rides = new Rides(place.phys, [{ ...cableLine('roof', [{ x: 0, y: 0, z: -4000 }, { x: 0, y: 0, z: 4000 }], [{ id: 'a', at: { x: 0, y: 0, z: 0 } }, { id: 'b', at: { x: 0, y: 0, z: 3990 } }]), car: openingCar(), sway: undefined, speed: () => pace }]);
   const car = rides.get('roof'), deck = new Deck(car, 0, roof), hero = new Climber(place, { x: 0, y: roof + .05, z: 0 }, 0), rails = new Rails(place.phys, look), pose = () => car.cars[0]!.pose, at = () => toCar(pose(), hero.pos); hero.umbrella = false; let all: DeckFight;
-  const fight: Fight = new Fight({ level: 4, seed: 3, hero, place, nav: deck, aboard: () => all.aboard, moved: () => { rides.tick(hero); const out = rails.tick(pose(), at()); if (out) hero.carry({ x: hero.pos.x + out.x, y: hero.pos.y, z: hero.pos.z + out.z }, 0); all.moved(); } }), ring = new Ring(fight), { hand } = ring; all = new DeckFight(fight, deck); ring.look.yaw = Math.PI; ring.run(.3); if (speed) car.send('b');
+  const fight: Fight = new Fight({ level: 4, seed: 3, hero, place, nav: deck, aboard: () => all.aboard, moved: () => { rides.tick(hero); const out = rails.tick(pose(), at()); if (out) hero.carry({ x: hero.pos.x + out.x, y: hero.pos.y, z: hero.pos.z + out.z }, 0); all.moved(); rails.contacts(all); } }), ring = new Ring(fight), { hand } = ring; all = new DeckFight(fight, deck); ring.look.yaw = Math.PI; ring.run(.3); if (speed) car.send('b');
   const tick = (): void => { fight.fighter.hp = fight.fighter.maxHp; ring.tick(); };
   const put = (x: number, z: number): void => { const p = pose(); Object.assign(hand.move, { x: 0, y: 0 }); hero.teleport({ x: p.x + x, y: p.y + roof + .04, z: p.z + z }, 0); for (let i = 0; i < 40; i++) tick(); };
   /** the car brakes until it stands; and on it goes */ const rests = (): void => { pace = 0; for (let i = 0; i < 300 && car.v > .001; i++) tick(); }, goes = (): void => { pace = speed; };
-  return { ring, fight, hero, hand, rails, car, at, tick, put, rests, goes };
+  return { ring, fight, hero, hand, rails, car, deck, at, tick, put, rests, goes };
 }
+it.each([0, 2.5])('rings once under a blow on a roof moving at %f m/s, keeps the posts fixed and settles exactly', async speed => {
+  const c = await up(speed);
+  c.put(hx - 1.1, -3.4);
+  const p = (c.rails.group.children[0] as Mesh).geometry.getAttribute('position');
+  const rest = p.array.slice();
+  for (let i = 0; i < 48; i++) { c.hero.drive(7, 0); c.tick(); }
+  const events = c.ring.of('rail_hit');
+  expect(events).toHaveLength(1);
+  const hit = events[0];
+  expect(hit.foe).toBeUndefined();
+  expect(hit.speed).toBeGreaterThan(5);
+  expect(hit.speed).toBeLessThan(8);
+  expect(hit.at.x).toBeCloseTo(hx - RAIL.in, 3);
+  expect(hit.at.y).toBeCloseTo(roof + RAIL.high, 3);
+  expect(hit.chain).toBe(false);
+  c.rails.draw(.027);
+  let bent = 0, base = 0, other = 0;
+  for (let i = 0; i < p.count; i++) {
+    const d = p.getX(i) - rest[i * 3]!;
+    if (p.getY(i) < .02) base = Math.max(base, Math.abs(d));
+    if (rest[i * 3]! < 0) other = Math.max(other, Math.abs(d));
+    if (Math.abs(p.getZ(i) + 3.4) < .1) bent = Math.max(bent, d);
+  }
+  expect(bent).toBeGreaterThan(.008);
+  expect(bent).toBeLessThan(.06);
+  expect(base).toBe(0);
+  expect(other).toBe(0);
+  for (let i = 0; i < 65; i++) c.rails.draw(1 / 60);
+  expect(p.array).toEqual(rest);
+});
+it('takes one combined blow on a mitred corner, and no blow across the open gangway', async () => {
+  const c = await up(2.5);
+  c.put(1.45, 6.35);
+  for (let i = 0; i < 18; i++) { c.hero.drive(4, 4); c.tick(); }
+  const hits = c.ring.of('rail_hit');
+  expect(hits).toHaveLength(1);
+  expect(hits[0].dx).toBeCloseTo(Math.SQRT1_2, 3);
+  expect(hits[0].dz).toBeCloseTo(Math.SQRT1_2, 3);
+  c.rails.open[0] = true;
+  for (let i = 0; i < 30; i++) c.rails.draw(1 / 60);
+  c.put(1.45, 2.5);
+  c.hand.move.x = -1;
+  c.hand.press('sprint');
+  for (let i = 0; i < 24; i++) c.tick();
+  expect(c.at().x).toBeGreaterThan(hx);
+  expect(c.ring.of('rail_hit')).toHaveLength(1);
+});
+it('the guard who runs into the end chain strikes its sagging centre, clear of the player', async () => {
+  const c = await up(2.5);
+  c.put(0, 0);
+  const f = c.fight.spawn('cleaver_boy', 4, c.deck.point(0, 6.8), { nav: c.deck });
+  f.wake(); f.hold(2); f.grounded = true;
+  c.tick();
+  f.vel.z = 7;
+  for (let i = 0; i < 15; i++) c.tick();
+  const hits = c.ring.of('rail_hit');
+  expect(hits).toHaveLength(1);
+  expect(hits[0].foe).toBe(f);
+  expect(hits[0].chain).toBe(true);
+  expect(hits[0].at.y).toBeLessThan(roof + 1);
+  expect(hits[0].at.y).toBeGreaterThan(roof + .72);
+  expect(hits[0].speed).toBeGreaterThan(1.6);
+});
 const EDGE: [number, number][] = [...[-6.2, -3, 0, 1.4, 2.6, 3.6, 6.4].flatMap((z): [number, number][] => [[hx - .7, z], [.7 - hx, z]]), ...[-1.6, 0, 1.6].flatMap((x): [number, number][] => [[x, hz - .7], [x, .7 - hz]])];
 it.each([['going', 2.5], ['hanging still', 0]])('holds him there on a car that is %s, whichever way he goes', async (_, speed) => {
   const c = await up(speed), off: string[] = [];

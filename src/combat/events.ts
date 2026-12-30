@@ -4,6 +4,7 @@ import type { Vec } from '../core/hook';
 import type { WayId } from '../core/sheet';
 import type { Foe } from '../foes/foe';
 import type { Attack } from '../foes/data';
+import type { Deck } from '../move/deck';
 import type { Reaction } from './hurt';
 import type { Move, RangedId, WeaponId } from './data';
 
@@ -111,4 +112,7 @@ export type FightEvent =
   | { type: 'deck_impact'; at: Vec; foe: Foe; speed: number; wet: number }
   /** An individual sole taking weight on the steel. Speed along the panel in m/s. */
   | { type: 'deck_step'; at: Vec; foe: Foe; speed: number; wet: number; side: 'L' | 'R' }
+  /** Normal speed against a pipe or an end chain. A caught line also
+   *  transfers load into the pipe, with its own catch sound. */
+  | { type: 'rail_hit'; at: Vec; deck: Deck; foe?: Foe; speed: number; dx: number; dz: number; chain: boolean; caught: boolean; wet: number }
   | { type: 'drop_strike'; at: Vec; height: number; hits: number };

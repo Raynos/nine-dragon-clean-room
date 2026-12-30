@@ -194,7 +194,7 @@ export class Line {
   }
   private moves(): void {
     const { city, drift, rides } = this, r = rides.get('roof'); if (r.at !== null) { this.speed = 0; r.dwell({ least: M.railDwell }); }
-    city.cam.ease(rides.tick(city.hero)); const out = this.rails.tick(this.pose, toCar(this.pose, city.hero.pos)); if (out && !city.hero.dead) { const p = city.hero.pos; city.hero.carry({ x: p.x + out.x, y: p.y, z: p.z + out.z }, 0); } this.fight.moved(); this.way.tick(); drift.speed = r.v; const { hero } = city;
+    city.cam.ease(rides.tick(city.hero)); const out = this.rails.tick(this.pose, toCar(this.pose, city.hero.pos)); if (out && !city.hero.dead) { const p = city.hero.pos; city.hero.carry({ x: p.x + out.x, y: p.y, z: p.z + out.z }, 0); } this.fight.moved(); this.rails.contacts(this.fight); this.way.tick(); drift.speed = r.v; const { hero } = city;
     // Keep the old surface through the jump. It changes when the other
     // carriage takes his weight, before this tick's blows and footfalls.
     if (this.fight.aboard) this.underfoot(this.deck);
