@@ -31,6 +31,7 @@ test('the towers over West Market and Porters\' Row, and the houses behind the s
 
 /** how often in that file, and why. Walls, roofs and floors have no place here */
 const LISTED: Readonly<Record<string, readonly [n: number, why: string]>> = {
+  'pages/city/dome.ts': [1, 'the sky supplies the far end of the haze and already includes atmospheric scattering'],
   'src/districts/boat-yards/fire.ts': [2, 'fire and its sparks'],
   'src/districts/casting-floor/flow.ts': [1, 'molten iron'],
   'src/districts/cloud-gardens/kitchen.ts': [1, 'the black round a room, with the city not drawn'],
