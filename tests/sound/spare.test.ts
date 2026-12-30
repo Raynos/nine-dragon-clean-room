@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LETS_GO, OneSound } from '../../src/one/sound';
 import { clip, LOW, SPARE } from '../../src/sound/loops';
+import { loopClips } from '../../src/sound/book';
 import { KEPT, Voices } from '../../src/talk/voice';
 
 class Unpacked {
@@ -27,6 +28,26 @@ it('is unpacked for one ear and at a lower rate on a phone, a quarter of what it
   expect([large.numberOfChannels, large.sampleRate]).toEqual([2, 48_000]); expect([small.numberOfChannels, small.sampleRate, small.duration ?? small.length / small.sampleRate]).toEqual([1, LOW, 1]); expect(size(small) * 4).toBe(size(large));
   expect(small.getChannelData(0)[7]).toBeCloseTo(.3);
 });
+it('retains separate ears only for the wide location beds at the phone rate and releases them', async () => {
+  SPARE.phone = true;
+  const { ctx } = desk();
+  for (const name of ['one-market', 'street-night', 'street-day', 'one-rain', 'one-roof']) {
+    const { clips } = await loopClips(ctx, name);
+    const clip = [...clips.values()][0]!;
+    expect(clip.sampleRate).toBe(LOW);
+    if (name === 'one-roof') expect(clip.numberOfChannels).toBe(1);
+    else {
+      expect(clip.numberOfChannels, name).toBe(2);
+      expect(clip.getChannelData(0)[0]).toBeCloseTo(.5);
+      expect(clip.getChannelData(1)[0]).toBeCloseTo(.1);
+    }
+  }
+  await settled();
+  const before = asked.length;
+  await loopClips(ctx, 'one-market');
+  expect(asked.length).toBe(before + 1);
+});
+
 it('is kept for the next one who asks, only not a loop on a phone', async () => {
   const { ctx } = desk(); await clip(ctx, 'c.m4a', true); await clip(ctx, 'c.m4a', true); expect(asked).toEqual(['c.m4a']);
   SPARE.phone = true; asked = []; await Promise.all([clip(ctx, 'd.m4a', true), clip(ctx, 'd.m4a', true)]); expect(asked).toEqual(['d.m4a']); await settled(); await clip(ctx, 'd.m4a', true); expect(asked).toEqual(['d.m4a', 'd.m4a']);

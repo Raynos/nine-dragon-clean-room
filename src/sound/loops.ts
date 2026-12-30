@@ -70,26 +70,28 @@ export class Loops {
   }
 }
 
-/** A phone has no memory to spare: all the loops there are, as a computer unpacks them (48 kHz, both ears), are 184 MB, and all the effects 54. There a clip is
- *  unpacked at LOW Hz and for one ear, a quarter of that, and a loop is held only by whoever plays it. The page says so once, before the first sound */
+/** Phones decode at LOW Hz and hold a loop only while it plays.
+ * A source the engine places in space needs one channel. A street
+ * recording carries the positions of many sources between its ears. */
 export const SPARE = { phone: false };
 export const /** Hz: what sounds up to 12 kHz stays */ LOW = 24_000;
-/** (whoever keeps his clips himself, such as the spoken lines, unpacks them here too) */ export async function unpacks(ctx: BaseAudioContext, bytes: ArrayBuffer): Promise<AudioBuffer> {
+/** (whoever keeps his clips himself, such as the spoken lines, unpacks them here too) */ export async function unpacks(ctx: BaseAudioContext, bytes: ArrayBuffer, stereo = false): Promise<AudioBuffer> {
   if (!SPARE.phone || typeof OfflineAudioContext === 'undefined') return ctx.decodeAudioData(bytes);
   // (what a context unpacks comes at its own rate; one for a recording can have any, and is gone right after)
-  const both = await new OfflineAudioContext(1, 1, LOW).decodeAudioData(bytes), n = both.numberOfChannels; if (n < 2) return both;
+  const both = await new OfflineAudioContext(1, 1, LOW).decodeAudioData(bytes), n = both.numberOfChannels; if (n < 2 || (stereo && n === 2)) return both;
   const one = new AudioBuffer({ length: both.length, numberOfChannels: 1, sampleRate: both.sampleRate }), to = one.getChannelData(0);
   for (let c = 0; c < n; c++) { const from = both.getChannelData(c); for (let i = 0; i < to.length; i++) to[i]! += from[i]! / n; } return one;
 }
 
 const decoded = new Map<string, Promise<AudioBuffer>>();
 /** a clip, fetched and decoded once. `long`: a loop, tens of seconds. On a phone it isn't kept here for the next one who asks */
-export function clip(ctx: BaseAudioContext, url: string, long = false): Promise<AudioBuffer> {
-  let it = decoded.get(url);
+export function clip(ctx: BaseAudioContext, url: string, long: boolean | 'field' = false): Promise<AudioBuffer> {
+  const field = long === 'field', key = SPARE.phone && field ? 'stereo ' + url : url;
+  let it = decoded.get(key);
   if (!it) {
-    it = fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.arrayBuffer(); }).then((b) => unpacks(ctx, b));
-    const goes = (): unknown => decoded.delete(url); it.then(long && SPARE.phone ? goes : () => undefined, goes);
-    decoded.set(url, it);
+    it = fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.arrayBuffer(); }).then((b) => unpacks(ctx, b, field));
+    const goes = (): unknown => decoded.delete(key); it.then(long && SPARE.phone ? goes : () => undefined, goes);
+    decoded.set(key, it);
   }
   return it;
 }
