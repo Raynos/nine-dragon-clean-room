@@ -23,6 +23,7 @@ import { hatchLight } from '../../rides/hatch-light';
 import { as, Frame } from '../../zone/stories/as';
 import { Rails } from './rails';
 import { shot } from '../standing';
+import { films } from '../../game/talk-view';
 
 const { roof } = CABLE_CAR;
 /** the middle of his line, and the floor of the car: level with the last step of the lookout */
@@ -123,10 +124,15 @@ export class Line {
       },
       lens: () => {
         const { eye, pitchTo, fov, roll } = path.at(t);
+        // Ho is already under the lamp when the camera reaches him.
+        // Settle the light as the eye clears the end of the carriage.
+        const light = Math.max(0, Math.min(1, (7.76 - eye.z) / 2.05));
+        if (light) films({ eye, faces: [{ x: 0, y: 1.5, z: 1.9 }], up: .06, much: .68 * light }, this.car);
         return this.shows({ ...shot(eye, { x: 0, y: pitchTo, z: 1.9 }, fov, this.city.camera.aspect), roll, hero: false });
       },
       stop: () => {
         close();
+        films(null);
         dock.doors = [];
         this.crossing = false;
         this.openDoor = 0;

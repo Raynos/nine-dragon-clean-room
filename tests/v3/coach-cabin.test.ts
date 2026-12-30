@@ -11,6 +11,14 @@ vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ tick() {}, d
 vi.mock('../../src/one/standing', async (load) => ({ ...(await load<object>()), headed: async () => {} }));
 vi.mock('../../src/yard/parts', () => ({ partsOf: async () => undefined }));
 
+it('registers the inspector and guards for moving sole contacts in their own carriage', async () => {
+  const on = vi.fn(), game = { scene: new Scene(), extras: new Set(), hero: { pos: { x: 0, y: 0, z: 3.4 } }, light: { edge: { on } } };
+  const car = await Cabin.of(game as unknown as Game);
+  try {
+    for (const s of car.all) expect(on).toHaveBeenCalledWith(s.body.group);
+  } finally { car.stop(); }
+});
+
 it('indicates the bucket with his gaze and hands, looks back to the courier and reacts to the warning', async () => {
   const scene = new Scene(), pos = { x: 0, y: .03, z: 3.4 }, game = { scene, extras: new Set(), hero: { pos }, line: 'evening' };
   const room = await Cabin.of(game as unknown as Game);

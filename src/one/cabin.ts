@@ -34,6 +34,9 @@ export class Cabin implements Extra {
   private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, parts: readonly (Parts | undefined)[]) {
     const { scene } = game, him = () => game.hero.pos, [ho] = PLACES.ho, [boss] = PLACES.sergeant;
     this.ho = new Standing(scene, HO, ho, { bucket: true, parts: parts[0] }); this.all = [this.ho, new Standing(scene, SERGEANT, boss, { parts: parts[1] }), ...PLACES.doors.map((d, i) => new Standing(scene, DOORS[i], d, { holds: true, parts: parts[2 + i] }))]; for (const s of this.all) s.looks = him;
+    // These four are separate actors. The passenger batch only shades
+    // its own shoes. Contact shadows follow bones in the moving car.
+    for (const person of this.all) game.light?.edge?.on(person.body.group);
     for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
     const young = this.ho, chief = this.all[1];
     young.looks = () => !this.open && game.line === 'other' && chief.spoken > .06 && chief.spoken < .54 ? chief.pos : him();
