@@ -188,14 +188,14 @@ function hung({ sim, cloth, sheets }: wear.Wardrobe, pleats: number, lined: bool
 const unit = (v: number[]): number[] => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
 
 /** the same points with fewer triangles: where colours, folds and materials meet, the edge between them is kept longest */
-function thin(idx: Uint32Array, pos: Float32Array, parts: readonly (readonly [ArrayLike<number>, size: number, weight: number])[], most: number): Uint32Array {
+function thin(idx: Uint32Array, pos: Float32Array, parts: readonly (readonly [ArrayLike<number>, size: number, weight: number])[], most: number, fixed: Uint8Array | null = null): Uint32Array {
   if (idx.length / 3 <= most) return idx;
   const n = pos.length / 3, wide = parts.reduce((a, [, size]) => a + size, 0), all = new Float32Array(n * wide);
   let at = 0;
   for (const [a, size] of parts) { for (let i = 0; i < n; i++) for (let k = 0; k < size; k++) all[i * wide + at + k] = a[i * size + k]; at += size; }
   // (it stops a few triangles short or over: ask again for a little less)
   for (let want = most; ; want = Math.floor(want * 0.94)) {
-    const [out] = fewer.simplifyWithAttributes(idx, pos, 3, all, wide, parts.flatMap(([, size, weight]) => Array<number>(size).fill(weight)), null, want * 3, 1, ['Prune']);
+    const [out] = fewer.simplifyWithAttributes(idx, pos, 3, all, wide, parts.flatMap(([, size, weight]) => Array<number>(size).fill(weight)), fixed, want * 3, 1, ['Prune']);
     if (out.length / 3 <= most || want < most / 2) return out;
   }
 }
@@ -206,7 +206,17 @@ export async function make(o: Wanted): Promise<Cast> {
   const from = performance.now(), m = tailor(o, { street: true }), rig = buildRig(p, o.outfit.boots.sole, false);
   const body = whole(rig, o, Object.assign(new Geo(), m.head.geo)), { figure } = m, mats = body.mat.map((v) => v * 0.1);
   const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
-  body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); /* (single locks go whole: thinned out they are torn, and the mass under them is all that is seen from there) */ const locks = isCut(o.outfit.hair.cut), stays = (v: number): boolean => body.uv1[v * 2] !== INNER && !(locks && body.mat[v] === MAT.hair && body.uv1[v * 2] >= 64);
+  // The near mesh includes all the locks, cuffs and seams. On a heavy
+  // coat that used to cost three quarters of an iris at close range.
+  // Pin the aperture and the skin around the openings before reducing.
+  const fixed = new Uint8Array(body.mat.length);
+  for (let v = body.head[0]; v < body.head[1]; ++v) {
+    const mat = body.mat[v], u = body.uv1[2 * v], h = body.uv1[2 * v + 1];
+    if (mat === MAT.eye && body.nrm[v * 3 + 2] > .49) fixed[v] = 1;
+    if (mat === MAT.face && h > .28 && h < .56 && Math.abs(u - .5) < .22) fixed[v] = 1;
+  }
+  body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near, fixed);
+  /* (single locks go whole: thinned out they are torn, and the mass under them is all that is seen from there) */ const locks = isCut(o.outfit.hair.cut), stays = (v: number): boolean => body.uv1[v * 2] !== INNER && !(locks && body.mat[v] === MAT.hair && body.uv1[v * 2] >= 64);
   // (what one sees of an eye is never thinned: its iris goes first, and what is left is a pale smear between the lids)
   const seen = (v: number): boolean => body.mat[v] === MAT.eye && body.nrm[v * 3 + 2] > 0.6, part = (from: Uint32Array, eye: boolean): Uint32Array => from.filter((_, i) => { const t = i - (i % 3), sees = seen(from[t]) && seen(from[t + 1]) && seen(from[t + 2]); return stays(from[t]) && sees === eye; });
   const eyes = part(all, true), rest = part(all, false), coarse = (from: Uint32Array, most: number): Uint32Array => thin(from, body.pos, how, most - eyes.length / 3), join = (from: Uint32Array): Uint32Array => { const to = new Uint32Array(from.length + eyes.length); to.set(from); to.set(eyes, from.length); return to; };

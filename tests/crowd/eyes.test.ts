@@ -20,6 +20,26 @@ it('keeps upper lashes on the turning lids and a moving brow even on a single-dr
   expect(b.idx.length / 3).toBeLessThanOrEqual(MOST.near);
 });
 
+it('keeps the same visible iris and pupil at talking distance as it does when further away', async () => {
+  for (const resident of cityRoster().slice(0, 12)) {
+    const { body: b, key } = await make({ ...resident, figure: undefined });
+    const visible = (idx: Uint32Array): Set<string> => {
+      // The pole is shared by ten coincident vertices. The simplifier
+      // may discard the zero-area triangles there.
+      const eyes = new Set<string>();
+      for (const i of idx) if (b.mat[i] === MAT.eye && Math.hypot(b.uv1[i * 2], b.uv1[i * 2 + 1]) < .52)
+        eyes.add([0, 1, 2].map(k => Math.round(b.pos[i * 3 + k] * 1e6)).join());
+      return eyes;
+    };
+    const near = visible(b.idx), far = visible(b.far), small = visible(b.small);
+    expect(far.size).toBeGreaterThan(80);
+    expect(far).toEqual(small);
+    expect(near.size, key).toBe(far.size);
+    expect(near).toEqual(far);
+    expect(b.idx.length / 3).toBeLessThanOrEqual(MOST.near);
+  }
+});
+
 it('starts locks of hair in narrow tufts around the forehead', () => {
   const cast = cityRoster();
   for (const resident of [wanted(0), wanted(2), wanted(8), ...cast.filter(o => ['porter 0', 'granny 2', 'porter 8'].includes(o.key))]) {
