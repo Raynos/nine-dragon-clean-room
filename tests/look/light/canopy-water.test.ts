@@ -5,6 +5,7 @@ import { HIM } from '../../../src/hero/him';
 import { idleState } from '../../../src/hero/state';
 import { CanopyRim } from '../../../src/look/light/canopy-rim';
 import { movingShelter } from '../../../src/look/light/moving-shelter';
+import { Runoff } from '../../../src/look/light/runoff';
 
 function rider(tier: 'hero' | 'heroPhone') {
   const scene = new Scene(), body = create(HIM.params, HIM.seed, tier), st = idleState();
@@ -47,4 +48,47 @@ it.each(['heroPhone', 'hero'] as const)('each of the ten channels on %s meets a 
   for (let i = 0; i < 20; i++) step();
   expect(shield.covers(shadow)).toBe(false);
   expect(rim.radius).toBe(0);
+});
+
+it.each([20, 30, 60])('drains at the ribs, retains water and flings it off on reopening at %i Hz', rate => {
+  const { rim, st, step } = rider('heroPhone'), rain = new Runoff();
+  const flow = new Vector3(2.3, 0, .81);
+  let impacts = 0, raised = 0, fresh = 0;
+  const hit = (at: Vector3) => {
+    impacts++;
+    expect(at.distanceTo(rim.centre)).toBeLessThan(1);
+    expect(rain.drops.some(d => d.age === 0 && d.pos.equals(at))).toBe(true);
+  };
+  const run = (seconds: number, wet: number) => {
+    for (let j = 0; j < Math.round(seconds * rate); j++) {
+      step(1/rate);
+      rain.advance(1/rate, rim, wet, flow, hit);
+      expect(rain.count).toBeLessThan(rain.drops.length);
+      for (const d of rain.drops) if (d.age === 0 && d.tip >= 0) {
+        expect(d.pos.distanceTo(rim.tips[d.tip])).toBeLessThan(.002);
+        if (wet) { fresh++; expect(d.vel.x).toBeGreaterThan(4); }
+      }
+    }
+  };
+  run(.6, 0);
+  expect(rain.count).toBe(0);
+  run(2, 1.35);
+  expect(impacts).toBeGreaterThan(3);
+  expect(impacts).toBeLessThan(14);
+  expect(fresh).toBeGreaterThan(25);
+  expect(rain.count).toBeGreaterThan(10);
+  const heard = impacts;
+  st.mode = 'dive'; st.vel.y = -23;
+  run(.45, 0);
+  expect(rain.stored).toBeGreaterThan(0);
+  st.mode = 'glide'; st.vel.y = 3;
+  for (let i = 0; i < rate * .45; i++) {
+    run(1/rate, 0);
+    raised = Math.max(raised, rain.drops.filter(d => d.age === 0 && d.tip >= 0).length);
+  }
+  expect(raised).toBeGreaterThan(9);
+  expect(impacts).toBe(heard);
+  run(4, 0);
+  expect(rain.stored).toBeLessThan(.04);
+  expect(rain.count).toBe(0);
 });
