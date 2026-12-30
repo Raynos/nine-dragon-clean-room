@@ -1,0 +1,42 @@
+import { expect, it } from 'vitest';
+import { MAT } from '../../src/hero/geo';
+import { umbrellaGeo } from '../../src/hero/props';
+import { UmbrellaFrame } from '../../src/hero/umbrella';
+
+for (const phone of [true, false]) {
+  it('puts the water-repellent fabric outside and the lining inside', () => {
+    const g = umbrellaGeo(1, phone);
+    expect(g.nrm[1]).toBeGreaterThan(.5);
+    const ends = g.mat.map((m, i) => m === MAT.metal && Math.hypot(g.pos[i * 3], g.pos[i * 3 + 2]) > .881);
+    expect(ends.filter(Boolean).length).toBeGreaterThanOrEqual(30);
+    expect(g.tris).toBeLessThan(phone ? 1490 : 4100);
+  });
+
+  it('opens on the moving runner without stretching the shaft or the cloth along a rib', () => {
+    const frame = new UmbrellaFrame(1, phone), g = frame.geometry;
+    const at = g.getAttribute('position');
+    const fixed = at.array.slice(frame.layout.fixed * 3);
+    const tip = frame.layout.tip;
+    const span = () => Math.hypot(at.getX(tip), at.getY(tip) - .84, at.getZ(tip));
+    const before = span(), runner = frame.layout.runner;
+    const rail = at.getY(runner);
+    const still = { x: 0, y: 0, z: 0 };
+    frame.update(.021, .062, still, 0);
+    expect(Math.hypot(at.getX(tip), at.getZ(tip))).toBeLessThan(.23);
+    expect(at.getY(runner)).toBeLessThan(rail - .29);
+    expect(span()).toBeCloseTo(before, 3);
+    for (let i = 1; i <= 32; i++) {
+      frame.update(.016, i / 32, still, 0);
+      expect(span()).toBeCloseTo(before, 3);
+    }
+    expect(at.getY(runner)).toBeCloseTo(rail, 4);
+    expect(at.array.slice(frame.layout.fixed * 3)).toEqual(fixed);
+    expect(Math.hypot(at.getX(tip), at.getZ(tip))).toBeCloseTo(.88, 2);
+    const y = at.getY(tip);
+    for (let i = 0; i < 16; i++) frame.update(.016, 1, { x: 5, y: 3.5, z: 3 }, 1.25);
+    expect(Math.abs(at.getY(tip) - y)).toBeGreaterThan(.004);
+    expect(Math.abs(at.getY(tip) - y)).toBeLessThan(.075);
+    expect(g.getAttribute('normal').array.every(Number.isFinite)).toBe(true);
+    expect(at.array.slice(frame.layout.fixed * 3)).toEqual(fixed);
+  });
+}

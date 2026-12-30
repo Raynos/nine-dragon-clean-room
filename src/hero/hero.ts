@@ -1,6 +1,6 @@
 // Puts a person together: skeleton, body, clothes, materials, cloth and the
 // animator, behind create() and update().
-import { ROOM, onceDrawn, seenFromAbove, seldomMoved } from './sight';
+import { ROOM, onceDrawn, seldomMoved } from './sight';
 import { hairUnder } from './cuts';
 import * as THREE from 'three/webgpu';
 import { atOnce } from '../core/breath';
@@ -18,7 +18,7 @@ import { movesOf } from '../faces/own';
 import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
 import { Animator } from './anim/animator';
 import { idleState, type GroundProbe, type HeroState } from './state';
-import { umbrellaGeo } from './props';
+import { UmbrellaFrame } from './umbrella';
 import { buildHead, MORPHS, type HeadMarks, type HeadWorn } from './head';
 import { faceTexture } from './facetex';
 import { gangWork } from './gang';
@@ -58,7 +58,7 @@ export class Hero {
   clothRows: number[] = [];
   private laid = false;
   sword: THREE.Mesh | null = null;
-  umbrella: THREE.Mesh | null = null;
+  umbrella: (THREE.Mesh & { frame: UmbrellaFrame }) | null = null;
   /** The head mesh; its morphTargetInfluences are the face (MORPHS order). */
   head: THREE.SkinnedMesh | null = null;
   readonly anim: Animator;
@@ -179,7 +179,12 @@ export class Hero {
     this.bones[0].position.copy(S.hipsPos); this.ball.center.copy(S.hipsPos);
     if (this.head?.morphTargetInfluences) { const w = this.anim.face.weights, inf = this.head.morphTargetInfluences; for (let i = 0; i < w.length; i++) inf[i] = w[i]; }
     if (this.armedShown !== this.anim.swordInHand) { this.armedShown = this.anim.swordInHand; this.setWeapon(this.armedShown ? 'drawn' : 'sheathed'); }
-    if (this.umbrella) { const u = this.anim.umbrella; /* (seen from above it folds to a third of its width, or it hides the city he looks down on) */ const w = u * (1 - 0.66 * seenFromAbove(this.st.pos)); this.umbrella.visible = u > 0.02; this.umbrella.scale.set(w, 0.4 + 0.6 * u, w); }
+    if (this.umbrella) {
+      const u = this.anim.umbrella, m = this.umbrella;
+      if (u > .02) m.frame.update(dt, u, st.vel, st.facing);
+      else if (m.visible) m.frame.stow();
+      m.visible = u > .02;
+    }
     for (const u of this.uniforms) u.glow.value = st.edgeGlow ?? 0;
     if (st.wind) this.wind.set(st.wind.x, st.wind.y, st.wind.z); else this.wind.set(0, 0, 0);
     if (!this.caps.length && this.sim.patches.length) {
@@ -382,7 +387,8 @@ export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: 
     sm.name = 'sword'; sm.userData.own = mats.uniforms; sm.castShadow = true;
     hero.sword = sm; hero.triangles += sg.tris; hero.meshes.push(sm);
     hero.setWeapon('sheathed');
-    const um = new THREE.Mesh(umbrellaGeo(body.s, tier === 'heroPhone').toGeometry(), mats.material);
+    const frame = new UmbrellaFrame(body.s, tier === 'heroPhone');
+    const um = Object.assign(new THREE.Mesh(frame.geometry, mats.material), { frame });
     um.name = 'umbrella'; um.userData.own = mats.uniforms; um.castShadow = true; um.visible = false;
     hero.umbrella = um; hero.sockets.gripR.add(um); hero.meshes.push(um);
   }
