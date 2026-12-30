@@ -200,6 +200,7 @@ export class Animator {
   slope = 0;
   /** True while the sword belongs in the hand; 0..1 how far the umbrella is open. */
   swordInHand = false; umbrella = 0;
+  private reaching = 0;
   /** The face: morph weights and the jaw, eye and lid angles. */
   readonly face: Face;
   private readonly travellingFace: FacePose = {};
@@ -336,8 +337,8 @@ export class Animator {
     this.sinceLand = st.grounded ? this.sinceLand + dt : 0;
     const air = !stiff && !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
     this.wAir = damp(this.wAir, air ? 1 : 0, air ? 14 : 22, dt);
-    this.wGlide = damp(this.wGlide, m === 'glide' ? 1 : 0, 9, dt);
-    this.wDive = damp(this.wDive, m === 'dive' ? 1 : 0, 7, dt);
+    this.wGlide = damp(this.wGlide, m === 'glide' ? 1 : 0, m === 'glide' ? 17 : 9, dt);
+    this.wDive = damp(this.wDive, m === 'dive' ? 1 : 0, m === 'glide' ? 20 : 7, dt);
     this.wZip = damp(this.wZip, m === 'zip' ? 1 : 0, 16, dt);
     this.wDodge = damp(this.wDodge, m === 'dodge' ? 1 : 0, 22, dt);
     this.wClimb = damp(this.wClimb, m === 'climb' ? 1 : 0, 10, dt);
@@ -349,7 +350,11 @@ export class Animator {
     // (when it is told no more that it is down, the fall's clock runs on: it finishes getting up, it does not lie down again)
     if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; this.downGets = st.down?.gets ?? 0; this.downKnee = !!st.down?.knee || st.down?.way === 'knee'; this.downWay = st.down?.way ?? 'back'; this.downTurn = st.down?.turn ?? 0; this.downLies = st.down?.lies ?? 0; this.downCrumples = !!st.down?.crumples; } else this.downT += dt;
     this.stunT = m === 'stun' ? this.stunT + dt : 0;
-    this.umbrella = damp(this.umbrella, m === 'glide' ? 1 : 0, m === 'glide' ? 14 : 20, dt);
+    // Clear the brim with the folded shaft before releasing the runner.
+    // On landing keep the folding ribs with his palm until it drops.
+    this.reaching = m === 'glide' ? this.reaching + dt : 0;
+    const drawn = this.reaching >= .094 ? .025 + .975 * ss(.154, .318, this.reaching) : 0;
+    this.umbrella = m === 'glide' ? Math.max(this.umbrella, drawn) : damp(this.umbrella, 0, 15, dt);
     if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
     this.flip = Math.max(0, this.flip - dt * 2.6);
     // landing: the legs take the fall on a spring
@@ -633,7 +638,7 @@ export class Animator {
       this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
       p.handR.lerp(this.tmp.handR, this.wCarry);
     }
-    if (m === 'glide') this.swordInHand = false;
+    if (m === 'glide' || this.umbrella > .02) this.swordInHand = false;
     // (how he stands lies under a blow the whole time, so that the blow comes back to it and not to how anybody stands)
     // (nor does a reel end upright: he comes out of it into his stance, which begins under the last of it. Between the two he stood up straight for a moment and drew a foot off the floor)
     const rests = st.stance && m === 'move' && (!act || (act.name === 'stagger' && act.t > REEL_ENDS)) ? BLOWS[st.stance as BlowName] ?? MORE[st.stance] ?? null : null;
