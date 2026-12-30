@@ -25,7 +25,11 @@ it('supports each crown on the floor below and keeps the radio masts attached', 
   for (const p of roofs) {
     const seat = pieces.find(b => b.x === p.x && b.z === p.z && b.base + b.high === p.base);
     expect(seat).toBeDefined();
-    expect(p.wide).toBeLessThanOrEqual(seat!.wide);
-    expect(p.deep).toBeLessThanOrEqual(seat!.deep);
+    // The hip runs across the block. Test all corners in the supporting
+    // floor's local axes, including where a mast stands on a turned roof.
+    const angle = p.turn - seat!.turn;
+    const c = Math.abs(Math.cos(angle)), s = Math.abs(Math.sin(angle));
+    expect(c * p.wide + s * p.deep).toBeLessThanOrEqual(seat!.wide + 1e-8);
+    expect(c * p.deep + s * p.wide).toBeLessThanOrEqual(seat!.deep + 1e-8);
   }
 });
