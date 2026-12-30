@@ -6,7 +6,7 @@
 // every picture up to CLOSE from the lens, every second one beyond.
 import * as THREE from 'three/webgpu';
 import { cameraPosition, normalize } from '../tsl';
-import { FloorShade } from '../../crowd/floor-shade';
+import { FLOOR_GAP, FloorShade } from '../../crowd/floor-shade';
 import type { Boxes } from './boxes';
 
 /** m from the lens, if the place names none; from where on they are looked at only in every second picture; and how far under a foot the floor is looked for */
@@ -18,6 +18,21 @@ export interface Floors { camera?: THREE.Camera; /** m from the lens: nobody has
 /** the light's boxes as floors */
 export const floorsOf = (boxes: Boxes): Floors => ({ ray: (x, y, z, dx, dy, dz, far) => boxes.ray(x, y, z, dx, dy, dz, far), inside: (x, y, z) => { const { at } = boxes; return boxes.near(x, y, z, x, y, z).some((n) => { const o = n * 6; return x > at[o]! && y > at[o + 1]! && z > at[o + 2]! && x < at[o + 3]! && y < at[o + 4]! && z < at[o + 5]!; }); } });
 type Put8 = Parameters<FloorShade['put']>;
+// The painted treads in Four Towers and the planks in Hanging Village stand
+// 4–8 cm proud of their colliders. Keep a faint second contact in the same
+// draw, pulled along the eye ray. A single strong bias bleeds over the shoe.
+function contact(put: (...p: Put8) => void, eye: THREE.Vector3 | null, x: number, y: number, z: number, dx: number, dz: number, length: number, dark: number, width: number): void {
+  if (eye && dark > 0 && eye.y > y + FLOOR_GAP) {
+    const u = eye.x - x, v = eye.y - y - FLOOR_GAP, w = eye.z - z, distance = Math.sqrt(u * u + v * v + w * w);
+    if (distance < CLOSE + 1) {
+      const fade = Math.min(1, CLOSE + 1 - distance), shift = Math.min(.1, .16 / distance, .058 / v);
+      put(x, y, z, dx, dz, length, dark * (1 - .2 * fade), width);
+      put(x + u * shift, y + v * shift, z + w * shift, dx, dz, length, dark * .52 * fade, width);
+      return;
+    }
+  }
+  put(x, y, z, dx, dz, length, dark, width);
+}
 type Limb = { a: THREE.Object3D; b: THREE.Object3D; wide: number; weight: number };
 type Feet = { all: { ankle: THREE.Bone; toe: THREE.Object3D | null }[]; limbs: Limb[]; /** what was laid down for them last */ puts: Put8[]; far: number; turn: number };
 
@@ -84,14 +99,16 @@ export class Soles {
         stood.push([X, y, Z, up, t.x - a.x, t.z - a.z]); x += a.x; z += a.z; n++; floor = Math.max(floor, y); deepest = Math.min(deepest, y);
       }
       // (seen from the side, as on a stair, the shoe hides less of its own dark: a little less of it there, and wider)
-      const level = floor - deepest < .06, fades = Math.max(0, Math.min(1, (FAR - far) / 6)); for (const [fx, fy, fz, up, dx, dz] of stood) put(fx, fy, fz, dx, dz, -0.3, (level ? 1 : 0.85) * Math.max(0, 1 - up / 0.12) * fades, level ? 0.38 : 0.44);
+      const level = floor - deepest < .06, fades = Math.max(0, Math.min(1, (FAR - far) / 6));
+      const lens = shade.inCity && level ? eye : null;
+      for (const [fx, fy, fz, up, dx, dz] of stood) contact(put, lens, fx, fy, fz, dx, dz, -0.3, (level ? 1 : 0.85) * Math.max(0, 1 - up / 0.12) * fades, level ? 0.38 : 0.44);
       // (on a stair one foot stands higher, and a disc round both would hang in the air over the lower step: each foot has one of its own there, wider than the shoe that hides the other)
       if (n && level) {
         x /= n; z /= n;
         // Only the individual shoes go really dark. During the suspended
         // part of a stride the broad contact opens up under both of them.
-        const contact = (shade.inCity ? .31 : .72) * Math.max(0, 1 - lift / .31);
-        put(x, floor, z, 0, 1, -.8, contact * fades, 1.1);
+        const broad = (shade.inCity ? .31 : .72) * Math.max(0, 1 - lift / .31);
+        contact(put, lens, x, floor, z, 0, 1, -.8, broad * fades, 1.1);
         const detail = feet.limbs.length ? Math.min(1, Math.max(0, (CLOSE + .75 - far) / 1.25)) : 0;
         shade.cast(body.id, x, floor, z, 1.72, far, (dx, dz, long, dark, flat, height) => {
           // A lamp can throw his shadow clear over a landing. Stop at its edge.

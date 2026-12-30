@@ -10,6 +10,8 @@ const ROUND = 0.35;
 /** the longest shadow (m); and lamps lower than this light faces, not floors */
 const LONG = 2.6, LOW = 2;
 const STRIDE = 8;
+/** Ground clearance before any view-dependent offset, in metres. */
+export const FLOOR_GAP = .012;
 interface Lamp { x: number; y: number; z: number; power: number; reach: number }
 interface Cast { dx: number; dz: number; long: number; dark: number; flat: number; h: number }
 const pair = (): Cast[] => Array.from({ length: 2 }, () => ({ dx: 0, dz: 1, long: .5, dark: 0, flat: 1, h: 3 }));
@@ -122,7 +124,7 @@ export class FloorShade {
   put(x: number, y: number, z: number, dx: number, dz: number, long: number, dark: number, wide = 1): void {
     if (this.n >= this.most || dark <= 0) return;
     const l = Math.hypot(dx, dz) || 1, i = this.n++ * STRIDE, data = this.data;
-    data[i] = x; data[i + 1] = y + .012; data[i + 2] = z; data[i + 3] = dark;
+    data[i] = x; data[i + 1] = y + FLOOR_GAP; data[i + 2] = z; data[i + 3] = dark;
     data[i + 4] = dx / l; data[i + 5] = dz / l; data[i + 6] = long; data[i + 7] = wide;
   }
   end(): void { this.geo.instanceCount = this.n; this.mesh.visible = this.n > 0; if (this.n) { this.buf.clearUpdateRanges(); this.buf.addUpdateRange(0, this.n * STRIDE); this.buf.needsUpdate = true; } }

@@ -22,6 +22,25 @@ describe('soles', () => {
     const all = stand(floor(), 2); expect(all.length).toBe(3);
     for (const d of all) { expect(d.y).toBeCloseTo(2, 1); expect(d.dark).toBeGreaterThan(0.6); }
   });
+  it('keeps contact visible on the raised timber of Hanging Village without sliding the soles', () => {
+    const s = floor(), body = person(), scene = new THREE.Scene(), eye = new THREE.Vector3(0, 4.273, 5.22);
+    scene.add(body); body.position.y = 2; scene.updateMatrixWorld(true); s.on(body);
+    underLamps(scene, { onFloor() {} });
+    s.frame(scene, eye);
+    const attr = s.mesh.geometry.getAttribute('iAt');
+    const spots = drawn(s).map((v, i) => ({ ...v, pos: new THREE.Vector3(attr.getX(i), v.y, attr.getZ(i)) }));
+    // The last 5 cm along the sight line happen in the vertex shader.
+    const clear = spots.filter(({ pos }) => pos.y + .05 * eye.clone().sub(pos).normalize().y > 2.08);
+    expect(clear).toHaveLength(3);
+    for (const { pos, dark } of clear) {
+      const at = pos.clone().sub(eye).normalize();
+      expect(spots.some(p => p.y < 2.02 && p.dark > dark && p.pos.clone().sub(eye).normalize().distanceTo(at) < .0001)).toBe(true);
+    }
+    // No extra patches for distant actors, and none in the air.
+    eye.z = 11; s.frame(scene, eye); expect(drawn(s)).toHaveLength(3);
+    body.position.y = 3.2; scene.updateMatrixWorld(true); eye.z = 5.22;
+    s.frame(scene, eye); s.frame(scene, eye); expect(drawn(s)).toHaveLength(0);
+  });
   it('spares the rays behind the lens while keeping a shadow that could reach into view', () => {
     const camera = new THREE.PerspectiveCamera(), scene = new THREE.Scene(), body = person();
     scene.add(body); camera.position.y = 1.6;
