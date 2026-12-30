@@ -91,3 +91,21 @@ it('a reserve changing ends yields most of the step to his active partner', asyn
   expect(reserve.pos.x - xr).toBeGreaterThan(2 * (xl - lead.pos.x));
   expect(reserve.waits).toBe(true);
 });
+
+it.each([-1, 1])('a guard rushing a planted sword cut stops short and keeps his side step on %i', async side => {
+  const r = await ring({ level: 3 }), [f] = r.face(['cleaver_boy'], .74);
+  f.grounded = true;
+  f.hold(1);
+  f.vel.z = 4.3;
+  f.vel.x = side * 1.3;
+  r.hand.tap('attack');
+  let closest = Infinity;
+  for (let i = 0; i < 15; i++) {
+    r.tick();
+    const h = r.hero.pos;
+    closest = Math.min(closest, Math.hypot(f.pos.x - h.x, f.pos.z - h.z));
+  }
+  expect(closest).toBeGreaterThan(.54);
+  expect(side * (f.pos.x - r.hero.pos.x)).toBeGreaterThan(.045);
+  expect(r.of('hit')).toHaveLength(1);
+});

@@ -1330,24 +1330,33 @@ export class Foe {
       const held = this.line && o.line && this.waits !== o.waits;
       apart(o.pos, o.kind.radius + 0.25, held ? (this.waits ? 8 : 2) : 5);
     }
-    // a hero in a swing, a dodge or on the rope goes past or through; one just walking is stepped back from
     const { hero, fighter } = this.fight;
-    const pair = fighter.paired;
-    if (pair && pair !== this && this.open && Math.abs(this.pos.y - hero.pos.y) < 1.6) this.passPair(hero.pos, pair.pos);
-    if (this.act?.a.strike !== 'dash' && !fighter.act && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
+    if (fighter.act) {
+      if (!this.open || Math.abs(this.pos.y - hero.pos.y) >= 1.6) return;
+      const pair = fighter.paired;
+      // A dash, dodge or cut meant to pass through still does. A guard
+      // rushing a planted sword arm has to stop short or pass to one side.
+      if (pair && pair !== this) this.passBy(hero.pos, pair.pos);
+      else if (!fighter.act.move.through && this.act?.a.strike !== 'dash' && hero.st === 'move' && hero.grounded) this.passBy(hero.pos);
+    } else if (this.act?.a.strike !== 'dash' && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
   }
 
   /** Two people locked together occupy the space between them. Carry
    *  the third man's step along that line, shedding only the inward part
    *  of his momentum. The ordinary edge and wall tests still follow. */
-  private passPair(h: Vec, other: Vec): void {
+  private passBy(h: Vec, other = h): void {
     const x = other.x - h.x, z = other.z - h.z, span = x * x + z * z;
     const dx = this.pos.x - h.x, dz = this.pos.z - h.z;
     const t = span > .001 ? clamp((dx * x + dz * z) / span, 0, 1) : 0;
-    const rx = dx - t * x, rz = dz - t * z, d = Math.hypot(rx, rz), room = this.kind.radius + M.bodyRadius;
+    const rx = dx - t * x, rz = dz - t * z, d = Math.hypot(rx, rz);
+    // A lone shoulder can give a hand's width in close quarters.
+    const room = this.kind.radius + M.bodyRadius - (h === other ? .12 : 0);
     if (d > room + .2) return;
     const nx = d > .001 ? rx / d : Math.cos(this.facing), nz = d > .001 ? rz / d : -Math.sin(this.facing);
-    const v = this.vel, out = Math.min(2.8, (room - d) * 15), push = Math.max(0, out - v.x * nx - v.z * nz);
+    // A collision with a lone fighter stops only the step that would
+    // go through him. A locked pair has time to be seen in advance.
+    const v = this.vel, out = h === other && d > room ? (room - d) / DT : Math.min(2.8, (room - d) * 15);
+    const push = Math.max(0, out - v.x * nx - v.z * nz);
     v.x += nx * push;
     v.z += nz * push;
   }
