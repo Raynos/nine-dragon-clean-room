@@ -61,6 +61,8 @@ export interface Story {
 }
 /** the one game of a place. There is no other */
 export interface Game extends Place, Story {
+  /** True when looking out from the player's own eyes. */
+  readonly eyeLevel?: boolean;
   /** One line of a voice at once, with its caption, whoever has the screen: says('m6/kang.late'). It stays as long as the voice takes; what it gives back ends it early, in a beat's `stop` */ says(id: string): () => void;
   /** the caption that is up, by the name of its voice ('m2/station.forty'); null: none */ readonly saying?: string | null;
   /** ground that a beat moves: called once a tick before the world's step, and whether he is on it now. Whoever sets them clears them */ moves: (() => void) | null; aboard: (() => boolean) | null;

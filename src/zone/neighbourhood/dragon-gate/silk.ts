@@ -32,6 +32,10 @@ export interface KitePose {
   /** A folded parcel carried at the waist or being pulled up by the stallholder. */
   pleat?: number;
   cord?: readonly Vec[];
+  /** The tip the trailing wish slips over on its way down. */
+  rib?: Vec;
+  /** As the cloth closes, the rising wind lifts the dangling end. */
+  lift?: number;
 }
 
 export interface Keeper {

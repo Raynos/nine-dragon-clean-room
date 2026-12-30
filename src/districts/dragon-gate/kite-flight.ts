@@ -62,6 +62,8 @@ class Sail implements KitePose {
   held = false;
   home = false;
   ready = false;
+  rib?: Vec;
+  lift = 0;
   private tracking = false;
   private readonly last = new Vector3();
   private readonly now = new Vector3();
@@ -221,17 +223,20 @@ class Sail implements KitePose {
     }
     this.at.copy(this.foot).addScaledVector(this.up,LOOP*this.size);
   }
-  place(h: KiteHand, draw: boolean, rib?: Vec): void {
+  place(h: KiteHand, draw: boolean, rib?: Vec, forward = false): void {
     // The tassel catches where the two met, then slides out towards a
     // rib. A solved pose may refine that point, never determine a catch.
     const posed = draw && h.crown && h.axis;
-    const open = clamp(h.open,0,1), move = smooth(.015,.506,this.age);
+    const open = clamp(h.open,0,1), move = smooth(.015,forward ? .264 : .506,this.age);
+    this.rib = rib;
+    this.lift = smooth(.94,.21,open);
     const mast = posed ? h.axis! : UP;
     if (posed) this.knot.copy(h.crown!);
     else this.knot.copy(h.pos).addScaledVector(UP,lerp(1.58,CROWN,open));
     const angle = h.facing + this.side*.18;
     this.bend.set(-cos(angle),0,sin(angle)).multiplyScalar(this.side*RIB.radius*.94);
-    this.bend.lerp(this.last,1-move);
+    if (forward) this.bend.copy(this.last);
+    else this.bend.lerp(this.last,1-move);
     const r = this.bend.length();
     this.bend.addScaledVector(mast,-this.bend.dot(mast)).normalize();
     // Follow the actual curve from the centre, not a chord through
@@ -239,7 +244,15 @@ class Sail implements KitePose {
     const drop = RIB.drop*(r/RIB.radius)**1.9, turn = (1-open)*RIB.fold;
     this.knot.addScaledVector(this.bend,r*cos(turn)-drop*sin(turn))
       .addScaledVector(mast,-r*sin(turn)-drop*cos(turn));
-    if (rib) this.knot.lerp(rib,move);
+    if (rib) {
+      // The sag between two points on the taut canopy scales with
+      // their squared span. Carry the line over that curved surface.
+      this.bend.subVectors(rib,this.knot);
+      const rise = this.bend.dot(mast);
+      const span = this.bend.lengthSq() - rise*rise;
+      const lift = move*(1-move)*open*(span*RIB.drop/(RIB.radius*RIB.radius)+.16);
+      this.knot.lerp(rib,move).addScaledVector(mast,lift);
+    }
     this.tether();
   }
 }
@@ -281,7 +294,7 @@ export class KiteFlight {
     }
     return found;
   }
-  seat(hero: KiteHand, rib?: Vec): void {
-    for (const p of this.pair) if (p.held) p.place(hero,true,rib);
+  seat(hero: KiteHand, rib?: Vec, forward = false): void {
+    for (const p of this.pair) if (p.held) p.place(hero,true,rib,forward);
   }
 }

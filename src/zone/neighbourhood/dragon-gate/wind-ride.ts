@@ -64,7 +64,7 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
       shot.gaze = aimed ? null : plunge ? .42 - 1.1 * smooth(-4,14,-hero.vel.y) : ribbons + 1.86*sky - market;
       // Follow the painted tail to the rim, then let the eye settle
       // back onto the route. A manual look or a dive takes priority.
-      shot.grip = aimed || plunge ? 0 : smooth(1.53,2.37,t)*(1-smooth(2.73,3.38,t));
+      shot.grip = aimed || plunge ? 0 : smooth(1.53,2.37,t)*(1-smooth(2.9,3.56,t));
       if (!aimed) {
         // Let the shoulder clear the viewer's post before swinging
         // around it. A fast immediate turn can lose him on a phone.

@@ -70,6 +70,7 @@ export interface Solid { readonly from: Physics; readonly which: readonly Return
 export class OneGame implements PlayedGame {
   private readonly speech = new Speaking();
   private readonly viewpoint = new Viewpoint();
+  get eyeLevel(): boolean { return this.viewpoint.inside; }
   private readonly inside = new Inside();
   talkPose?: Game['talkPose'];
   private readonly launcher = new THREE.Vector3();

@@ -5,8 +5,8 @@ import { normals } from './wash';
 
 type P = [number, number, number];
 const { sin, cos, PI } = Math;
-export const SLIPS = [2, 4, 6, 8];
 export const LINKS = 9, STRING = 5;
+export const SLIPS = [2, 4, 6, LINKS];
 
 export function cutKites(phone: boolean) {
   const g = new THREE.BufferGeometry();

@@ -176,9 +176,31 @@ export class Kites {
       if (tag < 0) continue;
       const left = tag % 2 ? -1 : 1;
       const slip = first + 3 * (LINKS + 1) + 15 * tag;
+      // The embroidered end slides across the cloth up to the cane.
+      // Only its free length can hang below it. In a dive that loose
+      // length whips up with the air coming through the folding ribs.
+      if (i === LINKS && p.held && p.rib) {
+        const gap = path.subVectors(p.rib,a).length();
+        path.normalize();
+        edge.copy(p.right).setY(0).normalize();
+        front.set(-edge.z,0,edge.x);
+        for (let k = 0; k <= 4; k++) {
+          const t = k / 4, billow = sin(p.phase - 1.6*t), long = t*.246*size;
+          const over = Math.min(gap,long), fall = long-over;
+          const turn = .62*billow, arch = over*(1-over/Math.max(.001,gap))*.51;
+          const rise = .29+.14*billow+(p.lift ?? 0)*2.15;
+          for (let j = -1; j <= 1; j++) {
+            const x = j * size * (k ? .044 : .011);
+            put(slip + 3*k + j + 1, x*cos(turn)+fall*.17*billow, over, x*sin(turn)-fall*sin(rise), fall*cos(rise)-arch);
+          }
+        }
+        continue;
+      }
       for (let k = 0; k <= 4; k++) {
         const t = k / 4, billow = loose * sin(p.phase - .54 * i - 2.1 * t);
-        const long = t * size * (tag === 3 ? .136 : .202);
+        // The rising current doubles the end back along the streamer
+        // until it snags. Keep it clear of the silk before contact.
+        const long = t * size * (i === LINKS ? p.home ? .136 : -.14 : .202);
         const turn = curling + (detail ? .46 * billow : 0);
         for (let j = -1; j <= 1; j++) {
           const x = size * (left * (.033 + t * (.061 + .018 * billow)) + j * (k ? .045 : .008));

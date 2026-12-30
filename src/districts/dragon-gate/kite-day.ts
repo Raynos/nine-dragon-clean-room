@@ -18,6 +18,7 @@ export class KiteDay {
   private readonly axis = new Vector3();
   private readonly tip = new Vector3();
   private rib = -1;
+  private forward = false;
   private readonly hand: KiteHand;
   private previous?: Keeper;
   private complete = false;
@@ -83,8 +84,14 @@ export class KiteDay {
         // moving vertex through gusts, the dive and the handoff.
         const cloth = canopy.geometry.getAttribute('position');
         if (this.rib < 0) {
-          const side = this.pair[0].held ? -1 : 1, angle = h.facing + side*.18;
-          const x = -side*Math.cos(angle), z = side*Math.sin(angle);
+          // When he turns to look along the shaft, the leading rib
+          // takes the wish. Otherwise the outer rib on the bank does.
+          // Keep it tied to the same cane if the player changes view.
+          this.forward = !!this.game.eyeLevel;
+          const side = this.pair[0].held ? -1 : 1;
+          const angle = this.forward ? this.game.him.group.rotation.y : h.facing + side*.18;
+          const x = this.forward ? Math.sin(angle) : -side*Math.cos(angle);
+          const z = this.forward ? Math.cos(angle) : side*Math.sin(angle);
           let best = -Infinity;
           for (const i of tips) {
             const p = this.tip.fromBufferAttribute(cloth,i).applyMatrix4(canopy.matrixWorld);
@@ -93,7 +100,7 @@ export class KiteDay {
           }
         }
         this.tip.fromBufferAttribute(cloth,this.rib).applyMatrix4(canopy.matrixWorld);
-        this.flight.seat(h,this.tip);
+        this.flight.seat(h,this.tip,this.forward);
         return;
       }
     } else h.crown = h.axis = undefined;
