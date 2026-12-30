@@ -122,16 +122,21 @@ class Sail implements KitePose {
   loose(t: number): void {
     // Two eddies near the top of the well. Both slip free of the
     // current into open air, even if the rider dives or stays centred.
-    const d = t-2.9, pass = Math.max(0,d-.31);
+    // A free sail runs downwind on the far side of the updraft. It
+    // accelerates into the crosswind, then moves with it. The wake
+    // clears the nearest streamer before the eye turns over the rail.
+    const d = t-2.9, pass = Math.max(0,t-2.88);
+    const gust = pass < .84 ? pass*pass : 1.68*(pass-.42);
     this.size = smooth(0,.52,t)*(1-smooth(4.25,5.62,t));
     this.phase = 6.32*t + this.side;
     this.flutter = .12*sin(this.phase);
     this.knot.set(
-      this.x + .36*sin(2*d) + this.side*pass*pass*1.7,
-      260.06 - .18*sin(2.91*d) + pass*pass*2.25,
-      this.z - .26*sin(2.27*d) - 1.65*pass*pass,
+      this.x + .36*sin(2*d) + this.side*gust*1.2,
+      260.06 - .18*sin(2.91*d) + gust*4.6,
+      this.z - .26*sin(2.27*d) - 4.75*gust,
     );
-    this.face(-.25 + .28*sin(this.phase*.34), .23*cos(this.phase*.41), .24*sin(this.phase*.6));
+    const bank = smooth(.03,.72,pass);
+    this.face(-.25 + .28*sin(this.phase*.34), .23*cos(this.phase*.41)-.45*bank, .24*sin(this.phase*.6)+.48*bank*this.side);
     this.ripple(1);
     this.at.copy(this.foot).addScaledVector(this.up, LOOP*this.size);
   }

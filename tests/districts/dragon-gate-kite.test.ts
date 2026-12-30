@@ -112,3 +112,32 @@ it('hangs by the upper loop through gusts and never picks up a returned kite', (
   expect(f.pair[0]!.home).toBe(true);
   expect(f.pair[1]!.size).toBe(0);
 });
+
+it('lets the loose jade cross the edge of the view, clear of both the left bank and the straight ascent', () => {
+  // World-space lens samples on two ordinary keyboard runs. The jade
+  // streamer used to pass directly through the lens around 3.8 s.
+  const left = [[3.107,3.338,259.40,116.537],[3.304,4.443,260.071,116.152],[3.501,5.314,260.761,115.684],
+    [3.704,5.987,261.456,115.146],[3.914,6.561,262.215,114.482],[4.109,6.967,262.86,113.834],[4.316,7.339,263.579,112.983]];
+  const straight = [[3.113,4.494,259.517,117.985],[3.343,5.602,260.295,117.252],[3.542,6.299,260.993,116.564],
+    [3.743,6.813,261.692,115.86],[3.916,7.168,262.277,115.247],[4.126,7.535,262.974,114.466],[4.348,7.829,263.632,113.629]];
+  for (const track of [left,straight]) {
+    const f = new KiteFlight(), h = rider(), p = f.pair[1];
+    f.begin(true,true);
+    let nearest = Infinity;
+    for (let i=1; i<=270; i++) {
+      const t = i/60;
+      h.pos.y = 258 + 3.5*(t - 2.9);
+      if (track === straight) { h.pos.x = 3.5; h.pos.z = 113.1; }
+      f.tick(1/60,h,null,null);
+      const j = track.findIndex(r => r[0]! >= t);
+      if (j < 1) continue;
+      const a = track[j-1]!, b = track[j]!;
+      const eye = new Vector3().fromArray(a,1).lerp(new Vector3().fromArray(b,1),(t-a[0]!)/(b[0]!-a[0]!));
+      expect(p.size).toBeGreaterThan(.95);
+      expect(p.held).toBe(false);
+      nearest = Math.min(nearest, p.at.distanceTo(eye)-.85, ...p.tail.map(k=> k.distanceTo(eye)-.16));
+    }
+    expect(nearest).toBeGreaterThan(1.48);
+    if (track === left) expect(nearest).toBeLessThan(2.85);
+  }
+});
