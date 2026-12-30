@@ -34,7 +34,7 @@ it('hangs between straps, accelerates with the car and keeps both feet on the pe
   step(null);
   const rest = bird.position.clone();
   const points = bird.geometry.getAttribute('position'), v = new Vector3();
-  let high = 0, air = 0, angle = 0, radius = 0;
+  let high = 0, air = 0, angle = 0, radius = 0, spread = 0, folded = 0;
   for (let i = 0; i < 140; ++i) {
     game.car.z -= 2.5 * dt;
     step(i * dt);
@@ -46,6 +46,9 @@ it('hangs between straps, accelerates with the car and keeps both feet on the pe
     if (i < 55) for (let j = 0; j < points.count; ++j) {
       v.fromBufferAttribute(points, j).multiply(bird.scale).add(bird.position);
       radius = Math.max(radius, Math.hypot(v.x + .007, v.z));
+      const wing = Math.abs(v.x - bird.position.x);
+      if (rise > .005) spread = Math.max(spread, wing);
+      if (i > 47) folded = Math.max(folded, wing);
     }
   }
   expect(air).toBeGreaterThan(.14);
@@ -53,6 +56,8 @@ it('hangs between straps, accelerates with the car and keeps both feet on the pe
   expect(Math.abs(high - 9.81 * air ** 2 / 8)).toBeLessThan(.008);
   expect(high).toBeGreaterThan(.036);
   expect(radius).toBeLessThan(.157); // inside the bamboo bars including during the wingbeat
+  expect(spread).toBeGreaterThan(.108);
+  expect(folded).toBeLessThan(.038);
   expect((group.geometry.index!.count + bird.geometry.index!.count) / 3).toBeLessThan(2800);
   expect(bird.position.x - rest.x).toBeGreaterThan(.06);
   expect(bird.position.y).toBeCloseTo(rest.y);

@@ -50,32 +50,47 @@ export class Plumage {
       soft(s, [0, -.032, 0], [.055, .064, .095], butter, 2, 11, 2);
     }, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -.42));
     s.repaint(belly, (_scan, _tint, [, y, z]) => {
-      const cream = smooth(.078, .033, y - z * .48);
-      return { tint: [.93 + .06 * cream, .42 + .41 * cream, .025 + .46 * cream] };
+      const cream = smooth(.096, .039, y - z * .48);
+      return { tint: [.91 + .08 * cream, .57 + .29 * cream, .057 + .5 * cream] };
     });
     for (const e of [-1, 1]) {
       this.wings.push(s.points);
-      soft(s, [e * .022, .049, -.008], [.019, .034, .072], cheek, 6, 7, 2);
-      for (let i = 0; i < 6; ++i) {
-        const r = i / 6, x = e * (.029 + .003 * Math.sin(i / 2)), y = .076 - r * .023;
-        const tip = -.078 + r * .04;
-        s.quad([x, y, .009], [x, y - .006, .008], [x * .58, y - .038, tip], [x * .61, y - .031, tip], i % 2 ? pale : butter);
+      soft(s, [e * .022, .049, -.008], [.019, .034, .072], butter, 6, 7, 2);
+      // Overlapping, bowed primaries pale toward the tips. The short
+      // row of coverts conceals the roots when the wing is folded.
+      for (let i = 0; i < 9; ++i) {
+        const r = i / 8, x = e * (.028 + .004 * Math.sin(r * Math.PI)), y = .081 - r * .028;
+        const z = -.098 + r * r * .053, end = .034 - .014 * Math.sin(r * 2.2);
+        const paint = plain([.99, .72 + .13 * Math.sin(i * 2.4), .32 + .2 * Math.sin(i * 2.4)]);
+        const a: V3 = [x, y - .003, -.026], b: V3 = [x * .94, y - .012, -.03];
+        s.quad([x * .89, y, .01], [x * .9, y - .008, .012], b, a, i % 3 ? butter : cheek);
+        s.quad(a, b, [x * .51, end - .004, z], [x * .52, end, z - .001], paint);
+        s.quad([x, y - .003, .008], [x, y - .009, .008], [x * 1.02, y - .008, -.022], [x * 1.01, y - .006, -.025], i % 3 ? paint : pale);
       }
     }
     this.head = s.points;
     soft(s, [0, .071, .03], [.048, .046, .053], butter, 17, 10, 1.95);
-    s.repaint(this.head, (_scan, _tint, [, y, z]) => {
-      const crown = smooth(.077, .115, y + z * .24);
-      return { tint: [1, .76 - .31 * crown, .27 - .24 * crown] };
+    s.repaint(this.head, (_scan, _tint, [x, y, z]) => {
+      const crown = smooth(.082, .118, y + z * .15);
+      const mask = smooth(.022, .004, Math.hypot(Math.abs(x) - .021, y - .096, z - .039));
+      return { tint: [1, .84 - .36 * crown + .17 * mask, .47 - .43 * crown + .31 * mask] };
     });
     for (const e of [-1, 1]) {
       ball(s, [e * .021, .096, .039], .0043, BLACK, 5);
       ball(s, [e * .024, .098, .041], .0011, pale, 3);
     }
-    s.tube([[0, .095, .05], [0, .092, .07]], .0034, bill, 4, true);
+    for (const e of [-1, 1]) s.quad([e * .005, .093, .05], [0, .10, .051], [0, .094, .069], [e * .001, .093, .068], bill);
     this.beak = s.points;
-    s.tube([[0, .091, .05], [0, .09, .066]], .0027, claws, 4, true);
+    for (const e of [-1, 1]) s.quad([e * .005, .092, .05], [0, .086, .051], [0, .091, .066], [e * .001, .092, .067], claws);
     const g = colour(s);
+    // Light transmitted through fine yellow barbs. Weight the upper
+    // feathers nearest the strip on the ceiling. Keep the eyes black.
+    const c = g.getAttribute('color'), p = g.getAttribute('position');
+    for (let i = 0; i < c.count; ++i) {
+      if (c.getX(i) < .8) continue;
+      const scatter = .44 + .67 * smooth(.028, .103, p.getY(i));
+      c.setXYZ(i, c.getX(i) * (1 + scatter), c.getY(i) * (1 + scatter * 1.08), c.getZ(i) * (1 + scatter * .68));
+    }
     this.place = (g.getAttribute('position') as THREE.BufferAttribute).clone();
     this.normal = (g.getAttribute('normal') as THREE.BufferAttribute).clone();
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .05, 0), .14);
@@ -106,7 +121,7 @@ export class Plumage {
     turn(this.beak, p.count, ...neck, false);
     for (let i = 0; i < 2; ++i) {
       const e = 2 * i - 1;
-      q.setFromEuler(angle.set(.66 * flap, -e * .76 * flap, e * .65 * flap));
+      q.setFromEuler(angle.set(.84 * flap, -e * .96 * flap, e * .65 * flap));
       turn(this.wings[i]!, this.wings[i + 1] ?? this.head, .021 * e, .071, .012);
     }
     p.needsUpdate = n.needsUpdate = true;
