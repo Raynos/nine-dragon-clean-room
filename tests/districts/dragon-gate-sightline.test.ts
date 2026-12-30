@@ -1,17 +1,22 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
+import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
 import { SpringCamera } from '../../src/actors/camera';
 import { G_VEIL, G_WORLD, type Physics } from '../../src/core/physics';
 import { PLAN } from '../../src/districts/dragon-gate/plan';
 import { shapes } from '../../src/districts/dragon-gate/shapes';
+import { Green } from '../../src/look/green/green';
 import { Shape } from '../../src/look/parts/shape';
 import { yard } from '../move/hands';
 
 let phys: Physics;
+let canvas: Mesh;
 let low = Infinity, high = -Infinity;
 beforeAll(async () => {
   const { look } = shapes({ phone: true });
   const s = look.shapes[PLAN.id];
   if (!(s instanceof Shape)) throw Error('missing square');
+  if (!(look.awnings instanceof Green)) throw Error('missing awnings');
+  canvas = new Mesh(look.awnings.build(), new MeshBasicMaterial({ side: DoubleSide }));
   // The long steel tie across the tea shop. Exclude the sheet and wall
   // triangles by asking for a diagonal contained within the tube width.
   s.each((a, b, c) => {
@@ -25,7 +30,29 @@ beforeAll(async () => {
   phys = (await yard([], { veils: [...(look.lens ?? [])] })).phys;
   phys.step();
 });
-afterAll(() => phys.world.free());
+afterAll(() => {
+  canvas.geometry.dispose();
+  if (canvas.material instanceof MeshBasicMaterial) canvas.material.dispose();
+  phys.world.free();
+});
+
+test('the angled stall leaves the slow approach to Night Market in view', () => {
+  // Touch walk from the square, z 90.80. The free corner of the cloth
+  // covered his hat, then the rest of him as the lens reached x 7.2.
+  const ray = new Raycaster();
+  const hits: number[] = [];
+  const to = new Vector3();
+  for (let x = 6.2; x < 7.9; x += .08) {
+    ray.ray.origin.set(x, 252.38, 90.73);
+    for (const high of [1, 1.7, 1.92]) {
+      to.set(x + 5.2, 250.03 + high, 90.8);
+      ray.far = to.distanceTo(ray.ray.origin);
+      ray.ray.direction.subVectors(to, ray.ray.origin).normalize();
+      if (ray.intersectObject(canvas, false).length) hits.push(+x.toFixed(2));
+    }
+  }
+  expect(hits).toEqual([]);
+});
 
 test('the steel tie remains, mounted from the high wall down to the tin', () => {
   expect(low).toBeGreaterThan(252.5);
