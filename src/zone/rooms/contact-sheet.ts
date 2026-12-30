@@ -1,8 +1,9 @@
-// The newest negative is used twice. The big enlargement goes in the
+// The selected negative (initially the newest) is used twice. The big enlargement goes in the
 // developer. Smaller contact prints go on the line, six either side.
 import type { Photograph } from '../../photos/album';
 
-export type Negative = Pick<Photograph, 'id' | 'blob'>;
+export type Negative = Pick<Photograph, 'id' | 'blob' | 'subject' | 'paper'>;
+type Contact = Box & Omit<Negative, 'blob'>;
 export interface Reader {
   canvas(): HTMLCanvasElement;
   decode(blob: Blob): Promise<ImageBitmap | HTMLImageElement>;
@@ -25,7 +26,8 @@ const browser: Reader = {
 export interface Box { x: number; y: number; w: number; h: number }
 export interface Sheet {
   canvas: HTMLCanvasElement;
-  contact: Box[];
+  contact: Contact[];
+  source: Contact;
   enlargement: Box;
 }
 
@@ -42,7 +44,7 @@ function expose(ctx: CanvasRenderingContext2D, image: CanvasImageSource & { widt
 /** One atlas for both meshes, at most one decoded original held at once.
  * Leave a paper gutter round each image for the lower mip levels. */
 export async function contactSheet(
-  roll: readonly Negative[], current: () => boolean, reader: Reader = browser,
+  roll: readonly Negative[], current: () => boolean, reader: Reader = browser, selected?: string,
 ): Promise<Sheet | null> {
   if (!roll.length || !current()) return null;
   const canvas = reader.canvas();
@@ -52,8 +54,12 @@ export async function contactSheet(
     const rows = Math.ceil(roll.length / 4);
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    const enlargement = { x: 9, y: 9, w: 648, h: 462 }, contact: Box[] = [];
-    for (const photo of roll) {
+    const enlargement = { x: 9, y: 9, w: 648, h: 462 }, contact: Contact[] = [];
+    // Decode the requested frame first to size the enlargement. Put
+    // the smaller prints back on the same pegs once all are readable.
+    const first = roll.find(p => p.id === selected);
+    const order = first ? [first, ...roll.filter(p => p !== first)] : roll;
+    for (const photo of order) {
       if (!current()) return null;
       let image: ImageBitmap | HTMLImageElement | undefined;
       try {
@@ -76,13 +82,18 @@ export async function contactSheet(
         const box = { x: 8 + i % 4 * 240, y: enlargement.h + 26 + Math.floor(i / 4) * 316, w: 224, h: 300 };
         expose(ctx, image, box);
         if (!i) expose(ctx, image, { x:27, y:27, w:enlargement.w-36, h:enlargement.h-36 });
-        contact.push(box);
+        contact.push({ ...box, id:photo.id, subject:photo.subject, paper:photo.paper });
       } catch { /* Skip a damaged negative and carry on with the others. */ }
       finally { if (image && 'close' in image) image.close(); }
     }
     if (!contact.length) return null;
     kept = true;
-    return { canvas, contact, enlargement };
+    const source = contact[0]!;
+    if (first) {
+      const index = (id: string) => roll.findIndex(p => p.id === id);
+      contact.sort((a,b) => index(a.id) - index(b.id));
+    }
+    return { canvas, contact, enlargement, source };
   } finally {
     if (!kept) canvas.width = canvas.height = 1;
   }

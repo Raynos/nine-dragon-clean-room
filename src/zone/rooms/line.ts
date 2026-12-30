@@ -13,19 +13,26 @@ export type ReaderInput = Pick<Input, 'move' | 'device' | 'consume'>;
 export function onLine(
   card: RoomCard, prints: readonly Peg[], input: ReaderInput, aspect: () => number,
   still = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+  select?: { current: number; take(index: number): void },
 ): Playing {
   const slide = finger(typeof window === 'undefined' ? null : window), how = reminds();
   const pegs = prints.slice().sort((a,b) => a.x - b.x), last = pegs.length - 1;
-  let chosen = pegs.indexOf(prints[0]!), from = chosen, travel = 1;
+  let chosen = pegs.indexOf(prints[select?.current ?? 0] ?? prints[0]!), from = chosen, travel = 1;
+  const index = () => prints.indexOf(pegs[chosen]!);
   let t = 0, idle = 0, held = 0, repeat = 0, done = false;
   return {
     hands: 'none', speaks: true,
-    get prompt() { return t > .22 ? { press: 'interact' as const, text: 'Step back' } : null; },
+    get prompt() { return t > .22 ? { press: 'interact' as const, text: select && index() !== select.current ? 'Use in tray' : 'Step back' } : null; },
     tick(dt) {
       t += dt;
       idle += dt;
       const leave = input.consume('interact');
-      if (done || idle > 18 || (t > .22 && (leave || Math.abs(input.move.y) > .6 || slide.y < -.65))) return 'done';
+      if (done || idle > 18) return 'done';
+      if (t > .22 && leave) {
+        if (select && index() !== select.current) select.take(index());
+        return 'done';
+      }
+      if (t > .22 && (Math.abs(input.move.y) > .6 || slide.y < -.65)) return 'done';
       // A swipe moves the paper across the frame. Walking moves the eye.
       const stick = input.move.x, x = stick || -slide.x;
       const dir = Math.abs(x) > .42 ? Math.sign(x) : 0;

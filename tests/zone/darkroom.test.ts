@@ -41,6 +41,47 @@ function stage() {
   return { wall, close, drawImage, canvas, decode, paper, room, replace: (p: typeof pictures) => { roll = p; } };
 }
 
+it('uses the negative chosen on the line and never changes the tray on a skip', async () => {
+  const {room, replace, decode} = stage();
+  replace([pictures[0], pictures[3], pictures[1]]); // the middle negative is damaged
+  await room.refresh();
+  expect(room.negative?.id).toBe('p0');
+  let tapped = false;
+  const move = {x:0,y:0};
+  const choose = () => room.look(card,{
+    device: 'touch', move, consume: () => tapped,
+  }, () => .46)!;
+  const first = choose();
+  first.tick(.26);
+  move.x = Math.sign(pegs[1].x - pegs[0].x);
+  first.tick(.02);
+  move.x = 0;
+  first.tick(.36);
+  expect(first.prompt?.text).toBe('Use in tray');
+  tapped = true;
+  expect(first.tick(.01)).toBe('done');
+  first.stop();
+  await room.refresh();
+  expect(room.negative?.id).toBe('p1');
+  expect(decode.mock.calls.slice(-3)[0][0]).toBe(pictures[1].blob);
+  tapped = false;
+  const second = choose();
+  expect(into(card,second.lens!(0)!.eye).x).toBeCloseTo(pegs[1].x);
+  move.x = Math.sign(pegs[0].x - pegs[1].x);
+  second.tick(.39);
+  second.skip!();
+  tapped = true;
+  second.tick(.01);
+  second.stop();
+  await room.refresh();
+  expect(room.negative?.id).toBe('p1');
+  replace([pictures[3],pictures[0]]);
+  await room.refresh();
+  expect(room.negative?.id).toBe('p0');
+  room.stop();
+  expect(room.negative).toBeUndefined();
+});
+
 it('reads the actual clips from the newest out, without framing damaged negatives', async () => {
   const { room, replace } = stage(), move = { x: 0, y: 0 };
   let press = false;

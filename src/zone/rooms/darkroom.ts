@@ -43,7 +43,7 @@ class Paper {
   readonly wet: WetPaper;
   readonly pins: readonly Peg[];
 
-  constructor(private readonly sheet: Sheet, pegs: readonly Peg[]) {
+  constructor(readonly sheet: Sheet, pegs: readonly Peg[]) {
     this.pins = pegs.slice(0, sheet.contact.length);
     this.map = new THREE.CanvasTexture(sheet.canvas);
     this.map.colorSpace = THREE.SRGBColorSpace;
@@ -89,6 +89,8 @@ export class Darkroom {
   private prints?: Paper;
   private readonly bath: Developer;
   private last: string[] = [];
+  private selected?: string;
+  get negative(): Sheet['source'] | undefined { return this.prints?.sheet.source; }
   private ticket = 0;
   private closed = false;
 
@@ -106,8 +108,10 @@ export class Darkroom {
     const id = ++this.ticket, current = () => id === this.ticket;
     try {
       const roll = (await this.read()).slice(0, this.pegs.length);
-      if (!current() || (roll.length === this.last.length && roll.every((p, i) => p.id === this.last[i]))) return;
-      const sheet = await contactSheet(roll, current, this.reader);
+      if (!current()) return;
+      if ((!this.selected || this.selected === this.negative?.id) && roll.length === this.last.length &&
+        roll.every((p, i) => p.id === this.last[i])) return;
+      const sheet = await contactSheet(roll, current, this.reader, this.selected);
       if (!current()) {
         if (sheet) sheet.canvas.width = sheet.canvas.height = 1;
         return;
@@ -116,6 +120,7 @@ export class Darkroom {
       this.prints?.stop();
       this.prints = next;
       if (next) this.wall.add(next.line);
+      if (this.selected && sheet?.source.id !== this.selected) this.selected = undefined;
       this.last = roll.map(p => p.id);
     } catch { /* The keeper's own portraits still work without a local roll. */ }
   }
@@ -127,7 +132,16 @@ export class Darkroom {
   }
 
   look(card: RoomCard, input: ReaderInput, aspect: () => number) {
-    return this.prints ? onLine(card, this.prints.pins, input, aspect) : null;
+    const line = this.prints;
+    if (!line) return null;
+    return onLine(card, line.pins, input, aspect, undefined, {
+      current: line.sheet.contact.indexOf(line.sheet.source),
+      take: index => {
+        if (this.prints !== line) return;
+        this.selected = line.sheet.contact[index]!.id;
+        void this.refresh();
+      },
+    });
   }
 
   stop(): void {
