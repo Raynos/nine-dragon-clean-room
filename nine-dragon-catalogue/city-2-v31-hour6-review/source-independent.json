@@ -1,0 +1,53 @@
+{
+  "white-bank": {
+    "declared": 631,
+    "matchedGit": 631,
+    "checkedSparseWorkingFileBytes": 575,
+    "matchedSparseWorkingFileBytes": 575,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "crossing": {
+    "declared": 617,
+    "matchedGit": 617,
+    "checkedSparseWorkingFileBytes": 563,
+    "matchedSparseWorkingFileBytes": 563,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "5045": {
+    "declared": 617,
+    "matchedGit": 617,
+    "checkedSparseWorkingFileBytes": 563,
+    "matchedSparseWorkingFileBytes": 563,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "100": {
+    "declared": 632,
+    "matchedGit": 632,
+    "checkedSparseWorkingFileBytes": 577,
+    "matchedSparseWorkingFileBytes": 577,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "2668": {
+    "declared": 625,
+    "matchedGit": 625,
+    "checkedSparseWorkingFileBytes": 570,
+    "matchedSparseWorkingFileBytes": 570,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "renderer": {
+    "declared": 645,
+    "matchedGit": 645,
+    "checkedSparseWorkingFileBytes": 591,
+    "matchedSparseWorkingFileBytes": 591,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "sourcePin": "c7cd286cee4e531283634407392ca300b0b25588",
+  "globalDeclarationCount": 3767,
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c"
+}

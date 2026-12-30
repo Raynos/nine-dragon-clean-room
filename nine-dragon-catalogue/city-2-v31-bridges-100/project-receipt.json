@@ -1,0 +1,129 @@
+{
+  "sourceCommit": "c7cd286cee4e531283634407392ca300b0b25588",
+  "camera": "golden/bridges",
+  "cameraSourceSHA": "6f768c1b44575ee279a40900b29bbc4a802f753c34f5bcce9cdbbf62e2716073",
+  "eye": [
+    -55.0,
+    150.0,
+    60.0
+  ],
+  "target": [
+    -40.0,
+    140.0,
+    -120.0
+  ],
+  "verticalFov": 54,
+  "width": 1220,
+  "height": 760,
+  "visibleOrientedFaceBounds": [
+    {
+      "piece": "377",
+      "row": 235239,
+      "cell": "2,1,3",
+      "face": 0,
+      "fullScreenBounds_px": [
+        [
+          423.8575306003154,
+          654.365538264774
+        ],
+        [
+          430.545032312942,
+          770.5042845750359
+        ]
+      ],
+      "faceSpan_px": [
+        6.687501712626613,
+        116.13874631026181
+      ],
+      "pockets": []
+    },
+    {
+      "piece": "377",
+      "row": 235239,
+      "cell": "2,1,3",
+      "face": 4,
+      "fullScreenBounds_px": [
+        [
+          327.8849663667199,
+          658.0851058846442
+        ],
+        [
+          425.3987454699514,
+          770.5042845750359
+        ]
+      ],
+      "faceSpan_px": [
+        97.51377910323151,
+        112.41917869039162
+      ],
+      "pockets": [
+        [
+          12.85707418365439,
+          32.65349139600448
+        ],
+        [
+          15.13013050348286,
+          17.98651814283346
+        ],
+        [
+          17.33167102791765,
+          15.445363400955785
+        ],
+        [
+          15.051912293423356,
+          15.462909529095214
+        ],
+        [
+          14.780271741276351,
+          8.00179013430045
+        ]
+      ]
+    }
+  ],
+  "projectedOutwardFacingPockets": 5,
+  "minSpanStatistics_px": {
+    "min": 8.00179013430045,
+    "median": 15.051912293423356,
+    "max": 15.445363400955785
+  },
+  "pocketsUnder1_5Pixel": 0,
+  "materialBandSpans": [
+    {
+      "piece": "377",
+      "face": 0,
+      "bandMeters": 1.1,
+      "verticalPixelSpan": 6.677628169246418
+    },
+    {
+      "piece": "377",
+      "face": 0,
+      "bandMeters": 3.6,
+      "verticalPixelSpan": 21.854069531077812
+    },
+    {
+      "piece": "377",
+      "face": 0,
+      "bandMeters": 13.6,
+      "verticalPixelSpan": 82.560576095452
+    },
+    {
+      "piece": "377",
+      "face": 4,
+      "bandMeters": 1.1,
+      "verticalPixelSpan": 6.715879448361989
+    },
+    {
+      "piece": "377",
+      "face": 4,
+      "bandMeters": 3.6,
+      "verticalPixelSpan": 21.979255776989817
+    },
+    {
+      "piece": "377",
+      "face": 4,
+      "bandMeters": 13.6,
+      "verticalPixelSpan": 83.03351527041525
+    }
+  ],
+  "scope": "Exact authored lens and native face projection; no depth test/foreground occlusion/live scene shader proof. Priority is broad material mass bands; finer geometry only model demonstration."
+}

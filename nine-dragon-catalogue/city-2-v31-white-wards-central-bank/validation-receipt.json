@@ -1,0 +1,54 @@
+{
+  "uniqueGLBs": 5,
+  "uniqueNormalizedGeometry": 5,
+  "zeroDegenerateTriangles": true,
+  "allFaceVerticesInsideOriginalSourceBounds": true,
+  "representatives": {
+    "04-folded-ceramic-cassette": {
+      "file": "04-folded-ceramic-cassette.glb",
+      "sha256": "ad3620cd85162535b274196febfe1fabc627027bf8601062ec487481059b569a",
+      "normalizedShapeSHA256": "b99de06435bf4b0a5686d271dd25494a408faa265b6f238cbed478a09d1ccd15",
+      "vertices": 64,
+      "triangles": 102,
+      "minTriangleArea": 0.019917748868465424,
+      "normalUnit": true
+    },
+    "05-upper-canted-cap": {
+      "file": "05-upper-canted-cap.glb",
+      "sha256": "b10013f85d713c72dba4cba8a63f98d39da7cf0feca552fa23f5ba668fc638a4",
+      "normalizedShapeSHA256": "b824543741a291e436eea8d79463691866d3f7b868e2dfb169e58abb5c3a0f47",
+      "vertices": 32,
+      "triangles": 50,
+      "minTriangleArea": 0.028799984604120255,
+      "normalUnit": true
+    },
+    "02-transfer-course": {
+      "file": "02-transfer-course.glb",
+      "sha256": "e77d79af5675bad611c64ce692d3d4e6235ea6d5fe2751b598252c89e0fa1c16",
+      "normalizedShapeSHA256": "5526bc66e9d42ae8b86111507a9b013ed28f0c73e139728d1ceb7ebcf70155cd",
+      "vertices": 94,
+      "triangles": 152,
+      "minTriangleArea": 0.028799863532185555,
+      "normalUnit": true
+    },
+    "03-coffered-stone-field": {
+      "file": "03-coffered-stone-field.glb",
+      "sha256": "257ac6c99ed98901a9e378e2338b0cc6e3fc7904ca95ef24ab4204bcacb4e657",
+      "normalizedShapeSHA256": "8e3f608f4d0ac880fd9a136ea99313abd6434789f56328ff2f279ce42683688f",
+      "vertices": 74,
+      "triangles": 122,
+      "minTriangleArea": 0.02879987843334675,
+      "normalUnit": true
+    },
+    "01-radial-deep-spine": {
+      "file": "01-radial-deep-spine.glb",
+      "sha256": "73741e364aa5c5cb3ab52f0458d9e82dc9a457d7ef5e4e7a003d1bbc7ae842b2",
+      "normalizedShapeSHA256": "0b042734392f68cf4758aef98a5c87f9a3b560da9e96621a6f255e38abb307e0",
+      "vertices": 60,
+      "triangles": 98,
+      "minTriangleArea": 0.02879997156560421,
+      "normalUnit": true
+    }
+  },
+  "scope": "Binary structural validation; no native game mount."
+}

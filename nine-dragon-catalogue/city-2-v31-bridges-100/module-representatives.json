@@ -1,0 +1,206 @@
+[
+  {
+    "design": "01-transfer-spandrel",
+    "source": {
+      "row": 235238,
+      "piece": "376",
+      "pieceIndex": 376,
+      "group": "100",
+      "kind": null,
+      "of": "100",
+      "cell": "2,1,3",
+      "center": [
+        -82.271,
+        72.4,
+        -59.787
+      ],
+      "half": [
+        7.83,
+        8.9,
+        1.3
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.07944212859730068,
+        "z": 0,
+        "w": 0.9968394796575475
+      },
+      "hull": null,
+      "was": null,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "tone": "wall",
+      "inside": false,
+      "far": true,
+      "phone": true
+    },
+    "face": 4,
+    "rect": [
+      0.8205128205128205,
+      0.3409090909090909,
+      0.9743589743589743,
+      0.4090909090909091
+    ],
+    "glb": "01-transfer-spandrel-representative.glb",
+    "glbSha256": "b0a7567007363b3e3c81f75f327a548fbed67bb4276cdbe30c08fc0bde3962f3",
+    "triangles": 48,
+    "area_m2": 2.923931292608454,
+    "maxOutsideEnvelope": 0
+  },
+  {
+    "design": "02-shear-slot",
+    "source": {
+      "row": 235239,
+      "piece": "377",
+      "pieceIndex": 377,
+      "group": "100",
+      "kind": null,
+      "of": "100",
+      "cell": "2,1,3",
+      "center": [
+        -82.271,
+        90.2,
+        -59.787
+      ],
+      "half": [
+        7.83,
+        8.9,
+        1.3
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.07944212859730068,
+        "z": 0,
+        "w": 0.9968394796575475
+      },
+      "hull": null,
+      "was": null,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "tone": "wall",
+      "inside": false,
+      "far": true,
+      "phone": true
+    },
+    "face": 4,
+    "rect": [
+      0.23076923076923078,
+      0.022727272727272728,
+      0.358974358974359,
+      0.3181818181818182
+    ],
+    "glb": "02-shear-slot-representative.glb",
+    "glbSha256": "63d73220d7b9567c0b976586b92346dcd522123fe67d2ffd7d3f46609a1417bc",
+    "triangles": 100,
+    "area_m2": 10.558636253244618,
+    "maxOutsideEnvelope": 0
+  },
+  {
+    "design": "03-diamond-coffer",
+    "source": {
+      "row": 235239,
+      "piece": "377",
+      "pieceIndex": 377,
+      "group": "100",
+      "kind": null,
+      "of": "100",
+      "cell": "2,1,3",
+      "center": [
+        -82.271,
+        90.2,
+        -59.787
+      ],
+      "half": [
+        7.83,
+        8.9,
+        1.3
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.07944212859730068,
+        "z": 0,
+        "w": 0.9968394796575475
+      },
+      "hull": null,
+      "was": null,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "tone": "wall",
+      "inside": false,
+      "far": true,
+      "phone": true
+    },
+    "face": 4,
+    "rect": [
+      0.23076923076923078,
+      0.75,
+      0.41025641025641024,
+      0.8863636363636364
+    ],
+    "glb": "03-diamond-coffer-representative.glb",
+    "glbSha256": "289aad468d2c48941bc8bf0f1aad701741ca8799f252c9d47b4440190a118f6a",
+    "triangles": 72,
+    "area_m2": 6.822503425173442,
+    "maxOutsideEnvelope": 0
+  },
+  {
+    "design": "04-raked-masonry",
+    "source": {
+      "row": 235239,
+      "piece": "377",
+      "pieceIndex": 377,
+      "group": "100",
+      "kind": null,
+      "of": "100",
+      "cell": "2,1,3",
+      "center": [
+        -82.271,
+        90.2,
+        -59.787
+      ],
+      "half": [
+        7.83,
+        8.9,
+        1.3
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.07944212859730068,
+        "z": 0,
+        "w": 0.9968394796575475
+      },
+      "hull": null,
+      "was": null,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "tone": "wall",
+      "inside": false,
+      "far": true,
+      "phone": true
+    },
+    "face": 4,
+    "rect": [
+      0.8205128205128205,
+      0.022727272727272728,
+      0.9743589743589743,
+      0.18181818181818182
+    ],
+    "glb": "04-raked-masonry-representative.glb",
+    "glbSha256": "e1b8704c4a65c76ac0162c16f76224654daf0b971c41a6f6ff20130724a3334b",
+    "triangles": 60,
+    "area_m2": 6.822503425173445,
+    "maxOutsideEnvelope": 0
+  }
+]

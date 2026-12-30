@@ -1,0 +1,26 @@
+{
+  "full": {
+    "candidateSceneSHA256": "4fd5b36764501661164caf1449ffda7e9b15761daad7179fbd32ac875eb8646c",
+    "verifiedRows": 427,
+    "allNativeCornersPresent": 427,
+    "originalUpwardFaceTrianglesExact": 1074,
+    "maxOBBOverrunM": 1.5345207046379983e-05,
+    "minimumTriangleAreaM2": 0.017563289031386375,
+    "exactFloat32WeldManifoldRows": 427,
+    "tolerance0p1mmWeldManifoldRows": 0,
+    "triangles": 55120,
+    "vertices": 165360
+  },
+  "lean": {
+    "candidateSceneSHA256": "ba9dfc933213ac95105760b0fbb1750bde5b0077bd5c1d44775eac07eb4d1b4f",
+    "verifiedRows": 427,
+    "allNativeCornersPresent": 427,
+    "originalUpwardFaceTrianglesExact": 1074,
+    "maxOBBOverrunM": 1.5345207046379983e-05,
+    "minimumTriangleAreaM2": 0.0598696693778038,
+    "exactFloat32WeldManifoldRows": 427,
+    "tolerance0p1mmWeldManifoldRows": 0,
+    "triangles": 27068,
+    "vertices": 81204
+  }
+}

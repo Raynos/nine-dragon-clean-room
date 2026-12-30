@@ -1,0 +1,87 @@
+[
+  {
+    "id": "01-arch-folded-web",
+    "file": "01-arch-folded-web.glb",
+    "description": "Double steel arch: broad folded steel web with four-layer rolled lip and recessed facet field. Original four perimeter edges and end connections retained.",
+    "sha256": "92a43a4f7ac866f8485e0574ba74fdc178e8e75524c3b038b276a91134089780",
+    "normalizedGeometrySHA256": "5e852251e1dd07f80d1a5e69ff759239ad24bdf17b500499080b3ed922a4c3a7",
+    "piece": "2461",
+    "row": 237272,
+    "cell": "5,3,3",
+    "candidateTriangles": 260,
+    "half": [
+      10.240502160538805,
+      3.39828659788365,
+      2.3
+    ],
+    "priorSourceRayHits": 15
+  },
+  {
+    "id": "02-hanger-collar-spine",
+    "file": "02-hanger-collar-spine.glb",
+    "description": "Continuous vertical or diagonal hanger: channel inset and repeated large external collar plates inside stock bar envelope; no opening.",
+    "sha256": "a8ccf3ebddf22e285641fe5c6731339ed278971a427b2bded5a8d3255234602d",
+    "normalizedGeometrySHA256": "68b2d521a483dc60a80f4bf263e046f0129edcd90226bef77ba242d444b25907",
+    "piece": "2524",
+    "row": 237335,
+    "cell": "2,4,3",
+    "candidateTriangles": 428,
+    "half": [
+      53.7053767326885,
+      1.2,
+      1.2
+    ],
+    "priorSourceRayHits": 14
+  },
+  {
+    "id": "03-road-fascia-channel",
+    "file": "03-road-fascia-channel.glb",
+    "description": "Existing roadway box girder: three-stage stepped web and longitudinal raised center course; preserve upper bearing/road surface.",
+    "sha256": "99fba72521c2c2d5287b75fe6c70ef4a6616bcf46d3dd6364bed10b3eec54a8b",
+    "normalizedGeometrySHA256": "4b7a2ce4f5f5275afd60c5915d7dd0e64dd6fb0ecc9ed27e42fca1ca1ed75573",
+    "piece": "2694",
+    "row": 237505,
+    "cell": "3,5,3",
+    "candidateTriangles": 188,
+    "half": [
+      11.524999999999999,
+      1.0500000000000114,
+      1.2000000000000028
+    ],
+    "priorSourceRayHits": 4
+  },
+  {
+    "id": "04-bearing-cast-cap",
+    "file": "04-bearing-cast-cap.glb",
+    "description": "Existing transfer and bearing castings: tapered solid shoulder pockets, broad outer collar and inset faceted core; upper bearing face exact.",
+    "sha256": "cff4ee515535284606649fed91cbda44834687c2c3c3d279387d98c197702da4",
+    "normalizedGeometrySHA256": "0a2e4160df358ac31a47bfaa260c5fce2ad0f28ea1526ae45e74ddae76aeb67b",
+    "piece": "2543",
+    "row": 237354,
+    "cell": "2,4,2",
+    "candidateTriangles": 116,
+    "half": [
+      1.2999999999999972,
+      1.8199999999999932,
+      2.556750000000001
+    ],
+    "priorSourceRayHits": 1
+  },
+  {
+    "id": "05-deck-coffer-soffit",
+    "file": "05-deck-coffer-soffit.glb",
+    "description": "Existing deck slab: two-axis recessed solid underside coffers, exact original roof/walking plane and fascia retained.",
+    "sha256": "eb5277c73aff7764f42116836a5d294d5810c5f66e3335ad9e3831b7293d0fa7",
+    "normalizedGeometrySHA256": "fbb5f366ba9ca9c50cdde8acd1fcc4b30d381c39fd93e8f10dbf8472b7410bb6",
+    "piece": "2708",
+    "row": 237519,
+    "cell": "4,5,3",
+    "candidateTriangles": 94,
+    "half": [
+      5.7625,
+      0.35000000000002274,
+      6.5
+    ],
+    "priorSourceRayHits": 3
+  }
+]

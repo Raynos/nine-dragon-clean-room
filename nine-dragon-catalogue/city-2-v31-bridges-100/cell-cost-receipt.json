@@ -1,0 +1,14 @@
+{
+  "cells": {
+    "2,1,3": {
+      "stockTriangles": 36,
+      "candidateTriangles": 2124,
+      "stockVertices": 72,
+      "candidateVertices": 2408,
+      "incrementalTriangles": 2088,
+      "incrementalReservedBytesEstimate": 71776
+    }
+  },
+  "incrementalBytesEstimate": 71776,
+  "scope": "Imported GLB vertex counts plus 3 indices/triangle (20 bytes per native vertex,4 bytes/index). Estimate only; UV and texture memory additional; no Whole allocation proven."
+}

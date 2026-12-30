@@ -1,0 +1,3642 @@
+{
+  "pin": "c7cd286cee4e531283634407392ca300b0b25588",
+  "source": {
+    "id": "golden/train-bridge",
+    "source": {
+      "id": "golden/train-bridge",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        70,
+        290,
+        60
+      ],
+      "target": [
+        0,
+        270,
+        -120
+      ],
+      "fov": 54
+    },
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "at": [
+      0,
+      270,
+      -120
+    ],
+    "hero": {
+      "x": 70,
+      "y": 287,
+      "z": 60
+    },
+    "W": 960,
+    "H": 600,
+    "triangles": 498214,
+    "vertices": 1054698,
+    "cells": 113,
+    "raster": "498214 triangles, 178606 raster candidates"
+  },
+  "scope": "Current stock first-hit native geometry, >=90m, broad >=30m2, including horizontal structural fields. Possible current open district covers within 130m and static skyline flagged, not actual live admission. Clear = no potential cover in this conservative test. No rerender/occlusion retrace. Subset contains exact group283 record only, no rank changes.",
+  "nativeInfo": {
+    "source": "c7cd286cee4e531283634407392ca300b0b25588",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "ranked": [
+    {
+      "key": "group:283",
+      "total": 100390,
+      "wall": 78708,
+      "clear": 100390,
+      "coverRisk": 0,
+      "skyline": 0,
+      "nearCell": 23061,
+      "rows": [
+        {
+          "cell": "2,2,3",
+          "row": 237245,
+          "piece": "2434",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -118.092,
+            186.926,
+            -47.095
+          ],
+          "half": [
+            9.94001031186588,
+            3.744029475750093,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 387,
+          "wallPixels": 361
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237246,
+          "piece": "2435",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -112,
+            204.0555,
+            -47.825
+          ],
+          "half": [
+            8.255728450597204,
+            3.6343353460759333,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 497,
+          "wallPixels": 39
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237247,
+          "piece": "2436",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -106.33500000000001,
+            219.175,
+            -48.469
+          ],
+          "half": [
+            7.903635998703377,
+            3.527568720203756,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 902,
+          "wallPixels": 279
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237248,
+          "piece": "2437",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -99.66499999999999,
+            234.267,
+            -49.1115
+          ],
+          "half": [
+            8.627223090311276,
+            3.4057263134290987,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 722,
+          "wallPixels": 58
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237249,
+          "piece": "2438",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -92,
+            249.222,
+            -49.7485
+          ],
+          "half": [
+            8.191143281007854,
+            3.271054272304063,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 474,
+          "wallPixels": 0
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237278,
+          "piece": "2467",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -112,
+            204.0555,
+            -61.33
+          ],
+          "half": [
+            13.889880390053762,
+            1.2000000000000002,
+            1.2000000000000002
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 77,
+          "wallPixels": 71
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237279,
+          "piece": "2468",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -106.33500000000001,
+            219.175,
+            -60.686
+          ],
+          "half": [
+            13.163237709621441,
+            1.2000000000000002,
+            1.2000000000000002
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 241,
+          "wallPixels": 201
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237280,
+          "piece": "2469",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -99.66499999999999,
+            234.267,
+            -61.3285
+          ],
+          "half": [
+            13.11882228898616,
+            1.2000000000000002,
+            1.2000000000000002
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 222,
+          "wallPixels": 169
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237281,
+          "piece": "2470",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -92,
+            249.222,
+            -60.6915
+          ],
+          "half": [
+            12.352728777480712,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 65,
+          "wallPixels": 52
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237336,
+          "piece": "2525",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.5,
+            239.7475,
+            -60.56099999999999
+          ],
+          "half": [
+            15.561685552985573,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 24,
+          "wallPixels": 24
+        },
+        {
+          "cell": "2,3,3",
+          "row": 237345,
+          "piece": "2534",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.5,
+            226.546,
+            -57.51625
+          ],
+          "half": [
+            1.2999999999999972,
+            1.8199999999999932,
+            6.483750000000001
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 105,
+          "wallPixels": 97
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237250,
+          "piece": "2439",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -84.33500000000001,
+            263.26250000000005,
+            -50.346500000000006
+          ],
+          "half": [
+            7.817894697423342,
+            3.1423425868319024,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 40,
+          "wallPixels": 35
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237251,
+          "piece": "2440",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -76.66499999999999,
+            275.517,
+            -50.8685
+          ],
+          "half": [
+            6.666482224531899,
+            3.0198034684588095,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1360,
+          "wallPixels": 848
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237252,
+          "piece": "2441",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -69,
+            286.047,
+            -51.317
+          ],
+          "half": [
+            6.367281994697597,
+            2.9039338691677674,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1432,
+          "wallPixels": 860
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237283,
+          "piece": "2472",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -76.66499999999999,
+            275.517,
+            -60.7675
+          ],
+          "half": [
+            10.51233662179821,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 555,
+          "wallPixels": 480
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237284,
+          "piece": "2473",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -69,
+            286.047,
+            -61.216
+          ],
+          "half": [
+            9.976177273886034,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 410,
+          "wallPixels": 196
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237335,
+          "piece": "2524",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.5,
+            281.593,
+            -51.120999999999995
+          ],
+          "half": [
+            53.7053767326885,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 3976,
+          "wallPixels": 3976
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237337,
+          "piece": "2526",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.5,
+            260.3705,
+            -61.439499999999995
+          ],
+          "half": [
+            14.915092507255869,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 5,
+          "wallPixels": 5
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237339,
+          "piece": "2528",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.5,
+            280.993,
+            -60.561
+          ],
+          "half": [
+            14.292904708280943,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 405,
+          "wallPixels": 263
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237341,
+          "piece": "2530",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.5,
+            301.6155,
+            -61.439
+          ],
+          "half": [
+            13.699906286175848,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 402,
+          "wallPixels": 258
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237348,
+          "piece": "2537",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -80.5,
+            303.27549999999997,
+            -52.0445
+          ],
+          "half": [
+            32.00321906465036,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 3166,
+          "wallPixels": 3166
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237349,
+          "piece": "2538",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -80.5,
+            282.759,
+            -61.424
+          ],
+          "half": [
+            13.987604977264693,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 204,
+          "wallPixels": 139
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237350,
+          "piece": "2539",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -80.5,
+            302.6755,
+            -60.576
+          ],
+          "half": [
+            13.406056364568975,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 470,
+          "wallPixels": 311
+        },
+        {
+          "cell": "2,4,3",
+          "row": 237354,
+          "piece": "2543",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -80.5,
+            270.069,
+            -58.44325
+          ],
+          "half": [
+            1.2999999999999972,
+            1.8199999999999932,
+            5.556750000000001
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 337,
+          "wallPixels": 331
+        },
+        {
+          "cell": "1,4,3",
+          "row": 237313,
+          "piece": "2502",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -156,
+            262.769,
+            -60.575500000000005
+          ],
+          "half": [
+            14.605680786940397,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 39,
+          "wallPixels": 34
+        },
+        {
+          "cell": "1,4,3",
+          "row": 237314,
+          "piece": "2503",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -156,
+            282.7065,
+            -61.424499999999995
+          ],
+          "half": [
+            13.996836874808542,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 49,
+          "wallPixels": 37
+        },
+        {
+          "cell": "1,4,3",
+          "row": 237327,
+          "piece": "2516",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -137,
+            282.7065,
+            -60.5755
+          ],
+          "half": [
+            13.99683687480854,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 314,
+          "wallPixels": 222
+        },
+        {
+          "cell": "1,4,3",
+          "row": 237329,
+          "piece": "2518",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -137,
+            302.644,
+            -61.425
+          ],
+          "half": [
+            13.414527088198072,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 294,
+          "wallPixels": 188
+        },
+        {
+          "cell": "5,3,3",
+          "row": 237272,
+          "piece": "2461",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            84.75,
+            242.9885,
+            -49.4825
+          ],
+          "half": [
+            10.240502160538805,
+            3.39828659788365,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 5800,
+          "wallPixels": 5362
+        },
+        {
+          "cell": "5,3,3",
+          "row": 237273,
+          "piece": "2462",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            93.25,
+            223.64600000000002,
+            -48.659
+          ],
+          "half": [
+            10.905319115000722,
+            3.5539581303931795,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1129,
+          "wallPixels": 1009
+        },
+        {
+          "cell": "5,4,3",
+          "row": 237270,
+          "piece": "2459",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            69,
+            271.4035,
+            -50.6935
+          ],
+          "half": [
+            7.204412016257807,
+            3.128693085291303,
+            2.3
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1664,
+          "wallPixels": 1463
+        },
+        {
+          "cell": "5,4,3",
+          "row": 237271,
+          "piece": "2460",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            76.66499999999999,
+            258.802,
+            -50.156499999999994
+          ],
+          "half": [
+            7.55640498186804,
+            3.256738699777663,
+            2.3
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1010,
+          "wallPixels": 980
+        },
+        {
+          "cell": "5,4,3",
+          "row": 237384,
+          "piece": "2573",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            80.5,
+            294.438,
+            -51.668
+          ],
+          "half": [
+            40.848735206857995,
+            1.2,
+            1.2
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 5737,
+          "wallPixels": 5737
+        },
+        {
+          "cell": "5,4,3",
+          "row": 237385,
+          "piece": "2574",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            80.5,
+            264.80400000000003,
+            -60.588
+          ],
+          "half": [
+            14.34466548930299,
+            0.6,
+            0.6
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 22,
+          "wallPixels": 5
+        },
+        {
+          "cell": "5,4,3",
+          "row": 237386,
+          "piece": "2575",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            80.5,
+            284.16,
+            -61.4125
+          ],
+          "half": [
+            13.747349426343972,
+            0.6,
+            0.6
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 154,
+          "wallPixels": 40
+        },
+        {
+          "cell": "5,4,3",
+          "row": 237388,
+          "piece": "2577",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            80.5,
+            303.516,
+            -60.588
+          ],
+          "half": [
+            13.174574186667284,
+            0.6,
+            0.6
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 107,
+          "wallPixels": 41
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237253,
+          "piece": "2442",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -61.335,
+            295.915,
+            -51.737
+          ],
+          "half": [
+            6.136337425533249,
+            2.7950501473271205,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1415,
+          "wallPixels": 840
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237254,
+          "piece": "2443",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -53.665,
+            303.9905,
+            -52.081
+          ],
+          "half": [
+            5.054466861104131,
+            2.693569536399364,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1131,
+          "wallPixels": 707
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237255,
+          "piece": "2444",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -46,
+            310.3275,
+            -52.351
+          ],
+          "half": [
+            4.896228778355855,
+            2.6002213014603006,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1143,
+          "wallPixels": 706
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237256,
+          "piece": "2445",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -38.335,
+            316.2075,
+            -52.6015
+          ],
+          "half": [
+            4.76915102507774,
+            2.5157050191239785,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1148,
+          "wallPixels": 697
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237285,
+          "piece": "2474",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -61.335,
+            295.915,
+            -60.796
+          ],
+          "half": [
+            9.506008100143823,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 395,
+          "wallPixels": 372
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237286,
+          "piece": "2475",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -53.665,
+            303.9905,
+            -61.14
+          ],
+          "half": [
+            8.567414793857004,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 295,
+          "wallPixels": 126
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237287,
+          "piece": "2476",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -46,
+            310.3275,
+            -60.870000000000005
+          ],
+          "half": [
+            8.256231419358357,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 375,
+          "wallPixels": 374
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237288,
+          "piece": "2477",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -38.335,
+            316.2075,
+            -61.12050000000001
+          ],
+          "half": [
+            7.979416238046495,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 282,
+          "wallPixels": 68
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237357,
+          "piece": "2546",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -57.5,
+            318.524,
+            -52.694
+          ],
+          "half": [
+            16.7408934050725,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1765,
+          "wallPixels": 1765
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237358,
+          "piece": "2547",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -57.5,
+            317.924,
+            -60.376999999999995
+          ],
+          "half": [
+            16.829304828185865,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 530,
+          "wallPixels": 284
+        },
+        {
+          "cell": "3,4,3",
+          "row": 237359,
+          "piece": "2548",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -57.5,
+            300.701,
+            -59.0955
+          ],
+          "half": [
+            1.2999999999999972,
+            1.8199999999999932,
+            4.904499999999999
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 309,
+          "wallPixels": 295
+        },
+        {
+          "cell": "4,4,3",
+          "row": 237264,
+          "piece": "2453",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            23,
+            319.63750000000005,
+            -52.748000000000005
+          ],
+          "half": [
+            4.421627782841973,
+            2.507072301991127,
+            2.3
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1066,
+          "wallPixels": 1065
+        },
+        {
+          "cell": "4,4,3",
+          "row": 237265,
+          "piece": "2454",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            30.665,
+            315.0215,
+            -52.551500000000004
+          ],
+          "half": [
+            4.529746516086748,
+            2.5905698395050627,
+            2.3
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1216,
+          "wallPixels": 1202
+        },
+        {
+          "cell": "4,4,3",
+          "row": 237266,
+          "piece": "2455",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            38.335,
+            308.938,
+            -52.292
+          ],
+          "half": [
+            5.313896781082606,
+            2.6830600682713994,
+            2.3
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1619,
+          "wallPixels": 1530
+        },
+        {
+          "cell": "4,4,3",
+          "row": 237267,
+          "piece": "2456",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            46,
+            301.3415,
+            -51.968
+          ],
+          "half": [
+            5.484063388583307,
+            2.783630143093501,
+            2.3
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1890,
+          "wallPixels": 1758
+        },
+        {
+          "cell": "4,4,3",
+          "row": 237268,
+          "piece": "2457",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            53.665,
+            293.19550000000004,
+            -51.6215
+          ],
+          "half": [
+            5.70840130859771,
+            2.8917255416205,
+            2.3
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 2151,
+          "wallPixels": 2026
+        },
+        {
+          "cell": "4,4,3",
+          "row": 237269,
+          "piece": "2458",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            61.335,
+            283.2355,
+            -51.197500000000005
+          ],
+          "half": [
+            6.903837012850175,
+            3.006932027016777,
+            2.3
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 2884,
+          "wallPixels": 2626
+        },
+        {
+          "cell": "4,4,3",
+          "row": 237377,
+          "piece": "2566",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            57.5,
+            312.7,
+            -52.446
+          ],
+          "half": [
+            22.570170934222023,
+            1.2,
+            1.2
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 3365,
+          "wallPixels": 3365
+        },
+        {
+          "cell": "4,4,3",
+          "row": 237378,
+          "piece": "2567",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            57.5,
+            301.875,
+            -61.435500000000005
+          ],
+          "half": [
+            13.62731438141795,
+            0.6,
+            0.6
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 176,
+          "wallPixels": 42
+        },
+        {
+          "cell": "1,2,2",
+          "row": 237275,
+          "piece": "2464",
+          "group": "283",
+          "kind": "",
+          "paint": 80,
+          "center": [
+            -132.85625,
+            167,
+            -66.6
+          ],
+          "half": [
+            4.856250000000003,
+            6,
+            2.6000000000000014
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1,
+          "wallPixels": 0
+        },
+        {
+          "cell": "2,3,2",
+          "row": 237211,
+          "piece": "2400",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -106.33500000000001,
+            219.175,
+            -73.531
+          ],
+          "half": [
+            7.903635998703377,
+            3.527568720203756,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 298,
+          "wallPixels": 89
+        },
+        {
+          "cell": "2,3,2",
+          "row": 237212,
+          "piece": "2401",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -99.66499999999999,
+            234.267,
+            -72.8885
+          ],
+          "half": [
+            8.627223090311276,
+            3.4057263134290987,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1178,
+          "wallPixels": 636
+        },
+        {
+          "cell": "2,3,2",
+          "row": 237213,
+          "piece": "2402",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -92,
+            249.222,
+            -72.2515
+          ],
+          "half": [
+            8.191143281007854,
+            3.271054272304063,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 601,
+          "wallPixels": 322
+        },
+        {
+          "cell": "2,4,2",
+          "row": 237214,
+          "piece": "2403",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -84.33500000000001,
+            263.26250000000005,
+            -71.65350000000001
+          ],
+          "half": [
+            7.817894697423342,
+            3.1423425868319024,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 227,
+          "wallPixels": 104
+        },
+        {
+          "cell": "2,4,2",
+          "row": 237215,
+          "piece": "2404",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -76.66499999999999,
+            275.517,
+            -71.1315
+          ],
+          "half": [
+            6.666482224531899,
+            3.0198034684588095,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 859,
+          "wallPixels": 410
+        },
+        {
+          "cell": "2,4,2",
+          "row": 237216,
+          "piece": "2405",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -69,
+            286.047,
+            -70.68299999999999
+          ],
+          "half": [
+            6.367281994697597,
+            2.9039338691677674,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1005,
+          "wallPixels": 550
+        },
+        {
+          "cell": "2,4,2",
+          "row": 237334,
+          "piece": "2523",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.5,
+            281.593,
+            -70.87899999999999
+          ],
+          "half": [
+            53.7053767326885,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 409,
+          "wallPixels": 409
+        },
+        {
+          "cell": "2,4,2",
+          "row": 237347,
+          "piece": "2536",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -80.5,
+            303.27549999999997,
+            -69.9555
+          ],
+          "half": [
+            32.00321906465036,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1087,
+          "wallPixels": 1087
+        },
+        {
+          "cell": "3,4,2",
+          "row": 237217,
+          "piece": "2406",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -61.335,
+            295.915,
+            -70.263
+          ],
+          "half": [
+            6.136337425533249,
+            2.7950501473271205,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 921,
+          "wallPixels": 467
+        },
+        {
+          "cell": "3,4,2",
+          "row": 237218,
+          "piece": "2407",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -53.665,
+            303.9905,
+            -69.919
+          ],
+          "half": [
+            5.054466861104131,
+            2.693569536399364,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 800,
+          "wallPixels": 470
+        },
+        {
+          "cell": "3,4,2",
+          "row": 237219,
+          "piece": "2408",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -46,
+            310.3275,
+            -69.649
+          ],
+          "half": [
+            4.896228778355855,
+            2.6002213014603006,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 727,
+          "wallPixels": 391
+        },
+        {
+          "cell": "3,4,2",
+          "row": 237220,
+          "piece": "2409",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -38.335,
+            316.2075,
+            -69.39850000000001
+          ],
+          "half": [
+            4.76915102507774,
+            2.5157050191239785,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 657,
+          "wallPixels": 318
+        },
+        {
+          "cell": "3,4,2",
+          "row": 237356,
+          "piece": "2545",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -57.5,
+            318.524,
+            -69.306
+          ],
+          "half": [
+            16.7408934050725,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 634,
+          "wallPixels": 634
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237221,
+          "piece": "2410",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -30.665,
+            320.71450000000004,
+            -69.2065
+          ],
+          "half": [
+            4.185246408516467,
+            2.4410182062663326,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 468,
+          "wallPixels": 232
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237222,
+          "piece": "2411",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -23,
+            323.8905,
+            -69.071
+          ],
+          "half": [
+            4.114304102761482,
+            2.3777955544225224,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 687,
+          "wallPixels": 436
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237223,
+          "piece": "2412",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -15.335,
+            326.6925,
+            -68.95150000000001
+          ],
+          "half": [
+            4.049889566395609,
+            2.3286123796792686,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 501,
+          "wallPixels": 267
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237224,
+          "piece": "2413",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -7.665,
+            327.7885,
+            -68.905
+          ],
+          "half": [
+            3.840459119688686,
+            2.300332740824254,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 392,
+          "wallPixels": 274
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237361,
+          "piece": "2550",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -34.5,
+            327.6405,
+            -68.91749999999999
+          ],
+          "half": [
+            7.616120830186451,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 65,
+          "wallPixels": 65
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237504,
+          "piece": "2693",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -46,
+            336,
+            -68.6
+          ],
+          "half": [
+            11.524999999999999,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 171,
+          "wallPixels": 78
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237511,
+          "piece": "2700",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -23,
+            337.4,
+            -67.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            3.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 4,
+          "wallPixels": 0
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237512,
+          "piece": "2701",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -23,
+            336,
+            -68.6
+          ],
+          "half": [
+            11.524999999999999,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 143,
+          "wallPixels": 113
+        },
+        {
+          "cell": "3,5,2",
+          "row": 237519,
+          "piece": "2708",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -5.7625,
+            337.4,
+            -67.5
+          ],
+          "half": [
+            5.7625,
+            0.35000000000002274,
+            3.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 21,
+          "wallPixels": 0
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237225,
+          "piece": "2414",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            0,
+            327.2285,
+            -68.929
+          ],
+          "half": [
+            3.8464925906597043,
+            2.3242963453968692,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 332,
+          "wallPixels": 203
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237226,
+          "piece": "2415",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            7.665,
+            326.3635,
+            -68.96549999999999
+          ],
+          "half": [
+            3.868756583193107,
+            2.371691691877501,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 263,
+          "wallPixels": 154
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237227,
+          "piece": "2416",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            15.335,
+            323.84950000000003,
+            -69.07249999999999
+          ],
+          "half": [
+            4.3281122328331465,
+            2.4335869656984146,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 14,
+          "wallPixels": 5
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237371,
+          "piece": "2560",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            34.5,
+            324.45849999999996,
+            -69.0535
+          ],
+          "half": [
+            10.801024696759114,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 946,
+          "wallPixels": 946
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237519,
+          "piece": "2708",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            5.7625,
+            337.4,
+            -67.5
+          ],
+          "half": [
+            5.7625,
+            0.35000000000002274,
+            3.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 45,
+          "wallPixels": 0
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237527,
+          "piece": "2716",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            23,
+            337.4,
+            -67.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            3.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 158,
+          "wallPixels": 0
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237528,
+          "piece": "2717",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            23,
+            336,
+            -68.6
+          ],
+          "half": [
+            11.524999999999999,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 636,
+          "wallPixels": 393
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237535,
+          "piece": "2724",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            46,
+            337.4,
+            -67.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            3.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 362,
+          "wallPixels": 0
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237536,
+          "piece": "2725",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            46,
+            336,
+            -68.6
+          ],
+          "half": [
+            11.524999999999999,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1076,
+          "wallPixels": 710
+        },
+        {
+          "cell": "4,5,2",
+          "row": 237543,
+          "piece": "2732",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            60.7375,
+            337.4,
+            -67.5
+          ],
+          "half": [
+            3.2624999999999993,
+            0.35000000000002274,
+            3.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 8,
+          "wallPixels": 0
+        },
+        {
+          "cell": "4,4,2",
+          "row": 237229,
+          "piece": "2418",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            30.665,
+            315.0215,
+            -69.4485
+          ],
+          "half": [
+            4.529746516086747,
+            2.5905698395050627,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 12,
+          "wallPixels": 7
+        },
+        {
+          "cell": "4,4,2",
+          "row": 237230,
+          "piece": "2419",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            38.335,
+            308.938,
+            -69.708
+          ],
+          "half": [
+            5.313896781082606,
+            2.6830600682713994,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 150,
+          "wallPixels": 133
+        },
+        {
+          "cell": "4,4,2",
+          "row": 237231,
+          "piece": "2420",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            46,
+            301.3415,
+            -70.032
+          ],
+          "half": [
+            5.484063388583307,
+            2.783630143093501,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 215,
+          "wallPixels": 187
+        },
+        {
+          "cell": "4,4,2",
+          "row": 237232,
+          "piece": "2421",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            53.665,
+            293.19550000000004,
+            -70.3785
+          ],
+          "half": [
+            5.708401308597711,
+            2.8917255416205,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 134,
+          "wallPixels": 124
+        },
+        {
+          "cell": "4,4,2",
+          "row": 237233,
+          "piece": "2422",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            61.335,
+            283.2355,
+            -70.80250000000001
+          ],
+          "half": [
+            6.903837012850175,
+            3.006932027016777,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 366,
+          "wallPixels": 359
+        },
+        {
+          "cell": "4,4,2",
+          "row": 237376,
+          "piece": "2565",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            57.5,
+            312.7,
+            -69.554
+          ],
+          "half": [
+            22.570170934222023,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1381,
+          "wallPixels": 1381
+        },
+        {
+          "cell": "5,4,2",
+          "row": 237234,
+          "piece": "2423",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            69,
+            271.4035,
+            -71.3065
+          ],
+          "half": [
+            7.204412016257807,
+            3.128693085291303,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 315,
+          "wallPixels": 310
+        },
+        {
+          "cell": "5,4,2",
+          "row": 237235,
+          "piece": "2424",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            76.66499999999999,
+            258.802,
+            -71.8435
+          ],
+          "half": [
+            7.55640498186804,
+            3.256738699777663,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 4,
+          "wallPixels": 0
+        },
+        {
+          "cell": "5,4,2",
+          "row": 237383,
+          "piece": "2572",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            80.5,
+            294.438,
+            -70.332
+          ],
+          "half": [
+            40.848735206857995,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 2132,
+          "wallPixels": 2132
+        },
+        {
+          "cell": "5,3,2",
+          "row": 237236,
+          "piece": "2425",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            84.75,
+            242.9885,
+            -72.5175
+          ],
+          "half": [
+            10.240502160538805,
+            3.39828659788365,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 174,
+          "wallPixels": 174
+        },
+        {
+          "cell": "5,3,2",
+          "row": 237237,
+          "piece": "2426",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            93.25,
+            223.64600000000002,
+            -73.34100000000001
+          ],
+          "half": [
+            10.905319115000722,
+            3.5539581303931795,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 130,
+          "wallPixels": 126
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237257,
+          "piece": "2446",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -30.665,
+            320.71450000000004,
+            -52.7935
+          ],
+          "half": [
+            4.185246408516467,
+            2.4410182062663326,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 953,
+          "wallPixels": 637
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237258,
+          "piece": "2447",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -23,
+            323.8905,
+            -52.929
+          ],
+          "half": [
+            4.114304102761482,
+            2.3777955544225224,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 990,
+          "wallPixels": 652
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237259,
+          "piece": "2448",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -15.335,
+            326.6925,
+            -53.048500000000004
+          ],
+          "half": [
+            4.049889566395609,
+            2.3286123796792686,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 991,
+          "wallPixels": 658
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237260,
+          "piece": "2449",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            -7.665,
+            327.7885,
+            -53.095
+          ],
+          "half": [
+            3.840459119688686,
+            2.300332740824254,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 818,
+          "wallPixels": 651
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237289,
+          "piece": "2478",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -30.665,
+            320.71450000000004,
+            -60.9285
+          ],
+          "half": [
+            7.485440367807361,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 341,
+          "wallPixels": 292
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237290,
+          "piece": "2479",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -23,
+            323.8905,
+            -61.06400000000001
+          ],
+          "half": [
+            7.333515067823887,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 196,
+          "wallPixels": 30
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237291,
+          "piece": "2480",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -15.335,
+            326.6925,
+            -60.944500000000005
+          ],
+          "half": [
+            7.19853301027369,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 145,
+          "wallPixels": 88
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237292,
+          "piece": "2481",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -7.665,
+            327.7885,
+            -60.991
+          ],
+          "half": [
+            7.044009529380267,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 61,
+          "wallPixels": 0
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237362,
+          "piece": "2551",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -34.5,
+            327.6405,
+            -53.082499999999996
+          ],
+          "half": [
+            7.616120830186451,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 806,
+          "wallPixels": 806
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237367,
+          "piece": "2556",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -11.5,
+            327.993,
+            -59.67675
+          ],
+          "half": [
+            1.3000000000000007,
+            1.8199999999999932,
+            4.323250000000002
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 135,
+          "wallPixels": 51
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237495,
+          "piece": "2684",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -60.7375,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            3.2624999999999993,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 100,
+          "wallPixels": 59
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237503,
+          "piece": "2692",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -46,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 390,
+          "wallPixels": 226
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237505,
+          "piece": "2694",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -46,
+            336,
+            -53.4
+          ],
+          "half": [
+            11.524999999999999,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 910,
+          "wallPixels": 659
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237511,
+          "piece": "2700",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -23,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 474,
+          "wallPixels": 275
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237513,
+          "piece": "2702",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -23,
+            336,
+            -53.4
+          ],
+          "half": [
+            11.524999999999999,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1093,
+          "wallPixels": 788
+        },
+        {
+          "cell": "3,5,3",
+          "row": 237519,
+          "piece": "2708",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -5.7625,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            5.7625,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 295,
+          "wallPixels": 156
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237261,
+          "piece": "2450",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            0,
+            327.2285,
+            -53.071
+          ],
+          "half": [
+            3.8464925906597043,
+            2.3242963453968692,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 871,
+          "wallPixels": 718
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237262,
+          "piece": "2451",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            7.665,
+            326.3635,
+            -53.034499999999994
+          ],
+          "half": [
+            3.868756583193107,
+            2.371691691877501,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 951,
+          "wallPixels": 798
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237263,
+          "piece": "2452",
+          "group": "283",
+          "kind": "",
+          "paint": 38,
+          "center": [
+            15.335,
+            323.84950000000003,
+            -52.927499999999995
+          ],
+          "half": [
+            4.3281122328331465,
+            2.4335869656984146,
+            2.3
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 934,
+          "wallPixels": 932
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237293,
+          "piece": "2482",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            0,
+            327.2285,
+            -61.015
+          ],
+          "half": [
+            7.067412627687733,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 113,
+          "wallPixels": 33
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237294,
+          "piece": "2483",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            7.665,
+            326.3635,
+            -60.9785
+          ],
+          "half": [
+            7.110134000143742,
+            1.1,
+            1.1
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 50,
+          "wallPixels": 4
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237372,
+          "piece": "2561",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            34.5,
+            324.45849999999996,
+            -52.9465
+          ],
+          "half": [
+            10.801024696759113,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1640,
+          "wallPixels": 1640
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237379,
+          "piece": "2568",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            57.5,
+            322.32500000000005,
+            -60.564499999999995
+          ],
+          "half": [
+            13.06788166651351,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 109,
+          "wallPixels": 39
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237519,
+          "piece": "2708",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            5.7625,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            5.7625,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 367,
+          "wallPixels": 173
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237527,
+          "piece": "2716",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            23,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 427,
+          "wallPixels": 80
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237529,
+          "piece": "2718",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            23,
+            336,
+            -53.4
+          ],
+          "half": [
+            11.524999999999999,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1354,
+          "wallPixels": 886
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237535,
+          "piece": "2724",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            46,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 254,
+          "wallPixels": 0
+        },
+        {
+          "cell": "4,5,3",
+          "row": 237537,
+          "piece": "2726",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            46,
+            336,
+            -53.4
+          ],
+          "half": [
+            11.524999999999999,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 116,
+          "wallPixels": 3
+        },
+        {
+          "cell": "1,4,2",
+          "row": 237309,
+          "piece": "2498",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -156,
+            293.275,
+            -70.38149999999999
+          ],
+          "half": [
+            42.01278813944629,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 734,
+          "wallPixels": 734
+        },
+        {
+          "cell": "1,4,2",
+          "row": 237323,
+          "piece": "2512",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -137,
+            293.275,
+            -70.38149999999999
+          ],
+          "half": [
+            42.01278813944629,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1688,
+          "wallPixels": 1688
+        },
+        {
+          "cell": "1,4,2",
+          "row": 237434,
+          "piece": "2623",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -146.5,
+            262.919,
+            -71.668
+          ],
+          "half": [
+            13.886321399132314,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 79,
+          "wallPixels": 35
+        },
+        {
+          "cell": "1,4,2",
+          "row": 237435,
+          "piece": "2624",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -146.5,
+            283.1565,
+            -70.806
+          ],
+          "half": [
+            13.8859570520004,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 272,
+          "wallPixels": 113
+        },
+        {
+          "cell": "1,4,2",
+          "row": 237437,
+          "piece": "2626",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -146.5,
+            303.3935,
+            -69.944
+          ],
+          "half": [
+            13.885957052000421,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 288,
+          "wallPixels": 130
+        },
+        {
+          "cell": "1,5,3",
+          "row": 237331,
+          "piece": "2520",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -137,
+            322.5815,
+            -60.5755
+          ],
+          "half": [
+            12.861220568048745,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 209,
+          "wallPixels": 156
+        },
+        {
+          "cell": "1,5,2",
+          "row": 237439,
+          "piece": "2628",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -146.5,
+            323.631,
+            -69.082
+          ],
+          "half": [
+            13.886321399132314,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 280,
+          "wallPixels": 87
+        },
+        {
+          "cell": "1,5,2",
+          "row": 237463,
+          "piece": "2652",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -163.25,
+            336,
+            -68.6
+          ],
+          "half": [
+            13.775000000000006,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 3,
+          "wallPixels": 0
+        },
+        {
+          "cell": "1,5,2",
+          "row": 237472,
+          "piece": "2661",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -138.7625,
+            336,
+            -68.6
+          ],
+          "half": [
+            10.762500000000003,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 54,
+          "wallPixels": 24
+        },
+        {
+          "cell": "2,5,3",
+          "row": 237343,
+          "piece": "2532",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.5,
+            322.23850000000004,
+            -60.5605
+          ],
+          "half": [
+            13.138152628889646,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 441,
+          "wallPixels": 311
+        },
+        {
+          "cell": "2,5,3",
+          "row": 237352,
+          "piece": "2541",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -80.5,
+            322.592,
+            -61.4245
+          ],
+          "half": [
+            12.853083919822511,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 523,
+          "wallPixels": 301
+        },
+        {
+          "cell": "2,5,3",
+          "row": 237479,
+          "piece": "2668",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -115,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.525000000000006,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 163,
+          "wallPixels": 93
+        },
+        {
+          "cell": "2,5,3",
+          "row": 237481,
+          "piece": "2670",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -115,
+            336,
+            -53.4
+          ],
+          "half": [
+            11.525000000000006,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 439,
+          "wallPixels": 309
+        },
+        {
+          "cell": "2,5,3",
+          "row": 237487,
+          "piece": "2676",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -92,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.525000000000006,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 278,
+          "wallPixels": 159
+        },
+        {
+          "cell": "2,5,3",
+          "row": 237489,
+          "piece": "2678",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -92,
+            336,
+            -53.4
+          ],
+          "half": [
+            11.525000000000006,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 643,
+          "wallPixels": 470
+        },
+        {
+          "cell": "2,5,3",
+          "row": 237495,
+          "piece": "2684",
+          "group": "283",
+          "kind": "slab",
+          "paint": 18,
+          "center": [
+            -72.2625,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            8.262500000000003,
+            0.35000000000002274,
+            6.5
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 228,
+          "wallPixels": 134
+        },
+        {
+          "cell": "2,5,3",
+          "row": 237497,
+          "piece": "2686",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -72.2625,
+            336,
+            -53.4
+          ],
+          "half": [
+            8.262500000000003,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 557,
+          "wallPixels": 392
+        },
+        {
+          "cell": "2,5,2",
+          "row": 237480,
+          "piece": "2669",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -115,
+            336,
+            -68.6
+          ],
+          "half": [
+            11.525000000000006,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 82,
+          "wallPixels": 24
+        },
+        {
+          "cell": "2,5,2",
+          "row": 237488,
+          "piece": "2677",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -92,
+            336,
+            -68.6
+          ],
+          "half": [
+            11.525000000000006,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 74,
+          "wallPixels": 28
+        },
+        {
+          "cell": "2,5,2",
+          "row": 237496,
+          "piece": "2685",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -72.2625,
+            336,
+            -68.6
+          ],
+          "half": [
+            8.262500000000003,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 96,
+          "wallPixels": 34
+        },
+        {
+          "cell": "5,5,3",
+          "row": 237390,
+          "piece": "2579",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            80.5,
+            322.872,
+            -61.4125
+          ],
+          "half": [
+            12.629679103207648,
+            0.6,
+            0.6
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 115,
+          "wallPixels": 34
+        },
+        {
+          "cell": "5,5,2",
+          "row": 237544,
+          "piece": "2733",
+          "group": "283",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            72.2625,
+            336,
+            -68.6
+          ],
+          "half": [
+            8.262500000000003,
+            1.0500000000000114,
+            1.2000000000000028
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 599,
+          "wallPixels": 237
+        }
+      ]
+    }
+  ],
+  "originalFullAreaRankSHA256": "32d2a236c1aef7bf06f192fa0a8099149036c449eebb0a0f2c789de07dc7b3d7"
+}

@@ -1,0 +1,8164 @@
+{
+  "source": "c7cd286cee4e531283634407392ca300b0b25588",
+  "eye": [
+    181.3378709417951,
+    252.509484998911,
+    27.214683350466416
+  ],
+  "target": [
+    195.34237627378852,
+    249.7260229797097,
+    41.21918868245983
+  ],
+  "verticalFov": 52,
+  "resolution": [
+    1440,
+    900
+  ],
+  "localRows": 1403,
+  "scope": "Exact source camera; bounding projection of candidate fit boxes, opaque rectangle orientation, 3x3 ray-to-front-depth samples against stock LOCAL OBBs only. Not actual visible pixels; excludes far context beyond extracted neighborhood, terrain, masks, atmosphere and renderer. Candidate shape might not fill its entire bounds. Small local clear rays are only provisional.",
+  "families": {
+    "03-diamond-coffer": {
+      "frontFacingInFrame": 7,
+      "minBoundingSpanPixelsMedian": 9.679745285866602,
+      "atLeast2pxMinDimension": 7,
+      "atLeast4pxMinDimension": 7,
+      "localAnyClear": 1,
+      "localClearRays": 2
+    },
+    "04-castellated-fascia": {
+      "frontFacingInFrame": 14,
+      "minBoundingSpanPixelsMedian": 8.488417012226748,
+      "atLeast2pxMinDimension": 14,
+      "atLeast4pxMinDimension": 14,
+      "localAnyClear": 4,
+      "localClearRays": 24
+    },
+    "01-stepped-corbel": {
+      "frontFacingInFrame": 18,
+      "minBoundingSpanPixelsMedian": 7.758041062857838,
+      "atLeast2pxMinDimension": 18,
+      "atLeast4pxMinDimension": 16,
+      "localAnyClear": 5,
+      "localClearRays": 34
+    },
+    "02-keel-pilaster": {
+      "frontFacingInFrame": 24,
+      "minBoundingSpanPixelsMedian": 6.2319597090321395,
+      "atLeast2pxMinDimension": 24,
+      "atLeast4pxMinDimension": 22,
+      "localAnyClear": 15,
+      "localClearRays": 121
+    },
+    "05-folded-cassette": {
+      "frontFacingInFrame": 21,
+      "minBoundingSpanPixelsMedian": 5.844899856796246,
+      "atLeast2pxMinDimension": 21,
+      "atLeast4pxMinDimension": 21,
+      "localAnyClear": 9,
+      "localClearRays": 69
+    }
+  },
+  "records": [
+    {
+      "piece": "22416",
+      "row": 261115,
+      "front": "233.56 254.30 190.05 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.3197950868606565,
+        2.733515174865723,
+        6.16100016784668,
+        5.696996757507329
+      ],
+      "projectedBounds": [
+        1150.465537431598,
+        300.19431082236434,
+        1159.603151751333,
+        318.38213094766655
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.137614319734894,
+        18.18782012530221
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22416",
+      "row": 261115,
+      "front": "233.56 254.30 190.05 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        2.530622566223144,
+        2.954205080986023,
+        4.036996757507325
+      ],
+      "projectedBounds": [
+        1156.7227738857846,
+        310.528728642763,
+        1165.0885330453666,
+        319.6139626472112
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.365759159582012,
+        9.085234004448239
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22416",
+      "row": 261115,
+      "front": "233.56 254.30 190.05 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        5.590622566223144,
+        2.954205080986023,
+        6.596996757507324
+      ],
+      "projectedBounds": [
+        1157.16983528554,
+        295.05065404813575,
+        1166.1024273447774,
+        301.438315653326
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.932592059237322,
+        6.38766160519026
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22416",
+      "row": 261115,
+      "front": "233.56 254.30 190.05 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.3197950868606565,
+        0.113,
+        6.16100016784668,
+        1.0369967575073242
+      ],
+      "projectedBounds": [
+        1148.8082014091199,
+        328.57408895353876,
+        1157.761772629733,
+        334.3273719767907
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.953571220613185,
+        5.7532830232519245
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22297",
+      "row": 260996,
+      "front": "235.48 252.65 235.38 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.3995599727630617,
+        0.113,
+        3.3979069873272167,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1228.6153618811268,
+        307.51296425264957,
+        1234.1451247629375,
+        331.7119530350706
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.529762881810711,
+        24.198988782421054
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22297",
+      "row": 260996,
+      "front": "235.48 252.65 235.38 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.3515599327087395,
+        2.806400068283081,
+        6.170999919891358,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1225.8400278722056,
+        307.3732723986676,
+        1230.1630904049039,
+        318.34911166044105
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.323062532698259,
+        10.975839261773444
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22297",
+      "row": 260996,
+      "front": "235.48 252.65 235.38 z-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.6960929325641407,
+        0.7730060558318966,
+        3.9844399471282954,
+        2.380400068283081
+      ],
+      "projectedBounds": [
+        1302.3931409324932,
+        320.48237392558957,
+        1306.7701992275033,
+        328.8442262505152
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.377058295010102,
+        8.361852324925621
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22306",
+      "row": 261005,
+      "front": "234.90 252.65 229.24 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.2662399559021,
+        0.113,
+        6.072999870300293,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1217.6816859676442,
+        307.04300806550424,
+        1227.771138701479,
+        332.1276005176825
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.089452733834833,
+        25.084592452178242
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22306",
+      "row": 261005,
+      "front": "234.90 252.65 229.24 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.18125499773025516,
+        2.5546760540008546,
+        0.9620475374263261,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1226.3365492642097,
+        307.30888227818554,
+        1230.7589458143077,
+        319.6030332100128
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.4223965500980285,
+        12.29415093182729
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22324",
+      "row": 261023,
+      "front": "234.41 252.65 216.74 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.328999889373779,
+        0.113,
+        6.468999778747559,
+        3.747006055831909
+      ],
+      "projectedBounds": [
+        1198.1042180890095,
+        313.07560304562793,
+        1207.59222660512,
+        332.75416067917445
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.48800851611054,
+        19.678557633546518
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22359",
+      "row": 261058,
+      "front": "234.27 252.65 210.10 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.4372983531951777,
+        9.512449795722961,
+        3.747006055831909
+      ],
+      "projectedBounds": [
+        1189.746661244181,
+        312.54329717376174,
+        1249.167712366669,
+        320.17668258284243
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        59.42105112248805,
+        7.633385409080688
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22359",
+      "row": 261058,
+      "front": "234.27 252.65 210.10 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        6.817049843788147,
+        0.7470060558319093
+      ],
+      "projectedBounds": [
+        1188.872303387325,
+        329.5964753271363,
+        1230.7441449550656,
+        333.510247526932
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        41.8718415677406,
+        3.9137721997956874
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22359",
+      "row": 261058,
+      "front": "234.27 252.65 210.10 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        7.843049843788147,
+        0.113,
+        12.347362235307692,
+        0.7470060558319093
+      ],
+      "projectedBounds": [
+        1236.1309659212802,
+        329.89855517487365,
+        1266.151647939577,
+        333.8241101060123
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        30.02068201829684,
+        3.925554931138663
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22359",
+      "row": 261058,
+      "front": "234.27 252.65 210.10 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.1698301057815548,
+        2.4372983531951777,
+        6.476000225067139,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1187.340700485147,
+        305.93182062126476,
+        1196.963417773416,
+        320.1792984509324
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.622717288269087,
+        14.247477829667616
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22359",
+      "row": 261058,
+      "front": "234.27 252.65 210.10 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.18830750393867496,
+        0.113,
+        4.934640171051026,
+        0.7470060558319093
+      ],
+      "projectedBounds": [
+        1189.1944395675732,
+        329.3274206637342,
+        1200.4308819546964,
+        333.0261476338369
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        11.236442387123134,
+        3.6987269701027117
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22359",
+      "row": 261058,
+      "front": "234.27 252.65 210.10 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.811065096044556,
+        0.113,
+        3.748620130538941,
+        2.4112983531951904
+      ],
+      "projectedBounds": [
+        1271.3751387200887,
+        320.32135289464526,
+        1276.6808653651399,
+        333.6614856442901
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.305726645051209,
+        13.340132749644852
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        8.969299810409547,
+        0.113,
+        12.416999732971192,
+        3.5969967575073243
+      ],
+      "projectedBounds": [
+        1188.042157279442,
+        313.5754268824463,
+        1211.067522079821,
+        333.35925968274523
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        23.02536480037884,
+        19.78383280029891
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.7042999439239503,
+        0.113,
+        3.6256050382133544,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1242.2241820868553,
+        285.8601686709546,
+        1252.2477419801942,
+        333.7049838172033
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.02355989333887,
+        47.84481514624872
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        6.447637364149093,
+        5.373873222351073,
+        12.416999732971192,
+        6.596996757507324
+      ],
+      "projectedBounds": [
+        1190.1084544738499,
+        296.19328660645033,
+        1228.0205617538238,
+        303.7138563624808
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        37.91210727997395,
+        7.520569756030454
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.335599887847899,
+        5.457120597839355,
+        6.082362368822098,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1229.0152809311105,
+        286.2428478225816,
+        1235.6908631032575,
+        302.78821064824854
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.67558217214696,
+        16.545362825666928
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        8.969299810409545,
+        3.652996757507324,
+        9.782664719545057,
+        5.317873222351085
+      ],
+      "projectedBounds": [
+        1205.3175745438646,
+        303.7601613532426,
+        1211.5490044542328,
+        313.29048667978435
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.231429910368206,
+        9.530325326541742
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        8.969299810409545,
+        6.652996757507324,
+        9.782664719545057,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1206.5540041542113,
+        286.7575523406681,
+        1212.792511371702,
+        296.24192215256426
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.238507217490678,
+        9.484369811896158
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.702620065689087,
+        0.113,
+        3.6232437695494006,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1178.225152048497,
+        286.71567475839396,
+        1185.7009699294902,
+        333.3753961989358
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.475817880993191,
+        46.65972144054183
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.332240131378174,
+        5.457120597839355,
+        6.148000156402588,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1175.640304209149,
+        286.33524121248934,
+        1180.8992851962612,
+        302.84227594612213
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.2589809871121815,
+        16.507034733632793
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.116634836741221,
+        5.457120597839355,
+        3.5896850914955136,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1262.0567591509866,
+        284.7100415540026,
+        1268.6232152909847,
+        302.0689864132405
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.566456139998081,
+        17.35894485923791
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22394",
+      "row": 261093,
+      "front": "234.05 254.30 202.74 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.113,
+        5.457120597839355,
+        0.9287600250244138,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1258.9122000623588,
+        284.37164014354573,
+        1264.5269447357884,
+        301.8404915046193
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.614744673429641,
+        17.468851361073575
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22405",
+      "row": 261104,
+      "front": "233.83 254.30 196.41 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.18260250020027163,
+        5.424099386215209,
+        6.150000011444092,
+        6.596996757507324
+      ],
+      "projectedBounds": [
+        1163.2586329260885,
+        295.42930541386374,
+        1177.9777102731587,
+        302.94060938260225
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.719077347070197,
+        7.511303968738503
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22405",
+      "row": 261104,
+      "front": "233.83 254.30 196.41 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.18260250020027163,
+        2.4240993862152096,
+        6.150000011444092,
+        3.5969967575073243
+      ],
+      "projectedBounds": [
+        1162.0842129014698,
+        313.28865019246405,
+        1176.793175412727,
+        320.2477527208092
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.708962511257141,
+        6.95910252834517
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22405",
+      "row": 261104,
+      "front": "233.83 254.30 196.41 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.7034600048065185,
+        0.113,
+        3.512737942176176,
+        2.368099386215221
+      ],
+      "projectedBounds": [
+        1166.6019712241787,
+        320.57275623832135,
+        1171.6531280847084,
+        333.74733267587726
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.0511568605297725,
+        13.174576437555913
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22405",
+      "row": 261104,
+      "front": "233.83 254.30 196.41 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.7034600048065185,
+        6.652996757507324,
+        3.6574789104773067,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1169.5037472176214,
+        285.72723593908603,
+        1173.9939320176409,
+        295.52696096577915
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.490184800019506,
+        9.799725026693125
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22405",
+      "row": 261104,
+      "front": "233.83 254.30 196.41 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.7034600048065185,
+        3.652996757507324,
+        3.512737942176176,
+        5.368099386215221
+      ],
+      "projectedBounds": [
+        1167.9832912019174,
+        302.96874294009024,
+        1172.8365420518435,
+        313.085103190031
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.8532508499260985,
+        10.116360249940783
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22405",
+      "row": 261104,
+      "front": "233.83 254.30 196.41 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.718947069210695,
+        3.622996757507324,
+        3.5595400066375738,
+        8.286999618530274
+      ],
+      "projectedBounds": [
+        1252.2596728387907,
+        283.72693224358613,
+        1258.8793626968652,
+        312.85167514696116
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.61968985807448,
+        29.124742903375022
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.7459090785980225,
+        5.457666732788087,
+        4.127006055831921
+      ],
+      "projectedBounds": [
+        1152.6418908361456,
+        252.54995328767063,
+        1189.3437716330163,
+        262.8901284904142
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        36.70188079687068,
+        10.34017520274358
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.2595467109680176,
+        1.0370060558319092
+      ],
+      "projectedBounds": [
+        1151.6354386024295,
+        272.71012569685854,
+        1173.3725563897906,
+        279.1884934313106
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        21.737117787361058,
+        6.478367734452036
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        5.803666732788085,
+        2.823,
+        8.33300009918213,
+        3.5970060558319092
+      ],
+      "projectedBounds": [
+        1190.1740868184927,
+        255.08502148868664,
+        1208.723594021109,
+        260.9223274908555
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        18.54950720261627,
+        5.8373060021688445
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 x+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.1881817450324053,
+        1.153006055831909,
+        3.4532400436401365,
+        2.6970060558319093
+      ],
+      "projectedBounds": [
+        1165.67248089919,
+        262.23430228437223,
+        1175.3522261850567,
+        272.3217640336319
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        9.679745285866602,
+        10.08746174925966
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        4.285546710968017,
+        0.113,
+        5.457666732788087,
+        1.0370060558319092
+      ],
+      "projectedBounds": [
+        1179.1221912240305,
+        272.2708644644861,
+        1187.9809985202417,
+        278.4199823447798
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        8.858807296211126,
+        6.149117880293659
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.3197950868606565,
+        2.7459090785980225,
+        6.16100016784668,
+        4.127006055831921
+      ],
+      "projectedBounds": [
+        1150.7220331031594,
+        254.38302525876333,
+        1159.2803601796231,
+        263.82182446382825
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.558327076463684,
+        9.438799205064925
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.823,
+        2.954205080986023,
+        3.5970060558319092
+      ],
+      "projectedBounds": [
+        1156.3654580628415,
+        258.6307312620704,
+        1165.2439705100842,
+        264.23573527881484
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.878512447242656,
+        5.605004016744431
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        3.3197950868606565,
+        0.113,
+        4.6944201393127445,
+        1.0370060558319092
+      ],
+      "projectedBounds": [
+        1152.876292088326,
+        273.8583679910249,
+        1158.0530564037513,
+        279.84724640909013
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.1767643154253165,
+        5.988878418065212
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.433160140991211,
+        0.8130060558319093,
+        6.16100016784668,
+        2.3199090785980223
+      ],
+      "projectedBounds": [
+        1150.2151203614044,
+        265.59368275598587,
+        1154.3880333657562,
+        275.13805654168755
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.172913004351813,
+        9.54437378570168
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        3.623006055831909,
+        0.9308400268554685,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1209.7908829099,
+        246.1587075473136,
+        1214.1942035238687,
+        255.3485946224626
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.4033206139688446,
+        9.189887075148988
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22418",
+      "row": 261117,
+      "front": "236.11 261.65 189.94 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        0.8130060558319093,
+        0.8408400268554684,
+        2.3199090785980223
+      ],
+      "projectedBounds": [
+        1208.4809881833776,
+        263.39118492658173,
+        1212.7807912312576,
+        273.3315380870513
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.299803047880005,
+        9.940353160469556
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22421",
+      "row": 261120,
+      "front": "233.98 267.15 190.04 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        7.941615982055663,
+        2.8730061511993408,
+        10.532599975585937,
+        4.787000095367432
+      ],
+      "projectedBounds": [
+        1205.106100162508,
+        209.94872590486997,
+        1225.0175510769718,
+        223.96673976918348
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        19.911450914463785,
+        14.018013864313502
+      ],
+      "localClearRaysOf9": 1
+    },
+    {
+      "piece": "22421",
+      "row": 261120,
+      "front": "233.98 267.15 190.04 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        10.878599975585937,
+        0.113,
+        13.268999969482422,
+        1.1870061511993408
+      ],
+      "projectedBounds": [
+        1224.3569951068155,
+        232.54353726871997,
+        1242.8273656974309,
+        240.76263668443033
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        18.470370590615403,
+        8.21909941571036
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22421",
+      "row": 261120,
+      "front": "233.98 267.15 190.04 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.3197950868606565,
+        2.8730061511993408,
+        6.16100016784668,
+        4.787000095367432
+      ],
+      "projectedBounds": [
+        1150.201106324582,
+        215.4146620684584,
+        1159.6438683249946,
+        228.85697864052165
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.442762000412586,
+        13.442316572063248
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22421",
+      "row": 261120,
+      "front": "233.98 267.15 190.04 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        2.954205080986023,
+        1.1870061511993408
+      ],
+      "projectedBounds": [
+        1155.5118265060005,
+        239.19446985684365,
+        1164.403756938147,
+        246.92408933008102
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.89193043214641,
+        7.7296194732373635
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22423",
+      "row": 261122,
+      "front": "236.44 272.75 189.92 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        5.895360304832459,
+        0.8969999523163
+      ],
+      "projectedBounds": [
+        1151.779476266574,
+        202.03125460962534,
+        1191.304235518998,
+        210.2631433239826
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        39.52475925242402,
+        8.231888714357268
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22423",
+      "row": 261122,
+      "front": "236.44 272.75 189.92 x+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.928093479156494,
+        2.6427747325897215,
+        5.895360304832459,
+        3.8969999523163
+      ],
+      "projectedBounds": [
+        1171.4350754707486,
+        182.61375912315893,
+        1192.6491030095465,
+        192.7348982958668
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        21.214027538797836,
+        10.12113917270787
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22423",
+      "row": 261122,
+      "front": "236.44 272.75 189.92 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        6.253973649024963,
+        0.113,
+        8.999000465393067,
+        0.8969999523163
+      ],
+      "projectedBounds": [
+        1192.5027170508474,
+        200.3340886848808,
+        1212.6782899608177,
+        207.1874530550842
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        20.175572909970242,
+        6.853364370203394
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22423",
+      "row": 261122,
+      "front": "236.44 272.75 189.92 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        6.253973649024963,
+        2.5103868083953857,
+        8.999000465393067,
+        3.276999952316284
+      ],
+      "projectedBounds": [
+        1193.5453775348947,
+        184.64403923334808,
+        1213.8089364816253,
+        191.65880608935205
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        20.263558946730654,
+        7.014766856003973
+      ],
+      "localClearRaysOf9": 6
+    },
+    {
+      "piece": "22423",
+      "row": 261122,
+      "front": "236.44 272.75 189.92 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.3197950868606565,
+        2.6427747325897215,
+        6.16100016784668,
+        3.8969999523163
+      ],
+      "projectedBounds": [
+        1150.8180038203468,
+        186.5516540786466,
+        1159.3853972378345,
+        196.38693034584534
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.567393417487665,
+        9.835276267198736
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22423",
+      "row": 261122,
+      "front": "236.44 272.75 189.92 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.3197950868606565,
+        0.113,
+        6.16100016784668,
+        0.8969999523163
+      ],
+      "projectedBounds": [
+        1149.173624981135,
+        205.46198716828607,
+        1158.1851240348876,
+        212.10412512667668
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.011499053752686,
+        6.642137958390606
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22423",
+      "row": 261122,
+      "front": "236.44 272.75 189.92 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        2.954205080986023,
+        0.8969999523163
+      ],
+      "projectedBounds": [
+        1155.5952250652456,
+        207.22274035068745,
+        1164.4019469962632,
+        213.73637882346276
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.806721931017591,
+        6.5136384727753125
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22423",
+      "row": 261122,
+      "front": "236.44 272.75 189.92 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.5103868083953857,
+        2.954205080986023,
+        3.276999952316284
+      ],
+      "projectedBounds": [
+        1156.4168786327502,
+        192.46328911779324,
+        1165.3524995741736,
+        199.13296432313206
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.935620941423394,
+        6.6696752053388195
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22290",
+      "row": 260989,
+      "front": "238.67 258.35 241.38 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.657373378753662,
+        2.72717405128479,
+        5.325666763305665,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1257.6892315417974,
+        279.8038884273998,
+        1273.707583061108,
+        291.2402746183034
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        16.0183515193105,
+        11.43638619090359
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22290",
+      "row": 260989,
+      "front": "238.67 258.35 241.38 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        4.050893413543701,
+        0.796993848800675
+      ],
+      "projectedBounds": [
+        1263.5886944342412,
+        300.20175854024586,
+        1286.1286380216493,
+        303.83677940681844
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        22.53994358740806,
+        3.6350208665725745
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22290",
+      "row": 260989,
+      "front": "238.67 258.35 241.38 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        5.671666763305663,
+        0.113,
+        8.135000144958497,
+        0.796993848800675
+      ],
+      "projectedBounds": [
+        1241.648711366676,
+        300.5869534277992,
+        1255.6228417822867,
+        304.06621593441264
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        13.974130415610716,
+        3.479262506613452
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22290",
+      "row": 260989,
+      "front": "238.67 258.35 241.38 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.3824400405883788,
+        0.8629938488006593,
+        3.151250324229024,
+        2.30117405128479
+      ],
+      "projectedBounds": [
+        1268.804656066912,
+        292.9815792655348,
+        1273.9836196962942,
+        300.1173511276869
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.178963629382224,
+        7.135771862152126
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22290",
+      "row": 260989,
+      "front": "238.67 258.35 241.38 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.024129908561706,
+        2.72717405128479,
+        6.16599980545044,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1231.7873238154903,
+        279.6287668398508,
+        1239.122169854483,
+        291.19258167290144
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.334846038992737,
+        11.563814833050628
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22290",
+      "row": 260989,
+      "front": "238.67 258.35 241.38 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        4.698569838523865,
+        0.796993848800675
+      ],
+      "projectedBounds": [
+        1232.6738825338957,
+        300.4070002271175,
+        1241.1162931998663,
+        304.0627157319429
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.442410665970556,
+        3.6557155048253662
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22290",
+      "row": 260989,
+      "front": "238.67 258.35 241.38 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.7101799182891844,
+        0.8629938488006593,
+        3.6088137977844505,
+        2.30117405128479
+      ],
+      "projectedBounds": [
+        1235.0714048750235,
+        293.1588364558689,
+        1238.5006676042194,
+        300.26086620893426
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        3.429262729195898,
+        7.102029753065381
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.17314666239420576,
+        5.630543277740478,
+        6.221729006610675,
+        7.326999904632569
+      ],
+      "projectedBounds": [
+        1256.1390316630338,
+        239.76216719303184,
+        1290.895204435712,
+        249.9224162254607
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        34.756172772678156,
+        10.160249032428851
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.17314666239420576,
+        2.9229999046325683,
+        8.470999633789063,
+        3.9469999046325843
+      ],
+      "projectedBounds": [
+        1243.0109915194525,
+        256.71380666472874,
+        1289.469545336296,
+        263.6028592016451
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        46.458553816843505,
+        6.889052536916381
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.899333211263021,
+        0.113,
+        8.470999633789063,
+        0.9469999046325842
+      ],
+      "projectedBounds": [
+        1241.9569584754875,
+        272.15157784932694,
+        1273.0006703184308,
+        277.18030838686326
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        31.043711842943367,
+        5.028730537536319
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        5.337853108723958,
+        1.2629999046325682,
+        6.560928988300129,
+        2.6045432777404787
+      ],
+      "projectedBounds": [
+        1252.6149274252246,
+        264.4414876229598,
+        1260.190547539067,
+        271.2897990738605
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.575620113842433,
+        6.848311450900667
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        5.337853108723958,
+        4.262999904632569,
+        6.560928988300129,
+        5.514543277740494
+      ],
+      "projectedBounds": [
+        1253.7718982371834,
+        250.14437336792804,
+        1261.33300941561,
+        256.6618137816125
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.561111178426472,
+        6.517440413684483
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.1087065836588543,
+        4.262999904632569,
+        3.331782463235024,
+        5.514543277740494
+      ],
+      "projectedBounds": [
+        1271.4232063924833,
+        249.3484757896534,
+        1279.1363960419176,
+        255.9445992023689
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.713189649434298,
+        6.596123412715485
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.1828824965953827,
+        5.630543277740478,
+        6.16599980545044,
+        7.326999904632569
+      ],
+      "projectedBounds": [
+        1233.0595070921038,
+        240.21237376600547,
+        1243.7933255405912,
+        250.43124595136652
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.733818448487455,
+        10.21887218536105
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.1828824965953827,
+        2.9229999046325683,
+        6.16599980545044,
+        3.9469999046325843
+      ],
+      "projectedBounds": [
+        1232.039469831003,
+        257.06840655363214,
+        1242.5196932800204,
+        263.5751568060716
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.48022344901733,
+        6.506750252439474
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.1774999027252195,
+        0.113,
+        6.16599980545044,
+        0.9469999046325842
+      ],
+      "projectedBounds": [
+        1231.0929327805632,
+        271.95927370660263,
+        1237.714303414373,
+        276.66514979149423
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.621370633809875,
+        4.7058760848915995
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.2978599338531494,
+        4.262999904632569,
+        3.6627809884045357,
+        5.514543277740494
+      ],
+      "projectedBounds": [
+        1236.3579175100067,
+        249.94698186550931,
+        1240.5245189230204,
+        256.53856926479114
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.166601413013723,
+        6.591587399281821
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22293",
+      "row": 260992,
+      "front": "238.84 265.25 241.37 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.3433987353350885,
+        3.1729999046325683,
+        6.0961173088550575,
+        7.586999809265137
+      ],
+      "projectedBounds": [
+        1288.6350401104285,
+        238.03582502842775,
+        1292.5134686494916,
+        260.5008442270601
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        3.8784285390631794,
+        22.465019198632348
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22311",
+      "row": 261010,
+      "front": "237.53 265.25 229.16 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.3662399559020995,
+        2.7723224143981935,
+        6.072999870300293,
+        6.006999904632569
+      ],
+      "projectedBounds": [
+        1219.9421507410852,
+        242.98087181412856,
+        1228.7539431313917,
+        260.8949290583587
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.811792390306437,
+        17.914057244230122
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22311",
+      "row": 261010,
+      "front": "237.53 265.25 229.16 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.18125499773025516,
+        0.113,
+        6.072999870300293,
+        1.2369999046325684
+      ],
+      "projectedBounds": [
+        1218.3574010749874,
+        267.9415227623059,
+        1230.0549915576999,
+        274.94779512545597
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        11.697590482712485,
+        7.00627236315006
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22311",
+      "row": 261010,
+      "front": "237.53 265.25 229.16 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.18125499773025516,
+        6.052999904632569,
+        3.2055799312591553,
+        7.326999904632569
+      ],
+      "projectedBounds": [
+        1225.4687477315395,
+        237.00305083710933,
+        1232.4107186218146,
+        244.63970693116468
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.941970890275115,
+        7.636656094055354
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22311",
+      "row": 261010,
+      "front": "237.53 265.25 229.16 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.2662399559021,
+        1.3529999046325683,
+        3.991197754392081,
+        2.6563224143982045
+      ],
+      "projectedBounds": [
+        1222.49823103985,
+        261.02903959672784,
+        1227.5998167244993,
+        268.2050789056728
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.101585684649308,
+        7.176039308944951
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22311",
+      "row": 261010,
+      "front": "237.53 265.25 229.16 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.18125499773025516,
+        1.3529999046325683,
+        0.8981978192419334,
+        4.236999904632569
+      ],
+      "projectedBounds": [
+        1226.6847041789856,
+        253.65073281906567,
+        1231.2127351661,
+        268.64147614010096
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.5280309871143345,
+        14.990743321035296
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22311",
+      "row": 261010,
+      "front": "237.53 265.25 229.16 z-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        4.262999904632569,
+        3.8197599143981935,
+        6.006999904632569
+      ],
+      "projectedBounds": [
+        1272.7368103266062,
+        240.2671282413404,
+        1280.6097999458389,
+        250.9097182130556
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        7.872989619232612,
+        10.64258997171521
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22311",
+      "row": 261010,
+      "front": "237.53 265.25 229.16 z-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.9804199390411377,
+        6.052999904632569,
+        6.004744872570038,
+        7.326999904632569
+      ],
+      "projectedBounds": [
+        1277.3171649433862,
+        234.1110495306616,
+        1283.9846451968676,
+        242.05133090656284
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.667480253481472,
+        7.940281375901236
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22317",
+      "row": 261016,
+      "front": "236.99 258.35 222.99 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.649279926300049,
+        0.113,
+        3.7479089609582945,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1213.443097464486,
+        276.8199462306493,
+        1219.5124554365004,
+        302.61675930400145
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.069357972014359,
+        25.796813073352155
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22317",
+      "row": 261016,
+      "front": "236.99 258.35 222.99 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        2.7607404308319095,
+        1.5218399543762209,
+        4.176993848800671
+      ],
+      "projectedBounds": [
+        1218.3138427414553,
+        281.4523019069322,
+        1223.1377227175742,
+        289.0810696989264
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.82387997611886,
+        7.628767791994221
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22317",
+      "row": 261016,
+      "front": "236.99 258.35 222.99 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.225559852600097,
+        2.7607404308319095,
+        6.020999824523926,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1210.814469831996,
+        276.41658604597023,
+        1215.4264758147335,
+        288.4410738652032
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.612005982737628,
+        12.024487819232945
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22317",
+      "row": 261016,
+      "front": "236.99 258.35 222.99 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.3860908635656304,
+        0.6729938488006592,
+        3.4847198982238767,
+        2.7347404308319097
+      ],
+      "projectedBounds": [
+        1264.4074571324124,
+        287.61950784707017,
+        1269.494451095726,
+        298.98347508006265
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.086993963313489,
+        11.36396723299248
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22317",
+      "row": 261016,
+      "front": "236.99 258.35 222.99 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.113,
+        3.202993848800659,
+        0.908439971923828,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1262.2314032053434,
+        274.8773094297884,
+        1266.8192268453818,
+        284.9063382112496
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.587823640038323,
+        10.029028781461193
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22317",
+      "row": 261016,
+      "front": "236.99 258.35 222.99 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.1960908635656304,
+        4.202993848800659,
+        3.9754398841857905,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1265.692537858499,
+        275.2915046066135,
+        1270.5813280865373,
+        279.93744257585024
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.8887902280382605,
+        4.645937969236741
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22317",
+      "row": 261016,
+      "front": "236.99 258.35 222.99 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        4.612159870147704,
+        3.202993848800659,
+        6.020999824523926,
+        4.176993848800671
+      ],
+      "projectedBounds": [
+        1268.6865614007543,
+        280.13169381991867,
+        1273.0784765311346,
+        285.64992371111083
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.391915130380312,
+        5.5182298911921634
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22320",
+      "row": 261019,
+      "front": "237.16 265.25 222.99 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.6186099271774292,
+        5.922999904632568,
+        6.020999824523926,
+        7.586999809265137
+      ],
+      "projectedBounds": [
+        1212.0774433296356,
+        232.4565230858574,
+        1220.8648014680255,
+        242.66054025783006
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.78735813838989,
+        10.204017171972652
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22326",
+      "row": 261025,
+      "front": "236.87 258.35 216.70 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.4791848855018617,
+        2.5430104808807372,
+        6.468999778747559,
+        3.796993848800675
+      ],
+      "projectedBounds": [
+        1199.9934351630584,
+        281.7502188888274,
+        1207.7542262615084,
+        289.0447081213724
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.7607910984499995,
+        7.294489232545004
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22326",
+      "row": 261025,
+      "front": "236.87 258.35 216.70 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.102814893245697,
+        1.0869938488006592
+      ],
+      "projectedBounds": [
+        1204.2465085425674,
+        296.8828704785916,
+        1212.3029202000625,
+        302.36791357799814
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.056411657495119,
+        5.485043099406539
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22326",
+      "row": 261025,
+      "front": "236.87 258.35 216.70 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.4791848855018617,
+        0.113,
+        6.468999778747559,
+        0.796993848800675
+      ],
+      "projectedBounds": [
+        1198.4715995665997,
+        298.1351862714379,
+        1206.5818532466303,
+        302.12031540438386
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.11025368003061,
+        3.9851291329459855
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22329",
+      "row": 261028,
+      "front": "237.04 265.25 216.69 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.18818499612808232,
+        2.7264042930603027,
+        3.7480208047847845,
+        6.946999904632569
+      ],
+      "projectedBounds": [
+        1204.985620997064,
+        234.59613578796305,
+        1214.7452137919074,
+        258.6557828579765
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.759592794843456,
+        24.059647070013426
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22329",
+      "row": 261028,
+      "front": "237.04 265.25 216.69 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        2.7057999114990237,
+        0.113,
+        4.929319831848145,
+        0.9469999046325842
+      ],
+      "projectedBounds": [
+        1201.253244939418,
+        267.0746629620658,
+        1208.198113191423,
+        272.1605283244068
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.944868252005108,
+        5.085865362340996
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22329",
+      "row": 261028,
+      "front": "237.04 265.25 216.69 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.18818499612808232,
+        0.113,
+        1.6383199424743653,
+        0.9469999046325842
+      ],
+      "projectedBounds": [
+        1207.7597304936946,
+        267.79098340453044,
+        1212.3909462431975,
+        272.62217200828667
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.631215749502871,
+        4.831188603756232
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22329",
+      "row": 261028,
+      "front": "237.04 265.25 216.69 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        1.652679946899414,
+        0.113,
+        3.2179998893737793,
+        0.9469999046325842
+      ],
+      "projectedBounds": [
+        1255.6504426090194,
+        265.104822999869,
+        1260.495045540373,
+        270.2276830841648
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.84460293135362,
+        5.122860084295837
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        5.643399856567382,
+        2.4645440177917477,
+        13.562999641418457,
+        3.7469876976013343
+      ],
+      "projectedBounds": [
+        1214.4027717883766,
+        205.38783607252907,
+        1262.3669214769398,
+        216.03953295647565
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        47.96414968856311,
+        10.651696883946585
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.434934566497803,
+        5.297399856567384,
+        4.036987697601319
+      ],
+      "projectedBounds": [
+        1263.5418918425362,
+        201.07606245019602,
+        1297.5540267952479,
+        212.8135557608523
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        34.012134952711676,
+        11.737493310656276
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        5.643399856567382,
+        5.464544017791748,
+        13.562999641418457,
+        6.086999809265137
+      ],
+      "projectedBounds": [
+        1215.5883816941353,
+        192.2328555968895,
+        1263.757956095472,
+        199.86491120692313
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        48.16957440133683,
+        7.632055610033632
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        5.434934566497803,
+        5.297399856567384,
+        6.086999809265137
+      ],
+      "projectedBounds": [
+        1264.88926924301,
+        189.27809527189902,
+        1298.5243260826276,
+        195.9765051004133
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        33.63505683961762,
+        6.698409828514286
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.02293595123291,
+        0.8129876976013185,
+        3.477510370366974,
+        2.318934566497814
+      ],
+      "projectedBounds": [
+        1274.0650362243932,
+        211.79407987993048,
+        1284.4167283148008,
+        221.0935619634593
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.351692090407596,
+        9.29948208352883
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.02293595123291,
+        4.1529876976013185,
+        3.477510370366974,
+        5.318934566497814
+      ],
+      "projectedBounds": [
+        1275.6039559320081,
+        194.70325412894945,
+        1285.7754666006808,
+        202.23347491042117
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.171510668672681,
+        7.530220781471712
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        10.576167724609375,
+        0.113,
+        11.307902463314123,
+        2.4089345664978032
+      ],
+      "projectedBounds": [
+        1226.5343612885504,
+        214.99907856991865,
+        1232.4564175470132,
+        228.00642249957397
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.922056258462817,
+        13.00734392965532
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        7.840967796325684,
+        0.7329876976013184,
+        8.572702535030432,
+        2.4089345664978032
+      ],
+      "projectedBounds": [
+        1242.9511855547996,
+        213.83845796035277,
+        1248.5696136014276,
+        223.54332432828681
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.618428046627969,
+        9.704866367934045
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.434934566497803,
+        6.468999778747559,
+        4.036987697601319
+      ],
+      "projectedBounds": [
+        1199.8326603087205,
+        204.3837847007565,
+        1214.1266960277244,
+        216.29666142446257
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.294035719003887,
+        11.912876723706063
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        5.434934566497803,
+        6.468999778747559,
+        6.086999809265137
+      ],
+      "projectedBounds": [
+        1201.1288309958784,
+        192.91916919869306,
+        1214.9368327520906,
+        200.01538161786664
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        13.808001756212207,
+        7.0962124191735825
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.7057999114990237,
+        0.113,
+        6.468999778747559,
+        1.0369876976013184
+      ],
+      "projectedBounds": [
+        1199.0404859981697,
+        221.09188616052717,
+        1208.6134204962277,
+        227.85435366287004
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.572934498057975,
+        6.762467502342872
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.40087992477417,
+        1.1529876976013183,
+        4.217271841283539,
+        2.318934566497814
+      ],
+      "projectedBounds": [
+        1204.1635006124434,
+        214.95734413676703,
+        1209.6324261303864,
+        222.25057250013631
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.468925517943035,
+        7.2932283633692805
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.40087992477417,
+        4.1529876976013185,
+        4.217271841283539,
+        5.318934566497814
+      ],
+      "projectedBounds": [
+        1205.3415982880902,
+        198.37354895182443,
+        1210.817583190662,
+        205.84606792619388
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.475984902571781,
+        7.47251897436945
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22332",
+      "row": 261031,
+      "front": "234.99 272.70 216.73 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.113,
+        0.113,
+        0.9262719519097588,
+        2.318934566497814
+      ],
+      "projectedBounds": [
+        1208.754753952098,
+        216.3786162784964,
+        1213.4497848708272,
+        228.81589252556196
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.695030918729117,
+        12.437276247065569
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22334",
+      "row": 261033,
+      "front": "237.49 278.95 216.69 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.18364666906992597,
+        3.0077268199920657,
+        9.371000205993653,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1214.9563104771817,
+        165.33780926096003,
+        1271.2164586953124,
+        176.41197275534375
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        56.26014821813078,
+        11.074163494383725
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22334",
+      "row": 261033,
+      "front": "237.49 278.95 216.69 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.18364666906992597,
+        0.113,
+        9.371000205993653,
+        0.7969877452850341
+      ],
+      "projectedBounds": [
+        1213.811539458755,
+        183.23558600295934,
+        1269.749601071136,
+        192.18627249238625
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        55.938061612381034,
+        8.950686489426914
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22334",
+      "row": 261033,
+      "front": "237.49 278.95 216.69 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.8898534596761065,
+        0.8529877452850342,
+        6.870307494610357,
+        2.9217268199920654
+      ],
+      "projectedBounds": [
+        1228.6676923149555,
+        174.58613477550847,
+        1236.008184570353,
+        186.82040415819998
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.340492255397521,
+        12.234269382691508
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22334",
+      "row": 261033,
+      "front": "237.49 278.95 216.69 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.728520057678223,
+        0.8529877452850342,
+        3.7089740926124724,
+        2.9217268199920654
+      ],
+      "projectedBounds": [
+        1247.5002356804152,
+        172.7149945125025,
+        1255.0074146019733,
+        185.1190971476465
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.507178921558079,
+        12.404102635144
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22334",
+      "row": 261033,
+      "front": "237.49 278.95 216.69 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.18818499612808232,
+        3.0077268199920657,
+        6.468999778747559,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1200.347807142968,
+        166.96853438461832,
+        1214.3040752111633,
+        176.35461963187802
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        13.956268068195413,
+        9.3860852472597
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22334",
+      "row": 261033,
+      "front": "237.49 278.95 216.69 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.18818499612808232,
+        0.113,
+        6.468999778747559,
+        0.7969877452850341
+      ],
+      "projectedBounds": [
+        1199.3263087974526,
+        184.67427538419946,
+        1213.058907539695,
+        192.1356971886791
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        13.732598742242317,
+        7.461421804479642
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22334",
+      "row": 261033,
+      "front": "237.49 278.95 216.69 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.8374399070739744,
+        0.8529877452850342,
+        3.864097021319005,
+        2.9217268199920654
+      ],
+      "projectedBounds": [
+        1204.3749778390281,
+        174.34331997879664,
+        1209.4554132463065,
+        186.63609479252796
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.080435407278401,
+        12.292774813731313
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22337",
+      "row": 261036,
+      "front": "237.66 285.25 216.68 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.790127583803143,
+        3.697
+      ],
+      "projectedBounds": [
+        1249.11288137835,
+        134.67011761058822,
+        1274.0877226489768,
+        157.99760220826084
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        24.97484127062671,
+        23.327484597672623
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22337",
+      "row": 261036,
+      "front": "237.66 285.25 216.68 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        5.643599212646484,
+        6.359099800109863,
+        6.3870000000000005
+      ],
+      "projectedBounds": [
+        1236.018884195405,
+        119.16918931536951,
+        1275.33354057058,
+        128.7925340336102
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        39.31465637517499,
+        9.623344718240688
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22337",
+      "row": 261036,
+      "front": "237.66 285.25 216.68 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.822599914550781,
+        3.7529999999999997,
+        3.790127583803143,
+        5.5875992126464995
+      ],
+      "projectedBounds": [
+        1250.6983380603804,
+        125.95972982199368,
+        1258.0846895340871,
+        137.4613091153737
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.386351473706782,
+        11.501579293380018
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22337",
+      "row": 261036,
+      "front": "237.66 285.25 216.68 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.810977447871148,
+        3.697
+      ],
+      "projectedBounds": [
+        1204.1902787659308,
+        138.97561121325828,
+        1214.6064473872625,
+        161.77803804476022
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.416168621331735,
+        22.802426831501947
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22337",
+      "row": 261036,
+      "front": "237.66 285.25 216.68 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        5.643599212646484,
+        6.468999778747559,
+        6.3870000000000005
+      ],
+      "projectedBounds": [
+        1201.7491741100077,
+        121.63101446418936,
+        1215.678270034564,
+        131.3203167261008
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        13.92909592455635,
+        9.689302261911436
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22337",
+      "row": 261036,
+      "front": "237.66 285.25 216.68 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.8374399070739744,
+        3.7529999999999997,
+        3.810977447871148,
+        5.5875992126464995
+      ],
+      "projectedBounds": [
+        1205.8599989460388,
+        128.34797853349409,
+        1210.7825185583833,
+        139.71116093638864
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.9225196123445585,
+        11.363182402894552
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22337",
+      "row": 261036,
+      "front": "237.66 285.25 216.68 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.7710223308764106,
+        3.723,
+        3.744559871673584,
+        6.3870000000000005
+      ],
+      "projectedBounds": [
+        1268.4445041616352,
+        115.34147022210703,
+        1273.9148462996293,
+        132.1341530157328
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.470342137994066,
+        16.792682793625772
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22340",
+      "row": 261039,
+      "front": "235.57 290.90 216.72 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.17688000106811524,
+        2.47720361995697,
+        11.695120121002198,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1233.2312545774782,
+        89.90693788455218,
+        1306.514573106551,
+        107.8588529394142
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        73.28331852907286,
+        17.951915054862027
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22340",
+      "row": 261039,
+      "front": "235.57 290.90 216.72 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        12.048880123138428,
+        2.575726111412048,
+        14.727000152587891,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1215.408550761334,
+        100.92627746017695,
+        1232.3898372713804,
+        109.87113817094695
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        16.981286510046402,
+        8.944860710770001
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22340",
+      "row": 261039,
+      "front": "235.57 290.90 216.72 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        12.048880123138428,
+        0.113,
+        14.727000152587891,
+        0.8470060796737829
+      ],
+      "projectedBounds": [
+        1214.4267783515213,
+        116.90648046335224,
+        1231.2078815709385,
+        123.52855958958583
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        16.78110321941722,
+        6.6220791262335865
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22340",
+      "row": 261039,
+      "front": "235.57 290.90 216.72 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.534120056152343,
+        0.113,
+        6.351814077902063,
+        2.4212036199569815
+      ],
+      "projectedBounds": [
+        1264.7226197019752,
+        102.34324709893002,
+        1271.5231763764127,
+        116.73238026860311
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.80055667443753,
+        14.389133169673087
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22340",
+      "row": 261039,
+      "front": "235.57 290.90 216.72 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        8.502120086669922,
+        0.113,
+        9.31981410841964,
+        2.4212036199569815
+      ],
+      "projectedBounds": [
+        1246.5073910512524,
+        104.98440679653338,
+        1253.1635808654892,
+        119.18186886150235
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.656189814236768,
+        14.197462064968974
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22340",
+      "row": 261039,
+      "front": "235.57 290.90 216.72 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.5661200256347656,
+        0.113,
+        3.383814047384483,
+        2.4212036199569815
+      ],
+      "projectedBounds": [
+        1283.387783825619,
+        99.63649719897364,
+        1290.3378583398803,
+        114.22249933478366
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.95007451426136,
+        14.58600213581002
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22340",
+      "row": 261039,
+      "front": "235.57 290.90 216.72 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.18818499612808232,
+        2.47720361995697,
+        6.468999778747559,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1200.7884950096823,
+        97.40604635183256,
+        1214.8210702352624,
+        110.33495351880217
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.032575225580104,
+        12.928907166969609
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22340",
+      "row": 261039,
+      "front": "235.57 290.90 216.72 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.8374399070739744,
+        0.113,
+        3.760010286574755,
+        2.4212036199569815
+      ],
+      "projectedBounds": [
+        1204.8179024540955,
+        107.10557422853545,
+        1209.8475805165908,
+        121.2478805013304
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.02967806249535,
+        14.142306272794954
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22342",
+      "row": 261041,
+      "front": "238.00 295.95 216.68 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.798999927520752,
+        0.113,
+        5.619349301505747,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1242.9615085051319,
+        69.83334377931602,
+        1262.6641584569647,
+        95.0469057510126
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        19.702649951832882,
+        25.213561971696578
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22342",
+      "row": 261041,
+      "front": "238.00 295.95 216.68 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        7.530839794158935,
+        0.113,
+        8.575509217429818,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1225.2928305729938,
+        74.62459794476037,
+        1233.790067631985,
+        97.6769868457853
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.497237058991232,
+        23.052388901024926
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22342",
+      "row": 261041,
+      "front": "238.00 295.95 216.68 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        2.452999927520752,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1262.3631142221193,
+        82.88227643329166,
+        1278.2482685512061,
+        92.11838268656321
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        15.885154329086845,
+        9.236106253271544
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22342",
+      "row": 261041,
+      "front": "238.00 295.95 216.68 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        2.710363386154175,
+        2.452999927520752,
+        3.7969877452850342
+      ],
+      "projectedBounds": [
+        1263.5391889462749,
+        67.90890093109167,
+        1279.247007004822,
+        76.99166800132514
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        15.707818058547218,
+        9.082767070233473
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22342",
+      "row": 261041,
+      "front": "238.00 295.95 216.68 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.4791848855018617,
+        0.113,
+        6.468999778747559,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1200.0404542055967,
+        70.85493360175771,
+        1209.5729516878607,
+        96.1890641084644
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.532497482264034,
+        25.334130506706686
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22342",
+      "row": 261041,
+      "front": "238.00 295.95 216.68 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.102814893245697,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1205.917906839201,
+        89.75743067032938,
+        1214.1900955830872,
+        99.30137466064443
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.272188743886318,
+        9.543943990315043
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22342",
+      "row": 261041,
+      "front": "238.00 295.95 216.68 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.710363386154175,
+        3.102814893245697,
+        3.7969877452850342
+      ],
+      "projectedBounds": [
+        1206.8317667601623,
+        75.23292568437095,
+        1215.2137438877157,
+        84.82641332743708
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.381977127553455,
+        9.593487643066126
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22342",
+      "row": 261041,
+      "front": "238.00 295.95 216.68 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        1.352987745285034,
+        0.9204522475060063,
+        2.594363386154186
+      ],
+      "projectedBounds": [
+        1210.9467526391068,
+        84.22425436046325,
+        1214.7323317248251,
+        92.26251670786925
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        3.785579085718382,
+        8.038262347406004
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.5659883003234865,
+        9.082919751167298,
+        3.8470061988830726
+      ],
+      "projectedBounds": [
+        1253.4136340106752,
+        29.02399395069029,
+        1312.105239962804,
+        47.76948797735632
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        58.69160595212884,
+        18.74549402666603
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        9.445079745292665,
+        2.8230061988830566,
+        15.326999580383301,
+        3.6970061988830567
+      ],
+      "projectedBounds": [
+        1216.0134659642763,
+        41.053617299781905,
+        1252.4513859766992,
+        53.12244374659966
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        36.437920012422865,
+        12.068826446817752
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.5510799446105956,
+        0.113,
+        3.862961514120601,
+        2.5072182960510254
+      ],
+      "projectedBounds": [
+        1285.096400014216,
+        40.01946936331445,
+        1295.342308064457,
+        56.218626421769095
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.245908050241042,
+        16.199157058454645
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 x-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.639079860687256,
+        0.113,
+        6.950961430197261,
+        2.5072182960510254
+      ],
+      "projectedBounds": [
+        1265.5403162651144,
+        43.62526168900409,
+        1275.5450178034098,
+        59.58456504512245
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.004701538295421,
+        15.959303356118362
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        0.113,
+        1.5250799446105958,
+        1.1370061988830567
+      ],
+      "projectedBounds": [
+        1300.2418148436125,
+        45.35119837308725,
+        1310.507423465118,
+        53.495088914745956
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.265608621505635,
+        8.143890541658706
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.5659883003234865,
+        6.468999778747559,
+        3.8470061988830726
+      ],
+      "projectedBounds": [
+        1201.1377976539968,
+        39.35764588920451,
+        1215.5140588412005,
+        54.54604492526194
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.376261187203681,
+        15.188399036057426
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.7057999114990237,
+        0.113,
+        4.12762152126855,
+        2.4499883003234975
+      ],
+      "projectedBounds": [
+        1204.6293810261388,
+        50.17203121703596,
+        1210.5636541641654,
+        65.54204352261243
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.934273138026583,
+        15.370012305576473
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.113,
+        0.113,
+        0.8366216318947698,
+        2.4499883003234975
+      ],
+      "projectedBounds": [
+        1210.2780448324859,
+        53.87623077798456,
+        1214.9527724871311,
+        68.27616733052568
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.674727654645267,
+        14.39993655254112
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.691879814147949,
+        0.9130061988830568,
+        6.468999778747559,
+        2.4499883003234975
+      ],
+      "projectedBounds": [
+        1201.4272751228755,
+        47.47335560852958,
+        1205.3888713239162,
+        57.608562967258415
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        3.96159620104072,
+        10.135207358728834
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22345",
+      "row": 261044,
+      "front": "235.87 301.40 216.72 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        0.8330061988830567,
+        0.9801199645996092,
+        2.4499883003235
+      ],
+      "projectedBounds": [
+        1301.6458370295265,
+        28.52697133388925,
+        1305.9789870496531,
+        40.089652526249274
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.333150020126595,
+        11.562681192360024
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.6329807932972904,
+        5.941007889662052,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1246.8683820523188,
+        -0.3392636885641065,
+        1284.9653339829479,
+        17.827653277952315
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        38.096951930629075,
+        18.16691696651642
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        8.199999668121338,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1232.0980557901344,
+        18.082223454929615,
+        1283.4558736728397,
+        35.01818294137859
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        51.357817882705376,
+        16.935959486448976
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        8.545999668121338,
+        2.846851881027222,
+        11.050999557495118,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1216.3004335012347,
+        12.838338705502018,
+        1232.174841538374,
+        22.612113306478303
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        15.874408037139347,
+        9.773774600976285
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        4.851879814147949,
+        1.352987745285034,
+        6.26965787306812,
+        2.520851881027238
+      ],
+      "projectedBounds": [
+        1244.301647407488,
+        16.489026857221507,
+        1254.0353842891423,
+        25.438369514360993
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.733736881654295,
+        8.949342657139486
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.06087992477417,
+        1.352987745285034,
+        3.47865798369434,
+        2.520851881027238
+      ],
+      "projectedBounds": [
+        1261.5216307104265,
+        12.955346063446289,
+        1271.4622622736867,
+        22.037096691484205
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.94063156326024,
+        9.081750628037916
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.6329807932972904,
+        6.468999778747559,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1201.401719633058,
+        5.410957846227254,
+        1215.9839315107465,
+        23.99693593249768
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.58221187768845,
+        18.585978086270426
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        6.468999778747559,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1200.5111509255876,
+        23.488136266770017,
+        1214.7386514185855,
+        38.24750043904761
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.227500492997933,
+        14.759364172277596
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.4008799247741703,
+        1.352987745285034,
+        4.131051055718328,
+        2.5169807932973023
+      ],
+      "projectedBounds": [
+        1205.9563523017534,
+        19.026335033515874,
+        1211.3763301656722,
+        28.290991499252733
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.4199778639188025,
+        9.26465646573686
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.113,
+        0.113,
+        0.8901199645996093,
+        2.5169807932973023
+      ],
+      "projectedBounds": [
+        1273.2885896339744,
+        0.6978744768181278,
+        1278.4875130059115,
+        17.087637293075343
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.198923371937099,
+        16.389762816257214
+      ],
+      "localClearRaysOf9": 3
+    },
+    {
+      "piece": "22347",
+      "row": 261046,
+      "front": "238.33 306.95 216.67 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.3609487230292308,
+        4.352987745285034,
+        4.2711198539733894,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1278.775009799828,
+        -11.038938833912182,
+        1284.1039335687549,
+        -3.94206547732191
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.32892376892687,
+        7.096873356590272
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        2.701375,
+        3.6970061988830567
+      ],
+      "projectedBounds": [
+        1268.3986380338092,
+        -30.172809209381025,
+        1287.3338270422203,
+        -4.422621578423325
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        18.935189008411044,
+        25.7501876309577
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.048625,
+        2.473882663726806,
+        5.712000000000001,
+        4.137006198883057
+      ],
+      "projectedBounds": [
+        1250.672416529501,
+        -28.497669902154687,
+        1268.6311187084577,
+        -14.35229589766247
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        17.958702178956628,
+        14.145374004492217
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        5.3629999999999995,
+        0.113,
+        11.387,
+        0.8470061988830725
+      ],
+      "projectedBounds": [
+        1215.4822094829797,
+        -5.816513135456258,
+        1252.843861501723,
+        6.89851524338963
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        37.36165201874337,
+        12.715028378845888
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        5.919962985992432,
+        2.701375,
+        7.2270061988830685
+      ],
+      "projectedBounds": [
+        1271.099159371978,
+        -51.51713306960111,
+        1288.9046661733082,
+        -39.073499086943656
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        17.80550680133024,
+        12.443633982657452
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.102814893245697,
+        3.6970061988830567
+      ],
+      "projectedBounds": [
+        1206.6770312774977,
+        -18.479651236816032,
+        1216.0152843584235,
+        6.870603039190076
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.338253080925824,
+        25.35025427600611
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.4791848855018617,
+        2.473882663726806,
+        6.468999778747559,
+        4.137006198883057
+      ],
+      "projectedBounds": [
+        1202.3012901235975,
+        -25.981686564722416,
+        1210.4497657298343,
+        -11.39628872833276
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.148475606236843,
+        14.585397836389657
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        5.919962985992432,
+        3.102814893245697,
+        7.2270061988830685
+      ],
+      "projectedBounds": [
+        1209.6090936103371,
+        -39.075582478424984,
+        1217.449548321191,
+        -26.50553674561733
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.840454710853919,
+        12.570045732807653
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 z-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.4791848855018612,
+        5.919962985992432,
+        6.468999778747559,
+        7.2270061988830685
+      ],
+      "projectedBounds": [
+        1283.9480542751314,
+        -57.473991092983,
+        1291.4059092744355,
+        -43.979186277642654
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.457854999304118,
+        13.494804815340345
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22350",
+      "row": 261049,
+      "front": "238.50 314.15 216.67 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        3.7230061988830565,
+        0.8901199645996093,
+        5.36053479385376
+      ],
+      "projectedBounds": [
+        1277.7787752446477,
+        -51.50012962581264,
+        1281.97694785171,
+        -39.504371012439876
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.198172607062361,
+        11.995758613372765
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22361",
+      "row": 261060,
+      "front": "236.73 258.35 210.04 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        2.922333381652832,
+        2.823,
+        5.590626766204835,
+        3.796993848800675
+      ],
+      "projectedBounds": [
+        1207.1913365475677,
+        279.5935600117029,
+        1224.9062847828438,
+        285.68585487345547
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        17.714948235276097,
+        6.092294861752578
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22361",
+      "row": 261060,
+      "front": "236.73 258.35 210.04 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        3.1698301057815548,
+        2.823,
+        6.476000225067139,
+        3.796993848800675
+      ],
+      "projectedBounds": [
+        1187.7145030068555,
+        280.63753102263126,
+        1196.8660607705547,
+        286.66766467891455
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.151557763699202,
+        6.030133656283283
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        6.004120357513427,
+        8.470999633789063,
+        6.946999904632569
+      ],
+      "projectedBounds": [
+        1191.7190210764797,
+        227.60892265590888,
+        1244.9205758990954,
+        236.39510899926094
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        53.20155482261566,
+        8.786186343352057
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        2.899333211263021,
+        3.0220555381774905,
+        8.470999633789063,
+        3.9469999046325843
+      ],
+      "projectedBounds": [
+        1207.3985280829495,
+        245.36951297987088,
+        1243.550024941233,
+        252.59050796072592
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        36.15149685828351,
+        7.220994980855039
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        5.760666422526041,
+        0.113,
+        8.470999633789063,
+        0.9469999046325842
+      ],
+      "projectedBounds": [
+        1223.900223578074,
+        263.0425321552121,
+        1242.1866122755905,
+        268.6442319820432
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        18.286388697516486,
+        5.601699826831123
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        2.823333211263021,
+        0.7969999046325683
+      ],
+      "projectedBounds": [
+        1189.4224886477296,
+        265.251152270141,
+        1206.8753844930025,
+        269.84411207353844
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        17.452895845272906,
+        4.592959803397434
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.329239332642872,
+        4.112999904632568,
+        6.107479736328126,
+        5.578120357513428
+      ],
+      "projectedBounds": [
+        1223.172754673872,
+        236.63272507955426,
+        1229.257484315044,
+        245.56018907761566
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.084729641171862,
+        8.927463998061398
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        6.004120357513427,
+        6.476000225067139,
+        6.946999904632569
+      ],
+      "projectedBounds": [
+        1189.160246713211,
+        231.10224173812142,
+        1203.613138866977,
+        238.89166332631336
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.452892153765788,
+        7.789421588191942
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        3.0220555381774905,
+        6.476000225067139,
+        3.9469999046325843
+      ],
+      "projectedBounds": [
+        1187.9890581688828,
+        248.1865927597353,
+        1202.4278277288843,
+        255.3551162159283
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.438769560001447,
+        7.168523456192986
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.2565001125335695,
+        0.9469999046325842
+      ],
+      "projectedBounds": [
+        1192.7148499932996,
+        265.94063063886097,
+        1201.2483126592153,
+        271.33468390190836
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.53346266591575,
+        5.394053263047397
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 z-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        6.004120357513427,
+        6.476000225067139,
+        6.946999904632569
+      ],
+      "projectedBounds": [
+        1245.4642414914465,
+        227.62111568938326,
+        1259.0568048431494,
+        235.8117633704847
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        13.592563351702893,
+        8.190647681101439
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 z-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.332500112533569,
+        0.17299990463256837,
+        6.476000225067139,
+        0.9469999046325842
+      ],
+      "projectedBounds": [
+        1247.9774802261963,
+        263.8645119208284,
+        1256.1956938154535,
+        269.15360490464917
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        8.218213589257175,
+        5.289092983820751
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22364",
+      "row": 261063,
+      "front": "236.89 265.25 210.04 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.83046230999448,
+        3.972999904632568,
+        3.748620130538941,
+        5.578120357513428
+      ],
+      "projectedBounds": [
+        1248.9032958015596,
+        236.8142043121902,
+        1253.1970982647686,
+        246.58595478677967
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.293802463208976,
+        9.771750474589453
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        5.643399856567382,
+        2.6720345573425295,
+        13.562999641418457,
+        3.5969876976013184
+      ],
+      "projectedBounds": [
+        1224.726333558732,
+        196.23747009715387,
+        1277.5353277748002,
+        206.1171099988911
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        52.808994216068186,
+        9.879639901737221
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        5.639131854057312,
+        0.113,
+        13.562999641418457,
+        0.7469876976013342
+      ],
+      "projectedBounds": [
+        1223.6186649028466,
+        213.6156138495908,
+        1276.1183992619735,
+        221.1276197330323
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        52.49973435912693,
+        7.512005883441503
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        1.442967975616455,
+        2.4690816001892086,
+        5.297399856567384,
+        3.7469876976013343
+      ],
+      "projectedBounds": [
+        1198.660125221073,
+        199.70546255995174,
+        1223.8587869386974,
+        209.28549569489215
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        25.198661717624418,
+        9.580033134940408
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        5.469081600189209,
+        5.297399856567384,
+        6.086999809265137
+      ],
+      "projectedBounds": [
+        1191.8199244656935,
+        185.88731253511284,
+        1224.8781467300817,
+        192.6353854428978
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        33.05822226438818,
+        6.748072907784973
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        1.442967975616455,
+        0.113,
+        5.301667859077454,
+        0.7469876976013342
+      ],
+      "projectedBounds": [
+        1197.7393823329055,
+        217.346649384022,
+        1222.5846194407552,
+        222.85651321662016
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        24.845237107849698,
+        5.509863832598171
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        10.346483816179797,
+        3.652987697601318,
+        11.305431701660156,
+        6.086999809265137
+      ],
+      "projectedBounds": [
+        1255.5012526595574,
+        182.40072244685715,
+        1263.6722377723033,
+        197.90496562846118
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        8.170985112745939,
+        15.50424318160404
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        8.048915876421495,
+        3.652987697601318,
+        8.817863761901856,
+        6.086999809265137
+      ],
+      "projectedBounds": [
+        1240.5738467271176,
+        183.8813762072073,
+        1247.3663738705536,
+        199.10986983752497
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.792527143436018,
+        15.228493630317672
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.373670164652547,
+        3.812987697601318,
+        3.099831916809082,
+        5.376034557342529
+      ],
+      "projectedBounds": [
+        1205.1764400481914,
+        191.38774499430616,
+        1210.8788466006126,
+        201.0577945685751
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.70240655242128,
+        9.670049574268944
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.373670164652547,
+        0.8129876976013185,
+        3.099831916809082,
+        2.3460345573425454
+      ],
+      "projectedBounds": [
+        1203.93722121691,
+        209.06709389355368,
+        1209.6088641643507,
+        218.4361396081427
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.6716429474406596,
+        9.36904571458902
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.6720345573425295,
+        6.476000225067139,
+        3.5969876976013184
+      ],
+      "projectedBounds": [
+        1188.1455351634033,
+        203.53726835441043,
+        1202.6449743997355,
+        212.0577578065024
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.499439236332137,
+        8.520489452091965
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        6.476000225067139,
+        0.7469876976013342
+      ],
+      "projectedBounds": [
+        1187.259289058274,
+        219.8688469842317,
+        1201.5188009387168,
+        226.26750653197223
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.259511880442915,
+        6.398659547740522
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.8403800945281987,
+        3.652987697601318,
+        4.0564519956070875,
+        6.086999809265137
+      ],
+      "projectedBounds": [
+        1193.2367608068548,
+        190.5712614869435,
+        1198.9135082851035,
+        205.23959970476838
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.6767474782486715,
+        14.668338217824868
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22367",
+      "row": 261066,
+      "front": "234.84 272.70 210.09 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.697760189056396,
+        3.652987697601318,
+        6.476000225067139,
+        5.246034557342529
+      ],
+      "projectedBounds": [
+        1189.4887518177748,
+        194.0517025550866,
+        1193.5136077903405,
+        203.7699197888366
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.024855972565774,
+        9.71821723375001
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        6.439346808115642,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1189.9700921414476,
+        173.885257161576,
+        1230.3694249477649,
+        184.5267757204772
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        40.39933280631726,
+        10.641518558901197
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        5.915103341562021,
+        2.922987745285034,
+        9.300353536923726,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1226.9549240151266,
+        153.37153971980572,
+        1250.19090490671,
+        164.50919459727945
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        23.235980891583495,
+        11.137654877473722
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 x+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.3695699292644545,
+        1.352987745285034,
+        4.009960090637207,
+        3.1869877452850344
+      ],
+      "projectedBounds": [
+        1204.3707399676643,
+        163.94808595808522,
+        1215.9416507515666,
+        176.00942292298961
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        11.570910783902264,
+        12.061336964904399
+      ],
+      "localClearRaysOf9": 2
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.2795699292644542,
+        3.822987745285034,
+        3.6257600803375243,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1204.9134643512205,
+        153.5941953697658,
+        1214.3167952784684,
+        161.61298021038587
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        9.403330927247907,
+        8.018784840620071
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.113,
+        1.352987745285034,
+        0.8486266886393224,
+        3.1869877452850344
+      ],
+      "projectedBounds": [
+        1190.5369497085926,
+        165.97274376561492,
+        1196.5040197736553,
+        177.36145573013354
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.967070065062671,
+        11.38871196451862
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.530903331262338,
+        1.352987745285034,
+        6.439346808115642,
+        2.7594324321746826
+      ],
+      "projectedBounds": [
+        1224.109798887073,
+        164.9038426573146,
+        1231.045335985639,
+        174.07171376757873
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.935537098565874,
+        9.167871110264116
+      ],
+      "localClearRaysOf9": 3
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.18830750393867496,
+        2.922987745285034,
+        6.476000225067139,
+        3.7969877452850342
+      ],
+      "projectedBounds": [
+        1188.48319055918,
+        163.35657850134632,
+        1202.885114894627,
+        172.77127265288513
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.401924335446893,
+        9.41469415153881
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.332500112533569,
+        0.113,
+        6.476000225067139,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1187.4936017325417,
+        178.17877517212492,
+        1196.3922243079223,
+        186.75411006073895
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.898622575380614,
+        8.575334888614037
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.3132600765228273,
+        3.852987745285034,
+        3.722306632993243,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1194.7633287801343,
+        158.3924164369187,
+        1199.6765310939668,
+        166.04713057642496
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.913202313832471,
+        7.654714139506268
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        3.332500112533569,
+        1.352987745285034,
+        4.126481649873279,
+        2.7594324321746826
+      ],
+      "projectedBounds": [
+        1193.053931041099,
+        170.9023304222975,
+        1196.997617962816,
+        179.62829206959861
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        3.943686921717017,
+        8.72596164730112
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.697760189056396,
+        1.352987745285034,
+        6.476000225067139,
+        2.7594324321746826
+      ],
+      "projectedBounds": [
+        1188.821122286237,
+        169.3716800662089,
+        1192.780480196615,
+        178.18596637632737
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        3.959357910378003,
+        8.814286310118462
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22369",
+      "row": 261068,
+      "front": "237.34 278.95 210.03 z-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.2565001125335695,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1249.6698244665959,
+        172.04688398684158,
+        1258.2575577811929,
+        181.09016676687926
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        8.587733314597017,
+        9.043282780037686
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        3.460899894714355,
+        2.5566130523681636,
+        9.70699969482422,
+        3.697
+      ],
+      "projectedBounds": [
+        1211.6835571628098,
+        123.03755687629327,
+        1252.98878956641,
+        135.45243579033294
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        41.30523240360026,
+        12.414878914039676
+      ],
+      "localClearRaysOf9": 3
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.460899894714355,
+        5.556613052368163,
+        9.70699969482422,
+        6.3870000000000005
+      ],
+      "projectedBounds": [
+        1212.995947665367,
+        106.55485441511478,
+        1254.2621380770297,
+        117.62142648960126
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        41.26619041166259,
+        11.066572074486487
+      ],
+      "localClearRaysOf9": 6
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 x+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        2.676594589233398,
+        3.08576656850179,
+        4.227000000000012
+      ],
+      "projectedBounds": [
+        1191.3861918769037,
+        125.52284173155589,
+        1210.923899105067,
+        137.33212377618682
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        19.5377072281633,
+        11.809282044630933
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        6.149016176227129,
+        0.113,
+        6.997399780273438,
+        2.5006130523681755
+      ],
+      "projectedBounds": [
+        1227.6414904738883,
+        132.61725737205032,
+        1234.8526280645863,
+        147.95311962413194
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        7.211137590697945,
+        15.335862252081625
+      ],
+      "localClearRaysOf9": 4
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        6.149016176227129,
+        3.7529999999999997,
+        6.997399780273438,
+        5.5006130523681795
+      ],
+      "projectedBounds": [
+        1229.2569562501874,
+        114.47283380340365,
+        1236.2073333186243,
+        126.14289595799869
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.950377068436865,
+        11.670062154595044
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        1.6441999511718748,
+        5.5865945892333775,
+        3.08576656850179,
+        6.3870000000000005
+      ],
+      "projectedBounds": [
+        1201.9906069445794,
+        112.69291200540061,
+        1211.839254962346,
+        118.99354892463018
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        9.848648017766664,
+        6.300636919229561
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        1.1629999999999998,
+        0.8844666341145827,
+        2.56059458923341
+      ],
+      "projectedBounds": [
+        1190.8526340638216,
+        137.1545269928731,
+        1196.6975339206178,
+        146.16703246987728
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.844899856796246,
+        9.012505477004197
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.5566130523681636,
+        6.476000225067139,
+        3.697
+      ],
+      "projectedBounds": [
+        1188.5393557423763,
+        131.5585766472637,
+        1203.2186540396285,
+        143.50499029659954
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.679298297252217,
+        11.946413649335852
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        5.556613052368163,
+        6.476000225067139,
+        6.3870000000000005
+      ],
+      "projectedBounds": [
+        1189.8537854687202,
+        115.79014224496233,
+        1204.2955494448256,
+        126.45678710231363
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.441763976105449,
+        10.6666448573513
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.8403800945281987,
+        0.113,
+        3.6951938411392367,
+        2.5006130523681755
+      ],
+      "projectedBounds": [
+        1192.9518901141316,
+        140.73271894932773,
+        1197.9907140227674,
+        155.36969411045712
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.038823908635777,
+        14.636975161129385
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.8403800945281983,
+        3.7529999999999997,
+        3.6951938411392367,
+        5.5006130523681795
+      ],
+      "projectedBounds": [
+        1194.394518823177,
+        123.39517954937679,
+        1199.1918206959724,
+        134.52324378106783
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.797301872795515,
+        11.128064231691042
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22372",
+      "row": 261071,
+      "front": "237.51 285.25 210.02 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.893806383927902,
+        3.723,
+        3.748620130538941,
+        6.3870000000000005
+      ],
+      "projectedBounds": [
+        1258.4213666752644,
+        109.31015427116193,
+        1263.8356795874106,
+        126.54346544485793
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.414312912146215,
+        17.233311173695995
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        10.401640106201173,
+        2.823006079673767,
+        14.727000152587891,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1256.9617544364562,
+        75.06627079034621,
+        1287.4212200097236,
+        85.58942392944141
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        30.45946557326738,
+        10.5231531390952
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.170791436507556,
+        0.8330060796737672,
+        3.464120040893555,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1203.4046958447948,
+        86.8758099735117,
+        1213.4150358627214,
+        105.58902538238668
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        10.010340017926637,
+        18.713215408874973
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        8.058759575814706,
+        0.113,
+        8.866000091552735,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1240.367740803847,
+        81.37800464081079,
+        1248.0045923769585,
+        104.50580197763723
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        7.636851573111471,
+        23.127797336826447
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        13.994759636849865,
+        0.113,
+        14.727000152587891,
+        2.6919916601181035
+      ],
+      "projectedBounds": [
+        1279.9085916815875,
+        81.40203595958582,
+        1286.907994537492,
+        98.82284034889709
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.999402855904464,
+        17.42080438931127
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        4.465640045166015,
+        2.6248619298934934,
+        5.759120059967041,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1218.6683084171011,
+        84.67769834924681,
+        1227.9144806720587,
+        92.72614437437596
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        9.246172254957628,
+        8.048446025129152
+      ],
+      "localClearRaysOf9": 3
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        11.910000122070313,
+        0.9130060796737672,
+        12.658760131835939,
+        2.6919916601181035
+      ],
+      "projectedBounds": [
+        1266.1782099048382,
+        83.59061048496608,
+        1272.782567858538,
+        95.8947576971413
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.604357953699719,
+        12.304147212175224
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        4.490120040893554,
+        0.113,
+        5.759120059967041,
+        1.137006079673767
+      ],
+      "projectedBounds": [
+        1217.7343435054509,
+        100.12621055948152,
+        1226.7839534026216,
+        107.78410145282803
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        9.04960989717074,
+        7.657890893346504
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        2.823006079673767,
+        4.934640171051026,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1191.8316377354242,
+        92.38190438375507,
+        1203.5257976147511,
+        102.45827230530617
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        11.69415987932689,
+        10.076367921551096
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.113,
+        0.113,
+        0.9561537932634673,
+        2.6919916601181035
+      ],
+      "projectedBounds": [
+        1198.0693246629082,
+        102.0042185293536,
+        1203.1267977639209,
+        117.89824403524545
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.057473101012647,
+        15.894025505891861
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.403260076522827,
+        0.9130060796737672,
+        3.2565001125335695,
+        2.6919916601181035
+      ],
+      "projectedBounds": [
+        1194.3253176108615,
+        99.82891926116531,
+        1199.1318303652376,
+        111.29793167668771
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.806512754376172,
+        11.4690124155224
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22375",
+      "row": 261074,
+      "front": "235.42 290.90 210.07 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.632846431803671,
+        0.113,
+        6.476000225067139,
+        3.686999952316284
+      ],
+      "projectedBounds": [
+        1294.660145694731,
+        81.33888009078484,
+        1300.5943252458019,
+        104.52344647265215
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.9341795510708835,
+        23.184566381867313
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22377",
+      "row": 261076,
+      "front": "237.85 295.95 210.01 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        2.199100850875623,
+        3.172987745285034,
+        7.704999782562257,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1204.6556035493834,
+        51.79491452967457,
+        1241.039388175987,
+        65.58766962604763
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        36.38378462660353,
+        13.792755096373057
+      ],
+      "localClearRaysOf9": 6
+    },
+    {
+      "piece": "22377",
+      "row": 261076,
+      "front": "237.85 295.95 210.01 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        8.050999782562256,
+        2.8458318309783937,
+        10.390999710083008,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1242.0566326804249,
+        51.19226239957096,
+        1258.554246242246,
+        61.124256399889724
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        16.497613561821254,
+        9.931994000318767
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22377",
+      "row": 261076,
+      "front": "237.85 295.95 210.01 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.482807616472244,
+        2.6923998241424556,
+        6.476000225067139,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1189.7408187190144,
+        61.22082907897066,
+        1198.0635660292742,
+        74.55989812897658
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.322747310259729,
+        13.339069050005925
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22377",
+      "row": 261076,
+      "front": "237.85 295.95 210.01 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.8458318309783937,
+        3.1061926085948945,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1195.1800935176275,
+        67.24211038273756,
+        1203.8271809991327,
+        77.33774625761706
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.647087481505196,
+        10.095635874879491
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22377",
+      "row": 261076,
+      "front": "237.85 295.95 210.01 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.482807616472244,
+        0.113,
+        6.476000225067139,
+        0.7969877452850341
+      ],
+      "projectedBounds": [
+        1188.1046102146197,
+        82.16849959712185,
+        1196.6421275966013,
+        89.70203345247711
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.537517381981615,
+        7.533533855355259
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22377",
+      "row": 261076,
+      "front": "237.85 295.95 210.01 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.1061926085948945,
+        0.7969877452850341
+      ],
+      "projectedBounds": [
+        1194.21047871884,
+        85.64591014734987,
+        1202.5619697634197,
+        93.01807500533747
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.351491044579689,
+        7.372164857987599
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22380",
+      "row": 261079,
+      "front": "235.72 301.40 210.07 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        9.151719753265382,
+        2.8230061988830566,
+        12.46427965927124,
+        4.687000190734864
+      ],
+      "projectedBounds": [
+        1249.4600854120658,
+        8.782644974965265,
+        1273.3828239780594,
+        25.637191500374097
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        23.92273856599354,
+        16.854546525408832
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22380",
+      "row": 261079,
+      "front": "235.72 301.40 210.07 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.63851227158503,
+        1.0130061988830565,
+        3.509079902648926,
+        3.727006198883068
+      ],
+      "projectedBounds": [
+        1206.8535686220048,
+        26.672874699990963,
+        1214.239416604492,
+        44.76106108863752
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        7.385847982487121,
+        18.088186388646555
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22380",
+      "row": 261079,
+      "front": "235.72 301.40 210.07 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.1698301057815548,
+        2.8230061988830566,
+        6.476000225067139,
+        4.687000190734864
+      ],
+      "projectedBounds": [
+        1189.3910028492094,
+        25.982392129890506,
+        1198.9997003515462,
+        41.780308961557566
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.608697502336781,
+        15.79791683166706
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22382",
+      "row": 261081,
+      "front": "238.18 306.95 210.01 x+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        5.487539785385131,
+        2.772037885665893,
+        8.334999668121338,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1226.0713256050228,
+        -16.59039504130744,
+        1245.9637384770474,
+        -2.2337792884993712
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        19.89241287202458,
+        14.356615752808068
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22382",
+      "row": 261081,
+      "front": "238.18 306.95 210.01 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        2.6179998893737793,
+        0.7969877452850341
+      ],
+      "projectedBounds": [
+        1191.0260994682174,
+        13.110610451415072,
+        1207.6707840734855,
+        21.114686693689244
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        16.64468460526814,
+        8.004076242274172
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22382",
+      "row": 261081,
+      "front": "238.18 306.95 210.01 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        7.043939741134643,
+        0.113,
+        8.334999668121338,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1235.0000642987209,
+        2.8653341727243764,
+        1244.5152753437544,
+        12.104682017649065
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        9.515211045033539,
+        9.239347844924689
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22382",
+      "row": 261081,
+      "front": "238.18 306.95 210.01 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.487539785385131,
+        1.0129877452850342,
+        6.312119743347169,
+        2.656037885665905
+      ],
+      "projectedBounds": [
+        1225.3559365919727,
+        -3.157756736260653,
+        1231.9784920655488,
+        8.629742377928407
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.622555473576085,
+        11.78749911418906
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22382",
+      "row": 261081,
+      "front": "238.18 306.95 210.01 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        3.332500112533569,
+        2.772037885665893,
+        6.476000225067139,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1190.182621896137,
+        -3.9669732048276285,
+        1198.7930253075037,
+        10.234186959589408
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.610403411366633,
+        14.201160164417036
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22382",
+      "row": 261081,
+      "front": "238.18 306.95 210.01 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        3.332500112533569,
+        0.113,
+        4.185108379285214,
+        2.656037885665905
+      ],
+      "projectedBounds": [
+        1192.937788992089,
+        9.28374128692001,
+        1198.1140927257245,
+        26.055262122086365
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.17630373363545,
+        16.771520835166356
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22382",
+      "row": 261081,
+      "front": "238.18 306.95 210.01 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.697760189056396,
+        1.0129877452850342,
+        6.476000225067139,
+        2.656037885665905
+      ],
+      "projectedBounds": [
+        1189.7169144585607,
+        6.124550414598451,
+        1193.8375508449785,
+        17.486691207099902
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.1206363864178,
+        11.362140792501451
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22382",
+      "row": 261081,
+      "front": "238.18 306.95 210.01 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.4038918457819256,
+        0.113,
+        3.2565001125335695,
+        2.8969877452850343
+      ],
+      "projectedBounds": [
+        1266.6616327339534,
+        -8.098797137583935,
+        1272.2373619383632,
+        11.163963392921028
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        5.575729204409754,
+        19.262760530504963
+      ],
+      "localClearRaysOf9": 6
+    },
+    {
+      "piece": "22385",
+      "row": 261084,
+      "front": "238.35 314.15 210.00 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        5.823006198883056,
+        5.5763750000000005,
+        8.187000190734864
+      ],
+      "projectedBounds": [
+        1193.5773483153375,
+        -71.45809825236626,
+        1230.0766247802703,
+        -47.01055841604482
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        36.49927646493279,
+        24.447539836321432
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22385",
+      "row": 261084,
+      "front": "238.35 314.15 210.00 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        8.484432337760925,
+        0.113,
+        11.387,
+        2.7970061988830612
+      ],
+      "projectedBounds": [
+        1244.595326008933,
+        -46.87104410206901,
+        1266.107113555618,
+        -24.450290857444134
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        21.511787546685127,
+        22.420753244624873
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22385",
+      "row": 261084,
+      "front": "238.35 314.15 210.00 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.4862835696638306,
+        2.7970061988830612
+      ],
+      "projectedBounds": [
+        1194.1790535978178,
+        -23.597397187587134,
+        1204.1028429853495,
+        -2.1354982511574305
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.92378938753177,
+        21.461898936429705
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22396",
+      "row": 261095,
+      "front": "236.61 261.65 202.66 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.3804883556365963,
+        8.33300009918213,
+        3.747006055831925
+      ],
+      "projectedBounds": [
+        1189.38975978326,
+        259.9836567690126,
+        1241.7660203425844,
+        269.8940496405259
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        52.376260559324464,
+        9.910392871513295
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22396",
+      "row": 261095,
+      "front": "236.61 261.65 202.66 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.3711200218200683,
+        0.113,
+        8.33300009918213,
+        0.747006055831925
+      ],
+      "projectedBounds": [
+        1188.495681602498,
+        278.0135175099882,
+        1226.0730005933917,
+        282.71095762519957
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        37.57731899089367,
+        4.69744011521135
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22396",
+      "row": 261095,
+      "front": "236.61 261.65 202.66 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.3804883556365963,
+        6.148000156402588,
+        3.747006055831925
+      ],
+      "projectedBounds": [
+        1174.462313291532,
+        260.4370915535345,
+        1188.9900508032022,
+        269.8857862994483
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.527737511670239,
+        9.44869474591377
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22396",
+      "row": 261095,
+      "front": "236.61 261.65 202.66 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.5791300516128537,
+        0.113,
+        6.148000156402588,
+        0.747006055831925
+      ],
+      "projectedBounds": [
+        1173.6963669100587,
+        277.92895729756555,
+        1183.385905454933,
+        282.29700377165085
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.689538544874267,
+        4.368046474085304
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.2141199951171875,
+        2.629727266311645,
+        5.179799987792969,
+        4.787000095367432
+      ],
+      "projectedBounds": [
+        1240.0148201339175,
+        219.56788294557063,
+        1261.1001713100352,
+        233.83234594900165
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        21.085351176117683,
+        14.264463003431018
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        5.179799987792969,
+        1.1870061511993408
+      ],
+      "projectedBounds": [
+        1238.8738822003436,
+        240.46478658015596,
+        1273.3308306208235,
+        248.6786500929048
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        34.456948420479875,
+        8.213863512748844
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        5.5257999877929675,
+        0.113,
+        13.268999969482422,
+        0.7470061511993408
+      ],
+      "projectedBounds": [
+        1188.6915636855472,
+        244.894594093257,
+        1237.7033774685567,
+        251.05273355285277
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        49.01181378300953,
+        6.158139459595759
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        5.5257999877929675,
+        2.5109304981231686,
+        8.116783981323241,
+        3.747006151199341
+      ],
+      "projectedBounds": [
+        1221.2953787668798,
+        227.1584551915614,
+        1238.8959802612173,
+        235.55327628787572
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        17.600601494337525,
+        8.394821096314331
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        10.618015975952147,
+        2.5409304981231684,
+        13.268999969482422,
+        3.747006151199341
+      ],
+      "projectedBounds": [
+        1189.652642938418,
+        229.13336460483757,
+        1206.9113938957144,
+        237.1753335066141
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        17.258750957296343,
+        8.041968901776528
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        2.629727266311645,
+        1.3187279968261718,
+        4.277006151199341
+      ],
+      "projectedBounds": [
+        1265.2782509382007,
+        221.74504802497546,
+        1274.7084361332334,
+        232.35030558395908
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.430185195032664,
+        10.605257558983624
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        1.9829519958496094,
+        1.3030061511993407,
+        3.4707291919086125,
+        2.5149304981231686
+      ],
+      "projectedBounds": [
+        1250.4749144773339,
+        233.14155799204414,
+        1261.3867122840077,
+        241.0564767573162
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.911797806673803,
+        7.914918765272063
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        10.3503759765625,
+        0.8030061511993408,
+        11.079715104815316,
+        2.484930498123185
+      ],
+      "projectedBounds": [
+        1202.2241755290913,
+        236.35231984174672,
+        1207.9640625002646,
+        246.4165503837448
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.739886971173291,
+        10.064230541998086
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.5774000625610354,
+        2.629727266311645,
+        6.148000156402588,
+        4.787000095367432
+      ],
+      "projectedBounds": [
+        1174.835464995069,
+        221.5374307901524,
+        1185.1720223145276,
+        235.77979670586916
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.336557319458507,
+        14.24236591571676
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        6.148000156402588,
+        1.1870061511993408
+      ],
+      "projectedBounds": [
+        1173.846451711904,
+        242.72912199636224,
+        1188.1748928004247,
+        251.0417371217104
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.328441088520776,
+        8.312615125348174
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        0.113,
+        1.3030061511993407,
+        0.9567575609310296,
+        4.787000095367432
+      ],
+      "projectedBounds": [
+        1184.1193048614896,
+        223.79729182236764,
+        1189.6011060835153,
+        244.25130574877463
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.4818012220257515,
+        20.454013926406986
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.29174005317688,
+        1.3030061511993407,
+        4.087257639132324,
+        2.513727266311657
+      ],
+      "projectedBounds": [
+        1178.7694185569997,
+        235.7194040428515,
+        1184.7876525591232,
+        243.50099252813808
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.018234002123563,
+        7.781588485286591
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22399",
+      "row": 261098,
+      "front": "234.48 267.15 202.73 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.304242595471558,
+        0.113,
+        6.148000156402588,
+        4.787000095367432
+      ],
+      "projectedBounds": [
+        1271.4703862984466,
+        217.94027225402618,
+        1277.9672356514482,
+        246.86750273991257
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        6.496849353001608,
+        28.927230485886383
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22401",
+      "row": 261100,
+      "front": "236.95 272.75 202.65 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.4087251875938382,
+        3.8969999523163
+      ],
+      "projectedBounds": [
+        1223.3201569322646,
+        193.0598255866613,
+        1246.8901053897803,
+        217.38892376726108
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        23.569948457515693,
+        24.32909818059977
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22401",
+      "row": 261100,
+      "front": "236.95 272.75 202.65 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        5.661693618774414,
+        0.113,
+        8.999000465393067,
+        3.276999952316284
+      ],
+      "projectedBounds": [
+        1188.8841277611268,
+        199.65268055426301,
+        1211.3860303075637,
+        219.75380082292773
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        22.501902546436895,
+        20.101120268664715
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22401",
+      "row": 261100,
+      "front": "236.95 272.75 202.65 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.5155229637884187,
+        3.8969999523163
+      ],
+      "projectedBounds": [
+        1178.9147937601062,
+        195.8639515293258,
+        1189.4427307154388,
+        219.7377839807687
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.527936955332507,
+        23.873832451442922
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22407",
+      "row": 261106,
+      "front": "236.38 261.65 196.31 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.18260250020027163,
+        2.6551503734588624,
+        6.150000011444092,
+        3.5970060558319092
+      ],
+      "projectedBounds": [
+        1162.4999261446721,
+        259.5587856317986,
+        1177.193290520505,
+        266.8214785502873
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.693364375832743,
+        7.2626929184886535
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22407",
+      "row": 261106,
+      "front": "236.38 261.65 196.31 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.18260250020027163,
+        0.113,
+        6.150000011444092,
+        0.747006055831925
+      ],
+      "projectedBounds": [
+        1161.6268481314894,
+        276.67118951910743,
+        1176.0663559607633,
+        281.6163367575012
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        14.439507829273907,
+        4.9451472383937585
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22407",
+      "row": 261106,
+      "front": "236.38 261.65 196.31 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.8934600048065184,
+        1.063006055831909,
+        3.969719725484803,
+        2.569150373458862
+      ],
+      "projectedBounds": [
+        1167.0674498942906,
+        266.28817440285377,
+        1171.7507511973936,
+        275.5195274816922
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.683301303103008,
+        9.231353078838424
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22407",
+      "row": 261106,
+      "front": "236.38 261.65 196.31 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.7034600048065185,
+        3.653006055831909,
+        3.6899947246264966,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1168.6199245914497,
+        251.96473843750104,
+        1173.0676190311867,
+        260.2708012881922
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.447694439737006,
+        8.306062850691177
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22407",
+      "row": 261106,
+      "front": "236.38 261.65 196.31 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.573005286817595,
+        3.623006055831909,
+        3.5595400066375733,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1225.1381948005226,
+        249.30162001086168,
+        1229.6580755145567,
+        258.1328475383874
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        4.519880714034116,
+        8.831227527525726
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22410",
+      "row": 261109,
+      "front": "234.25 267.15 196.39 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.18260250020027163,
+        0.113,
+        3.428630249665468,
+        3.2770061511993407
+      ],
+      "projectedBounds": [
+        1166.9916987037514,
+        228.92098372440392,
+        1177.2303190145135,
+        249.02949241892608
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.238620310762144,
+        20.108508694522158
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22410",
+      "row": 261109,
+      "front": "234.25 267.15 196.39 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.6443697617786235,
+        3.0030061511993407,
+        3.5595400066375733,
+        4.787000095367432
+      ],
+      "projectedBounds": [
+        1259.116490012535,
+        213.56092578566876,
+        1262.942027019766,
+        225.45664832559814
+      ],
+      "frontFacing": true,
+      "intersectsFrame": true,
+      "spanPixels": [
+        3.8255370072311052,
+        11.89572253992938
+      ],
+      "localClearRaysOf9": 9
+    },
+    {
+      "piece": "22412",
+      "row": 261111,
+      "front": "236.72 272.75 196.30 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.016610005378723,
+        2.872999952316284,
+        6.150000011444092,
+        4.986999904632569
+      ],
+      "projectedBounds": [
+        1162.9392604156292,
+        183.92351038954786,
+        1172.7739405149925,
+        198.90420213792626
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.834680099363368,
+        14.980691748378405
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        5.061400077819823,
+        2.6260064582824705,
+        10.912333506266275,
+        4.17701220703125
+      ],
+      "projectedBounds": [
+        1250.9312359612397,
+        -85.95792724073257,
+        1289.6162091430313,
+        -66.04616765693237
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        38.68497318179152,
+        19.911759583800205
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.17300000000000001,
+        2.6260064582824705,
+        4.139426732381185,
+        4.17701220703125
+      ],
+      "projectedBounds": [
+        1294.1775025424097,
+        -94.58396268465202,
+        1322.1590297899725,
+        -77.1801901995863
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        27.98152724756278,
+        17.403772485065716
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.400920036315918,
+        0.113,
+        9.630080158233643,
+        0.7970122070312659
+      ],
+      "projectedBounds": [
+        1257.7911011454128,
+        -69.74822355881525,
+        1305.4103659918628,
+        -53.18370598095319
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        47.61926484645005,
+        16.564517577862063
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        11.258333506266275,
+        0.113,
+        16.51500025939941,
+        0.7970122070312659
+      ],
+      "projectedBounds": [
+        1215.928108294173,
+        -55.471859487985874,
+        1248.7251302352065,
+        -42.81008009710243
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        32.79702194103356,
+        12.661779390883446
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        13.375400207519531,
+        2.7547979431152343,
+        16.51500025939941,
+        3.797012207031266
+      ],
+      "projectedBounds": [
+        1217.0027900287798,
+        -69.84326462201862,
+        1237.1008054319461,
+        -58.04220799837777
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        20.0980154031663,
+        11.801056623640854
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        7.943586789449055,
+        0.8630122070312501,
+        9.118377474264442,
+        2.5400064582824706
+      ],
+      "projectedBounds": [
+        1261.3409010255195,
+        -71.168724203973,
+        1270.0474607094084,
+        -58.67438448914771
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.706559683888827,
+        12.494339714825287
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        4.8188400726318354,
+        0.8630122070312501,
+        5.993630757447221,
+        2.5400064582824706
+      ],
+      "projectedBounds": [
+        1281.2440274955586,
+        -76.36949223340415,
+        1290.1649288190988,
+        -63.66970059839085
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.920901323540193,
+        12.699791635013298
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        2.400920036315918,
+        0.8630122070312501,
+        3.575710721131303,
+        2.5400064582824706
+      ],
+      "projectedBounds": [
+        1297.0093093171447,
+        -80.48964382822206,
+        1306.1018386062374,
+        -67.6263601423816
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.092529289092681,
+        12.863283685840457
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        11.258333506266275,
+        2.7547979431152343,
+        12.45342686208089,
+        3.797012207031266
+      ],
+      "projectedBounds": [
+        1241.483969571873,
+        -73.26496989677015,
+        1249.831898232692,
+        -64.62062873508707
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.34792866081898,
+        8.644341161683087
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        13.486253542582194,
+        0.8630122070312501,
+        14.229012906308123,
+        2.328797943115234
+      ],
+      "projectedBounds": [
+        1229.8829507526993,
+        -61.0305503821446,
+        1235.5392365664927,
+        -50.778636005258285
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.6562858137933745,
+        10.251914376886312
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.18818499612808232,
+        2.6260064582824705,
+        4.929319831848145,
+        4.17701220703125
+      ],
+      "projectedBounds": [
+        1204.7723045270639,
+        -75.1062924655664,
+        1216.533897645913,
+        -57.45072433640432
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        11.761593118849078,
+        17.655568129162077
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        2.8374399070739744,
+        0.113,
+        6.468999778747559,
+        1.08701220703125
+      ],
+      "projectedBounds": [
+        1201.1339349963196,
+        -59.292989074103765,
+        1210.7463874913763,
+        -47.03135128295938
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.612452495056687,
+        12.261637791144388
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        2.8374399070739744,
+        1.20301220703125,
+        4.276774973910697,
+        2.5400064582824706
+      ],
+      "projectedBounds": [
+        1206.0643448676637,
+        -64.31436721461338,
+        1211.3379681069805,
+        -53.55096636131187
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.273623239316748,
+        10.763400853301512
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.691879814147948,
+        1.20301220703125,
+        6.468999778747559,
+        3.17701220703125
+      ],
+      "projectedBounds": [
+        1201.8148265657674,
+        -71.75835001080021,
+        1206.602886348574,
+        -58.03644048821452
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.788059782806613,
+        13.721909522585698
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22353",
+      "row": 261052,
+      "front": "236.46 321.30 216.71 z-",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.506224694210641,
+        2.90301220703125,
+        6.393814782619477,
+        4.8870000000000005
+      ],
+      "projectedBounds": [
+        1320.6092641195255,
+        -102.21660990549569,
+        1325.8091481640727,
+        -87.30661166027865
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.1998840445471615,
+        14.90999824521704
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 x-",
+      "family": "04-castellated-fascia",
+      "rect": [
+        6.069540155410766,
+        2.922987745285034,
+        12.25100032043457,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1217.365909937671,
+        -110.96182355652259,
+        1256.4982500780945,
+        -91.03835767374281
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        39.132340140423594,
+        19.92346588277978
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        5.644060132980346,
+        0.113,
+        9.235000240325927,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1234.3292271871503,
+        -93.13075343329785,
+        1257.731496079122,
+        -79.5900911080765
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        23.402268891971744,
+        13.540662325221348
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 x-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        2.9098150773048403,
+        0.94698774528505
+      ],
+      "projectedBounds": [
+        1273.8070630238146,
+        -101.10949081376545,
+        1293.0337416843581,
+        -90.22931987078215
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        19.226678660543485,
+        10.880170942983298
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        5.355880134582519,
+        1.352987745285034,
+        6.995329531681448,
+        2.687607557296769
+      ],
+      "projectedBounds": [
+        1248.621201661266,
+        -102.35842440279352,
+        1260.044228555646,
+        -90.84789463709144
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        11.423026894379973,
+        11.510529765702074
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 x-",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        2.713607557296753,
+        1.5343200416564942,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1283.9312842036957,
+        -119.60834213314482,
+        1294.3768848535,
+        -108.6772445971048
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        10.445600649804419,
+        10.931097536040014
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        3.272185082912445,
+        0.113,
+        4.618060132980347,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1262.9392891200296,
+        -97.2615943396327,
+        1272.5187384266064,
+        -87.547961437878
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.579449306576862,
+        9.713632901754693
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 x-",
+      "family": "05-folded-cassette",
+      "rect": [
+        8.446880214691163,
+        1.352987745285034,
+        9.235000240325927,
+        2.687607557296769
+      ],
+      "projectedBounds": [
+        1234.8599618367555,
+        -96.9658846942659,
+        1240.7895050733416,
+        -87.13887932130059
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.929543236586142,
+        9.827005372965303
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.102814893245697,
+        0.94698774528505
+      ],
+      "projectedBounds": [
+        1207.3469738146198,
+        -85.46704039554336,
+        1215.6354073351263,
+        -74.74429998085552
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.288433520506487,
+        10.722740414687848
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        2.713607557296753,
+        1.6383199424743653,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1211.5373820842444,
+        -100.60369086845674,
+        1216.8602713824807,
+        -90.05439526922949
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.322889298236305,
+        10.54929559922725
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        3.4791848855018617,
+        0.113,
+        4.929319831848145,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1204.9713230072207,
+        -90.38001725190168,
+        1209.96873716793,
+        -80.63867408990619
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.997414160709241,
+        9.741343161995488
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        5.691879814147948,
+        1.0129877452850342,
+        6.468999778747559,
+        3.006987745285034
+      ],
+      "projectedBounds": [
+        1201.9885272158906,
+        -103.75704603960281,
+        1206.7999769226146,
+        -89.65481308631888
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.811449706724034,
+        14.10223295328393
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22355",
+      "row": 261054,
+      "front": "238.93 326.95 216.66 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        1.652679946899414,
+        0.113,
+        3.102814893245697,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1285.4663279311512,
+        -113.21185038132522,
+        1290.4093382018068,
+        -102.72958266567724
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.943010270655577,
+        10.482267715647978
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22388",
+      "row": 261087,
+      "front": "236.32 321.30 210.05 x+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        2.5291227416992186,
+        2.8646133791605632,
+        4.17701220703125
+      ],
+      "projectedBounds": [
+        1192.7547020658449,
+        -95.72349550349654,
+        1211.3908224264403,
+        -79.96855875804144
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        18.63612036059544,
+        15.754936745455097
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22388",
+      "row": 261087,
+      "front": "236.32 321.30 210.05 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        5.369666753133139,
+        0.7970122070312659
+      ],
+      "projectedBounds": [
+        1191.5766388815102,
+        -79.08839205891867,
+        1225.9492285149165,
+        -65.10565143026399
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        34.37258963340628,
+        13.982740628654682
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22388",
+      "row": 261087,
+      "front": "236.32 321.30 210.05 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        7.587297169924247,
+        0.113,
+        8.684413469950357,
+        2.85701220703125
+      ],
+      "projectedBounds": [
+        1239.3701322791653,
+        -98.09588800000758,
+        1248.6681085823877,
+        -77.76557176596684
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.297976303222413,
+        20.330316234040737
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22388",
+      "row": 261087,
+      "front": "236.32 321.30 210.05 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        10.992053503672281,
+        2.736343200683594,
+        13.949946885426838,
+        3.64701220703125
+      ],
+      "projectedBounds": [
+        1263.366318798999,
+        -113.43836858410768,
+        1285.0440289688947,
+        -100.7829182217531
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        21.677710169895818,
+        12.655450362354571
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22388",
+      "row": 261087,
+      "front": "236.32 321.30 210.05 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        10.612043886741468,
+        0.113,
+        11.455746846516925,
+        2.650343200683594
+      ],
+      "projectedBounds": [
+        1259.5861943487992,
+        -101.95739746575099,
+        1267.2814542331935,
+        -83.12843158636967
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.695259884394318,
+        18.828965879381315
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22388",
+      "row": 261087,
+      "front": "236.32 321.30 210.05 x+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        13.383377263308036,
+        0.113,
+        14.227080223083494,
+        2.650343200683594
+      ],
+      "projectedBounds": [
+        1278.593654757881,
+        -107.27821507829624,
+        1286.4639096459546,
+        -88.17041375667061
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        7.870254888073532,
+        19.10780132162563
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22388",
+      "row": 261087,
+      "front": "236.32 321.30 210.05 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        3.1698301057815548,
+        2.736343200683594,
+        6.476000225067139,
+        3.64701220703125
+      ],
+      "projectedBounds": [
+        1189.9706649510642,
+        -86.43583709125262,
+        1199.4174788341168,
+        -74.16123861052996
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        9.446813883052528,
+        12.27459848072266
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22388",
+      "row": 261087,
+      "front": "236.32 321.30 210.05 z+",
+      "family": "02-keel-pilaster",
+      "rect": [
+        2.8403800945281987,
+        0.113,
+        3.870917186718317,
+        2.650343200683594
+      ],
+      "projectedBounds": [
+        1194.0692375352692,
+        -75.67809788756283,
+        1199.6008028110473,
+        -57.86867039028589
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        5.531565275778121,
+        17.809427497276936
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 x+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        0.113,
+        2.9022214488983153,
+        9.091815237522125,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1192.909686040793,
+        -141.6478964731601,
+        1252.3604711201326,
+        -116.35310813588261
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        59.45078507933954,
+        25.294788337277495
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        9.091815237522125,
+        0.94698774528505
+      ],
+      "projectedBounds": [
+        1191.7968836356467,
+        -122.12345985369072,
+        1250.914494132667,
+        -99.04777955112445
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        59.11761049702022,
+        23.07568030256627
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 x+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        9.45418524312973,
+        2.7996311168670656,
+        12.25100032043457,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1253.6298896545852,
+        -150.50251813497698,
+        1274.1188550055974,
+        -133.87154159187276
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        20.48896535101221,
+        16.630976543104225
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 x+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        9.45418524312973,
+        0.113,
+        12.25100032043457,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1252.1623733319568,
+        -130.34326197707423,
+        1272.546139025019,
+        -116.46769270391553
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        20.383765693062287,
+        13.875569273158703
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 x+",
+      "family": "05-folded-cassette",
+      "rect": [
+        11.439057056612407,
+        1.352987745285034,
+        12.25100032043457,
+        2.6836311168670766
+      ],
+      "projectedBounds": [
+        1266.4885938054072,
+        -139.5658009182135,
+        1273.2813235960964,
+        -128.45522151747397
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        6.792729790689236,
+        11.110579400739539
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 z+",
+      "family": "03-diamond-coffer",
+      "rect": [
+        0.113,
+        2.7996311168670656,
+        3.1061926085948945,
+        4.3269877452850345
+      ],
+      "projectedBounds": [
+        1197.1470224256964,
+        -118.11180911765756,
+        1205.3830783886867,
+        -102.50393006848059
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.23605596299035,
+        15.607879049176972
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        0.113,
+        0.113,
+        3.1061926085948945,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1195.4413591017967,
+        -99.2224915078059,
+        1204.11447651167,
+        -86.20206526287708
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.673117409873385,
+        13.020426244928814
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 z+",
+      "family": "04-castellated-fascia",
+      "rect": [
+        3.482807616472244,
+        2.9022214488983153,
+        6.476000225067139,
+        3.94698774528505
+      ],
+      "projectedBounds": [
+        1190.252540853199,
+        -122.3864949270032,
+        1199.2192208227057,
+        -109.21502291600086
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.966679969506686,
+        13.171472011002336
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 z+",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.482807616472244,
+        0.113,
+        6.476000225067139,
+        0.94698774528505
+      ],
+      "projectedBounds": [
+        1189.2381891256973,
+        -103.7638823316001,
+        1197.9853917903774,
+        -92.24358681838616
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.747202664680117,
+        11.520295513213938
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 z+",
+      "family": "05-folded-cassette",
+      "rect": [
+        0.113,
+        1.352987745285034,
+        0.9965694313169587,
+        2.6836311168670766
+      ],
+      "projectedBounds": [
+        1200.5849956591192,
+        -104.09475857428816,
+        1204.7075705011766,
+        -93.87623135594619
+      ],
+      "frontFacing": false,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.122574842057475,
+        10.218527218341976
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 z-",
+      "family": "01-stepped-corbel",
+      "rect": [
+        3.482807616472244,
+        0.1729877452850342,
+        6.476000225067139,
+        1.2369877452850342
+      ],
+      "projectedBounds": [
+        1278.2750296081492,
+        -123.19458174966725,
+        1286.5201334418578,
+        -109.42061306927685
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        8.245103833708527,
+        13.773968680390396
+      ],
+      "localClearRaysOf9": 0
+    },
+    {
+      "piece": "22390",
+      "row": 261089,
+      "front": "238.78 326.95 209.99 z-",
+      "family": "05-folded-cassette",
+      "rect": [
+        5.592430793750179,
+        1.352987745285034,
+        6.476000225067139,
+        2.5762214488983153
+      ],
+      "projectedBounds": [
+        1282.067532877143,
+        -127.17466875381713,
+        1286.2496213690486,
+        -116.91718278944954
+      ],
+      "frontFacing": true,
+      "intersectsFrame": false,
+      "spanPixels": [
+        4.182088491905461,
+        10.25748596436759
+      ],
+      "localClearRaysOf9": 0
+    }
+  ]
+}

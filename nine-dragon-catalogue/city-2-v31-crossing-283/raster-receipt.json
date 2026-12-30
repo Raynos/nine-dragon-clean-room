@@ -1,0 +1,116 @@
+{
+  "resolution": [
+    1536,
+    960
+  ],
+  "sourceRoute": "golden/train-bridge",
+  "renderMode": "deterministic CPU depth raster using current source native geometry, common approximate palette lighting/haze; no actual game shader",
+  "results": {
+    "wide": {
+      "stockTargetPixels": 290407,
+      "totalPixels": 1474560,
+      "candidate": {
+        "candidateTargetOwnerPixels": 290311,
+        "changedPixelsAtLeast8": 149662,
+        "fullFramePercentChangedAtLeast8": 10.149603949652777,
+        "changedOutsideOwnerUnion": 0,
+        "changedByStockOwnerFamily": {
+          "1": 30315,
+          "2": 87582,
+          "3": 29165,
+          "4": 2041,
+          "5": 559
+        }
+      },
+      "lean": {
+        "candidateTargetOwnerPixels": 290287,
+        "changedPixelsAtLeast8": 156511,
+        "fullFramePercentChangedAtLeast8": 10.614081488715279,
+        "changedOutsideOwnerUnion": 0,
+        "changedByStockOwnerFamily": {
+          "1": 31736,
+          "2": 92727,
+          "3": 30032,
+          "4": 2016,
+          "5": 0
+        }
+      },
+      "priority": {
+        "candidateTargetOwnerPixels": 290317,
+        "changedPixelsAtLeast8": 134636,
+        "fullFramePercentChangedAtLeast8": 9.13058810763889,
+        "changedOutsideOwnerUnion": 0,
+        "changedByStockOwnerFamily": {
+          "1": 31736,
+          "2": 89312,
+          "3": 13024,
+          "4": 564,
+          "5": 0
+        }
+      },
+      "priorityOverlapLeanChangedPixels": 0.8602142980365597
+    },
+    "inspection": {
+      "stockTargetPixels": 413427,
+      "totalPixels": 1474560,
+      "candidate": {
+        "candidateTargetOwnerPixels": 413363,
+        "changedPixelsAtLeast8": 191509,
+        "fullFramePercentChangedAtLeast8": 12.987535264756945,
+        "changedOutsideOwnerUnion": 0,
+        "changedByStockOwnerFamily": {
+          "1": 53498,
+          "2": 90050,
+          "3": 45002,
+          "4": 887,
+          "5": 2072
+        }
+      },
+      "lean": {
+        "candidateTargetOwnerPixels": 413362,
+        "changedPixelsAtLeast8": 205353,
+        "fullFramePercentChangedAtLeast8": 13.926391601562498,
+        "changedOutsideOwnerUnion": 0,
+        "changedByStockOwnerFamily": {
+          "1": 61406,
+          "2": 95320,
+          "3": 47763,
+          "4": 864,
+          "5": 0
+        }
+      },
+      "priority": {
+        "candidateTargetOwnerPixels": 413390,
+        "changedPixelsAtLeast8": 165129,
+        "fullFramePercentChangedAtLeast8": 11.198527018229166,
+        "changedOutsideOwnerUnion": 0,
+        "changedByStockOwnerFamily": {
+          "1": 61406,
+          "2": 84059,
+          "3": 19664,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "priorityOverlapLeanChangedPixels": 0.804122657083169
+    }
+  },
+  "photos": [
+    {
+      "file": "01-train-bridge-source-lens.jpg",
+      "sha256": "38d465b4ac8e56fa3128192ca20d8be821fa726b9b8089b8221f17e0679231dd",
+      "dimensions": [
+        1528,
+        2211
+      ]
+    },
+    {
+      "file": "02-crossing-structure-inspection.jpg",
+      "sha256": "73146c73c2023cdda6a058194ad4990ffdd6fe454fe6e08457a753edda56cc47",
+      "dimensions": [
+        1528,
+        3187
+      ]
+    }
+  ]
+}

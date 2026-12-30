@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "c7cd286cee4e531283634407392ca300b0b25588",
+  "sourceGroups": [
+    "5045"
+  ],
+  "uniqueDesigns": 5,
+  "placements": 24,
+  "uniqueSourcePieces": 24,
+  "groupOriginalPieceCount": 341,
+  "groupClosedViews": 430,
+  "groupFaces": 210,
+  "sourceClosedAddresses": 260,
+  "sourceFaces": 48,
+  "matchedWindowAddresses": 260,
+  "actualCuts": 289,
+  "designs": {
+    "hh-01-deep-ledger-courses": {
+      "placements": 4,
+      "triangles": 2792,
+      "stockTriangles": 48,
+      "pockets": 52
+    },
+    "hh-05-opaque-braced-shear-blade": {
+      "placements": 8,
+      "triangles": 608,
+      "stockTriangles": 96,
+      "pockets": 0
+    },
+    "hh-02-folded-channel-web": {
+      "placements": 4,
+      "triangles": 1706,
+      "stockTriangles": 48,
+      "pockets": 30
+    },
+    "hh-04-stepped-transfer-register": {
+      "placements": 4,
+      "triangles": 996,
+      "stockTriangles": 48,
+      "pockets": 19
+    },
+    "hh-03-faceted-stone-cassette": {
+      "placements": 4,
+      "triangles": 3172,
+      "stockTriangles": 48,
+      "pockets": 49
+    }
+  },
+  "faces": 64,
+  "nominalProtectedTexels": 591906,
+  "actualProtectedTexels": 446557,
+  "unionProtectedTexels": 743887,
+  "changedOpaqueTexels": 394109,
+  "nonplanarTrianglesSafe": 4188,
+  "pockets": 150,
+  "profilePatchArea_m2": 385.6376964422295,
+  "addedTriangles": 8986,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "sourceRenderChanged": false,
+  "scope": "Native actual source row fragments. All new vertices inside source envelope. Nominal and actual mask union byte-identical CPU proxy; no live shader/near/far runtime or physical collision change. Far-only candidates, hold until exact per-face runtime masks/handoff/Whole capacity proven."
+}
