@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
 import { channel } from './kowloon/channel';
+import { HIP, skyline } from './kowloon/streets';
 import { berthed, hoist, terminalColour, terminals } from './terminal';
 import { If, cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
 import { Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
@@ -182,37 +183,6 @@ function setback(bearing: number, r: number, angle: number, wide: number, deep: 
   return r + extra;
 }
 
-// Group the tall buildings in streets that turn together, interrupted by
-// saddles of lower roofs. One four-stage spire keeps its old bearing. All
-// are in front of the hills and project in metres from the moving camera.
-function skyline(): Offshore[] {
-  let seed = 756;
-  const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const high: Offshore[] = [], axis = Math.atan2(.97, -.24);
-  const centre = { x: Math.cos(axis) * 2140, z: Math.sin(axis) * 2140, turn: axis - .32, seed: .939, pier: -1, part: -1 };
-  let base = 0;
-  for (const [height, width] of [[363, 83], [112, 60], [55, 34], [59, 5]]) {
-    high.push({ ...centre, base, high: height, wide: width, deep: width });
-    base += height;
-  }
-  for (let i = 1; i < 82; i++) {
-    const a = axis + i * TAU / 82, r = 2230 + Math.sin(a * 7.0) * 122 + next() * 274;
-    const ridge = .5 + .27 * Math.sin(a * 6) + .19 * Math.sin(a * 13 + .36);
-    const count = 2 + Math.floor(next() * 3), span = r * TAU / 82 / count;
-    const turn = a + (next() - .5) * 1.42;
-    for (let j = 0; j < count; j++) {
-      const way = a + (j + .5 - count * .5) * span / r, metres = r + (next() - .5) * 96;
-      const lot = { x: Math.cos(way) * metres, z: Math.sin(way) * metres, turn, seed: next(), pier: -1, part: -1 };
-      const wide = Math.min(67, span * (.46 + .25 * next())), deep = 32 + next() * 26;
-      const floors = 10 + next() * 28 + (27 + next() ** 2 * 86) * ridge;
-      const h = 3.4 * Math.floor(floors);
-      high.push({ ...lot, base: 0, high: h, wide, deep });
-      if (h > 226 && next() > .39) high.push({ ...lot, base: h, high: 9 + next() * 22, wide: wide * .68, deep: deep * .73 });
-    }
-  }
-  return high;
-}
-
 // The foothills are shared by estates of two to four short, parallel
 // wings. Each has its own alignment and roof line. The long axes run
 // across the slope so the camera sees their ends as it rounds the coast.
@@ -262,7 +232,10 @@ function blocks(phone: boolean): Offshore[] {
         const x = Math.cos(bearing) * metres, z = Math.sin(bearing) * metres;
         const high = 3.4 * Math.floor(3 + next() * 7 + next() ** 2 * zone * (row ? 66 : 22));
         const h = { x, z, base: 0, high, wide, deep, turn: angle, seed: next(), pier: row === 0 ? i : -1 };
-        const build = row > 2 || !ports.occupied(x, z, Math.hypot(deep, wide) * .5);
+        // Trade the lowest sheds behind the fourth street for a
+        // continuous skyline. Keep the same lots and sun on both screens.
+        const build = row > 2 ? !phone || metres < 1130 || high >= 22
+          : !ports.occupied(x, z, Math.hypot(deep, wide) * .5);
         if (build) all.push(h);
         if (high > 75 || next() < .23) {
           // Keep the skyline and streets on a phone. The back rows'
@@ -299,10 +272,16 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   m.name = 'harbour, opposite bank';
   const at = attribute('iHarbour', 'vec4'), plot = attribute('iPlot', 'vec4'), turn = attribute('iTurn', 'vec4');
   const rotate = (v: N): N => vec3(v.x.mul(turn.x).sub(v.z.mul(turn.y)), v.y, v.z.mul(turn.x).add(v.x.mul(turn.y)));
-  const p = positionGeometry.mul(plot.xyz), place = sailing(at, hoist(p, turn.w, at.w, tide), turn, tide);
+  // The top ring of vertices closes in towards the aerial. Tilt the
+  // normals by the real slope of each of the four glass panels.
+  const hip = step(abs(turn.w.sub(HIP)), .025).mul(.39);
+  const scale = positionGeometry.y.add(.5).mul(hip).mul(2).oneMinus();
+  const pitchY = dot(abs(normalGeometry.xz), plot.xz).mul(hip).div(max(.01, plot.y));
+  const p = positionGeometry.mul(plot.xyz).mul(vec3(scale, 1, scale));
+  const place = sailing(at, hoist(p, turn.w, at.w, tide), turn, tide);
   const clip = (cameraProjectionMatrix as N).mul(cameraViewMatrix.mul(vec4(place, 1)));
   m.vertexNode = vec4(clip.xy, reversed ? 0 : clip.w, clip.w);
-  const normal = rotate(normalGeometry), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).mul(step(-.5, turn.w)).toVar('plantRoom');
+  const normal = rotate(normalGeometry.add(vec3(0, pitchY, 0)).normalize()).toVarying(), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).mul(step(-.5, turn.w)).toVar('plantRoom');
   const world = place.toVarying(), to = world.sub(cameraPosition), dist = length(to), east = dot(normal, sun);
   const lit = max(0, east), side = abs(normalGeometry.z), kind = fract(at.w.mul(57.77));
   const ray = to.div(max(1, dist)), facing = max(0, dot(normal, ray).negate());
