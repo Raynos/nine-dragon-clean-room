@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "massive-roofborne-three-mouth-refractory-architecture-shell-and-static-service-bearing-frame.glb",
+      "actualSHA256": "13c3db34045df67088264fe57fa7cb937bd55d1e7d67d47c7fa9c19407eba714",
+      "positionWeldedActualMeshComponentCount": 48,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "two-tall-coherent-cliff-facing-rear-facade-banks-with-recessed-window-and-deep-spandrel-rhythm.glb",
+      "actualSHA256": "83a59bb8e1858bcc50d170eedfea4050f97678db39b3f35a79d9409f1147a132",
+      "positionWeldedActualMeshComponentCount": 364,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "high-flanked-occupied-opera-porch-entry-architecture-and-fixed-monumental-sign-bearing-frame.glb",
+      "actualSHA256": "04ad630d62059d5e9cb84008b27e0581b0339e277af5ef3fa9832e741dfe8197",
+      "positionWeldedActualMeshComponentCount": 121,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "large-layered-suspended-radial-weather-canopy-sectors-with-fixed-rim-anchor-structures.glb",
+      "actualSHA256": "011ea3d94eea4298c7b276d6019087b35dd1308bb9ec3eb6c8e81d2eb8e0c2b5",
+      "positionWeldedActualMeshComponentCount": 162,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "four-stepped-soot-dark-open-workshop-portals-with-separate-occupied-upper-street-shells.glb",
+      "actualSHA256": "0b3b8ab63ec7b6d6c79968209a083aa5ae715f77cfba7eb2c4a0b06e60e38132",
+      "positionWeldedActualMeshComponentCount": 165,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "file": "massive-roofborne-three-mouth-refractory-architecture-shell-and-static-service-bearing-frame.glb",
+    "sha256": "13c3db34045df67088264fe57fa7cb937bd55d1e7d67d47c7fa9c19407eba714",
+    "components": 87,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1828,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -10.94,
+        0.0,
+        -4.7
+      ],
+      [
+        10.94,
+        13.825,
+        4.7
+      ]
+    ],
+    "bytes": 1085780,
+    "roles": {
+      "actual full continuous mineral foundation floor": 1,
+      "actual giant lower host shell masonry support pier": 8,
+      "actual full-width deep host roof-bearing structural girder": 2,
+      "actual heavy complete rooftop furnace host deck": 1,
+      "actual individual deep refractory mouth arch voussoir": 42,
+      "actual deep refractory entrance vertical jamb": 6,
+      "actual inner dark refractory solid deep side wall around mouth": 6,
+      "actual thick refractory arch spandrel above open mouth": 3,
+      "actual full tall refractory facade compression pier": 4,
+      "actual broad dark cast structural footing band": 4,
+      "actual solid fixed deep refractory shell rear closure": 1,
+      "actual broad upper refractory shell roof plate": 1,
+      "actual tall stationary metal service head supporting frame post": 3,
+      "actual fixed short diagonal brace from roof bearing to outer stationary head": 3,
+      "actual long stationary overhead service architectural cross beam": 2
+    }
+  },
+  {
+    "file": "two-tall-coherent-cliff-facing-rear-facade-banks-with-recessed-window-and-deep-spandrel-rhythm.glb",
+    "sha256": "83a59bb8e1858bcc50d170eedfea4050f97678db39b3f35a79d9409f1147a132",
+    "components": 388,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10864,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -11.21,
+        0.0,
+        -1.52
+      ],
+      [
+        11.21,
+        32.93000000000001,
+        1.245
+      ]
+    ],
+    "bytes": 1871104,
+    "roles": {
+      "actual full separate rear facade local base bearing plate": 2,
+      "actual sectioned facade wall": 86,
+      "actual recessed opaque window/shutter surface in tall rear bank": 68,
+      "actual worn separate rear window edge reveal frame": 136,
+      "actual independent heavy cast window sill ledge": 68,
+      "actual continuous deep scale-readable rear tower floor spandrel belt": 15,
+      "actual tall continuous rear structural edge pilaster": 4,
+      "complete deep side return enclosing rear facade cassette edge": 4,
+      "actual roof-band cap at top of tall rear facade wall bank": 2,
+      "actual narrow warm bronzed coping upper facade structural trim": 2,
+      "actual broad low continuous structural support tie at paired rear bank base": 1
+    }
+  },
+  {
+    "file": "high-flanked-occupied-opera-porch-entry-architecture-and-fixed-monumental-sign-bearing-frame.glb",
+    "sha256": "04ad630d62059d5e9cb84008b27e0581b0339e277af5ef3fa9832e741dfe8197",
+    "components": 129,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3580,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -13.7,
+        0.0,
+        -4.38
+      ],
+      [
+        13.7,
+        14.82,
+        5.05
+      ]
+    ],
+    "bytes": 1606484,
+    "roles": {
+      "continuous massive worn stone porch foundation slab": 1,
+      "actual sectioned facade wall": 24,
+      "actual recessed opaque reflective pane": 10,
+      "actual separate window vertical frame": 30,
+      "actual separate window horizontal sill head trim": 20,
+      "actual projecting ceramic rain sill": 10,
+      "actual full depth side return house wing enclosing wall": 4,
+      "actual projecting continuous dark timber occupied wing floor edge": 6,
+      "actual deep whole interior bearing floor behind wing": 6,
+      "actual full separate upper roof plate over occupied side wing": 2,
+      "actual tall fixed wide red structural proscenium entry bearing upright": 2,
+      "actual broad warm solid bronze collar around entry upright": 2,
+      "actual high warm fixed frame corner capital": 2,
+      "actual entire fixed broad red sign-bearing horizontal frame crossbar": 2,
+      "actual narrow gold edge band above fixed structural crossbar": 2,
+      "actual entire structural sign panel carrier opaque dark mineral/wood board": 1,
+      "actual broad gold relief panel margin side stile": 2,
+      "actual substantial fixed projecting entry porch roof canopy": 1,
+      "actual fixed canopy support bracket connecting entry upright to outer lip": 2
+    }
+  },
+  {
+    "file": "large-layered-suspended-radial-weather-canopy-sectors-with-fixed-rim-anchor-structures.glb",
+    "sha256": "011ea3d94eea4298c7b276d6019087b35dd1308bb9ec3eb6c8e81d2eb8e0c2b5",
+    "components": 393,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4140,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -9.912945017579041,
+        0.0,
+        1.9633008352101822
+      ],
+      [
+        9.912945017579041,
+        11.6,
+        10.64
+      ]
+    ],
+    "bytes": 1296856,
+    "roles": {
+      "actual massive angled outer rim anchoring stone footing": 9,
+      "actual high fixed canopy structural rim support leg": 9,
+      "actual substantial metal anchor collar at support head": 9,
+      "actual closed thin sloping curved fabric weather canopy panel section": 216,
+      "actual fixed radial narrow bearing fabric support rod": 84,
+      "actual continuously connected fixed curved edge support rod": 54,
+      "actual stationary suspension rod from high outer anchor to supported inner canopy corner": 6,
+      "actual short bearing attachment from outer support leg to outer curved fabric edge": 6
+    }
+  },
+  {
+    "file": "four-stepped-soot-dark-open-workshop-portals-with-separate-occupied-upper-street-shells.glb",
+    "sha256": "0b3b8ab63ec7b6d6c79968209a083aa5ae715f77cfba7eb2c4a0b06e60e38132",
+    "components": 197,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5388,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -13.83,
+        0.0,
+        -4.05
+      ],
+      [
+        13.83,
+        10.51,
+        4.1899999999999995
+      ]
+    ],
+    "bytes": 1818268,
+    "roles": {
+      "continuous deep old stone whole workshop street foundation": 1,
+      "actual sectioned facade wall": 44,
+      "actual massive dressed dark mineral vertical production opening pier": 8,
+      "actual low aged ochre brick/iron edge protection band": 8,
+      "actual heavy dark rolled metal header above open ground workshop": 4,
+      "actual complete upper occupied house shell bearing floorplate": 4,
+      "actual recessed opaque reflective pane": 12,
+      "actual separate window vertical frame": 36,
+      "actual separate window horizontal sill head trim": 24,
+      "actual projecting ceramic rain sill": 12,
+      "actual full depth lower workshop side masonry partition": 8,
+      "actual full depth upper occupied side return shell": 8,
+      "actual deep fixed lower rear workshop solid shell wall behind clear production bay": 4,
+      "actual independent upper rear wall enclosing occupied shell": 4,
+      "actual broad independent stepped roof bearing plate": 4,
+      "actual old prominent front roofline rain drip fascia": 4,
+      "actual short fixed exterior protective canopy knee": 8,
+      "actual shallow separate projecting upper header canopy": 4
+    }
+  }
+]

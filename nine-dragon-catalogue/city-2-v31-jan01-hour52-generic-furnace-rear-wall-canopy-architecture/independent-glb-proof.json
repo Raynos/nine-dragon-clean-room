@@ -1,0 +1,122 @@
+[
+  {
+    "file": "massive-roofborne-three-mouth-refractory-architecture-shell-and-static-service-bearing-frame.glb",
+    "sha256": "13c3db34045df67088264fe57fa7cb937bd55d1e7d67d47c7fa9c19407eba714",
+    "triangles": 1828,
+    "bytes": 1085780,
+    "materialPrimitives": 5,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.9399995803833,
+        0.0,
+        -4.699999809265137
+      ],
+      [
+        10.9399995803833,
+        13.824999809265137,
+        4.699999809265137
+      ]
+    ]
+  },
+  {
+    "file": "two-tall-coherent-cliff-facing-rear-facade-banks-with-recessed-window-and-deep-spandrel-rhythm.glb",
+    "sha256": "83a59bb8e1858bcc50d170eedfea4050f97678db39b3f35a79d9409f1147a132",
+    "triangles": 10864,
+    "bytes": 1871104,
+    "materialPrimitives": 8,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.210000038146973,
+        0.0,
+        -1.5199999809265137
+      ],
+      [
+        11.210000038146973,
+        32.93000030517578,
+        1.2450000047683716
+      ]
+    ]
+  },
+  {
+    "file": "high-flanked-occupied-opera-porch-entry-architecture-and-fixed-monumental-sign-bearing-frame.glb",
+    "sha256": "04ad630d62059d5e9cb84008b27e0581b0339e277af5ef3fa9832e741dfe8197",
+    "triangles": 3580,
+    "bytes": 1606484,
+    "materialPrimitives": 9,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.699999809265137,
+        0.0,
+        -4.380000114440918
+      ],
+      [
+        13.699999809265137,
+        14.819999694824219,
+        5.050000190734863
+      ]
+    ]
+  },
+  {
+    "file": "large-layered-suspended-radial-weather-canopy-sectors-with-fixed-rim-anchor-structures.glb",
+    "sha256": "011ea3d94eea4298c7b276d6019087b35dd1308bb9ec3eb6c8e81d2eb8e0c2b5",
+    "triangles": 4140,
+    "bytes": 1296856,
+    "materialPrimitives": 6,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.912944793701172,
+        0.0,
+        1.9633008241653442
+      ],
+      [
+        9.912944793701172,
+        11.600000381469727,
+        10.640000343322754
+      ]
+    ]
+  },
+  {
+    "file": "four-stepped-soot-dark-open-workshop-portals-with-separate-occupied-upper-street-shells.glb",
+    "sha256": "0b3b8ab63ec7b6d6c79968209a083aa5ae715f77cfba7eb2c4a0b06e60e38132",
+    "triangles": 5388,
+    "bytes": 1818268,
+    "materialPrimitives": 11,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.829999923706055,
+        0.0,
+        -4.050000190734863
+      ],
+      [
+        13.829999923706055,
+        10.510000228881836,
+        4.190000057220459
+      ]
+    ]
+  }
+]

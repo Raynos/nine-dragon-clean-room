@@ -1,0 +1,6882 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "massive-roofborne-three-mouth-refractory-architecture-shell-and-static-service-bearing-frame.glb",
+      "actualSHA256": "13c3db34045df67088264fe57fa7cb937bd55d1e7d67d47c7fa9c19407eba714",
+      "tests": [
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -7.0200000000000005,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -7.11,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            -6.930000000000001,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -7.0200000000000005,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -7.11,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            -6.930000000000001,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -7.0200000000000005,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -7.11,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            -6.930000000000001,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            -7.0200000000000005,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            -7.0200000000000005,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -5.9,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -5.99,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            -5.8100000000000005,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -5.9,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -5.99,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            -5.8100000000000005,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -5.9,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -5.99,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            -5.8100000000000005,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            -5.9,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            -5.9,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -4.78,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -4.87,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            -4.69,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -4.78,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -4.87,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            -4.69,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -4.78,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -4.87,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            -4.69,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            -4.78,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            -4.78,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -1.12,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -1.2100000000000002,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            -1.03,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -1.12,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -1.2100000000000002,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            -1.03,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            -1.12,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -1.2100000000000002,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            -1.03,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            -1.12,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            -1.12,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            0.0,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -0.09,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            0.09,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            0.0,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -0.09,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            0.09,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            0.0,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            -0.09,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            0.09,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            0.0,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            0.0,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            1.12,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            1.03,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            1.2100000000000002,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            1.12,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            1.03,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            1.2100000000000002,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            1.12,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            1.03,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            1.2100000000000002,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            1.12,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            1.12,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            4.78,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            4.69,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            4.87,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            4.78,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            4.69,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            4.87,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            4.78,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            4.69,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            4.87,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            4.78,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            4.78,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            5.9,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            5.8100000000000005,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            5.99,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            5.9,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            5.8100000000000005,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            5.99,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            5.9,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            5.8100000000000005,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            5.99,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            5.9,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            5.9,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            7.0200000000000005,
+            6.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            6.930000000000001,
+            6.01,
+            -1.15
+          ],
+          "localMax": [
+            7.11,
+            6.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            7.0200000000000005,
+            7.1,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            6.930000000000001,
+            7.01,
+            -1.15
+          ],
+          "localMax": [
+            7.11,
+            7.1899999999999995,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuinely open non-operating arch mouth recess",
+          "localOrigin": [
+            7.0200000000000005,
+            8.05,
+            3.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual historic architectural mouth recess free sample",
+          "localMin": [
+            6.930000000000001,
+            7.960000000000001,
+            -1.15
+          ],
+          "localMax": [
+            7.11,
+            8.14,
+            3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full roofborne refractory shell floor bearing plate",
+          "localOrigin": [
+            7.0200000000000005,
+            5.87,
+            -0.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual deep solid rear enclosure beyond arch opening",
+          "localOrigin": [
+            7.0200000000000005,
+            6.4,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-soot-brick",
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            -5.8,
+            1.32,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            -5.8,
+            2.65,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            -5.8,
+            3.64,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual grounded mineral lower building foundation support",
+          "localOrigin": [
+            -5.8,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            0.0,
+            1.32,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            0.0,
+            2.65,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            0.0,
+            3.64,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual grounded mineral lower building foundation support",
+          "localOrigin": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            5.8,
+            1.32,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            5.8,
+            2.65,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower host support bays unobstructed",
+          "localOrigin": [
+            5.8,
+            3.64,
+            3.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual grounded mineral lower building foundation support",
+          "localOrigin": [
+            5.8,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual broad upper refractory enclosure roof plate",
+          "localOrigin": [
+            -7.3,
+            12.8,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual broad upper refractory enclosure roof plate",
+          "localOrigin": [
+            -3.6,
+            12.8,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual broad upper refractory enclosure roof plate",
+          "localOrigin": [
+            3.6,
+            12.8,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual broad upper refractory enclosure roof plate",
+          "localOrigin": [
+            7.3,
+            12.8,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "furnace-deep-basalt",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "two-tall-coherent-cliff-facing-rear-facade-banks-with-recessed-window-and-deep-spandrel-rhythm.glb",
+      "actualSHA256": "83a59bb8e1858bcc50d170eedfea4050f97678db39b3f35a79d9409f1147a132",
+      "tests": [
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -9.264000000000001,
+            2.18125,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-faded-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -6.888,
+            2.18125,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -4.512,
+            2.18125,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -2.1359999999999997,
+            2.18125,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -8.15,
+            0.72,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -3.25,
+            0.72,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -9.264000000000001,
+            5.543749999999999,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -6.888,
+            5.543749999999999,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -4.512,
+            5.543749999999999,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -2.1359999999999997,
+            5.543749999999999,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -8.15,
+            4.0825,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -3.25,
+            4.0825,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -9.264000000000001,
+            8.90625,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -6.888,
+            8.90625,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -4.512,
+            8.90625,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -2.1359999999999997,
+            8.90625,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-faded-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -8.15,
+            7.444999999999999,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -3.25,
+            7.444999999999999,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -9.264000000000001,
+            12.268749999999999,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -6.888,
+            12.268749999999999,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -4.512,
+            12.268749999999999,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -2.1359999999999997,
+            12.268749999999999,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -8.15,
+            10.8075,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -3.25,
+            10.8075,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -9.264000000000001,
+            15.63125,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -6.888,
+            15.63125,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -4.512,
+            15.63125,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -2.1359999999999997,
+            15.63125,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -8.15,
+            14.17,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -3.25,
+            14.17,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -9.264000000000001,
+            18.99375,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -6.888,
+            18.99375,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -4.512,
+            18.99375,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-faded-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -2.1359999999999997,
+            18.99375,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -8.15,
+            17.5325,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -3.25,
+            17.5325,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -9.264000000000001,
+            22.356249999999996,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -6.888,
+            22.356249999999996,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -4.512,
+            22.356249999999996,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -2.1359999999999997,
+            22.356249999999996,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -8.15,
+            20.894999999999996,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -3.25,
+            20.894999999999996,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -9.264000000000001,
+            25.718749999999996,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -6.888,
+            25.718749999999996,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -4.512,
+            25.718749999999996,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            -2.1359999999999997,
+            25.718749999999996,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-dark-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -8.15,
+            24.257499999999997,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            -3.25,
+            24.257499999999997,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-muted-sage",
+          "passed": true
+        },
+        {
+          "test": "actual broad rear bank upper structural roof cap",
+          "localOrigin": [
+            -5.7,
+            28.15,
+            -0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-slate-spandrel",
+          "passed": true
+        },
+        {
+          "test": "actual broad rear bank upper structural roof cap",
+          "localOrigin": [
+            -5.7,
+            28.15,
+            0.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-slate-spandrel",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            2.2777777777777777,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            2.2777777777777777,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            2.2777777777777777,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-faded-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            2.2777777777777777,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            0.72,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            0.72,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            5.833333333333333,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            5.833333333333333,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            5.833333333333333,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            5.833333333333333,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            4.275555555555555,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            4.275555555555555,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            9.38888888888889,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            9.38888888888889,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            9.38888888888889,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            9.38888888888889,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            7.8311111111111105,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            7.8311111111111105,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            12.944444444444443,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            12.944444444444443,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-faded-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            12.944444444444443,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            12.944444444444443,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            11.386666666666667,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            11.386666666666667,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            16.5,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            16.5,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            16.5,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            16.5,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            14.942222222222222,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            14.942222222222222,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            20.055555555555557,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            20.055555555555557,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            20.055555555555557,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            20.055555555555557,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            18.497777777777777,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            18.497777777777777,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            23.61111111111111,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-faded-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            23.61111111111111,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            23.61111111111111,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            23.61111111111111,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            22.05333333333333,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            22.05333333333333,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            27.166666666666664,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            27.166666666666664,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            27.166666666666664,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            27.166666666666664,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            25.608888888888885,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            25.608888888888885,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            2.1359999999999997,
+            30.72222222222222,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            4.5120000000000005,
+            30.72222222222222,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            6.888000000000002,
+            30.72222222222222,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-amber-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual rear window panels in separate tall facade banks",
+          "localOrigin": [
+            9.264000000000001,
+            30.72222222222222,
+            1.56
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-faded-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            3.25,
+            29.16444444444444,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad solid mineral rear spandrel wall outside recessed apertures",
+          "localOrigin": [
+            8.15,
+            29.16444444444444,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-historic-warm-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad rear bank upper structural roof cap",
+          "localOrigin": [
+            5.7,
+            33.25,
+            -0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-slate-spandrel",
+          "passed": true
+        },
+        {
+          "test": "actual broad rear bank upper structural roof cap",
+          "localOrigin": [
+            5.7,
+            33.25,
+            0.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rear-slate-spandrel",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "high-flanked-occupied-opera-porch-entry-architecture-and-fixed-monumental-sign-bearing-frame.glb",
+      "actualSHA256": "04ad630d62059d5e9cb84008b27e0581b0339e277af5ef3fa9832e741dfe8197",
+      "tests": [
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            -2.8,
+            1.45,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -2.9,
+            1.3499999999999999,
+            -1.0
+          ],
+          "localMax": [
+            -2.6999999999999997,
+            1.55,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            -2.8,
+            2.85,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -2.9,
+            2.75,
+            -1.0
+          ],
+          "localMax": [
+            -2.6999999999999997,
+            2.95,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            -2.8,
+            3.9,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -2.9,
+            3.8,
+            -1.0
+          ],
+          "localMax": [
+            -2.6999999999999997,
+            4.0,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large fixed upper sign carrier board without letters",
+          "localOrigin": [
+            -2.8,
+            8.1,
+            4.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "opera-slate-panel",
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            -1.4,
+            1.45,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -1.5,
+            1.3499999999999999,
+            -1.0
+          ],
+          "localMax": [
+            -1.2999999999999998,
+            1.55,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            -1.4,
+            2.85,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -1.5,
+            2.75,
+            -1.0
+          ],
+          "localMax": [
+            -1.2999999999999998,
+            2.95,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            -1.4,
+            3.9,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -1.5,
+            3.8,
+            -1.0
+          ],
+          "localMax": [
+            -1.2999999999999998,
+            4.0,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large fixed upper sign carrier board without letters",
+          "localOrigin": [
+            -1.4,
+            8.1,
+            4.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "opera-slate-panel",
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            0.0,
+            1.45,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -0.1,
+            1.3499999999999999,
+            -1.0
+          ],
+          "localMax": [
+            0.1,
+            1.55,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            0.0,
+            2.85,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -0.1,
+            2.75,
+            -1.0
+          ],
+          "localMax": [
+            0.1,
+            2.95,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            0.0,
+            3.9,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            -0.1,
+            3.8,
+            -1.0
+          ],
+          "localMax": [
+            0.1,
+            4.0,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large fixed upper sign carrier board without letters",
+          "localOrigin": [
+            0.0,
+            8.1,
+            4.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-slate-panel",
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            1.4,
+            1.45,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            1.2999999999999998,
+            1.3499999999999999,
+            -1.0
+          ],
+          "localMax": [
+            1.5,
+            1.55,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            1.4,
+            2.85,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            1.2999999999999998,
+            2.75,
+            -1.0
+          ],
+          "localMax": [
+            1.5,
+            2.95,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            1.4,
+            3.9,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            1.2999999999999998,
+            3.8,
+            -1.0
+          ],
+          "localMax": [
+            1.5,
+            4.0,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large fixed upper sign carrier board without letters",
+          "localOrigin": [
+            1.4,
+            8.1,
+            4.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "opera-slate-panel",
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            2.8,
+            1.45,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            2.6999999999999997,
+            1.3499999999999999,
+            -1.0
+          ],
+          "localMax": [
+            2.9,
+            1.55,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            2.8,
+            2.85,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            2.6999999999999997,
+            2.75,
+            -1.0
+          ],
+          "localMax": [
+            2.9,
+            2.95,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true open central south porch/tunnel pass-through architectural mouth",
+          "localOrigin": [
+            2.8,
+            3.9,
+            4.33
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.3,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central porch pedestrian clear volume",
+          "localMin": [
+            2.6999999999999997,
+            3.8,
+            -1.0
+          ],
+          "localMax": [
+            2.9,
+            4.0,
+            3.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large fixed upper sign carrier board without letters",
+          "localOrigin": [
+            2.8,
+            8.1,
+            4.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "opera-slate-panel",
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -10.83,
+            1.45,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -10.83,
+            2.8,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -10.83,
+            3.63,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -8.98,
+            1.45,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -8.98,
+            2.8,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -8.98,
+            3.63,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -7.130000000000001,
+            1.45,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -7.130000000000001,
+            2.8,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            -7.130000000000001,
+            3.63,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual side wing separate recessed opaque window",
+          "localOrigin": [
+            -10.68,
+            5.65,
+            3.88
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-deep-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual side wing separate recessed opaque window",
+          "localOrigin": [
+            -7.28,
+            5.65,
+            3.88
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-deep-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual side wing separate recessed opaque window",
+          "localOrigin": [
+            -10.68,
+            9.11,
+            3.88
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-deep-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual side wing separate recessed opaque window",
+          "localOrigin": [
+            -7.28,
+            9.11,
+            3.88
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-deep-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            7.130000000000001,
+            1.45,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            7.130000000000001,
+            2.8,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            7.130000000000001,
+            3.63,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            8.98,
+            1.45,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            8.98,
+            2.8,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            8.98,
+            3.63,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            10.83,
+            1.45,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            10.83,
+            2.8,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual true open ground entry portal in flanking occupied side wing",
+          "localOrigin": [
+            10.83,
+            3.63,
+            3.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual side wing separate recessed opaque window",
+          "localOrigin": [
+            7.28,
+            5.65,
+            3.88
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-deep-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual side wing separate recessed opaque window",
+          "localOrigin": [
+            10.68,
+            5.65,
+            3.88
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-deep-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual side wing separate recessed opaque window",
+          "localOrigin": [
+            7.28,
+            9.11,
+            3.88
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-deep-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual side wing separate recessed opaque window",
+          "localOrigin": [
+            10.68,
+            9.11,
+            3.88
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "opera-deep-red-wood",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "large-layered-suspended-radial-weather-canopy-sectors-with-fixed-rim-anchor-structures.glb",
+      "actualSHA256": "011ea3d94eea4298c7b276d6019087b35dd1308bb9ec3eb6c8e81d2eb8e0c2b5",
+      "tests": [
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -5.899586011320606,
+            7.299999999999999,
+            3.529944743906088
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-deep-red-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -6.822066733090737,
+            7.299999999999999,
+            4.081899740225949
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-deep-red-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -7.744547454860867,
+            7.299999999999999,
+            4.633854736545809
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-deep-red-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -5.0732781763809935,
+            7.299999999999999,
+            4.6397708504899615
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -5.866554400324203,
+            7.299999999999999,
+            5.365262292566573
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -6.6598306242674115,
+            7.299999999999999,
+            6.090753734643185
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -4.041476727581247,
+            7.299999999999999,
+            5.561662598577801
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-deep-red-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -4.67341672498486,
+            7.299999999999999,
+            6.431304386719056
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-deep-red-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -5.305356722388473,
+            7.299999999999999,
+            7.300946174860312
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-deep-red-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            -9.42294501757904,
+            1.55,
+            3.7723477034444097
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            -7.490003416766121,
+            1.55,
+            6.849988964723361
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "sail-mineral-pier",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            -4.596795796597543,
+            1.55,
+            9.049418125182589
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -1.1513637985346912,
+            8.85,
+            5.633547852235194
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-ochre-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -1.441707712947787,
+            8.85,
+            7.054181658451024
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-ochre-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            -1.732051627360883,
+            8.85,
+            8.474815464666856
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-ochre-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            0.0,
+            8.85,
+            5.75
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            0.0,
+            8.85,
+            7.199999999999999
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            0.0,
+            8.85,
+            8.649999999999999
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            1.1513637985346912,
+            8.85,
+            5.633547852235194
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-ochre-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            1.441707712947787,
+            8.85,
+            7.054181658451024
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-ochre-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            1.732051627360883,
+            8.85,
+            8.474815464666856
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-ochre-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            -3.575583467742163,
+            1.55,
+            9.499352760331039
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            0.0,
+            1.55,
+            10.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            3.575583467742163,
+            1.55,
+            9.499352760331039
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            3.865121379468611,
+            7.85,
+            5.318971867003497
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-weathered-jade-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            4.55584649290977,
+            7.85,
+            6.2695105656695205
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-weathered-jade-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            5.246571606350929,
+            7.85,
+            7.220049264335545
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-weathered-jade-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            4.851898765048005,
+            7.85,
+            4.437308122468582
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            5.718968126102211,
+            7.85,
+            5.230287140552321
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            6.586037487156418,
+            7.85,
+            6.023266158636059
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            5.642149530826616,
+            7.85,
+            3.3759107914447313
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-weathered-jade-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            6.650442412761411,
+            7.85,
+            3.9792104385850444
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-weathered-jade-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous closed curved canopy cloth sector surface",
+          "localOrigin": [
+            7.658735294696206,
+            7.85,
+            4.5825100857253585
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sail-weathered-jade-cloth",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            4.596795796597543,
+            1.55,
+            9.049418125182589
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            7.490003416766121,
+            1.55,
+            6.849988964723361
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "sail-mineral-pier",
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed shelter structural outer support foot",
+          "localOrigin": [
+            9.42294501757904,
+            1.55,
+            3.7723477034444097
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sail-dark-frame",
+          "passed": true
+        },
+        {
+          "test": "actual open center beneath independent radial canopy sectors",
+          "localOrigin": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open center beneath independent radial canopy sectors",
+          "localOrigin": [
+            -2.0,
+            1.2,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open center beneath independent radial canopy sectors",
+          "localOrigin": [
+            2.0,
+            1.2,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open center beneath independent radial canopy sectors",
+          "localOrigin": [
+            0.0,
+            1.2,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "four-stepped-soot-dark-open-workshop-portals-with-separate-occupied-upper-street-shells.glb",
+      "actualSHA256": "0b3b8ab63ec7b6d6c79968209a083aa5ae715f77cfba7eb2c4a0b06e60e38132",
+      "tests": [
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -11.7,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -11.799999999999999,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            -11.6,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -11.7,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -11.799999999999999,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            -11.6,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -11.7,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -11.799999999999999,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            -11.6,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            -11.7,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -10.25,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -10.35,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            -10.15,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -10.25,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -10.35,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            -10.15,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -10.25,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -10.35,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            -10.15,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            -10.25,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -8.8,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -8.9,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            -8.700000000000001,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -8.8,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -8.9,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            -8.700000000000001,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -8.8,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -8.9,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            -8.700000000000001,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            -8.8,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -11.35,
+            5.65,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -9.15,
+            5.65,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -11.35,
+            6.5,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -9.15,
+            6.5,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate complete roof plate over each staggered workshop frontage",
+          "localOrigin": [
+            -11.35,
+            8.620000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate complete roof plate over each staggered workshop frontage",
+          "localOrigin": [
+            -9.15,
+            8.620000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -4.87,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -4.97,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            -4.7700000000000005,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -4.87,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -4.97,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            -4.7700000000000005,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -4.87,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -4.97,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            -4.7700000000000005,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            -4.87,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -3.42,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -3.52,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            -3.32,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -3.42,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -3.52,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            -3.32,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -3.42,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -3.52,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            -3.32,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            -3.42,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -1.97,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -2.07,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            -1.8699999999999999,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -1.97,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -2.07,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            -1.8699999999999999,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            -1.97,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            -2.07,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            -1.8699999999999999,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            -1.97,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -4.52,
+            5.65,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -2.32,
+            5.65,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -4.52,
+            6.5,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -2.32,
+            6.5,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -4.52,
+            8.2,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            -2.32,
+            8.2,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate complete roof plate over each staggered workshop frontage",
+          "localOrigin": [
+            -4.52,
+            9.97,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "workshop-rust-roof",
+          "passed": true
+        },
+        {
+          "test": "actual separate complete roof plate over each staggered workshop frontage",
+          "localOrigin": [
+            -2.32,
+            9.97,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "workshop-rust-roof",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            1.97,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            1.8699999999999999,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            2.07,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            1.97,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            1.8699999999999999,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            2.07,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            1.97,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            1.8699999999999999,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            2.07,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            1.97,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            3.42,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            3.32,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            3.52,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            3.42,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            3.32,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            3.52,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            3.42,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            3.32,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            3.52,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            3.42,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            4.87,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            4.7700000000000005,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            4.97,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            4.87,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            4.7700000000000005,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            4.97,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            4.87,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            4.7700000000000005,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            4.97,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            4.87,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            2.32,
+            5.65,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            4.52,
+            5.65,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            2.32,
+            6.5,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            4.52,
+            6.5,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate complete roof plate over each staggered workshop frontage",
+          "localOrigin": [
+            2.32,
+            9.07,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate complete roof plate over each staggered workshop frontage",
+          "localOrigin": [
+            4.52,
+            9.07,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "workshop-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            8.8,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            8.700000000000001,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            8.9,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            8.8,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            8.700000000000001,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            8.9,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            8.8,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            8.700000000000001,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            8.9,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            8.8,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            10.25,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            10.15,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            10.35,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            10.25,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            10.15,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            10.35,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            10.25,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            10.15,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            10.35,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            10.25,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            11.7,
+            1.4,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            11.6,
+            1.2899999999999998,
+            0.2
+          ],
+          "localMax": [
+            11.799999999999999,
+            1.51,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            11.7,
+            2.55,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            11.6,
+            2.44,
+            0.2
+          ],
+          "localMax": [
+            11.799999999999999,
+            2.6599999999999997,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true large lower open workshop production opening",
+          "localOrigin": [
+            11.7,
+            3.25,
+            4.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed lower open room portal local volume",
+          "localMin": [
+            11.6,
+            3.14,
+            0.2
+          ],
+          "localMax": [
+            11.799999999999999,
+            3.36,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual ground full deep workshop foundation",
+          "localOrigin": [
+            11.7,
+            1.12,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "workshop-dark-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            9.15,
+            5.65,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            11.35,
+            5.65,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            9.15,
+            6.5,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            11.35,
+            6.5,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            9.15,
+            8.2,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied separate physical recessed opaque glazing",
+          "localOrigin": [
+            11.35,
+            8.2,
+            4.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "workshop-red-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate complete roof plate over each staggered workshop frontage",
+          "localOrigin": [
+            9.15,
+            10.92,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "workshop-rust-roof",
+          "passed": true
+        },
+        {
+          "test": "actual separate complete roof plate over each staggered workshop frontage",
+          "localOrigin": [
+            11.35,
+            10.92,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "workshop-rust-roof",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}
