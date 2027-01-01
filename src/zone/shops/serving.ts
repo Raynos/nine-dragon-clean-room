@@ -31,6 +31,7 @@ export class Serving {
   private held = false;
   private eaten = 0;
   private drawn = 0;
+  private returnAt = RETURNS;
   private elapsed = 0;
 
   constructor(private readonly him: Hero, feet: Vec, private readonly cook: Vec,
@@ -56,8 +57,10 @@ export class Serving {
       const x = (dx*this.cos-dz*this.sin)/this.scale;
       const y = (at.y-this.origin.y)/this.scale;
       const z = (dx*this.sin+dz*this.cos)/this.scale;
-      if (Math.abs(x)<.095 && y>.98 && y<1.15 && z>.26 && z+.53*Math.abs(x)<(pastry ? .85 : .725)) {
+      if (Math.abs(x)<.095 && y>.98 && y<1.15 && z>.26 && z+.53*Math.abs(x)<.85) {
         this.rest = {x,y:y-(pastry?.foot ?? 0),z};
+        // A longer reach takes a fraction longer to set back on the ledge.
+        if (!pastry) this.returnAt+=.076*smooth(.657,.813,z);
         this.supported = true;
       }
     }
@@ -66,10 +69,10 @@ export class Serving {
   body(t: number): HeroState {
     const { facing, origin:p, scale, pastry, cos:c, sin:s } = this;
     const bowl = !pastry;
-    const weight = smooth(.355,TAKES,t) * (1-smooth(RETURNS,4.33,t));
+    const weight = smooth(.355,TAKES,t) * (1-smooth(this.returnAt,4.33,t));
     // A longer reach starts with an earlier release of his last sip.
-    const extra = .038*smooth(.62,.725,this.rest.z);
-    const lift = smooth(TAKES,1.21+extra,t) * (1-smooth(3.53-extra,RETURNS,t));
+    const extra = .038*smooth(.62,.725,this.rest.z)+.035*smooth(.728,.85,this.rest.z);
+    const lift = smooth(TAKES,1.21+extra,t) * (1-smooth(3.53-extra,this.returnAt,t));
     const fill = DIPS.reduce((sum,at)=>sum+smooth(at-.08,at+.135,t),0);
     let sip=0, swallow=0, next=0, close=0, chew=0;
     this.eaten=0;
@@ -82,7 +85,7 @@ export class Serving {
       swallow += smooth(at+.07,at+.185,t) * (1-smooth(at+.185,at+.33,t));
     }
     this.elapsed = t;
-    this.held = t>=TAKES && t<RETURNS;
+    this.held = t>=TAKES && t<this.returnAt;
     this.pitch = this.broth?.tip(sip,fill) ?? (bowl ? .17 : -.171)*sip;
     this.him.mouth(this.mouth);
     // The near rim turns about the lower lip. Its height falls as the
@@ -95,7 +98,7 @@ export class Serving {
     const from=pastry && t>=3.5 ? { x:-.071,y:1.042,z:.342 } : this.rest;
     // Fold through the hips during the reach. Both palms must meet the
     // low counter even when the last walking step ends a little short.
-    const lean=clamp((from.z-.39)*2.25+Math.abs(from.x)*.58,0,pastry?.pinched ? .866 : .72)*(1-lift);
+    const lean=clamp((from.z-.39)*2.25+Math.abs(from.x)*.58,0,pastry?.pinched ? .866 : .72+.237*smooth(.697,.838,from.z))*(1-lift);
     const x=lerp(from.x,-.043,lift), y=lerp(from.y,1.24,lift), z=lerp(from.z,.33,lift);
     const here=this.centre.set(p.x+(c*x+s*z)*scale,p.y+y*scale,p.z+(c*z-s*x)*scale);
     here.x=lerp(here.x,this.mouth.x+front*s*scale,sip);
@@ -144,6 +147,11 @@ export class Serving {
         elbow:turn(side*.48,-.81,-.12), curl:bowl ? .34:.51,
       };
     };
+    // Keep the idle glance from turning the mouth away from the rim.
+    // Anticipate the reach with his eyes. While sipping, focus just
+    // beyond the far rim instead of converging at the tip of his nose.
+    const tray=smooth(.23,.62,t)*(1-smooth(pastry ? 3.44 : 3.96,4.25,t));
+    const face={ x:this.cook.x,y:this.cook.y+1.51,z:this.cook.z };
     const draw = MEAL-ACTIONS.draw.dur;
     return {
       pos:p, facing, vel:{x:0,y:0,z:0}, grounded:true, mode:'move', armed:false,
@@ -152,7 +160,11 @@ export class Serving {
         weight, steady:.94, lean, bow:.077+.065*sip, tilt:.09-.175*sip-.04*swallow,
         right:palm(-1), left:palm(1),
       }:undefined,
-      lookAt:lift>.01 ? null : { x:this.cook.x,y:this.cook.y+1.51,z:this.cook.z },
+      lookAt:face, gaze:{
+        x:lerp(face.x,here.x+.238*s*lift,tray),
+        y:lerp(face.y,here.y+.041*scale,tray),
+        z:lerp(face.z,here.z+.238*c*lift,tray),
+      },
       face:{jaw:bowl ? .095*sip : .23*sip*(1-.87*close)+.079*chew,round:(bowl ? .32:.18)*sip,
         press:.31*swallow+(bowl ? 0 : .4*close),
         squint:.29*sip,shut:.34*swallow,smile:.24*smooth(3.46,3.99,t)},
@@ -175,7 +187,7 @@ export class Serving {
     if (t<=last || t-last>.28) return;
     if (this.supported && !this.pastry) {
       if (last<TAKES && t>=TAKES) sound('dish-lift',this.centre.clone());
-      if (last<RETURNS && t>=RETURNS) sound('dish-down',this.centre.clone());
+      if (last<this.returnAt && t>=this.returnAt) sound('dish-down',this.centre.clone());
     }
     if (this.held) for (const at of DIPS) {
       if (last<at-.062 && t>=at-.062) sound(this.broth?'sip':'bite',this.him.mouth());
