@@ -33,6 +33,7 @@ it.each(['egg-tart','steamed-buns','fried-dough'])('takes smaller bites from the
       him.update(dt,meal.body!(dt));
       him.group.updateMatrixWorld(true);
       for (const e of extras) e.draw?.(dt);
+      if (bites.length===3) expect(dish.visible).toBe(false);
       if (!dish.visible) continue;
       dish.updateMatrixWorld(true);
       const mouth = him.mouth();
@@ -46,6 +47,7 @@ it.each(['egg-tart','steamed-buns','fried-dough'])('takes smaller bites from the
         if (!(m instanceof Mesh) || !m.visible) continue;
         const g = m.geometry, index = g.index;
         const a = g.getAttribute('position');
+        expect(g.drawRange.count).toBeGreaterThan(0);
         const start = g.drawRange.start;
         const end = Math.min(index?.count ?? a.count,start+g.drawRange.count);
         for(let i=start;i<end;i++) {

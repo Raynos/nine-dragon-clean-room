@@ -139,9 +139,11 @@ export class Serving {
 
   carry(sound: (id:string, at:Vec)=>void): void {
     const { food } = this;
-    this.pastry?.eat(this.eaten);
-    food.visible=this.held || this.supported;
-    if (!food.visible) return;
+    const present = this.held || this.supported;
+    food.visible=present && (!this.pastry || this.eaten<DIPS.length);
+    // The last bite still has a sound. No empty draw call should reach WebGPU.
+    if (!present) return;
+    if (food.visible) this.pastry?.eat(this.eaten);
     food.rotation.set(-this.pitch,this.facing,0,'YXZ');
     food.position.copy(this.centre);
     // Sample once after the visible pose. A skip or a suspended tab must
