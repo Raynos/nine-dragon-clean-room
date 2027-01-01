@@ -1,0 +1,168 @@
+{
+  "scope": "Generic actual binary geometry design envelopes only; not source-world collision, navmesh, moving mechanism or integration validation. SAT implemented on actual exported triangles, axis-aligned clearances intentionally conservatively overtested. Radial stone/frame guard uses conservative triangle projection across axis envelope.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "fixed-aerial-transit-headframe-and-boarding-saddle.glb",
+      "actualSHA256": "185d4cd668e9554828bd154d83cde8bdfbec4d8b8b6e4bbd0086c0348bee45af",
+      "tests": [
+        {
+          "test": "unblocked fixed central boarding saddle foot-access route",
+          "genericLocalBox": [
+            [
+              -1.65,
+              3.67,
+              -6.0
+            ],
+            [
+              1.65,
+              5.75,
+              4.62
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "generic fixed headframe members outside whole wheel envelope",
+          "wheelRadius": 1.32,
+          "conservativeMinimumDistance": 1.390440577727391,
+          "passed": true
+        },
+        {
+          "test": "generic fixed headframe members outside whole wheel envelope",
+          "wheelRadius": 1.32,
+          "conservativeMinimumDistance": 1.390440577727391,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "open-track-overcross-and-steel-stair-tower.glb",
+      "actualSHA256": "bdd3c95f77c3149131691ca51f7835f1fbc018c0f2f5f89a569ee667492dd292",
+      "tests": [
+        {
+          "test": "clear central generic vehicle rail underpass",
+          "genericLocalBox": [
+            [
+              -4.3,
+              0.04,
+              -2.1
+            ],
+            [
+              4.3,
+              5.55,
+              2.1
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "open true external stair arrival into crossing deck",
+          "genericLocalBox": [
+            [
+              -10.04,
+              6.89,
+              1.22
+            ],
+            [
+              -8.15,
+              7.82,
+              2.35
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "open side refuge connection",
+          "genericLocalBox": [
+            [
+              9.12,
+              6.89,
+              1.26
+            ],
+            [
+              10.25,
+              7.55,
+              1.92
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "industrial-cast-wheel-bearing-portal-and-headrace.glb",
+      "actualSHA256": "b4592c7116a6f1507051c2d2d0450949f92041b7af651f3ad085e4735490ae66",
+      "tests": [
+        {
+          "test": "full industrial wheel rim radial clearance from stone portal",
+          "wheelRadius": 4.86,
+          "conservativeMinimumDistance": 4.973736713716363,
+          "radialGap": 0.11373671371636274,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "covered-cargo-transfer-quay-cantilever-loading-bay.glb",
+      "actualSHA256": "7e2e3400efb0f57d1717136f6bd81c6e896ecc77e736a39849b29613ba5c0d72",
+      "tests": [
+        {
+          "test": "open central cargo transfer front approach",
+          "genericLocalBox": [
+            [
+              -4.82,
+              4.35,
+              3.28
+            ],
+            [
+              4.82,
+              7.35,
+              4.16
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "cliff-fixed-heavy-utility-collector-and-bracket-spine.glb",
+      "actualSHA256": "09eab8b63d8c5ab2b240a4d543de9362d992671d691080d9150a6a67717a67c0",
+      "tests": [
+        {
+          "test": "open generic narrow utility inspection strip",
+          "genericLocalBox": [
+            [
+              -9.8,
+              4.3,
+              3.2
+            ],
+            [
+              9.8,
+              5.3,
+              3.94
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "large adjacent conduit outer coupling annulus design clearance",
+          "minimumDesignGap": 0.06999999999999984,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
