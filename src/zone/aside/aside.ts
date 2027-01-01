@@ -41,11 +41,19 @@ const met = new Map<string, { at: number; bought: number }>();
 /** s until a counter may greet him again, and how often it then does */
 const AGAIN = 240, OFTEN = .4;
 /** as he comes up (`hello`): the first time, and then now and then; as he has bought something (`thanks`): the first time, then every third */
-export function serves(o: Here & Pick<Zone, 'place'>, counter: string, what: 'hello' | 'thanks', who: string | Vec): void {
+export function serves(o: Here & Pick<Zone, 'place'>, counter: string, what: 'hello' | 'thanks', who: string | Vec, dish?: string): void {
   const key = `${o.place}/${counter}`, now = performance.now() / 1000, was = met.get(key);
   if (what === 'hello') { met.set(key, { at: now, bought: was?.bought ?? 0 }); if (was && (now - was.at < AGAIN || Math.random() > OFTEN)) return; }
   else { const n = was?.bought ?? 0; met.set(key, { at: was?.at ?? now, bought: n + 1 }); if (n % 3) return; }
-  void import('./counters').then(({ COUNTERS }) => { const body = typeof who === 'string' ? who : bodiesAt(who).find((b) => COUNTERS[b]), lines = body ? COUNTERS[body]?.[what] : null; if (!body || !lines) return; const text = lines[Math.floor(Math.random() * lines.length)]!; reads(o, text); return speaks(o, 'counters', text, body); }).catch(() => {});
+  void import('./counters').then(({ COUNTERS }) => {
+    const body = typeof who === 'string' ? who : bodiesAt(who).find((b) => COUNTERS[b]);
+    const keeper = body && COUNTERS[body];
+    if (!body || !keeper) return;
+    const order = what === 'thanks' && dish ? keeper.orders?.[dish] : undefined;
+    const lines = keeper[what], text = order ?? lines[Math.floor(Math.random() * lines.length)]!;
+    reads(o, text);
+    return speaks(o, 'counters', text, body);
+  }).catch(() => {});
 }
 /** something of a contract goes from hand to hand there: 0 he gets it, 1 he gives it */
 export function hands(o: Here, job: string, side: 0 | 1, at: Vec): void {

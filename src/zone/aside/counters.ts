@@ -1,8 +1,17 @@
 // What whoever serves at a counter says as he comes up, and as he has bought something: by their body, since the same body is the same person's voice.
 // Fetched at the first counter he presses at.
-interface Counters { readonly hello: readonly string[]; readonly thanks: readonly string[] }
+interface Counters {
+  readonly hello: readonly string[];
+  readonly thanks: readonly string[];
+  /** A dish that gets its own reply in the same keeper’s voice. */
+  readonly orders?: Readonly<Record<string, string>>;
+}
 export const COUNTERS: Readonly<Record<string, Counters>> = {
-  tea: { hello: ['There you are. It’s hot, so mind your fingers.', 'Tea? Of course tea. What else would it be?', 'Come closer. The cup does the rest.'], thanks: ['Drink it while it’s hot.', 'Good. And bring the cup back.'] },
+  tea: {
+    hello: ['Tea? Of course tea. What else would it be?', 'Come closer. The cup does the rest.'],
+    thanks: ['Drink it while it’s hot.', 'Good. And bring the cup back.'],
+    orders: { 'egg-tart': 'There you are. It’s hot, so mind your fingers.' },
+  },
   noodles: { hello: ['Hungry? Good. Then you’re in the right place.', 'What can I put in front of you?', 'The broth’s been on for hours. It’s ready when you are.'], thanks: ['Eat first. Talk later.', 'There. Mind, it’s hot.'] },
   smith: { hello: ['Show me what’s broken.', 'Let me see the edge. No, the other one.', 'If it’s steel, I can help you.'], thanks: ['That’ll hold.', 'Good steel, that. Treat it well.'] },
   second: { hello: ['What do you need, and how soon?', 'I don’t do pretty. I do strong.', 'Put it down there and let me look.'], thanks: ['Come back when it’s dull.', 'There. You won’t need two of those.'] },

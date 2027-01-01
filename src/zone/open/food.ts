@@ -150,7 +150,17 @@ export default {
     const { visit, mmo, fight, haul } = o, meal = mealOf(visit), rng = new Rng(`food/${visit.earner.person.played}`), here = STALLS.flatMap((s) => { const c = counter(o, s.id, s.keeper ?? ours(o, s.id, s.ours)); return c ? [{ s, c }] : []; }); let ate: { id: string; c: Counter } | null = null, wait = 0;
     const his = !FED.has(fight); let over = false, deaf: (() => void) | null = null;
     if (his) { FED.add(fight); deaf = fight.on((e) => { if (over || e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); }); }
-    const opens = ({ s, c }: (typeof here)[number]): void => { const who = here.find((h) => h.s === s)?.c.stand?.k.speaks ?? s.cook ?? c.by; faces(o, c.by); serves(o, s.id, 'hello', who); mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => { ate = { id, c }; mmo.shop = null; serves(o, s.id, 'thanks', who); o.soon(); }); };
+    const opens = ({ s, c }: (typeof here)[number]): void => {
+      const who = here.find((h) => h.s === s)?.c.stand?.k.speaks ?? s.cook ?? c.by;
+      faces(o, c.by);
+      serves(o, s.id, 'hello', who);
+      mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => {
+        ate = { id, c };
+        mmo.shop = null;
+        serves(o, s.id, 'thanks', who, id);
+        o.soon();
+      });
+    };
     o.marks(here.map(({ s, c }) => ({ id: s.id, kind: 'food', at: c.at, name: s.name }))); o.offers(here.flatMap((h) => [{ id: h.s.id, at: h.c.at, reach: h.c.reach, word: COOK.word, press: () => opens(h) }, ...atEnd(h.c).map((c) => ({ id: `${h.s.id}-end`, at: c.at, reach: 1.3, word: COOK.word, press: () => opens({ s: h.s, c }) }))]));
     return {
       tick(dt) {
