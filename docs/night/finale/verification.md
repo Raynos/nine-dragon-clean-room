@@ -41,6 +41,12 @@ The playable build includes the city data in `dist-site/`. Run `pnpm preview` at
 | --- | --- |
 | ![Touch controls and the open doors](local-ramp.jpg) | ![Ho during dialogue on the landscape screen](local-cabin.jpg) |
 
+### Extracted build
+
+For the local handoff we checked all 6,298 files in the game archive byte for byte against `dist-site/`. The archive includes its own `START HERE.txt` and `play.py`. Extract it and run `python3 play.py` from the folder with `index.html`, then open the local address printed in the terminal. The first trial with the default Python server logged one connection reset. The included launcher uses persistent connections and a larger request queue. The extracted copy reached Ho on desktop and portrait touch with zero browser errors or warnings in those two runs.
+
+The separate screening archive includes the two films, two caption files and a self-contained version of [the comparison viewer](../compare.html). On screens 320, 402, 844, 1280 and 1440 pixels wide, the viewer loaded all nineteen pairs and played all six sounds with the network disabled. The two MP4 files matched the published copies.
+
 ## Story progression
 
 The [save log](story.csv) follows the same courier from the end of mission seven. The earlier run stalled at the gate through 2,976.2 simulated seconds. With the [passage repaired](../terrace/README.md), the courier reached the seat at 686.5 seconds and saved after mission eight at 1,215.6. The courier lost twice in mission eight and once in nine. The two copies of the mission-nine save were byte-identical at the handoff between builds. Missions ten through fourteen then ended with no defeats. The final save offered mission fifteen at Dragon Gate Square.
