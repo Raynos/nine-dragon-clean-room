@@ -2,6 +2,8 @@
 
 **[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)** · [Watch the 58-second film](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-you-can-still-come-back.mp4) · [English captions](homeward.vtt) · [All the films and controls](../README.md)
 
+For a wipe between views, open [compare.html](../compare.html) in a local copy of the repository. Drag the line or use the arrow keys. The first four scenes follow this walk. The other ten compare individual changes, from the rain on the paving to the family print. The viewer reads the screenshots from disk.
+
 ## The first minute
 
 Two fresh games. The same starting pose on Dragon Gate Square, the same straight walk down the ramp, the same boarding prompt. The pictures include the game’s actual interface. Click any image for the full 1440 × 900 frame.

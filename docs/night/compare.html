@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine Dragon City · Before and after</title>
+<style>
+:root { color-scheme: dark; --paper: #f3ead9; --dim: #c2b9aa; --rule: #43403b; --amber: #fac67b; --red: #cc533b; --ink:#111415; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--ink); color:var(--paper); font:15px/1.5 system-ui,sans-serif }
+main { width:min(96%,1480px,calc(160vh - 122px)); min-width:min(96%,940px); margin:auto; padding:0 14px 18px }
+a { color:var(--amber); text-decoration-thickness:1px; text-underline-offset:4px }
+a:hover { color:white }
+button, input { font:inherit; color:inherit; cursor:pointer }
+button { border:1px solid var(--rule); background:none; min-height:40px; padding:0 14px; border-radius:2px }
+button:hover { border-color:var(--amber); color:var(--amber) }
+button:focus-visible, a:focus-visible { outline:2px solid var(--amber); outline-offset:2px }
+header, .info, .actions, .marks, .source, .options, .controls { display:flex; align-items:center; gap:12px }
+header { border-bottom:1px solid var(--rule); padding:17px 0; gap:16px }
+.mark { flex-shrink:0; width:37px; height:37px; color:#ea674b }
+.brand { font:small-caps clamp(20px,2.2vw,29px) Georgia,serif; letter-spacing:.04em }
+header a { text-decoration:none; font-size:14px }
+.push { margin-left:auto }
+.play { padding:8px 14px; color:var(--ink); background:var(--amber); font-weight:650; border-radius:2px }
+.play:hover { color:var(--ink); background:#ffe2aa }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) 248px; gap:26px; margin-top:21px }
+.info { margin-bottom:12px; gap:8px }
+h1 { font:normal clamp(24px,2.35vw,36px)/1.15 Georgia,serif; margin:4px 0 0 }
+.kicker { font:600 11px/1.25 system-ui,sans-serif; letter-spacing:.15em; text-transform:uppercase; color:var(--amber) }
+.arrows { width:42px; height:42px; font-size:21px; padding:0 }
+#stage { position:relative; aspect-ratio:8/5; background:#23211e; --split:42%; user-select:none; isolation:isolate; overflow:hidden }
+#stage img { width:100%; height:100%; display:block; position:absolute; inset:0; pointer-events:none }
+#later { clip-path:inset(0 0 0 var(--split)) }
+#stage input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; appearance:none; z-index:3 }
+#stage input::-webkit-slider-thumb { appearance:none; width:1px; height:100% }
+#stage input::-moz-range-thumb { border:0; width:1px; height:100% }
+#stage:has(:focus-visible) { outline:3px solid var(--amber); outline-offset:4px }
+.seam { position:absolute; top:0; bottom:0; left:var(--split); width:2px; background:#fff3da; box-shadow:0 0 4px #1e1007; transform:translateX(-50%) }
+.seam::after { content:'‹  ›'; white-space:pre; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:40px; border-radius:50%; border:2px solid #fff3da; background:#171512db; font:22px/37px Georgia; text-align:center }
+#stage.single .seam { display:none }
+.controls { justify-content:space-between; margin:16px 0 12px; gap:10px }
+.options { gap:0 }
+.options button { font-size:13px; border-radius:0; min-width:75px }
+.options button + button { margin-left:-1px }
+.options button[aria-pressed=true] { position:relative; border-color:var(--amber); background:#382d21; color:var(--amber) }
+#guide, .source, .note { color:var(--dim); font-size:13px }
+p { margin:0 }
+#description { max-width:78ch; font-size:16px }
+.source { flex-wrap:wrap; gap:7px 18px; margin-top:12px }
+aside { min-height:0; position:relative }
+nav { position:absolute; inset:0; overflow:auto; scrollbar-width:thin; scrollbar-color:#786554 var(--ink); padding-right:6px }
+nav a { display:flex; align-items:center; min-height:52px; padding:6px 4px 6px 9px; gap:11px; color:var(--dim); text-decoration:none; font-size:13px; line-height:1.3; border-left:2px solid transparent }
+nav a[aria-current] { background:#2d2924; color:var(--paper); border-color:var(--red) }
+nav a:hover { background:#282a29 }
+nav a:focus-visible { outline-offset:-2px }
+nav img { width:64px; height:40px; background:#262320; object-fit:cover; flex-shrink:0 }
+h2.kicker { color:var(--dim); margin:0; padding:8px 0 10px }
+h2:not(:first-child) { margin-top:10px; padding-top:17px; border-top:1px solid var(--rule) }
+.note { margin-top:20px; padding-top:12px; border-top:1px solid var(--rule) }
+#problem { position:absolute; inset:0; padding:22px; background:var(--ink) }
+#problem[hidden] { display:none }
+@media (max-width:980px), (max-height:655px) {
+  main { width:100%; min-width:0; max-width:930px }
+  .layout { grid-template-columns:minmax(0,1fr); gap:22px }
+  nav { position:static; display:flex; align-items:start; padding:0 0 8px; gap:8px }
+  nav a { flex:0 0 117px; flex-direction:column; padding:5px; gap:5px; text-align:center; border:0; border-top:2px solid transparent; min-height:119px }
+  nav a[aria-current] { border-color:var(--red) }
+  nav img { width:105px; height:66px }
+  h2.kicker { display:none }
+}
+@media (max-width:620px) {
+  header { gap:9px; padding:13px 0 }
+  header a { font-size:13px }
+  .play { padding:7px 9px }
+  .brand { letter-spacing:0; font-size:19px }
+  .mark { width:26px; height:26px }
+  .layout { margin-top:13px }
+  h1 { font-size:23px }
+  .kicker { font-size:10px }
+  .arrows { width:40px; flex-shrink:0 }
+  #stage { margin:0 -14px }
+  #stage:has(:focus-visible) { outline-offset:-4px }
+  .controls { display:block; margin:12px 0 }
+  .options button { flex:1 }
+  #guide { text-align:center; margin-top:7px; font-size:12px }
+  #description { font-size:15px }
+  .source { gap:6px 13px }
+}
+@media (max-width:390px) { .mark { display:none } }
+@media (orientation:landscape) and (max-height:510px) and (min-width:710px) {
+  main { width:min(100%,calc(160vh + 10px)); min-width:665px; padding:0 6px }
+  header { padding:4px 0 }
+  .brand { font-size:20px }
+  .mark { width:26px; height:26px }
+  header a { font-size:13px }
+  .play { padding:4px 10px }
+  .layout { grid-template-columns:minmax(0,1fr) 210px; gap:16px; margin-top:8px }
+  h1 { font-size:22px }
+  .info { margin-bottom:6px }
+  .controls { margin:8px 0 }
+  .options button { min-height:36px; padding:0 10px; min-width:56px }
+  #guide { font-size:12px }
+  nav { position:absolute; display:block }
+  nav a { flex-direction:row; padding:5px 6px; gap:8px; text-align:left; border:0; border-left:2px solid transparent; min-height:45px }
+  nav img { width:60px; height:38px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="mark" aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="1" y="1" width="34" height="34"/><path d="M6 11l12-5 12 5M6 17l12-5 12 5M7 30V20h22v10M11 30v-6h14v6M18 16v14"/>
+    </svg>
+    <div class="brand">Nine Dragon City</div>
+    <a href="https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-you-can-still-come-back.mp4" class="push">Film ↗</a>
+    <a class="play" href="https://raynos.github.io/nine-dragon-clean-room/">Play ↗</a>
+  </header>
+  <div class="layout">
+    <section aria-label="Screenshot comparison">
+      <div class="info">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="kicker" id="number">Before and after</div>
+          <h1 id="name">Dragon Gate Square</h1>
+        </div>
+        <button class="arrows push" id="prev" aria-label="Previous scene" aria-keyshortcuts="[">←</button>
+        <button class="arrows" id="next" aria-label="Next scene" aria-keyshortcuts="]">→</button>
+      </div>
+      <div id="stage">
+        <img id="earlier" alt="Earlier view of Dragon Gate Square" src="baseline/start.jpg" width="1440" height="900">
+        <img id="later" alt="Revised view of Dragon Gate Square" src="finale/start.jpg" width="1440" height="900">
+        <div class="seam"></div>
+        <input id="slider" type="range" min="0" max="100" value="42" aria-label="Earlier image on the left" aria-describedby="guide">
+        <p id="problem" role="alert" hidden>Keep this file inside the docs/night folder with its pictures.</p>
+      </div>
+      <div class="controls">
+        <div class="options" role="group" aria-label="Image view">
+          <button data-position="100">Earlier</button>
+          <button data-position="50">Split</button>
+          <button data-position="0">Later</button>
+        </div>
+        <p id="guide">Drag the line or use the arrow keys.</p>
+      </div>
+      <p id="description"></p>
+      <p class="source"><a id="oldFile" href="baseline/start.jpg">Earlier image</a><a id="newFile" href="finale/start.jpg">Later image</a><a id="details" href="https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/night/finale">Field notes ↗</a></p>
+    </section>
+    <aside><nav id="scenes" aria-label="All scenes"></nav></aside>
+  </div>
+  <noscript>Enable JavaScript to move the divider and select a scene.</noscript>
+  <p class="note">The opening walk compares the inherited game with build 415cd18c. The remaining studies compare individual changes as they were made. All images are 1440 × 900 browser captures. Use [ and ] to change scenes.</p>
+</main>
+<script>
+const frames = [
+  ["square","Dragon Gate Square","baseline/start.jpg","finale/start.jpg","Look below the porter’s baskets, then across the rail. The lamps now catch the weave and the water at his feet. A paper carp is circling above the well."],
+  ["ramp","The boarding ramp","baseline/stop.jpg","finale/stop.jpg","The doors open before you step across. The floor, handrails and passengers stay visible from the boarding prompt."],
+  ["pail","The inspection","baseline/inspection.jpg","finale/inspection.jpg","Half a second into Ho’s first line, look at the hand inside the wire handle and the tools against the wall of the pail."],
+  ["ho","Under the task light","baseline/cabin.jpg","finale/cabin.jpg","Wait for Ho to finish. Light reaches his eyes under the helmet. The rim, cleaver and shears catch separate highlights."],
+  ["awning","Rain on the paving","rain/awning-before.jpg","rain/awning-after.jpg","Follow the stall’s warm reflection to the edge of the puddle. Water collects in low spots along the joints."],
+  ["supper","The upstairs table","windows/eat2-before.jpg","windows/eat2-after.jpg","Look at the narrow wall alongside the diner. The room used to repeat the man at the table as a reflection."],
+  ["bay","Across the water","avenues/slope-before.jpg","avenues/slope-after.jpg","Follow the slope towards the bay. Long streets and moving lights trace the gaps between towers."],
+  ["roofs","Rooftops at noon","terrace/flow-noon-earlier.jpg","terrace/flow-noon-kept.jpg","Compare the roofs in hard daylight. Patches and stains break up the rows of evenly shaded concrete."],
+  ["theatre","The fallen theatre","terrace/crossing8-turn-earlier.jpg","terrace/crossing8-turn-kept.jpg","The shoring used to block the way in mission eight. The lamp now marks a walkable gap, saving a long detour."],
+  ["bird","Nineteen at the rail","nineteen/before.jpg","nineteen/after.jpg","Look at the shape of the bill and the pale skin above it. The orange iris sits under a moving lid."],
+  ["wing","A folded wing","nineteen/profile-before.jpg","nineteen/profile-after.jpg","Two dark bars run across the folded feathers. The broad coverts overlap the longer flight feathers."],
+  ["swallows","A pair of swallows","terrace/piece-night-earlier.jpg","terrace/piece-night-kept.jpg","Follow the green wing to the tip. Individual sparks now have pale cores and coloured edges, even on paper."],
+  ["shutter","One shutter press","family/desktop-receipt-earlier.jpg","family/desktop-receipt-kept.jpg","Once the pair is on the roll, the photograph replaces the instruction to shoot. A miss still leaves time to try again."],
+  ["gift","Under the awning","family/desktop-counter-earlier.jpg","family/desktop-counter-kept.jpg","Half a second after giving the print. The earlier view is still waiting. The new one already shows the photograph on its clip."]
+];
+const byId = id => document.getElementById(id);
+const rail = byId('scenes');
+const slider = byId('slider');
+const stage = byId('stage');
+const modes = Array.from(document.querySelectorAll('[data-position]'));
+const label = n => String(n).padStart(2,'0');
+let active = -1;
+let requested = 0;
+
+const links = frames.map(([id, title, before, after], i) => {
+  if (i === 0 || i === 4) {
+    const heading = document.createElement('h2');
+    heading.className = 'kicker';
+    heading.textContent = i ? 'Detail studies' : 'Opening walk';
+    rail.append(heading);
+  }
+  const choice = document.createElement('a');
+  choice.href = '#' + id;
+  const thumb = new Image(64,40);
+  thumb.alt = '';
+  thumb.loading = 'lazy';
+  thumb.src = after;
+  choice.append(thumb, title);
+  rail.append(choice);
+  return choice;
+});
+
+function split(value) {
+  slider.value = value;
+  const n = slider.valueAsNumber;
+  stage.style.setProperty('--split', n + '%');
+  stage.classList.toggle('single', !n || n === 100);
+  slider.setAttribute('aria-valuetext', n + '% earlier, ' + (100 - n) + '% later');
+  const view = !n || n === 100 ? n : 50;
+  for (const mode of modes) mode.setAttribute('aria-pressed', String(Number(mode.dataset.position) === view));
+}
+
+function navigate(delta) {
+  const current = frames.findIndex(([id]) => id === location.hash.slice(1));
+  location.hash = frames[((current < 0 ? active : current) + delta + frames.length) % frames.length][0];
+}
+
+async function show() {
+  const i = Math.max(0, frames.findIndex(([id]) => id === location.hash.slice(1)));
+  const [,title,before,after,description] = frames[i];
+  active = i;
+  const ticket = ++requested;
+  stage.setAttribute('aria-busy', 'true');
+  try {
+    await Promise.all([before,after].map(src => {
+      const photo = new Image();
+      photo.src = src;
+      return photo.decode();
+    }));
+    if (ticket !== requested) return;
+    byId('problem').hidden = true;
+    byId('earlier').src = before;
+    byId('earlier').alt = 'Earlier view of ' + title;
+    byId('later').src = after;
+    byId('later').alt = 'Revised view of ' + title;
+    byId('name').textContent = title;
+    byId('number').textContent = (i < 4 ? 'Opening' : 'Study') + '  /  ' + label(i + 1) + ' of ' + frames.length;
+    byId('description').textContent = description;
+    byId('oldFile').href = before;
+    byId('newFile').href = after;
+    byId('details').href = 'https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/night/' + after.split('/')[0];
+    document.title = title + ' · Nine Dragon City';
+    for (const item of links) item.removeAttribute('aria-current');
+    const item = links[i];
+    item.setAttribute('aria-current','location');
+    const outer = rail.getBoundingClientRect();
+    const inner = item.getBoundingClientRect();
+    rail.scrollLeft += Math.max(0,inner.right-outer.right) + Math.min(0,inner.left-outer.left);
+    rail.scrollTop += Math.max(0,inner.bottom-outer.bottom) + Math.min(0,inner.top-outer.top);
+  } catch {
+    if (ticket === requested) byId('problem').hidden = false;
+  } finally {
+    if (ticket === requested) stage.removeAttribute('aria-busy');
+  }
+}
+slider.addEventListener('input', () => split(slider.value));
+for (const mode of modes) mode.addEventListener('click', () => split(mode.dataset.position));
+byId('prev').addEventListener('click', () => navigate(-1));
+byId('next').addEventListener('click', () => navigate(1));
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return;
+  if (e.key === '[' || e.key === ']') navigate(e.key === '[' ? -1 : 1);
+});
+window.addEventListener('hashchange', show);
+split(slider.value);
+show();
+</script>
+</body>
+</html>
