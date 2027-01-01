@@ -1,0 +1,103 @@
+{
+  "scope": "Five original generic large independent civic architecture assemblies in conventional local metres. No project source geometry, fit, identifiers or placement; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 167128,
+  "bytes": 17627684,
+  "models": [
+    {
+      "file": "cliff-paper-swallow-processional-canopy-and-overlook.glb",
+      "sha256": "50dd3b467fe027378beeb04c16eb19f368ea2babc60d5a9fd36a5894e9c3136b",
+      "triangles": 16424,
+      "bytes": 2450472,
+      "localBounds": [
+        [
+          -20.014999389648438,
+          -0.30000001192092896,
+          -4.400000095367432
+        ],
+        [
+          16.700000762939453,
+          11.175000190734863,
+          5.144999980926514
+        ]
+      ],
+      "materials": 17
+    },
+    {
+      "file": "suspended-paper-moon-stairhead-market-street.glb",
+      "sha256": "26b3a2c0566711bd203eef18f0b160f3a80297714ba9ba3d3460368a89890057",
+      "triangles": 54864,
+      "bytes": 4262176,
+      "localBounds": [
+        [
+          -16.049999237060547,
+          -0.30000001192092896,
+          -7.599999904632568
+        ],
+        [
+          16.049999237060547,
+          7.28000020980835,
+          7.599999904632568
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "dry-land-wooden-boat-and-bamboo-meadow-landmark.glb",
+      "sha256": "126252421af54577ca995f48baf323a431b9388eb7aca430435d861eaf933836",
+      "triangles": 39520,
+      "bytes": 5354712,
+      "localBounds": [
+        [
+          -13.420000076293945,
+          -0.30000001192092896,
+          -8.84000015258789
+        ],
+        [
+          13.420000076293945,
+          8.779999732971191,
+          8.84000015258789
+        ]
+      ],
+      "materials": 19
+    },
+    {
+      "file": "brass-return-sorters-overlook-and-trade-court.glb",
+      "sha256": "28ffc52d7ae3e5991180a784a4b4970ada36abde9e6d6a36441e1647709613aa",
+      "triangles": 26196,
+      "bytes": 2257172,
+      "localBounds": [
+        [
+          -14.454999923706055,
+          -0.30000001192092896,
+          -8.640000343322754
+        ],
+        [
+          14.454999923706055,
+          7.632392406463623,
+          8.640000343322754
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "foundry-warm-slag-communal-washing-yard.glb",
+      "sha256": "76295fdaeb17be4c17ec96ddef71507f8c5823ed3234eb052ef97f1bf82bbb43",
+      "triangles": 30124,
+      "bytes": 3303152,
+      "localBounds": [
+        [
+          -15.0,
+          -0.30000001192092896,
+          -8.800000190734863
+        ],
+        [
+          15.0,
+          6.344484806060791,
+          8.800000190734863
+        ]
+      ],
+      "materials": 13
+    }
+  ]
+}

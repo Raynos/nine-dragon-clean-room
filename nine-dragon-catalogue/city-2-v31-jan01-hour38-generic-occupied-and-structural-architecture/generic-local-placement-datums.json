@@ -1,0 +1,164 @@
+{
+  "scope": "Generic Y-up local metre-convention design datums, actual exported bounds, nominal tested local role subset, no source or collision integration.",
+  "models": [
+    {
+      "file": "angled-alternating-height-cliff-shop-and-home-frontage-row.glb",
+      "actualGLBSHA256": "4de46e4432715feeed1c3ae130821aeb5805d4035e6e9fc0da05bc139f38cf80",
+      "actualBoundsMetres": [
+        [
+          -9.348256430506954,
+          0.0,
+          -4.004443682381279
+        ],
+        [
+          9.596937482010132,
+          12.855000000000002,
+          4.902631708729373
+        ]
+      ],
+      "basePlaneLocalYMetres": 0,
+      "independentNonLinearUnits": 3,
+      "individualUpperFloorBandCounts": [
+        2,
+        3,
+        2
+      ],
+      "independentPerUnitLocalHeadingRadians": [
+        -0.2,
+        0.12,
+        0.31
+      ],
+      "localFrontWalkwayTopYMetres": 0.61,
+      "note": "Each angled independent unit has actual tested large lower shop access opening and opaque upper window appearance; no source fit."
+    },
+    {
+      "file": "long-raised-industrial-row-occupied-facade-over-open-arcade.glb",
+      "actualGLBSHA256": "d455c3e10ac0c566fb6a00c6baad4a29609778768b1d659b2372ced14d667802",
+      "actualBoundsMetres": [
+        [
+          -11.86,
+          0.0,
+          -3.725
+        ],
+        [
+          11.86,
+          13.83,
+          3.725
+        ]
+      ],
+      "basePlaneYMetres": 0,
+      "lowerOpenThroughArcadeDirection": "local Z",
+      "upperRaisedOccupiedFloorYMetres": 6.24,
+      "upperIntermediateFloorYMetres": 9.505,
+      "lowerThroughBayCenterLocalXMetres": [
+        -8.1,
+        -2.7,
+        2.7,
+        8.1
+      ],
+      "note": "Occupied upper row art and real lower passage, no source fit."
+    },
+    {
+      "file": "stacked-industrial-underterrace-workshop-and-vertical-cut-loft.glb",
+      "actualGLBSHA256": "5634ceb7dbe49dd2769e03679b29def719784767be3a2c9dcb722c9e1dc289d1",
+      "actualBoundsMetres": [
+        [
+          -7.3100000000000005,
+          0.0,
+          -5.55
+        ],
+        [
+          7.3100000000000005,
+          14.78,
+          5.55
+        ]
+      ],
+      "basePlaneYMetres": 0,
+      "actualSideGalleryFloorSurfaceYMetres": [
+        7.12,
+        12.32
+      ],
+      "actualMainVerticalCutLocalXMetres": [
+        -2.21,
+        2.21
+      ],
+      "actualMainVerticalCutLocalZMetres": [
+        -2.56,
+        2.56
+      ],
+      "actualPhysicalSideRoofLowerSurfaceLocalYMetres": 14.38,
+      "note": "Verified central cut and minimum sampled upper side clearance; no functional source hoist."
+    },
+    {
+      "file": "monumental-twin-row-river-bearing-industrial-nave-compression-frame.glb",
+      "actualGLBSHA256": "166cdca84ff733b2ebd6e05701cb18e06b861f81dda7415d717f082809529e11",
+      "actualBoundsMetres": [
+        [
+          -11.459999999999999,
+          0.0,
+          -14.17
+        ],
+        [
+          11.459999999999999,
+          23.619999999999997,
+          14.17
+        ]
+      ],
+      "basePlaneYMetres": 0,
+      "naveOpenThroughMachineVolumeDirection": "local Z",
+      "testedCentralOpenLocalXMetres": [
+        -5,
+        5
+      ],
+      "testedClearVerticalLocalYMetres": [
+        1.3,
+        17.5
+      ],
+      "sideInspectionDeckSurfaceYMetres": 3.445,
+      "topSlabSurfaceYMetres": 23.62,
+      "note": "Visual structural shell only, not actual source water or machinery and no certified engineering."
+    },
+    {
+      "file": "three-tier-curved-occupied-masonry-gallery-with-stepped-axis-bands.glb",
+      "actualGLBSHA256": "9d59d85d932c1ab906f3cc63b6e3aa6b033e7dac65ef23c8b8d47d01f431989d",
+      "actualBoundsMetres": [
+        [
+          -9.237744389305588,
+          0.0,
+          6.696805528075652
+        ],
+        [
+          9.986567752645826,
+          13.77,
+          14.197160094665405
+        ]
+      ],
+      "basePlaneYMetres": 0,
+      "independentCurvedOccupiedGalleryTierLocalYMetres": [
+        0.34,
+        4.64,
+        8.99
+      ],
+      "outerGalleryNominalRadiusesMetres": [
+        13.3,
+        13.55,
+        13.8
+      ],
+      "actualSectorBoundaryAnglePairsRadians": [
+        [
+          -0.74,
+          0.66
+        ],
+        [
+          -0.68,
+          0.72
+        ],
+        [
+          -0.62,
+          0.78
+        ]
+      ],
+      "note": "True carved masonry front entry slots and physical outer gallery floors; rear wall is generic interior shell backdrop."
+    }
+  ]
+}

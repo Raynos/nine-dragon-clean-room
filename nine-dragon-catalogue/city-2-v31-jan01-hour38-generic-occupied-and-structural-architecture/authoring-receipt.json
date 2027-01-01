@@ -1,0 +1,229 @@
+[
+  {
+    "file": "angled-alternating-height-cliff-shop-and-home-frontage-row.glb",
+    "sha256": "4de46e4432715feeed1c3ae130821aeb5805d4035e6e9fc0da05bc139f38cf80",
+    "components": 214,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5640,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -9.348256430506954,
+        0.0,
+        -4.004443682381279
+      ],
+      [
+        9.596937482010132,
+        12.855000000000002,
+        4.902631708729373
+      ]
+    ],
+    "bytes": 1793660,
+    "roles": {
+      "thick local cliff storefront raised stone plinth": 3,
+      "substantial side storefront piers": 6,
+      "opaque actual side return lower house side shell": 6,
+      "deep recessed opaque lower shop rear wall": 3,
+      "broad deep shop top header": 3,
+      "broad actual painted shop opening jamb": 6,
+      "deep ground lower entry sheltered colored fascia": 3,
+      "upper opaque masonry broad sill band": 7,
+      "upper opaque masonry broad head band": 7,
+      "actual opaque upper masonry vertical jamb": 28,
+      "recessed opaque glass appearance upper window pane": 14,
+      "real separate raised painted window frame vertical mullion": 42,
+      "real upper window frame horizontal sill/lintel": 28,
+      "deep actual projecting ceramic rain sill": 14,
+      "deep continuous upper opaque side return of angled row unit": 6,
+      "opaque back envelope of upper shop-house row unit": 3,
+      "actual solid upper rooftop floor and cap": 3,
+      "actual local asymmetric narrow sloping roof return shell": 2,
+      "physical raised slender standing-seam roof return strip": 20,
+      "continuous colored floor edge belt line on upper facade": 7,
+      "upper roof broad colored service edge spandrel": 1,
+      "continuous cream upper edge coping": 1,
+      "actual single continuous bent raised public cliff-front walkway slab": 1
+    }
+  },
+  {
+    "file": "long-raised-industrial-row-occupied-facade-over-open-arcade.glb",
+    "sha256": "d455c3e10ac0c566fb6a00c6baad4a29609778768b1d659b2372ced14d667802",
+    "components": 404,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10880,
+    "materialPrimitives": 15,
+    "bounds": [
+      [
+        -11.86,
+        0.0,
+        -3.725
+      ],
+      [
+        11.86,
+        13.83,
+        3.725
+      ]
+    ],
+    "bytes": 2252084,
+    "roles": {
+      "actual deep stone structural arcade footing": 10,
+      "actual heavy masonry arcade post under raised homes": 10,
+      "wide colored visible post bearing crown": 10,
+      "deep timber under-house cross-depth raised floor transfer": 5,
+      "large continuous visible raised occupied-row structural transfer length web": 2,
+      "large continuous visible raised occupied-row structural transfer length flange": 4,
+      "actual diagonal arcade corner strengthening knee": 8,
+      "actual diagonal arcade opposing corner strengthening knee": 8,
+      "actual raised industrial residential row floor slab": 1,
+      "broad visible dark steel deep floor spandrel": 2,
+      "actual intermediate raised occupied floor plate": 1,
+      "upper opaque masonry broad sill band": 16,
+      "upper opaque masonry broad head band": 16,
+      "actual opaque upper masonry vertical jamb": 64,
+      "recessed opaque glass appearance upper window pane": 32,
+      "real separate raised painted window frame vertical mullion": 96,
+      "real upper window frame horizontal sill/lintel": 64,
+      "deep actual projecting ceramic rain sill": 32,
+      "wide continuous raised upper industrial residential separation pilaster": 10,
+      "opaque full raised row side-return envelope": 2,
+      "side raised industrial facade shallow service panel": 4,
+      "continuous intermediate visible glazed ceramic upper row floor belt": 2,
+      "actual large flat industrial raised occupied-row roof cap": 1,
+      "continuous contrasting roof parapet on occupied raised row": 2,
+      "aged upper copper roofline coping": 2
+    }
+  },
+  {
+    "file": "stacked-industrial-underterrace-workshop-and-vertical-cut-loft.glb",
+    "sha256": "5634ceb7dbe49dd2769e03679b29def719784767be3a2c9dcb722c9e1dc289d1",
+    "components": 180,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4272,
+    "materialPrimitives": 13,
+    "bounds": [
+      [
+        -7.3100000000000005,
+        0.0,
+        -5.55
+      ],
+      [
+        7.3100000000000005,
+        14.78,
+        5.55
+      ]
+    ],
+    "bytes": 1728688,
+    "roles": {
+      "large cast mineral underterrace workshop foot": 4,
+      "massive lower workshop through-height compression post": 4,
+      "large lower upper gallery bearing collar": 4,
+      "upper raised loft structural support post": 4,
+      "upper loft return structural crown collar": 4,
+      "deep broad upper terrace structural longitudinal girder web": 4,
+      "deep broad upper terrace structural longitudinal girder flange": 8,
+      "deep transverse loft terrace structural outer bearer web": 4,
+      "deep transverse loft terrace structural outer bearer flange": 8,
+      "actual heavy side gallery slab surrounding central cut": 4,
+      "actual actual front/rear joining gallery cross-slab around open vertical cut": 4,
+      "true cut edge steel longitudinal support bearer web": 4,
+      "true cut edge steel longitudinal support bearer flange": 8,
+      "true cut edge steel transverse support bearer web": 4,
+      "true cut edge steel transverse support bearer flange": 8,
+      "route continuous bent guardrail": 16,
+      "route intermediate guardrail post": 44,
+      "route unique guardrail bend/newel": 8,
+      "broad colored upper loft outer spandrel fascia": 4,
+      "opaque lower workshop brick boundary side wall between piers": 2,
+      "opaque upper workshop lofty panel side lower spandrel": 2,
+      "opaque upper workshop service hood high header": 2,
+      "upper warehouse clear between opaque translucent-look work panes": 8,
+      "actual repeat tall opaque upper workshop mullion": 8,
+      "actual raised upper loft side roof wing leaving middle cut open": 2,
+      "actual roof edge industrial orange broad fascia": 4,
+      "upper side roof local clear-cut outside support extension": 4
+    }
+  },
+  {
+    "file": "monumental-twin-row-river-bearing-industrial-nave-compression-frame.glb",
+    "sha256": "166cdca84ff733b2ebd6e05701cb18e06b861f81dda7415d717f082809529e11",
+    "components": 200,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4816,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -11.459999999999999,
+        0.0,
+        -14.17
+      ],
+      [
+        11.459999999999999,
+        23.619999999999997,
+        14.17
+      ]
+    ],
+    "bytes": 1524104,
+    "roles": {
+      "massive old river-bearing nave compression footing": 8,
+      "huge tall tapered dressed stone industrial nave compression pier": 8,
+      "large architectural stone compression pier colored tie collar": 24,
+      "huge stepped mineral nave pier upper load saddle": 8,
+      "monumental upper transverse river-bearing transfer girder web": 4,
+      "monumental upper transverse river-bearing transfer girder flange": 8,
+      "deep corner structural compression knee above wheel clear envelope": 8,
+      "continuous huge longitudinal outer nave structural girder web": 4,
+      "continuous huge longitudinal outer nave structural girder flange": 8,
+      "continuous upper coffer long secondary river bearing beam web": 3,
+      "continuous upper coffer long secondary river bearing beam flange": 6,
+      "actual massive continuous upper river-support roof transfer slab": 1,
+      "broad dark teal visible roof transfer slab fascia": 2,
+      "actual low side inspection platform structural footing": 8,
+      "thick vertical low side gallery support column": 8,
+      "deep local side inspection platform transverse support": 8,
+      "actual long separate inspection gallery walkway outside machine opening": 2,
+      "route continuous bent guardrail": 8,
+      "route intermediate guardrail post": 68,
+      "route unique guardrail bend/newel": 6
+    }
+  },
+  {
+    "file": "three-tier-curved-occupied-masonry-gallery-with-stepped-axis-bands.glb",
+    "sha256": "9d59d85d932c1ab906f3cc63b6e3aa6b033e7dac65ef23c8b8d47d01f431989d",
+    "components": 392,
+    "componentClosedPositiveVolume": true,
+    "triangles": 14336,
+    "materialPrimitives": 13,
+    "bounds": [
+      [
+        -9.237744389305588,
+        0.0,
+        6.696805528075652
+      ],
+      [
+        9.986567752645826,
+        13.77,
+        14.197160094665405
+      ]
+    ],
+    "bytes": 2746708,
+    "roles": {
+      "actual curved sector lower structural floor plate": 3,
+      "continuous upper room rear opaque curved masonry wall": 3,
+      "actual broad opaque low-window spandrel ring facade": 12,
+      "actual opaque upper window lintel/spandrel ring facade": 18,
+      "actual structural opaque curved masonry jamb within occupied bay": 36,
+      "actual recessed opaque upper window pane geometry": 12,
+      "actual forward dark window grid vertical frame": 36,
+      "raised warm metal front window frame sill strip": 24,
+      "tall actual curved facade building separation pilaster": 21,
+      "actual painted vertical entrance trim at real open doorway": 12,
+      "continuous colored curved outer occupied floor fascia": 3,
+      "route continuous bent guardrail": 102,
+      "route intermediate guardrail post": 51,
+      "route unique guardrail bend/newel": 54,
+      "continuous upper structural mineral ring wall head band": 3,
+      "top curved continuous rooftop structural covering slab": 1,
+      "coherent upper curved raised architectural parapet band": 1
+    }
+  }
+]

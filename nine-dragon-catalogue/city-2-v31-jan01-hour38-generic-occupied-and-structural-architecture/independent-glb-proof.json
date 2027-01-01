@@ -1,0 +1,122 @@
+[
+  {
+    "file": "angled-alternating-height-cliff-shop-and-home-frontage-row.glb",
+    "sha256": "4de46e4432715feeed1c3ae130821aeb5805d4035e6e9fc0da05bc139f38cf80",
+    "triangles": 5640,
+    "bytes": 1793660,
+    "materialPrimitives": 16,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.34825611114502,
+        0.0,
+        -4.004443645477295
+      ],
+      [
+        9.59693717956543,
+        12.854999542236328,
+        4.902631759643555
+      ]
+    ]
+  },
+  {
+    "file": "long-raised-industrial-row-occupied-facade-over-open-arcade.glb",
+    "sha256": "d455c3e10ac0c566fb6a00c6baad4a29609778768b1d659b2372ced14d667802",
+    "triangles": 10880,
+    "bytes": 2252084,
+    "materialPrimitives": 15,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.859999656677246,
+        0.0,
+        -3.7249999046325684
+      ],
+      [
+        11.859999656677246,
+        13.829999923706055,
+        3.7249999046325684
+      ]
+    ]
+  },
+  {
+    "file": "stacked-industrial-underterrace-workshop-and-vertical-cut-loft.glb",
+    "sha256": "5634ceb7dbe49dd2769e03679b29def719784767be3a2c9dcb722c9e1dc289d1",
+    "triangles": 4272,
+    "bytes": 1728688,
+    "materialPrimitives": 13,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.309999942779541,
+        0.0,
+        -5.550000190734863
+      ],
+      [
+        7.309999942779541,
+        14.779999732971191,
+        5.550000190734863
+      ]
+    ]
+  },
+  {
+    "file": "monumental-twin-row-river-bearing-industrial-nave-compression-frame.glb",
+    "sha256": "166cdca84ff733b2ebd6e05701cb18e06b861f81dda7415d717f082809529e11",
+    "triangles": 4816,
+    "bytes": 1524104,
+    "materialPrimitives": 11,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.460000038146973,
+        0.0,
+        -14.170000076293945
+      ],
+      [
+        11.460000038146973,
+        23.6200008392334,
+        14.170000076293945
+      ]
+    ]
+  },
+  {
+    "file": "three-tier-curved-occupied-masonry-gallery-with-stepped-axis-bands.glb",
+    "sha256": "9d59d85d932c1ab906f3cc63b6e3aa6b033e7dac65ef23c8b8d47d01f431989d",
+    "triangles": 14336,
+    "bytes": 2746708,
+    "materialPrimitives": 13,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.237744331359863,
+        0.0,
+        6.696805477142334
+      ],
+      [
+        9.986567497253418,
+        13.770000457763672,
+        14.197159767150879
+      ]
+    ]
+  }
+]

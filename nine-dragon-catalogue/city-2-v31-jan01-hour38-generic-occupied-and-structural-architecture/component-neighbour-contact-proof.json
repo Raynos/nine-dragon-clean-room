@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "angled-alternating-height-cliff-shop-and-home-frontage-row.glb",
+      "actualSHA256": "4de46e4432715feeed1c3ae130821aeb5805d4035e6e9fc0da05bc139f38cf80",
+      "positionWeldedActualMeshComponentCount": 207,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-raised-industrial-row-occupied-facade-over-open-arcade.glb",
+      "actualSHA256": "d455c3e10ac0c566fb6a00c6baad4a29609778768b1d659b2372ced14d667802",
+      "positionWeldedActualMeshComponentCount": 388,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "stacked-industrial-underterrace-workshop-and-vertical-cut-loft.glb",
+      "actualSHA256": "5634ceb7dbe49dd2769e03679b29def719784767be3a2c9dcb722c9e1dc289d1",
+      "positionWeldedActualMeshComponentCount": 180,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-twin-row-river-bearing-industrial-nave-compression-frame.glb",
+      "actualSHA256": "166cdca84ff733b2ebd6e05701cb18e06b861f81dda7415d717f082809529e11",
+      "positionWeldedActualMeshComponentCount": 196,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "three-tier-curved-occupied-masonry-gallery-with-stepped-axis-bands.glb",
+      "actualSHA256": "9d59d85d932c1ab906f3cc63b6e3aa6b033e7dac65ef23c8b8d47d01f431989d",
+      "positionWeldedActualMeshComponentCount": 392,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "Every final source-neutral model independently freshly rebuilt from deterministic local geometry and periodic PBR inputs. Actual byte-identical final canonical equality, no source fit or runtime claim.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "angled-alternating-height-cliff-shop-and-home-frontage-row.glb",
+      "canonicalSHA256": "4de46e4432715feeed1c3ae130821aeb5805d4035e6e9fc0da05bc139f38cf80",
+      "independentFreshSHA256": "4de46e4432715feeed1c3ae130821aeb5805d4035e6e9fc0da05bc139f38cf80",
+      "bytes": 1793660,
+      "bitwiseExact": true
+    },
+    {
+      "file": "long-raised-industrial-row-occupied-facade-over-open-arcade.glb",
+      "canonicalSHA256": "d455c3e10ac0c566fb6a00c6baad4a29609778768b1d659b2372ced14d667802",
+      "independentFreshSHA256": "d455c3e10ac0c566fb6a00c6baad4a29609778768b1d659b2372ced14d667802",
+      "bytes": 2252084,
+      "bitwiseExact": true
+    },
+    {
+      "file": "stacked-industrial-underterrace-workshop-and-vertical-cut-loft.glb",
+      "canonicalSHA256": "5634ceb7dbe49dd2769e03679b29def719784767be3a2c9dcb722c9e1dc289d1",
+      "independentFreshSHA256": "5634ceb7dbe49dd2769e03679b29def719784767be3a2c9dcb722c9e1dc289d1",
+      "bytes": 1728688,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-twin-row-river-bearing-industrial-nave-compression-frame.glb",
+      "canonicalSHA256": "166cdca84ff733b2ebd6e05701cb18e06b861f81dda7415d717f082809529e11",
+      "independentFreshSHA256": "166cdca84ff733b2ebd6e05701cb18e06b861f81dda7415d717f082809529e11",
+      "bytes": 1524104,
+      "bitwiseExact": true
+    },
+    {
+      "file": "three-tier-curved-occupied-masonry-gallery-with-stepped-axis-bands.glb",
+      "canonicalSHA256": "9d59d85d932c1ab906f3cc63b6e3aa6b033e7dac65ef23c8b8d47d01f431989d",
+      "independentFreshSHA256": "9d59d85d932c1ab906f3cc63b6e3aa6b033e7dac65ef23c8b8d47d01f431989d",
+      "bytes": 2746708,
+      "bitwiseExact": true
+    }
+  ]
+}

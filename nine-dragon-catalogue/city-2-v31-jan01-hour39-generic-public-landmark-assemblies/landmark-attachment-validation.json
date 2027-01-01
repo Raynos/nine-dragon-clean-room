@@ -1,0 +1,3384 @@
+{
+  "scope": "Actual independent static geometry positive-volume closed primitive attachment witnesses at freely chosen generic local positions; no engineering, original source placement, navigation, heat, boat or gameplay simulation claim.",
+  "actualModelCount": 5,
+  "actualClosedComponentOverlapWitnesses": 183,
+  "actualClosedComponentOverlapWitnessesPassed": 183,
+  "models": [
+    {
+      "file": "cliff-paper-swallow-processional-canopy-and-overlook.glb",
+      "actualModelSHA256": "50dd3b467fe027378beeb04c16eb19f368ea2babc60d5a9fd36a5894e9c3136b",
+      "actualPositiveVolumeWitnesses": 90,
+      "actualPositiveVolumeWitnessesPassed": 90,
+      "results": [
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -13.89,
+            8.9635,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -13.89,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -12.828140514634864,
+            9.1483215986818,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -12.828140514634864,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -14.041360499061586,
+            10.037966929797001,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -14.041360499061586,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -13.065883099639786,
+            9.211034435328708,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -13.065883099639786,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -13.692128350675324,
+            9.062146919040536,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -13.692128350675324,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -10.309205803038422,
+            9.23846592603075,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -10.309205803038422,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -9.569275998388028,
+            9.209256229795884,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -9.569275998388028,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -10.669284854932629,
+            9.896545684114725,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -10.669284854932629,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -9.466102680256242,
+            8.909370585715989,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -9.466102680256242,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -10.395076302951649,
+            8.753576614861045,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -10.395076302951649,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -6.883140514634864,
+            9.10583887989705,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -6.883140514634864,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -6.336360499061586,
+            8.918026875036988,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -6.336360499061586,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -7.120883099639785,
+            9.59514266412107,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -7.120883099639785,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -5.987128350675325,
+            8.715149101596314,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -5.987128350675325,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -7.173804222177874,
+            8.769340992654369,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -7.173804222177874,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -3.6242759983880264,
+            8.785234826181783,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -3.6242759983880264,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -2.964284854932627,
+            8.70385671708605,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -2.964284854932627,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -3.5211026802562415,
+            9.574392900982957,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -3.5211026802562415,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -2.690076302951648,
+            8.911727368591627,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -2.690076302951648,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -3.85249804131014,
+            9.1059273864582,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -3.85249804131014,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -0.39136049906158565,
+            8.750046187117333,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -0.39136049906158565,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            0.5841169003602148,
+            8.908973946951667,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            0.5841169003602148,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -0.04212835067532361,
+            9.89063545247517,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -0.04212835067532361,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            0.531195777822126,
+            9.194837079571093,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            0.531195777822126,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            -0.347314583600087,
+            9.234212263403155,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            -0.347314583600087,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            2.9807151450673723,
+            9.044500754513479,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            2.9807151450673723,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            4.183897319743758,
+            9.201938521363427,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            4.183897319743758,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            3.2549236970483513,
+            10.05578314412208,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            3.2549236970483513,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            3.8525019586898592,
+            9.158971999821368,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            3.8525019586898592,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            3.2565334073653283,
+            8.981491610617875,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            3.2565334073653283,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            6.529116900360216,
+            9.2460336105538,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            6.529116900360216,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            7.662871649324678,
+            9.162425949109966,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            7.662871649324678,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            6.476195777822127,
+            9.808942450969745,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            6.476195777822127,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            7.357685416399914,
+            8.835044918244689,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            7.357685416399914,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            6.783121471138975,
+            8.719085035845767,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            6.783121471138975,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            10.128897319743757,
+            9.028594352432513,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            10.128897319743757,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            10.959923697048351,
+            8.841165700234889,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            10.959923697048351,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            9.797501958689859,
+            9.546413853479825,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            9.797501958689859,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            10.961533407365328,
+            8.730319924915545,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            10.961533407365328,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            10.127557568031422,
+            8.83287637467639,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            10.127557568031422,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            13.607871649324677,
+            8.739326750676362,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            13.607871649324677,
+            10.969,
+            -2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            14.181195777822127,
+            8.712536884229884,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            14.181195777822127,
+            10.969,
+            -1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            13.302685416399914,
+            9.650378892536947,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "span_bamboo_dark"
+            ],
+            [
+              "swallow_large_paper"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            13.302685416399914,
+            10.969,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            14.488121471138975,
+            8.993583087921305,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            14.488121471138975,
+            10.969,
+            1.39
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird body intersects its own static suspension wire",
+          "genericInteriorXYZ": [
+            13.352419336666987,
+            9.171954809731922,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "swallow_white_paper"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper bird actual suspension wire intersects connected overhead timber rail",
+          "genericInteriorXYZ": [
+            13.352419336666987,
+            10.969,
+            2.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "span_bamboo_dark"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "suspended-paper-moon-stairhead-market-street.glb",
+      "actualModelSHA256": "26b3a2c0566711bd203eef18f0b160f3a80297714ba9ba3d3460368a89890057",
+      "actualPositiveVolumeWitnesses": 63,
+      "actualPositiveVolumeWitnessesPassed": 63,
+      "results": [
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -12.28,
+            6.637024,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -12.28,
+            6.7694,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -12.28,
+            7.055,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -12.0,
+            6.4572,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -12.0,
+            6.6,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -12.0,
+            7.055,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -11.72,
+            6.549472000000001,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -11.72,
+            6.6782,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -11.72,
+            7.055,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -8.28,
+            6.46192,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -8.28,
+            6.587,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -8.28,
+            7.055,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -8.0,
+            6.7596,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -8.0,
+            6.909999999999999,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -8.0,
+            7.055,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -7.72,
+            6.637024,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -7.72,
+            6.7694,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -7.72,
+            7.055,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -4.28,
+            6.549472000000001,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -4.28,
+            6.6782,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -4.28,
+            7.055,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -4.0,
+            6.822,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -4.0,
+            6.9799999999999995,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -4.0,
+            7.055,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -3.7199999999999998,
+            6.46192,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -3.7199999999999998,
+            6.587,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -3.7199999999999998,
+            7.055,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            -0.28,
+            6.637024,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            -0.28,
+            6.7694,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            -0.28,
+            7.055,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            0.0,
+            6.5771999999999995,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            0.0,
+            6.72,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            0.0,
+            7.055,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            0.28,
+            6.549472000000001,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            0.28,
+            6.6782,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            0.28,
+            7.055,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            3.7199999999999998,
+            6.46192,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            3.7199999999999998,
+            6.587,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            3.7199999999999998,
+            7.055,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            4.0,
+            6.6396,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            4.0,
+            6.789999999999999,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            4.0,
+            7.055,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            4.28,
+            6.637024,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            4.28,
+            6.7694,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            4.28,
+            7.055,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            7.72,
+            6.549472000000001,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            7.72,
+            6.6782,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            7.72,
+            7.055,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            8.0,
+            6.942,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            8.0,
+            7.09,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            8.0,
+            7.09,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            8.28,
+            6.46192,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            8.28,
+            6.587,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            8.28,
+            7.055,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            11.72,
+            6.637024,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            11.72,
+            6.7694,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            11.72,
+            7.055,
+            -2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            12.0,
+            6.4572,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            12.0,
+            6.6,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            12.0,
+            7.055,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper lantern closed body intersects its own metal hanging socket",
+          "genericInteriorXYZ": [
+            12.28,
+            6.549472000000001,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_luminous_paper"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "metal hanging socket intersects the actual connected static cane suspension",
+          "genericInteriorXYZ": [
+            12.28,
+            6.6782,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "moon_cane_rib"
+            ],
+            [
+              "moon_gold_socket"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "paper-moon cane suspension intersects actual connected longitudinal support",
+          "genericInteriorXYZ": [
+            12.28,
+            7.055,
+            2.95
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "dark_steel"
+            ],
+            [
+              "moon_cane_rib"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "dry-land-wooden-boat-and-bamboo-meadow-landmark.glb",
+      "actualModelSHA256": "126252421af54577ca995f48baf323a431b9388eb7aca430435d861eaf933836",
+      "actualPositiveVolumeWitnesses": 3,
+      "actualPositiveVolumeWitnessesPassed": 3,
+      "results": [
+        {
+          "role": "closed hollow wooden boat hull physically intersects actual grounded timber resting beam",
+          "genericInteriorXYZ": [
+            -2.85,
+            0.934978021978022,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "boat_deep_lacquer",
+              "boat_indigo_hull",
+              "boat_ochre_hull",
+              "boat_plank_honey",
+              "boat_timber_trim"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "closed hollow wooden boat hull physically intersects actual grounded timber resting beam",
+          "genericInteriorXYZ": [
+            2.85,
+            0.9714806629834254,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "boat_deep_lacquer",
+              "boat_indigo_hull",
+              "boat_ochre_hull",
+              "boat_plank_honey",
+              "boat_timber_trim"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "wooden boat mast physically intersects actual interior open-well deck",
+          "genericInteriorXYZ": [
+            0.012,
+            1.335,
+            0.015
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "boat_deep_lacquer"
+            ],
+            [
+              "boat_plank_honey"
+            ],
+            [
+              "boat_timber_trim"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "brass-return-sorters-overlook-and-trade-court.glb",
+      "actualModelSHA256": "28ffc52d7ae3e5991180a784a4b4970ada36abde9e6d6a36441e1647709613aa",
+      "actualPositiveVolumeWitnesses": 7,
+      "actualPositiveVolumeWitnessesPassed": 7,
+      "results": [
+        {
+          "role": "real transverse timber bridge intersects the adjacent mineral landing quay",
+          "genericInteriorXYZ": [
+            -10.7,
+            0.15,
+            -1.25
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "return_paved_ochre"
+            ],
+            [
+              "return_tan_mineral"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "real transverse timber bridge intersects the adjacent mineral landing quay",
+          "genericInteriorXYZ": [
+            -10.7,
+            0.15,
+            1.25
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "return_paved_ochre"
+            ],
+            [
+              "return_tan_mineral"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "real transverse timber bridge intersects the adjacent mineral landing quay",
+          "genericInteriorXYZ": [
+            0.0,
+            0.15,
+            -1.25
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "return_paved_ochre"
+            ],
+            [
+              "return_tan_mineral"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "real transverse timber bridge intersects the adjacent mineral landing quay",
+          "genericInteriorXYZ": [
+            0.0,
+            0.15,
+            1.25
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "return_paved_ochre"
+            ],
+            [
+              "return_tan_mineral"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "real transverse timber bridge intersects the adjacent mineral landing quay",
+          "genericInteriorXYZ": [
+            10.7,
+            0.15,
+            -1.25
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "return_paved_ochre"
+            ],
+            [
+              "return_tan_mineral"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "real transverse timber bridge intersects the adjacent mineral landing quay",
+          "genericInteriorXYZ": [
+            10.7,
+            0.15,
+            1.25
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "return_paved_ochre"
+            ],
+            [
+              "return_tan_mineral"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "raised visitor stair arrival landing intersects actual elevated overlook gallery",
+          "genericInteriorXYZ": [
+            -4.77,
+            3.68,
+            -3.8
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "return_paved_ochre"
+            ],
+            [
+              "return_tan_mineral"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "foundry-warm-slag-communal-washing-yard.glb",
+      "actualModelSHA256": "76295fdaeb17be4c17ec96ddef71507f8c5823ed3234eb052ef97f1bf82bbb43",
+      "actualPositiveVolumeWitnesses": 20,
+      "actualPositiveVolumeWitnessesPassed": 20,
+      "results": [
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            -3.2,
+            5.1,
+            -5.628
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_cream"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            -1.6,
+            5.1,
+            -5.628
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_red"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            0.0,
+            5.1,
+            -5.628
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_blue"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            1.6000000000000005,
+            5.1,
+            -5.628
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_cream"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            3.2,
+            5.1,
+            -5.628
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_red"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            -3.2,
+            5.1,
+            -1.878
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_blue"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            -1.6,
+            5.1,
+            -1.878
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_cream"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            0.0,
+            5.1,
+            -1.878
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_red"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            1.6000000000000005,
+            5.1,
+            -1.878
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_blue"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            3.2,
+            5.1,
+            -1.878
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_cream"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            -3.2,
+            5.1,
+            1.922
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_cream"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            -1.6,
+            5.1,
+            1.922
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_red"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            0.0,
+            5.1,
+            1.922
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_blue"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            1.6000000000000005,
+            5.1,
+            1.922
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_cream"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            3.2,
+            5.1,
+            1.922
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_red"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            -3.2,
+            5.1,
+            5.672000000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_blue"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            -1.6,
+            5.1,
+            5.672000000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_cream"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            0.0,
+            5.1,
+            5.672000000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_red"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            1.6000000000000005,
+            5.1,
+            5.672000000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_blue"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual suspended woven washing cloth intersects continuous upper support beam",
+          "genericInteriorXYZ": [
+            3.2,
+            5.1,
+            5.672000000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "hearth_dark_timber"
+            ],
+            [
+              "hearth_washing_cream"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "status": "PASS"
+}
