@@ -1,0 +1,5 @@
+# Five independent large architecture systems
+
+These are original source-neutral GLB architecture designs, authored in local metre-space; no source scene, source positions, district identifiers, original copyrighted geometry or installation included. The bank contains an institutional ring arch bearing sector, bent station-side mixed-use occupied street row, cantilevered two-storey dwelling, deep tile-roof passage arcade, and an open shaft-mouth monumental gate floor assembly. Opaque reflective panes are inset into physically sectioned wall geometry. Deep passages and shaft openings are real open volumes, not textures.
+
+Each has embedded original procedural base-color, normal and roughness/metalness maps (repeat sampler); all materials opaque. Each individual construction element is closed and positive-volume. Companion proofs check actual GLB data, not just design declarations. All checks are source-neutral local model validation, not performance, structural engineering, collision, source fit, installation, or in-game render proof. 

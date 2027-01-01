@@ -1,0 +1,208 @@
+[
+  {
+    "file": "monumental-three-bay-tiled-institutional-ring-arcade-with-two-structural-floor-levels.glb",
+    "sha256": "3586803fcc63ba8d5907f20337f3fe93ebcce6767516f4b10c7831e28f42dcbe",
+    "components": 251,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4724,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -16.5,
+        0.0,
+        -3.2100000000000004
+      ],
+      [
+        16.5,
+        21.939999999999998,
+        3.22
+      ]
+    ],
+    "bytes": 1265472,
+    "roles": {
+      "actual whole tiled ring structure mounting plinth": 1,
+      "actual thick structural arch bearing column": 4,
+      "actual jade ceramic abutment bearing skirt": 4,
+      "actual broad ivory impost load transfer cap": 4,
+      "actual individually shaped masonry arch voussoir": 36,
+      "actual projecting jade arch tile reveal": 72,
+      "actual structural closed mineral arch spandrel wedge": 36,
+      "actual broad ring upper floor loadbearing slab": 1,
+      "actual projecting jade glazed continuous ring slab fascia": 1,
+      "actual opposite same structural continuous jade slab fascia": 1,
+      "actual upper floor vertical bearing fin": 4,
+      "actual broad second upper ring floor plate": 1,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 78,
+      "balcony newel": 4
+    }
+  },
+  {
+    "file": "five-stepped-and-angled-under-railway-occupied-shop-house-facade-blocks-with-rear-architectural-returns.glb",
+    "sha256": "97424d98afc31c2715256a043767f60fe64182376cae9339d7dd4b8baecbdc29",
+    "components": 841,
+    "componentClosedPositiveVolume": true,
+    "triangles": 23548,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -26.75,
+        0.0,
+        -6.24
+      ],
+      [
+        27.053279078961072,
+        15.75,
+        6.63689578467498
+      ]
+    ],
+    "bytes": 3241824,
+    "roles": {
+      "actual common physical mounting strip under staggered occupied frontages": 1,
+      "actual individual bearing podium foot within common station lower street bank": 5,
+      "actual sectioned facade wall": 310,
+      "actual recessed separate street trade frontage closed inner leaf": 10,
+      "actual separate lower shop deep colored jamb frame": 20,
+      "actual projecting broad worn street shop canopy slab": 5,
+      "actual broad coherent front colored shop band": 5,
+      "actual opaque upper occupied dwelling physical pane": 72,
+      "actual separate contrasting upper frame vertical trim": 216,
+      "actual ceramic/stained stone upper rain sill": 72,
+      "actual horizontal weather belt between full occupied floors": 24,
+      "actual group projecting front occupied floor balcony": 4,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 26,
+      "balcony newel": 8,
+      "actual recessed opposite rear ground service shutter": 10,
+      "actual separate structural side wall aperture partition": 10,
+      "actual visible extreme side opaque window pane": 4,
+      "actual side window extreme exposed frame": 8,
+      "actual opaque party wall between closely spaced building wings": 8,
+      "actual broad original roof-cap role for occupied wing only": 5,
+      "actual calibrated main roof standing colored edge band": 10
+    }
+  },
+  {
+    "file": "deep-cantilevered-two-storey-timber-bridge-edge-dwelling-with-projecting-rear-facade.glb",
+    "sha256": "023371e59c45de91e6790a7762a880ccfab777565e112e8a007c4b5a1df4a62f",
+    "components": 178,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4816,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -7.2250000000000005,
+        0.0,
+        -5.6575
+      ],
+      [
+        7.2250000000000005,
+        14.879999999999999,
+        4.415
+      ]
+    ],
+    "bytes": 1373872,
+    "roles": {
+      "actual whole independent stone mounting head for projecting occupied dwelling": 1,
+      "actual deep fixed steel and timber cantilever foundation bearing pier": 3,
+      "actual long fixed diagonal cantilever house structural bearing brace": 3,
+      "actual deep fixed house cantilever transverse bearer": 2,
+      "actual whole projecting dwelling bearing floor": 1,
+      "actual continuous fixed dwelling floor secondary threshold plate": 1,
+      "actual sectioned facade wall": 39,
+      "actual separately recessed opaque reflective dwelling window": 11,
+      "actual rich contrasting timber opaque pane frame": 33,
+      "actual separate thick old dwelling rain sill": 11,
+      "actual broad contrasting storey beam on dwelling facade": 4,
+      "actual separate structural side wall aperture partition": 16,
+      "actual separately recessed opaque side elevation dwelling pane": 4,
+      "actual exposed side upper dwelling dark timber mullion": 12,
+      "actual broad dwelling upper storey floor plate": 1,
+      "actual broad dwelling solid roof mounting plate": 1,
+      "actual broad old suspended home standing seam roof pitched panel": 2,
+      "actual broad old suspended home standing seam roof continuous ridge coping": 1,
+      "actual closed timber gable end enclosure below pitched roof": 2,
+      "actual heavy coloured eave roof fascia": 2,
+      "actual deep projecting rear exterior service balcony bearing deck": 1,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 20,
+      "balcony newel": 2,
+      "actual fixed exterior rear balcony bearing return": 3
+    }
+  },
+  {
+    "file": "continuous-multibay-stepped-ceramic-tile-door-hood-arcade-and-deep-timber-bearing-frame.glb",
+    "sha256": "614455cd209d232cf0d786986402378361473470ba8bcab3aaff718d15819d1c",
+    "components": 151,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2708,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -16.0,
+        0.0,
+        -3.1500000000000004
+      ],
+      [
+        16.0,
+        5.488531253539079,
+        2.5
+      ]
+    ],
+    "bytes": 1038588,
+    "roles": {
+      "actual full continuous mounting stone verge of long tile hood architecture": 1,
+      "actual deep weathered wall mounting jamb pier for roof hood": 10,
+      "actual tall colored timber structural jamb liner": 10,
+      "actual broad dressed stone foot to timber hood frame": 10,
+      "actual massive masonry lintel carrying tiled hood": 5,
+      "actual heavy continuous painted timber wall seal beam": 5,
+      "actual whole deep ceramic tile roof hood slope": 5,
+      "actual individual weathered roof tile ridge/rib": 80,
+      "actual broad heavy roof hood red timber outer fascia": 5,
+      "actual deep underside mounted diagonal canopy bracket": 10,
+      "actual separate canopy bracket iron-timber attachment bed": 10
+    }
+  },
+  {
+    "file": "monumental-fixed-red-and-bronze-shaft-mouth-gate-with-open-grated-floor-ring.glb",
+    "sha256": "ed9bfa0e21e1b28354e6199f9ac6c731aeddb3d487c7f236727dda1cb5d92b71",
+    "components": 116,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3248,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -14.7,
+        0.0,
+        -8.9
+      ],
+      [
+        14.7,
+        10.555,
+        8.9
+      ]
+    ],
+    "bytes": 1196332,
+    "roles": {
+      "actual massive shaft-rim stone floor bearing sector": 4,
+      "actual red fixed shaft longitudinal structural liner": 2,
+      "actual red fixed transverse shaft rim liner": 2,
+      "actual fixed dark iron grate walkway slats flanking clear hole": 44,
+      "actual tall monumental gate structural stone side pier": 2,
+      "actual deep red gate pillar trim": 2,
+      "actual substantial carved stone gate bearing set": 2,
+      "actual huge thick shared gate lintel mounting structure": 1,
+      "actual broad layered red gate lintel fascia": 1,
+      "actual broad heavy bronze gate cornice over deep true through opening": 1,
+      "actual broad pale gate roof/parapet cap": 1,
+      "balcony upper handrail": 3,
+      "balcony lower rail": 3,
+      "balcony baluster": 42,
+      "balcony newel": 6
+    }
+  }
+]

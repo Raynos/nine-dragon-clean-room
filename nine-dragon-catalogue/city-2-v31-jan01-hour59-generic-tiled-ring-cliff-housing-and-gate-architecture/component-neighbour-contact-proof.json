@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "monumental-three-bay-tiled-institutional-ring-arcade-with-two-structural-floor-levels.glb",
+      "actualSHA256": "3586803fcc63ba8d5907f20337f3fe93ebcce6767516f4b10c7831e28f42dcbe",
+      "positionWeldedActualMeshComponentCount": 119,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "five-stepped-and-angled-under-railway-occupied-shop-house-facade-blocks-with-rear-architectural-returns.glb",
+      "actualSHA256": "97424d98afc31c2715256a043767f60fe64182376cae9339d7dd4b8baecbdc29",
+      "positionWeldedActualMeshComponentCount": 559,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "deep-cantilevered-two-storey-timber-bridge-edge-dwelling-with-projecting-rear-facade.glb",
+      "actualSHA256": "023371e59c45de91e6790a7762a880ccfab777565e112e8a007c4b5a1df4a62f",
+      "positionWeldedActualMeshComponentCount": 130,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "continuous-multibay-stepped-ceramic-tile-door-hood-arcade-and-deep-timber-bearing-frame.glb",
+      "actualSHA256": "614455cd209d232cf0d786986402378361473470ba8bcab3aaff718d15819d1c",
+      "positionWeldedActualMeshComponentCount": 151,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-fixed-red-and-bronze-shaft-mouth-gate-with-open-grated-floor-ring.glb",
+      "actualSHA256": "ed9bfa0e21e1b28354e6199f9ac6c731aeddb3d487c7f236727dda1cb5d92b71",
+      "positionWeldedActualMeshComponentCount": 116,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

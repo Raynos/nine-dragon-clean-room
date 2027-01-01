@@ -1,0 +1,6972 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent open area/structural full volumes, static opaque windows, true entry recess, roof and deck bearing surfaces. No actual source fit, collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "monumental-three-bay-tiled-institutional-ring-arcade-with-two-structural-floor-levels.glb",
+      "actualSHA256": "3586803fcc63ba8d5907f20337f3fe93ebcce6767516f4b10c7831e28f42dcbe",
+      "tests": [
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -11.85,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -11.959999999999999,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            -11.74,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -11.85,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -11.959999999999999,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            -11.74,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -11.85,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -11.959999999999999,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            -11.74,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -10.1,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -10.209999999999999,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            -9.99,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -10.1,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -10.209999999999999,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            -9.99,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -10.1,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -10.209999999999999,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            -9.99,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -8.35,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -8.459999999999999,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            -8.24,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -8.35,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -8.459999999999999,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            -8.24,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -8.35,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -8.459999999999999,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            -8.24,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            -12.85,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            -10.1,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            -7.35,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -1.75,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -1.86,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            -1.64,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -1.75,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -1.86,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            -1.64,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            -1.75,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -1.86,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            -1.64,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            0.0,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -0.11,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            0.11,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            0.0,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -0.11,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            0.11,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            0.0,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            -0.11,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            0.11,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            1.75,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            1.64,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            1.86,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            1.75,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            1.64,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            1.86,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            1.75,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            1.64,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            1.86,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            -2.75,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            0.0,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            2.75,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            8.35,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            8.24,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            8.459999999999999,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            8.35,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            8.24,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            8.459999999999999,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            8.35,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            8.24,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            8.459999999999999,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            10.1,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            9.99,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            10.209999999999999,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            10.1,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            9.99,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            10.209999999999999,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            10.1,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            9.99,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            10.209999999999999,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            11.85,
+            3.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            11.74,
+            3.1,
+            -1.65
+          ],
+          "localMax": [
+            11.959999999999999,
+            3.3000000000000003,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            11.85,
+            7.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            11.74,
+            7.5,
+            -1.65
+          ],
+          "localMax": [
+            11.959999999999999,
+            7.699999999999999,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open full depth arch passage unobstructed in architectural module",
+          "localOrigin": [
+            11.85,
+            10.6,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full depth volume of central arch passage",
+          "localMin": [
+            11.74,
+            10.5,
+            -1.65
+          ],
+          "localMax": [
+            11.959999999999999,
+            10.7,
+            1.65
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            7.35,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            10.1,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual supported fixed upper ring slab continuous from above",
+          "localOrigin": [
+            12.85,
+            16.25,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual massive load-bearing tiled pier fixed depth",
+          "localOrigin": [
+            -15.1,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual massive load-bearing tiled pier fixed depth",
+          "localOrigin": [
+            -15.1,
+            7.1,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upper floor tall ring support fin",
+          "localOrigin": [
+            -15.1,
+            18.2,
+            3.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual massive load-bearing tiled pier fixed depth",
+          "localOrigin": [
+            -5.05,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual massive load-bearing tiled pier fixed depth",
+          "localOrigin": [
+            -5.05,
+            7.1,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upper floor tall ring support fin",
+          "localOrigin": [
+            -5.05,
+            18.2,
+            3.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual massive load-bearing tiled pier fixed depth",
+          "localOrigin": [
+            5.05,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual massive load-bearing tiled pier fixed depth",
+          "localOrigin": [
+            5.05,
+            7.1,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upper floor tall ring support fin",
+          "localOrigin": [
+            5.05,
+            18.2,
+            3.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual massive load-bearing tiled pier fixed depth",
+          "localOrigin": [
+            15.1,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual massive load-bearing tiled pier fixed depth",
+          "localOrigin": [
+            15.1,
+            7.1,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upper floor tall ring support fin",
+          "localOrigin": [
+            15.1,
+            18.2,
+            3.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-tile",
+          "passed": true
+        },
+        {
+          "test": "actual second upper ring structural plate continuity",
+          "localOrigin": [
+            -12.4,
+            21.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual second upper ring structural plate continuity",
+          "localOrigin": [
+            0.0,
+            21.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        },
+        {
+          "test": "actual second upper ring structural plate continuity",
+          "localOrigin": [
+            12.4,
+            21.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "clinical-deep-under",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "five-stepped-and-angled-under-railway-occupied-shop-house-facade-blocks-with-rear-architectural-returns.glb",
+      "actualSHA256": "97424d98afc31c2715256a043767f60fe64182376cae9339d7dd4b8baecbdc29",
+      "tests": [
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            -21.499326643207457,
+            1.85,
+            5.214671003988134
+          ],
+          "localDirection": [
+            -0.15931820661424598,
+            0.0,
+            -0.9872272833756269
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-patina-trim",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            -17.726143966145813,
+            1.85,
+            4.605756818308486
+          ],
+          "localDirection": [
+            -0.15931820661424598,
+            0.0,
+            -0.9872272833756269
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-timber",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -21.8007918310466,
+            5.295000000000001,
+            5.141768737074734
+          ],
+          "localDirection": [
+            -0.15931820661424598,
+            0.0,
+            -0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -19.285336713005503,
+            5.295000000000001,
+            4.735825946621635
+          ],
+          "localDirection": [
+            -0.15931820661424598,
+            0.0,
+            -0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -16.769881594964403,
+            5.295000000000001,
+            4.3298831561685365
+          ],
+          "localDirection": [
+            -0.15931820661424598,
+            0.0,
+            -0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -23.30475570148508,
+            5.295000000000001,
+            -4.177656817991184
+          ],
+          "localDirection": [
+            0.15931820661424598,
+            0.0,
+            0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -20.789300583443985,
+            5.295000000000001,
+            -4.583599608444283
+          ],
+          "localDirection": [
+            0.15931820661424598,
+            0.0,
+            0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -18.273845465402886,
+            5.295000000000001,
+            -4.989542398897381
+          ],
+          "localDirection": [
+            0.15931820661424598,
+            0.0,
+            0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -21.8007918310466,
+            8.645000000000001,
+            5.141768737074734
+          ],
+          "localDirection": [
+            -0.15931820661424598,
+            0.0,
+            -0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -19.285336713005503,
+            8.645000000000001,
+            4.735825946621635
+          ],
+          "localDirection": [
+            -0.15931820661424598,
+            0.0,
+            -0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -16.769881594964403,
+            8.645000000000001,
+            4.3298831561685365
+          ],
+          "localDirection": [
+            -0.15931820661424598,
+            0.0,
+            -0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -23.30475570148508,
+            8.645000000000001,
+            -4.177656817991184
+          ],
+          "localDirection": [
+            0.15931820661424598,
+            0.0,
+            0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -20.789300583443985,
+            8.645000000000001,
+            -4.583599608444283
+          ],
+          "localDirection": [
+            0.15931820661424598,
+            0.0,
+            0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -18.273845465402886,
+            8.645000000000001,
+            -4.989542398897381
+          ],
+          "localDirection": [
+            0.15931820661424598,
+            0.0,
+            0.9872272833756269
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            -22.44594206967955,
+            11.510000000000002,
+            1.0624489200474097
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            -20.2,
+            11.510000000000002,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            -17.95405793032045,
+            11.510000000000002,
+            0.33755107995259037
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            -22.98496816640264,
+            0.75,
+            1.1494366608587878
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            -17.415031833597357,
+            0.75,
+            0.2505633391412121
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            -12.016924385418188,
+            1.85,
+            4.597275530746077
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-patina-trim",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            -8.186215428097222,
+            1.85,
+            4.290163361822546
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-timber",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -12.314589841815947,
+            5.194999999999999,
+            4.500754672546854
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -9.760783870268636,
+            5.194999999999999,
+            4.296013226597833
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -7.206977898721323,
+            5.194999999999999,
+            4.091271780648813
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -13.068984552884936,
+            5.194999999999999,
+            -4.909053434949874
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -10.515178581337626,
+            5.194999999999999,
+            -5.113794880898894
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -7.961372609790314,
+            5.194999999999999,
+            -5.318536326847914
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -12.314589841815947,
+            8.344999999999999,
+            4.500754672546854
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -9.760783870268636,
+            8.344999999999999,
+            4.296013226597833
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -7.206977898721323,
+            8.344999999999999,
+            4.091271780648813
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -13.068984552884936,
+            8.344999999999999,
+            -4.909053434949874
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -10.515178581337626,
+            8.344999999999999,
+            -5.113794880898894
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -7.961372609790314,
+            8.344999999999999,
+            -5.318536326847914
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -12.314589841815947,
+            11.495,
+            4.500754672546854
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -9.760783870268636,
+            11.495,
+            4.296013226597833
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -7.206977898721323,
+            11.495,
+            4.091271780648813
+          ],
+          "localDirection": [
+            -0.0799146939691727,
+            0.0,
+            -0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -13.068984552884936,
+            11.495,
+            -4.909053434949874
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -10.515178581337626,
+            11.495,
+            -5.113794880898894
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -7.961372609790314,
+            11.495,
+            -5.318536326847914
+          ],
+          "localDirection": [
+            0.0799146939691727,
+            0.0,
+            0.9968017063026194
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            -12.630183903167241,
+            14.260000000000002,
+            0.38280486245448253
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            -10.35,
+            14.260000000000002,
+            0.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            -8.069816096832758,
+            14.260000000000002,
+            0.017195137545517464
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            -13.17742803992738,
+            0.75,
+            0.42667802944355837
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            -7.52257196007262,
+            0.75,
+            -0.02667802944355835
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            -2.2019070439125485,
+            1.85,
+            3.8174470868012444
+          ],
+          "localDirection": [
+            0.01499943750632809,
+            0.0,
+            -0.9998875021093592
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-patina-trim",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            1.8800336946987002,
+            1.85,
+            3.8786807904770786
+          ],
+          "localDirection": [
+            0.01499943750632809,
+            0.0,
+            -0.9998875021093592
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-timber",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -2.5232707520935342,
+            5.62,
+            3.692612768346076
+          ],
+          "localDirection": [
+            0.01499943750632809,
+            0.0,
+            -0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            0.19802307364729838,
+            5.62,
+            3.7334352374632984
+          ],
+          "localDirection": [
+            0.01499943750632809,
+            0.0,
+            -0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            2.9193168993881304,
+            5.62,
+            3.774257706580521
+          ],
+          "localDirection": [
+            0.01499943750632809,
+            0.0,
+            -0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -2.381676062033797,
+            5.62,
+            -5.746325251566274
+          ],
+          "localDirection": [
+            -0.01499943750632809,
+            0.0,
+            0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            0.33961776370703556,
+            5.62,
+            -5.705502782449051
+          ],
+          "localDirection": [
+            -0.01499943750632809,
+            0.0,
+            0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            3.060911589447868,
+            5.62,
+            -5.6646803133318295
+          ],
+          "localDirection": [
+            -0.01499943750632809,
+            0.0,
+            0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -2.5232707520935342,
+            9.62,
+            3.692612768346076
+          ],
+          "localDirection": [
+            0.01499943750632809,
+            0.0,
+            -0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            0.19802307364729838,
+            9.62,
+            3.7334352374632984
+          ],
+          "localDirection": [
+            0.01499943750632809,
+            0.0,
+            -0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            2.9193168993881304,
+            9.62,
+            3.774257706580521
+          ],
+          "localDirection": [
+            0.01499943750632809,
+            0.0,
+            -0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            -2.381676062033797,
+            9.62,
+            -5.746325251566274
+          ],
+          "localDirection": [
+            -0.01499943750632809,
+            0.0,
+            0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            0.33961776370703556,
+            9.62,
+            -5.705502782449051
+          ],
+          "localDirection": [
+            -0.01499943750632809,
+            0.0,
+            0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            3.060911589447868,
+            9.62,
+            -5.6646803133318295
+          ],
+          "localDirection": [
+            -0.01499943750632809,
+            0.0,
+            0.9998875021093592
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            -2.4297266301257427,
+            12.809999999999999,
+            -0.4364486331403773
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            0.0,
+            12.809999999999999,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            2.4297266301257427,
+            12.809999999999999,
+            -0.36355136685962275
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            -3.0128610213559215,
+            0.75,
+            -0.4451963050940678
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            3.0128610213559215,
+            0.75,
+            -0.3548036949059322
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            7.900727700121156,
+            1.85,
+            4.061337183464022
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-patina-trim",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            11.987128045295671,
+            1.85,
+            4.554072628665214
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-timber",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            7.589451932435759,
+            5.5200000000000005,
+            3.9029345431707916
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            10.31371882921877,
+            5.5200000000000005,
+            4.231424839971586
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            13.037985726001779,
+            5.5200000000000005,
+            4.559915136772381
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            8.719535169243157,
+            5.5200000000000005,
+            -5.469178979289705
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            11.443802066026167,
+            5.5200000000000005,
+            -5.140688682488911
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            14.168068962809176,
+            5.5200000000000005,
+            -4.812198385688116
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            7.589451932435759,
+            9.32,
+            3.9029345431707916
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            10.31371882921877,
+            9.32,
+            4.231424839971586
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            13.037985726001779,
+            9.32,
+            4.559915136772381
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            8.719535169243157,
+            9.32,
+            -5.469178979289705
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            11.443802066026167,
+            9.32,
+            -5.140688682488911
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            14.168068962809176,
+            9.32,
+            -4.812198385688116
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            7.589451932435759,
+            13.12,
+            3.9029345431707916
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            10.31371882921877,
+            13.12,
+            4.231424839971586
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            13.037985726001779,
+            13.12,
+            4.559915136772381
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            8.719535169243157,
+            13.12,
+            -5.469178979289705
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            11.443802066026167,
+            13.12,
+            -5.140688682488911
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            14.168068962809176,
+            13.12,
+            -4.812198385688116
+          ],
+          "localDirection": [
+            -0.11971220728891936,
+            0.0,
+            0.9928086358538663
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            8.117618842158029,
+            16.21,
+            -0.19329490785785244
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            10.55,
+            16.21,
+            0.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            12.982381157841973,
+            16.21,
+            0.3932949078578525
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            7.533847364275955,
+            0.75,
+            -0.2636856857437371
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            13.566152635724047,
+            0.75,
+            0.46368568574373703
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            18.236169113570778,
+            1.85,
+            4.659484902407747
+          ],
+          "localDirection": [
+            0.20845989984609956,
+            0.0,
+            -0.9780309147241483
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-patina-trim",
+          "passed": true
+        },
+        {
+          "test": "actual deep closed lower shop recess leaf or jamb",
+          "localOrigin": [
+            22.241205709366163,
+            1.85,
+            5.513128192277525
+          ],
+          "localDirection": [
+            0.20845989984609956,
+            0.0,
+            -0.9780309147241483
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-timber",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            17.94332425426696,
+            5.845,
+            4.474371725190867
+          ],
+          "localDirection": [
+            0.20845989984609956,
+            0.0,
+            -0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            20.613348651463888,
+            5.845,
+            5.043467251770719
+          ],
+          "localDirection": [
+            0.20845989984609956,
+            0.0,
+            -0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            23.283373048660813,
+            5.845,
+            5.61256277835057
+          ],
+          "localDirection": [
+            0.20845989984609956,
+            0.0,
+            -0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            19.91118570881414,
+            5.845,
+            -4.758240109805094
+          ],
+          "localDirection": [
+            -0.20845989984609956,
+            0.0,
+            0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            22.581210106011067,
+            5.845,
+            -4.189144583225241
+          ],
+          "localDirection": [
+            -0.20845989984609956,
+            0.0,
+            0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            25.251234503207993,
+            5.845,
+            -3.6200490566453896
+          ],
+          "localDirection": [
+            -0.20845989984609956,
+            0.0,
+            0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            17.94332425426696,
+            10.295,
+            4.474371725190867
+          ],
+          "localDirection": [
+            0.20845989984609956,
+            0.0,
+            -0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            20.613348651463888,
+            10.295,
+            5.043467251770719
+          ],
+          "localDirection": [
+            0.20845989984609956,
+            0.0,
+            -0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            23.283373048660813,
+            10.295,
+            5.61256277835057
+          ],
+          "localDirection": [
+            0.20845989984609956,
+            0.0,
+            -0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            19.91118570881414,
+            10.295,
+            -4.758240109805094
+          ],
+          "localDirection": [
+            -0.20845989984609956,
+            0.0,
+            0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            22.581210106011067,
+            10.295,
+            -4.189144583225241
+          ],
+          "localDirection": [
+            -0.20845989984609956,
+            0.0,
+            0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual distinct recessed opaque upper shop-home window or deep frame on both elevations",
+          "localOrigin": [
+            25.251234503207993,
+            10.295,
+            -3.6200490566453896
+          ],
+          "localDirection": [
+            -0.20845989984609956,
+            0.0,
+            0.9780309147241483
+          ],
+          "localLength": 1.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            18.836049645359886,
+            13.71,
+            0.4418789941251323
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            21.22,
+            13.71,
+            0.95
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual complete individual roof bearing cap",
+          "localOrigin": [
+            23.603950354640112,
+            13.71,
+            1.4581210058748675
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.23,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            18.26390156024626,
+            0.75,
+            0.319929952715164
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        },
+        {
+          "test": "actual broad common plinth and under-house building bearing foundation",
+          "localOrigin": [
+            24.176098439753737,
+            0.75,
+            1.580070047284836
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "station-stained-plinth",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "deep-cantilevered-two-storey-timber-bridge-edge-dwelling-with-projecting-rear-facade.glb",
+      "actualSHA256": "023371e59c45de91e6790a7762a880ccfab777565e112e8a007c4b5a1df4a62f",
+      "tests": [
+        {
+          "test": "actual open projecting dwelling entry threshold to clear interior",
+          "localOrigin": [
+            -0.72,
+            6.5,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower dwelling doorway volume",
+          "localMin": [
+            -0.82,
+            6.35,
+            -0.5
+          ],
+          "localMax": [
+            -0.62,
+            6.65,
+            3.99
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open projecting dwelling entry threshold to clear interior",
+          "localOrigin": [
+            -0.72,
+            7.8,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower dwelling doorway volume",
+          "localMin": [
+            -0.82,
+            7.6499999999999995,
+            -0.5
+          ],
+          "localMax": [
+            -0.62,
+            7.95,
+            3.99
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open projecting dwelling entry threshold to clear interior",
+          "localOrigin": [
+            0.0,
+            6.5,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower dwelling doorway volume",
+          "localMin": [
+            -0.1,
+            6.35,
+            -0.5
+          ],
+          "localMax": [
+            0.1,
+            6.65,
+            3.99
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open projecting dwelling entry threshold to clear interior",
+          "localOrigin": [
+            0.0,
+            7.8,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower dwelling doorway volume",
+          "localMin": [
+            -0.1,
+            7.6499999999999995,
+            -0.5
+          ],
+          "localMax": [
+            0.1,
+            7.95,
+            3.99
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open projecting dwelling entry threshold to clear interior",
+          "localOrigin": [
+            0.72,
+            6.5,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower dwelling doorway volume",
+          "localMin": [
+            0.62,
+            6.35,
+            -0.5
+          ],
+          "localMax": [
+            0.82,
+            6.65,
+            3.99
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open projecting dwelling entry threshold to clear interior",
+          "localOrigin": [
+            0.72,
+            7.8,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower dwelling doorway volume",
+          "localMin": [
+            0.62,
+            7.6499999999999995,
+            -0.5
+          ],
+          "localMax": [
+            0.82,
+            7.95,
+            3.99
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            -4.4,
+            7.595,
+            4.8100000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-amber-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            4.9,
+            7.595,
+            4.8100000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            -4.4,
+            7.595,
+            -4.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-amber-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            0.25,
+            7.595,
+            -4.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            4.9,
+            7.595,
+            -4.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            -4.4,
+            11.315000000000001,
+            4.8100000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            0.25,
+            11.315000000000001,
+            4.8100000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            4.9,
+            11.315000000000001,
+            4.8100000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-amber-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            -4.4,
+            11.315000000000001,
+            -4.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            0.25,
+            11.315000000000001,
+            -4.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper/lower window or timber frame rear and front elevation",
+          "localOrigin": [
+            4.9,
+            11.315000000000001,
+            -4.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-amber-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            -5.2,
+            15.9,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "home-tin",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            -5.2,
+            15.9,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "home-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            -5.2,
+            15.9,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "home-tin",
+          "passed": true
+        },
+        {
+          "test": "actual fixed projecting rear balcony structural deck",
+          "localOrigin": [
+            -5.2,
+            9.44,
+            -4.93
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.68,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-umber-frame",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            0.0,
+            15.9,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "home-tin",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            0.0,
+            15.9,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "home-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            0.0,
+            15.9,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "home-tin",
+          "passed": true
+        },
+        {
+          "test": "actual fixed projecting rear balcony structural deck",
+          "localOrigin": [
+            0.0,
+            9.44,
+            -4.93
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.68,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "home-umber-frame",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            5.2,
+            15.9,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "home-tin",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            5.2,
+            15.9,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "home-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual full pitched roof covering broad occupied dwelling",
+          "localOrigin": [
+            5.2,
+            15.9,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "home-tin",
+          "passed": true
+        },
+        {
+          "test": "actual fixed projecting rear balcony structural deck",
+          "localOrigin": [
+            5.2,
+            9.44,
+            -4.93
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.68,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-umber-frame",
+          "passed": true
+        },
+        {
+          "test": "actual fixed deep support bearing column for projected dwelling",
+          "localOrigin": [
+            -5.3,
+            2.1,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-foot",
+          "passed": true
+        },
+        {
+          "test": "actual fixed deep support bearing column for projected dwelling",
+          "localOrigin": [
+            -0.1,
+            2.1,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-foot",
+          "passed": true
+        },
+        {
+          "test": "actual fixed deep support bearing column for projected dwelling",
+          "localOrigin": [
+            5.3,
+            2.1,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "home-foot",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "continuous-multibay-stepped-ceramic-tile-door-hood-arcade-and-deep-timber-bearing-frame.glb",
+      "actualSHA256": "614455cd209d232cf0d786986402378361473470ba8bcab3aaff718d15819d1c",
+      "tests": [
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -13.8,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -13.8,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -13.8,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            -13.930000000000001,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            -13.67,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -13.8,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -13.8,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -13.8,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -12.5,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -12.5,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -12.5,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            -12.63,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            -12.37,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -12.5,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -12.5,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -12.5,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -11.2,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -11.2,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -11.2,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            -11.33,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            -11.069999999999999,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -11.2,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -11.2,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -11.2,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            -15.15,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            -9.85,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -7.55,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -7.55,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -7.55,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            -7.68,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            -7.42,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -7.55,
+            5.74,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -7.55,
+            5.74,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -7.55,
+            5.74,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -6.25,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -6.25,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -6.25,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            -6.38,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            -6.12,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -6.25,
+            5.74,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -6.25,
+            5.74,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -6.25,
+            5.74,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -4.95,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -4.95,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -4.95,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            -5.08,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            -4.82,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -4.95,
+            5.74,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -4.95,
+            5.74,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -4.95,
+            5.74,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            -8.9,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            -3.6,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -1.3,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -1.3,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            -1.3,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            -1.4300000000000002,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            -1.17,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -1.3,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -1.3,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            -1.3,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            0.0,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            0.0,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            0.0,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            -0.13,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            0.13,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            0.0,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            0.0,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            0.0,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            1.3,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            1.3,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            1.3,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            1.17,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            1.4300000000000002,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            1.3,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            1.3,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            1.3,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            -2.65,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            2.65,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            4.95,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            4.95,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            4.95,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            4.82,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            5.08,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            4.95,
+            5.74,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            4.95,
+            5.74,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            4.95,
+            5.74,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            6.25,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            6.25,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            6.25,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            6.12,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            6.38,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            6.25,
+            5.74,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            6.25,
+            5.74,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            6.25,
+            5.74,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            7.55,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            7.55,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            7.55,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            7.42,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            7.68,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            7.55,
+            5.74,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            7.55,
+            5.74,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            7.55,
+            5.74,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-oxide-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            3.6,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            8.9,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            11.2,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            11.2,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            11.2,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            11.069999999999999,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            11.33,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            11.2,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            11.2,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            11.2,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            12.5,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            12.5,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            12.5,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            12.37,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            12.63,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            12.5,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            12.5,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            12.5,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            13.8,
+            1.1,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            13.8,
+            2.3,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full clear through passage beneath fixed ceramic hood",
+          "localOrigin": [
+            13.8,
+            3.25,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.55,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear usable void under canopy roof",
+          "localMin": [
+            13.67,
+            1.1,
+            -1.8
+          ],
+          "localMax": [
+            13.930000000000001,
+            3.3,
+            1.85
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            13.8,
+            5.58,
+            -1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            13.8,
+            5.58,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual independently sloped attached deep ceramic roof hood",
+          "localOrigin": [
+            13.8,
+            5.58,
+            1.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.05,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hood-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            9.85,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upright hood supporting masonry/timber jamb",
+          "localOrigin": [
+            15.15,
+            2.85,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "hood-dark-timber",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "monumental-fixed-red-and-bronze-shaft-mouth-gate-with-open-grated-floor-ring.glb",
+      "actualSHA256": "ed9bfa0e21e1b28354e6199f9ac6c731aeddb3d487c7f236727dda1cb5d92b71",
+      "tests": [
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -3.9,
+            3.0,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -4.0,
+            -0.8,
+            -3.3000000000000003
+          ],
+          "localMax": [
+            -3.8,
+            2.0,
+            -3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -3.9,
+            3.0,
+            -1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -4.0,
+            -0.8,
+            -1.8
+          ],
+          "localMax": [
+            -3.8,
+            2.0,
+            -1.5999999999999999
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -3.9,
+            3.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -4.0,
+            -0.8,
+            -0.1
+          ],
+          "localMax": [
+            -3.8,
+            2.0,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -3.9,
+            3.0,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -4.0,
+            -0.8,
+            1.5999999999999999
+          ],
+          "localMax": [
+            -3.8,
+            2.0,
+            1.8
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -3.9,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -4.0,
+            -0.8,
+            3.1
+          ],
+          "localMax": [
+            -3.8,
+            2.0,
+            3.3000000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -1.8,
+            3.0,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -1.9000000000000001,
+            -0.8,
+            -3.3000000000000003
+          ],
+          "localMax": [
+            -1.7,
+            2.0,
+            -3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -1.8,
+            3.0,
+            -1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -1.9000000000000001,
+            -0.8,
+            -1.8
+          ],
+          "localMax": [
+            -1.7,
+            2.0,
+            -1.5999999999999999
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -1.8,
+            3.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -1.9000000000000001,
+            -0.8,
+            -0.1
+          ],
+          "localMax": [
+            -1.7,
+            2.0,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -1.8,
+            3.0,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -1.9000000000000001,
+            -0.8,
+            1.5999999999999999
+          ],
+          "localMax": [
+            -1.7,
+            2.0,
+            1.8
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            -1.8,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -1.9000000000000001,
+            -0.8,
+            3.1
+          ],
+          "localMax": [
+            -1.7,
+            2.0,
+            3.3000000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            0.0,
+            3.0,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -0.1,
+            -0.8,
+            -3.3000000000000003
+          ],
+          "localMax": [
+            0.1,
+            2.0,
+            -3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            0.0,
+            3.0,
+            -1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -0.1,
+            -0.8,
+            -1.8
+          ],
+          "localMax": [
+            0.1,
+            2.0,
+            -1.5999999999999999
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -0.1,
+            -0.8,
+            -0.1
+          ],
+          "localMax": [
+            0.1,
+            2.0,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            0.0,
+            3.0,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -0.1,
+            -0.8,
+            1.5999999999999999
+          ],
+          "localMax": [
+            0.1,
+            2.0,
+            1.8
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            0.0,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            -0.1,
+            -0.8,
+            3.1
+          ],
+          "localMax": [
+            0.1,
+            2.0,
+            3.3000000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            1.8,
+            3.0,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            1.7,
+            -0.8,
+            -3.3000000000000003
+          ],
+          "localMax": [
+            1.9000000000000001,
+            2.0,
+            -3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            1.8,
+            3.0,
+            -1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            1.7,
+            -0.8,
+            -1.8
+          ],
+          "localMax": [
+            1.9000000000000001,
+            2.0,
+            -1.5999999999999999
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            1.8,
+            3.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            1.7,
+            -0.8,
+            -0.1
+          ],
+          "localMax": [
+            1.9000000000000001,
+            2.0,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            1.8,
+            3.0,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            1.7,
+            -0.8,
+            1.5999999999999999
+          ],
+          "localMax": [
+            1.9000000000000001,
+            2.0,
+            1.8
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            1.8,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            1.7,
+            -0.8,
+            3.1
+          ],
+          "localMax": [
+            1.9000000000000001,
+            2.0,
+            3.3000000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            3.9,
+            3.0,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            3.8,
+            -0.8,
+            -3.3000000000000003
+          ],
+          "localMax": [
+            4.0,
+            2.0,
+            -3.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            3.9,
+            3.0,
+            -1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            3.8,
+            -0.8,
+            -1.8
+          ],
+          "localMax": [
+            4.0,
+            2.0,
+            -1.5999999999999999
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            3.9,
+            3.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            3.8,
+            -0.8,
+            -0.1
+          ],
+          "localMax": [
+            4.0,
+            2.0,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            3.9,
+            3.0,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            3.8,
+            -0.8,
+            1.5999999999999999
+          ],
+          "localMax": [
+            4.0,
+            2.0,
+            1.8
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central shaft opening clear through segmented slab and fixed grate",
+          "localOrigin": [
+            3.9,
+            3.0,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual protected central shaft void no triangles",
+          "localMin": [
+            3.8,
+            -0.8,
+            3.1
+          ],
+          "localMax": [
+            4.0,
+            2.0,
+            3.3000000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            -10.0,
+            1.8,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            -10.0,
+            1.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            -10.0,
+            1.8,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            -8.7,
+            1.8,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            -8.7,
+            1.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            -8.7,
+            1.8,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            8.7,
+            1.8,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            8.7,
+            1.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            8.7,
+            1.8,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            10.0,
+            1.8,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            10.0,
+            1.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural slab or grate lateral path",
+          "localOrigin": [
+            10.0,
+            1.8,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.57,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            -4.1,
+            2.4,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            -4.1,
+            5.5,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            -4.1,
+            7.5,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed monumental port lintel",
+          "localOrigin": [
+            -4.1,
+            11.2,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            0.0,
+            2.4,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            0.0,
+            5.5,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            0.0,
+            7.5,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed monumental port lintel",
+          "localOrigin": [
+            0.0,
+            11.2,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            4.1,
+            2.4,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            4.1,
+            5.5,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual monumental gate opening true through passage",
+          "localOrigin": [
+            4.1,
+            7.5,
+            -9.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 5.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual massive fixed monumental port lintel",
+          "localOrigin": [
+            4.1,
+            11.2,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "rim-worn-cast",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

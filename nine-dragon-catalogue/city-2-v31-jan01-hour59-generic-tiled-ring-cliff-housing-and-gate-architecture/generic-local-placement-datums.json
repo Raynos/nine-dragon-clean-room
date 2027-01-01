@@ -1,0 +1,87 @@
+{
+  "scope": "Source-neutral model-local placement datums only; no source placement binding, game collision, or engineering approval.",
+  "up": "Y",
+  "unit": "m",
+  "models": [
+    {
+      "file": "monumental-three-bay-tiled-institutional-ring-arcade-with-two-structural-floor-levels.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -16.5,
+          0.0,
+          -3.2100000000000004
+        ],
+        [
+          16.5,
+          21.939999999999998,
+          3.22
+        ]
+      ]
+    },
+    {
+      "file": "five-stepped-and-angled-under-railway-occupied-shop-house-facade-blocks-with-rear-architectural-returns.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -26.75,
+          0.0,
+          -6.24
+        ],
+        [
+          27.053279078961072,
+          15.75,
+          6.63689578467498
+        ]
+      ]
+    },
+    {
+      "file": "deep-cantilevered-two-storey-timber-bridge-edge-dwelling-with-projecting-rear-facade.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -7.2250000000000005,
+          0.0,
+          -5.6575
+        ],
+        [
+          7.2250000000000005,
+          14.879999999999999,
+          4.415
+        ]
+      ]
+    },
+    {
+      "file": "continuous-multibay-stepped-ceramic-tile-door-hood-arcade-and-deep-timber-bearing-frame.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -16.0,
+          0.0,
+          -3.1500000000000004
+        ],
+        [
+          16.0,
+          5.488531253539079,
+          2.5
+        ]
+      ]
+    },
+    {
+      "file": "monumental-fixed-red-and-bronze-shaft-mouth-gate-with-open-grated-floor-ring.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -14.7,
+          0.0,
+          -8.9
+        ],
+        [
+          14.7,
+          10.555,
+          8.9
+        ]
+      ]
+    }
+  ]
+}
