@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "covered-coffin-timber-fabrication-crane-workhall.glb",
+      "actualGLBSHA256": "d40efe687b2b4e1d1244d22fcf6938f262c16c093de08a7a069e3b3ca67c5dd5",
+      "actualClosedComponentNodes": 597,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.01200000000000001,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "high-incense-spiral-suspension-drying-loft.glb",
+      "actualGLBSHA256": "b61c334fe259adbebbd5906f4789afb913534b0c693b464a54ef294c109fcb0c",
+      "actualClosedComponentNodes": 815,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.012000000000000455,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "giant-static-lantern-game-board-civic-court.glb",
+      "actualGLBSHA256": "08c833c2c6ec12ffcbd623f788331912b9045f2c143f41474c3718488bbf9f73",
+      "actualClosedComponentNodes": 447,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "stationary-junk-sail-tension-and-patching-workcourt.glb",
+      "actualGLBSHA256": "832c23aa6d910d160b859f3783acd5647c0a4ff39e5cc242b3d992364e5d04eb",
+      "actualClosedComponentNodes": 341,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.015000000000000013,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "walk-through-boat-form-paper-lantern-dye-pavilion.glb",
+      "actualGLBSHA256": "83c26c1710352c511ca2873296eb24c297b39f8f1cb9952205b891ddead06393",
+      "actualClosedComponentNodes": 507,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

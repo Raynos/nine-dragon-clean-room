@@ -1,0 +1,419 @@
+{
+  "scope": "Optional source-neutral GLB variants only. Canonical assets unchanged. Actual binary geometry, exact embedded material bytes and scalar PBR, independent matched canonical camera/CPU approximate PBR geometry shadow, 768x594 fixed source-neutral render downsampled to stated widths, silhouette half-coverage, no gameplay.",
+  "predeclaredContract": {
+    "scope": "Source-neutral actual final frozen canonical versus optional LOD1 matched CPU approximate PBR geometric-shadow diagnostic, same canonical projection/envelope and exact embedded material image/parameters, no source/game integration.",
+    "authorizedTargetModelProjectedPanelWidthsPx": [
+      96,
+      192
+    ],
+    "diagnosticOnlyWidthPx": 384,
+    "minTriangleReductionFraction": 0.15,
+    "requiredPerView": {
+      "minSilhouetteIoU": 0.985,
+      "maxForegroundUnionMeanMaxRGB": 5.0,
+      "maxForegroundUnionP95MaxRGB": 25,
+      "maxLocalBoundsDeviationM": 0.08,
+      "allOriginalLocalClearanceRaysZeroHits": true,
+      "allClosedGeometryEdgeParity": true,
+      "allEmbeddedMaterialImageBytesAndScalarParametersExact": true
+    },
+    "note": "Thresholds fixed before variant generation. Both intended widths and both original source-neutral studio views must pass; 384px is diagnostic only/no promotion at that width. Individual failing variant remains HOLD, canonical remains unchanged. No model count."
+  },
+  "models": [
+    {
+      "canonicalFile": "tiered-recessed-capsule-home-rack-and-timber-gallery-facade.glb",
+      "lod1File": "tiered-recessed-capsule-home-rack-and-timber-gallery-facade.lod1.glb",
+      "canonicalSHA256": "bbf8ceec553dc7f9a5fed99bedb5fe0f98489d482e6f2349106b4ef16b93a5d5",
+      "lod1SHA256": "67b7921722ebe394272d71be9bada24c4807055e4cd6beae62112e3b59869477",
+      "canonicalTriangles": 11248,
+      "lod1Triangles": 7440,
+      "reductionFraction": 0.3385490753911806,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.0,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 1500,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 1.201766953199618,
+          "foregroundUnionP95MaxRGB": 6.0,
+          "silhouetteIoUAtHalfCoverage": 1.0,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.5872197578228031,
+          "foregroundUnionP95MaxRGB": 10.0,
+          "silhouetteIoUAtHalfCoverage": 0.9994604963433641,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.7534783577102977,
+          "foregroundUnionP95MaxRGB": 14.0,
+          "silhouetteIoUAtHalfCoverage": 0.9996139282797535,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 1.0811860218849276,
+          "foregroundUnionP95MaxRGB": 5.0,
+          "silhouetteIoUAtHalfCoverage": 0.9996470172961525,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.3420542635658914,
+          "foregroundUnionP95MaxRGB": 8.0,
+          "silhouetteIoUAtHalfCoverage": 0.999031007751938,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.5701129262142308,
+          "foregroundUnionP95MaxRGB": 11.0,
+          "silhouetteIoUAtHalfCoverage": 0.9990571209297227,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0
+    },
+    {
+      "canonicalFile": "double-height-masonry-waterworks-hall-and-supported-pipe-gallery.glb",
+      "lod1File": "double-height-masonry-waterworks-hall-and-supported-pipe-gallery.lod1.glb",
+      "canonicalSHA256": "acaf46077ceb7802e74475e2faee30e37553935cc75e5f94575444053670b0f9",
+      "lod1SHA256": "6f57a6e52e9f166a82b0f55686ca81b39781567aa39bdd125124d7e6af3d1902",
+      "canonicalTriangles": 7792,
+      "lod1Triangles": 6184,
+      "reductionFraction": 0.20636550308008217,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.004160881042480469,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 150,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.7807702666307568,
+          "foregroundUnionP95MaxRGB": 5.0,
+          "silhouetteIoUAtHalfCoverage": 0.9981147320226232,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 0.9629225736095965,
+          "foregroundUnionP95MaxRGB": 8.0,
+          "silhouetteIoUAtHalfCoverage": 0.997546346782988,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.1063811780636426,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9965132024373731,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.7071759259259259,
+          "foregroundUnionP95MaxRGB": 5.0,
+          "silhouetteIoUAtHalfCoverage": 0.9988425925925926,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 0.8135348479014247,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9986522911051213,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 0.9238521836506159,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9987133973457863,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0
+    },
+    {
+      "canonicalFile": "staggered-two-level-repair-workshop-and-slatted-acoustic-gallery.glb",
+      "lod1File": "staggered-two-level-repair-workshop-and-slatted-acoustic-gallery.lod1.glb",
+      "canonicalSHA256": "7d0682dadfa9957d7ba2b18873c3589fe34fc24618a987e587dd145691522549",
+      "lod1SHA256": "4ae70492cb202f3b8953cf130bde05eb91513a2f7b4ab927eb1f02f82f29aadd",
+      "canonicalTriangles": 5076,
+      "lod1Triangles": 2868,
+      "reductionFraction": 0.4349881796690307,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.0,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 300,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 1.0998972778633795,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 1.0,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.2656470890631024,
+          "foregroundUnionP95MaxRGB": 9.0,
+          "silhouetteIoUAtHalfCoverage": 1.0,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.4420077195444831,
+          "foregroundUnionP95MaxRGB": 10.0,
+          "silhouetteIoUAtHalfCoverage": 1.0,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 1.0526033279656468,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 1.0,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.1670482089954215,
+          "foregroundUnionP95MaxRGB": 8.0,
+          "silhouetteIoUAtHalfCoverage": 0.999932669000808,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.2994352176171882,
+          "foregroundUnionP95MaxRGB": 10.0,
+          "silhouetteIoUAtHalfCoverage": 0.9992961169116291,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0
+    },
+    {
+      "canonicalFile": "two-level-timber-panel-fitting-warehouse-and-loading-frontage.glb",
+      "lod1File": "two-level-timber-panel-fitting-warehouse-and-loading-frontage.lod1.glb",
+      "canonicalSHA256": "86d498d94d8123bdbd21fc79e928dc52e4285ac9935d22f28837eb33e461a8c9",
+      "lod1SHA256": "8de4c602439ba0c6a0adea803913c0e820eab8ada5829a00f3d99658cb6803b5",
+      "canonicalTriangles": 9940,
+      "lod1Triangles": 5548,
+      "reductionFraction": 0.44185110663983906,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.004160881042480469,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 300,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 1.2208077260755048,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9997805092186128,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.4456914485930143,
+          "foregroundUnionP95MaxRGB": 10.0,
+          "silhouetteIoUAtHalfCoverage": 0.9998357604292127,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.6207772346178004,
+          "foregroundUnionP95MaxRGB": 11.0,
+          "silhouetteIoUAtHalfCoverage": 0.9998497965425895,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.9898160315374507,
+          "foregroundUnionP95MaxRGB": 6.0,
+          "silhouetteIoUAtHalfCoverage": 1.0,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.127675337504116,
+          "foregroundUnionP95MaxRGB": 8.0,
+          "silhouetteIoUAtHalfCoverage": 0.9995884096147514,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.2624030769860268,
+          "foregroundUnionP95MaxRGB": 8.0,
+          "silhouetteIoUAtHalfCoverage": 0.9994680742241044,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0
+    },
+    {
+      "canonicalFile": "open-stone-rainwater-garden-court-and-split-terrace-gate.glb",
+      "lod1File": "open-stone-rainwater-garden-court-and-split-terrace-gate.lod1.glb",
+      "canonicalSHA256": "c3d228adafbf8a3295f50bd6025a868757b805d159f9e2284d47f19e4048c54f",
+      "lod1SHA256": "7e6a80227ae0d6a2889abac4e827169b6796dd702fae9070f7bef521fed1b393",
+      "canonicalTriangles": 17220,
+      "lod1Triangles": 11172,
+      "reductionFraction": 0.35121951219512193,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.0,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 150,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 2.1131964809384165,
+          "foregroundUnionP95MaxRGB": 10.0,
+          "silhouetteIoUAtHalfCoverage": 0.9956011730205279,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 2.539242169818208,
+          "foregroundUnionP95MaxRGB": 15.0,
+          "silhouetteIoUAtHalfCoverage": 0.9965685916624079,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 2.888866777625009,
+          "foregroundUnionP95MaxRGB": 20.0,
+          "silhouetteIoUAtHalfCoverage": 0.9968702511035531,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 2.4329937304075235,
+          "foregroundUnionP95MaxRGB": 11.0,
+          "silhouetteIoUAtHalfCoverage": 0.9956896551724138,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 2.9873046875,
+          "foregroundUnionP95MaxRGB": 16.0,
+          "silhouetteIoUAtHalfCoverage": 0.9953125,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 3.3997325878205906,
+          "foregroundUnionP95MaxRGB": 22.0,
+          "silhouetteIoUAtHalfCoverage": 0.9958429561200923,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0
+    }
+  ],
+  "passedVariants": 5,
+  "newCanonicalDesignCount": 0,
+  "canonicalTriangles": 51276,
+  "optionalLOD1Triangles": 33212,
+  "optionalLOD1Bytes": 3675088
+}

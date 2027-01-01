@@ -1,0 +1,5 @@
+# Optional source-neutral LOD1 variants
+
+Five lower-detail optional variants of the frozen corresponding canonical architecture designs. These are *not* five new designs. Canonical assets are unchanged; loading and swapping remains an integrator decision. Geometry reductions are limited to minor bevels, small round section tessellation and rounded vessel tessellation. All five maintain original local clearance tests, closed component edge parity, and byte-identical embedded material images and scalar material parameters.
+
+Fixed matched CPU diagnostic framing and independent geometric shadow maps, identical canonical camera, projected front and oblique views. Matched 768 × 594 render downsampled to 96/192/384-pixel frame widths. All five pass the predeclared 96/192px screen contract; 384px is diagnostic only and not a recommended runtime threshold. The proof reports actual binary triangle reductions, local envelopes and silhouette/RGB errors. No gameplay, collision integration, actual platform performance or source map placement claims.
