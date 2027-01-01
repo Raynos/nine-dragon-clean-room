@@ -1,0 +1,22 @@
+{
+  "scope": "Authored source-only optional patch drafts and aggregate CPU outcome. No detailed raw source/camera/placement/owner registers or image payloads, no GPU/no new models.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3868,
+      "sha256": "ed2c50aee5e6e707b24157c9f46816ca0609bf0174e6f376a3d3a7dbb0a5b818"
+    },
+    {
+      "path": "existing-city-optical-material.patch",
+      "bytes": 7218,
+      "sha256": "36522194b79bd92c78ce55319764ac71cd2b95e00cd340fdd58c1ec91d3c364f"
+    },
+    {
+      "path": "existing-harbour-ground-material.patch",
+      "bytes": 6713,
+      "sha256": "9ef729a64c81a6e89defb50843a330a4a5b25b8cf0d16ebae7a42c8d635bcb99"
+    }
+  ],
+  "count": 3,
+  "logicalBytes": 17799
+}

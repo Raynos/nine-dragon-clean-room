@@ -1,0 +1,5 @@
+# Ten closed opaque timber architecture models
+
+Ten genuinely distinct complete six-face GLB model designs for existing original city timber structural envelopes. Inward architectural relief only; stock exterior boundary, caps, original collision, near-base path and cut projections preserved. Ten novel normalized geometries compared against 699 previously verified normalized hashes. 38 existing original whole FAR source owners fit, 212 opaque relief pockets. 14 complete source faces globally held unchanged after first source screen checks. Final three matched current source CPU diagnostic views pass conservative outside-pocket/off-target/guard checks, with modest measured contextual visual improvement (596 significant pixels across separate lenses). Not runtime integration or gameplay.
+
+Model binary geometry and materials unchanged by JSON metadata sanitization. Source owner IDs, precise source/camera provenance, private comparison photos and detailed source fitting registers are not included here. These are standalone optional asset candidates; the matching source engineering data remains separate private deliverable.

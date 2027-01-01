@@ -1,0 +1,54 @@
+--- a/pages/city/look.ts
++++ b/pages/city/look.ts
+@@ -6,7 +6,7 @@
+ //
+ // Cost: one material for everything, so as many draws as the plain look; five reads of the one noise picture (src/look/noise.ts) a dot, and one of the letters.
+ import * as THREE from 'three/webgpu';
+-import { abs, attribute, cameraPosition, clamp, color, float, floor, fract, fwidth, hash, luminance, max, min, mix, normalWorldGeometry, positionWorld, select, sign, smoothstep, step, texture, varying, vec2, vec3 } from 'three/tsl';
++import { abs, attribute, cameraPosition, clamp, color, float, floor, fract, fwidth, hash, luminance, max, min, mix, normalWorldGeometry, output, positionWorld, select, sign, smoothstep, step, texture, varying, vec2, vec3, vec4 } from 'three/tsl';
+ import { commonList } from '../../src/look/common';
+ import { receiveFilm } from '../../src/look/light/reflections';
+ import { bakeNoise } from '../../src/look/noise';
+@@ -14,6 +14,7 @@
+ import { concrete, facade, oldPaving, roofTop, slabs, streetSlabs, tinRoof, officePane, officeRoom } from './facade';
+ import { bayOf, digitAt, lampOf, shopFront } from './fronts';
+ import { ROWS, letters } from './letters';
++import { structuralOfficeGlass, type OfficeStructuralGlass } from './office-structural-glass';
+ 
+ /** without colours in the file: floors, walls, two that only tests have, and bare rock (the order of src/page/cells.ts, TONES, and the ground after them) */
+ const HEX = [0xa9a69c, 0x9f9b92, 0x7fae86, 0xb5705f, 0x8b8f7c];
+@@ -40,7 +41,7 @@
+ /** `normal`: as a material's normalNode has it, in the eye's space. What is left out stays as it was */
+ export type NearLook = (dot: Dot) => { colour: THREE.Node; normal?: THREE.Node; rough?: THREE.Node; metal?: THREE.Node; /** standing water, 0–1 */ film?: THREE.Node; /** light it throws back, added to what shines */ shine?: THREE.Node };
+ /** `lit`: how strongly all that shines does so, 0 to 1 */
+-export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook): THREE.MeshStandardNodeMaterial {
++export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook, officeWard?: OfficeStructuralGlass): THREE.MeshStandardNodeMaterial {
+   // (a hair further back than it is: whatever a district lays on the city's own floor, at the same height, lies on top. They fought for every pixel)
+   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), n = abs(normalWorldGeometry), p = positionWorld, t = attribute<'vec4'>('tone', 'vec4').mul(255);
+   // (the highest bit of the kind's byte is no part of the kind: it says that a corner lies at the high end of its face, src/page/cells.ts. Both are read at the corners: between two of them lies a mix)
+@@ -137,7 +138,24 @@
+   const bed = fract(p.y.mul(1.25).add(mid.r.mul(2.2)).add(grit.r.mul(0.5))) as unknown as F, lip = smoothstep(0.8, 0.95, bed).mul(smoothstep(0.95, 1, bed).oneMinus()), under = smoothstep(0.22, 0, bed), crack = smoothstep(0.035, 0, abs(texture(noise, vec2(along.mul(0.23).add(grit.g.mul(0.06)), p.y.mul(0.11))).g.sub(0.5))) as unknown as F;
+   const hewn = face.mul(lip.mul(0.5).sub(under.mul(0.4)).sub(crack.mul(0.45)).mul(close).add(1)).mul(mix(float(1), fine.a.mul(0.6).add(0.7), by)) as unknown as V, built = mix(hewn.mul(cut.mul(0.6).oneMinus()).mul(gloom.oneMinus()).mul(brow.mul(0.7).add(1)), vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.5).add(0.75)), masonry) as unknown as V;
+   c = select(as.equal(4), mix(mix(built.mul(wept.oneMinus()), mix(inHole, sides, reveal), mouth).mul(pores), mix(bare, (paved.xyz as unknown as V).mul(pores), level), moss), c) as unknown as V;
+-  if (!near) { m.colorNode = c; return m; }
++  if (!near) {
++    // All stock q, c, lighting, material roughness, source pane, desk and emission remain original.
++    m.colorNode=c;
++    if (officeWard) {
++      const own=floor(t.w.add(.5)), glass=officePane(along,p.y,own) as unknown as V;
++      const opt=structuralOfficeGlass(along,p.y,own as unknown as F,glass,is(9).and(flat.not()).and(indoors.equal(0)),officeWard);
++      const g=opt.gate.mul(clamp(officeWard.amount,0,1)).toVar();
++      // A source-native output optical grade, applied only to the exact original unlit pane.
++      // Do not claim physical radiance/reflection equivalence: this operates after original source fog.
++      const stockOut=output.toVar();
++      const ratio=clamp(opt.glass.add(.085).div(glass.add(.085)),vec3(.57),vec3(2.30)) as unknown as V;
++      const graded=vec4(stockOut.rgb.mul(mix(vec3(1),ratio,g.mul(.68))),stockOut.a);
++      const selected=select(g.greaterThan(0),graded,stockOut);
++      const auditID=select(opt.gate.greaterThan(0),vec3(0,32,0),select(opt.target,select(opt.lit,vec3(32,0,0),vec3(32,0,32)),vec3(0,0,32)));
++      m.outputNode=select(officeWard.audit.greaterThan(.5),vec4(auditID,1),selected);
++    }
++    return m;
++  }
+   const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: t.z as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(max(mouth, masonry), wept).oneMinus()), float(0)) as unknown as F, slab: { own: set.one, joint: set.joint, lean: set.lean } as unknown as Dot['slab'], indoors });
+   m.colorNode = made.colour as typeof m.colorNode; if (made.normal) m.normalNode = made.normal as typeof m.normalNode; if (made.rough) m.roughnessNode = made.rough as typeof m.roughnessNode; if (made.metal) m.metalnessNode = made.metal as typeof m.metalnessNode; if (made.shine) m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(made.shine as unknown as V) as unknown as V;
+   if (made.film) receiveFilm(m, made.film);

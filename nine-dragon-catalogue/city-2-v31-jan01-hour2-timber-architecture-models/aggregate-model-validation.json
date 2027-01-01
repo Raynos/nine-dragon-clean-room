@@ -1,0 +1,115 @@
+{
+  "modelCount": 10,
+  "uniqueGeometryCount": 10,
+  "aggregateTriangleCount": 3838,
+  "mappedExistingWholeSourceOwners": 38,
+  "opaqueRecessPockets": 212,
+  "opaqueDesignAreaM2": 596.279061,
+  "originalCutProjectionGuards": 12,
+  "originalCutProjectionOverlaps": 0,
+  "originalNearCutFragmentsPreserved": 11,
+  "globallyHeldFaces": 14,
+  "sourceScreenValidation": {
+    "threeMatchedCurrentSourceCPUViews": 3,
+    "significantPixelsAcrossSeparateViews": 596,
+    "offTargetRGBChanges": 0,
+    "outsidePocketRGBChanges": 0,
+    "protectedCutRGBChanges": 0,
+    "firstHitOutsidePocketChanges": 0,
+    "scope": "Exact original source geometry CPU palette/light proxy; not production integration/native GPU/gameplay. Small measured contextual visual change at tested views."
+  },
+  "novelNormalizedComparedToPrevious": 699,
+  "modelProof": [
+    {
+      "file": "timber-01-terraced-rainhouse.glb",
+      "binaryGeometryTextureSHA256": "10a56b2e7bfc2784e7b694e30aed2eee98825f31784223fbda1c805060b04f4a",
+      "sanitizedGLBSHA256": "4a51630f4ce41d4445b44f294a73c1f92c323fd92892e5221d64dcd40bfb565f",
+      "normalizedGeometrySHA256": "0ad5bae29563f20ac1b13b31808666d1e80384eeaa1920db07172594abc13501",
+      "triangles": 962,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-02-arched-tower-casements.glb",
+      "binaryGeometryTextureSHA256": "03b905366dc4c00a157e3214909d8a8fae41c7d68e9119095c3ccc02e5b6ec31",
+      "sanitizedGLBSHA256": "389fe1c01bdfc1c3dc53a2cd0a1e7623401b54dfa920fac228563330e142673a",
+      "normalizedGeometrySHA256": "c773486e232a4e9c1890b9e7746e5041bc17ea4b2cb966bfdd333cdd8014ea52",
+      "triangles": 1232,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-03-service-gallery-chevron.glb",
+      "binaryGeometryTextureSHA256": "7b135eedae3e0c6e90e81c4b93e35fc6cca6ac83bde5f57d648d321db4815516",
+      "sanitizedGLBSHA256": "13c83a77794015ee0eb002efa74cc63db3d57df3b82b285ec370180b42d7b18e",
+      "normalizedGeometrySHA256": "afee7bb1c6ef4060912fd31583b289469a4692cf331e41faa6f9241a1ad51460",
+      "triangles": 176,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-04-single-lintel-panel.glb",
+      "binaryGeometryTextureSHA256": "fd31b0082ae682bb6861f7d3598b05accb024cff7901200c0a9aa9ae4203f260",
+      "sanitizedGLBSHA256": "5de4918219362c7469d90cd3376e47160ebdaedff0717d714ffed8dfc0ce6e4a",
+      "normalizedGeometrySHA256": "526246d1fb91b3bdd43a8e1fb118b283002ddcb4f356095242801e936eef66c2",
+      "triangles": 212,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-05-twin-jamb-panels.glb",
+      "binaryGeometryTextureSHA256": "d173fabf77288993827543629c44eaafd3628a817f933a6e52cbc17492d9a4f6",
+      "sanitizedGLBSHA256": "8fc22daaffe33fc7d506de18e7bd7f273ad383c48a56cf6a50cca133d51f5965",
+      "normalizedGeometrySHA256": "c409225bdac02772b433203641799dce67efbd517f9918beddafd37564c1d694",
+      "triangles": 118,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-06-diamond-cladding.glb",
+      "binaryGeometryTextureSHA256": "c0687278d7ee29372792597724fb3010f360ac1a760334dc08da1769c7345e52",
+      "sanitizedGLBSHA256": "b83f95ac4fa11b96191d1b2350405af7161d673b04cc67ee9655a038f8add954",
+      "normalizedGeometrySHA256": "ecd6647d39b2015a2624804a7479eb7c330a709d96f2adb7f37341e5b970ee51",
+      "triangles": 276,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-07-deep-reed-screen.glb",
+      "binaryGeometryTextureSHA256": "ed64405eeb5bfda44fbcc7cdef66875034078bc712cd7cbf3dd47170f85cea37",
+      "sanitizedGLBSHA256": "dd05cb3dfe9c2fa6dc7d4bf9f9b2b12ad0c3414493fc6bdfd24168f65c6fff18",
+      "normalizedGeometrySHA256": "ef70110e317c256016d2c66ba73e7688ab2dde6051e08c7e4c5490df4fb559ca",
+      "triangles": 170,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-08-four-square-coffers.glb",
+      "binaryGeometryTextureSHA256": "b6585f866139f7864665c2b586523fee8d39955356e9e4dc9f4694a43d9da7c5",
+      "sanitizedGLBSHA256": "83ab3eee36e3dc2435d6fe5ec4ffe99a9306944835ff24e4e0024ccd575521f3",
+      "normalizedGeometrySHA256": "5f3b4c3a3ce248bc4f72f08037a5914af14b68af95aa40c16470c411dcaae1a3",
+      "triangles": 412,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-09-diagonal-cross-brace.glb",
+      "binaryGeometryTextureSHA256": "c8e924b383a09294bcd506ffc92f1fb868bb97559602e3887302c3089093b94d",
+      "sanitizedGLBSHA256": "3b393c5ac43d342ef50e50d80786477a7749259fdbaa2aeec97b2931f77aade4",
+      "normalizedGeometrySHA256": "0f50828c20b0b93fb22d0ff779cd22a4b964bfb03924a2670c27f88a1092cba0",
+      "triangles": 92,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    },
+    {
+      "file": "timber-10-staggered-cassette.glb",
+      "binaryGeometryTextureSHA256": "cb1ff76b1185d5ac8e5ec86a5a1e439828067675d9238e0e244d811f0e7c9512",
+      "sanitizedGLBSHA256": "137dfb81376fd5348cd48fd7dcd2c33aa60a75fe822b9911873d00542de544dc",
+      "normalizedGeometrySHA256": "af2b8f8cc33d3f4efba4446871f81c523fada0a5aa5c1324498362710d292b35",
+      "triangles": 188,
+      "closedManifold": true,
+      "geometryTextureBytesUnchanged": true
+    }
+  ],
+  "sourceOwnerAndCameraMetadataRemoved": true
+}
