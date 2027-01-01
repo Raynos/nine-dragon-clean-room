@@ -1,0 +1,9 @@
+variant,view,shutter_game_s,closeup_ms,first_still_ms,camera_x_m,exposure,lift_to_gift_ms,errors
+previous,desktop,4.267,791,518,-16.116,0.6571,8796,0
+previous,portrait,4.3,556,460,-16.163,0.6589,9413,0
+compile,desktop,4.283,1010,525,-16.117,0.6652,8859,0
+compile,portrait,4.267,498,447,-16.164,0.6624,9302,0
+zero_area,desktop,4.333,115,537,-12.6,0.6632,8952,0
+zero_area,portrait,4.267,121,432,-12.595,0.6584,9340,0
+415cd18c,desktop,4.317,126,509,-12.598,0.6564,8806,0
+415cd18c,portrait,4.267,74,434,-12.596,0.6529,9523,0

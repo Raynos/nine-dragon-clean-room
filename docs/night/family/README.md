@@ -1,6 +1,6 @@
 # The family print
 
-[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/) · [Watch the 57-second film](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-family-print.mp4) · [See the earlier fireworks](../swallows/README.md)
+[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/) · [Watch the 57-second film](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-family-print.mp4) · [Compare the shutter and handoff](response.md) · [See the earlier fireworks](../swallows/README.md)
 
 > “They keep asking whose flew higher. I’ll let them argue.”
 
