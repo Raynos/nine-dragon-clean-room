@@ -1,0 +1,5 @@
+# Three same-family grounding revisions
+
+Optional revisions of three existing independently authored static art families. Zero newly introduced distinct designs. The spiral-access stair house, outdoor festival stage, and overhead rehearsal loft are revised to share physically grounded common local datums; the stair house includes continuous exterior stair fascia. Only the three revised GLB binaries are included. The unchanged elevated bamboo street and market undercroft remain exactly in the prior canonical bank and are intentionally omitted.
+
+The full independent generator can reproduce all five original canonical families and generates its own full manifest.json. The included full-bank QA files describe five-family checks; they can be reproduced by running the generator (or restoring the prior two unchanged binaries and copying canonical-full-bank-manifest.json to manifest.json) and then the three verification scripts. 239 prior local role checks, 62 common-ground rays, and 52 actual exterior stair-fascia rays passed for the full five-family bank. No project source fit, installed integration, collision, structural engineering or gameplay claim.

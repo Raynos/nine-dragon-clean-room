@@ -1,0 +1,3886 @@
+{
+  "scope": "Actual exported generic GLB local structural visual opening/deck/headroom/material checks. No source collision, gameplay, placement, engineering or simulation claim.",
+  "models": [
+    {
+      "file": "open-bamboo-canopy-trestle-street.glb",
+      "sha256": "461a8342aa914dd9406da516ef09b8f899e04b9ea6e546492513da4642d28349",
+      "actualBinaryTriangles": 41100,
+      "status": "PASS",
+      "tests": {
+        "genuineUsablePlankDeck": [
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -13.3,
+                7.650000095367432,
+                -2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -13.3,
+                7.650000095367432,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -13.3,
+                7.650000095367432,
+                2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -7.1,
+                7.650000095367432,
+                -2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -7.1,
+                7.650000095367432,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -7.1,
+                7.650000095367432,
+                2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -1.1,
+                7.650000095367432,
+                -2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -1.1,
+                7.650000095367432,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                -1.1,
+                7.650000095367432,
+                2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                4.4,
+                7.650000095367432,
+                -2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                4.4,
+                7.650000095367432,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                4.4,
+                7.650000095367432,
+                2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                10.6,
+                7.650000095367432,
+                -2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                10.6,
+                7.650000095367432,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                10.6,
+                7.650000095367432,
+                2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                14.5,
+                7.650000095367432,
+                -2.15
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                14.5,
+                7.650000095367432,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.65,
+            "actualTop": {
+              "material": "trestle_wood",
+              "distance": 0.34999990463256836,
+              "worldHit": [
+                14.5,
+                7.650000095367432,
+                2.15
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "fullLengthOpenUnderCanopyPassage": [
+          {
+            "expectedOpenSegment": [
+              -16.2,
+              8.8,
+              -1.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -16.2,
+              8.8,
+              0
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -16.2,
+              8.8,
+              1.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          }
+        ],
+        "openBelowElevatedStreet": [
+          {
+            "expectedOpenSegment": [
+              -16.2,
+              1.3,
+              0
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -16.2,
+              3.9,
+              0
+            ],
+            "actualObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualDrapedRoofCover": [
+          {
+            "expectedOverheadCoverAt": [
+              -12.12,
+              9.0,
+              -1.22
+            ],
+            "actualFirstHit": {
+              "material": "canopy_madder_red",
+              "distance": 2.52735951402122,
+              "worldHit": [
+                -12.12,
+                11.52735951402122,
+                -1.22
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -12.12,
+              9.0,
+              1.33
+            ],
+            "actualFirstHit": {
+              "material": "canopy_madder_red",
+              "distance": 2.5030961179623783,
+              "worldHit": [
+                -12.12,
+                11.503096117962379,
+                1.33
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -6.13,
+              9.0,
+              -1.22
+            ],
+            "actualFirstHit": {
+              "material": "canopy_linen_gold",
+              "distance": 2.528409813774911,
+              "worldHit": [
+                -6.13,
+                11.52840981377491,
+                -1.22
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -6.13,
+              9.0,
+              1.33
+            ],
+            "actualFirstHit": {
+              "material": "canopy_linen_gold",
+              "distance": 2.5041464177160693,
+              "worldHit": [
+                -6.13,
+                11.504146417716068,
+                1.33
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              6.14,
+              9.0,
+              -1.22
+            ],
+            "actualFirstHit": {
+              "material": "canopy_petrol_green",
+              "distance": 2.5322304680273575,
+              "worldHit": [
+                6.14,
+                11.532230468027358,
+                -1.22
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              6.14,
+              9.0,
+              1.33
+            ],
+            "actualFirstHit": {
+              "material": "canopy_petrol_green",
+              "distance": 2.503765875092489,
+              "worldHit": [
+                6.14,
+                11.503765875092489,
+                1.33
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              12.13,
+              9.0,
+              -1.22
+            ],
+            "actualFirstHit": {
+              "material": "canopy_cream",
+              "distance": 2.5311801682736665,
+              "worldHit": [
+                12.13,
+                11.531180168273666,
+                -1.22
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              12.13,
+              9.0,
+              1.33
+            ],
+            "actualFirstHit": {
+              "material": "canopy_cream",
+              "distance": 2.502715575338798,
+              "worldHit": [
+                12.13,
+                11.502715575338797,
+                1.33
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "intentionalOpenCanopyBay": [
+          {
+            "expectedOpenSegment": [
+              0.36,
+              9.2,
+              -1.37
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              0.36,
+              9.2,
+              1.38
+            ],
+            "actualObstruction": null,
+            "pass": true
+          }
+        ],
+        "bambooStructureTriangles": 25872,
+        "actualEmbeddedTextureImageEdgesExactlyRepeat": 33
+      },
+      "genericControlCount": 33,
+      "genericControlsPassed": 33,
+      "materialTopologyGuardPassed": true
+    },
+    {
+      "file": "heavy-colored-market-undercroft-portal-bank.glb",
+      "sha256": "a0ef18f43a76f483610d7d5efdaa24f7e269cf88a8295c0f939ab03afb90f0cf",
+      "actualBinaryTriangles": 5748,
+      "status": "PASS",
+      "tests": {
+        "actualClearPermanentFullDepthMasonryPortals": [
+          {
+            "expectedOpenSegment": [
+              -11.25,
+              0.8,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -11.25,
+              2.65,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -11.25,
+              4.5,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -3.75,
+              0.8,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -3.75,
+              2.65,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -3.75,
+              4.5,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              3.75,
+              0.8,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              3.75,
+              2.65,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              3.75,
+              4.5,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              11.25,
+              0.8,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              11.25,
+              2.65,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              11.25,
+              4.5,
+              -6.8
+            ],
+            "actualObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualUndercroftPassageFloor": [
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                -11.25,
+                0.0799999982118606,
+                -2.7
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                -11.25,
+                0.0799999982118606,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                -11.25,
+                0.0799999982118606,
+                2.7
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                -3.75,
+                0.0799999982118606,
+                -2.7
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                -3.75,
+                0.0799999982118606,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                -3.75,
+                0.0799999982118606,
+                2.7
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                3.75,
+                0.0799999982118606,
+                -2.7
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                3.75,
+                0.0799999982118606,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                3.75,
+                0.0799999982118606,
+                2.7
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                11.25,
+                0.0799999982118606,
+                -2.7
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                11.25,
+                0.0799999982118606,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.08,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000017881394,
+              "worldHit": [
+                11.25,
+                0.0799999982118606,
+                2.7
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "solidColumnAndUpperWallControls": [
+          {
+            "material": "market_ceramic_red",
+            "distance": 1.9100001335144041,
+            "worldHit": [
+              -15.0,
+              1.9,
+              -4.889999866485596
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              -15.0,
+              3.1,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              -15.0,
+              5.0,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              -15.0,
+              8.55,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              -15.0,
+              10.15,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_ceramic_jade",
+            "distance": 1.9100001335144043,
+            "worldHit": [
+              -7.5,
+              1.9,
+              -4.889999866485596
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              -7.5,
+              3.1,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              -7.5,
+              5.0,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              -7.5,
+              8.55,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              -7.5,
+              10.15,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_ceramic_red",
+            "distance": 1.9100001335144041,
+            "worldHit": [
+              0.0,
+              1.9,
+              -4.889999866485596
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              0.0,
+              3.1,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              0.0,
+              5.0,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              0.0,
+              8.55,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              0.0,
+              10.15,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_ceramic_jade",
+            "distance": 1.9100001335144043,
+            "worldHit": [
+              7.5,
+              1.9,
+              -4.889999866485596
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              7.5,
+              3.1,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              7.5,
+              5.0,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              7.5,
+              8.55,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              7.5,
+              10.15,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_ceramic_red",
+            "distance": 1.9100001335144041,
+            "worldHit": [
+              15.0,
+              1.9,
+              -4.889999866485596
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              15.0,
+              3.1,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              15.0,
+              5.0,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              15.0,
+              8.55,
+              -4.769999980926514
+            ]
+          },
+          {
+            "material": "market_mineral_sienna",
+            "distance": 2.030000019073486,
+            "worldHit": [
+              15.0,
+              10.15,
+              -4.769999980926514
+            ]
+          }
+        ],
+        "actualSolidHeaderAcrossPortals": [
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              -11.25,
+              8.7,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              -3.75,
+              8.7,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              3.75,
+              8.7,
+              -4.599999904632568
+            ]
+          },
+          {
+            "material": "market_mineral_pale",
+            "distance": 2.2000000953674315,
+            "worldHit": [
+              11.25,
+              8.7,
+              -4.599999904632568
+            ]
+          }
+        ],
+        "actualAttachedMarketShade": [
+          {
+            "expectedOverheadCoverAt": [
+              -11.25,
+              4.7,
+              -5.45
+            ],
+            "actualFirstHit": {
+              "material": "canopy_madder_red",
+              "distance": 1.0999999747556017,
+              "worldHit": [
+                -11.25,
+                5.799999974755602,
+                -5.45
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -3.75,
+              4.7,
+              -5.45
+            ],
+            "actualFirstHit": {
+              "material": "canopy_linen_gold",
+              "distance": 1.0999999747556017,
+              "worldHit": [
+                -3.75,
+                5.799999974755602,
+                -5.45
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              3.75,
+              4.7,
+              -5.45
+            ],
+            "actualFirstHit": {
+              "material": "canopy_petrol_green",
+              "distance": 1.0999999747556017,
+              "worldHit": [
+                3.75,
+                5.799999974755602,
+                -5.45
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              11.25,
+              4.7,
+              -5.45
+            ],
+            "actualFirstHit": {
+              "material": "canopy_indigo",
+              "distance": 1.0999999747556017,
+              "worldHit": [
+                11.25,
+                5.799999974755602,
+                -5.45
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "mineralMasonryTriangles": 1296,
+        "actualEmbeddedTextureImageEdgesExactlyRepeat": 42
+      },
+      "genericControlCount": 28,
+      "genericControlsPassed": 28,
+      "materialTopologyGuardPassed": true
+    },
+    {
+      "file": "enclosed-stair-house-upper-aperture-and-grille.glb",
+      "sha256": "9b9bc0cb6a315a5c4bdf0457e62ace4ac50530c0b9f4f5c2a944080e58a7ad2b",
+      "actualBinaryTriangles": 11616,
+      "status": "PASS",
+      "tests": {
+        "actualLowerStairAllTreadsAndFreeHeadroom": [
+          {
+            "treadIndex": 0,
+            "expectedLocalTopM": [
+              -6.247,
+              0.22625,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000000715255744,
+              "worldHit": [
+                -6.247,
+                0.22624999284744257,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 1,
+            "expectedLocalTopM": [
+              -5.61575,
+              0.4125,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200000059604644,
+              "worldHit": [
+                -5.61575,
+                0.4124999940395355,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 2,
+            "expectedLocalTopM": [
+              -4.9845,
+              0.59875,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000000476837154,
+              "worldHit": [
+                -4.9845,
+                0.5987499952316284,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 3,
+            "expectedLocalTopM": [
+              -4.35325,
+              0.785,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999737739563,
+              "worldHit": [
+                -4.35325,
+                0.7850000262260437,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 4,
+            "expectedLocalTopM": [
+              -3.7219999999999995,
+              0.9712500000000001,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000000238418574,
+              "worldHit": [
+                -3.7219999999999995,
+                0.9712499976158142,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 5,
+            "expectedLocalTopM": [
+              -3.09075,
+              1.1575,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.31999997138977054,
+              "worldHit": [
+                -3.09075,
+                1.1575000286102295,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 6,
+            "expectedLocalTopM": [
+              -2.4594999999999994,
+              1.34375,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000000000000006,
+              "worldHit": [
+                -2.4594999999999994,
+                1.34375,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 7,
+            "expectedLocalTopM": [
+              -1.8282499999999997,
+              1.53,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200000286102295,
+              "worldHit": [
+                -1.8282499999999997,
+                1.5299999713897705,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 8,
+            "expectedLocalTopM": [
+              -1.197,
+              1.71625,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200000572204589,
+              "worldHit": [
+                -1.197,
+                1.716249942779541,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 9,
+            "expectedLocalTopM": [
+              -0.5657499999999995,
+              1.9025,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.31999996662139907,
+              "worldHit": [
+                -0.5657499999999995,
+                1.902500033378601,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 10,
+            "expectedLocalTopM": [
+              0.06550000000000011,
+              2.08875,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200001144409179,
+              "worldHit": [
+                0.06550000000000011,
+                2.088749885559082,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 11,
+            "expectedLocalTopM": [
+              0.6967499999999998,
+              2.275,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.31999990463256817,
+              "worldHit": [
+                0.6967499999999998,
+                2.2750000953674316,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 12,
+            "expectedLocalTopM": [
+              1.3280000000000003,
+              2.46125,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.31999993324279785,
+              "worldHit": [
+                1.3280000000000003,
+                2.461250066757202,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 13,
+            "expectedLocalTopM": [
+              1.95925,
+              2.6475,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999618530271,
+              "worldHit": [
+                1.95925,
+                2.6475000381469727,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 14,
+            "expectedLocalTopM": [
+              2.5904999999999996,
+              2.83375,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999904632569,
+              "worldHit": [
+                2.5904999999999996,
+                2.833750009536743,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 15,
+            "expectedLocalTopM": [
+              3.2217499999999992,
+              3.02,
+              -1.73
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000001907348613,
+              "worldHit": [
+                3.2217499999999992,
+                3.0199999809265137,
+                -1.73
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualReturnStairAllTreadsAndFreeHeadroom": [
+          {
+            "treadIndex": 0,
+            "expectedLocalTopM": [
+              3.247,
+              3.20625,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200000476837155,
+              "worldHit": [
+                3.247,
+                3.206249952316284,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 1,
+            "expectedLocalTopM": [
+              2.61575,
+              3.3925,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200000762939452,
+              "worldHit": [
+                2.61575,
+                3.3924999237060547,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 2,
+            "expectedLocalTopM": [
+              1.9845,
+              3.57875,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200001049041745,
+              "worldHit": [
+                1.9845,
+                3.578749895095825,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 3,
+            "expectedLocalTopM": [
+              1.35325,
+              3.765,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199998950958251,
+              "worldHit": [
+                1.35325,
+                3.765000104904175,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 4,
+            "expectedLocalTopM": [
+              0.7219999999999995,
+              3.95125,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999237060549,
+              "worldHit": [
+                0.7219999999999995,
+                3.9512500762939453,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 5,
+            "expectedLocalTopM": [
+              0.09074999999999989,
+              4.1375,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000019073486374,
+              "worldHit": [
+                0.09074999999999989,
+                4.137499809265137,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 6,
+            "expectedLocalTopM": [
+              -0.5405000000000006,
+              4.32375,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.31999998092651444,
+              "worldHit": [
+                -0.5405000000000006,
+                4.323750019073486,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 7,
+            "expectedLocalTopM": [
+              -1.1717500000000003,
+              4.51,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199997711181641,
+              "worldHit": [
+                -1.1717500000000003,
+                4.510000228881836,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 8,
+            "expectedLocalTopM": [
+              -1.803,
+              4.69625,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.320000038146973,
+              "worldHit": [
+                -1.803,
+                4.696249961853027,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 9,
+            "expectedLocalTopM": [
+              -2.4342500000000005,
+              4.8825,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199998283386236,
+              "worldHit": [
+                -2.4342500000000005,
+                4.882500171661377,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 10,
+            "expectedLocalTopM": [
+              -3.0655,
+              5.06875,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000009536743157,
+              "worldHit": [
+                -3.0655,
+                5.068749904632568,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 11,
+            "expectedLocalTopM": [
+              -3.6967499999999998,
+              5.255,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199998855590822,
+              "worldHit": [
+                -3.6967499999999998,
+                5.255000114440918,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 12,
+            "expectedLocalTopM": [
+              -4.328,
+              5.44125,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000015258789105,
+              "worldHit": [
+                -4.328,
+                5.441249847412109,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 13,
+            "expectedLocalTopM": [
+              -4.95925,
+              5.6274999999999995,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999427795408,
+              "worldHit": [
+                -4.95925,
+                5.627500057220459,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 14,
+            "expectedLocalTopM": [
+              -5.5905,
+              5.813750000000001,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200002098083505,
+              "worldHit": [
+                -5.5905,
+                5.81374979019165,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 15,
+            "expectedLocalTopM": [
+              -6.221749999999999,
+              6.0,
+              1.74
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200000000000003,
+              "worldHit": [
+                -6.221749999999999,
+                6.0,
+                1.74
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualIntermediateLanding": [
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                4.2,
+                3.0199999809265137,
+                -1.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                4.2,
+                3.0199999809265137,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                4.2,
+                3.0199999809265137,
+                1.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                5.7,
+                3.0199999809265137,
+                -1.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                5.7,
+                3.0199999809265137,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                5.7,
+                3.0199999809265137,
+                1.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                7.0,
+                3.0199999809265137,
+                -1.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                7.0,
+                3.0199999809265137,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.02,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3500000190734865,
+              "worldHit": [
+                7.0,
+                3.0199999809265137,
+                1.5
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualUpperSlabSurround": [
+          {
+            "expectedGenericDeckY": 6.0,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3499999999999996,
+              "worldHit": [
+                -7.4,
+                6.0,
+                -4.1
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 6.0,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3499999999999996,
+              "worldHit": [
+                -7.4,
+                6.0,
+                4.1
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 6.0,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3499999999999996,
+              "worldHit": [
+                0.0,
+                6.0,
+                -4.1
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 6.0,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3499999999999996,
+              "worldHit": [
+                0.0,
+                6.0,
+                4.1
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 6.0,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3499999999999997,
+              "worldHit": [
+                8.0,
+                6.0,
+                -4.1
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 6.0,
+            "actualTop": {
+              "material": "market_floor_ochre",
+              "distance": 0.3499999999999997,
+              "worldHit": [
+                8.0,
+                6.0,
+                4.1
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualOpenUpperSlabAperture": [
+          {
+            "expectedOpenSegment": [
+              -4.95,
+              5.45,
+              -1.73
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -4.95,
+              5.45,
+              -0.05
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -0.8,
+              5.45,
+              -1.73
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -0.8,
+              5.45,
+              -0.05
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              5.55,
+              5.45,
+              -1.73
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              5.55,
+              5.45,
+              -0.05
+            ],
+            "actualObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualSparseGrilleClearGapProbes": [
+          {
+            "expectedOpenSegment": [
+              -6.02,
+              6.7,
+              -3.25
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -5.66,
+              6.7,
+              -3.25
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -2.08,
+              6.7,
+              -3.25
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              3.0,
+              6.7,
+              -3.25
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              6.51,
+              6.7,
+              -3.25
+            ],
+            "actualObstruction": null,
+            "pass": true
+          }
+        ],
+        "guardRailAndGrilleTriangles": 10488,
+        "actualEmbeddedTextureImageEdgesExactlyRepeat": 36
+      },
+      "genericControlCount": 58,
+      "genericControlsPassed": 58,
+      "materialTopologyGuardPassed": true
+    },
+    {
+      "file": "outdoor-festival-proscenium-scenic-mask-rig.glb",
+      "sha256": "e30b1fda0047fe827528a4938979e2bfa371646fbfdd1fa0127881f79dc10950",
+      "actualBinaryTriangles": 27296,
+      "status": "PASS",
+      "tests": {
+        "actualUnobstructedPerformanceFloor": [
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                -9.8,
+                1.2999999523162842,
+                -3.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                -9.8,
+                1.2999999523162842,
+                -0.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                -9.8,
+                1.2999999523162842,
+                2.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                -4.1,
+                1.2999999523162842,
+                -3.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                -4.1,
+                1.2999999523162842,
+                -0.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                -4.1,
+                1.2999999523162842,
+                2.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.36500003337860093,
+              "worldHit": [
+                0.0,
+                1.284999966621399,
+                -3.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.36500003337860093,
+              "worldHit": [
+                0.0,
+                1.284999966621399,
+                -0.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.36500003337860093,
+              "worldHit": [
+                0.0,
+                1.284999966621399,
+                2.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                4.1,
+                1.2999999523162842,
+                -3.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                4.1,
+                1.2999999523162842,
+                -0.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                4.1,
+                1.2999999523162842,
+                2.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                9.8,
+                1.2999999523162842,
+                -3.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                9.8,
+                1.2999999523162842,
+                -0.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.3,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.35000004768371573,
+              "worldHit": [
+                9.8,
+                1.2999999523162842,
+                2.0
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "clearStageAcrossFront": [
+          {
+            "expectedOpenSegment": [
+              -9.8,
+              2.8,
+              -5.5
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -5.1,
+              2.8,
+              -5.5
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              0,
+              2.8,
+              -5.5
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              5.1,
+              2.8,
+              -5.5
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              9.8,
+              2.8,
+              -5.5
+            ],
+            "actualObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualColorfulClothRoofCoverage": [
+          {
+            "expectedOverheadCoverAt": [
+              -11.3,
+              10.8,
+              -1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_cinnabar",
+              "distance": 1.9797400208217601,
+              "worldHit": [
+                -11.3,
+                12.77974002082176,
+                -1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -11.3,
+              10.8,
+              1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_cinnabar",
+              "distance": 1.9888377781852293,
+              "worldHit": [
+                -11.3,
+                12.78883777818523,
+                1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -5.9,
+              10.8,
+              -1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_golden",
+              "distance": 2.2021922757996504,
+              "worldHit": [
+                -5.9,
+                13.00219227579965,
+                -1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -5.9,
+              10.8,
+              1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_golden",
+              "distance": 2.210798610982439,
+              "worldHit": [
+                -5.9,
+                13.01079861098244,
+                1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -2.1,
+              10.8,
+              -1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_azurite",
+              "distance": 2.0020780992369263,
+              "worldHit": [
+                -2.1,
+                12.802078099236926,
+                -1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              -2.1,
+              10.8,
+              1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_azurite",
+              "distance": 2.006711657148627,
+              "worldHit": [
+                -2.1,
+                12.806711657148629,
+                1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              2.0,
+              10.8,
+              -1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_cinnabar",
+              "distance": 2.0288801548298423,
+              "worldHit": [
+                2.0,
+                12.828880154829843,
+                -1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              2.0,
+              10.8,
+              1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_cinnabar",
+              "distance": 2.038721841591723,
+              "worldHit": [
+                2.0,
+                12.838721841591724,
+                1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              6.5,
+              10.8,
+              -1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_golden",
+              "distance": 2.028880148376828,
+              "worldHit": [
+                6.5,
+                12.828880148376829,
+                -1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              6.5,
+              10.8,
+              1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_golden",
+              "distance": 2.038721833678226,
+              "worldHit": [
+                6.5,
+                12.838721833678227,
+                1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              11.4,
+              10.8,
+              -1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_jade",
+              "distance": 2.0020781639595935,
+              "worldHit": [
+                11.4,
+                12.802078163959594,
+                -1.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedOverheadCoverAt": [
+              11.4,
+              10.8,
+              1.8
+            ],
+            "actualFirstHit": {
+              "material": "festival_jade",
+              "distance": 2.006711721871294,
+              "worldHit": [
+                11.4,
+                12.806711721871295,
+                1.8
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualFourGiantModeledScenicMasks": [
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_golden",
+              "distance": 2.8058797566897256,
+              "worldHit": [
+                -9.1,
+                7.12,
+                2.6558797566897256
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_azurite",
+              "distance": 3.23445347866908,
+              "worldHit": [
+                -9.9,
+                7.32,
+                3.0844534786690803
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_azurite",
+              "distance": 3.2248971813351877,
+              "worldHit": [
+                -8.34,
+                7.37,
+                3.0748971813351877
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_azurite",
+              "distance": 3.226556498343851,
+              "worldHit": [
+                -9.1,
+                6.08,
+                3.076556498343851
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_azurite",
+              "distance": 3.2002814665959343,
+              "worldHit": [
+                -9.1,
+                8.120000000000001,
+                3.0502814665959344
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_wine",
+              "distance": 2.8059453638527914,
+              "worldHit": [
+                -3.05,
+                7.04,
+                2.6559453638527915
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_cinnabar",
+              "distance": 3.202794229496918,
+              "worldHit": [
+                -3.8499999999999996,
+                7.24,
+                3.052794229496918
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_cinnabar",
+              "distance": 3.1941167563325394,
+              "worldHit": [
+                -2.29,
+                7.29,
+                3.0441167563325395
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_cinnabar",
+              "distance": 3.201357871683781,
+              "worldHit": [
+                -3.05,
+                6.0,
+                3.051357871683781
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_cinnabar",
+              "distance": 3.176736093321577,
+              "worldHit": [
+                -3.05,
+                8.04,
+                3.0267360933215772
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_cinnabar",
+              "distance": 2.8053730930634875,
+              "worldHit": [
+                3.1,
+                7.05,
+                2.6553730930634876
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_paper",
+              "distance": 3.2625949484854577,
+              "worldHit": [
+                2.3,
+                7.25,
+                3.112594948485458
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_jade",
+              "distance": 3.0199998855590815,
+              "worldHit": [
+                3.8600000000000003,
+                7.3,
+                2.8699998855590816
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_paper",
+              "distance": 3.2035768977206946,
+              "worldHit": [
+                3.1,
+                6.01,
+                3.0535768977206947
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_paper",
+              "distance": 3.178800460434181,
+              "worldHit": [
+                3.1,
+                8.05,
+                3.028800460434181
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_azurite",
+              "distance": 2.8053495163560314,
+              "worldHit": [
+                9.02,
+                7.13,
+                2.6553495163560314
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_jade",
+              "distance": 3.231267498345497,
+              "worldHit": [
+                8.219999999999999,
+                7.33,
+                3.0812674983454973
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_jade",
+              "distance": 3.221616359293365,
+              "worldHit": [
+                9.78,
+                7.38,
+                3.071616359293365
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_jade",
+              "distance": 3.229961717218241,
+              "worldHit": [
+                9.02,
+                6.09,
+                3.079961717218241
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualLargeScenicMaskFaceHit": {
+              "material": "festival_jade",
+              "distance": 3.2034806969546787,
+              "worldHit": [
+                9.02,
+                8.129999999999999,
+                3.053480696954679
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualFestivalPigmentGeometryTriangles": 16292,
+        "actualEmbeddedTextureImageEdgesExactlyRepeat": 45
+      },
+      "genericControlCount": 52,
+      "genericControlsPassed": 52,
+      "materialTopologyGuardPassed": true
+    },
+    {
+      "file": "overstreet-roof-rehearsal-loft-and-structural-gate.glb",
+      "sha256": "fb650f5567b22462d18d319304995b4e0b179d3b637d393702642d94ae79cd98",
+      "actualBinaryTriangles": 29644,
+      "status": "PASS",
+      "tests": {
+        "actualOpenStreetUnderRoofHeightLoft": [
+          {
+            "expectedOpenSegment": [
+              -13.5,
+              1.4,
+              -2.3
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -13.5,
+              1.4,
+              0
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -13.5,
+              3.0,
+              -2.3
+            ],
+            "actualObstruction": null,
+            "pass": true
+          },
+          {
+            "expectedOpenSegment": [
+              -13.5,
+              3.0,
+              0
+            ],
+            "actualObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualMainRehearsalDeck": [
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                -10.0,
+                7.550000190734863,
+                -3.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                -10.0,
+                7.550000190734863,
+                -0.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                -5.0,
+                7.550000190734863,
+                -3.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                -5.0,
+                7.550000190734863,
+                -0.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                0.0,
+                7.550000190734863,
+                -3.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                0.0,
+                7.550000190734863,
+                -0.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                8.4,
+                7.550000190734863,
+                -3.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                8.4,
+                7.550000190734863,
+                -0.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                11.95,
+                7.550000190734863,
+                -3.6
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 7.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                11.95,
+                7.550000190734863,
+                -0.5
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualIndependentRearUpperStairTreadsHeadroom": [
+          {
+            "treadIndex": 0,
+            "expectedLocalTopM": [
+              1.2993999999999999,
+              4.7375,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                1.2993999999999999,
+                4.737500190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 1,
+            "expectedLocalTopM": [
+              1.9231500000000001,
+              4.925,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                1.9231500000000001,
+                4.925000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 2,
+            "expectedLocalTopM": [
+              2.5469,
+              5.1125,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                2.5469,
+                5.112500190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 3,
+            "expectedLocalTopM": [
+              3.17065,
+              5.3,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                3.17065,
+                5.300000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 4,
+            "expectedLocalTopM": [
+              3.7944000000000004,
+              5.4875,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                3.7944000000000004,
+                5.487500190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 5,
+            "expectedLocalTopM": [
+              4.418150000000001,
+              5.675,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999980926513677,
+              "worldHit": [
+                4.418150000000001,
+                5.675000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 6,
+            "expectedLocalTopM": [
+              5.0419,
+              5.8625,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                5.0419,
+                5.862500190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 7,
+            "expectedLocalTopM": [
+              5.66565,
+              6.05,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999980926513677,
+              "worldHit": [
+                5.66565,
+                6.050000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 8,
+            "expectedLocalTopM": [
+              6.2894000000000005,
+              6.2375,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                6.2894000000000005,
+                6.237500190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 9,
+            "expectedLocalTopM": [
+              6.913150000000001,
+              6.425,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                6.913150000000001,
+                6.425000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 10,
+            "expectedLocalTopM": [
+              7.5369,
+              6.6125,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999980926513677,
+              "worldHit": [
+                7.5369,
+                6.612500190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 11,
+            "expectedLocalTopM": [
+              8.16065,
+              6.8,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999980926513677,
+              "worldHit": [
+                8.16065,
+                6.800000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 12,
+            "expectedLocalTopM": [
+              8.784400000000002,
+              6.9875,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998092651369,
+              "worldHit": [
+                8.784400000000002,
+                6.987500190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 13,
+            "expectedLocalTopM": [
+              9.408150000000001,
+              7.175,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999980926513677,
+              "worldHit": [
+                9.408150000000001,
+                7.175000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 14,
+            "expectedLocalTopM": [
+              10.0319,
+              7.3625,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999980926513677,
+              "worldHit": [
+                10.0319,
+                7.362500190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 15,
+            "expectedLocalTopM": [
+              10.655650000000001,
+              7.55,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999980926513677,
+              "worldHit": [
+                10.655650000000001,
+                7.550000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualIndependentRearLowerStairTreadsHeadroom": [
+          {
+            "treadIndex": 0,
+            "expectedLocalTopM": [
+              -10.648181818181818,
+              0.2545454545454546,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.32000000433488324,
+              "worldHit": [
+                -10.648181818181818,
+                0.25454545021057134,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 1,
+            "expectedLocalTopM": [
+              -10.227727272727272,
+              0.4590909090909091,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999999078837305,
+              "worldHit": [
+                -10.227727272727272,
+                0.459090918302536,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 2,
+            "expectedLocalTopM": [
+              -9.807272727272727,
+              0.6636363636363637,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199999772418629,
+              "worldHit": [
+                -9.807272727272727,
+                0.6636363863945007,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 3,
+            "expectedLocalTopM": [
+              -9.386818181818182,
+              0.8681818181818183,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199999934976751,
+              "worldHit": [
+                -9.386818181818182,
+                0.8681818246841431,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 4,
+            "expectedLocalTopM": [
+              -8.966363636363635,
+              1.0727272727272728,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999995014884264,
+              "worldHit": [
+                -8.966363636363635,
+                1.0727273225784302,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 5,
+            "expectedLocalTopM": [
+              -8.54590909090909,
+              1.2772727272727273,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.32000002600929967,
+              "worldHit": [
+                -8.54590909090909,
+                1.2772727012634277,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 6,
+            "expectedLocalTopM": [
+              -8.125454545454545,
+              1.481818181818182,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199999826604671,
+              "worldHit": [
+                -8.125454545454545,
+                1.4818181991577148,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 7,
+            "expectedLocalTopM": [
+              -7.705,
+              1.6863636363636365,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.32000005852092395,
+              "worldHit": [
+                -7.705,
+                1.6863635778427124,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 8,
+            "expectedLocalTopM": [
+              -7.284545454545453,
+              1.8909090909090909,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.32000001517209137,
+              "worldHit": [
+                -7.284545454545453,
+                1.8909090757369995,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 9,
+            "expectedLocalTopM": [
+              -6.864090909090908,
+              2.0954545454545452,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.320000091032548,
+              "worldHit": [
+                -6.864090909090908,
+                2.095454454421997,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 10,
+            "expectedLocalTopM": [
+              -6.443636363636363,
+              2.3,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3200000476837155,
+              "worldHit": [
+                -6.443636363636363,
+                2.299999952316284,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 11,
+            "expectedLocalTopM": [
+              -6.0231818181818175,
+              2.5045454545454544,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.32000000433488296,
+              "worldHit": [
+                -6.0231818181818175,
+                2.5045454502105713,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 12,
+            "expectedLocalTopM": [
+              -5.602727272727273,
+              2.709090909090909,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999996098605044,
+              "worldHit": [
+                -5.602727272727273,
+                2.7090909481048584,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 13,
+            "expectedLocalTopM": [
+              -5.182272727272727,
+              2.9136363636363636,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199999176372179,
+              "worldHit": [
+                -5.182272727272727,
+                2.9136364459991455,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 14,
+            "expectedLocalTopM": [
+              -4.761818181818182,
+              3.118181818181818,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3200001127069645,
+              "worldHit": [
+                -4.761818181818182,
+                3.1181817054748535,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 15,
+            "expectedLocalTopM": [
+              -4.341363636363636,
+              3.3227272727272728,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.32000006935813197,
+              "worldHit": [
+                -4.341363636363636,
+                3.3227272033691406,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 16,
+            "expectedLocalTopM": [
+              -3.92090909090909,
+              3.527272727272727,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.320000026009299,
+              "worldHit": [
+                -3.92090909090909,
+                3.5272727012634277,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 17,
+            "expectedLocalTopM": [
+              -3.500454545454545,
+              3.7318181818181815,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199999826604669,
+              "worldHit": [
+                -3.500454545454545,
+                3.731818199157715,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 18,
+            "expectedLocalTopM": [
+              -3.08,
+              3.936363636363636,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999993931163395,
+              "worldHit": [
+                -3.08,
+                3.936363697052002,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 19,
+            "expectedLocalTopM": [
+              -2.6595454545454533,
+              4.140909090909091,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998959628019,
+              "worldHit": [
+                -2.6595454545454533,
+                4.140909194946289,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 20,
+            "expectedLocalTopM": [
+              -2.2390909090909084,
+              4.345454545454546,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.3199998526139698,
+              "worldHit": [
+                -2.2390909090909084,
+                4.345454692840576,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 21,
+            "expectedLocalTopM": [
+              -1.8186363636363634,
+              4.55,
+              2.58
+            ],
+            "actualTreadTop": {
+              "material": "dark_steel",
+              "distance": 0.31999980926513677,
+              "worldHit": [
+                -1.8186363636363634,
+                4.550000190734863,
+                2.58
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          }
+        ],
+        "actualConnectedMidLanding": [
+          {
+            "expectedGenericDeckY": 4.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                -1.43,
+                4.550000190734863,
+                2.58
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 4.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                -0.41,
+                4.550000190734863,
+                2.58
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 4.55,
+            "actualTop": {
+              "material": "loft_timber_floor",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                0.84,
+                4.550000190734863,
+                2.58
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualClerestoryOpenPaneGaps": [
+          {
+            "actualRealOpenClerestoryPaneGap": null,
+            "pass": true
+          },
+          {
+            "actualRealOpenClerestoryPaneGap": null,
+            "pass": true
+          },
+          {
+            "actualRealOpenClerestoryPaneGap": null,
+            "pass": true
+          }
+        ],
+        "actualThickGableRoofCoverageAboveInteriorTieBeams": [
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_blue",
+              "distance": 2.6732678923117503,
+              "worldHit": [
+                -10.0,
+                16.676732107688252,
+                -2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_clay",
+              "distance": 2.6732678923117508,
+              "worldHit": [
+                -10.0,
+                16.676732107688252,
+                2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_blue",
+              "distance": 2.666595284225178,
+              "worldHit": [
+                -4.0,
+                16.683404715774824,
+                -2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_clay",
+              "distance": 2.6665947731058743,
+              "worldHit": [
+                -4.0,
+                16.683405226894127,
+                2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_blue",
+              "distance": 2.652263326720924,
+              "worldHit": [
+                0.0,
+                16.697736673279078,
+                -2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_clay",
+              "distance": 2.6522633267209246,
+              "worldHit": [
+                0.0,
+                16.697736673279078,
+                2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_blue",
+              "distance": 2.6693062404207852,
+              "worldHit": [
+                4.0,
+                16.680693759579217,
+                -2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_clay",
+              "distance": 2.6693062404207852,
+              "worldHit": [
+                4.0,
+                16.680693759579217,
+                2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_blue",
+              "distance": 2.6673366498324453,
+              "worldHit": [
+                10.0,
+                16.682663350167555,
+                -2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "actualExteriorThickRoofSkinHit": {
+              "material": "loft_roof_clay",
+              "distance": 2.6673366498324453,
+              "worldHit": [
+                10.0,
+                16.682663350167555,
+                2.2
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualIndependentInteriorRafterSupportBelowRoofAtSameCoordinates": [
+          {
+            "material": "loft_timber_red",
+            "distance": 1.3783217860618828,
+            "worldHit": [
+              0.0,
+              16.258321786061884,
+              -2.2
+            ]
+          },
+          {
+            "material": "loft_timber_red",
+            "distance": 1.3783217860618828,
+            "worldHit": [
+              0.0,
+              16.258321786061884,
+              2.2
+            ]
+          }
+        ],
+        "actualRoofSkinTriangles": 20152,
+        "actualEmbeddedTextureImageEdgesExactlyRepeat": 39
+      },
+      "genericControlCount": 68,
+      "genericControlsPassed": 68,
+      "materialTopologyGuardPassed": true
+    }
+  ],
+  "allArtRoleChecksPassed": true
+}

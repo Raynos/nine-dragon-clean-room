@@ -1,0 +1,17 @@
+{
+  "scope": "Actual independent static standard GLB visual study; all five model binaries visually reviewed from two camera angles using embedded PBR and actual mesh-based approximate shadow. No private original source data or photographs.",
+  "distinctNewFamilies": 5,
+  "actualBinaryModelAngles": 10,
+  "groundLocalVisualDatumChecksPassed": 65,
+  "actualLocalVisualRoleChecksPassed": 432,
+  "allTrueActualModelSHA256": [
+    "409e0ad9136dd240ef4adb30c85cd829678ea3ed6a7dbde0dd65aea6c27f92b6",
+    "5f0382486e06745f3efce1fd6d942e3b19212cf928afab25489d163d226a24d4",
+    "cd2a16b5ecb163926b9d0e8f1bd785d55ac538a0995d483130ffcfa7704488eb",
+    "65d2a0ca42dcd0431075093db374cf7cc8868db95b262d17b60d0bcf67ac8c7d",
+    "952d7e04aeaabdb7a7ad6667780bda474cc20caa89d81f1a8fc66e7640340e4e"
+  ],
+  "actualTwoAnglePrivateProofReviewed": true,
+  "actualSculpturalDoubleAttachmentPairs": 4,
+  "actualTransferBracketVolumetricAttachmentWitnesses": 48
+}

@@ -1,0 +1,5 @@
+# Five independent large civic landmark models
+
+These original source-neutral static visual architecture assemblies use conventional local metres, with embedded periodic base-color, tangent-space normals, and occlusion/roughness/metallic PBR. Five genuinely distinct complete assemblies: a suspended radial dyed textile wheel and brick bath court; colored paper-kite fabrication hall with genuine roof and support rails; a raised launch deck and stepped drying stands with actual stair treads; a frost-carp monument and open winter rink; and a broad covered comb-roof market transfer stop with open central passage. The generic designs are reusable independent art, not fitted or installed in any source game.
+
+The included generator writes reproducible standard glTF binary files. The verification scripts independently verify indices, finite normals, UV, texture/seam and geometric edge pairing, and independently test actual exported local structural datum, apertures, stair tread, ground, roof, and open passage visual geometry. These are local art checks only, not navigation, collision, structural engineering, machinery, ice, railway or fluid simulation.

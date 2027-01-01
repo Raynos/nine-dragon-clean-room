@@ -1,0 +1,15 @@
+{
+  "scope": "Independent generic static GLB only, source-neutral model visual review; three revised model binaries passed actual two-angle review. No source data or proof photos.",
+  "newDistinctDesignFamilies": 0,
+  "sameFamilyRevisedBinaries": 3,
+  "unchangedCanonicalBinariesOmitted": 2,
+  "actualModelTwoAngleReviewComplete": true,
+  "fullBankOldRoleProbesPassed": 239,
+  "fullBankGroundDatumControlsPassed": 62,
+  "actualNewExteriorFasciaRaysPassed": 52,
+  "revisedModelSHA256": [
+    "9b9bc0cb6a315a5c4bdf0457e62ace4ac50530c0b9f4f5c2a944080e58a7ad2b",
+    "e30b1fda0047fe827528a4938979e2bfa371646fbfdd1fa0127881f79dc10950",
+    "fb650f5567b22462d18d319304995b4e0b179d3b637d393702642d94ae79cd98"
+  ]
+}

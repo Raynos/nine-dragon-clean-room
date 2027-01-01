@@ -1,0 +1,440 @@
+{
+  "scope": "Actual standalone static generic model interior point witnesses of positive overlap between two separate closed original visual art primitives. Not structural engineering or source-fit.",
+  "status": "PASS",
+  "actualModelSHA256": "952d7e04aeaabdb7a7ad6667780bda474cc20caa89d81f1a8fc66e7640340e4e",
+  "actualClosedComponentAttachmentWitnesses": 48,
+  "results": [
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        -14.581999999999999,
+        5.1,
+        -6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        -14.581999999999999,
+        5.08,
+        -9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        -14.581999999999999,
+        7.37,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        -14.581999999999999,
+        9.16,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        -14.581999999999999,
+        5.1,
+        6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        -14.581999999999999,
+        5.08,
+        9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        -14.581999999999999,
+        7.37,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        -14.581999999999999,
+        9.16,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        -8.741999999999999,
+        5.1,
+        -6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        -8.741999999999999,
+        5.08,
+        -9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        -8.741999999999999,
+        7.37,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        -8.741999999999999,
+        9.16,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        -8.741999999999999,
+        5.1,
+        6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        -8.741999999999999,
+        5.08,
+        9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        -8.741999999999999,
+        7.37,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        -8.741999999999999,
+        9.16,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        -2.902,
+        5.1,
+        -6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        -2.902,
+        5.08,
+        -9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        -2.902,
+        7.37,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        -2.902,
+        9.16,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        -2.902,
+        5.1,
+        6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        -2.902,
+        5.08,
+        9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        -2.902,
+        7.37,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        -2.902,
+        9.16,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        2.9379999999999997,
+        5.1,
+        -6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        2.9379999999999997,
+        5.08,
+        -9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        2.9379999999999997,
+        7.37,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        2.9379999999999997,
+        9.16,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        2.9379999999999997,
+        5.1,
+        6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        2.9379999999999997,
+        5.08,
+        9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        2.9379999999999997,
+        7.37,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        2.9379999999999997,
+        9.16,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        8.778,
+        5.1,
+        -6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        8.778,
+        5.08,
+        -9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        8.778,
+        7.37,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        8.778,
+        9.16,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        8.778,
+        5.1,
+        6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        8.778,
+        5.08,
+        9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        8.778,
+        7.37,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        8.778,
+        9.16,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        14.618,
+        5.1,
+        -6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        14.618,
+        5.08,
+        -9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        14.618,
+        7.37,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        14.618,
+        9.16,
+        -3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-main-pier",
+      "genericAttachmentInteriorXYZ": [
+        14.618,
+        5.1,
+        6.3
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "awning bracket-to-front crossbar",
+      "genericAttachmentInteriorXYZ": [
+        14.618,
+        5.08,
+        9.49
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-crossrib",
+      "genericAttachmentInteriorXYZ": [
+        14.618,
+        7.37,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    },
+    {
+      "genericRole": "elevated stringer post-to-high stringer",
+      "genericAttachmentInteriorXYZ": [
+        14.618,
+        9.16,
+        3.22
+      ],
+      "separateClosedComponentsContainingWitness": 2
+    }
+  ]
+}

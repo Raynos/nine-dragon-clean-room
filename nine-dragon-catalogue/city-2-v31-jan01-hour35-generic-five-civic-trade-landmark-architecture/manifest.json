@@ -1,0 +1,103 @@
+{
+  "scope": "Five original generic large independent civic architecture assemblies in conventional local metres. No project source geometry, fit, identifiers or placement; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 120644,
+  "bytes": 13357128,
+  "models": [
+    {
+      "file": "radial-dyed-textile-wheel-and-brick-bath-court.glb",
+      "sha256": "409e0ad9136dd240ef4adb30c85cd829678ea3ed6a7dbde0dd65aea6c27f92b6",
+      "triangles": 21864,
+      "bytes": 3088864,
+      "localBounds": [
+        [
+          -12.5,
+          -0.30000001192092896,
+          -12.5
+        ],
+        [
+          12.5,
+          13.100000381469727,
+          12.5
+        ]
+      ],
+      "materials": 17
+    },
+    {
+      "file": "red-pillar-paper-kite-fabrication-hall.glb",
+      "sha256": "5f0382486e06745f3efce1fd6d942e3b19212cf928afab25489d163d226a24d4",
+      "triangles": 26712,
+      "bytes": 3019020,
+      "localBounds": [
+        [
+          -14.300000190734863,
+          -0.30000001192092896,
+          -10.300000190734863
+        ],
+        [
+          14.300000190734863,
+          12.5,
+          10.300000190734863
+        ]
+      ],
+      "materials": 15
+    },
+    {
+      "file": "projecting-kite-launch-deck-and-drying-terraces.glb",
+      "sha256": "cd2a16b5ecb163926b9d0e8f1bd785d55ac538a0995d483130ffcfa7704488eb",
+      "triangles": 19240,
+      "bytes": 2089368,
+      "localBounds": [
+        [
+          -15.59000015258789,
+          -0.30000001192092896,
+          -8.1850004196167
+        ],
+        [
+          11.854999542236328,
+          11.029999732971191,
+          8.649999618530273
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "winter-rink-frost-carp-monument-court.glb",
+      "sha256": "65d2a0ca42dcd0431075093db374cf7cc8868db95b262d17b60d0bcf67ac8c7d",
+      "triangles": 16336,
+      "bytes": 2008628,
+      "localBounds": [
+        [
+          -14.350000381469727,
+          -0.30000001192092896,
+          -12.149999618530273
+        ],
+        [
+          14.350000381469727,
+          12.327448844909668,
+          12.149999618530273
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "comb-roof-covered-market-transfer-stop.glb",
+      "sha256": "952d7e04aeaabdb7a7ad6667780bda474cc20caa89d81f1a8fc66e7640340e4e",
+      "triangles": 36492,
+      "bytes": 3151248,
+      "localBounds": [
+        [
+          -16.920000076293945,
+          -0.30000001192092896,
+          -9.649999618530273
+        ],
+        [
+          16.920000076293945,
+          9.380000114440918,
+          9.649999618530273
+        ]
+      ],
+      "materials": 13
+    }
+  ]
+}

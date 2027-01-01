@@ -1,0 +1,66 @@
+{
+  "scope": "Actual independent source-neutral static sculptural mesh volumetric overlap witnesses, not physical engineering/gameplay or source-fit.",
+  "status": "PASS",
+  "actualModelSHA256": "65d2a0ca42dcd0431075093db374cf7cc8868db95b262d17b60d0bcf67ac8c7d",
+  "actualClosedBodyTriangles": 5920,
+  "actualClosedWaveComponents": 4,
+  "actualDoubleInsideAttachmentPairs": 4,
+  "results": [
+    {
+      "genericActualAttachmentUpperWitnessXYZ": [
+        -2.4478999999999997,
+        10.123712501582808,
+        4.126813270790265
+      ],
+      "genericActualAttachmentLowerWitnessXYZ": [
+        -2.4478999999999997,
+        2.25,
+        4.126813270790265
+      ],
+      "insideIndependentBodyAndSweptWaveClosedMesh": true,
+      "insideSweptWaveAndActualIslandClosedMesh": true
+    },
+    {
+      "genericActualAttachmentUpperWitnessXYZ": [
+        -0.5014099999999998,
+        9.864977873557624,
+        4.061699925923357
+      ],
+      "genericActualAttachmentLowerWitnessXYZ": [
+        -0.5014099999999998,
+        2.25,
+        4.061699925923357
+      ],
+      "insideIndependentBodyAndSweptWaveClosedMesh": true,
+      "insideSweptWaveAndActualIslandClosedMesh": true
+    },
+    {
+      "genericActualAttachmentUpperWitnessXYZ": [
+        1.6143400000000008,
+        8.384150631853018,
+        3.443070684032877
+      ],
+      "genericActualAttachmentLowerWitnessXYZ": [
+        1.6143400000000008,
+        2.25,
+        3.443070684032877
+      ],
+      "insideIndependentBodyAndSweptWaveClosedMesh": true,
+      "insideSweptWaveAndActualIslandClosedMesh": true
+    },
+    {
+      "genericActualAttachmentUpperWitnessXYZ": [
+        3.222310000000001,
+        6.743156826105204,
+        3.1755042627562027
+      ],
+      "genericActualAttachmentLowerWitnessXYZ": [
+        3.222310000000001,
+        2.25,
+        3.1755042627562027
+      ],
+      "insideIndependentBodyAndSweptWaveClosedMesh": true,
+      "insideSweptWaveAndActualIslandClosedMesh": true
+    }
+  ]
+}

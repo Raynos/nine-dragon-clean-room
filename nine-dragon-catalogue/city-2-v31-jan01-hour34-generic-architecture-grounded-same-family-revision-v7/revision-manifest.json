@@ -1,0 +1,44 @@
+{
+  "scope": "Only three original standalone generic art grounding revision binaries. Two byte-identical former canonical families remain in the prior bank and their binaries are not included. Zero new distinct families; no gameplay or installed placement claim.",
+  "newDistinctDesignFamilies": 0,
+  "sameFamilyRevisedBinaries": 3,
+  "unchangedCanonicalBinariesOmitted": 2,
+  "revisions": [
+    {
+      "file": "enclosed-stair-house-upper-aperture-and-grille.glb",
+      "priorCanonicalSHA256": "ad89ffa973c8ab808d04f7d4dd3a78c258c36e391dbc5855c5a0e9a11865ec64",
+      "newRevisionSHA256": "9b9bc0cb6a315a5c4bdf0457e62ace4ac50530c0b9f4f5c2a944080e58a7ad2b",
+      "newRevisionTriangles": 11616,
+      "newRevisionBytes": 1422352
+    },
+    {
+      "file": "outdoor-festival-proscenium-scenic-mask-rig.glb",
+      "priorCanonicalSHA256": "7f697c6b01ff217a80013e971f32a0a64e7e135e16c266efc5bc4ccb4a6d5c4b",
+      "newRevisionSHA256": "e30b1fda0047fe827528a4938979e2bfa371646fbfdd1fa0127881f79dc10950",
+      "newRevisionTriangles": 27296,
+      "newRevisionBytes": 3539316
+    },
+    {
+      "file": "overstreet-roof-rehearsal-loft-and-structural-gate.glb",
+      "priorCanonicalSHA256": "e390deb7acab3b9ac900e0dd938fab77c26c0bf1817010b2f325db39f2ff82f9",
+      "newRevisionSHA256": "fb650f5567b22462d18d319304995b4e0b179d3b637d393702642d94ae79cd98",
+      "newRevisionTriangles": 29644,
+      "newRevisionBytes": 2404820
+    }
+  ],
+  "priorCanonicalRetained": [
+    {
+      "file": "open-bamboo-canopy-trestle-street.glb",
+      "priorCanonicalSHA256": "461a8342aa914dd9406da516ef09b8f899e04b9ea6e546492513da4642d28349",
+      "unchangedOriginalRetain": true
+    },
+    {
+      "file": "heavy-colored-market-undercroft-portal-bank.glb",
+      "priorCanonicalSHA256": "a0ef18f43a76f483610d7d5efdaa24f7e269cf88a8295c0f939ab03afb90f0cf",
+      "unchangedOriginalRetain": true
+    }
+  ],
+  "actualFullBankRoleControlsPassed": 239,
+  "actualFullBankGroundDatumRaysPassed": 62,
+  "actualExteriorStairFasciaRaysPassed": 52
+}
