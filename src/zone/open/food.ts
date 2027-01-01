@@ -75,21 +75,26 @@ export function eats(o: Zone, id: string, from: Counter): Playing {
   const cook = from.by, given = from.stand?.tray?.getObjectByName('bowl');
   const broth = ['herbal-tea','wonton-soup','beef-noodles','rice-porridge','snake-soup'].includes(id) ? new Broth() : undefined;
   const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id,broth), { him } = game;
-  const meal = new Serving(him,p,cook,thing,id in FILLED,broth,from.shelf);
+  // A borrowed camera can refuse this meal. Sample the sword and
+  // shoulders only once the player actually gives us a body frame.
+  let meal: Serving | undefined;
   let t = 0;
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
   const eye = ([to, back]: readonly [number, number], m: Vec): Vec => ({ x: m.x + to * side.x - Math.sin(facing) * back, y: p.y + 1.6, z: m.z + to * side.z - Math.cos(facing) * back });
   const sees = eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max, G_WORLD | G_PLATFORM | G_VEIL)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0)), stands = EYES[sees.n];
   const sound = (id: string, at: Vec): void => game.sound(id,at);
   const carries = {
-    draw(): void { meal.carry(sound); if (given) given.visible = !thing.visible; },
+    draw(): void { meal?.carry(sound); if (given) given.visible = !thing.visible; },
     stop(): void { thing.removeFromParent(); },
   };
   thing.name = 'held dish'; thing.scale.setScalar(him.body.s); thing.visible = false; game.scene.add(thing); game.light.edge?.on(thing); game.extras.add(carries);
   return {
     hands: 'none', skip() { t = MEAL; }, tick(dt) { t += dt; if (t < MEAL) return 'on'; const { fighter } = game.fight; if (fighter.alive) fighter.hp = fighter.maxHp; return 'done'; },
     stop() { if (given) given.visible = true; game.extras.delete(carries); thing.removeFromParent(); thing.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } }); },
-    body() { return meal.body(t); },
+    body() {
+      meal ??= new Serving(him,p,cook,thing,id in FILLED,broth,from.shelf);
+      return meal.body(t);
+    },
     // (upright on a phone there is only room for him; and in a corner the wall is what one would see beside him)
     lens() { const a = game.camera.aspect, m = mid(a < 1 || !(from.lens || sees.free) ? 0.12 : 0.35); return shot(from.lens ? { ...from.lens, y: p.y + 1.6 } : eye(stands, m), m, 40, a); },
   };

@@ -124,7 +124,8 @@ test('a borrowed camera leaves no bowl or arm pose behind when the meal animatio
   const a = await where(arrive('last-boat-up','won'),'coffin-row');
   const extras = a.o.game.extras.size, props = a.scene.children.length;
   let tries = 0;
-  Object.assign(a.o.game,{him:{body:{s:1}}});
+  let requests = 0;
+  Object.assign(a.o.game,{him:{body:{s:1},get anim(){ requests++; return { swordInHand:true }; }}});
   Object.assign(a.o,{fight:{place:{phys:{cast:()=>null}}},plays:() => { tries++; return false; }});
   a.visit.earner.person.coins = 150; a.speak();
   expect(a.mmo.shop!.buy('wonton-soup')).toBe(true);
@@ -132,6 +133,7 @@ test('a borrowed camera leaves no bowl or arm pose behind when the meal animatio
   a.place.tick?.(.01); expect(tries).toBe(0);
   a.o.calm = true;
   a.place.tick?.(.01); expect(tries).toBe(1);
+  expect(requests).toBe(0);
   expect(a.o.game.extras.size).toBe(extras);
   expect(a.scene.children).toHaveLength(props);
   a.place.end?.();
