@@ -1,0 +1,22 @@
+[
+  {
+    "file": "colossal-paired-inclined-compression-mast-exterior-frame.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "skew-three-axis-deep-structural-crossing-transfer-node.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  }
+]

@@ -1,0 +1,199 @@
+[
+  {
+    "file": "colossal-paired-inclined-compression-mast-exterior-frame.glb",
+    "sha256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+    "components": 127,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2404,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -10.549999999999999,
+        -0.004999999999999893,
+        -6.075
+      ],
+      [
+        10.549999999999999,
+        35.129999999999995,
+        6.075
+      ]
+    ],
+    "bytes": 1150940,
+    "roles": {
+      "massive outer masonry-founded bearing pad": 2,
+      "very large splayed stone compression footing": 2,
+      "massive steel heel plate": 2,
+      "very large inclined exterior compression chord web": 2,
+      "very large inclined exterior compression chord flange": 4,
+      "deep external weathered mast web stiffener": 4,
+      "rear inclined stay independent bearing seat": 4,
+      "substantial broad inclined structural buttress stay web": 4,
+      "substantial broad inclined structural buttress stay flange": 8,
+      "large independent split collar and load spreader": 12,
+      "weathered heavy copper collar face plate": 24,
+      "tall exterior mast capital bearing head": 2,
+      "paired wide horizontal exterior mast tie chord web": 8,
+      "paired wide horizontal exterior mast tie chord flange": 16,
+      "short primary mast knee diagonal": 16,
+      "transverse stiffening tie across compression mast yoke": 4,
+      "massive taller crossover exterior frame diagonal": 12,
+      "continuous upper capped mast load-bearing connector": 1
+    }
+  },
+  {
+    "file": "skew-three-axis-deep-structural-crossing-transfer-node.glb",
+    "sha256": "feb6a3a54bebbaa0d2c0babd9a62873b586936867e2a1a95764952b3bbd51345",
+    "components": 100,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1856,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -12.41,
+        0.0,
+        -8.555
+      ],
+      [
+        12.41,
+        16.134999999999998,
+        8.555
+      ]
+    ],
+    "bytes": 1092788,
+    "roles": {
+      "large lower diagonal support compression shoe": 4,
+      "red oxide heavy transition footing": 4,
+      "long deeply inclined skew main support chord web": 4,
+      "long deeply inclined skew main support chord flange": 8,
+      "heavy intermediate skew structural collar": 16,
+      "wide structural side plate along skew primary support": 8,
+      "big upper along-X deep transfer chord web": 2,
+      "big upper along-X deep transfer chord flange": 4,
+      "parallel raised upper secondary bearing chord web": 2,
+      "parallel raised upper secondary bearing chord flange": 4,
+      "open upper skew transfer truss web": 16,
+      "central transverse three-axis crossing bearing member web": 3,
+      "central transverse three-axis crossing bearing member flange": 6,
+      "massive crossing node end seat": 6,
+      "long high cross-node lateral compression knee": 6,
+      "independent top compact structural cap and splice block": 1,
+      "broad high visible gusset panel on node face": 6
+    }
+  },
+  {
+    "file": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+    "sha256": "35868a19294ec65dd7d7613af157ad5f2c12cf2f3d38be08cf26434b9396b28e",
+    "components": 105,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2492,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -8.875,
+        0.0,
+        -5.875
+      ],
+      [
+        8.875,
+        28.785,
+        5.875
+      ]
+    ],
+    "bytes": 1299132,
+    "roles": {
+      "large masonry ground foundation pad": 4,
+      "deep lower-stage colossal concrete compression shaft": 4,
+      "first transfer-stage compression head": 4,
+      "upper stacked concrete portal compression shaft": 4,
+      "upper immense stacked transfer bearing crown": 4,
+      "architectural compression-shaft projecting weather panel": 32,
+      "wide deep exposed steel transfer header web": 4,
+      "wide deep exposed steel transfer header flange": 8,
+      "continuous visible upper coarse mineral structural fascia": 4,
+      "major visible diagonal transfer knee": 8,
+      "broad raised colored structural load saddle": 8,
+      "large cross-depth secondary header web": 4,
+      "large cross-depth secondary header flange": 8,
+      "deep side-bay external diagonal structural reinforcement": 8,
+      "upper massive open structural floor transfer cap": 1
+    }
+  },
+  {
+    "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+    "sha256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+    "components": 604,
+    "componentClosedPositiveVolume": true,
+    "triangles": 13936,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -10.429954063536771,
+        0.0,
+        6.751375664599035
+      ],
+      [
+        10.429954063536771,
+        15.056,
+        16.13
+      ]
+    ],
+    "bytes": 2366376,
+    "roles": {
+      "lower masonry arch base seat": 14,
+      "lower stock-role independent stone arcade pier": 14,
+      "deep limestone lower arcade spring bearing": 14,
+      "upper level independent stone gallery pier": 14,
+      "actual exposed ceramic upper gallery column base": 14,
+      "upper arcade visible bearing collar": 14,
+      "actual open lower structural masonry arch": 120,
+      "actual open upper smaller masonry arcade arch": 108,
+      "actual transverse radial floor bearing member web": 14,
+      "actual transverse radial floor bearing member flange": 28,
+      "continuous curved radial structural gallery floor plate": 2,
+      "continuous worn stone open gallery floor surfacing": 2,
+      "projecting thick green ceramic curved structural floor edge": 4,
+      "route continuous bent guardrail": 136,
+      "route unique guardrail bend/newel": 72,
+      "route intermediate guardrail post": 34
+    }
+  },
+  {
+    "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+    "sha256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+    "components": 1067,
+    "componentClosedPositiveVolume": true,
+    "triangles": 27876,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -9.419342417545588,
+        0.0,
+        5.483243011343681
+      ],
+      [
+        9.419342417545588,
+        26.836,
+        15.530000000000001
+      ]
+    ],
+    "bytes": 3350528,
+    "roles": {
+      "actual lower radial steel frame load-bearing mineral pedestal": 14,
+      "continuous rising radial service-frame post between floors web": 70,
+      "continuous rising radial service-frame post between floors flange": 140,
+      "exposed broad colored structural splice collar at each floor": 70,
+      "continuous radial compression floor bearing joist web": 35,
+      "continuous radial compression floor bearing joist flange": 70,
+      "continuous curved open radial service floor structure": 5,
+      "visible worn mineral open gallery face walking plate": 5,
+      "continuous dark green/external metal radial floor spandrel band": 10,
+      "route continuous bent guardrail": 320,
+      "route unique guardrail bend/newel": 170,
+      "route intermediate guardrail post": 80,
+      "exterior diagonal steel gallery-frame supporting brace": 24,
+      "exterior structural tie node accent": 24,
+      "outer exposed deep end-bay radial floor transfer header web": 10,
+      "outer exposed deep end-bay radial floor transfer header flange": 20
+    }
+  }
+]

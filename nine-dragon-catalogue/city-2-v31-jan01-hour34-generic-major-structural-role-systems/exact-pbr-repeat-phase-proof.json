@@ -1,0 +1,232 @@
+{
+  "scope": "Independent actual embedded PBR maps comparison of source-free variants. Every original base, normal and roughness-metalness texel preserved under one common integer cyclic shift per triple. Actual geometry refinement in four models deliberately distinct; prior render variants not independent model counts.",
+  "allTextureTriplesExactCommonCyclicPhase": true,
+  "models": [
+    {
+      "file": "colossal-paired-inclined-compression-mast-exterior-frame.glb",
+      "originalVariantModelSHA256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+      "finalModelSHA256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": true,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "skew-three-axis-deep-structural-crossing-transfer-node.glb",
+      "originalVariantModelSHA256": "cc5be1037c69c6c13e444cc96ef2f11afd7d16c34ad41d7f8f3e4e82ec927265",
+      "finalModelSHA256": "feb6a3a54bebbaa0d2c0babd9a62873b586936867e2a1a95764952b3bbd51345",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+      "originalVariantModelSHA256": "2b7a6f494d69a329fb1731094391e637fa6e418f58360e0abd37f388209164b3",
+      "finalModelSHA256": "35868a19294ec65dd7d7613af157ad5f2c12cf2f3d38be08cf26434b9396b28e",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+      "originalVariantModelSHA256": "130321e7745021c79a8e0c582ccafd1bc6754fd1045d6a3d6faf14090a326d38",
+      "finalModelSHA256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+      "originalVariantModelSHA256": "099f8cb2a4b2a31a0af2226395df43277957e7cf4b4adc7bda428d68442829e7",
+      "finalModelSHA256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    }
+  ]
+}

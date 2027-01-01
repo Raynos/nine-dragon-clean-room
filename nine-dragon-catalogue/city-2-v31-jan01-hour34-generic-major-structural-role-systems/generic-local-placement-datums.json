@@ -1,0 +1,55 @@
+{
+  "scope": "Original independent generic local art datums only; no source fit, installation, collision, engineering or route authority.",
+  "models": [
+    {
+      "file": "colossal-paired-inclined-compression-mast-exterior-frame.glb",
+      "modelSHA256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+      "localFoundationPadY": 0,
+      "localUpperBearingY": 35.13,
+      "purpose": "paired exterior inclined mast frame; literal lower center opening"
+    },
+    {
+      "file": "skew-three-axis-deep-structural-crossing-transfer-node.glb",
+      "modelSHA256": "feb6a3a54bebbaa0d2c0babd9a62873b586936867e2a1a95764952b3bbd51345",
+      "localFoundationPadY": 0,
+      "localUpperCapY": 16.135,
+      "purpose": "skew multi-axis structural transfer node; actual lower through-space"
+    },
+    {
+      "file": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+      "modelSHA256": "35868a19294ec65dd7d7613af157ad5f2c12cf2f3d38be08cf26434b9396b28e",
+      "localFoundationPadY": 0,
+      "localUpperTransferCapY": 28.785,
+      "purpose": "two stacked concrete portal frames; literal lower and upper clear openings"
+    },
+    {
+      "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+      "modelSHA256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+      "localDeckSurfaceY": [
+        7.27,
+        13.93
+      ],
+      "localRadialCentre": [
+        0,
+        0
+      ],
+      "purpose": "partial two-level curved radial deck arcade, central void and open bays"
+    },
+    {
+      "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+      "modelSHA256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+      "localDeckSurfaceY": [
+        4.11,
+        9.51,
+        14.91,
+        20.31,
+        25.71
+      ],
+      "localRadialCentre": [
+        0,
+        0
+      ],
+      "purpose": "five open structural service floor bands, interior central void, no enclosure"
+    }
+  ]
+}

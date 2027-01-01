@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "colossal-paired-inclined-compression-mast-exterior-frame.glb",
+      "actualSHA256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+      "positionWeldedActualMeshComponentCount": 127,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "skew-three-axis-deep-structural-crossing-transfer-node.glb",
+      "actualSHA256": "feb6a3a54bebbaa0d2c0babd9a62873b586936867e2a1a95764952b3bbd51345",
+      "positionWeldedActualMeshComponentCount": 100,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+      "actualSHA256": "35868a19294ec65dd7d7613af157ad5f2c12cf2f3d38be08cf26434b9396b28e",
+      "positionWeldedActualMeshComponentCount": 105,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+      "actualSHA256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+      "positionWeldedActualMeshComponentCount": 400,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+      "actualSHA256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+      "positionWeldedActualMeshComponentCount": 1067,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

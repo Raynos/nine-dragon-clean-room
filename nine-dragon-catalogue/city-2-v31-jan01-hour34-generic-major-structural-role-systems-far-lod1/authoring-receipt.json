@@ -1,0 +1,80 @@
+[
+  {
+    "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+    "sha256": "7b5af49991b59268554a676bc68057311fb5da65f2479575a922f23ecdaee90c",
+    "components": 604,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10064,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -10.429954063536771,
+        0.0,
+        6.751375664599035
+      ],
+      [
+        10.429954063536771,
+        15.056,
+        16.13
+      ]
+    ],
+    "bytes": 2064344,
+    "roles": {
+      "lower masonry arch base seat": 14,
+      "lower stock-role independent stone arcade pier": 14,
+      "deep limestone lower arcade spring bearing": 14,
+      "upper level independent stone gallery pier": 14,
+      "actual exposed ceramic upper gallery column base": 14,
+      "upper arcade visible bearing collar": 14,
+      "actual open lower structural masonry arch": 120,
+      "actual open upper smaller masonry arcade arch": 108,
+      "actual transverse radial floor bearing member web": 14,
+      "actual transverse radial floor bearing member flange": 28,
+      "continuous curved radial structural gallery floor plate": 2,
+      "continuous worn stone open gallery floor surfacing": 2,
+      "projecting thick green ceramic curved structural floor edge": 4,
+      "route continuous bent guardrail": 136,
+      "route unique guardrail bend/newel": 72,
+      "route intermediate guardrail post": 34
+    }
+  },
+  {
+    "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+    "sha256": "5b2a61f8d96daf6dd481e57db3e77da270c4bef5df25264feb66d092dc32ecbf",
+    "components": 1067,
+    "componentClosedPositiveVolume": true,
+    "triangles": 18756,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -9.419342417545588,
+        0.0,
+        5.483243011343681
+      ],
+      [
+        9.419342417545588,
+        26.836,
+        15.530000000000001
+      ]
+    ],
+    "bytes": 2639164,
+    "roles": {
+      "actual lower radial steel frame load-bearing mineral pedestal": 14,
+      "continuous rising radial service-frame post between floors web": 70,
+      "continuous rising radial service-frame post between floors flange": 140,
+      "exposed broad colored structural splice collar at each floor": 70,
+      "continuous radial compression floor bearing joist web": 35,
+      "continuous radial compression floor bearing joist flange": 70,
+      "continuous curved open radial service floor structure": 5,
+      "visible worn mineral open gallery face walking plate": 5,
+      "continuous dark green/external metal radial floor spandrel band": 10,
+      "route continuous bent guardrail": 320,
+      "route unique guardrail bend/newel": 170,
+      "route intermediate guardrail post": 80,
+      "exterior diagonal steel gallery-frame supporting brace": 24,
+      "exterior structural tie node accent": 24,
+      "outer exposed deep end-bay radial floor transfer header web": 10,
+      "outer exposed deep end-bay radial floor transfer header flange": 20
+    }
+  }
+]

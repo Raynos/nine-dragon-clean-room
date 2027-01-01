@@ -1,0 +1,122 @@
+[
+  {
+    "file": "colossal-paired-inclined-compression-mast-exterior-frame.glb",
+    "sha256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+    "triangles": 2404,
+    "bytes": 1150940,
+    "materialPrimitives": 8,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.550000190734863,
+        -0.004999999888241291,
+        -6.074999809265137
+      ],
+      [
+        10.550000190734863,
+        35.130001068115234,
+        6.074999809265137
+      ]
+    ]
+  },
+  {
+    "file": "skew-three-axis-deep-structural-crossing-transfer-node.glb",
+    "sha256": "feb6a3a54bebbaa0d2c0babd9a62873b586936867e2a1a95764952b3bbd51345",
+    "triangles": 1856,
+    "bytes": 1092788,
+    "materialPrimitives": 6,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.40999984741211,
+        0.0,
+        -8.555000305175781
+      ],
+      [
+        12.40999984741211,
+        16.135000228881836,
+        8.555000305175781
+      ]
+    ]
+  },
+  {
+    "file": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+    "sha256": "35868a19294ec65dd7d7613af157ad5f2c12cf2f3d38be08cf26434b9396b28e",
+    "triangles": 2492,
+    "bytes": 1299132,
+    "materialPrimitives": 8,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.875,
+        0.0,
+        -5.875
+      ],
+      [
+        8.875,
+        28.78499984741211,
+        5.875
+      ]
+    ]
+  },
+  {
+    "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+    "sha256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+    "triangles": 13936,
+    "bytes": 2366376,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.429954528808594,
+        0.0,
+        6.751375675201416
+      ],
+      [
+        10.429954528808594,
+        15.055999755859375,
+        16.1299991607666
+      ]
+    ]
+  },
+  {
+    "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+    "sha256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+    "triangles": 27876,
+    "bytes": 3350528,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.419342041015625,
+        0.0,
+        5.483242988586426
+      ],
+      [
+        9.419342041015625,
+        26.836000442504883,
+        15.529999732971191
+      ]
+    ]
+  }
+]

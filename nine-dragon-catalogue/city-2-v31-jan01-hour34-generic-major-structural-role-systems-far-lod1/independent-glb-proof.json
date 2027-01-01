@@ -1,0 +1,50 @@
+[
+  {
+    "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+    "sha256": "7b5af49991b59268554a676bc68057311fb5da65f2479575a922f23ecdaee90c",
+    "triangles": 10064,
+    "bytes": 2064344,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.429954528808594,
+        0.0,
+        6.751375675201416
+      ],
+      [
+        10.429954528808594,
+        15.055999755859375,
+        16.1299991607666
+      ]
+    ]
+  },
+  {
+    "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+    "sha256": "5b2a61f8d96daf6dd481e57db3e77da270c4bef5df25264feb66d092dc32ecbf",
+    "triangles": 18756,
+    "bytes": 2639164,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.419342041015625,
+        0.0,
+        5.483242988586426
+      ],
+      [
+        9.419342041015625,
+        26.836000442504883,
+        15.529999732971191
+      ]
+    ]
+  }
+]

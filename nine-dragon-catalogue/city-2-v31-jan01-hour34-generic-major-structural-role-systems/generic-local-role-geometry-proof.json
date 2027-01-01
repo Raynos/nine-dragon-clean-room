@@ -1,0 +1,4924 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "colossal-paired-inclined-compression-mast-exterior-frame.glb",
+      "actualSHA256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+      "tests": [
+        {
+          "test": "actual clear lower outer mast pair central through passage",
+          "localMin": [
+            -3.4,
+            0.12,
+            -5.3
+          ],
+          "localMax": [
+            3.4,
+            6.5,
+            5.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            -3.0,
+            1.1,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            -3.0,
+            3.6,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            -3.0,
+            6.1,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            0.0,
+            1.1,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            0.0,
+            3.6,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            0.0,
+            6.1,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            3.0,
+            1.1,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            3.0,
+            3.6,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower full-depth structural mast route",
+          "localOrigin": [
+            3.0,
+            6.1,
+            -6.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 13.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual massive upper bearing cap surface",
+          "localOrigin": [
+            -3.5,
+            35.6,
+            1.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "real-dark-mineral-bearing-cap",
+          "passed": true
+        },
+        {
+          "test": "actual massive upper bearing cap surface",
+          "localOrigin": [
+            0.0,
+            35.6,
+            1.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "real-dark-mineral-bearing-cap",
+          "passed": true
+        },
+        {
+          "test": "actual massive upper bearing cap surface",
+          "localOrigin": [
+            3.5,
+            35.6,
+            1.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "real-dark-mineral-bearing-cap",
+          "passed": true
+        },
+        {
+          "test": "actual large lower masonry foundation material",
+          "localOrigin": [
+            -7.45,
+            -0.2,
+            -0.7
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual large lower masonry foundation material",
+          "localOrigin": [
+            -7.45,
+            -0.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual large lower masonry foundation material",
+          "localOrigin": [
+            -7.45,
+            -0.2,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual large lower masonry foundation material",
+          "localOrigin": [
+            7.45,
+            -0.2,
+            -0.7
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual large lower masonry foundation material",
+          "localOrigin": [
+            7.45,
+            -0.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual large lower masonry foundation material",
+          "localOrigin": [
+            7.45,
+            -0.2,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "skew-three-axis-deep-structural-crossing-transfer-node.glb",
+      "actualSHA256": "feb6a3a54bebbaa0d2c0babd9a62873b586936867e2a1a95764952b3bbd51345",
+      "tests": [
+        {
+          "test": "actual clear service crossing beneath high skew frame",
+          "localMin": [
+            -3.15,
+            0.13,
+            -3.2
+          ],
+          "localMax": [
+            3.15,
+            7.1,
+            3.2
+          ],
+          "broadCandidates": 66,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            -2.5,
+            1.0,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            -2.5,
+            4.0,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            -2.5,
+            6.5,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            0.0,
+            1.0,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            0.0,
+            4.0,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            0.0,
+            6.5,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            2.5,
+            1.0,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            2.5,
+            4.0,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual central full-depth clear lower aperture",
+          "localOrigin": [
+            2.5,
+            6.5,
+            -6.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            -4.5,
+            16.6,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            -4.5,
+            16.6,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            -4.5,
+            16.6,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            0.0,
+            16.6,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            0.0,
+            16.6,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            0.0,
+            16.6,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            4.5,
+            16.6,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            4.5,
+            16.6,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper structural bearing cap first hit",
+          "localOrigin": [
+            4.5,
+            16.6,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual structural lower mineral foot pad",
+          "localOrigin": [
+            -10.8,
+            -0.4,
+            -4.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual structural lower mineral foot pad",
+          "localOrigin": [
+            -10.8,
+            -0.4,
+            4.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual structural lower mineral foot pad",
+          "localOrigin": [
+            10.8,
+            -0.4,
+            -4.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual structural lower mineral foot pad",
+          "localOrigin": [
+            10.8,
+            -0.4,
+            4.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+      "actualSHA256": "35868a19294ec65dd7d7613af157ad5f2c12cf2f3d38be08cf26434b9396b28e",
+      "tests": [
+        {
+          "test": "actual large lower stacked concrete portal clear opening",
+          "localMin": [
+            -4.55,
+            1.5,
+            -5.1
+          ],
+          "localMax": [
+            4.55,
+            11.1,
+            5.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large separate upper stacked portal clear opening",
+          "localMin": [
+            -4.55,
+            15.1,
+            -5.1
+          ],
+          "localMax": [
+            4.55,
+            25.1,
+            5.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            -4.0,
+            2.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            -4.0,
+            6.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            -4.0,
+            10.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            -4.0,
+            15.7,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            -4.0,
+            20.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            -4.0,
+            24.9,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            0.0,
+            2.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            0.0,
+            6.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            0.0,
+            10.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            0.0,
+            15.7,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            0.0,
+            20.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            0.0,
+            24.9,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            4.0,
+            2.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            4.0,
+            6.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            4.0,
+            10.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            4.0,
+            15.7,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            4.0,
+            20.0,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear full-depth concrete stacked portal aperture",
+          "localOrigin": [
+            4.0,
+            24.9,
+            -5.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 11.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            -5.0,
+            29.2,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            -5.0,
+            29.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            -5.0,
+            29.2,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            0.0,
+            29.2,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            0.0,
+            29.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            0.0,
+            29.2,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            5.0,
+            29.2,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            5.0,
+            29.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper massive structural transfer cap first hit",
+          "localOrigin": [
+            5.0,
+            29.2,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "mineral-gray-compression-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+      "actualSHA256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+      "tests": [
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -8.728876723142008,
+            1.3,
+            14.237159518393744
+          ],
+          "localDirection": [
+            0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -8.728876723142008,
+            2.6,
+            14.237159518393744
+          ],
+          "localDirection": [
+            0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -8.728876723142008,
+            3.65,
+            14.237159518393744
+          ],
+          "localDirection": [
+            0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -8.728876723142008,
+            8.8,
+            14.237159518393744
+          ],
+          "localDirection": [
+            0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -8.728876723142008,
+            10.5,
+            14.237159518393744
+          ],
+          "localDirection": [
+            0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -5.64502207245112,
+            7.819999999999999,
+            9.207264838242661
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -6.585859084526306,
+            7.819999999999999,
+            10.741808977949772
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -7.526696096601493,
+            7.819999999999999,
+            12.276353117656882
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -5.64502207245112,
+            14.48,
+            9.207264838242661
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -6.585859084526306,
+            14.48,
+            10.741808977949772
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -7.526696096601493,
+            14.48,
+            12.276353117656882
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -5.411518574194303,
+            1.3,
+            15.798907136924061
+          ],
+          "localDirection": [
+            0.3240430283948684,
+            -0.0,
+            -0.9460423435283869
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -5.411518574194303,
+            2.6,
+            15.798907136924061
+          ],
+          "localDirection": [
+            0.3240430283948684,
+            -0.0,
+            -0.9460423435283869
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -5.411518574194303,
+            3.65,
+            15.798907136924061
+          ],
+          "localDirection": [
+            0.3240430283948684,
+            -0.0,
+            -0.9460423435283869
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -5.411518574194303,
+            8.8,
+            15.798907136924061
+          ],
+          "localDirection": [
+            0.3240430283948684,
+            -0.0,
+            -0.9460423435283869
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -5.411518574194303,
+            10.5,
+            15.798907136924061
+          ],
+          "localDirection": [
+            0.3240430283948684,
+            -0.0,
+            -0.9460423435283869
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -3.4996647066645794,
+            7.819999999999999,
+            10.217257310106579
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -4.082942157775342,
+            7.819999999999999,
+            11.920133528457674
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -4.666219608886106,
+            7.819999999999999,
+            13.623009746808771
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -3.4996647066645794,
+            14.48,
+            10.217257310106579
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -4.082942157775342,
+            14.48,
+            11.920133528457674
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -4.666219608886106,
+            14.48,
+            13.623009746808771
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -1.8332976239808194,
+            1.3,
+            16.599066835876837
+          ],
+          "localDirection": [
+            0.10977830083717482,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -1.8332976239808194,
+            2.6,
+            16.599066835876837
+          ],
+          "localDirection": [
+            0.10977830083717482,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -1.8332976239808194,
+            3.65,
+            16.599066835876837
+          ],
+          "localDirection": [
+            0.10977830083717482,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -1.8332976239808194,
+            8.8,
+            16.599066835876837
+          ],
+          "localDirection": [
+            0.10977830083717482,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            -1.8332976239808194,
+            10.5,
+            16.599066835876837
+          ],
+          "localDirection": [
+            0.10977830083717482,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -1.1856056490414881,
+            7.819999999999999,
+            10.734725857932327
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -1.3832065905484028,
+            7.819999999999999,
+            12.52384683425438
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -1.5808075320553174,
+            7.819999999999999,
+            14.312967810576435
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -1.1856056490414881,
+            14.48,
+            10.734725857932327
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -1.3832065905484028,
+            14.48,
+            12.52384683425438
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            -1.5808075320553174,
+            14.48,
+            14.312967810576435
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            1.833297623980819,
+            1.3,
+            16.599066835876837
+          ],
+          "localDirection": [
+            -0.1097783008371748,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            1.833297623980819,
+            2.6,
+            16.599066835876837
+          ],
+          "localDirection": [
+            -0.1097783008371748,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            1.833297623980819,
+            3.65,
+            16.599066835876837
+          ],
+          "localDirection": [
+            -0.1097783008371748,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            1.833297623980819,
+            8.8,
+            16.599066835876837
+          ],
+          "localDirection": [
+            -0.1097783008371748,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            1.833297623980819,
+            10.5,
+            16.599066835876837
+          ],
+          "localDirection": [
+            -0.1097783008371748,
+            -0.0,
+            -0.9939560979566968
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            1.185605649041488,
+            7.819999999999999,
+            10.734725857932327
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            1.3832065905484023,
+            7.819999999999999,
+            12.52384683425438
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            1.5808075320553172,
+            7.819999999999999,
+            14.312967810576435
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            1.185605649041488,
+            14.48,
+            10.734725857932327
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            1.3832065905484023,
+            14.48,
+            12.52384683425438
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            1.5808075320553172,
+            14.48,
+            14.312967810576435
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            5.411518574194302,
+            1.3,
+            15.798907136924063
+          ],
+          "localDirection": [
+            -0.32404302839486837,
+            -0.0,
+            -0.946042343528387
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            5.411518574194302,
+            2.6,
+            15.798907136924063
+          ],
+          "localDirection": [
+            -0.32404302839486837,
+            -0.0,
+            -0.946042343528387
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            5.411518574194302,
+            3.65,
+            15.798907136924063
+          ],
+          "localDirection": [
+            -0.32404302839486837,
+            -0.0,
+            -0.946042343528387
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            5.411518574194302,
+            8.8,
+            15.798907136924063
+          ],
+          "localDirection": [
+            -0.32404302839486837,
+            -0.0,
+            -0.946042343528387
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            5.411518574194302,
+            10.5,
+            15.798907136924063
+          ],
+          "localDirection": [
+            -0.32404302839486837,
+            -0.0,
+            -0.946042343528387
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            3.4996647066645785,
+            7.819999999999999,
+            10.21725731010658
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            4.082942157775341,
+            7.819999999999999,
+            11.920133528457676
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            4.666219608886105,
+            7.819999999999999,
+            13.623009746808773
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            3.4996647066645785,
+            14.48,
+            10.21725731010658
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            4.082942157775341,
+            14.48,
+            11.920133528457676
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            4.666219608886105,
+            14.48,
+            13.623009746808773
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            8.728876723142008,
+            1.3,
+            14.237159518393744
+          ],
+          "localDirection": [
+            -0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            8.728876723142008,
+            2.6,
+            14.237159518393744
+          ],
+          "localDirection": [
+            -0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            8.728876723142008,
+            3.65,
+            14.237159518393744
+          ],
+          "localDirection": [
+            -0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            8.728876723142008,
+            8.8,
+            14.237159518393744
+          ],
+          "localDirection": [
+            -0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual genuine open through-depth radial lower or upper arch bay",
+          "localOrigin": [
+            8.728876723142008,
+            10.5,
+            14.237159518393744
+          ],
+          "localDirection": [
+            -0.5226872289306592,
+            -0.0,
+            -0.8525245220595057
+          ],
+          "localLength": 8.25,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            5.64502207245112,
+            7.819999999999999,
+            9.207264838242661
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            6.585859084526306,
+            7.819999999999999,
+            10.741808977949772
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            7.526696096601493,
+            7.819999999999999,
+            12.276353117656882
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            5.64502207245112,
+            14.48,
+            9.207264838242661
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            6.585859084526306,
+            14.48,
+            10.741808977949772
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous curved load-bearing gallery surface",
+          "localOrigin": [
+            7.526696096601493,
+            14.48,
+            12.276353117656882
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual open central arc void not a full circular shell",
+          "localMin": [
+            -4.0,
+            0.15,
+            -3.5
+          ],
+          "localMax": [
+            4.0,
+            14.5,
+            5.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+      "actualSHA256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+      "tests": [
+        {
+          "test": "actual literal open tall inner ring central void",
+          "localMin": [
+            -4.4,
+            0.12,
+            -2.6
+          ],
+          "localMax": [
+            4.4,
+            26.6,
+            5.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open vertical inner tower service void",
+          "localOrigin": [
+            -2.078006289936673,
+            26.6,
+            3.9914771525067785
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 26.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open vertical inner tower service void",
+          "localOrigin": [
+            0.0,
+            26.6,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 26.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open vertical inner tower service void",
+          "localOrigin": [
+            2.078006289936673,
+            26.6,
+            3.9914771525067785
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 26.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.8356009885949383,
+            4.75,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -4.941571825797159,
+            4.75,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -6.071073957407939,
+            4.75,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.9250071053692643,
+            4.19,
+            6.8986628688809715
+          ],
+          "localMax": [
+            -3.605007105369264,
+            5.75,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -5.525135125151202,
+            4.19,
+            9.898594588155385
+          ],
+          "localMax": [
+            -5.205135125151202,
+            5.75,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -6.2781365462250545,
+            4.19,
+            11.310327161931578
+          ],
+          "localMax": [
+            -5.958136546225054,
+            5.75,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.016342267924362,
+            4.75,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.597741572172491,
+            4.75,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.191511074383346,
+            4.75,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.1392316740361834,
+            4.19,
+            7.591299373685158
+          ],
+          "localMax": [
+            -1.8192316740361836,
+            5.75,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.9804051355015617,
+            4.19,
+            10.88560160750135
+          ],
+          "localMax": [
+            -2.6604051355015614,
+            5.75,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.3762514703087985,
+            4.19,
+            12.435861482238382
+          ],
+          "localMax": [
+            -3.056251470308798,
+            5.75,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            4.75,
+            8.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            4.75,
+            10.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            4.75,
+            12.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            4.19,
+            7.84
+          ],
+          "localMax": [
+            0.16,
+            5.75,
+            8.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            4.19,
+            11.24
+          ],
+          "localMax": [
+            0.16,
+            5.75,
+            11.56
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            4.19,
+            12.84
+          ],
+          "localMax": [
+            0.16,
+            5.75,
+            13.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.016342267924362,
+            4.75,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.597741572172491,
+            4.75,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.191511074383346,
+            4.75,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            1.8192316740361836,
+            4.19,
+            7.591299373685158
+          ],
+          "localMax": [
+            2.1392316740361834,
+            5.75,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            2.6604051355015614,
+            4.19,
+            10.88560160750135
+          ],
+          "localMax": [
+            2.9804051355015617,
+            5.75,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.056251470308798,
+            4.19,
+            12.435861482238382
+          ],
+          "localMax": [
+            3.3762514703087985,
+            5.75,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.8356009885949383,
+            4.75,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            4.941571825797159,
+            4.75,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            6.071073957407939,
+            4.75,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.605007105369264,
+            4.19,
+            6.8986628688809715
+          ],
+          "localMax": [
+            3.9250071053692643,
+            5.75,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.205135125151202,
+            4.19,
+            9.898594588155385
+          ],
+          "localMax": [
+            5.525135125151202,
+            5.75,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.958136546225054,
+            4.19,
+            11.310327161931578
+          ],
+          "localMax": [
+            6.2781365462250545,
+            5.75,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.8356009885949383,
+            10.15,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -4.941571825797159,
+            10.15,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -6.071073957407939,
+            10.15,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.9250071053692643,
+            9.59,
+            6.8986628688809715
+          ],
+          "localMax": [
+            -3.605007105369264,
+            11.15,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -5.525135125151202,
+            9.59,
+            9.898594588155385
+          ],
+          "localMax": [
+            -5.205135125151202,
+            11.15,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -6.2781365462250545,
+            9.59,
+            11.310327161931578
+          ],
+          "localMax": [
+            -5.958136546225054,
+            11.15,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.016342267924362,
+            10.15,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.597741572172491,
+            10.15,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.191511074383346,
+            10.15,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.1392316740361834,
+            9.59,
+            7.591299373685158
+          ],
+          "localMax": [
+            -1.8192316740361836,
+            11.15,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.9804051355015617,
+            9.59,
+            10.88560160750135
+          ],
+          "localMax": [
+            -2.6604051355015614,
+            11.15,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.3762514703087985,
+            9.59,
+            12.435861482238382
+          ],
+          "localMax": [
+            -3.056251470308798,
+            11.15,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            10.15,
+            8.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            10.15,
+            10.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            10.15,
+            12.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            9.59,
+            7.84
+          ],
+          "localMax": [
+            0.16,
+            11.15,
+            8.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            9.59,
+            11.24
+          ],
+          "localMax": [
+            0.16,
+            11.15,
+            11.56
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            9.59,
+            12.84
+          ],
+          "localMax": [
+            0.16,
+            11.15,
+            13.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.016342267924362,
+            10.15,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.597741572172491,
+            10.15,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.191511074383346,
+            10.15,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            1.8192316740361836,
+            9.59,
+            7.591299373685158
+          ],
+          "localMax": [
+            2.1392316740361834,
+            11.15,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            2.6604051355015614,
+            9.59,
+            10.88560160750135
+          ],
+          "localMax": [
+            2.9804051355015617,
+            11.15,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.056251470308798,
+            9.59,
+            12.435861482238382
+          ],
+          "localMax": [
+            3.3762514703087985,
+            11.15,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.8356009885949383,
+            10.15,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            4.941571825797159,
+            10.15,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            6.071073957407939,
+            10.15,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.605007105369264,
+            9.59,
+            6.8986628688809715
+          ],
+          "localMax": [
+            3.9250071053692643,
+            11.15,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.205135125151202,
+            9.59,
+            9.898594588155385
+          ],
+          "localMax": [
+            5.525135125151202,
+            11.15,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.958136546225054,
+            9.59,
+            11.310327161931578
+          ],
+          "localMax": [
+            6.2781365462250545,
+            11.15,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.8356009885949383,
+            15.55,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -4.941571825797159,
+            15.55,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -6.071073957407939,
+            15.55,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.9250071053692643,
+            14.99,
+            6.8986628688809715
+          ],
+          "localMax": [
+            -3.605007105369264,
+            16.55,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -5.525135125151202,
+            14.99,
+            9.898594588155385
+          ],
+          "localMax": [
+            -5.205135125151202,
+            16.55,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -6.2781365462250545,
+            14.99,
+            11.310327161931578
+          ],
+          "localMax": [
+            -5.958136546225054,
+            16.55,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.016342267924362,
+            15.55,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.597741572172491,
+            15.55,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.191511074383346,
+            15.55,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.1392316740361834,
+            14.99,
+            7.591299373685158
+          ],
+          "localMax": [
+            -1.8192316740361836,
+            16.55,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.9804051355015617,
+            14.99,
+            10.88560160750135
+          ],
+          "localMax": [
+            -2.6604051355015614,
+            16.55,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.3762514703087985,
+            14.99,
+            12.435861482238382
+          ],
+          "localMax": [
+            -3.056251470308798,
+            16.55,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            15.55,
+            8.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            15.55,
+            10.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            15.55,
+            12.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            14.99,
+            7.84
+          ],
+          "localMax": [
+            0.16,
+            16.55,
+            8.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            14.99,
+            11.24
+          ],
+          "localMax": [
+            0.16,
+            16.55,
+            11.56
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            14.99,
+            12.84
+          ],
+          "localMax": [
+            0.16,
+            16.55,
+            13.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.016342267924362,
+            15.55,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.597741572172491,
+            15.55,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.191511074383346,
+            15.55,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            1.8192316740361836,
+            14.99,
+            7.591299373685158
+          ],
+          "localMax": [
+            2.1392316740361834,
+            16.55,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            2.6604051355015614,
+            14.99,
+            10.88560160750135
+          ],
+          "localMax": [
+            2.9804051355015617,
+            16.55,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.056251470308798,
+            14.99,
+            12.435861482238382
+          ],
+          "localMax": [
+            3.3762514703087985,
+            16.55,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.8356009885949383,
+            15.55,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            4.941571825797159,
+            15.55,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            6.071073957407939,
+            15.55,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.605007105369264,
+            14.99,
+            6.8986628688809715
+          ],
+          "localMax": [
+            3.9250071053692643,
+            16.55,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.205135125151202,
+            14.99,
+            9.898594588155385
+          ],
+          "localMax": [
+            5.525135125151202,
+            16.55,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.958136546225054,
+            14.99,
+            11.310327161931578
+          ],
+          "localMax": [
+            6.2781365462250545,
+            16.55,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.8356009885949383,
+            20.95,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -4.941571825797159,
+            20.95,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -6.071073957407939,
+            20.95,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.9250071053692643,
+            20.39,
+            6.8986628688809715
+          ],
+          "localMax": [
+            -3.605007105369264,
+            21.95,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -5.525135125151202,
+            20.39,
+            9.898594588155385
+          ],
+          "localMax": [
+            -5.205135125151202,
+            21.95,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -6.2781365462250545,
+            20.39,
+            11.310327161931578
+          ],
+          "localMax": [
+            -5.958136546225054,
+            21.95,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.016342267924362,
+            20.95,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.597741572172491,
+            20.95,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.191511074383346,
+            20.95,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.1392316740361834,
+            20.39,
+            7.591299373685158
+          ],
+          "localMax": [
+            -1.8192316740361836,
+            21.95,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.9804051355015617,
+            20.39,
+            10.88560160750135
+          ],
+          "localMax": [
+            -2.6604051355015614,
+            21.95,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.3762514703087985,
+            20.39,
+            12.435861482238382
+          ],
+          "localMax": [
+            -3.056251470308798,
+            21.95,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            20.95,
+            8.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            20.95,
+            10.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            20.95,
+            12.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            20.39,
+            7.84
+          ],
+          "localMax": [
+            0.16,
+            21.95,
+            8.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            20.39,
+            11.24
+          ],
+          "localMax": [
+            0.16,
+            21.95,
+            11.56
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            20.39,
+            12.84
+          ],
+          "localMax": [
+            0.16,
+            21.95,
+            13.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.016342267924362,
+            20.95,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.597741572172491,
+            20.95,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.191511074383346,
+            20.95,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            1.8192316740361836,
+            20.39,
+            7.591299373685158
+          ],
+          "localMax": [
+            2.1392316740361834,
+            21.95,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            2.6604051355015614,
+            20.39,
+            10.88560160750135
+          ],
+          "localMax": [
+            2.9804051355015617,
+            21.95,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.056251470308798,
+            20.39,
+            12.435861482238382
+          ],
+          "localMax": [
+            3.3762514703087985,
+            21.95,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.8356009885949383,
+            20.95,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            4.941571825797159,
+            20.95,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            6.071073957407939,
+            20.95,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.605007105369264,
+            20.39,
+            6.8986628688809715
+          ],
+          "localMax": [
+            3.9250071053692643,
+            21.95,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.205135125151202,
+            20.39,
+            9.898594588155385
+          ],
+          "localMax": [
+            5.525135125151202,
+            21.95,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.958136546225054,
+            20.39,
+            11.310327161931578
+          ],
+          "localMax": [
+            6.2781365462250545,
+            21.95,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.8356009885949383,
+            26.349999999999998,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -4.941571825797159,
+            26.349999999999998,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -6.071073957407939,
+            26.349999999999998,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.9250071053692643,
+            25.79,
+            6.8986628688809715
+          ],
+          "localMax": [
+            -3.605007105369264,
+            27.349999999999998,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -5.525135125151202,
+            25.79,
+            9.898594588155385
+          ],
+          "localMax": [
+            -5.205135125151202,
+            27.349999999999998,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -6.2781365462250545,
+            25.79,
+            11.310327161931578
+          ],
+          "localMax": [
+            -5.958136546225054,
+            27.349999999999998,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.016342267924362,
+            26.349999999999998,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -2.597741572172491,
+            26.349999999999998,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            -3.191511074383346,
+            26.349999999999998,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.1392316740361834,
+            25.79,
+            7.591299373685158
+          ],
+          "localMax": [
+            -1.8192316740361836,
+            27.349999999999998,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -2.9804051355015617,
+            25.79,
+            10.88560160750135
+          ],
+          "localMax": [
+            -2.6604051355015614,
+            27.349999999999998,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -3.3762514703087985,
+            25.79,
+            12.435861482238382
+          ],
+          "localMax": [
+            -3.056251470308798,
+            27.349999999999998,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            26.349999999999998,
+            8.15
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            26.349999999999998,
+            10.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            0.0,
+            26.349999999999998,
+            12.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            25.79,
+            7.84
+          ],
+          "localMax": [
+            0.16,
+            27.349999999999998,
+            8.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            25.79,
+            11.24
+          ],
+          "localMax": [
+            0.16,
+            27.349999999999998,
+            11.56
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            -0.16,
+            25.79,
+            12.84
+          ],
+          "localMax": [
+            0.16,
+            27.349999999999998,
+            13.16
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.016342267924362,
+            26.349999999999998,
+            7.896636236941755
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            2.597741572172491,
+            26.349999999999998,
+            10.17358042796177
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.191511074383346,
+            26.349999999999998,
+            12.498970240067317
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            1.8192316740361836,
+            25.79,
+            7.591299373685158
+          ],
+          "localMax": [
+            2.1392316740361834,
+            27.349999999999998,
+            7.911299373685158
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            2.6604051355015614,
+            25.79,
+            10.88560160750135
+          ],
+          "localMax": [
+            2.9804051355015617,
+            27.349999999999998,
+            11.20560160750135
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.056251470308798,
+            25.79,
+            12.435861482238382
+          ],
+          "localMax": [
+            3.3762514703087985,
+            27.349999999999998,
+            12.755861482238382
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            3.8356009885949383,
+            26.349999999999998,
+            7.1910127976724905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            4.941571825797159,
+            26.349999999999998,
+            9.264495015406276
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous open radial exoskeletal service level deck surface",
+          "localOrigin": [
+            6.071073957407939,
+            26.349999999999998,
+            11.382093876070567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-cream-structural-stone",
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            3.605007105369264,
+            25.79,
+            6.8986628688809715
+          ],
+          "localMax": [
+            3.9250071053692643,
+            27.349999999999998,
+            7.218662868880972
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.205135125151202,
+            25.79,
+            9.898594588155385
+          ],
+          "localMax": [
+            5.525135125151202,
+            27.349999999999998,
+            10.218594588155385
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual local clear open service deck volume above support floor",
+          "localMin": [
+            5.958136546225054,
+            25.79,
+            11.310327161931578
+          ],
+          "localMax": [
+            6.2781365462250545,
+            27.349999999999998,
+            11.630327161931579
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

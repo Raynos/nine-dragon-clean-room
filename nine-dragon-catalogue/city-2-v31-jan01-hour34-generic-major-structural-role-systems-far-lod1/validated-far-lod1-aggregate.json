@@ -1,0 +1,166 @@
+{
+  "scope": "Optional far-only same-family source-independent models, predeclared 25% triangle reduction and identical-view 240/120px weighted IoU/min0.98 RGB mean/max3 p95/max15, all actual local triangle guards. Not additional design count, installed source, actual device FPS.",
+  "totalBaseTriangles": 41812,
+  "totalLOD1Triangles": 28820,
+  "triangleReductionPercent": 31.072419401128858,
+  "worstActualFixedProjection": {
+    "minIoU": 0.9973193407058716,
+    "maxMeanRGB": 1.1069589853286743,
+    "maxP95RGB": 7.0
+  },
+  "models": [
+    {
+      "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+      "baseSHA256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+      "lod1SHA256": "7b5af49991b59268554a676bc68057311fb5da65f2479575a922f23ecdaee90c",
+      "baseTriangles": 13936,
+      "lod1Triangles": 10064,
+      "allRoleComponentsCountExact": true,
+      "allMaterialFactorsAndEmbeddedPBRImageBytesExact": true,
+      "embeddedPBRMapHashes": [
+        "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+        "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+        "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+        "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+        "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+        "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+        "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+        "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+        "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949",
+        "1321d2450010d92c613d8a8a05a4a3c9e43c9c42a2a7ced42349bffe81a8ac02",
+        "d7b50cc133c6c55f6d9de9406373a597304e53e6e7be6ca86c0b95cdfbaa12fa",
+        "822636553981227b19a25c3045dfde837238ef021389ce40967ab168b10b1a52",
+        "e50a9807ae0bbaf5efa9e48678cb6ba628ead050137f18376d068cd5ea90f5f6",
+        "90d1a8a78d2980f8231190c9524021605d8587faff8344b54e364b658bafc21a",
+        "7e44abdab8c0dbd19ee4d2ef4dc1dc5d1aea0cd04dd0b71ffd6707547bcf3abd"
+      ],
+      "fixedProjectionProof": {
+        "file": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+        "baseSHA256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+        "lod1SHA256": "7b5af49991b59268554a676bc68057311fb5da65f2479575a922f23ecdaee90c",
+        "baseTriangles": 13936,
+        "lod1Triangles": 10064,
+        "triangleReductionPercent": 27.784156142365102,
+        "allFixedProjectionVisualGatesPass": true,
+        "views": [
+          {
+            "view": "front",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9999771118164062,
+                "weightedUnionMeanMaxRGB": 0.3021034598350525,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9999820590019226,
+                "weightedUnionMeanMaxRGB": 0.2299944907426834,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              }
+            ]
+          },
+          {
+            "view": "oblique",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9978916049003601,
+                "weightedUnionMeanMaxRGB": 0.7113605737686157,
+                "unionP95MaxRGB": 5.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9976149797439575,
+                "weightedUnionMeanMaxRGB": 0.6345747709274292,
+                "unionP95MaxRGB": 4.0,
+                "pass": true
+              }
+            ]
+          }
+        ]
+      },
+      "actualLocalGuardCount": 67
+    },
+    {
+      "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+      "baseSHA256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+      "lod1SHA256": "5b2a61f8d96daf6dd481e57db3e77da270c4bef5df25264feb66d092dc32ecbf",
+      "baseTriangles": 27876,
+      "lod1Triangles": 18756,
+      "allRoleComponentsCountExact": true,
+      "allMaterialFactorsAndEmbeddedPBRImageBytesExact": true,
+      "embeddedPBRMapHashes": [
+        "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+        "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+        "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+        "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+        "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+        "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949",
+        "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+        "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+        "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+        "e50a9807ae0bbaf5efa9e48678cb6ba628ead050137f18376d068cd5ea90f5f6",
+        "90d1a8a78d2980f8231190c9524021605d8587faff8344b54e364b658bafc21a",
+        "7e44abdab8c0dbd19ee4d2ef4dc1dc5d1aea0cd04dd0b71ffd6707547bcf3abd"
+      ],
+      "fixedProjectionProof": {
+        "file": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+        "baseSHA256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+        "lod1SHA256": "5b2a61f8d96daf6dd481e57db3e77da270c4bef5df25264feb66d092dc32ecbf",
+        "baseTriangles": 27876,
+        "lod1Triangles": 18756,
+        "triangleReductionPercent": 32.71631510977184,
+        "allFixedProjectionVisualGatesPass": true,
+        "views": [
+          {
+            "view": "front",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.999970018863678,
+                "weightedUnionMeanMaxRGB": 0.44146084785461426,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9999635815620422,
+                "weightedUnionMeanMaxRGB": 0.3590351641178131,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              }
+            ]
+          },
+          {
+            "view": "oblique",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9973372220993042,
+                "weightedUnionMeanMaxRGB": 1.1069589853286743,
+                "unionP95MaxRGB": 7.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9973193407058716,
+                "weightedUnionMeanMaxRGB": 0.972323477268219,
+                "unionP95MaxRGB": 5.0,
+                "pass": true
+              }
+            ]
+          }
+        ]
+      },
+      "actualLocalGuardCount": 154
+    }
+  ]
+}

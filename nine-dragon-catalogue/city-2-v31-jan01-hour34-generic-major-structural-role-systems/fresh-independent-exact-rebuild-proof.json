@@ -1,0 +1,36 @@
+{
+  "scope": "Independent fresh generation in empty destination from included original generic authoring source. Canonical and regenerated file hashes exactly identical, all five distinct models. Identical bytes later hardlinked to preserve paths and save local disk.",
+  "allExact": true,
+  "models": [
+    {
+      "model": "colossal-paired-inclined-compression-mast-exterior-frame.glb",
+      "canonicalSHA256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+      "independentRegenerationSHA256": "3a8bfe3b0986d861fe3c4ac3db2bdbedb32588f69cc9f047752edab926e7a701",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "skew-three-axis-deep-structural-crossing-transfer-node.glb",
+      "canonicalSHA256": "feb6a3a54bebbaa0d2c0babd9a62873b586936867e2a1a95764952b3bbd51345",
+      "independentRegenerationSHA256": "feb6a3a54bebbaa0d2c0babd9a62873b586936867e2a1a95764952b3bbd51345",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+      "canonicalSHA256": "35868a19294ec65dd7d7613af157ad5f2c12cf2f3d38be08cf26434b9396b28e",
+      "independentRegenerationSHA256": "35868a19294ec65dd7d7613af157ad5f2c12cf2f3d38be08cf26434b9396b28e",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+      "canonicalSHA256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+      "independentRegenerationSHA256": "ff4918f51fda6e64b7858393a18446a36b572848d49b5b5d68e96a0b452e9bc9",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+      "canonicalSHA256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+      "independentRegenerationSHA256": "69df6ac1f72f716f7c7bc30567738c56d90dc6130887059b00bb09771787c4d0",
+      "exactByteIdentical": true
+    }
+  ]
+}
