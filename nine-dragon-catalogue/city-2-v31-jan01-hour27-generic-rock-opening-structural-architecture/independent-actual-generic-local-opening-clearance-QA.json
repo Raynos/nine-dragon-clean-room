@@ -1,0 +1,257 @@
+{
+  "scope": "Actual original generic stand-alone GLB binary, every world-baked indexed triangle checked against independently declared generic empty physical opening, fixture and route volumes; exact independent 13x13 actual local XY ray grid through guarded Z extents. Conservative triangle bounds must have zero overlap. No original source placements, real capsule/nav, game geometry/collision or source-fit proof. Source authority integration required.",
+  "models": [
+    {
+      "model": "tiered-mineral-rock-opening-bank.glb",
+      "sha256": "e6a5f1808d6206f9716b1a0187ede2c24d82a97852188ba6ada619bc1a1c9df9",
+      "guards": [
+        {
+          "role": "through-opening",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -1.5,
+            2.55,
+            -3.0
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            1.5,
+            5.1,
+            4.0
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 16692,
+          "overlapNodeNames": []
+        },
+        {
+          "role": "original-fixture-clear-volume-placeholder",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -2.24,
+            1.9,
+            0.03
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            2.24,
+            5.72,
+            4.0
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 16692,
+          "overlapNodeNames": []
+        }
+      ],
+      "allActualLocalGuardVolumesEmpty": true
+    },
+    {
+      "model": "side-anchored-rock-opening-service-ledge.glb",
+      "sha256": "4d641d13c6833a919523c81c9ff9c1fdc03b3c5d16dce3cb7c9c38c295c189e6",
+      "guards": [
+        {
+          "role": "through-opening",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -1.52,
+            2.25,
+            -3.0
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            1.52,
+            4.85,
+            4.3
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 12644,
+          "overlapNodeNames": []
+        },
+        {
+          "role": "source-window-fixture-placeholder",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -2.22,
+            1.62,
+            0.04
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            2.22,
+            5.45,
+            4.3
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 12644,
+          "overlapNodeNames": []
+        },
+        {
+          "role": "already-existing-route-must-remain-clear",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -1.12,
+            0.2,
+            -0.03
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            1.12,
+            2.2,
+            4.3
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 12644,
+          "overlapNodeNames": []
+        }
+      ],
+      "allActualLocalGuardVolumesEmpty": true
+    },
+    {
+      "model": "cut-face-terrace-bearing-rock-relief.glb",
+      "sha256": "6fc79aa177ffe2b3be148e2885222ffa7b37bf56a0ae517648b0bcd1b8056c7e",
+      "guards": [
+        {
+          "role": "through-opening",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -1.58,
+            2.15,
+            -3.2
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            1.58,
+            5.16,
+            4.2
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 18472,
+          "overlapNodeNames": []
+        },
+        {
+          "role": "source-frame-fixture-clearance-placeholder",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -2.32,
+            1.5,
+            0.045
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            2.32,
+            5.82,
+            4.2
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 18472,
+          "overlapNodeNames": []
+        }
+      ],
+      "allActualLocalGuardVolumesEmpty": true
+    },
+    {
+      "model": "tall-paired-rock-home-retaining-frame.glb",
+      "sha256": "375acb25e1d2944c2f5f833d472c37d4f6e74bfe2973b64b96d611e202f8cee8",
+      "guards": [
+        {
+          "role": "continuous-reserved-existing-opening-band",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -1.83,
+            2.1,
+            -3.2
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            1.83,
+            8.6,
+            4.5
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 15856,
+          "overlapNodeNames": []
+        },
+        {
+          "role": "source-existing-fixtures-along-band-placeholder",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -2.56,
+            1.45,
+            0.04
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            2.56,
+            9.3,
+            4.5
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 15856,
+          "overlapNodeNames": []
+        }
+      ],
+      "allActualLocalGuardVolumesEmpty": true
+    },
+    {
+      "model": "rock-home-entry-rain-canopy-drain-frame.glb",
+      "sha256": "db2db2572146e7eedd69391c3bb8aa0cd7b9036da87f25542b849875b8a02162",
+      "guards": [
+        {
+          "role": "through-existing-door-opening",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -1.08,
+            0.05,
+            -3.0
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            1.08,
+            2.82,
+            4.5
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 14392,
+          "overlapNodeNames": []
+        },
+        {
+          "role": "existing-lamp-fixture-and-approach-placeholder",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -1.92,
+            0.03,
+            0.025
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            1.92,
+            3.54,
+            4.5
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 14392,
+          "overlapNodeNames": []
+        },
+        {
+          "role": "existing-route-clearance-not-new-floor",
+          "genericLocalOpeningOrFixtureGuardMin": [
+            -1.24,
+            0.03,
+            -0.1
+          ],
+          "genericLocalOpeningOrFixtureGuardMax": [
+            1.24,
+            2.85,
+            4.5
+          ],
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualIndependentRayHitCount": 0,
+          "actualIndependentRayCount": 169,
+          "actualTrianglesTested": 14392,
+          "overlapNodeNames": []
+        }
+      ],
+      "allActualLocalGuardVolumesEmpty": true
+    }
+  ],
+  "allGenericLocalGuardVolumesEmpty": true
+}
