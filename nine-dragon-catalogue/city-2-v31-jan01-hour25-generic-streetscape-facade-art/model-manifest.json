@@ -1,0 +1,115 @@
+{
+  "scope": "Five independently authored modular architecture models; no source-specific placements or installation.",
+  "models": [
+    {
+      "file": "three-face-chamfered-masonry-corner-arcade.glb",
+      "bytes": 1791720,
+      "sha256": "b3e802d2755786a47a751f44afa0690dc02fd615022bf433b03c0a8ea4a1ed01",
+      "triangles": 19988,
+      "nodes": 1,
+      "materials": 9,
+      "minLocal": [
+        -2.9581000804901123,
+        0.0,
+        -13.348099708557129
+      ],
+      "maxLocal": [
+        13.348099708557129,
+        20.219999313354492,
+        2.9581000804901123
+      ],
+      "trueOpenArchBays": 8,
+      "upperWindowBayGroups": 32,
+      "noFullBuildingShell": true,
+      "canonicalDesign": true
+    },
+    {
+      "file": "sawtooth-industrial-daylight-clerestory-frame.glb",
+      "bytes": 677928,
+      "sha256": "eae6ce311436d03235d9250498d098752155cc0d898951259a6a7c25db8ec566",
+      "triangles": 5480,
+      "nodes": 1,
+      "materials": 9,
+      "minLocal": [
+        -10.359999656677246,
+        0.0,
+        -6.199999809265137
+      ],
+      "maxLocal": [
+        10.359999656677246,
+        9.23425006866455,
+        0.7450000047683716
+      ],
+      "trueOpenLowerBays": 4,
+      "trueOpenSawtoothClerestoryBays": 4,
+      "noGlazingNoFullWalkDeck": true,
+      "canonicalDesign": true
+    },
+    {
+      "file": "six-storey-open-ceramic-ventilation-service-facade.glb",
+      "bytes": 1309744,
+      "sha256": "e6d7a6da308a739eb331e8ec208a060ff155674d0fdc8c07f3e98652aefffb8c",
+      "triangles": 14372,
+      "nodes": 1,
+      "materials": 10,
+      "minLocal": [
+        -8.324999809265137,
+        -0.1599999964237213,
+        -0.6150000095367432
+      ],
+      "maxLocal": [
+        8.324999809265137,
+        22.149999618530273,
+        0.699999988079071
+      ],
+      "independentVentilationPanels": 27,
+      "largeServiceGaps": 9,
+      "noBackingOrOriginalApertureFitClaim": true,
+      "canonicalDesign": true
+    },
+    {
+      "file": "five-bay-stepped-hillside-revetment-buttress-wall.glb",
+      "bytes": 844356,
+      "sha256": "389d8852f4787674b9b2e508a4a35393e6e2b252ee63d0b2f9dfdfa52cd4268c",
+      "triangles": 8880,
+      "nodes": 1,
+      "materials": 6,
+      "minLocal": [
+        -13.135000228881836,
+        0.0,
+        -0.8100000023841858
+      ],
+      "maxLocal": [
+        13.135000228881836,
+        12.199999809265137,
+        1.4299999475479126
+      ],
+      "deepArchedRecesses": 5,
+      "notAReplacementForSourceAperture": true,
+      "noNewFreeStandingBuilding": true,
+      "canonicalDesign": true
+    },
+    {
+      "file": "split-wing-three-storey-timber-terrace-frontage.glb",
+      "bytes": 1435464,
+      "sha256": "a9b4714dca6efef1e68df72111c198f2efab165f8b5f8b43c02094ddf4e2299f",
+      "triangles": 16232,
+      "nodes": 1,
+      "materials": 7,
+      "minLocal": [
+        -8.125,
+        0.0,
+        -1.684999942779541
+      ],
+      "maxLocal": [
+        8.125,
+        11.025717735290527,
+        2.1424999237060547
+      ],
+      "openMiddleCorridorNominalM": 2.2,
+      "twoIndependentTerraceWings": true,
+      "noExistingWalkDeckOrSourceFitClaim": true,
+      "canonicalDesign": true
+    }
+  ]
+}
