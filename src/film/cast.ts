@@ -149,18 +149,20 @@ export class RealPerson {
       if (fist > 0.01 && !bound) for (let f = 1; f < 5; f++) for (let j = 0; j < 3; j++) { const b = rig.finger(s, f, j); S.localQ[b].copy(rig.localQ[b]).multiply(Q().setFromAxisAngle(ACROSS, -[1.25, 1.5, 0.95][j] * fist)); }
     }
     if (this.touch) {
-      const { wrist, palm, fingers, reach } = this.touch;
-      const turn = this.turn[id.handR].clone().slerp(own.clone().multiply(palm), reach);
-      const point = this.at[id.handR].clone().lerp(local(wrist), reach);
-      const elbow = V(-.55, -.8, -.55).lerp(V(0, -1, 0).applyQuaternion(turn), .8 * Math.sin(reach * Math.PI / 2));
+      const { wrist, palm, fingers, reach, left } = this.touch;
+      const hand = left ? id.handL : id.handR, forearm = left ? id.foreL : id.foreR;
+      const turn = this.turn[hand].clone().slerp(own.clone().multiply(palm), reach);
+      const point = this.at[hand].clone().lerp(local(wrist), reach);
+      const elbow = left ? V(.55, -.8, -.55).lerp(left, reach) :
+        V(-.55, -.8, -.55).lerp(V(0, -1, 0).applyQuaternion(turn), .8 * Math.sin(reach * Math.PI / 2));
       // Lifting the wrist to the brim does not mean lifting the whole
       // elbow past her eyes. It travels forward and opens underneath.
       if (this.touch.low) elbow.lerp(V(-.35, .05, .72), this.touch.low);
-      this.limb(id.armR, id.foreR, id.handR, point, elbow, turn);
+      this.limb(left ? id.armL : id.armR, forearm, hand, point, elbow, turn);
       if (this.touch.loose) {
-        const fore = this.at[id.handR].clone().sub(this.at[id.foreR]).normalize();
+        const fore = this.at[hand].clone().sub(this.at[forearm]).normalize();
         const along = V(0, 1, 0).applyQuaternion(turn), bend = along.angleTo(fore);
-        if (bend > .91) this.set(id.handR, Q().setFromAxisAngle(along.cross(fore).normalize(), (bend - .91) * this.touch.loose).multiply(turn));
+        if (bend > .91) this.set(hand, Q().setFromAxisAngle(along.cross(fore).normalize(), (bend - .91) * this.touch.loose).multiply(turn));
       }
       for (const { joint, q } of fingers) S.localQ[joint].slerp(q, reach);
     }

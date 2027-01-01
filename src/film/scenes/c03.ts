@@ -8,7 +8,8 @@ import { ROOF } from '../ground';
 import '../clips';
 
 /** along the roof: where the two of them are; and the hatch where Ho sits */
-const Z = 2.4, HATCH = -4.6;
+const Z = 2.4;
+export const HATCH = -4.6, HO_X = .62;
 /** how far the scene is turned on the roof (rad) */
 export const ROUND = Math.PI;
 /** the cuts (s): the hat, her point, her words, what she looks at, the question, his answer, her boot, the fall, the roof, black */
@@ -25,7 +26,7 @@ export const SLICE = T.hat + 0.42;
 /** he goes: over the edge, down, and onto his line, which brakes him; then the sign comes down with him */
 const OVER = 0.52, FALLS = 1.7, REEL = 1.25;
 /** the slice settles there, before his knees */
-export const STRAW = [1.02, 0, HATCH - 0.16] as const;
+export const STRAW = [1, 0, HATCH - .425] as const;
 /** and is in Ho's hand from here on */
 export const PICKS = T.ho + 1.2;
 export const BITES = T.off + OVER + FALLS + REEL;
@@ -45,7 +46,7 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
   cast: {
     hero: { at: [HE, 0, Z], facing: -Math.PI / 2 },
     zhen: { at: [SHE, 0, Z], facing: Math.PI / 2, height: 1.72 },
-    ho: { at: [0.62, 0, HATCH], facing: 1.75, height: 1.68 },
+    ho: { at: [HO_X, 0, HATCH], facing: 1.75, height: 1.68 },
   },
   length: T.end,
 
@@ -78,7 +79,7 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     hero: [{ t: 0, at: 'zhen:eyes' }, { t: SLICE + 0.1, at: [HE - 0.5, 1.45, Z + 0.3] }, { t: SLICE + 1.5, at: 'zhen:eyes' }],
     zhen: [{ t: 0, at: 'hero:eyes' }, // Only look away from him on “second post”. Hold his eyes on “mine”.
       { t: T.words + 1.7, at: [LIP + 4, -.5, Z + 2.8] }, { t: T.words + 2.82, at: 'hero:eyes' }, { t: T.cut + 0.3, at: [LIP + 3, -12, Z] }, { t: T.boot - 0.2, at: 'hero:chest' }, { t: T.off + 0.4, at: [6, -26, 1.2] }, { t: T.ho + 0.3, at: null }],
-    ho: [{ t: 0, at: 'hero:chest' }, { t: T.ho, at: STRAW }, { t: PICKS + 0.2, at: 'ho:handL' }],
+    ho: [{ t: 0, at: 'hero:chest' }, { t: T.ho, at: STRAW }, { t: PICKS + .09, at: 'ho:handL' }],
   },
   gestures: {},
   faces: {
@@ -135,7 +136,9 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     ho: [
       // down against the hatch, his arms round his knees
       { t: 0, crouch: 0.47, bend: 20, left: { by: [0.12, 0.62, 0.42] }, right: { by: [-0.12, 0.62, 0.42] }, over: 0 },
-      { t: T.ho + 0.55, left: [STRAW[0], 0.1, STRAW[2]], bend: 52, crouch: 0.54, over: 0.42 }, { t: T.ho + 1.05, fistL: 0.6, over: 0.12 }, { t: PICKS, left: { by: [0.02, 1.34, 0.42] }, bend: 14, crouch: 0.47, over: 0.55 },
+      { t: T.ho + .29, left: [STRAW[0], .09, STRAW[2]], bend: 76, crouch: .69, over: .62 },
+      { t: PICKS - .17, fistL: .36, over: .155 },
+      { t: PICKS + .035, left: [1.045, 1.005, HATCH - .20], bend: 14, crouch: .47, over: .57 },
     ],
   },
 
@@ -172,7 +175,9 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     { t: T.near, name: 'her boot', frame: ['zhen:top', 'zhen:belt', [HE + 0.7, 1.75, Z], [HE + 0.7, 0.9, Z]], az: 344, el: -2, fov: 34, fill: 0.7, push: 1.12, track: 0, tall: { fov: 50, fill: 0.7 } },
     // 5. it comes down after him, beside the car, so that he is a tenth of the picture's height to the last
     { t: T.fall, name: 'the fall', frame: ['hero:chest'], from: [LIP + 0.35, 2.1, Z - 1.5], to: [LIP + 2, -11, Z + 0.5], az: 0, el: 60, fov: 32, track: 7, tall: { fov: 42 } },
-    { t: T.ho, name: 'the slice of straw', frame: ['ho:head', STRAW], az: 140, el: 12, fov: 24, fill: 0.86, push: 0.96, track: 0, tall: { fov: 40, fill: 0.6, push: 0.98 } },
+    // Inside the rail, first down on the wet roof and then up with him.
+    { t: T.ho, name: 'the slice of straw', frame: [[1, .095, STRAW[2]]], from: [1.56, .23, -5.47], to: [1.48, .155, -5.53], az: 128, el: 9, fov: 27, track: 0, tall: { fov: 44 } },
+    { t: PICKS + .19, name: 'Ho keeps it', frame: ['ho:head', 'ho:handL'], from: [1.80, .54, -5.44], to: [1.53, .866, -5.269], az: 125, el: 9, fov: 37, track: 11, tall: { fov: 55 } },
     { t: T.black, name: 'both hands', frame: ['ho:head'], az: 190, el: 7, fov: 26, fill: 0.5, track: 0 },
   ],
 }; };

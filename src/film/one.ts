@@ -35,7 +35,7 @@ const PYLONS = 60, BETWEEN = 32;
 /** a scene as a beat of the page. Its own time may go slower than the page's: then a tick of the page is less than one of the scene */
 const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   const g = c.game; await readies(g);
-  const cast = await people(), nums: Record<string, number> = { helmet: 0, dip: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 }, scene = data(g), third = scene.id === 'c03', props = third ? new Defeat(cast.get('hero')!.body, cast.get('hero')!.head, cast.get('ho')?.body ?? null, cast.get('zhen')!.body) : null;
+  const cast = await people(), nums: Record<string, number> = { helmet: 0, dip: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 }, scene = data(g), third = scene.id === 'c03', props = third ? new Defeat(cast.get('hero')!.body, cast.get('hero')!.head, cast.get('ho')!.body, cast.get('zhen')!.body) : null;
   const can = third ? null : pail ??= new RollingPail(cast.get('ho')!.body.body.s);
   if (c.fresh) { const at = g.deck!.point(0.8, 2.9); g.put({ at: { ...at, y: at.y + 0.03 }, facing: Math.PI / 2 }); }
   const scenes = new ScenePlayer({ hero: g.hero, cam: g.cam, phys: g.fight.phys, rides: g.rides, stage: {
@@ -76,7 +76,10 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
         if (who === 'ho') p.askew = nums.helmet;
         if (who === 'zhen') speak?.(t, a);
         p.roof(dt * scenes.pace, g.scene);
-        p.drawn = third; p.show(a, dt * scenes.pace, air, fresh, who === 'zhen' ? pull?.(t) ?? setHat?.(t) : undefined);
+        const touch = who === 'zhen' ? pull?.(t) ?? setHat?.(t) :
+          who === 'ho' ? props?.keepsake.reach(t, a.pos, g.deck!.pose) : undefined;
+        p.drawn = third;
+        p.show(a, dt * scenes.pace, air, fresh, touch);
       }
       films(bounce(t), g);
       if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3]); }

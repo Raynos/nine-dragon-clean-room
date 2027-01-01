@@ -27,6 +27,8 @@ const brace = [
 ];
 
 export interface Touch {
+  /** A pole in body space for Ho's left elbow. Otherwise use the officer's right hand. */
+  left?: Vector3;
   wrist: Vector3;
   palm: Quaternion;
   fingers: { joint: number; q: Quaternion }[];
