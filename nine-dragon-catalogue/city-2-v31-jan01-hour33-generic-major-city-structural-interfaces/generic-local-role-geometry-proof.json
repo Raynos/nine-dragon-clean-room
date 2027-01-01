@@ -1,0 +1,2764 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent model local apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+      "actualSHA256": "e4f9f05634a311183b89603844ca06acdeeceda47b6ec4f4c54ef5f0c447aaad",
+      "tests": [
+        {
+          "test": "actual unobstructed lower through-way between major structural bearings",
+          "localMin": [
+            -10.1,
+            2.0,
+            -3.9
+          ],
+          "localMax": [
+            10.1,
+            4.45,
+            3.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            2.3,
+            -3.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            3.3,
+            -3.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            4.2,
+            -3.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            2.3,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            3.3,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            4.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            2.3,
+            3.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            3.3,
+            3.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual longitudinal lower structural clearance",
+          "localOrigin": [
+            -11.1,
+            4.2,
+            3.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual raised common open principal platform",
+          "localMin": [
+            -10.2,
+            8.75,
+            -4.5
+          ],
+          "localMax": [
+            10.2,
+            10.4,
+            4.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            -9.5,
+            9.15,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            -9.5,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            -9.5,
+            9.15,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            -4.4,
+            9.15,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            -4.4,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            -4.4,
+            9.15,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            0.0,
+            9.15,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            0.0,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            0.0,
+            9.15,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            4.4,
+            9.15,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            4.4,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            4.4,
+            9.15,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            9.5,
+            9.15,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            9.5,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper common floor bearing first hit",
+          "localOrigin": [
+            9.5,
+            9.15,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual wider offset platform wing surface",
+          "localOrigin": [
+            -1.5,
+            9.2,
+            6.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual wider offset platform wing surface",
+          "localOrigin": [
+            2.0,
+            9.2,
+            6.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual wider offset platform wing surface",
+          "localOrigin": [
+            6.5,
+            9.2,
+            6.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual wider offset platform wing surface",
+          "localOrigin": [
+            9.5,
+            9.2,
+            6.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+      "actualSHA256": "76140bc3bb49fa5ac523c4fb68160540a084820a9178e2cdd56187b840529b27",
+      "tests": [
+        {
+          "test": "actual through upper sheltered walkway head/side clearance",
+          "localMin": [
+            -11.1,
+            6.02,
+            -1.87
+          ],
+          "localMax": [
+            11.1,
+            8.3,
+            1.87
+          ],
+          "broadCandidates": 112,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            6.2,
+            -1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            7.3,
+            -1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            8.2,
+            -1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            6.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            7.3,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            8.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            6.2,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            7.3,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous upper walkway clearance",
+          "localOrigin": [
+            -12.0,
+            8.2,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -10.0,
+            6.4,
+            -1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -10.0,
+            6.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -10.0,
+            6.4,
+            1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -6.0,
+            6.4,
+            -1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -6.0,
+            6.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -6.0,
+            6.4,
+            1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -2.0,
+            6.4,
+            -1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -2.0,
+            6.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            -2.0,
+            6.4,
+            1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            2.0,
+            6.4,
+            -1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            2.0,
+            6.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            2.0,
+            6.4,
+            1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            6.0,
+            6.4,
+            -1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            6.0,
+            6.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            6.0,
+            6.4,
+            1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            10.0,
+            6.4,
+            -1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            10.0,
+            6.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper covered walkway physical floor",
+          "localOrigin": [
+            10.0,
+            6.4,
+            1.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "passed": true
+        },
+        {
+          "test": "genuine empty lower carrier central clearance below stationary track",
+          "localMin": [
+            -10.9,
+            1.2,
+            -0.34
+          ],
+          "localMax": [
+            10.9,
+            2.33,
+            0.34
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            -9.0,
+            2.1,
+            -0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            -9.0,
+            2.1,
+            0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            -4.4,
+            2.1,
+            -0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            -4.4,
+            2.1,
+            0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            0.0,
+            2.1,
+            -0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 15,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            0.0,
+            2.1,
+            0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 15,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            4.4,
+            2.1,
+            -0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            4.4,
+            2.1,
+            0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            9.0,
+            2.1,
+            -0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        },
+        {
+          "test": "actual fixed guide track lower bearing face",
+          "localOrigin": [
+            9.0,
+            2.1,
+            0.69
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "deep-blue-black-iron",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "recessed-institutional-upper-gallery-and-open-lower-bearing-bays.glb",
+      "actualSHA256": "5a96bd0a21e7d1fc18938d77ef5ad70f752f5920b6e4cd69444de68c56057394",
+      "tests": [
+        {
+          "test": "actual lower large institutional deep bay aperture",
+          "localMin": [
+            -7.25,
+            1.3,
+            -3.3
+          ],
+          "localMax": [
+            -3.9499999999999997,
+            5.5,
+            3.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            -5.6,
+            2.0,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            -5.6,
+            3.5,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            -5.6,
+            5.0,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower large institutional deep bay aperture",
+          "localMin": [
+            -1.65,
+            1.3,
+            -3.3
+          ],
+          "localMax": [
+            1.65,
+            5.5,
+            3.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            0.0,
+            2.0,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            0.0,
+            3.5,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            0.0,
+            5.0,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower large institutional deep bay aperture",
+          "localMin": [
+            3.9499999999999997,
+            1.3,
+            -3.3
+          ],
+          "localMax": [
+            7.25,
+            5.5,
+            3.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            5.6,
+            2.0,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            5.6,
+            3.5,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower institutional bay through full wall depth",
+          "localOrigin": [
+            5.6,
+            5.0,
+            -3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 7.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear upper institutional main gallery path",
+          "localMin": [
+            -8.8,
+            9.0,
+            -2.0
+          ],
+          "localMax": [
+            8.8,
+            11.55,
+            2.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            -8.0,
+            9.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            -8.0,
+            9.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            -8.0,
+            9.4,
+            1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            -4.0,
+            9.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            -4.0,
+            9.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            -4.0,
+            9.4,
+            1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            0.0,
+            9.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            0.0,
+            9.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            0.0,
+            9.4,
+            1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            4.0,
+            9.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            4.0,
+            9.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            4.0,
+            9.4,
+            1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            8.0,
+            9.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            8.0,
+            9.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual upper institutional floor first hit",
+          "localOrigin": [
+            8.0,
+            9.4,
+            1.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.84,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "genuine open rear institutional ventilation space between bars",
+          "localOrigin": [
+            -5.199999999999999,
+            10.5,
+            -3.16
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "genuine open rear institutional ventilation space between bars",
+          "localOrigin": [
+            0.4,
+            10.5,
+            -3.16
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "genuine open rear institutional ventilation space between bars",
+          "localOrigin": [
+            6.0,
+            10.5,
+            -3.16
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous overhead gallery cover",
+          "localOrigin": [
+            -5.6,
+            13.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous overhead gallery cover",
+          "localOrigin": [
+            0.0,
+            13.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-render",
+          "passed": true
+        },
+        {
+          "test": "actual broad continuous overhead gallery cover",
+          "localOrigin": [
+            5.6,
+            13.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-render",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "asymmetrical-theatre-arrival-terrace-and-service-stage-portal-bank.glb",
+      "actualSHA256": "cc1d6b19e07151d2c8c94fda7979df2e34cf30522075577068d141196e4f9ad3",
+      "tests": [
+        {
+          "test": "actual high open primary stage approach and service gateway",
+          "localMin": [
+            0.2,
+            0.2,
+            -1.7
+          ],
+          "localMax": [
+            3.8,
+            7.8,
+            4.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual left recessed public arrival entry above raised step/landing",
+          "localMin": [
+            -7.1,
+            1.4,
+            -1.7
+          ],
+          "localMax": [
+            -4.0,
+            6.1,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear through-depth arrival access",
+          "localOrigin": [
+            1.0,
+            0.6,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 6.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear through-depth arrival access",
+          "localOrigin": [
+            3.0,
+            2.4,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 6.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear through-depth arrival access",
+          "localOrigin": [
+            2.0,
+            5.8,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 6.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear through-depth arrival access",
+          "localOrigin": [
+            2.9,
+            7.0,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 6.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear through-depth arrival access",
+          "localOrigin": [
+            -5.8,
+            2.7,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 6.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear through-depth arrival access",
+          "localOrigin": [
+            -6.4,
+            5.8,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 6.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual primary stage service apron solid walk surface",
+          "localOrigin": [
+            -1.0,
+            0.54,
+            3.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual primary stage service apron solid walk surface",
+          "localOrigin": [
+            1.5,
+            0.54,
+            3.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-red-oxide-stone",
+          "passed": true
+        },
+        {
+          "test": "actual primary stage service apron solid walk surface",
+          "localOrigin": [
+            4.5,
+            0.54,
+            3.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual primary stage service apron solid walk surface",
+          "localOrigin": [
+            7.7,
+            0.54,
+            3.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual primary stage service apron solid walk surface",
+          "localOrigin": [
+            9.0,
+            0.54,
+            3.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.75,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cream-clinic-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual public approach stair tread",
+          "localOrigin": [
+            -5.7,
+            0.9,
+            4.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-red-oxide-stone",
+          "passed": true
+        },
+        {
+          "test": "actual public approach stair tread",
+          "localOrigin": [
+            -5.7,
+            1.09,
+            4.17
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual public approach stair tread",
+          "localOrigin": [
+            -5.7,
+            1.28,
+            3.4899999999999993
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-red-oxide-stone",
+          "passed": true
+        },
+        {
+          "test": "actual public approach stair tread",
+          "localOrigin": [
+            -5.7,
+            1.47,
+            2.8099999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual public approach stair tread",
+          "localOrigin": [
+            -5.7,
+            1.66,
+            2.1299999999999994
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-red-oxide-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+      "actualSHA256": "539ea7e9dedb322ea65b02f8874b7616e1a12bb1ccb5d67d3036dcdb1a5ab95a",
+      "tests": [
+        {
+          "test": "actual open front technical inspection gallery bay user role",
+          "localMin": [
+            -7.68,
+            0.48,
+            -2.8
+          ],
+          "localMax": [
+            -5.48,
+            5.7,
+            4.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            -6.58,
+            0.7,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            -6.58,
+            2.7,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            -6.58,
+            5.2,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front technical inspection gallery bay user role",
+          "localMin": [
+            -3.3000000000000003,
+            0.48,
+            -2.8
+          ],
+          "localMax": [
+            -1.1,
+            5.7,
+            4.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            -2.2,
+            0.7,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            -2.2,
+            2.7,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            -2.2,
+            5.2,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front technical inspection gallery bay user role",
+          "localMin": [
+            1.1,
+            0.48,
+            -2.8
+          ],
+          "localMax": [
+            3.3000000000000003,
+            5.7,
+            4.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            2.2,
+            0.7,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            2.2,
+            2.7,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            2.2,
+            5.2,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front technical inspection gallery bay user role",
+          "localMin": [
+            5.48,
+            0.48,
+            -2.8
+          ],
+          "localMax": [
+            7.68,
+            5.7,
+            4.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            6.58,
+            0.7,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            6.58,
+            2.7,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed technical front gallery approach from outdoors",
+          "localOrigin": [
+            6.58,
+            5.2,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual through-depth rear ventilation slot between stationary bars",
+          "localOrigin": [
+            -7.445,
+            2.82,
+            -3.98
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual through-depth rear ventilation slot between stationary bars",
+          "localOrigin": [
+            -6.245,
+            2.82,
+            -3.98
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            -6.525,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            -6.525,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            -6.525,
+            0.8,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual through-depth rear ventilation slot between stationary bars",
+          "localOrigin": [
+            -3.0949999999999998,
+            2.82,
+            -3.98
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual through-depth rear ventilation slot between stationary bars",
+          "localOrigin": [
+            -1.8949999999999998,
+            2.82,
+            -3.98
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            -2.175,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            -2.175,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            -2.175,
+            0.8,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual through-depth rear ventilation slot between stationary bars",
+          "localOrigin": [
+            1.255,
+            2.82,
+            -3.98
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual through-depth rear ventilation slot between stationary bars",
+          "localOrigin": [
+            2.455,
+            2.82,
+            -3.98
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            2.175,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            2.175,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            2.175,
+            0.8,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual through-depth rear ventilation slot between stationary bars",
+          "localOrigin": [
+            5.605,
+            2.82,
+            -3.98
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual through-depth rear ventilation slot between stationary bars",
+          "localOrigin": [
+            6.805000000000001,
+            2.82,
+            -3.98
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            6.525,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            6.525,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual complete technical service floor first hit",
+          "localOrigin": [
+            6.525,
+            0.8,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.78,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous fixed outer inspection apron canopy",
+          "localOrigin": [
+            -6.0,
+            7.2,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "blue-green-patina",
+          "passed": true
+        },
+        {
+          "test": "actual continuous fixed outer inspection apron canopy",
+          "localOrigin": [
+            -2.0,
+            7.2,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "blue-green-patina",
+          "passed": true
+        },
+        {
+          "test": "actual continuous fixed outer inspection apron canopy",
+          "localOrigin": [
+            2.0,
+            7.2,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "blue-green-patina",
+          "passed": true
+        },
+        {
+          "test": "actual continuous fixed outer inspection apron canopy",
+          "localOrigin": [
+            6.0,
+            7.2,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "blue-green-patina",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

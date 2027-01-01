@@ -1,0 +1,1702 @@
+{
+  "scope": "Actual generic exported standard GLB local structural visual opening/deck/headroom/material/physical support checks. No source collision, gameplay, placement, engineering or machine simulation.",
+  "models": [
+    {
+      "file": "offset-suspended-drum-shed-service-spine.glb",
+      "actualSHA256": "07b81f48b406c83d8450a446f1ebdb8a390823cc1e3e2bae2c1699fbd790b57d",
+      "actualEmbeddedImageEdgesByteExact": 54,
+      "roleTests": {
+        "openLargeCentralUnderHangingBankClearance": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "actualThreeSuspendedServiceShedFloors": [
+          {
+            "expectedGenericDeckY": 12.44,
+            "actualTop": {
+              "material": "drum_floor_worn",
+              "distance": 0.3500004196166984,
+              "worldHit": [
+                -11.0,
+                12.4399995803833,
+                -1.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 11.44,
+            "actualTop": {
+              "material": "drum_floor_worn",
+              "distance": 0.35000041961669837,
+              "worldHit": [
+                -2.0,
+                11.4399995803833,
+                0.8
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 12.94,
+            "actualTop": {
+              "material": "drum_floor_worn",
+              "distance": 0.35000041961669837,
+              "worldHit": [
+                10.1,
+                12.9399995803833,
+                -0.4
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualClearUpperServiceDeck": [
+          {
+            "expectedLocalY": 20.66,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000015258789253,
+              "worldHit": [
+                -15.0,
+                20.65999984741211,
+                3.3
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 20.66,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000015258789253,
+              "worldHit": [
+                -10.0,
+                20.65999984741211,
+                3.3
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 20.66,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000015258789253,
+              "worldHit": [
+                -5.0,
+                20.65999984741211,
+                3.3
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 20.66,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000015258789253,
+              "worldHit": [
+                0.0,
+                20.65999984741211,
+                3.3
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 20.66,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000015258789253,
+              "worldHit": [
+                5.0,
+                20.65999984741211,
+                3.3
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 20.66,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000015258789253,
+              "worldHit": [
+                10.0,
+                20.65999984741211,
+                3.3
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 20.66,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000015258789253,
+              "worldHit": [
+                15.0,
+                20.65999984741211,
+                3.3
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          }
+        ],
+        "actualRealRecessedFrontOpeningSamples": [
+          {
+            "clearFrontApertureDepthWithoutBlindWall": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "clearFrontApertureDepthWithoutBlindWall": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "clearFrontApertureDepthWithoutBlindWall": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "clearFrontApertureDepthWithoutBlindWall": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "clearFrontApertureDepthWithoutBlindWall": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "clearFrontApertureDepthWithoutBlindWall": true,
+            "result": null,
+            "pass": true
+          }
+        ],
+        "actualSuspendedSteelFrameTriangles": 6172
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "inner-drum-concentric-gallery-bearing-ring.glb",
+      "actualSHA256": "2784632c3b1dbf1dd4abcc7c7e34cc59aa4270ed4c89e4abd93c73906f4cb7f8",
+      "actualEmbeddedImageEdgesByteExact": 27,
+      "roleTests": {
+        "actualClearTwoLevelCurvedGalleryDecks": [
+          {
+            "expectedLocalY": 9.15,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000038146972685,
+              "worldHit": [
+                -15.2575779524976,
+                9.149999618530273,
+                9.167677733398964
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 16.5,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000000000000165,
+              "worldHit": [
+                -17.314779474182668,
+                16.5,
+                10.403769113183094
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 9.15,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000038146972707,
+              "worldHit": [
+                -12.139570809112474,
+                9.149999618530273,
+                13.018095888821234
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 16.5,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000000000000176,
+              "worldHit": [
+                -13.776366873262468,
+                16.5,
+                14.773344772707242
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 9.15,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4200003814697268,
+              "worldHit": [
+                -7.803006412845578,
+                9.149999618530273,
+                15.998534024125174
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 16.5,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4200000000000017,
+              "worldHit": [
+                -8.855097165139362,
+                16.5,
+                18.155639735243174
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 9.15,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000038146972685,
+              "worldHit": [
+                -3.09093756247136,
+                9.149999618530273,
+                17.529578003617303
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 16.5,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4200000000000017,
+              "worldHit": [
+                -3.5076931888719924,
+                16.5,
+                19.8931166108466
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 9.15,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000038146972685,
+              "worldHit": [
+                2.169274312611625,
+                9.149999618530273,
+                17.667321499215532
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 16.5,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000000000000165,
+              "worldHit": [
+                2.461760736783979,
+                16.5,
+                20.049432263154703
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 9.15,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000038146972685,
+              "worldHit": [
+                7.522605058984451,
+                9.149999618530273,
+                16.13227860925237
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 16.5,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4200000000000015,
+              "worldHit": [
+                8.536888887162128,
+                16.5,
+                18.30741729814033
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 9.15,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.42000038146972707,
+              "worldHit": [
+                12.139570809112474,
+                9.149999618530273,
+                13.018095888821234
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 16.5,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4200000000000017,
+              "worldHit": [
+                13.776366873262468,
+                16.5,
+                14.773344772707242
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 9.15,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4200003814697268,
+              "worldHit": [
+                15.415252187363008,
+                9.149999618530273,
+                8.900000000000002
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 16.5,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4200000000000017,
+              "worldHit": [
+                17.493713156445658,
+                16.5,
+                10.100000000000001
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          }
+        ],
+        "actualOpenCentralHollowUpwardRays": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "actualRadialUnderGalleryArchOpenings": [
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualRadialOpenBearingArch": true,
+            "result": null,
+            "pass": true
+          }
+        ],
+        "actualLargeMineralAndTileRingTriangles": 9332
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "three-tier-suspended-work-and-dance-landing-structure.glb",
+      "actualSHA256": "b97f1f108ad08df7ae18186c2e7e04d4512ba3d97391b2ed4c29f0060842285a",
+      "actualEmbeddedImageEdgesByteExact": 51,
+      "roleTests": {
+        "actualModularEntryOpeningsAcrossThreeDeckEdges": [
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualClearModularDeckEntry": true,
+            "result": null,
+            "pass": true
+          }
+        ],
+        "actualClearThreeStaggeredSuspendedDecks": [
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170000648498533,
+              "worldHit": [
+                -9.35,
+                7.2179999351501465,
+                -2.4
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.43500019073486307,
+              "worldHit": [
+                -9.35,
+                7.199999809265137,
+                -0.4
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170000648498533,
+              "worldHit": [
+                -9.35,
+                7.2179999351501465,
+                1.6
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170000648498533,
+              "worldHit": [
+                -7.35,
+                7.2179999351501465,
+                -2.4
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.43500019073486307,
+              "worldHit": [
+                -7.35,
+                7.199999809265137,
+                -0.4
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170000648498533,
+              "worldHit": [
+                -7.35,
+                7.2179999351501465,
+                1.6
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170000648498533,
+              "worldHit": [
+                -5.35,
+                7.2179999351501465,
+                -2.4
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.43500019073486307,
+              "worldHit": [
+                -5.35,
+                7.199999809265137,
+                -0.4
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 7.215,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170000648498533,
+              "worldHit": [
+                -5.35,
+                7.2179999351501465,
+                1.6
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.416999702453614,
+              "worldHit": [
+                5.5,
+                14.838000297546387,
+                -2.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.435000305175782,
+              "worldHit": [
+                5.5,
+                14.819999694824219,
+                0.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "oiled_market_coping",
+              "distance": 0.416999702453614,
+              "worldHit": [
+                5.5,
+                14.838000297546387,
+                2.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.416999702453614,
+              "worldHit": [
+                7.5,
+                14.838000297546387,
+                -2.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.435000305175782,
+              "worldHit": [
+                7.5,
+                14.819999694824219,
+                0.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "oiled_market_coping",
+              "distance": 0.416999702453614,
+              "worldHit": [
+                7.5,
+                14.838000297546387,
+                2.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.416999702453614,
+              "worldHit": [
+                9.5,
+                14.838000297546387,
+                -2.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.435000305175782,
+              "worldHit": [
+                9.5,
+                14.819999694824219,
+                0.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 14.835,
+            "actualFirstDeck": {
+              "material": "oiled_market_coping",
+              "distance": 0.416999702453614,
+              "worldHit": [
+                9.5,
+                14.838000297546387,
+                2.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170006561279322,
+              "worldHit": [
+                -9.1,
+                22.33799934387207,
+                -1.72
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4350003051757838,
+              "worldHit": [
+                -9.1,
+                22.31999969482422,
+                0.28
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170006561279322,
+              "worldHit": [
+                -9.1,
+                22.33799934387207,
+                2.2800000000000002
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170006561279322,
+              "worldHit": [
+                -7.1,
+                22.33799934387207,
+                -1.72
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4350003051757838,
+              "worldHit": [
+                -7.1,
+                22.31999969482422,
+                0.28
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170006561279322,
+              "worldHit": [
+                -7.1,
+                22.33799934387207,
+                2.2800000000000002
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170006561279322,
+              "worldHit": [
+                -5.1,
+                22.33799934387207,
+                -1.72
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4350003051757838,
+              "worldHit": [
+                -5.1,
+                22.31999969482422,
+                0.28
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.335,
+            "actualFirstDeck": {
+              "material": "drum_floor_worn",
+              "distance": 0.4170006561279322,
+              "worldHit": [
+                -5.1,
+                22.33799934387207,
+                2.2800000000000002
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          }
+        ],
+        "actualOpenCentralShaftVerticalVolume": [
+          true,
+          true,
+          true
+        ],
+        "actualStructuralStayBeamTriangles": 15144,
+        "actualUpperLongFabricScreenTriangles": 720
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "top-industrial-conveyor-support-hall-envelope.glb",
+      "actualSHA256": "71d2ddf6c68224a8e0799465367c295faadad55b647a41375379ef7560ef934d",
+      "actualEmbeddedImageEdgesByteExact": 45,
+      "roleTests": {
+        "actualClearCenterAndSideIndustrialServicePaths": [
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                -11.5,
+                0.5350000262260437,
+                -15.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                -11.5,
+                0.5350000262260437,
+                -10.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                -11.5,
+                0.5350000262260437,
+                -5.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                -11.5,
+                0.5350000262260437,
+                0.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                -11.5,
+                0.5350000262260437,
+                5.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                -11.5,
+                0.5350000262260437,
+                10.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                -11.5,
+                0.5350000262260437,
+                15.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.41999997377395637,
+              "worldHit": [
+                0.0,
+                0.5350000262260437,
+                -15.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.41999997377395637,
+              "worldHit": [
+                0.0,
+                0.5350000262260437,
+                -10.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.41999997377395637,
+              "worldHit": [
+                0.0,
+                0.5350000262260437,
+                -5.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.41999997377395637,
+              "worldHit": [
+                0.0,
+                0.5350000262260437,
+                0.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.41999997377395637,
+              "worldHit": [
+                0.0,
+                0.5350000262260437,
+                5.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.41999997377395637,
+              "worldHit": [
+                0.0,
+                0.5350000262260437,
+                10.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.41999997377395637,
+              "worldHit": [
+                0.0,
+                0.5350000262260437,
+                15.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                11.5,
+                0.5350000262260437,
+                -15.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                11.5,
+                0.5350000262260437,
+                -10.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                11.5,
+                0.5350000262260437,
+                -5.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                11.5,
+                0.5350000262260437,
+                0.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                11.5,
+                0.5350000262260437,
+                5.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                11.5,
+                0.5350000262260437,
+                10.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 0.535,
+            "actualFirstDeck": {
+              "material": "drum_tile_warm",
+              "distance": 0.4199999737739563,
+              "worldHit": [
+                11.5,
+                0.5350000262260437,
+                15.0
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          }
+        ],
+        "actualTwoStaticEquipmentBeltTopSamples": [
+          {
+            "expectedGenericDeckY": 1.61,
+            "actualTop": {
+              "material": "hall_rubber_dark",
+              "distance": 0.3499999856948852,
+              "worldHit": [
+                -5.9,
+                1.6100000143051147,
+                -10.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.61,
+            "actualTop": {
+              "material": "hall_rubber_dark",
+              "distance": 0.3499999856948852,
+              "worldHit": [
+                -5.9,
+                1.6100000143051147,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.61,
+            "actualTop": {
+              "material": "hall_rubber_dark",
+              "distance": 0.3499999856948852,
+              "worldHit": [
+                -5.9,
+                1.6100000143051147,
+                10.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.61,
+            "actualTop": {
+              "material": "hall_rubber_dark",
+              "distance": 0.3499999856948852,
+              "worldHit": [
+                5.9,
+                1.6100000143051147,
+                -10.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.61,
+            "actualTop": {
+              "material": "hall_rubber_dark",
+              "distance": 0.3499999856948852,
+              "worldHit": [
+                5.9,
+                1.6100000143051147,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.61,
+            "actualTop": {
+              "material": "hall_rubber_dark",
+              "distance": 0.3499999856948852,
+              "worldHit": [
+                5.9,
+                1.6100000143051147,
+                10.0
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualOpenThroughEndHallCentralRoute": true,
+        "actualRoofPanelFirstHitControls": [
+          {
+            "material": "hall_roof_verdigris",
+            "distance": 2.570331892116963,
+            "worldHit": [
+              6.1,
+              13.570331892116963,
+              -12.0
+            ]
+          },
+          {
+            "material": "hall_roof_clay",
+            "distance": 2.570331892116963,
+            "worldHit": [
+              6.1,
+              13.570331892116963,
+              1.8
+            ]
+          },
+          {
+            "material": "hall_roof_verdigris",
+            "distance": 2.570331892116963,
+            "worldHit": [
+              6.1,
+              13.570331892116963,
+              12.0
+            ]
+          }
+        ],
+        "actualMechanicalSupportRollerTriangles": 2592,
+        "actualCorrugatedLargeRoofTriangles": 8976
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "deep-multilevel-river-gorge-arch-bearing-bank.glb",
+      "actualSHA256": "a9af745aec521255b5e03b8d44eed7cfc5d6333459b62f9215a402694ffd4b9e",
+      "actualEmbeddedImageEdgesByteExact": 39,
+      "roleTests": {
+        "actualTwelveDeepOpenRiverArchPassRays": [
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          },
+          {
+            "actualLargeDeepRiverArchVoid": true,
+            "result": null,
+            "pass": true
+          }
+        ],
+        "actualSolidAboveArchStructureControls": 2296,
+        "unexpectedThroughHoleAboveOriginalGenericArches": [],
+        "actualTwoClearLayeredUpperWalkLedges": [
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                -17.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                -17.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                -11.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                -11.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                -5.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                -5.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                0.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                0.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                5.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                5.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                11.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                11.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 15.78,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200002670288079,
+              "worldHit": [
+                17.0,
+                15.779999732971191,
+                -3.9
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          },
+          {
+            "expectedLocalY": 22.58,
+            "actualFirstDeck": {
+              "material": "drum_mineral",
+              "distance": 0.4200000762939453,
+              "worldHit": [
+                17.0,
+                22.579999923706055,
+                1.1
+              ]
+            },
+            "openHeadroom": true,
+            "headroomHit": null,
+            "pass": true
+          }
+        ],
+        "actualBroadMineralLoadBearingGeometryTriangles": 4268
+      },
+      "status": "PASS"
+    }
+  ],
+  "allArtRoleChecksPassed": true
+}

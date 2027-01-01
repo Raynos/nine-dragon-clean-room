@@ -1,0 +1,9 @@
+{
+  "name": "offline-wgsl-validation-helper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic offline WGSL parsing and validation with a pinned WebAssembly compiler.",
+  "scripts": { "test": "node --test tests/*.test.mjs", "validate": "node validate-wgsl.mjs" },
+  "dependencies": {"naga-wasm":"31.1.0"}
+}

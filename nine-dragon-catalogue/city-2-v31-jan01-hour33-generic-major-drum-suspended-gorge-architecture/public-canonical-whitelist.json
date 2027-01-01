@@ -1,0 +1,85 @@
+{
+  "scope": "Canonical source-neutral original independent art geometry, models and reproducible generic verification. No source game data, source-specific identity, placement, original geometry, screenshots or private proof images.",
+  "distinctNewGenericArtDesignFamilies": 5,
+  "actualCanonicalGLBs": 5,
+  "actualCanonicalTriangles": 79628,
+  "actualCanonicalBytes": 9338684,
+  "actualFinalTwoAngleModelViewsInspected": 10,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "839c0b87cacf613dc124bc115372524fdaa0e07c430984c1532cffb1060b4937",
+      "bytes": 2814
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "7e3ea32211ab682da6bcc1e7b21e820c401c122e339a06aaf78edc87c9fb89e5",
+      "bytes": 2751
+    },
+    {
+      "path": "create_models.py",
+      "sha256": "84a155fe20fc2c883b8fdb4f1431199acde8fd00943a3a462e68aeefb5e94738",
+      "bytes": 47719
+    },
+    {
+      "path": "verify_models.py",
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8",
+      "bytes": 5897
+    },
+    {
+      "path": "verify_art_roles.py",
+      "sha256": "894d6aece00449eb31d6e3797679c9f20a3ee3740345459d7c1c4534edfcf1e0",
+      "bytes": 9851
+    },
+    {
+      "path": "validation.json",
+      "sha256": "2cafe1ce437f90bd6e9148af55ace0eb38fac4d9c45eeed2b0fed7ce467ce56a",
+      "bytes": 97639
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "sha256": "ac81351e855faec7d4a5f956d28c747d2b6a9f6dfd00a1578d20251f9df8f1a1",
+      "bytes": 25916
+    },
+    {
+      "path": "art-role-geometry-validation.json",
+      "sha256": "0cc55e77993aa391fcc9394a570043455514b18afbd9b731c41435bc7138ba9c",
+      "bytes": 47518
+    },
+    {
+      "path": "actual-model-visual-review-aggregate.json",
+      "sha256": "d73b3fa5d9cd298faa6a82a2da09dd3b738a5e1b29acdf1d637550f6bdc8ca9c",
+      "bytes": 1942
+    },
+    {
+      "path": "proof/studio.py",
+      "sha256": "7ea3c1aa5efe1fad4c26bc5775c0823bec60f6ac92bd6d75af90bc8310d0e86a",
+      "bytes": 9279
+    },
+    {
+      "path": "models/offset-suspended-drum-shed-service-spine.glb",
+      "sha256": "07b81f48b406c83d8450a446f1ebdb8a390823cc1e3e2bae2c1699fbd790b57d",
+      "bytes": 1519456
+    },
+    {
+      "path": "models/inner-drum-concentric-gallery-bearing-ring.glb",
+      "sha256": "2784632c3b1dbf1dd4abcc7c7e34cc59aa4270ed4c89e4abd93c73906f4cb7f8",
+      "bytes": 2225472
+    },
+    {
+      "path": "models/three-tier-suspended-work-and-dance-landing-structure.glb",
+      "sha256": "b97f1f108ad08df7ae18186c2e7e04d4512ba3d97391b2ed4c29f0060842285a",
+      "bytes": 1909544
+    },
+    {
+      "path": "models/top-industrial-conveyor-support-hall-envelope.glb",
+      "sha256": "71d2ddf6c68224a8e0799465367c295faadad55b647a41375379ef7560ef934d",
+      "bytes": 2127144
+    },
+    {
+      "path": "models/deep-multilevel-river-gorge-arch-bearing-bank.glb",
+      "sha256": "a9af745aec521255b5e03b8d44eed7cfc5d6333459b62f9215a402694ffd4b9e",
+      "bytes": 1557068
+    }
+  ]
+}

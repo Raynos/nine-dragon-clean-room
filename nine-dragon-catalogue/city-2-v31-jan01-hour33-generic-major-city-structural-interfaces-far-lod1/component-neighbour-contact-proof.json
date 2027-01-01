@@ -1,0 +1,30 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+      "actualSHA256": "364100864ace3e5a73f9daac479e0def963a8b758b45139cc207dde1ebdf1757",
+      "positionWeldedActualMeshComponentCount": 239,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+      "actualSHA256": "23f9bcece740357a49b588b4dd49a9de1941581bf2771a2f9b546d1be991b03d",
+      "positionWeldedActualMeshComponentCount": 313,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+      "actualSHA256": "df896f68143f53260d3a469953a3e10df997d56eb3983d61693f2bc3a752f87c",
+      "positionWeldedActualMeshComponentCount": 192,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

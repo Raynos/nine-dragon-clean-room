@@ -1,0 +1,256 @@
+{
+  "scope": "Independent actual embedded PBR maps comparison of source-free variants. Every original base, normal and roughness-metalness texel preserved under one common integer cyclic shift per triple. Actual geometry refinement in all five models deliberately distinct; prior render variants not independent model counts.",
+  "allTextureTriplesExactCommonCyclicPhase": true,
+  "models": [
+    {
+      "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+      "originalVariantModelSHA256": "7c4a05afd3aeafbbab5fcea58d2a39d7459c42879bb16743c6150533ce76fd83",
+      "finalModelSHA256": "e4f9f05634a311183b89603844ca06acdeeceda47b6ec4f4c54ef5f0c447aaad",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+      "originalVariantModelSHA256": "e9a5c1b83008d20d3b21d4cd42757c9def6e3e00e479f3d50626ef6a6d029470",
+      "finalModelSHA256": "76140bc3bb49fa5ac523c4fb68160540a084820a9178e2cdd56187b840529b27",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "recessed-institutional-upper-gallery-and-open-lower-bearing-bays.glb",
+      "originalVariantModelSHA256": "651eb86300f18d6041ada4a1a97dc9c36da94ac2cdc73b5cc9d7973eca46c2e7",
+      "finalModelSHA256": "5a96bd0a21e7d1fc18938d77ef5ad70f752f5920b6e4cd69444de68c56057394",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 15,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "asymmetrical-theatre-arrival-terrace-and-service-stage-portal-bank.glb",
+      "originalVariantModelSHA256": "eb2318775ccf352f522703b3f167eebbc1e16343fca92643e098191d18e183aa",
+      "finalModelSHA256": "cc1d6b19e07151d2c8c94fda7979df2e34cf30522075577068d141196e4f9ad3",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+      "originalVariantModelSHA256": "f36f9a2aeac423590320d08864e2816be9501d53988cf76cbbb39eb7d38ffc7b",
+      "finalModelSHA256": "539ea7e9dedb322ea65b02f8874b7616e1a12bb1ccb5d67d3036dcdb1a5ab95a",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    }
+  ]
+}

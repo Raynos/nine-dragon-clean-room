@@ -1,0 +1,48 @@
+{
+  "scope": "Independent original authored generic local model datums only, no source fit/installation/collision/engineering/route authority.",
+  "models": [
+    {
+      "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+      "modelSHA256": "e4f9f05634a311183b89603844ca06acdeeceda47b6ec4f4c54ef5f0c447aaad",
+      "bearing": "eight tapered compression seat/pier forms",
+      "localUpperDeckY": [
+        8.735,
+        8.64
+      ],
+      "longAxis": "X",
+      "purpose": "broad independent floor-support assembly including offset raised level"
+    },
+    {
+      "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+      "modelSHA256": "76140bc3bb49fa5ac523c4fb68160540a084820a9178e2cdd56187b840529b27",
+      "bearing": "fixed side hoop columns and empty independently supported guide track",
+      "localUpperDeckY": 5.9825,
+      "localGuideTrackCenterY": 2.58,
+      "purpose": "two distinct vertically separated static route roles"
+    },
+    {
+      "file": "recessed-institutional-upper-gallery-and-open-lower-bearing-bays.glb",
+      "modelSHA256": "5a96bd0a21e7d1fc18938d77ef5ad70f752f5920b6e4cd69444de68c56057394",
+      "bearing": "eight institutional lower bearing piers",
+      "localUpperGalleryDeckY": 8.93,
+      "purpose": "open lower structural bay, sheltered raised ventilation gallery"
+    },
+    {
+      "file": "asymmetrical-theatre-arrival-terrace-and-service-stage-portal-bank.glb",
+      "modelSHA256": "cc1d6b19e07151d2c8c94fda7979df2e34cf30522075577068d141196e4f9ad3",
+      "bearing": "asymmetric solid masonry outer piers",
+      "localRaisedPublicLandingY": 1.22,
+      "localStageApronY": 0.09,
+      "mainOpenStagePortalCentreX": 2.0,
+      "purpose": "separate arrival step/service access architecture"
+    },
+    {
+      "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+      "modelSHA256": "539ea7e9dedb322ea65b02f8874b7616e1a12bb1ccb5d67d3036dcdb1a5ab95a",
+      "bearing": "solid side/rear wall and five front gallery columns",
+      "localMainTechnicalFloorY": 0.34,
+      "localFrontApronY": 0.4275,
+      "purpose": "ventilated maintenance pavilion shell and unobstructed open front gallery"
+    }
+  ]
+}

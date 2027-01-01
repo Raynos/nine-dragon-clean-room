@@ -1,0 +1,36 @@
+{
+  "scope": "Independent fresh generation in empty destination from included original generic authoring source. Canonical and regenerated file hashes exactly identical, all five distinct models.",
+  "allExact": true,
+  "models": [
+    {
+      "model": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+      "canonicalSHA256": "e4f9f05634a311183b89603844ca06acdeeceda47b6ec4f4c54ef5f0c447aaad",
+      "independentRegenerationSHA256": "e4f9f05634a311183b89603844ca06acdeeceda47b6ec4f4c54ef5f0c447aaad",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+      "canonicalSHA256": "76140bc3bb49fa5ac523c4fb68160540a084820a9178e2cdd56187b840529b27",
+      "independentRegenerationSHA256": "76140bc3bb49fa5ac523c4fb68160540a084820a9178e2cdd56187b840529b27",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "recessed-institutional-upper-gallery-and-open-lower-bearing-bays.glb",
+      "canonicalSHA256": "5a96bd0a21e7d1fc18938d77ef5ad70f752f5920b6e4cd69444de68c56057394",
+      "independentRegenerationSHA256": "5a96bd0a21e7d1fc18938d77ef5ad70f752f5920b6e4cd69444de68c56057394",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "asymmetrical-theatre-arrival-terrace-and-service-stage-portal-bank.glb",
+      "canonicalSHA256": "cc1d6b19e07151d2c8c94fda7979df2e34cf30522075577068d141196e4f9ad3",
+      "independentRegenerationSHA256": "cc1d6b19e07151d2c8c94fda7979df2e34cf30522075577068d141196e4f9ad3",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+      "canonicalSHA256": "539ea7e9dedb322ea65b02f8874b7616e1a12bb1ccb5d67d3036dcdb1a5ab95a",
+      "independentRegenerationSHA256": "539ea7e9dedb322ea65b02f8874b7616e1a12bb1ccb5d67d3036dcdb1a5ab95a",
+      "exactByteIdentical": true
+    }
+  ]
+}

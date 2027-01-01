@@ -1,0 +1,122 @@
+[
+  {
+    "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+    "sha256": "e4f9f05634a311183b89603844ca06acdeeceda47b6ec4f4c54ef5f0c447aaad",
+    "triangles": 5508,
+    "bytes": 1447068,
+    "materialPrimitives": 8,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.800000190734863,
+        0.29499998688697815,
+        -7.119999885559082
+      ],
+      [
+        10.800000190734863,
+        9.850000381469727,
+        8.720000267028809
+      ]
+    ]
+  },
+  {
+    "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+    "sha256": "76140bc3bb49fa5ac523c4fb68160540a084820a9178e2cdd56187b840529b27",
+    "triangles": 5832,
+    "bytes": 1569804,
+    "materialPrimitives": 11,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.0,
+        2.444999933242798,
+        -2.9200000762939453
+      ],
+      [
+        12.0,
+        10.680000305175781,
+        2.9200000762939453
+      ]
+    ]
+  },
+  {
+    "file": "recessed-institutional-upper-gallery-and-open-lower-bearing-bays.glb",
+    "sha256": "5a96bd0a21e7d1fc18938d77ef5ad70f752f5920b6e4cd69444de68c56057394",
+    "triangles": 3516,
+    "bytes": 1633476,
+    "materialPrimitives": 8,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.489999771118164,
+        0.0,
+        -3.5
+      ],
+      [
+        9.489999771118164,
+        12.649999618530273,
+        3.6600000858306885
+      ]
+    ]
+  },
+  {
+    "file": "asymmetrical-theatre-arrival-terrace-and-service-stage-portal-bank.glb",
+    "sha256": "cc1d6b19e07151d2c8c94fda7979df2e34cf30522075577068d141196e4f9ad3",
+    "triangles": 2640,
+    "bytes": 1315424,
+    "materialPrimitives": 13,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.574999809265137,
+        -0.35499998927116394,
+        -1.9900000095367432
+      ],
+      [
+        11.274999618530273,
+        14.46500015258789,
+        5.949999809265137
+      ]
+    ]
+  },
+  {
+    "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+    "sha256": "539ea7e9dedb322ea65b02f8874b7616e1a12bb1ccb5d67d3036dcdb1a5ab95a",
+    "triangles": 4604,
+    "bytes": 1481056,
+    "materialPrimitives": 14,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.625,
+        0.0,
+        -3.884999990463257
+      ],
+      [
+        9.625,
+        9.194999694824219,
+        5.539999961853027
+      ]
+    ]
+  }
+]

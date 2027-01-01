@@ -1,0 +1,244 @@
+{
+  "scope": "Optional far-only same-family source-independent models, predeclared 25% triangle reduction and identical-view 240/120px weighted IoU/min0.98 RGB mean/max3 p95/max15, all actual local triangle guards. Not additional design count, installed source, actual device FPS.",
+  "totalBaseTriangles": 15944,
+  "totalLOD1Triangles": 10616,
+  "triangleReductionPercent": 33.41695935775213,
+  "worstActualFixedProjection": {
+    "minIoU": 0.9937791228294373,
+    "maxMeanRGB": 0.9894827604293823,
+    "maxP95RGB": 7.0
+  },
+  "models": [
+    {
+      "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+      "baseSHA256": "e4f9f05634a311183b89603844ca06acdeeceda47b6ec4f4c54ef5f0c447aaad",
+      "lod1SHA256": "364100864ace3e5a73f9daac479e0def963a8b758b45139cc207dde1ebdf1757",
+      "baseTriangles": 5508,
+      "lod1Triangles": 3540,
+      "allRoleComponentsCountExact": true,
+      "allMaterialFactorsAndEmbeddedPBRImageBytesExact": true,
+      "embeddedPBRMapHashes": [
+        "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+        "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+        "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+        "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+        "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+        "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949",
+        "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+        "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+        "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+        "3de409767e01d1ea4ff24dab1eb367454b61e6ed81db5637c4023a4664ebab71",
+        "e9dc63e63352e9de3c59952da7b0e821056e2145bb8837a99020722324765f56",
+        "6c3510910527e6df0f2393138d77f4318f3ff10ac40e061a71c05276115d0875"
+      ],
+      "fixedProjectionProof": {
+        "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+        "baseSHA256": "e4f9f05634a311183b89603844ca06acdeeceda47b6ec4f4c54ef5f0c447aaad",
+        "lod1SHA256": "364100864ace3e5a73f9daac479e0def963a8b758b45139cc207dde1ebdf1757",
+        "baseTriangles": 5508,
+        "lod1Triangles": 3540,
+        "triangleReductionPercent": 35.72984749455338,
+        "allFixedProjectionVisualGatesPass": true,
+        "views": [
+          {
+            "view": "front",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 1.0,
+                "weightedUnionMeanMaxRGB": 0.4074149429798126,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 1.0,
+                "weightedUnionMeanMaxRGB": 0.3872838318347931,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              }
+            ]
+          },
+          {
+            "view": "oblique",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9982147216796875,
+                "weightedUnionMeanMaxRGB": 0.5783434510231018,
+                "unionP95MaxRGB": 3.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9981683492660522,
+                "weightedUnionMeanMaxRGB": 0.543300986289978,
+                "unionP95MaxRGB": 3.0,
+                "pass": true
+              }
+            ]
+          }
+        ]
+      },
+      "actualLocalGuardCount": 30
+    },
+    {
+      "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+      "baseSHA256": "76140bc3bb49fa5ac523c4fb68160540a084820a9178e2cdd56187b840529b27",
+      "lod1SHA256": "23f9bcece740357a49b588b4dd49a9de1941581bf2771a2f9b546d1be991b03d",
+      "baseTriangles": 5832,
+      "lod1Triangles": 4216,
+      "allRoleComponentsCountExact": true,
+      "allMaterialFactorsAndEmbeddedPBRImageBytesExact": true,
+      "embeddedPBRMapHashes": [
+        "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+        "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+        "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+        "adfd4eb1e517a5a10b886387dd072be9d5759db01b9cdad5929461e2d25631e3",
+        "0760883a13c1bfe535e81dc59dcae2d1a78390e837059950721ba5825395e1ce",
+        "e7047bed637819f969ff05ec334a0a6c58aeee04cddd0506c612243133e01b51",
+        "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+        "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+        "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+        "e50a9807ae0bbaf5efa9e48678cb6ba628ead050137f18376d068cd5ea90f5f6",
+        "90d1a8a78d2980f8231190c9524021605d8587faff8344b54e364b658bafc21a",
+        "7e44abdab8c0dbd19ee4d2ef4dc1dc5d1aea0cd04dd0b71ffd6707547bcf3abd",
+        "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+        "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+        "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949"
+      ],
+      "fixedProjectionProof": {
+        "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+        "baseSHA256": "76140bc3bb49fa5ac523c4fb68160540a084820a9178e2cdd56187b840529b27",
+        "lod1SHA256": "23f9bcece740357a49b588b4dd49a9de1941581bf2771a2f9b546d1be991b03d",
+        "baseTriangles": 5832,
+        "lod1Triangles": 4216,
+        "triangleReductionPercent": 27.70919067215364,
+        "allFixedProjectionVisualGatesPass": true,
+        "views": [
+          {
+            "view": "front",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 1.0,
+                "weightedUnionMeanMaxRGB": 0.4241722524166107,
+                "unionP95MaxRGB": 3.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 1.0,
+                "weightedUnionMeanMaxRGB": 0.3232589066028595,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              }
+            ]
+          },
+          {
+            "view": "oblique",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9937791228294373,
+                "weightedUnionMeanMaxRGB": 0.9894827604293823,
+                "unionP95MaxRGB": 7.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9939913153648376,
+                "weightedUnionMeanMaxRGB": 0.7989014387130737,
+                "unionP95MaxRGB": 5.0,
+                "pass": true
+              }
+            ]
+          }
+        ]
+      },
+      "actualLocalGuardCount": 39
+    },
+    {
+      "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+      "baseSHA256": "539ea7e9dedb322ea65b02f8874b7616e1a12bb1ccb5d67d3036dcdb1a5ab95a",
+      "lod1SHA256": "df896f68143f53260d3a469953a3e10df997d56eb3983d61693f2bc3a752f87c",
+      "baseTriangles": 4604,
+      "lod1Triangles": 2860,
+      "allRoleComponentsCountExact": true,
+      "allMaterialFactorsAndEmbeddedPBRImageBytesExact": true,
+      "embeddedPBRMapHashes": [
+        "1321d2450010d92c613d8a8a05a4a3c9e43c9c42a2a7ced42349bffe81a8ac02",
+        "d7b50cc133c6c55f6d9de9406373a597304e53e6e7be6ca86c0b95cdfbaa12fa",
+        "822636553981227b19a25c3045dfde837238ef021389ce40967ab168b10b1a52",
+        "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+        "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+        "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+        "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+        "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+        "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949",
+        "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+        "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+        "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+        "e50a9807ae0bbaf5efa9e48678cb6ba628ead050137f18376d068cd5ea90f5f6",
+        "90d1a8a78d2980f8231190c9524021605d8587faff8344b54e364b658bafc21a",
+        "7e44abdab8c0dbd19ee4d2ef4dc1dc5d1aea0cd04dd0b71ffd6707547bcf3abd"
+      ],
+      "fixedProjectionProof": {
+        "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+        "baseSHA256": "539ea7e9dedb322ea65b02f8874b7616e1a12bb1ccb5d67d3036dcdb1a5ab95a",
+        "lod1SHA256": "df896f68143f53260d3a469953a3e10df997d56eb3983d61693f2bc3a752f87c",
+        "baseTriangles": 4604,
+        "lod1Triangles": 2860,
+        "triangleReductionPercent": 37.88010425716768,
+        "allFixedProjectionVisualGatesPass": true,
+        "views": [
+          {
+            "view": "front",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9999885559082031,
+                "weightedUnionMeanMaxRGB": 0.11758586764335632,
+                "unionP95MaxRGB": 1.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9999848008155823,
+                "weightedUnionMeanMaxRGB": 0.12159649282693863,
+                "unionP95MaxRGB": 1.0,
+                "pass": true
+              }
+            ]
+          },
+          {
+            "view": "oblique",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9970166683197021,
+                "weightedUnionMeanMaxRGB": 0.23126660287380219,
+                "unionP95MaxRGB": 1.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9970657825469971,
+                "weightedUnionMeanMaxRGB": 0.20381838083267212,
+                "unionP95MaxRGB": 1.0,
+                "pass": true
+              }
+            ]
+          }
+        ]
+      },
+      "actualLocalGuardCount": 40
+    }
+  ]
+}

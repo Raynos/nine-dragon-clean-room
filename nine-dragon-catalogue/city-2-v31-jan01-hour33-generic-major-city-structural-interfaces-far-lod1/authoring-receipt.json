@@ -1,0 +1,144 @@
+[
+  {
+    "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+    "sha256": "364100864ace3e5a73f9daac479e0def963a8b758b45139cc207dde1ebdf1757",
+    "components": 239,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3540,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -10.8,
+        0.2949999999999997,
+        -7.120000000000001
+      ],
+      [
+        10.8,
+        9.85,
+        8.72
+      ]
+    ],
+    "bytes": 1293548,
+    "roles": {
+      "lower solid dressed masonry bearing pedestal": 8,
+      "deep tapered stone pier head": 8,
+      "heavy broad exposed stone seat": 8,
+      "aged red-brown transverse bearing shoe": 8,
+      "continuous transverse transfer chord web": 8,
+      "continuous transverse transfer chord flange": 16,
+      "open alternating diagonal transfer web": 32,
+      "mechanical visible splice seat": 32,
+      "upper transfer band cap": 4,
+      "continuous main raised longitudinal bearing web": 6,
+      "continuous main raised longitudinal bearing flange": 12,
+      "deep longitudinal transfer gusset at cross frame": 12,
+      "wide main raised service platform": 1,
+      "asymmetrically extended upper platform side wing": 1,
+      "main weathered upper deck panel": 21,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 19,
+      "balcony newel": 2,
+      "route continuous bent guardrail": 6,
+      "route intermediate guardrail post": 29,
+      "route unique guardrail bend/newel": 4
+    }
+  },
+  {
+    "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+    "sha256": "23f9bcece740357a49b588b4dd49a9de1941581bf2771a2f9b546d1be991b03d",
+    "components": 314,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4216,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -12.0,
+        2.445,
+        -2.92
+      ],
+      [
+        12.0,
+        10.68,
+        2.92
+      ]
+    ],
+    "bytes": 1443736,
+    "roles": {
+      "lower fixed suspension bearing column shoe": 14,
+      "long partial-height outer structural iron post": 14,
+      "upper wooden brace capital": 14,
+      "external curved-crossing canopy support haunch": 14,
+      "rigid lower empty carrier guide suspension bracket web": 14,
+      "rigid lower empty carrier guide suspension bracket flange": 28,
+      "lower fixed crossway underhung carrier supporting crossbeam web": 7,
+      "lower fixed crossway underhung carrier supporting crossbeam flange": 14,
+      "upper ridge roof timber transverse bearer": 14,
+      "deep continuous structural crossing floor beam web": 2,
+      "deep continuous structural crossing floor beam flange": 4,
+      "upper continuous framed eaves beam web": 2,
+      "upper continuous framed eaves beam flange": 4,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 44,
+      "balcony newel": 4,
+      "empty long static paired underhung carrier guide rail web": 2,
+      "empty long static paired underhung carrier guide rail flange": 4,
+      "visible bracing for exterior hanging guide": 10,
+      "continuous upper enclosed-walkway deck": 1,
+      "individual upper warm tile walkway boards": 32,
+      "full actual broad weatherproof pitched roof pitched panel": 2,
+      "full actual broad weatherproof pitched roof continuous ridge coping": 1,
+      "thin visible weatherproof standing roof seam": 64,
+      "continuous upper pitched ridge coping": 1
+    }
+  },
+  {
+    "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+    "sha256": "df896f68143f53260d3a469953a3e10df997d56eb3983d61693f2bc3a752f87c",
+    "components": 193,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2860,
+    "materialPrimitives": 14,
+    "bounds": [
+      [
+        -9.625,
+        0.0,
+        -3.885
+      ],
+      [
+        9.625,
+        9.195,
+        5.54
+      ]
+    ],
+    "bytes": 1345012,
+    "roles": {
+      "long level raised technical service floor": 1,
+      "weathered stone raised front access slab": 16,
+      "dressed structural service wall mullion": 5,
+      "protective lower ceramic structural wall foot": 5,
+      "structural technical rear wall upper/lower masonry band": 2,
+      "actual open rear maintenance ventilation barred upright": 20,
+      "actual open rear barred transom": 12,
+      "thick technical return wall section": 4,
+      "technical side wall band over real barred aperture": 4,
+      "technical end wall actual aperture upright": 8,
+      "deep outward technical arcade stone plinth": 5,
+      "technical gallery supporting coloured metal pier": 5,
+      "aged bronze prominent upper bearing saddle": 5,
+      "large projecting independent front gallery knee": 5,
+      "long technical gallery lower roof bearing beam web": 1,
+      "long technical gallery lower roof bearing beam flange": 2,
+      "broad technical fixed front gallery protective roof": 1,
+      "front gallery protective roof folded seam": 24,
+      "technical upper long glassless pitched roof pitched panel": 2,
+      "technical upper long glassless pitched roof continuous ridge coping": 1,
+      "weathered raised roof seam": 40,
+      "long technical crest ridge cap": 1,
+      "raised weatherproof static service monitor housing": 2,
+      "monitor exterior broad opaque louvre panel": 20,
+      "technical static raised monitor roof cap": 2
+    }
+  }
+]

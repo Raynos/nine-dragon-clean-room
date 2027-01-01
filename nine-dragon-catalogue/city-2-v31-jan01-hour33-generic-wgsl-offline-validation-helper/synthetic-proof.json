@@ -1,0 +1,12 @@
+{
+  "scope": "Four synthetic standalone CPU shader parser and semantic tests; no original project source/paths/data or GPU.",
+  "dependencyVersion": "naga-wasm 31.1.0",
+  "pinnedDependencyIntegrity": "sha512-Qc3SvXZ34oRVZpLtt9U9D+IQlOPptLR/cI071DPzbL41PgEzKkj7NYZpq9mw7ZE3e05FHOWWRlbZgKIv31ngLQ==",
+  "syntheticTests": 4,
+  "passed": 4,
+  "failed": 0,
+  "reservedWordNegativeControlPassed": true,
+  "invalidTypeNegativeControlPassed": true,
+  "gzipRawHashDedupPassed": true,
+  "actualGPU": false
+}

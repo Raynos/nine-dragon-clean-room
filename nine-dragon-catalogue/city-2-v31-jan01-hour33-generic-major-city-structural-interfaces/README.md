@@ -1,0 +1,10 @@
+# Large City Architectural and Structural Interface Kit
+Five distinct independently authored source-neutral modular exterior structural assemblies, in metres (+Y up). These are actual closed-component GLBs with embedded PBR base colour, normal, and roughness/metalness maps. No source game geometry, names, positions, transforms, identifiers, source placement, mission or engineering/route certification.
+
+- Offset transverse under-track floor bearing frame: broad platform with asymmetric upper wing, staggered compression seats, and openly articulated load-bearing truss art.
+- Sheltered upper crossing with empty underhung static carrier-track frame: pitched weatherproof roof, open pedestrian walkway, separate lower paired static guide structure. No carrier, machinery controls, or animation.
+- Recessed institutional upper gallery and open lower bearing bays: deep high stone structural piers with an upper weather-protected service gallery, ventilating rear aperture and distinct clear lower bays.
+- Asymmetrical theatre arrival terrace and service portal bank: separately raised public arrival step/portico and large dark mineral stage-access gateway, weathered masonry and structural fascia.
+- Long technical inspection pavilion with barred service shell: broad tiled/plastered maintenance enclosure walls, open front arcade, actual ventilating barred side/rear apertures, raised roof monitors. No operational hydraulic/equipment components.
+
+`generate.py` recreates the five actual binary assets deterministically from original local procedural geometry and PBR map functions; `verify_glbs.py` independently parses the actual exported GLB binary. Receipts verify local clearance, actual first-hit bearing/walk surface, conservative nearest component AABB gaps, broad axis coplanar overlap, embedded map repeats and exact independent rebuild. These proofs are source-independent local geometry and visual QA, not integrated source collision/physics/engineering or gameplay/device performance.

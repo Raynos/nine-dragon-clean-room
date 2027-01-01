@@ -1,0 +1,140 @@
+{
+  "scope": "Independent standalone generic binary art QA; no external URI, source placement or game integration; local author-designed aperture geometry only.",
+  "canonicalModelDesigns": 5,
+  "triangles": 53260,
+  "bytes": 4657720,
+  "genericDesignedOpenings": 51,
+  "genericLocalActualBinaryRays": 2550,
+  "models": [
+    {
+      "file": "fixed-ornamental-cable-terminal-approach-and-roof-frame.glb",
+      "sha256": "a27cda0b835232031f225dbd9368a1c4670895c94a361417f12b4147cf9bcaed",
+      "bytes": 710076,
+      "triangles": 7608,
+      "boundsM": [
+        [
+          -4.468057632446289,
+          0.0,
+          -8.699999809265137
+        ],
+        [
+          4.494999885559082,
+          11.850839614868164,
+          8.699999809265137
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0008383167441934347,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 28,
+      "externallyReferencedFiles": 0,
+      "genericClearApertures": 5,
+      "genericLocalActualGLBRayCount": 250,
+      "unexpectedGenericLocalRayIntersections": 0
+    },
+    {
+      "file": "raised-louvered-roof-service-shelter-and-observation-gallery.glb",
+      "sha256": "0deca9a0699be2aa17add69f859d4b93d900048d01e402eafba1f99737599c28",
+      "bytes": 1222108,
+      "triangles": 14196,
+      "boundsM": [
+        [
+          -8.806783676147461,
+          0.0,
+          -4.494999885559082
+        ],
+        [
+          8.845000267028809,
+          11.86083984375,
+          4.494999885559082
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0014318425673991442,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 26,
+      "externallyReferencedFiles": 0,
+      "genericClearApertures": 18,
+      "genericLocalActualGLBRayCount": 900,
+      "unexpectedGenericLocalRayIntersections": 0
+    },
+    {
+      "file": "joined-timber-tin-workhouse-frontage-and-open-drying-loggia.glb",
+      "sha256": "140ead85b64156a6ca04eb10389c392d07e9825298c4c7185516063edebb0a5b",
+      "bytes": 934056,
+      "triangles": 8984,
+      "boundsM": [
+        [
+          -13.729999542236328,
+          0.10499999672174454,
+          -0.6083673238754272
+        ],
+        [
+          13.729999542236328,
+          12.641158103942871,
+          1.340000033378601
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0010825090575963259,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 32,
+      "externallyReferencedFiles": 0,
+      "genericClearApertures": 18,
+      "genericLocalActualGLBRayCount": 900,
+      "unexpectedGenericLocalRayIntersections": 0
+    },
+    {
+      "file": "ornamental-red-roofed-garden-crossing-and-arched-stone-undercroft.glb",
+      "sha256": "def2d82f16c1169b2adcf38e86e30e70c897df9bd928a81453afb6cce1987089",
+      "bytes": 951352,
+      "triangles": 11992,
+      "boundsM": [
+        [
+          -3.257486343383789,
+          0.0,
+          -10.470000267028809
+        ],
+        [
+          3.2750000953674316,
+          10.150839805603027,
+          10.470000267028809
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0010825090575963259,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 22,
+      "externallyReferencedFiles": 0,
+      "genericClearApertures": 6,
+      "genericLocalActualGLBRayCount": 300,
+      "unexpectedGenericLocalRayIntersections": 0
+    },
+    {
+      "file": "major-braced-unlettered-roof-marquee-and-decorative-display-cornice.glb",
+      "sha256": "ff957a49038ce8dde3c53ba02f6a00a0e6bbf922c134fd8e362a414257c7ca45",
+      "bytes": 840128,
+      "triangles": 10480,
+      "boundsM": [
+        [
+          -11.725000381469727,
+          -0.004999999888241291,
+          -2.950000047683716
+        ],
+        [
+          11.725000381469727,
+          10.33228588104248,
+          2.950000047683716
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0006749964086338878,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 22,
+      "externallyReferencedFiles": 0,
+      "genericClearApertures": 4,
+      "genericLocalActualGLBRayCount": 200,
+      "unexpectedGenericLocalRayIntersections": 0
+    }
+  ]
+}

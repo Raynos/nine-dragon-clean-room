@@ -1,0 +1,74 @@
+[
+  {
+    "file": "offset-transverse-undertrack-multi-span-floor-bearing-frame.glb",
+    "sha256": "364100864ace3e5a73f9daac479e0def963a8b758b45139cc207dde1ebdf1757",
+    "triangles": 3540,
+    "bytes": 1293548,
+    "materialPrimitives": 8,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.800000190734863,
+        0.29499998688697815,
+        -7.119999885559082
+      ],
+      [
+        10.800000190734863,
+        9.850000381469727,
+        8.720000267028809
+      ]
+    ]
+  },
+  {
+    "file": "sheltered-upper-crossing-with-empty-underhung-carrier-track-frame.glb",
+    "sha256": "23f9bcece740357a49b588b4dd49a9de1941581bf2771a2f9b546d1be991b03d",
+    "triangles": 4216,
+    "bytes": 1443736,
+    "materialPrimitives": 11,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.0,
+        2.444999933242798,
+        -2.9200000762939453
+      ],
+      [
+        12.0,
+        10.680000305175781,
+        2.9200000762939453
+      ]
+    ]
+  },
+  {
+    "file": "long-crest-technical-inspection-pavilion-and-barred-service-shell.glb",
+    "sha256": "df896f68143f53260d3a469953a3e10df997d56eb3983d61693f2bc3a752f87c",
+    "triangles": 2860,
+    "bytes": 1345012,
+    "materialPrimitives": 14,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999999403953552,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.625,
+        0.0,
+        -3.884999990463257
+      ],
+      [
+        9.625,
+        9.194999694824219,
+        5.539999961853027
+      ]
+    ]
+  }
+]

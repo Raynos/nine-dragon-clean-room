@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored generic major suspended-shaft, industrial roof hall and gorge-bank static environmental architecture families in local conventional metres. No project source geometry, exact fit/dimensions, navigation, source identity, operation/simulation or placement.",
+  "distinctDesignFamilies": 5,
+  "triangles": 79628,
+  "bytes": 9338684,
+  "models": [
+    {
+      "file": "offset-suspended-drum-shed-service-spine.glb",
+      "sha256": "07b81f48b406c83d8450a446f1ebdb8a390823cc1e3e2bae2c1699fbd790b57d",
+      "triangles": 9128,
+      "bytes": 1519456,
+      "localBounds": [
+        [
+          -19.68000030517578,
+          8.600000381469727,
+          -5.554999828338623
+        ],
+        [
+          19.68000030517578,
+          23.100000381469727,
+          5.074999809265137
+        ]
+      ],
+      "materials": 18
+    },
+    {
+      "file": "inner-drum-concentric-gallery-bearing-ring.glb",
+      "sha256": "2784632c3b1dbf1dd4abcc7c7e34cc59aa4270ed4c89e4abd93c73906f4cb7f8",
+      "triangles": 20092,
+      "bytes": 2225472,
+      "localBounds": [
+        [
+          -22.75863265991211,
+          -0.20000000298023224,
+          4.001232624053955
+        ],
+        [
+          22.471281051635742,
+          17.709999084472656,
+          24.066333770751953
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "three-tier-suspended-work-and-dance-landing-structure.glb",
+      "sha256": "b97f1f108ad08df7ae18186c2e7e04d4512ba3d97391b2ed4c29f0060842285a",
+      "triangles": 17492,
+      "bytes": 1909544,
+      "localBounds": [
+        [
+          -14.375,
+          -0.15000000596046448,
+          -7.074999809265137
+        ],
+        [
+          14.375,
+          27.809999465942383,
+          7.074999809265137
+        ]
+      ],
+      "materials": 17
+    },
+    {
+      "file": "top-industrial-conveyor-support-hall-envelope.glb",
+      "sha256": "71d2ddf6c68224a8e0799465367c295faadad55b647a41375379ef7560ef934d",
+      "triangles": 19064,
+      "bytes": 2127144,
+      "localBounds": [
+        [
+          -15.25,
+          -0.47999998927116394,
+          -17.5
+        ],
+        [
+          15.25,
+          15.265000343322754,
+          17.5
+        ]
+      ],
+      "materials": 15
+    },
+    {
+      "file": "deep-multilevel-river-gorge-arch-bearing-bank.glb",
+      "sha256": "a9af745aec521255b5e03b8d44eed7cfc5d6333459b62f9215a402694ffd4b9e",
+      "triangles": 13852,
+      "bytes": 1557068,
+      "localBounds": [
+        [
+          -22.104999542236328,
+          -0.30000001192092896,
+          -5.599999904632568
+        ],
+        [
+          22.104999542236328,
+          28.940000534057617,
+          6.429999828338623
+        ]
+      ],
+      "materials": 13
+    }
+  ]
+}
