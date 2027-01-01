@@ -25,6 +25,7 @@ At [the darkroom at No. 20](darkroom/README.md), choose a photograph from the li
 
 | Film | What to look for |
 |---|---|
+| [When Ho slips](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-when-ho-slips.mp4) · 18 s · 23.6 MB | A collar catch and a bucket rolling across a moving roof, with stereo game sound. The capture starts from a guided roof checkpoint and plays through the rescue. |
 | [The family print](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-family-print.mp4) · 57 s · 68.8 MB | Two kites, one shutter press and a photograph you can visit again. Five cuts from one game, with travel and placement shortcuts at the shops. |
 | [Two swallows](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-two-swallows.mp4) · 52 s · 87.6 MB | Two opposed flights, both handoffs and the answer above the rooftops in one continuous take |
 | [The lantern wind](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · 26 s · 75.7 MB | One take from the opening step to the landing. Watch the ribs shed rain as Ren dives at 11 seconds. The picture above comes from 16.28 seconds. |
@@ -50,6 +51,8 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [Two swallows](swallows/README.md) | Both kite returns, the family’s answer in the sky, the mountain survey and the eleventh review |
 | [At eye level](viewfinder/README.md) | The first-person flight, market lights, street camera, photographs and twelfth review |
 | [Above the market](silver/README.md) | Paired skylines, silver fireworks, upstairs residents, frame timings and thirteenth review |
+| [The bucket and the two swallows](handover/README.md) | Four pairs of pictures, 37 stereo recordings indexed, frame intervals and the fifteenth council |
+| [Hands, feet and steel](contacts/README.md) | Landings, a foot over a rail, a measured reach at the tea counter and what happens to the sword |
 | [Upstairs in Dragon Gate Square](occupants/README.md) | Matched views, the fourteenth review, the three independent scorecards and repeat frame timings |
 | [On the other side of the glass](windows/README.md) | The bedroom, kitchen and dining table from the pavement, with matched shots and measurements |
 | [The far side of the post](bindings/README.md) | Hanging Village rail repairs seen from above the drop and from the plank walk |
