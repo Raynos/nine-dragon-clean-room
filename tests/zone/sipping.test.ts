@@ -5,6 +5,7 @@ import { ring } from '../combat/ring';
 import type { Extra } from '../../pages/one/types';
 import type { Zone } from '../../src/zone/open';
 import { eats } from '../../src/zone/open/food';
+import { counter } from '../../src/zone/shops/stand';
 import { Broth } from '../../src/zone/shops/broth';
 import { HeroBody } from '../../src/yard/bodies';
 import type { HeadFile } from '../../src/faces/file';
@@ -14,7 +15,11 @@ import { PLAN } from '../../src/districts/dragon-gate/plan';
 import { dress } from '../../src/look/street/dress';
 
 it('serves tea on the leading edge ahead of the lower glass rail', () => {
-  const ledge = card.spots!['tea-shelf']!.at;
+  const zone = { ground:{},game:{marks:card.spots} } as unknown as Zone;
+  const front = counter(zone,'tea')!;
+  const ledge = front.shelf!.at;
+  expect(front.at).toEqual(card.spots.tea.at);
+  expect(Object.values(card.spots).some(m=>m.at===ledge)).toBe(false);
   const tea = dress(PLAN).pieces.flatMap(p=>p.hung).find(p =>
     p.part==='shop' && p.ask.trade==='tea' && p.ask.open &&
     Math.abs(p.at[0]-ledge.x)<1 && Math.abs(p.at[2]-ledge.z)<1)!;

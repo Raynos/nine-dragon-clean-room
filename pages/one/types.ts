@@ -26,7 +26,11 @@ import type { Kit } from '../../src/combat/kit';
 import type { Ground } from '../../src/zone/grounds';
 import type { Action, Input } from '../../src/core/input';
 
-export interface Mark { at: Vec; facing: number }
+export interface Mark {
+  at: Vec; facing: number;
+  /** Where a dish sits on a counter. Only the parent mark is walkable. */
+  shelf?: { at: Vec; facing: number };
+}
 /** how the gorge goes by his car: so many metres until now, and m/s. Whoever stops the line sets `to`, and it brakes to that */
 export interface Drift { gone: number; speed: number; to: number; /** he comes to the line's end when `gone` is this: the last 379 m are the city's own. Not said yet: far off */ end?: number; /** degrees that somebody's landing dips the car, and to which side */ dip?(deg: number, side: number): void }
 /** what a place's builder gives */
