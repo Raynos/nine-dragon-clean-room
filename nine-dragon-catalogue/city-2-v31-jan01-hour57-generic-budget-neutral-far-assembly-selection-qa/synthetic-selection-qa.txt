@@ -1,0 +1,18 @@
+✔ complete pairs, stock-first budget (3.403232ms)
+✔ owner and epoch veto (0.625621ms)
+✔ incomplete or unverified pair veto (1.380367ms)
+✔ rail assembly indivisible and explicitly enabled (0.327473ms)
+✔ source range, visibility, subpixel veto (0.261023ms)
+✔ duplicate or missing occurrence fail closed (0.634194ms)
+✔ triangle and byte budgets independent (0.374624ms)
+✔ stable tie-break and modest previous selection (0.261724ms)
+✔ desktop reach separate (0.195925ms)
+✔ synthetic 4096 group deterministic workload and all cap/authority checks (379.988346ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 805.113675
