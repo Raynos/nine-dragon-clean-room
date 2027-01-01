@@ -27,10 +27,31 @@ it('hears the wrist, binding, kick, line and pickup where they happen and preser
   expect(touch('c3-cane')).toMatchObject({ t: SLICE, at: 'hero:eyes' });
   expect(touch('c3-boot')).toMatchObject({ t: T3.boot, at: 'hero:chest' });
   expect(touch('c3-cable')).toMatchObject({ t: BITES, at: 'hero:handL' });
+  expect(touch('c3-break')).toMatchObject({ t: BITES + .3 });
+  expect(touch('c3-return')).toMatchObject({ t: T3.ho });
   expect(touch('c3-lift')).toMatchObject({ t: PICKS, at: 'ho:handL' });
   const noise = timeline.filter(s => s.sound !== 'silence');
   expect(noise.every(s => +s.t >= .5 && +s.t < T3.black)).toBe(true);
   expect(timeline.filter(s => s.sound === 'silence').map(s => s.t)).toEqual([0, T3.black]);
+});
+
+it('stops the reel on the bite, takes the sign from its first strike and hears the hatch go quiet', () => {
+  const sound = new OneSound({ play: vi.fn(), into: () => null });
+  const play = vi.fn(), along = vi.fn(), cut = vi.fn();
+  Object.assign(sound, { once: { play }, along, cut, apply: vi.fn() });
+  sound.sound('reel');
+  expect(along.mock.calls[0][0]).toBe('one-reel');
+  expect(along.mock.calls[0][1].gain).toBeLessThan(.4);
+  sound.sound('c3-cable');
+  expect(cut).toHaveBeenCalledOnce();
+  sound.sound('c3-break');
+  expect(along.mock.calls[1][0]).toBe('one-sign-fall');
+  expect(along.mock.calls[1][1].offset).toBeCloseTo(2, 1);
+  sound.sound('c3-return');
+  expect(cut).toHaveBeenCalledTimes(2);
+  expect(sound.want.wind).toBeGreaterThan(0);
+  sound.sound('sign-fall');
+  expect(play).toHaveBeenCalledWith('one-sign-fall', expect.objectContaining({ gain: .6 }));
 });
 
 it.each([24, 30, 60])('knocks four times under the actual pail, staying quiet through the cut at %s Hz', fps => {

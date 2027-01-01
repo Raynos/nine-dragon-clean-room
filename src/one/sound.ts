@@ -54,14 +54,19 @@ export const BEATS: Readonly<Record<M1Beat, readonly [Mix, secs: number]>> = {
 /** moments that change what goes on: these go to so much, the rest stays */
 export const MOMENTS: Readonly<Record<string, readonly [Mix, secs: number]>> = {
   'c3-hush': [{ wind: .037, wet: .022, hum: .014 }, .21],
+  'c3-return': [{ wind: .041, wet: .054, hum: .027 }, .12],
   'drums-end': [{ drums: 0, wind: 0.17 }, 0.5], 'violin-holds': [{ violin: 0, note: 0.32, wind: 0.06 }, 0.35], 'violin-goes-on': [{ violin: 0.32, note: 0, wind: 0.09 }, 0.6],
   'wind-drops': [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, below: 0 }, 0.5], silence: [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, drums: 0, below: 0 }, 0.04], 'wind-back': [{ wind: 0.13, wet: 0.14, hum: 0.04 }, 0.3],
   'hum-stops': [{ hum: 0, market: 0, hush: 0, after: 0, below: 0.5 }, 0.06], 'hum-back': [{ hum: 0.4, market: 0.03, hush: 0.6, after: 0.4, below: 0.14 }, 0.5],
 };
 /** one-off sounds: how loud, what moment comes with it, and what stands in until it has a file of its own */
-const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId; /** cut to a film: always at the same pitch and level, and it fades when the next beat begins, so that it ends with a scene he skips */ film?: true }>> = {
+const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId; /** cut to a film: always at the same pitch and level, and it fades when the next beat begins, so that it ends with a scene he skips */ film?: true; take?: string; offset?: number }>> = {
   clack: { till: 'grapple_hit' }, 'line-tight': { till: 'line_catch' }, 'car-stop': { till: 'monorail_pass' }, 'car-go': { till: 'lever' }, plank: { till: 'hit_metal' }, pylon: { till: 'cablecar' }, hatch: { till: 'door' }, bucket: { till: 'hit_metal' },
-  duel_breath: {}, duel_touch: {}, duel_roll: {}, duel_point: {}, reel: { till: 'grapple_zip' }, 'sign-fall': { gain: 0.6, till: 'wall_fall' }, stall: { till: 'block_fall' }, boots: {},
+  duel_breath: {}, duel_touch: {}, duel_roll: {}, duel_point: {}, 'sign-fall': { gain: 0.6, till: 'wall_fall' }, stall: { till: 'block_fall' }, boots: {},
+  // The line stops paying out at the bite. The hanging sign has two
+  // seconds of creaking before the first rivet goes in its street take.
+  reel: { till: 'grapple_zip', gain: .24, film: true },
+  'c3-break': { till: 'wall_fall', gain: .26, film: true, take: 'sign-fall', offset: 2 },
   'lights-out': { with: 'hum-stops', till: 'blackout_down' }, bulb: { till: 'neon_buzz' }, 'lamps-on': { with: 'hum-back', till: 'blackout_up' }, grille: { till: 'wall_fall' },
   // (mission 4: three knocks from inside, and eighty-eight people clap, for a long time)
   clapping: { gain: 0.6 },
@@ -102,6 +107,7 @@ export class OneSound {
     this.cut(); this.bed.out(); const bed = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place]; if (!bed) console.warn(`no bed of sound for ${mission}.${beat} (${place}): src/one/beds.ts`); const [mix, secs] = bed ?? [{}, 1]; this.place = mix; this.low = false; this.next = TRAINS.first; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
+    if (id === 'c3-cable' || id === 'c3-return') this.cut();
     const roof = Object.hasOwn(CATCH, id) ? CATCH[id] : null;
     if (roof || Object.hasOwn(IN_CAR, id)) {
       const key = id as keyof typeof IN_CAR, near = roof || key === 'pail-wire' || key === 'pail-blades';
@@ -122,10 +128,11 @@ export class OneSound {
     if (moment) { for (const [l, v] of Object.entries(moment[0]) as [Layer, number][]) this.want[l] = v; if (o?.with) this.quiet = o.with === 'hum-back' ? TALK : Infinity; this.secs = moment[1]; this.apply(); }
     if (o) {
       const hook = this.pylon && id === 'clack' ? LATCH : undefined;
-      if (this.once && takes('effects', `one-${id}`).length) {
+      const name = `one-${o.take ?? id}`;
+      if (this.once && takes('effects', name).length) {
         const { gain, pan } = this.heard(at), how = { gain: gain * (o.gain ?? 1) * (hook?.volume ?? 1), pan };
-        if (o.film) void this.along(`one-${id}`, how);
-        else void this.once.play(`one-${id}`, hook ? { ...how, wait: hook.delay, pitch: hook.pitch } : how);
+        if (o.film) void this.along(name, { ...how, offset: o.offset });
+        else void this.once.play(name, hook ? { ...how, wait: hook.delay, pitch: hook.pitch } : how);
       } else if (o.till) this.engine.play(o.till, hook ? { ...hook, pos: at && { ...at } } : at ? { pos: at } : undefined);
     } else if (!moment && (SFX_IDS as readonly string[]).includes(id)) this.engine.play(id as SfxId, at ? { pos: at } : undefined);
   }
@@ -145,7 +152,7 @@ export class OneSound {
   /** all of it off, for a page that goes away */
   stop(): void { this.cut(); for (const l of Object.keys(this.want) as Layer[]) this.want[l] = 0; this.secs = 0.3; this.apply(); this.city?.update(null, 0); }
 
-  private async along(name: string, how: { gain: number; pan: number }): Promise<void> {
+  private async along(name: string, how: { gain: number; pan: number; offset?: number }): Promise<void> {
     const { ctx, to } = this.engine.into('sfx')!, fade = ctx.createGain(), scene = this.scene; fade.connect(to);
     const source = await new Sounds(ctx, fade).play(name, { ...how, wander: 0 }); if (!source) return;
     if (scene !== this.scene) { source.stop(); return; } this.film.push({ fade, source });
