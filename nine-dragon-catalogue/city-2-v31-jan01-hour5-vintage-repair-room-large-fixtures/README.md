@@ -1,0 +1,3 @@
+# Coordinated vintage electronics repair room fixtures
+
+Three distinct original complete indexed local PBR GLB assemblies: industrial service workbench, two-tier vintage CRT television storage wall and mounted electronics inventory bank. All three parsed and independently validated with nonduplicate geometry, vertex/index/normal/winding checks. Exact original source fixture bounds/poses checked; original room and collision/interaction, source light and context retained privately. Electronics decorations are visual, not functional circuitry. These are whole fixtures, not individual props. Model candidates, no production or gameplay claim. Source-matched visual review separate.
