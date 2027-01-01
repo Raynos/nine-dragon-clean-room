@@ -1,0 +1,60 @@
+{
+  "H2HousingBankGuardKeys": 1810,
+  "H2ScalableHousingGuardKeys": 8402,
+  "bankCounts": {
+    "H2 housing bank": {
+      "geometry": 144,
+      "material-only": 167,
+      "stock-held": 104
+    },
+    "H2 roof structural": {
+      "geometry": 16,
+      "stock-held": 1
+    },
+    "H2 scalable housing source variant": {
+      "geometry": 290,
+      "material-only": 1407,
+      "stock-held": 416
+    },
+    "H2 steel model bank": {
+      "geometry": 27
+    },
+    "H2 timber bank": {
+      "geometry": 38
+    },
+    "H3 Low Bridge": {
+      "geometry": 60,
+      "stock-held": 1
+    },
+    "H3 concrete spines": {
+      "geometry": 133
+    },
+    "H3 residual ring bridge": {
+      "geometry": 9
+    }
+  },
+  "currentCandidateHousingStatusCounts": {
+    "exact-candidate-at-least-one-fragment": 2131,
+    "held-only": 2722,
+    "no-current-candidate": 3895,
+    "physical-only": 109
+  },
+  "distinctExactSelectedNativeRowsInUpdatedBanks": 2803,
+  "distinctGeometryCandidateExactRows": 707,
+  "distinctRowsOverlappingBanks": 10,
+  "distinctSelectedRowsWithCurrentRankObservations": 2659,
+  "netNewH2GuardKeys": 10212,
+  "originalCanonicalAddresses": 186708,
+  "overlapH2GuardSets": 0,
+  "priorCanonicalGuardKeys": 60779,
+  "remainingWithoutGuardEvidence": 115717,
+  "residualTop100ListPrivate": 100,
+  "residualUnselectedOriginalRankedRows": 9039,
+  "roofOrRingOwnProofRowsAbsentInRootLedgerNotCounted": {
+    "H2 ring geometry": 34
+  },
+  "scope": "Independent exact source ledger and canonical-address rejoin; selected means candidate/held, not integration. H2+H3 selected rows are not model counts; bank overlap deduplicated. Terrain source lot systems and standing roof rows not included in building ledger. Explicit material-only candidates are distinct scope, not geometry.",
+  "sourceHousingCount": 8857,
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "totalDistinctGuardKeys": 70991
+}
