@@ -1,0 +1,74 @@
+{
+  "scope": "Two same-family independent quality revisions of existing source-neutral architecture. No new distinct designs, copied source geometry, project location, existing game placement or functionality.",
+  "distinctDesignFamilies": 2,
+  "triangles": 39148,
+  "bytes": 4166984,
+  "models": [
+    {
+      "file": "four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+      "sha256": "29e227e48a6029e30baab6714a398fc28d110cb94d1d1b763fcfbeb1706125fa",
+      "triangles": 32940,
+      "bytes": 3430452,
+      "localBounds": [
+        [
+          -24.0,
+          -0.30000001192092896,
+          -6.0
+        ],
+        [
+          24.0,
+          34.099998474121094,
+          6.849999904632568
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "monumental-open-mineral-arch-bearing-and-approach.glb",
+      "sha256": "e8407ebe16b388245f474ffe360ec58b8d161aa907edfba2a0f9c67419f6c6b6",
+      "triangles": 6208,
+      "bytes": 736532,
+      "localBounds": [
+        [
+          -15.0,
+          -0.30000001192092896,
+          -3.950000047683716
+        ],
+        [
+          15.0,
+          20.684999465942383,
+          3.950000047683716
+        ]
+      ],
+      "materials": 6
+    }
+  ],
+  "distinctNewDesignFamilies": 0,
+  "sameFamilyRevisionCount": 2,
+  "supersedesSameFamilyOnly": [
+    {
+      "file": "four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+      "priorSHA256": "132ed616f6ae59f32f9c3d47721bcbee242bdec1b278941c24d8b6abeab69035",
+      "revisionSHA256": "29e227e48a6029e30baab6714a398fc28d110cb94d1d1b763fcfbeb1706125fa"
+    },
+    {
+      "file": "monumental-open-mineral-arch-bearing-and-approach.glb",
+      "priorSHA256": "da229f123b80104f9728edfa5d4a1bf2883af2d1f9cf3bc438f52b740ecf8e05",
+      "revisionSHA256": "e8407ebe16b388245f474ffe360ec58b8d161aa907edfba2a0f9c67419f6c6b6"
+    }
+  ],
+  "canonicalOriginalOtherThreeUnchangedNotIncluded": [
+    {
+      "file": "static-radial-wind-landmark-and-lattice-foundations.glb",
+      "sha256": "69698b541951acedb6aaa0d6aecb2ef93716cd8d6d3d7e68777d469be175f3b6"
+    },
+    {
+      "file": "long-cliff-catch-lattice-and-upper-wrapped-support.glb",
+      "sha256": "a8ddb48e894fef0dd2116a66fffe9ead6e7852987a256ddd7991c573855f424e"
+    },
+    {
+      "file": "long-supported-cliffside-plank-public-street.glb",
+      "sha256": "3a729f53fc8964c905103e45cd5be209ea1d280da5770bc7c3a55ac4ca69aa56"
+    }
+  ]
+}

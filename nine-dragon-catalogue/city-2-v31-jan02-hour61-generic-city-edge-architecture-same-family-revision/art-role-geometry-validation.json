@@ -1,0 +1,26 @@
+{
+  "scope": "Actual independent GLB ray/role local geometry tests. Not engineering certification, navigation, source installation or operations.",
+  "designs": 2,
+  "bearingTests": 54,
+  "roleTests": 385,
+  "closedVolumeContactTests": 6,
+  "failureCount": 0,
+  "models": [
+    {
+      "file": "four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+      "sha256": "29e227e48a6029e30baab6714a398fc28d110cb94d1d1b763fcfbeb1706125fa",
+      "bearingTests": 36,
+      "independentRoleTests": 208,
+      "closedVolumeContactTests": 0,
+      "failures": []
+    },
+    {
+      "file": "monumental-open-mineral-arch-bearing-and-approach.glb",
+      "sha256": "e8407ebe16b388245f474ffe360ec58b8d161aa907edfba2a0f9c67419f6c6b6",
+      "bearingTests": 18,
+      "independentRoleTests": 177,
+      "closedVolumeContactTests": 6,
+      "failures": []
+    }
+  ]
+}

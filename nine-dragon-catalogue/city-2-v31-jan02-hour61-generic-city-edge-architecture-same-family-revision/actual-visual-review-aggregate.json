@@ -1,0 +1,73 @@
+{
+  "scope": "Actual exported same-family GLB before/after CPU near/far image comparison, matched camera and lighting. No images, source placement or gameplay included.",
+  "models": [
+    {
+      "file": "four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+      "priorSHA256": "132ed616f6ae59f32f9c3d47721bcbee242bdec1b278941c24d8b6abeab69035",
+      "revisionSHA256": "29e227e48a6029e30baab6714a398fc28d110cb94d1d1b763fcfbeb1706125fa",
+      "sameProjectedCameraForBoth": true,
+      "viewDirection": [
+        0.44,
+        0.24,
+        1
+      ],
+      "unionBounds": [
+        [
+          -24.0,
+          -0.30000001192092896,
+          -6.0
+        ],
+        [
+          24.0,
+          34.099998474121094,
+          6.849999904632568
+        ]
+      ],
+      "nearFill": 0.87,
+      "farFill": 0.34,
+      "visiblePixelCounts": {
+        "PRIOR NEAR": 301100,
+        "REVISED NEAR": 301102,
+        "PRIOR FAR": 45893,
+        "REVISED FAR": 45893
+      },
+      "review": "PASS_SAME_FAMILY_VISIBLE_QUALITY_IMPROVEMENT",
+      "visibleImprovement": "Separated, individually tinted sealed aperture backs share every original protected tested plane; divided upper window transoms, outer shallow shutter edges, sills and bronze trim with irregular macro weathering make the inhabited grid less uniformly black. Clearly visible in matched near view and modestly in matched far view. Overall existing architecture silhouette preserved."
+    },
+    {
+      "file": "monumental-open-mineral-arch-bearing-and-approach.glb",
+      "priorSHA256": "da229f123b80104f9728edfa5d4a1bf2883af2d1f9cf3bc438f52b740ecf8e05",
+      "revisionSHA256": "e8407ebe16b388245f474ffe360ec58b8d161aa907edfba2a0f9c67419f6c6b6",
+      "sameProjectedCameraForBoth": true,
+      "viewDirection": [
+        0.43,
+        0.3,
+        1
+      ],
+      "unionBounds": [
+        [
+          -15.0,
+          -0.30000001192092896,
+          -3.950000047683716
+        ],
+        [
+          15.0,
+          20.684999465942383,
+          3.950000047683716
+        ]
+      ],
+      "nearFill": 0.87,
+      "farFill": 0.34,
+      "visiblePixelCounts": {
+        "PRIOR NEAR": 219651,
+        "REVISED NEAR": 220131,
+        "PRIOR FAR": 33525,
+        "REVISED FAR": 33611
+      },
+      "review": "PASS_SAME_FAMILY_VISIBLE_QUALITY_IMPROVEMENT",
+      "visibleImprovement": "Actual stepped arch collar stones and broad supported exterior pilasters and ashlar side facing make original plain bearing wall read as mineral construction. Visible in both matched views; protected opening remains clear and all original grounded/crest guards pass."
+    }
+  ],
+  "viewsReviewed": 8,
+  "distinctNewDesignFamilies": 0
+}
