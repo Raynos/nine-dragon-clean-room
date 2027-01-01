@@ -1,0 +1,101 @@
+{
+  "scope": "Whole current exact original packed native LAND4 geometry, original Cells.make with all source boxes omitted only to measure land, including native outer squeeze. All original steep triangles split exactly by source 13.5x9.3 m lot phase, area-conserving 3D/projected mapping, exact source rockDie PCG occupancy. Physical candidate upper bound independent of view, near streaming, source visual moss, occlusion or runtime. No new geometry, no actual source modification or accepted production material. Distinct group counts are source cell/axis/sign/lot/tier/depth-bin groups, not model count.",
+  "allNativeLandTriangles": 226447,
+  "originalSteepLandTriangles": 62705,
+  "originalSteepLandSurfaceM2": 528422.2344359239,
+  "physicalUnoccupiedWholeLotSurfaceM2": 383575.0020893407,
+  "physicalOccupiedHeldLotSurfaceM2": 144847.23234658863,
+  "originalSteepPrimitivesWithEligibleArea": 55943,
+  "mixedOccupiedAndUnoccupiedOriginalTri": 22785,
+  "allEligibleWholeOriginalTri": 33158,
+  "allHeldWholeOriginalTri": 6762,
+  "clippedTriangleParts": 156271,
+  "distinctPhysicalCandidateGroups": 6631,
+  "maxTriangleAreaConservationErrorM2": 3.3187452785909954e-11,
+  "groupAreaThresholdCounts": {
+    "1": 6378,
+    "6": 5915,
+    "20": 4904,
+    "45": 3339,
+    "80": 2056
+  },
+  "sourceCellsWithSteepArea": 186,
+  "sourcePhysicalCoverageVerifiedByOriginalWholeCitySourceExtraction": true,
+  "unoccupiedWholeLotPercent": 72.58873247428667,
+  "fiveOriginalSourceViewOpportunities": [
+    {
+      "lens": "golden-tea-hill",
+      "sourceTriangleCount": 445818,
+      "screenResolution": [
+        960,
+        600
+      ],
+      "allOriginalVisibleSteepLandPixels": 52401,
+      "withinV5DistancePixels": 52401,
+      "unoccupiedWholeLotV5RangePixels": 34431,
+      "unoccupiedV5PositiveFadeAndPadPixels": 32574,
+      "weightedPreMossV5UpperBoundPixelEquivalents": 29402.391155364785,
+      "uniqueSourceLotViewGroups": 510
+    },
+    {
+      "lens": "golden-train-bridge",
+      "sourceTriangleCount": 468430,
+      "screenResolution": [
+        960,
+        600
+      ],
+      "allOriginalVisibleSteepLandPixels": 65424,
+      "withinV5DistancePixels": 65424,
+      "unoccupiedWholeLotV5RangePixels": 45094,
+      "unoccupiedV5PositiveFadeAndPadPixels": 42737,
+      "weightedPreMossV5UpperBoundPixelEquivalents": 38941.583385216654,
+      "uniqueSourceLotViewGroups": 205
+    },
+    {
+      "lens": "golden-whole-city",
+      "sourceTriangleCount": 1424395,
+      "screenResolution": [
+        960,
+        600
+      ],
+      "allOriginalVisibleSteepLandPixels": 28639,
+      "withinV5DistancePixels": 28639,
+      "unoccupiedWholeLotV5RangePixels": 20711,
+      "unoccupiedV5PositiveFadeAndPadPixels": 19590,
+      "weightedPreMossV5UpperBoundPixelEquivalents": 17857.040638719336,
+      "uniqueSourceLotViewGroups": 759
+    },
+    {
+      "lens": "golden-hanging-houses",
+      "sourceTriangleCount": 292513,
+      "screenResolution": [
+        960,
+        600
+      ],
+      "allOriginalVisibleSteepLandPixels": 0,
+      "withinV5DistancePixels": 0,
+      "unoccupiedWholeLotV5RangePixels": 0,
+      "unoccupiedV5PositiveFadeAndPadPixels": 0,
+      "weightedPreMossV5UpperBoundPixelEquivalents": 0.0,
+      "uniqueSourceLotViewGroups": 0
+    },
+    {
+      "lens": "golden-bridges",
+      "sourceTriangleCount": 527525,
+      "screenResolution": [
+        960,
+        600
+      ],
+      "allOriginalVisibleSteepLandPixels": 31754,
+      "withinV5DistancePixels": 31754,
+      "unoccupiedWholeLotV5RangePixels": 25398,
+      "unoccupiedV5PositiveFadeAndPadPixels": 24106,
+      "weightedPreMossV5UpperBoundPixelEquivalents": 21933.182626532962,
+      "uniqueSourceLotViewGroups": 101
+    }
+  ],
+  "dedupVisibleV5Groups": 1209,
+  "actualNativeV5Tested": false,
+  "status": "COMPILED_CPU_PREFLIGHT_NOT_NATIVE_V5_ACCEPTED",
+  "publicScope": "Aggregate city existing terrain material opportunity and generic source-phase macro shading patch only. No private model, owner coordinates, source triangle identities, source camera coordinates or raw screenshot data."
+}
