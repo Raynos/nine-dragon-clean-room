@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 95,
-  "optionalSameFamilyVariants": 66,
-  "standardGLBFilesInThisDeliveryIndex": 161,
-  "additionalGenericMaterialAndMethodReferences": 8,
-  "totalCanonicalBytes": 166351076,
-  "totalCanonicalSceneInstanceTriangles": 1866852,
+  "canonicalDesignFamilies": 115,
+  "optionalSameFamilyVariants": 84,
+  "standardGLBFilesInThisDeliveryIndex": 199,
+  "additionalGenericMaterialAndMethodReferences": 11,
+  "totalCanonicalBytes": 238677848,
+  "totalCanonicalSceneInstanceTriangles": 2267660,
   "models": [
     {
       "name": "curved-five-storey-mineral-apartment-open-envelope",
@@ -718,6 +718,111 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-commercial-room-systems/README.md"
     },
     {
+      "name": "curved-grade-separated-road-stair-transfer",
+      "category": "major-hillside-circulation-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/models/curved-grade-separated-road-stair-transfer.glb",
+      "gitBlobSHA": "90f42db274804b967d9f52dcf0de297c7d6824aa",
+      "bytes": 1561520,
+      "indexedMeshTriangles": 10488,
+      "sceneInstanceTriangles": 10488,
+      "embeddedImageCount": 42,
+      "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture-far-lod/models/curved-grade-separated-road-stair-transfer-far-lod.glb",
+          "gitBlobSHA": "97a835f1fd87a93245d62b095e62e0a712226182",
+          "bytes": 1328208,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/README.md"
+    },
+    {
+      "name": "double-descent-split-level-terrace-gateway",
+      "category": "major-hillside-circulation-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/models/double-descent-split-level-terrace-gateway.glb",
+      "gitBlobSHA": "060ddf13297e2792d2e7f9d104f52aa492430869",
+      "bytes": 1472008,
+      "indexedMeshTriangles": 13036,
+      "sceneInstanceTriangles": 13036,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture-far-lod/models/double-descent-split-level-terrace-gateway-far-lod.glb",
+          "gitBlobSHA": "6b8d96b99f8e8068c007caf7bf1224e40a644141",
+          "bytes": 1066268,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/README.md"
+    },
+    {
+      "name": "hybrid-plank-iron-stone-cliff-route",
+      "category": "major-hillside-circulation-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/models/hybrid-plank-iron-stone-cliff-route.glb",
+      "gitBlobSHA": "ab3e2c947f9a639be640dd1d06cdfff23e3d4a16",
+      "bytes": 1477044,
+      "indexedMeshTriangles": 9432,
+      "sceneInstanceTriangles": 9432,
+      "embeddedImageCount": 48,
+      "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture-far-lod/models/hybrid-plank-iron-stone-cliff-route-far-lod.glb",
+          "gitBlobSHA": "2341680d030faced420e6b5ba3213a8db42121c3",
+          "bytes": 1171768,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/README.md"
+    },
+    {
+      "name": "offset-dual-scissor-stair-spine",
+      "category": "major-hillside-circulation-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/models/offset-dual-scissor-stair-spine.glb",
+      "gitBlobSHA": "d3992a58de84a54d11c2e6e575be3cdb789c5777",
+      "bytes": 2458256,
+      "indexedMeshTriangles": 25928,
+      "sceneInstanceTriangles": 25928,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture-far-lod/models/offset-dual-scissor-stair-spine-far-lod.glb",
+          "gitBlobSHA": "40ddad7e8104342f17a3170e44dc13ed8f06b3ac",
+          "bytes": 1587340,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/README.md"
+    },
+    {
+      "name": "wraparound-corner-gallery-stair-bearing",
+      "category": "major-hillside-circulation-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/models/wraparound-corner-gallery-stair-bearing.glb",
+      "gitBlobSHA": "3eb00bfa2bd2d55484bd6d9d13c874cd5a8dc6ab",
+      "bytes": 1170272,
+      "indexedMeshTriangles": 8104,
+      "sceneInstanceTriangles": 8104,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture-far-lod/models/wraparound-corner-gallery-stair-bearing-far-lod.glb",
+          "gitBlobSHA": "7d15e04b73f4b94f0ee57c8bccc9c32a98606b56",
+          "bytes": 922712,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/README.md"
+    },
+    {
       "name": "01-breeze-masonry-gallery",
       "category": "major-housing-facade-assemblies",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-housing-facade-assemblies/models/01-breeze-masonry-gallery.glb",
@@ -821,6 +926,95 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-housing-facade-assemblies/README.md"
+    },
+    {
+      "name": "curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules",
+      "category": "major-industrial-and-access-structures",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/models/curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules.glb",
+      "gitBlobSHA": "ab6df0a11445787bf9f5337e4e1c751810a56901",
+      "bytes": 1367200,
+      "indexedMeshTriangles": 6200,
+      "sceneInstanceTriangles": 6200,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/README.md"
+    },
+    {
+      "name": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry",
+      "category": "major-industrial-and-access-structures",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/models/high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+      "gitBlobSHA": "0c9751623901e3f7c04b1db9e7c55f5143884925",
+      "bytes": 1635280,
+      "indexedMeshTriangles": 5868,
+      "sceneInstanceTriangles": 5868,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures-far-lod1/models/high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+          "gitBlobSHA": "e8e3d6b0d8c4450d9771fe97343e2f137ceaa2bd",
+          "bytes": 1468020,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/README.md"
+    },
+    {
+      "name": "open-industrial-rolling-bed-structural-shelter-and-bearing-bank",
+      "category": "major-industrial-and-access-structures",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/models/open-industrial-rolling-bed-structural-shelter-and-bearing-bank.glb",
+      "gitBlobSHA": "c38ed2910fbacd5f7158942c4c3e56f5ec099a5b",
+      "bytes": 1433964,
+      "indexedMeshTriangles": 4220,
+      "sceneInstanceTriangles": 4220,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/README.md"
+    },
+    {
+      "name": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle",
+      "category": "major-industrial-and-access-structures",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/models/paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+      "gitBlobSHA": "58c8e044bf51de70f043c27eb51f4db9dcd1c3c7",
+      "bytes": 2325976,
+      "indexedMeshTriangles": 9992,
+      "sceneInstanceTriangles": 9992,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures-far-lod1/models/paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+          "gitBlobSHA": "3f186149da7d8fffdeaa6250d48f066af6737e43",
+          "bytes": 1719200,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/README.md"
+    },
+    {
+      "name": "shipwright-open-keel-cradle-and-rib-form-service-support",
+      "category": "major-industrial-and-access-structures",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/models/shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+      "gitBlobSHA": "a7e44a22aa59d045897c493accd546167f8a39a5",
+      "bytes": 1479520,
+      "indexedMeshTriangles": 6620,
+      "sceneInstanceTriangles": 6620,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures-far-lod1/models/shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+          "gitBlobSHA": "4b3de429441a50f601e84f143e66a30330057ca1",
+          "bytes": 1277324,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/README.md"
     },
     {
       "name": "curved-industrial-slag-rail-viaduct-and-bearing-saddles",
@@ -1015,6 +1209,216 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/README.md"
+    },
+    {
+      "name": "dry-grain-weighing-and-storage-hall",
+      "category": "major-public-utility-room-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/models/dry-grain-weighing-and-storage-hall.glb",
+      "gitBlobSHA": "128ad8391ae9d1752574fc9f86bda2f3e2eccbef",
+      "bytes": 2925456,
+      "indexedMeshTriangles": 46276,
+      "sceneInstanceTriangles": 46276,
+      "embeddedImageCount": 57,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [
+        {
+          "kind": "same-art ordered static grouping",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture-ordered-static/models/dry-grain-weighing-and-storage-hall-static-ordered-material-runs.glb",
+          "gitBlobSHA": "882fc0c0a5c3360911f204093cafecd4ada2dedd",
+          "bytes": 4894724,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/README.md"
+    },
+    {
+      "name": "riverside-tiered-washing-gallery",
+      "category": "major-public-utility-room-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/models/riverside-tiered-washing-gallery.glb",
+      "gitBlobSHA": "ee0cf550c6c24dd52a77a29cb218be21477b6b1e",
+      "bytes": 3291972,
+      "indexedMeshTriangles": 40112,
+      "sceneInstanceTriangles": 40112,
+      "embeddedImageCount": 51,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [
+        {
+          "kind": "same-art ordered static grouping",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture-ordered-static/models/riverside-tiered-washing-gallery-static-ordered-material-runs.glb",
+          "gitBlobSHA": "38a42ae06bbfaf29812bfa073d32ef69bb4f9279",
+          "bytes": 4815348,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/README.md"
+    },
+    {
+      "name": "stepped-school-service-teaching-courtyard",
+      "category": "major-public-utility-room-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/models/stepped-school-service-teaching-courtyard.glb",
+      "gitBlobSHA": "3795613ef28e45401881bd3bf3f096f31a4a26d3",
+      "bytes": 2531848,
+      "indexedMeshTriangles": 31860,
+      "sceneInstanceTriangles": 31860,
+      "embeddedImageCount": 54,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [
+        {
+          "kind": "same-art ordered static grouping",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture-ordered-static/models/stepped-school-service-teaching-courtyard-static-ordered-material-runs.glb",
+          "gitBlobSHA": "99c38dcd5fbfc92e8bcd2885c1604fc67affe2b5",
+          "bytes": 3874016,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/README.md"
+    },
+    {
+      "name": "two-level-receiving-records-inspection-gallery",
+      "category": "major-public-utility-room-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/models/two-level-receiving-records-inspection-gallery.glb",
+      "gitBlobSHA": "339a62a8acb2d66f074ecb856177704634793739",
+      "bytes": 2766292,
+      "indexedMeshTriangles": 49484,
+      "sceneInstanceTriangles": 49484,
+      "embeddedImageCount": 48,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [
+        {
+          "kind": "same-art ordered static grouping",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture-ordered-static/models/two-level-receiving-records-inspection-gallery-static-ordered-material-runs.glb",
+          "gitBlobSHA": "fec3c486639b162fbd17575df0cfdc9adda71487",
+          "bytes": 4890140,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/README.md"
+    },
+    {
+      "name": "wheel-pin-grease-service-gantry-shop",
+      "category": "major-public-utility-room-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/models/wheel-pin-grease-service-gantry-shop.glb",
+      "gitBlobSHA": "6a56661c0af823384676328d521edbd5ce7465b8",
+      "bytes": 2109552,
+      "indexedMeshTriangles": 38248,
+      "sceneInstanceTriangles": 38248,
+      "embeddedImageCount": 33,
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66",
+      "variants": [
+        {
+          "kind": "same-art ordered static grouping",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture-ordered-static/models/wheel-pin-grease-service-gantry-shop-static-ordered-material-runs.glb",
+          "gitBlobSHA": "976b9fa6d832f205923d9fce33f4e8d8c671cb69",
+          "bytes": 3553540,
+          "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/README.md"
+    },
+    {
+      "name": "01-communal-tiled-cistern-wash-courtyard",
+      "category": "major-residential-roof-and-circulation-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/models/01-communal-tiled-cistern-wash-courtyard.glb",
+      "gitBlobSHA": "8c0104b59cf12a2ebd3e5084c14da55c8d49298a",
+      "bytes": 7240020,
+      "indexedMeshTriangles": 10032,
+      "sceneInstanceTriangles": 10032,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems-far-lod1/models/01-communal-tiled-cistern-wash-courtyard.glb",
+          "gitBlobSHA": "32f31f131d27a944e29a4779236e27e451671e27",
+          "bytes": 2268728,
+          "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/README.md"
+    },
+    {
+      "name": "02-elevated-asymmetric-roof-dwelling",
+      "category": "major-residential-roof-and-circulation-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/models/02-elevated-asymmetric-roof-dwelling.glb",
+      "gitBlobSHA": "89d649a66cfd714f3c87cf507182631edfd2c036",
+      "bytes": 7708920,
+      "indexedMeshTriangles": 14904,
+      "sceneInstanceTriangles": 14904,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems-far-lod1/models/02-elevated-asymmetric-roof-dwelling.glb",
+          "gitBlobSHA": "4664326644a4b2dfd1764181b891284492da7716",
+          "bytes": 2360132,
+          "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/README.md"
+    },
+    {
+      "name": "03-interlocking-deep-return-apartment-corner",
+      "category": "major-residential-roof-and-circulation-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/models/03-interlocking-deep-return-apartment-corner.glb",
+      "gitBlobSHA": "5f29db50968ffec7e211e26034f433d8f5535f5c",
+      "bytes": 8533180,
+      "indexedMeshTriangles": 37456,
+      "sceneInstanceTriangles": 37456,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems-far-lod1/models/03-interlocking-deep-return-apartment-corner.glb",
+          "gitBlobSHA": "03d23a3f7bd5191b8762d58bc7cb14b5bf4abce5",
+          "bytes": 2853244,
+          "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/README.md"
+    },
+    {
+      "name": "04-suspended-vertical-passage-fabric-shelters",
+      "category": "major-residential-roof-and-circulation-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/models/04-suspended-vertical-passage-fabric-shelters.glb",
+      "gitBlobSHA": "99bfc935b6de1ed5a36cb4a3dba85d988e89d72d",
+      "bytes": 9537988,
+      "indexedMeshTriangles": 19048,
+      "sceneInstanceTriangles": 19048,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems-far-lod1/models/04-suspended-vertical-passage-fabric-shelters.glb",
+          "gitBlobSHA": "c4ef18e46ee7d721e0e97a1737800c59a2f311d4",
+          "bytes": 3033588,
+          "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/README.md"
+    },
+    {
+      "name": "05-enclosed-split-level-rooftop-stair-house",
+      "category": "major-residential-roof-and-circulation-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/models/05-enclosed-split-level-rooftop-stair-house.glb",
+      "gitBlobSHA": "e28a55938f83effbf3e0f37a6f28a5a9bde5f77c",
+      "bytes": 9300504,
+      "indexedMeshTriangles": 13500,
+      "sceneInstanceTriangles": 13500,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems-far-lod1/models/05-enclosed-split-level-rooftop-stair-house.glb",
+          "gitBlobSHA": "b81c4ac4d5605792939cecee5e87b6554ef86c3e",
+          "bytes": 2817212,
+          "firstPublishedCommit": "a88b4f6ba2d62ffe04237b7200ab0facc117a8d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/README.md"
     },
     {
       "name": "cliff-pressure-main-crossover-bridge",
@@ -1804,6 +2208,24 @@
       "README": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-shared-texture-gltf-packer/README.md",
       "gitTreeSHA": "6655bb5d56543e7cf411403eadd30c1005880ab1",
       "firstPublishedCommit": "bc2e95cae5840a32b28bb733a63cfd1e924897d9"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-filterable-signed-delta-unorm8",
+      "README": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-filterable-signed-delta-unorm8/README.md",
+      "gitTreeSHA": "d59598cdec2c15283e2ccabd62cc6dbbefc8bb6a",
+      "firstPublishedCommit": "505863cea30b37e90d62f998cfdde75c39921e66"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-local-architecture-alignment-and-sharing",
+      "README": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-local-architecture-alignment-and-sharing/README.md",
+      "gitTreeSHA": "207c137d4bde80c21710b0f8cd81c9ae0b57ad5f",
+      "firstPublishedCommit": "6961fa3721510157b36f549120fc034694eddb81"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-role-limited-reflectance-delta",
+      "README": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-role-limited-reflectance-delta/README.md",
+      "gitTreeSHA": "143677d309cefc9762214927601397e0a260b1e8",
+      "firstPublishedCommit": "e8c308d913a3df5379e45cbc6b9b0ca12dcad216"
     }
   ]
 }
