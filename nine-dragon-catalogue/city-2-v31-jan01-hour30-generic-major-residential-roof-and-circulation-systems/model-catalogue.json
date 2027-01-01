@@ -1,0 +1,190 @@
+{
+  "scope": "Original generic model-only architectural systems; no actual source fit, source city placement or gameplay.",
+  "designFamilies": 5,
+  "optionalLODVariantsSameFamily": 5,
+  "canonicalTriangles": 94940,
+  "sameFamilyLODTriangles": 43516,
+  "localClearancePrisms": 97,
+  "models": [
+    {
+      "family": "Communal tiled cistern wash courtyard",
+      "file": "01-communal-tiled-cistern-wash-courtyard.glb",
+      "role": "Open roof wash terrace; real recessed tiled troughs and attached cistern services",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -6.849999904632568,
+          -4.269999980926514,
+          0.0
+        ],
+        [
+          6.849999904632568,
+          4.269999980926514,
+          3.305999994277954
+        ]
+      ],
+      "actualLocalClearancePrisms": 2,
+      "actualGuardTriangleIntersectionCount": 0,
+      "canonical": {
+        "triangles": 10032,
+        "actualGLBSHA256": "cd48fad445b07ac75d0191f07f601854b87e1661fc2d1adbeb3c1de32cd69d8a",
+        "bytes": 7240020,
+        "actualMaterialGroups": 8,
+        "actualEmbeddedPBRTextureCount": 24
+      },
+      "LOD1B": {
+        "sameDesignFamilyNotAdditional": true,
+        "triangles": 6192,
+        "actualGLBSHA256": "b9c369cde3690d385f4beda231f02da786caad15d0d5b3eee3eb2113c9b3f502",
+        "bytes": 2268728,
+        "minimumSilhouetteIoU": 0.9986799733093504,
+        "minimumMaterialClassAgreement": 0.9957096840518128,
+        "maximumP95DepthMeters": 0.005617879331111908
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Elevated asymmetric residential roof dwelling",
+      "file": "02-elevated-asymmetric-roof-dwelling.glb",
+      "role": "Asymmetric raised dwelling; actual exterior stairs/open undercroft and closed sloped roof-wall infill",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -5.849999904632568,
+          -4.974999904632568,
+          0.0
+        ],
+        [
+          6.039999961853027,
+          3.5999999046325684,
+          6.7624616622924805
+        ]
+      ],
+      "actualLocalClearancePrisms": 26,
+      "actualGuardTriangleIntersectionCount": 0,
+      "canonical": {
+        "triangles": 14904,
+        "actualGLBSHA256": "b084436adeff25d1ec588eb0440a985ea0089272c558b8c9ac581ddf0c3b64d0",
+        "bytes": 7708920,
+        "actualMaterialGroups": 8,
+        "actualEmbeddedPBRTextureCount": 24
+      },
+      "LOD1B": {
+        "sameDesignFamilyNotAdditional": true,
+        "triangles": 6072,
+        "actualGLBSHA256": "6ca8a65012c360641d004a855c2e9ca833ef2ad1ac7447da84675d66503339ab",
+        "bytes": 2360132,
+        "minimumSilhouetteIoU": 0.9986175563397893,
+        "minimumMaterialClassAgreement": 0.9969530222818941,
+        "maximumP95DepthMeters": 0.004279404878616333
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Interlocking deep return apartment corner",
+      "file": "03-interlocking-deep-return-apartment-corner.glb",
+      "role": "Deep interlocking L-plan apartment corner; genuine exterior and inner apertures and closed setback caps",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -6.300000190734863,
+          -4.309999942779541,
+          0.0
+        ],
+        [
+          7.40500020980835,
+          5.650000095367432,
+          13.979999542236328
+        ]
+      ],
+      "actualLocalClearancePrisms": 40,
+      "actualGuardTriangleIntersectionCount": 0,
+      "canonical": {
+        "triangles": 37456,
+        "actualGLBSHA256": "13e0677b12a2ae87fecf71498bd5e5dfdee34be7fc149f45ea8e3aa449bee3f9",
+        "bytes": 8533180,
+        "actualMaterialGroups": 7,
+        "actualEmbeddedPBRTextureCount": 21
+      },
+      "LOD1B": {
+        "sameDesignFamilyNotAdditional": true,
+        "triangles": 15408,
+        "actualGLBSHA256": "bdd84ce9c02a840a71b3b85bbe5a16cd73aaeb692e09a1767c9416fabe0bafcb",
+        "bytes": 2853244,
+        "minimumSilhouetteIoU": 0.9992922279610901,
+        "minimumMaterialClassAgreement": 0.9960002670534897,
+        "maximumP95DepthMeters": 0.0048558712005615234
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Suspended vertical passage fabric shelters",
+      "file": "04-suspended-vertical-passage-fabric-shelters.glb",
+      "role": "Suspended fabric passage; true curved cloth and continuous residential side walls",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -4.150000095367432,
+          -4.300000190734863,
+          0.0
+        ],
+        [
+          4.150000095367432,
+          4.300000190734863,
+          9.893178939819336
+        ]
+      ],
+      "actualLocalClearancePrisms": 13,
+      "actualGuardTriangleIntersectionCount": 0,
+      "canonical": {
+        "triangles": 19048,
+        "actualGLBSHA256": "f407df25378e2047e8bb0b3d8a9c0b9b3dcf2f6c96c71a74670808bd8865fd54",
+        "bytes": 9537988,
+        "actualMaterialGroups": 10,
+        "actualEmbeddedPBRTextureCount": 30
+      },
+      "LOD1B": {
+        "sameDesignFamilyNotAdditional": true,
+        "triangles": 10344,
+        "actualGLBSHA256": "96e0e182d5a9061800b7c831a47fd105f2bc84b05ea107555c70101babd05cf4",
+        "bytes": 3033588,
+        "minimumSilhouetteIoU": 0.9985568092364209,
+        "minimumMaterialClassAgreement": 0.991096478007837,
+        "maximumP95DepthMeters": 0.008083833381533623
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Enclosed split-level rooftop stair-house",
+      "file": "05-enclosed-split-level-rooftop-stair-house.glb",
+      "role": "Enclosed actual split roof stair-house with low/high access and individual stair headroom",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -6.539999961853027,
+          -3.630000114440918,
+          0.0
+        ],
+        [
+          6.909999847412109,
+          3.630000114440918,
+          5.400000095367432
+        ]
+      ],
+      "actualLocalClearancePrisms": 16,
+      "actualGuardTriangleIntersectionCount": 0,
+      "canonical": {
+        "triangles": 13500,
+        "actualGLBSHA256": "4c459b90496443052c961e4cdb7435714673038a45d18a3bb544e96f7c31fb83",
+        "bytes": 9300504,
+        "actualMaterialGroups": 10,
+        "actualEmbeddedPBRTextureCount": 30
+      },
+      "LOD1B": {
+        "sameDesignFamilyNotAdditional": true,
+        "triangles": 5500,
+        "actualGLBSHA256": "826c3bcc1c3b1e5a0049fe86d770ee7d2498bf89b96f13c5319ae61d4b85649f",
+        "bytes": 2817212,
+        "minimumSilhouetteIoU": 0.9985434848028889,
+        "minimumMaterialClassAgreement": 0.9966554057845767,
+        "maximumP95DepthMeters": 0.00490694772452116
+      },
+      "sourceFitOrPlacementClaim": false
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-communal-tiled-cistern-wash-courtyard.glb",
+    "name": "Communal tiled cistern wash courtyard",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 2268728,
+    "sha256": "b9c369cde3690d385f4beda231f02da786caad15d0d5b3eee3eb2113c9b3f502",
+    "normalizedGeometrySHA256": "97fbab057175f1a1c6431b7f62e2d787c03ecb7c47b5148f7df82a8dfd2fa354",
+    "actualTriangles": 6192,
+    "actualVertexRows": 9792,
+    "localBoundsXYZ": [
+      [
+        -6.849999904632568,
+        -4.269999980926514,
+        0.0
+      ],
+      [
+        6.849999904632568,
+        4.269999980926514,
+        3.305999994277954
+      ]
+    ],
+    "localGuardPrisms": 2,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 8,
+    "actualEmbeddedTextureCount": 24,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "02-elevated-asymmetric-roof-dwelling.glb",
+    "name": "Elevated asymmetric residential roof dwelling",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 2360132,
+    "sha256": "6ca8a65012c360641d004a855c2e9ca833ef2ad1ac7447da84675d66503339ab",
+    "normalizedGeometrySHA256": "0ba3e44cd7e7bafa3b94d25b6527d0b903963b713d90c04e2a830b8ddbdac5a8",
+    "actualTriangles": 6072,
+    "actualVertexRows": 13248,
+    "localBoundsXYZ": [
+      [
+        -5.849999904632568,
+        -4.974999904632568,
+        0.0
+      ],
+      [
+        6.039999961853027,
+        3.5999999046325684,
+        6.7624616622924805
+      ]
+    ],
+    "localGuardPrisms": 26,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 8,
+    "actualEmbeddedTextureCount": 24,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "03-interlocking-deep-return-apartment-corner.glb",
+    "name": "Interlocking deep return apartment corner",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 2853244,
+    "sha256": "bdd84ce9c02a840a71b3b85bbe5a16cd73aaeb692e09a1767c9416fabe0bafcb",
+    "normalizedGeometrySHA256": "5e01ddbcf27eb14caae17e1012c3706ef628b65d857329801f070b82fbc03d8c",
+    "actualTriangles": 15408,
+    "actualVertexRows": 33360,
+    "localBoundsXYZ": [
+      [
+        -6.300000190734863,
+        -4.309999942779541,
+        0.0
+      ],
+      [
+        7.40500020980835,
+        5.650000095367432,
+        13.979999542236328
+      ]
+    ],
+    "localGuardPrisms": 40,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 7,
+    "actualEmbeddedTextureCount": 21,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "04-suspended-vertical-passage-fabric-shelters.glb",
+    "name": "Suspended vertical passage fabric shelters",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 3033588,
+    "sha256": "96e0e182d5a9061800b7c831a47fd105f2bc84b05ea107555c70101babd05cf4",
+    "normalizedGeometrySHA256": "47ac00e5abe4acd3c821e3c344ffefa71d045d6e5bb9e0ef4d2396c8d5a95e96",
+    "actualTriangles": 10344,
+    "actualVertexRows": 16866,
+    "localBoundsXYZ": [
+      [
+        -4.150000095367432,
+        -4.300000190734863,
+        0.0
+      ],
+      [
+        4.150000095367432,
+        4.300000190734863,
+        9.893178939819336
+      ]
+    ],
+    "localGuardPrisms": 13,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 10,
+    "actualEmbeddedTextureCount": 30,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "05-enclosed-split-level-rooftop-stair-house.glb",
+    "name": "Enclosed split-level rooftop stair-house",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 2817212,
+    "sha256": "826c3bcc1c3b1e5a0049fe86d770ee7d2498bf89b96f13c5319ae61d4b85649f",
+    "normalizedGeometrySHA256": "06d056e4b86758897dc65962171d7edd9ea5904440422a242f46e8b77fecaed2",
+    "actualTriangles": 5500,
+    "actualVertexRows": 12000,
+    "localBoundsXYZ": [
+      [
+        -6.539999961853027,
+        -3.630000114440918,
+        0.0
+      ],
+      [
+        6.909999847412109,
+        3.630000114440918,
+        5.400000095367432
+      ]
+    ],
+    "localGuardPrisms": 16,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 10,
+    "actualEmbeddedTextureCount": 30,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  }
+]

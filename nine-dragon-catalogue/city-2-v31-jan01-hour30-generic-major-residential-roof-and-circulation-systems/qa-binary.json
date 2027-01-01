@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-communal-tiled-cistern-wash-courtyard.glb",
+    "name": "Communal tiled cistern wash courtyard",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 7240020,
+    "sha256": "cd48fad445b07ac75d0191f07f601854b87e1661fc2d1adbeb3c1de32cd69d8a",
+    "normalizedGeometrySHA256": "64c4cab39f2249bd9a56e7c4f5efdff923fd3a24f694c647779c1a6a83959a61",
+    "actualTriangles": 10032,
+    "actualVertexRows": 16992,
+    "localBoundsXYZ": [
+      [
+        -6.849999904632568,
+        -4.269999980926514,
+        0.0
+      ],
+      [
+        6.849999904632568,
+        4.269999980926514,
+        3.305999994277954
+      ]
+    ],
+    "localGuardPrisms": 2,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 8,
+    "actualEmbeddedTextureCount": 24,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "02-elevated-asymmetric-roof-dwelling.glb",
+    "name": "Elevated asymmetric residential roof dwelling",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 7708920,
+    "sha256": "b084436adeff25d1ec588eb0440a985ea0089272c558b8c9ac581ddf0c3b64d0",
+    "normalizedGeometrySHA256": "54f6a524d14b4d89a2fc551460b293f0a13a7c54c08dc266f55cfcc0c5e28988",
+    "actualTriangles": 14904,
+    "actualVertexRows": 29808,
+    "localBoundsXYZ": [
+      [
+        -5.849999904632568,
+        -4.974999904632568,
+        0.0
+      ],
+      [
+        6.039999961853027,
+        3.5999999046325684,
+        6.7624616622924805
+      ]
+    ],
+    "localGuardPrisms": 26,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 8,
+    "actualEmbeddedTextureCount": 24,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "03-interlocking-deep-return-apartment-corner.glb",
+    "name": "Interlocking deep return apartment corner",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 8533180,
+    "sha256": "13e0677b12a2ae87fecf71498bd5e5dfdee34be7fc149f45ea8e3aa449bee3f9",
+    "normalizedGeometrySHA256": "8edbd1b464a070a90be83b9ca17d4eaa3345f9ddf5261dd2e32429458e264b3b",
+    "actualTriangles": 37456,
+    "actualVertexRows": 74700,
+    "localBoundsXYZ": [
+      [
+        -6.300000190734863,
+        -4.309999942779541,
+        0.0
+      ],
+      [
+        7.40500020980835,
+        5.650000095367432,
+        13.979999542236328
+      ]
+    ],
+    "localGuardPrisms": 40,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 7,
+    "actualEmbeddedTextureCount": 21,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "04-suspended-vertical-passage-fabric-shelters.glb",
+    "name": "Suspended vertical passage fabric shelters",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 9537988,
+    "sha256": "f407df25378e2047e8bb0b3d8a9c0b9b3dcf2f6c96c71a74670808bd8865fd54",
+    "normalizedGeometrySHA256": "547edc4d9eef3a9d05f3e6327b9c3dad2cd474cb0f10c0f9a73501f3b43e861d",
+    "actualTriangles": 19048,
+    "actualVertexRows": 33186,
+    "localBoundsXYZ": [
+      [
+        -4.150000095367432,
+        -4.300000190734863,
+        0.0
+      ],
+      [
+        4.150000095367432,
+        4.300000190734863,
+        9.893178939819336
+      ]
+    ],
+    "localGuardPrisms": 13,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 10,
+    "actualEmbeddedTextureCount": 30,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "05-enclosed-split-level-rooftop-stair-house.glb",
+    "name": "Enclosed split-level rooftop stair-house",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 9300504,
+    "sha256": "4c459b90496443052c961e4cdb7435714673038a45d18a3bb544e96f7c31fb83",
+    "normalizedGeometrySHA256": "0f1e9827a7bd513370cf04027649413da1bcdba41cb5b380b216d1eadfcb7c1b",
+    "actualTriangles": 13500,
+    "actualVertexRows": 27000,
+    "localBoundsXYZ": [
+      [
+        -6.539999961853027,
+        -3.630000114440918,
+        0.0
+      ],
+      [
+        6.909999847412109,
+        3.630000114440918,
+        5.400000095367432
+      ]
+    ],
+    "localGuardPrisms": 16,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 10,
+    "actualEmbeddedTextureCount": 30,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  }
+]

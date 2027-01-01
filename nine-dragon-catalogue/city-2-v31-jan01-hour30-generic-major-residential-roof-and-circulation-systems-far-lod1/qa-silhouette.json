@@ -1,0 +1,161 @@
+{
+  "scope": "Actual original generic architecture design LOD0 vs single-chamfer LOD1B independent CPU actual binary geometry silhouette/depth and same large local guard prisms, not source fit, not new designs.",
+  "actualDesignCount": 5,
+  "actualLOD1BVariants": 5,
+  "actualNewDesignCount": 0,
+  "allSameLocalBoundsGuardHoles": true,
+  "minSilhouetteIoU": 0.9985434848028889,
+  "minOverlapMaterialAgreement": 0.991096478007837,
+  "models": [
+    {
+      "file": "01-communal-tiled-cistern-wash-courtyard.glb",
+      "actualHighTriangles": 10032,
+      "actualFarLOD1BTriangles": 6192,
+      "triangleReduction": 0.3827751196172249,
+      "originalLocalGuardPrismsExactlySame": 2,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 73047,
+          "lowOccupiedPixels": 72955,
+          "silhouetteIoU": 0.9987405369145892,
+          "materialClassAgreementOnOverlap": 0.9957096840518128,
+          "depthAbsoluteP95Meters": 0.005214201286435127,
+          "silhouetteChangedPixels": 92
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 68938,
+          "lowOccupiedPixels": 68847,
+          "silhouetteIoU": 0.9986799733093504,
+          "materialClassAgreementOnOverlap": 0.9960782604906532,
+          "depthAbsoluteP95Meters": 0.005617879331111908,
+          "silhouetteChangedPixels": 91
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "02-elevated-asymmetric-roof-dwelling.glb",
+      "actualHighTriangles": 14904,
+      "actualFarLOD1BTriangles": 6072,
+      "triangleReduction": 0.5925925925925926,
+      "originalLocalGuardPrismsExactlySame": 26,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 143948,
+          "lowOccupiedPixels": 143749,
+          "silhouetteIoU": 0.9986175563397893,
+          "materialClassAgreementOnOverlap": 0.9969530222818941,
+          "depthAbsoluteP95Meters": 0.0034825801849365234,
+          "silhouetteChangedPixels": 199
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 130559,
+          "lowOccupiedPixels": 130427,
+          "silhouetteIoU": 0.9989889628443845,
+          "materialClassAgreementOnOverlap": 0.9985125779171491,
+          "depthAbsoluteP95Meters": 0.004279404878616333,
+          "silhouetteChangedPixels": 132
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "03-interlocking-deep-return-apartment-corner.glb",
+      "actualHighTriangles": 37456,
+      "actualFarLOD1BTriangles": 15408,
+      "triangleReduction": 0.5886373344724476,
+      "originalLocalGuardPrismsExactlySame": 40,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 164874,
+          "lowOccupiedPixels": 164761,
+          "silhouetteIoU": 0.9993146281402768,
+          "materialClassAgreementOnOverlap": 0.9960002670534897,
+          "depthAbsoluteP95Meters": 0.0048558712005615234,
+          "silhouetteChangedPixels": 113
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 170959,
+          "lowOccupiedPixels": 170838,
+          "silhouetteIoU": 0.9992922279610901,
+          "materialClassAgreementOnOverlap": 0.9979044474882638,
+          "depthAbsoluteP95Meters": 0.003636559471487999,
+          "silhouetteChangedPixels": 121
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "04-suspended-vertical-passage-fabric-shelters.glb",
+      "actualHighTriangles": 19048,
+      "actualFarLOD1BTriangles": 10344,
+      "triangleReduction": 0.45695086098278037,
+      "originalLocalGuardPrismsExactlySame": 13,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 129880,
+          "lowOccupiedPixels": 129694,
+          "silhouetteIoU": 0.9985679088389282,
+          "materialClassAgreementOnOverlap": 0.99140284053233,
+          "depthAbsoluteP95Meters": 0.008083833381533623,
+          "silhouetteChangedPixels": 186
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 129574,
+          "lowOccupiedPixels": 129387,
+          "silhouetteIoU": 0.9985568092364209,
+          "materialClassAgreementOnOverlap": 0.991096478007837,
+          "depthAbsoluteP95Meters": 0.007844862528145313,
+          "silhouetteChangedPixels": 187
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "05-enclosed-split-level-rooftop-stair-house.glb",
+      "actualHighTriangles": 13500,
+      "actualFarLOD1BTriangles": 5500,
+      "triangleReduction": 0.5925925925925926,
+      "originalLocalGuardPrismsExactlySame": 16,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 83075,
+          "lowOccupiedPixels": 82954,
+          "silhouetteIoU": 0.9985434848028889,
+          "materialClassAgreementOnOverlap": 0.9978301227186152,
+          "depthAbsoluteP95Meters": 0.00490694772452116,
+          "silhouetteChangedPixels": 121
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 89213,
+          "lowOccupiedPixels": 89099,
+          "silhouetteIoU": 0.9987221593265555,
+          "materialClassAgreementOnOverlap": 0.9966554057845767,
+          "depthAbsoluteP95Meters": 0.00425135251134634,
+          "silhouetteChangedPixels": 114
+        }
+      ],
+      "sourceFitClaim": false
+    }
+  ]
+}
