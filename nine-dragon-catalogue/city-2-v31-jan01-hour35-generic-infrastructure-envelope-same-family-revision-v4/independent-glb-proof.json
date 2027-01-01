@@ -1,0 +1,26 @@
+[
+  {
+    "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+    "sha256": "3ca9d72169322ae9605f8f31519b7e82adc8cc98384e49df8984bf71d85c9338",
+    "triangles": 5704,
+    "bytes": 1292904,
+    "materialPrimitives": 7,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.970000267028809,
+        1.2699999809265137,
+        -4.105000019073486
+      ],
+      [
+        9.970000267028809,
+        8.420000076293945,
+        4.105000019073486
+      ]
+    ]
+  }
+]

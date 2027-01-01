@@ -1,0 +1,519 @@
+{
+  "actualModelSHA256": "3ca9d72169322ae9605f8f31519b7e82adc8cc98384e49df8984bf71d85c9338",
+  "scope": "Independent actual exported orange brace cap endpoint test + opposing actual steel cross section ray paths at same endpoint. Not certified structural engineering/contact capacity; visible anchored load-path geometry only.",
+  "all32EndpointTestsPassed": true,
+  "tests": [
+    {
+      "endpointLocalPosition": [
+        -9.2,
+        5.93,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -7.8999999999999995,
+        7.32,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -4.6,
+        3.34,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -5.8999999999999995,
+        1.96,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -4.6,
+        5.93,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -3.3,
+        7.32,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        0.0,
+        3.34,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -1.3,
+        1.96,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        0.0,
+        5.93,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        1.3,
+        7.32,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        4.6,
+        3.34,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        3.3,
+        1.96,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        4.6,
+        5.93,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        5.8999999999999995,
+        7.32,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        9.2,
+        3.34,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        7.8999999999999995,
+        1.96,
+        -3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -9.2,
+        5.93,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -7.8999999999999995,
+        7.32,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -4.6,
+        3.34,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -5.8999999999999995,
+        1.96,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -4.6,
+        5.93,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -3.3,
+        7.32,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        0.0,
+        3.34,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        -1.3,
+        1.96,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        0.0,
+        5.93,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        1.3,
+        7.32,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        4.6,
+        3.34,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        3.3,
+        1.96,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        4.6,
+        5.93,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        5.8999999999999995,
+        7.32,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        9.2,
+        3.34,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.2144,
+        0.335
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    },
+    {
+      "endpointLocalPosition": [
+        7.8999999999999995,
+        1.96,
+        3.55
+      ],
+      "orangeActualCapDistance": 0.03,
+      "steelCrossSectionPositiveZActualHitDistances": [
+        0.0512
+      ],
+      "steelCrossSectionNegativeZActualHitDistances": [
+        0.0512
+      ],
+      "bothMaterialPathsIntersectInActualExport": true
+    }
+  ]
+}

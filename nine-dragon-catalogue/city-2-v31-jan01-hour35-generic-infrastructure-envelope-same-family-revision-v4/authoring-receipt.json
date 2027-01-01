@@ -1,0 +1,40 @@
+[
+  {
+    "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+    "sha256": "3ca9d72169322ae9605f8f31519b7e82adc8cc98384e49df8984bf71d85c9338",
+    "components": 144,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5704,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -9.97,
+        1.27,
+        -4.105
+      ],
+      [
+        9.97,
+        8.42,
+        4.105
+      ]
+    ],
+    "bytes": 1292904,
+    "roles": {
+      "continuous underdeck long steel bridge girder web": 4,
+      "continuous underdeck long steel bridge girder flange": 8,
+      "vertical main underdeck compression panel member web": 10,
+      "vertical main underdeck compression panel member flange": 20,
+      "actual broad structural bolted gusset accent": 20,
+      "short upper steel side-frame supporting corner knee": 8,
+      "short lower steel side-frame supporting corner knee": 8,
+      "cross-depth deep bridge service diaphragm headers web": 10,
+      "cross-depth deep bridge service diaphragm headers flange": 20,
+      "long lower diaphragm pipe rack strut": 10,
+      "pipe rack cross-depth complete bottom bearing channel": 5,
+      "actual continuous hollow elevated service conduit": 3,
+      "actual circular conduit reinforcing saddle flange": 15,
+      "weathered continuous upper bridge support slab": 1,
+      "broad exposed ceramic continuous upper deck fascia": 2
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+      "actualSHA256": "3ca9d72169322ae9605f8f31519b7e82adc8cc98384e49df8984bf71d85c9338",
+      "positionWeldedActualMeshComponentCount": 144,
+      "maxConservativeNearestOtherComponentGapMetres": 0.015000104904174805,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Underdeck service conduit frame, anchored knees option (V4)
+
+This is a quality-corrected **same-family** optional visual module, not a new design or changed source placement. The original immutable module remains available. The only geometry change is aligning 16 short diagonal orange structural knees to actual blue steel vertical-post and horizontal-girder cross-sections at **both** endpoints; removes free projecting stiffener tips. All original actual open pipe bore, deck and local route guard scopes retained; 99 independent triangle/ray tests plus 32 actual orange cap/opposing steel intersection endpoint checks passed. No source fit, actual engineering capacity or runtime claim. Material definitions, all image bytes, sampler/texture interpretation, triangle count and all other four original canonical hashes remain exact.
+
+Run Python with NumPy/Pillow: `python generate.py` regenerates the one optional module; `python verify_glb.py` checks its actual binary. Generated independently authored local metre-scale geometry and periodic procedural PBR images, no source metadata/materials.
