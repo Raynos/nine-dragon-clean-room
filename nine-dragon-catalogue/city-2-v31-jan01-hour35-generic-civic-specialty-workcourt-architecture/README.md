@@ -1,0 +1,5 @@
+# Five independent large civic specialty workcourt architectures
+
+Five independently authored standalone generic city-art architecture candidates: twin monumental shadow-screen public theater court, high sign-salvage repair hall with purely abstract independent sign ornament, elevated ceramic bowl-return wash and drying landing, tall reclaimed-material dust-house sieve gallery, and large ceramic imprint/repair workcourt. Embedded independent procedural PBR maps, world-metre UVs, true local architectural openings, fixed structural supports and physical model clearance checks. All GLBs use standard glTF 2.0 with embedded geometry/material data. No original source meshes, source assets, geographic positions, source dimensions, private source metadata or external assets.
+
+These are static art candidates, not installed source buildings or real-world engineered operational systems. Screens, railings, storage and press supports are nonfunctional art. Local geometry QA is not source fit, game navigation, original collision or gameplay proof. Use Python 3 with NumPy and Pillow to reproduce the generator and the independent verifiers provided here.

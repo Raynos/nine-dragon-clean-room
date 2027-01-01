@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "twin-shadow-screen-staged-public-theater-court.glb",
+      "actualGLBSHA256": "4ba6db77e0d4052ee3e1996c62a7733be7325ff59a9d24c01505ab9d878ae05d",
+      "actualClosedComponentNodes": 376,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 1.1102230246251565e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "oversized-sign-salvage-repair-rack-hall.glb",
+      "actualGLBSHA256": "62127427550326f50468b1ff4c324ce39a3aaefe7271c2fcf93d0f3e80cb8ee0",
+      "actualClosedComponentNodes": 469,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 2.220446049250313e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "elevated-bowl-return-wash-and-drying-landing.glb",
+      "actualGLBSHA256": "955780fa7d370cf187a9ef10b7696b6ceae3c59193e480fd7909752d59303c20",
+      "actualClosedComponentNodes": 963,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.018000000000000238,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "stacked-reclaimed-metal-dust-house-sieve-gallery.glb",
+      "actualGLBSHA256": "3f7189cef769307a6d2b1bdd31a23474d1ed153a9633bc66a738a843d1ad2bc4",
+      "actualClosedComponentNodes": 803,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "covered-ceramic-tile-imprint-and-repair-workcourt.glb",
+      "actualGLBSHA256": "9546b71fbd9d713f15580debfd7f39b3978d5bbbebb0766484a9d4ee2f5c51cc",
+      "actualClosedComponentNodes": 980,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 4.440892098500626e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

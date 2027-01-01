@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "twin-shadow-screen-staged-public-theater-court.glb",
+      "SHA256": "4ba6db77e0d4052ee3e1996c62a7733be7325ff59a9d24c01505ab9d878ae05d",
+      "actualTriangles": 29160,
+      "sharedGeometryAccessorTuples": 21,
+      "actualPerNodeUVPrimitives": 376,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.127722091747721,
+        0.6638508302509701,
+        1.2625285385521703
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "oversized-sign-salvage-repair-rack-hall.glb",
+      "SHA256": "62127427550326f50468b1ff4c324ce39a3aaefe7271c2fcf93d0f3e80cb8ee0",
+      "actualTriangles": 35884,
+      "sharedGeometryAccessorTuples": 23,
+      "actualPerNodeUVPrimitives": 469,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11567273449514344,
+        0.6975286266739469,
+        1.2625850783129098
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "elevated-bowl-return-wash-and-drying-landing.glb",
+      "SHA256": "955780fa7d370cf187a9ef10b7696b6ceae3c59193e480fd7909752d59303c20",
+      "actualTriangles": 93756,
+      "sharedGeometryAccessorTuples": 24,
+      "actualPerNodeUVPrimitives": 963,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12475733849858962,
+        0.5810211383644287,
+        1.2625192459710495
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "stacked-reclaimed-metal-dust-house-sieve-gallery.glb",
+      "SHA256": "3f7189cef769307a6d2b1bdd31a23474d1ed153a9633bc66a738a843d1ad2bc4",
+      "actualTriangles": 48724,
+      "sharedGeometryAccessorTuples": 26,
+      "actualPerNodeUVPrimitives": 803,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12553066354379958,
+        0.6608102917524845,
+        1.2626366437719974
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "covered-ceramic-tile-imprint-and-repair-workcourt.glb",
+      "SHA256": "9546b71fbd9d713f15580debfd7f39b3978d5bbbebb0766484a9d4ee2f5c51cc",
+      "actualTriangles": 38540,
+      "sharedGeometryAccessorTuples": 19,
+      "actualPerNodeUVPrimitives": 980,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.16478911107875407,
+        0.6399999628584645,
+        1.2626376711788734
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}
