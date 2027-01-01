@@ -1,0 +1,204 @@
+[
+  {
+    "file": "split-y-bridge-pier-head-and-bearing-saddle.glb",
+    "sha256": "a88af69466775380b3397632ba768f909eb3251c799cc462f69469c9615932fc",
+    "components": 58,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1544,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -7.175,
+        0.0,
+        -2.9
+      ],
+      [
+        7.175,
+        16.91,
+        2.9
+      ]
+    ],
+    "bytes": 1055080,
+    "roles": {
+      "giant tapered pier grounding plinth": 1,
+      "continuous main load-bearing concrete pier": 1,
+      "splayed concrete load-transfer arm": 2,
+      "visible weathered branch reinforcement rib": 4,
+      "heavy concrete load distribution head": 2,
+      "high bridge elastomeric bearing bed": 2,
+      "weathered bronze bridge bearing contact plate": 4,
+      "wide riveted bearing shoe beam": 4,
+      "large visible bearing bolt": 12,
+      "bridge pier head deep facing panel": 4,
+      "bridge head bearing-reinforcement panel rib": 12,
+      "main pier continuous dressed masonry front/rear collar": 6,
+      "main pier tall load-visible face ribs": 4
+    }
+  },
+  {
+    "file": "angular-stepped-apartment-gable-and-return-facade.glb",
+    "sha256": "a3d6c488347c212353d2c761f8f2da375af4e6170ca3aaad5a1b2b29cb13daaf",
+    "components": 358,
+    "componentClosedPositiveVolume": true,
+    "triangles": 10408,
+    "materialPrimitives": 14,
+    "bounds": [
+      [
+        -7.375,
+        -0.12,
+        -5.425000000000001
+      ],
+      [
+        6.625,
+        14.129999999999999,
+        0.46499999999999997
+      ]
+    ],
+    "bytes": 2302824,
+    "roles": {
+      "continuous structural opaque sill band": 12,
+      "continuous structural opaque lintel band": 12,
+      "actual solid inter-window masonry pier": 34,
+      "recessed glass pane": 22,
+      "glazing rails": 44,
+      "window mullion": 80,
+      "projecting dressed window jamb": 44,
+      "wide masonry architectural sill": 22,
+      "stone projected architectural lintel": 22,
+      "broad continuous mineral floor beam fascia": 12,
+      "weathered glazed ceramic floor string course": 12,
+      "deep upper facade horizontal drip coping": 12,
+      "large dressed vertical building-corner structural post": 16,
+      "continuous shallow head fascia": 3,
+      "deep jade metal upper weather flashing": 3,
+      "individual substantial corner head fascia block": 4,
+      "individual raised weather flashing corner cap": 4
+    }
+  },
+  {
+    "file": "enclosed-clerestory-skybridge-box-and-end-bulkheads.glb",
+    "sha256": "debf499aee06380c7d1d703d17988e5ff791249c57062b686ad62f9c941c8548",
+    "components": 352,
+    "componentClosedPositiveVolume": true,
+    "triangles": 9056,
+    "materialPrimitives": 13,
+    "bounds": [
+      [
+        -9.579,
+        -0.19499402176078123,
+        -2.2199999999999998
+      ],
+      [
+        9.579,
+        4.8100000000000005,
+        2.2199999999999998
+      ]
+    ],
+    "bytes": 1937852,
+    "roles": {
+      "continuous enclosed high walkway wearing deck": 1,
+      "deep steel primary deck perimeter stringer": 2,
+      "dark lower bronze parapet supporting band": 2,
+      "large upper glazed bridge clerestory base frame": 2,
+      "long upper steel bridge fascia beam": 2,
+      "recessed glass pane": 36,
+      "glazing rails": 72,
+      "window mullion": 108,
+      "clerestory broad vertical post": 18,
+      "large external steel lateral transfer brace": 18,
+      "external steel gusset plate": 36,
+      "large copper end corner vertical angle": 4,
+      "under-deck exposed diagonal gusset stiffener": 12,
+      "massive end bay dressed stone vertical bulkhead": 4,
+      "bronze end portal edge reveal": 4,
+      "heavy end bulkhead suspended lintel": 2,
+      "bronze underside portal lintel inner trim": 2,
+      "continuous shallow patinated roof pitched panel": 2,
+      "continuous shallow patinated roof continuous ridge coping": 1,
+      "continuous roof panel standing seam": 24
+    }
+  },
+  {
+    "file": "monumental-tapered-tower-base-portal-and-collar.glb",
+    "sha256": "06e7d4833dd9f25edaf0153e454ce081dbe33840316bd93184105f2df28bff6e",
+    "components": 51,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1412,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -7.9750000000000005,
+        0.0,
+        -3.7890211995476526
+      ],
+      [
+        7.9750000000000005,
+        10.120000000000001,
+        3.7890211995476526
+      ]
+    ],
+    "bytes": 960072,
+    "roles": {
+      "deep splayed outer stone-concrete load buttress": 2,
+      "massive grounded masonry buttress foot": 2,
+      "through-portal dressed interior vertical jamb": 2,
+      "exterior broad tapered dressed mineral rib": 4,
+      "deep exterior secondary stone robe line": 4,
+      "portal jamb face contrasting bronze strip": 4,
+      "monumental portal roof bearing transfer lintel": 1,
+      "upper lower collar continuous deep mineral beam": 1,
+      "upper tower plinth transfer plate": 1,
+      "massive dark bronze continuous fascia strip": 2,
+      "upper ceramic architectural collar band": 2,
+      "heavy lintel raised vertical architectural relief": 14,
+      "side buttress dressed continuous broad course": 6,
+      "side buttress rear mineral broad course": 6
+    }
+  },
+  {
+    "file": "high-level-glazed-transfer-storey-and-open-structural-bays.glb",
+    "sha256": "f8fd0499d7c90fdd6481a8397ee6cfe114acde2dcae1a2a690b5b55f00aa1e40",
+    "components": 309,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8300,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -7.452963834799725,
+        0.0,
+        -2.28
+      ],
+      [
+        7.452963834799725,
+        10.385,
+        2.28
+      ]
+    ],
+    "bytes": 1973256,
+    "roles": {
+      "deep local column foot": 3,
+      "vertical transfer-floor structural pier": 3,
+      "primarily vertical structural mineral facing rib": 6,
+      "heavy concrete support bearing capital": 3,
+      "deep high transfer floor continuous concrete slab": 1,
+      "broad steel transfer floor exposed lower stringer": 2,
+      "high-level warm masonry glazed ribbon sill wall": 2,
+      "continuous deep-spandrel architectural bronze window head": 2,
+      "recessed glass pane": 40,
+      "glazing rails": 80,
+      "window mullion": 80,
+      "window transom": 20,
+      "high glazed transfer main mullion": 20,
+      "projecting giant fa\u00e7ade structural stile": 6,
+      "full-height framed architectural vertical bay edge": 6,
+      "high transfer floor continuous raised mineral sill": 2,
+      "deep upper transfer facade end side masonry pier": 2,
+      "large end wall copper architectural rib": 4,
+      "high continuous transfer-storey upper slab cap": 1,
+      "top continuous oxide metal drip coping": 2,
+      "visible deep under-slab horizontal transfer beam web": 4,
+      "visible deep under-slab horizontal transfer beam flange": 8,
+      "deep cast-steel capital shoulder transfer knee": 12
+    }
+  }
+]
