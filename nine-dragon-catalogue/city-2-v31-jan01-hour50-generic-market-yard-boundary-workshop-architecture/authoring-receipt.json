@@ -1,0 +1,210 @@
+[
+  {
+    "file": "three-wide-cantilevered-public-market-gorge-decks-and-structural-pier-ribs.glb",
+    "sha256": "aa283a1278c3221720a0e85ca836f231ef27a0274f0f44e6d3be391e36901f02",
+    "components": 177,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4764,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -14.83,
+        0.0,
+        -4.6850000000000005
+      ],
+      [
+        14.83,
+        11.755,
+        6.26
+      ]
+    ],
+    "bytes": 1101216,
+    "roles": {
+      "actual full depth independent terrace deck bearing slab": 3,
+      "massive deep continuous dark stone front spandrel fascia": 3,
+      "actual warm oxide trim continuous broad deck edge": 3,
+      "actual massive rear cliff-contact support pier beneath each deck": 6,
+      "actual deep long inclined underdeck cantilever compression rib": 6,
+      "actual continuous longitudinal terrace bearing support beam": 6,
+      "actual dressed mineral head bearing cap at deck rear": 6,
+      "route continuous bent guardrail": 18,
+      "route intermediate guardrail post": 105,
+      "route unique guardrail bend/newel": 12,
+      "actual high open arrival masonry gateway bearing pier": 4,
+      "actual broad weathered dark jade square gate pier foot": 4,
+      "full continuous rear three-bay arrival structural architrave and roof rim": 1
+    }
+  },
+  {
+    "file": "long-occupied-wooden-upper-dining-gallery-over-five-deep-market-kitchen-portal-bays.glb",
+    "sha256": "c149ce2e8704332002eb9ae734f239dd30957f1f4831d0bcc453cbeeaeeffef2",
+    "components": 191,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5252,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -12.819999999999999,
+        0.0,
+        -3.7350000000000003
+      ],
+      [
+        12.819999999999999,
+        8.94,
+        4.05
+      ]
+    ],
+    "bytes": 1499292,
+    "roles": {
+      "continuous heavy mineral market frontage foundation floor": 1,
+      "actual large multistorey timber-and-stone divider pier between bays": 6,
+      "actual lower clad stone pier protection sock": 6,
+      "actual separate structural colored kitchen front overhead lintel and upper face band": 5,
+      "true opposite rear solid kitchen shell wall": 5,
+      "actual deep upper inhabited dining gallery board floorplate": 5,
+      "actual sectioned facade wall": 35,
+      "actual recessed opaque reflective pane": 10,
+      "actual separate window vertical frame": 30,
+      "actual separate window horizontal sill head trim": 20,
+      "actual projecting ceramic rain sill": 10,
+      "full depth independent timber balcony gallery projecting above lower open frontage": 5,
+      "continuous huge deeply shadowed timber structural gallery edge beam": 1,
+      "route continuous bent guardrail": 6,
+      "route intermediate guardrail post": 32,
+      "route unique guardrail bend/newel": 4,
+      "actual bold fixed timber diagonal bearing knee under projecting gallery": 6,
+      "full deep multistorey timber-and-mineral side enclosure wall": 2,
+      "true entire deep inclined aged upper roof plate": 1,
+      "broad reddish timber upper fascia and drip edge": 1
+    }
+  },
+  {
+    "file": "long-weathered-brick-industrial-yard-boundary-wall-bank-and-two-fixed-barred-gates.glb",
+    "sha256": "4bc0bb05f84ac6e671dca5329d7e163514b5d0e1596d556a8af0c2b8fb3ba9d7",
+    "components": 70,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1880,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -14.9,
+        0.0,
+        -3.7171039881510395
+      ],
+      [
+        20.305,
+        6.029999999999999,
+        1.335
+      ]
+    ],
+    "bytes": 1084952,
+    "roles": {
+      "continuous damp dark mineral boundary wall ground plinth": 1,
+      "actual sectioned facade wall": 5,
+      "actual full height worn dressed stone gate pier": 4,
+      "actual dark mineral gate pier footing cap": 4,
+      "actual huge fixed opening gate head lintel": 2,
+      "actual full width forged iron horizontal gate tie": 6,
+      "actual individual closed solid vertical fixed iron gate bar": 27,
+      "fixed diagonal visual gate brace": 4,
+      "actual old wide masonry boundary compression buttress": 6,
+      "actual broad dressed coping on buttress": 6,
+      "continuous deep warm mineral wall coping band": 1,
+      "actual grounded angled return wall foundation, clipped shared main footing boundary": 1,
+      "actual thick shorter angled returned masonry wall wing": 1,
+      "actual short return wall old weathered cap band": 1,
+      "actual short end masonry pier at wall terminus": 1
+    }
+  },
+  {
+    "file": "tall-fixed-shipyard-climbing-service-structure-with-return-landings-and-bearing-head.glb",
+    "sha256": "f51f9484810e19646ecb19da0250f22df9f4d954b03b4722e68b943efc5c6246",
+    "components": 364,
+    "componentClosedPositiveVolume": true,
+    "triangles": 9232,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -4.65,
+        0.0,
+        -3.1
+      ],
+      [
+        4.65,
+        16.286,
+        3.1
+      ]
+    ],
+    "bytes": 1944680,
+    "roles": {
+      "full thick fixed wet stone structural platform foundation": 1,
+      "actual huge static shipyard support leg lower casing": 4,
+      "actual tapered visual vertical steel loadbearing support post": 4,
+      "actual heavy dressed pier footing plate": 4,
+      "actual full horizontal bearing side tie across service frame": 6,
+      "actual heavy depth cross tie": 6,
+      "actual fixed raised service landing deck strip": 3,
+      "balcony upper handrail": 7,
+      "balcony lower rail": 7,
+      "balcony baluster": 24,
+      "balcony newel": 14,
+      "actual fixed climb route staircase individual solid step": 34,
+      "actual fixed climb route staircase exposed tread nosing": 34,
+      "actual fixed climb route staircase load bearing stringer web": 4,
+      "actual fixed climb route staircase load bearing stringer flange": 8,
+      "actual fixed climb route staircase continuous handrail": 8,
+      "actual fixed climb route staircase sloped rail upright": 24,
+      "actual fixed lowest service access stair individual solid step": 19,
+      "actual fixed lowest service access stair exposed tread nosing": 19,
+      "actual fixed lowest service access stair load bearing stringer web": 2,
+      "actual fixed lowest service access stair load bearing stringer flange": 4,
+      "actual fixed lowest service access stair continuous handrail": 4,
+      "actual fixed lowest service access stair sloped rail upright": 14,
+      "actual tall side frame external single diagonal structural support": 2,
+      "actual upper frame opposing exterior diagonal": 2,
+      "actual fixed highest maintenance access stair individual solid step": 15,
+      "actual fixed highest maintenance access stair exposed tread nosing": 15,
+      "actual fixed highest maintenance access stair load bearing stringer web": 2,
+      "actual fixed highest maintenance access stair load bearing stringer flange": 4,
+      "actual fixed highest maintenance access stair continuous handrail": 4,
+      "actual fixed highest maintenance access stair sloped rail upright": 12,
+      "actual cut upper maintenance platform bearing slab around real stairwell": 4,
+      "route continuous bent guardrail": 10,
+      "route intermediate guardrail post": 33,
+      "route unique guardrail bend/newel": 7
+    }
+  },
+  {
+    "file": "open-lantern-making-yard-structural-bamboo-arches-and-large-part-covered-paper-shell.glb",
+    "sha256": "a1a161d29f2a739be5c81b0436b0b567e269521d5672292815a5189a80696d35",
+    "components": 653,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7212,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -9.9,
+        0.0,
+        -6.3
+      ],
+      [
+        9.9,
+        7.659830548406189,
+        6.3
+      ]
+    ],
+    "bytes": 1424332,
+    "roles": {
+      "actual broad open worn market maker court stone foundation": 1,
+      "actual large grounded stone plinth of timber canopy arch post": 10,
+      "actual tall warm dark red timber open arch post": 10,
+      "actual open curved structural bamboo canopy arch segments": 80,
+      "actual deep horizontal bamboo tie below high arc": 5,
+      "actual continuous longitudinal timber roof support tie": 3,
+      "actual closed narrow bent lantern bamboo vertical rib frame": 240,
+      "actual continuous lantern upper waist or lower ring rib segment": 60,
+      "actual thin solid curved paper shell segment": 240,
+      "actual static support rod from high open arch to lantern shell rib": 4
+    }
+  }
+]

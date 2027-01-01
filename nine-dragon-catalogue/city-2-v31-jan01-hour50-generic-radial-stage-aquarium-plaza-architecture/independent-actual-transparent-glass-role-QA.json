@@ -1,0 +1,53 @@
+{
+  "scope": "Actual independently generated standard GLB explicit material alpha role check, only one intended glass material allowed. No game, source, refraction or native visual proof.",
+  "models": [
+    {
+      "model": "round-lacquered-stage-and-radial-lantern-court.glb",
+      "actualModelSHA256": "8784d5f270bc5e1c1cd4bcde24f0b5b1893b4ca7ccd5aca957022e9a521acd41",
+      "actualExplicitBlendMaterialCount": 0,
+      "actualExplicitBlendPanelNodeCount": 0,
+      "actualExplicitBlendTriangles": 0,
+      "actualOnlyAllowlistedClosedFrontSidedGlass": true,
+      "actualBlendOpacity": []
+    },
+    {
+      "model": "complete-glazed-aquarium-viewing-corridor.glb",
+      "actualModelSHA256": "247a5bf76f06a7dd5ea056ea8670064a1878408ad32bd9fc4fa33e3327da7a94",
+      "actualExplicitBlendMaterialCount": 1,
+      "actualExplicitBlendPanelNodeCount": 24,
+      "actualExplicitBlendTriangles": 672,
+      "actualOnlyAllowlistedClosedFrontSidedGlass": true,
+      "actualBlendOpacity": [
+        0.16
+      ]
+    },
+    {
+      "model": "radial-striped-canvas-fish-market-counter-arcade.glb",
+      "actualModelSHA256": "df1e5e9f24d35e0130b9398c0504bac6cdf195df25d50ed61771e7be09a947dc",
+      "actualExplicitBlendMaterialCount": 0,
+      "actualExplicitBlendPanelNodeCount": 0,
+      "actualExplicitBlendTriangles": 0,
+      "actualOnlyAllowlistedClosedFrontSidedGlass": true,
+      "actualBlendOpacity": []
+    },
+    {
+      "model": "fixed-tiered-maintenance-cradle-facade-and-davits.glb",
+      "actualModelSHA256": "ca7c2ce7dee914399df337f67c0d2979a8c8b0dbcb617de29d36c45f0a5dd8e8",
+      "actualExplicitBlendMaterialCount": 0,
+      "actualExplicitBlendPanelNodeCount": 0,
+      "actualExplicitBlendTriangles": 0,
+      "actualOnlyAllowlistedClosedFrontSidedGlass": true,
+      "actualBlendOpacity": []
+    },
+    {
+      "model": "bronze-gated-hedged-and-tiled-formal-forecourt.glb",
+      "actualModelSHA256": "db8c576ade41a4d1348282c4b6890a5af593d5f59d3794e1200792738b7caa06",
+      "actualExplicitBlendMaterialCount": 0,
+      "actualExplicitBlendPanelNodeCount": 0,
+      "actualExplicitBlendTriangles": 0,
+      "actualOnlyAllowlistedClosedFrontSidedGlass": true,
+      "actualBlendOpacity": []
+    }
+  ],
+  "allPASS": true
+}

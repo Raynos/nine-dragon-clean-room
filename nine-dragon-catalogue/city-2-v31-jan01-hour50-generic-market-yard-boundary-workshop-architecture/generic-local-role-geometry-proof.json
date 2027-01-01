@@ -1,0 +1,6313 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "three-wide-cantilevered-public-market-gorge-decks-and-structural-pier-ribs.glb",
+      "actualSHA256": "aa283a1278c3221720a0e85ca836f231ef27a0274f0f44e6d3be391e36901f02",
+      "tests": [
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -11.9,
+            7.7,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -12.0,
+            7.3,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            -11.8,
+            9.0,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -11.9,
+            7.7,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -12.0,
+            7.3,
+            0.48
+          ],
+          "localMax": [
+            -11.8,
+            9.0,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -11.9,
+            7.7,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -12.0,
+            7.3,
+            3.78
+          ],
+          "localMax": [
+            -11.8,
+            9.0,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -9.8,
+            7.7,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -9.9,
+            7.3,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            -9.700000000000001,
+            9.0,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -9.8,
+            7.7,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -9.9,
+            7.3,
+            0.48
+          ],
+          "localMax": [
+            -9.700000000000001,
+            9.0,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -9.8,
+            7.7,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -9.9,
+            7.3,
+            3.78
+          ],
+          "localMax": [
+            -9.700000000000001,
+            9.0,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -7.700000000000001,
+            7.7,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -7.800000000000001,
+            7.3,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            -7.600000000000001,
+            9.0,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -7.700000000000001,
+            7.7,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -7.800000000000001,
+            7.3,
+            0.48
+          ],
+          "localMax": [
+            -7.600000000000001,
+            9.0,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -7.700000000000001,
+            7.7,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -7.800000000000001,
+            7.3,
+            3.78
+          ],
+          "localMax": [
+            -7.600000000000001,
+            9.0,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -13.05,
+            6.14,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -13.05,
+            6.14,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -13.05,
+            6.14,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -6.550000000000001,
+            6.14,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -6.550000000000001,
+            6.14,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -6.550000000000001,
+            6.14,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            -11.8,
+            8.25,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            -9.8,
+            8.25,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            -7.800000000000001,
+            8.25,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -2.1,
+            8.13,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -2.2,
+            7.73,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            -2.0,
+            9.43,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -2.1,
+            8.13,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -2.2,
+            7.73,
+            0.48
+          ],
+          "localMax": [
+            -2.0,
+            9.43,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            -2.1,
+            8.13,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -2.2,
+            7.73,
+            3.78
+          ],
+          "localMax": [
+            -2.0,
+            9.43,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            0.0,
+            8.13,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -0.1,
+            7.73,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            0.1,
+            9.43,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            0.0,
+            8.13,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -0.1,
+            7.73,
+            0.48
+          ],
+          "localMax": [
+            0.1,
+            9.43,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            0.0,
+            8.13,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            -0.1,
+            7.73,
+            3.78
+          ],
+          "localMax": [
+            0.1,
+            9.43,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            2.1,
+            8.13,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            2.0,
+            7.73,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            2.2,
+            9.43,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            2.1,
+            8.13,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            2.0,
+            7.73,
+            0.48
+          ],
+          "localMax": [
+            2.2,
+            9.43,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            2.1,
+            8.13,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            2.0,
+            7.73,
+            3.78
+          ],
+          "localMax": [
+            2.2,
+            9.43,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -3.25,
+            6.57,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -3.25,
+            6.57,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            -3.25,
+            6.57,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            3.25,
+            6.57,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            3.25,
+            6.57,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            3.25,
+            6.57,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            -2.0,
+            8.68,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            0.0,
+            8.68,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            2.0,
+            8.68,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            7.700000000000001,
+            7.75,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            7.600000000000001,
+            7.35,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            7.800000000000001,
+            9.049999999999999,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            7.700000000000001,
+            7.75,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            7.600000000000001,
+            7.35,
+            0.48
+          ],
+          "localMax": [
+            7.800000000000001,
+            9.049999999999999,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            7.700000000000001,
+            7.75,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            7.600000000000001,
+            7.35,
+            3.78
+          ],
+          "localMax": [
+            7.800000000000001,
+            9.049999999999999,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            9.8,
+            7.75,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            9.700000000000001,
+            7.35,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            9.9,
+            9.049999999999999,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            9.8,
+            7.75,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            9.700000000000001,
+            7.35,
+            0.48
+          ],
+          "localMax": [
+            9.9,
+            9.049999999999999,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            9.8,
+            7.75,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            9.700000000000001,
+            7.35,
+            3.78
+          ],
+          "localMax": [
+            9.9,
+            9.049999999999999,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            11.9,
+            7.75,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            11.8,
+            7.35,
+            -1.7200000000000002
+          ],
+          "localMax": [
+            12.0,
+            9.049999999999999,
+            -1.48
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            11.9,
+            7.75,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            11.8,
+            7.35,
+            0.48
+          ],
+          "localMax": [
+            12.0,
+            9.049999999999999,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate continuous open gorge deck slab surface",
+          "localOrigin": [
+            11.9,
+            7.75,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "market-mineral-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open outdoor terrace walking clear volume",
+          "localMin": [
+            11.8,
+            7.35,
+            3.78
+          ],
+          "localMax": [
+            12.0,
+            9.049999999999999,
+            4.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            6.550000000000001,
+            6.1899999999999995,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            6.550000000000001,
+            6.1899999999999995,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            6.550000000000001,
+            6.1899999999999995,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            13.05,
+            6.1899999999999995,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            13.05,
+            6.1899999999999995,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous underside vertical route to deep projecting structural rib",
+          "localOrigin": [
+            13.05,
+            6.1899999999999995,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "market-old-jade",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            7.800000000000001,
+            8.299999999999999,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            9.8,
+            8.299999999999999,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed high return through each rear gate opening",
+          "localOrigin": [
+            11.8,
+            8.299999999999999,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "long-occupied-wooden-upper-dining-gallery-over-five-deep-market-kitchen-portal-bays.glb",
+      "actualSHA256": "c149ce2e8704332002eb9ae734f239dd30957f1f4831d0bcc453cbeeaeeffef2",
+      "tests": [
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -11.610000000000001,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -11.71,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            -11.510000000000002,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -11.610000000000001,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -11.71,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            -11.510000000000002,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -11.610000000000001,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -11.71,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            -11.510000000000002,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            -11.610000000000001,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -9.96,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -10.06,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            -9.860000000000001,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -9.96,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -10.06,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            -9.860000000000001,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -9.96,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -10.06,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            -9.860000000000001,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            -9.96,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -8.31,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -8.41,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            -8.21,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -8.31,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -8.41,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            -8.21,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -8.31,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -8.41,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            -8.21,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            -8.31,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -11.13,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -11.13,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -8.790000000000001,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -8.790000000000001,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            -11.16,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            -9.21,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -6.630000000000001,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -6.73,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            -6.530000000000001,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -6.630000000000001,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -6.73,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            -6.530000000000001,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -6.630000000000001,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -6.73,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            -6.530000000000001,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            -6.630000000000001,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -4.98,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -5.08,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            -4.880000000000001,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -4.98,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -5.08,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            -4.880000000000001,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -4.98,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -5.08,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            -4.880000000000001,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            -4.98,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -3.3300000000000005,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -3.4300000000000006,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            -3.2300000000000004,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -3.3300000000000005,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -3.4300000000000006,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            -3.2300000000000004,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -3.3300000000000005,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -3.4300000000000006,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            -3.2300000000000004,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            -3.3300000000000005,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -6.15,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -6.15,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -3.8100000000000005,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -3.8100000000000005,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            -6.180000000000001,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            -4.23,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -1.65,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -1.75,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            -1.5499999999999998,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -1.65,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -1.75,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            -1.5499999999999998,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            -1.65,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -1.75,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            -1.5499999999999998,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            -1.65,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            0.0,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -0.1,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            0.1,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            0.0,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -0.1,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            0.1,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            0.0,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            -0.1,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            0.1,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            0.0,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            1.65,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            1.5499999999999998,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            1.75,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            1.65,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            1.5499999999999998,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            1.75,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            1.65,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            1.5499999999999998,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            1.75,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            1.65,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -1.17,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            -1.17,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            1.17,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            1.17,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            -1.2,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            0.75,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            3.3300000000000005,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            3.2300000000000004,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            3.4300000000000006,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            3.3300000000000005,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            3.2300000000000004,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            3.4300000000000006,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            3.3300000000000005,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            3.2300000000000004,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            3.4300000000000006,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            3.3300000000000005,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            4.98,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            4.880000000000001,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            5.08,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            4.98,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            4.880000000000001,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            5.08,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            4.98,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            4.880000000000001,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            5.08,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            4.98,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            6.630000000000001,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            6.530000000000001,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            6.73,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            6.630000000000001,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            6.530000000000001,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            6.73,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            6.630000000000001,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            6.530000000000001,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            6.73,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            6.630000000000001,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            3.8100000000000005,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            3.8100000000000005,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            6.15,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            6.15,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            3.7800000000000002,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            5.73,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            8.31,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            8.21,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            8.41,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            8.31,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            8.21,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            8.41,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            8.31,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            8.21,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            8.41,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            8.31,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            9.96,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            9.860000000000001,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            10.06,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            9.96,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            9.860000000000001,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            10.06,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            9.96,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            9.860000000000001,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            10.06,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            9.96,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            11.610000000000001,
+            1.42,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            11.510000000000002,
+            1.3199999999999998,
+            0.4
+          ],
+          "localMax": [
+            11.71,
+            1.52,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            11.610000000000001,
+            2.8,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            11.510000000000002,
+            2.6999999999999997,
+            0.4
+          ],
+          "localMax": [
+            11.71,
+            2.9,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual large lower open kitchen portal deep cavity",
+          "localOrigin": [
+            11.610000000000001,
+            3.25,
+            3.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual lower free room clear sample",
+          "localMin": [
+            11.510000000000002,
+            3.15,
+            0.4
+          ],
+          "localMax": [
+            11.71,
+            3.35,
+            3.26
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep occupied upper gallery structural floor",
+          "localOrigin": [
+            11.610000000000001,
+            5.25,
+            -0.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            8.790000000000001,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            8.790000000000001,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            11.13,
+            6.35,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual separately framed recessed upper opaque glazing or trim",
+          "localOrigin": [
+            11.13,
+            7.13,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-dark-red-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            8.760000000000002,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        },
+        {
+          "test": "actual external upper projecting timber gallery balcony surface",
+          "localOrigin": [
+            10.71,
+            5.15,
+            3.22
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dining-aged-amber-timber",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "long-weathered-brick-industrial-yard-boundary-wall-bank-and-two-fixed-barred-gates.glb",
+      "actualSHA256": "4bc0bb05f84ac6e671dca5329d7e163514b5d0e1596d556a8af0c2b8fb3ba9d7",
+      "tests": [
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -7.968571428571428,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -7.968571428571428,
+            3.5,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -7.2057142857142855,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -7.2057142857142855,
+            3.5,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -6.442857142857143,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -6.442857142857143,
+            3.5,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -5.68,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -5.68,
+            3.5,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -4.917142857142857,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -4.917142857142857,
+            3.5,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -4.154285714285714,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -4.154285714285714,
+            3.5,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -3.3914285714285715,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            -3.3914285714285715,
+            3.5,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual physical open small aperture between stationary iron bars",
+          "localMin": [
+            -7.426428571428572,
+            1.5986666666666667,
+            0.48
+          ],
+          "localMax": [
+            -7.366428571428571,
+            1.6986666666666668,
+            0.85
+          ],
+          "broadCandidates": 8,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open small aperture between stationary iron bars",
+          "localMin": [
+            -6.663571428571429,
+            3.1740000000000004,
+            0.48
+          ],
+          "localMax": [
+            -6.603571428571429,
+            3.274,
+            0.85
+          ],
+          "broadCandidates": 8,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open small aperture between stationary iron bars",
+          "localMin": [
+            -5.900714285714286,
+            3.1740000000000004,
+            0.48
+          ],
+          "localMax": [
+            -5.840714285714285,
+            3.274,
+            0.85
+          ],
+          "broadCandidates": 8,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open small aperture between stationary iron bars",
+          "localMin": [
+            -5.1378571428571425,
+            3.1740000000000004,
+            0.48
+          ],
+          "localMax": [
+            -5.077857142857142,
+            3.274,
+            0.85
+          ],
+          "broadCandidates": 8,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            6.327272727272727,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            6.327272727272727,
+            3.08,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            7.041818181818182,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            7.041818181818182,
+            3.08,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            7.756363636363637,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            7.756363636363637,
+            3.08,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            8.47090909090909,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            8.47090909090909,
+            3.08,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            9.185454545454546,
+            1.29,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual genuine separate fixed metal gate bar",
+          "localOrigin": [
+            9.185454545454546,
+            3.08,
+            1.45
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-forged-iron",
+          "passed": true
+        },
+        {
+          "test": "actual physical open small aperture between stationary iron bars",
+          "localMin": [
+            6.833181818181818,
+            1.422,
+            0.48
+          ],
+          "localMax": [
+            6.8931818181818185,
+            1.522,
+            0.85
+          ],
+          "broadCandidates": 8,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open small aperture between stationary iron bars",
+          "localMin": [
+            7.547727272727273,
+            2.8380000000000005,
+            0.48
+          ],
+          "localMax": [
+            7.607727272727273,
+            2.938,
+            0.85
+          ],
+          "broadCandidates": 8,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open small aperture between stationary iron bars",
+          "localMin": [
+            8.262272727272729,
+            2.8380000000000005,
+            0.48
+          ],
+          "localMax": [
+            8.322272727272727,
+            2.938,
+            0.85
+          ],
+          "broadCandidates": 8,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open small aperture between stationary iron bars",
+          "localMin": [
+            8.976818181818183,
+            1.422,
+            0.48
+          ],
+          "localMax": [
+            9.036818181818182,
+            1.522,
+            0.85
+          ],
+          "broadCandidates": 8,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clipped independent return wall grounded footing margin",
+          "localOrigin": [
+            15.765035988283053,
+            1.12,
+            -1.104274846986605
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual clipped independent return wall grounded footing margin",
+          "localOrigin": [
+            16.29456401171695,
+            1.12,
+            -0.30352515301339483
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual clipped independent return wall grounded footing margin",
+          "localOrigin": [
+            17.27163598828305,
+            1.12,
+            -2.100574846986605
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual clipped independent return wall grounded footing margin",
+          "localOrigin": [
+            17.80116401171695,
+            1.12,
+            -1.2998251530133946
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual clipped independent return wall grounded footing margin",
+          "localOrigin": [
+            18.72243598828305,
+            1.12,
+            -3.059974846986605
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual clipped independent return wall grounded footing margin",
+          "localOrigin": [
+            19.251964011716947,
+            1.12,
+            -2.2592251530133947
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -13.3,
+            1.35,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -13.3,
+            2.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -13.3,
+            4.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -11.8,
+            1.35,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -11.8,
+            2.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -11.8,
+            4.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -9.3,
+            1.35,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -9.3,
+            2.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -9.3,
+            4.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -1.9,
+            1.35,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -1.9,
+            2.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            -1.9,
+            4.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            1.8,
+            1.35,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            1.8,
+            2.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            1.8,
+            4.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            4.6,
+            1.35,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            4.6,
+            2.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            4.6,
+            4.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            10.9,
+            1.35,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            10.9,
+            2.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            10.9,
+            4.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            13.5,
+            1.35,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            13.5,
+            2.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        },
+        {
+          "test": "actual solid old boundary masonry wall outside real cut gate apertures",
+          "localOrigin": [
+            13.5,
+            4.9,
+            1.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "boundary-umber-brick",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "tall-fixed-shipyard-climbing-service-structure-with-return-landings-and-bearing-head.glb",
+      "actualSHA256": "f51f9484810e19646ecb19da0250f22df9f4d954b03b4722e68b943efc5c6246",
+      "tests": [
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            -3.12,
+            5.279999999999999,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            -3.24,
+            5.03,
+            -1.6
+          ],
+          "localMax": [
+            -3.0,
+            6.57,
+            -1.4
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            -3.12,
+            5.279999999999999,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            -3.24,
+            5.03,
+            -0.1
+          ],
+          "localMax": [
+            -3.0,
+            6.57,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            -3.12,
+            5.279999999999999,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            -3.24,
+            5.03,
+            1.4
+          ],
+          "localMax": [
+            -3.0,
+            6.57,
+            1.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            3.12,
+            9.18,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            3.0,
+            8.93,
+            -1.6
+          ],
+          "localMax": [
+            3.24,
+            10.469999999999999,
+            -1.4
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            3.12,
+            9.18,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            3.0,
+            8.93,
+            -0.1
+          ],
+          "localMax": [
+            3.24,
+            10.469999999999999,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            3.12,
+            9.18,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            3.0,
+            8.93,
+            1.4
+          ],
+          "localMax": [
+            3.24,
+            10.469999999999999,
+            1.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            -3.12,
+            13.08,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            -3.24,
+            12.83,
+            -1.6
+          ],
+          "localMax": [
+            -3.0,
+            14.37,
+            -1.4
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            -3.12,
+            13.08,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            -3.24,
+            12.83,
+            -0.1
+          ],
+          "localMax": [
+            -3.0,
+            14.37,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual independent raised stationary climb landing deck",
+          "localOrigin": [
+            -3.12,
+            13.08,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual landing route clear local headroom",
+          "localMin": [
+            -3.24,
+            12.83,
+            1.4
+          ],
+          "localMax": [
+            -3.0,
+            14.37,
+            1.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            2.6910526315789474,
+            1.476842105263158,
+            1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            2.6310526315789473,
+            1.2968421052631578,
+            1.42
+          ],
+          "localMax": [
+            2.7510526315789474,
+            2.846842105263158,
+            1.6400000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            1.8731578947368424,
+            2.1171052631578946,
+            1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            1.8131578947368423,
+            1.9371052631578947,
+            1.42
+          ],
+          "localMax": [
+            1.9331578947368424,
+            3.4871052631578947,
+            1.6400000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            0.7826315789473686,
+            2.970789473684211,
+            1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            0.7226315789473685,
+            2.7907894736842107,
+            1.42
+          ],
+          "localMax": [
+            0.8426315789473686,
+            4.340789473684211,
+            1.6400000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            -0.3078947368421052,
+            3.8244736842105267,
+            1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            -0.3678947368421052,
+            3.6444736842105265,
+            1.42
+          ],
+          "localMax": [
+            -0.24789473684210522,
+            5.194473684210527,
+            1.6400000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            -1.7129411764705882,
+            5.5858823529411765,
+            -1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            -1.7729411764705882,
+            5.405882352941177,
+            -1.6400000000000001
+          ],
+          "localMax": [
+            -1.6529411764705881,
+            6.955882352941177,
+            -1.42
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            -0.9788235294117649,
+            6.269705882352941,
+            -1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            -1.038823529411765,
+            6.089705882352941,
+            -1.6400000000000001
+          ],
+          "localMax": [
+            -0.9188235294117648,
+            7.639705882352941,
+            -1.42
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            0.0,
+            7.181470588235294,
+            -1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            -0.06,
+            7.001470588235295,
+            -1.6400000000000001
+          ],
+          "localMax": [
+            0.06,
+            8.551470588235293,
+            -1.42
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            0.9788235294117644,
+            8.093235294117648,
+            -1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            0.9188235294117644,
+            7.913235294117648,
+            -1.6400000000000001
+          ],
+          "localMax": [
+            1.0388235294117645,
+            9.463235294117647,
+            -1.42
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            1.7129411764705882,
+            9.485882352941175,
+            1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            1.6529411764705881,
+            9.305882352941175,
+            1.42
+          ],
+          "localMax": [
+            1.7729411764705882,
+            10.855882352941174,
+            1.6400000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            0.9788235294117649,
+            10.169705882352941,
+            1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            0.9188235294117648,
+            9.989705882352942,
+            1.42
+          ],
+          "localMax": [
+            1.038823529411765,
+            11.53970588235294,
+            1.6400000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            0.0,
+            11.081470588235293,
+            1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            -0.06,
+            10.901470588235293,
+            1.42
+          ],
+          "localMax": [
+            0.06,
+            12.451470588235292,
+            1.6400000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            -0.9788235294117644,
+            11.993235294117646,
+            1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            -1.0388235294117645,
+            11.813235294117646,
+            1.42
+          ],
+          "localMax": [
+            -0.9188235294117644,
+            13.363235294117645,
+            1.6400000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            -1.6030000000000002,
+            13.273333333333333,
+            -1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            -1.6630000000000003,
+            13.093333333333334,
+            -1.6400000000000001
+          ],
+          "localMax": [
+            -1.5430000000000001,
+            14.643333333333333,
+            -1.42
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            -0.6490000000000002,
+            13.788333333333334,
+            -1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            -0.7090000000000003,
+            13.608333333333334,
+            -1.6400000000000001
+          ],
+          "localMax": [
+            -0.5890000000000002,
+            15.158333333333333,
+            -1.42
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            0.6229999999999998,
+            14.475,
+            -1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            0.5629999999999997,
+            14.295,
+            -1.6400000000000001
+          ],
+          "localMax": [
+            0.6829999999999998,
+            15.844999999999999,
+            -1.42
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual genuine individual stair tread of stationary climb route",
+          "localOrigin": [
+            1.8949999999999996,
+            15.161666666666667,
+            -1.53
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.65,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "climb-weathered-wood",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft stair route local headroom above tread",
+          "localMin": [
+            1.8349999999999995,
+            14.981666666666667,
+            -1.6400000000000001
+          ],
+          "localMax": [
+            1.9549999999999996,
+            16.531666666666666,
+            -1.42
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open upper maintenance stairwell cut through heavy plate",
+          "localMin": [
+            -1.1,
+            14.8,
+            -1.65
+          ],
+          "localMax": [
+            -0.9,
+            15.215,
+            -1.41
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open upper maintenance stairwell cut through heavy plate",
+          "localMin": [
+            -0.1,
+            14.8,
+            -1.65
+          ],
+          "localMax": [
+            0.1,
+            15.215,
+            -1.41
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical open upper maintenance stairwell cut through heavy plate",
+          "localMin": [
+            1.4,
+            14.8,
+            -1.65
+          ],
+          "localMax": [
+            1.6,
+            15.215,
+            -1.41
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper maintenance platform deck outside stairwell",
+          "localOrigin": [
+            -2.8,
+            15.7,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "climb-charcoal-steel",
+          "passed": true
+        },
+        {
+          "test": "actual upper maintenance platform deck outside stairwell",
+          "localOrigin": [
+            0.0,
+            15.7,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "climb-charcoal-steel",
+          "passed": true
+        },
+        {
+          "test": "actual upper maintenance platform deck outside stairwell",
+          "localOrigin": [
+            2.8,
+            15.7,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "climb-charcoal-steel",
+          "passed": true
+        },
+        {
+          "test": "actual lower massive structural support leg and footing",
+          "localOrigin": [
+            -4.0,
+            3.0,
+            -2.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "climb-heavy-red-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual lower massive structural support leg and footing",
+          "localOrigin": [
+            -4.0,
+            3.0,
+            2.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "climb-wet-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual lower massive structural support leg and footing",
+          "localOrigin": [
+            4.0,
+            3.0,
+            -2.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "climb-heavy-red-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual lower massive structural support leg and footing",
+          "localOrigin": [
+            4.0,
+            3.0,
+            2.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "climb-wet-mineral",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "open-lantern-making-yard-structural-bamboo-arches-and-large-part-covered-paper-shell.glb",
+      "actualSHA256": "a1a161d29f2a739be5c81b0436b0b567e269521d5672292815a5189a80696d35",
+      "tests": [
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            -7.3,
+            1.2,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            -7.46,
+            0.9,
+            -3.12
+          ],
+          "localMax": [
+            -7.14,
+            2.6,
+            -2.88
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            -7.3,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            -7.46,
+            0.9,
+            -0.12
+          ],
+          "localMax": [
+            -7.14,
+            2.6,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            -7.3,
+            1.2,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            -7.46,
+            0.9,
+            2.88
+          ],
+          "localMax": [
+            -7.14,
+            2.6,
+            3.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            -6.1,
+            1.2,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            -6.26,
+            0.9,
+            -3.12
+          ],
+          "localMax": [
+            -5.9399999999999995,
+            2.6,
+            -2.88
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            -6.1,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            -6.26,
+            0.9,
+            -0.12
+          ],
+          "localMax": [
+            -5.9399999999999995,
+            2.6,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            -6.1,
+            1.2,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            -6.26,
+            0.9,
+            2.88
+          ],
+          "localMax": [
+            -5.9399999999999995,
+            2.6,
+            3.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            6.1,
+            1.2,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            5.9399999999999995,
+            0.9,
+            -3.12
+          ],
+          "localMax": [
+            6.26,
+            2.6,
+            -2.88
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            6.1,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            5.9399999999999995,
+            0.9,
+            -0.12
+          ],
+          "localMax": [
+            6.26,
+            2.6,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            6.1,
+            1.2,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            5.9399999999999995,
+            0.9,
+            2.88
+          ],
+          "localMax": [
+            6.26,
+            2.6,
+            3.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            7.3,
+            1.2,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            7.14,
+            0.9,
+            -3.12
+          ],
+          "localMax": [
+            7.46,
+            2.6,
+            -2.88
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            7.3,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            7.14,
+            0.9,
+            -0.12
+          ],
+          "localMax": [
+            7.46,
+            2.6,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full open craft court outer perimeter walking floor",
+          "localOrigin": [
+            7.3,
+            1.2,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual open perimeter maker court route outside large shell",
+          "localMin": [
+            7.14,
+            0.9,
+            2.88
+          ],
+          "localMax": [
+            7.46,
+            2.6,
+            3.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            -8.5,
+            3.1,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            -8.5,
+            3.1,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            -4.4,
+            3.1,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            -4.4,
+            3.1,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            0.0,
+            3.1,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            0.0,
+            3.1,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            4.4,
+            3.1,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            4.4,
+            3.1,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            8.5,
+            3.1,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual tall fixed bamboo canopy post grounded support",
+          "localOrigin": [
+            8.5,
+            3.1,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "lantern-yard-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual curved paper section of partially covered large shell",
+          "localOrigin": [
+            3.913569245247076,
+            4.35,
+            2.5642845034886323
+          ],
+          "localDirection": [
+            -3.403103691519197,
+            0.0,
+            -2.229812611729246
+          ],
+          "localLength": 1.2205679463590933,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lantern-oxblood-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved paper section of partially covered large shell",
+          "localOrigin": [
+            1.114486213418075,
+            4.35,
+            3.7644912458373505
+          ],
+          "localDirection": [
+            -0.9691184464505002,
+            0.0,
+            -3.273470648554218
+          ],
+          "localLength": 1.024173841941735,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lantern-oxblood-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved paper section of partially covered large shell",
+          "localOrigin": [
+            -2.1102926719434607,
+            4.35,
+            3.5267902826276365
+          ],
+          "localDirection": [
+            1.8350371060377921,
+            0.0,
+            -3.066774158806641
+          ],
+          "localLength": 1.072157564422961,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lantern-oxblood-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved paper section of partially covered large shell",
+          "localOrigin": [
+            -4.529011482832426,
+            4.35,
+            1.9419753026470132
+          ],
+          "localDirection": [
+            3.938270854636893,
+            0.0,
+            -1.6886741762147943
+          ],
+          "localLength": 1.285513050035176,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lantern-oxblood-timber",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

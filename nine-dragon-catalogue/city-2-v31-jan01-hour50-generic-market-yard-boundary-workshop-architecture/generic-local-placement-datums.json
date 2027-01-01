@@ -1,0 +1,10 @@
+{
+ "scope":"Independent art model-local metre datums, Y-up glTF. No source transforms, route, collision or game installation.",
+ "models":[
+ {"file":"three-wide-cantilevered-public-market-gorge-decks-and-structural-pier-ribs.glb","front":"+Z","foundationY":0,"deckLevelsY":[7.05,7.48,7.10],"role":"Three real adjacent open terraces with massive under-deck ribs, rear entry openings and distinct material bands."},
+ {"file":"long-occupied-wooden-upper-dining-gallery-over-five-deep-market-kitchen-portal-bays.glb","front":"+Z","foundationY":0,"groundFloorY":0.65,"upperGalleryFloorY":4.65,"role":"Five true open large lower room entrances and projecting upper timber gallery, opaque glazed visual panels."},
+ {"file":"long-weathered-brick-industrial-yard-boundary-wall-bank-and-two-fixed-barred-gates.glb","front":"+Z","foundationY":0,"mainThresholdFloorY":0.66,"role":"Complete large weathered masonry boundary with two physically barred static gate visual closures and short angled return; no dynamic operation."},
+ {"file":"tall-fixed-shipyard-climbing-service-structure-with-return-landings-and-bearing-head.glb","front":"+Z","foundationY":0,"landingLevelsY":[0.72,4.8,8.7,12.6,15.20],"role":"Fixed tall steel/timber support shell with actual reversing stair route and upper cut deck, no operating crane."},
+ {"file":"open-lantern-making-yard-structural-bamboo-arches-and-large-part-covered-paper-shell.glb","front":"+Z","foundationY":0,"courtFloorY":0.60,"role":"Open actual large bamboo arch work-court and stationary partial hollow paper-shell canopy, no functioning light or loosely placed prop."}
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "round-lacquered-stage-and-radial-lantern-court.glb",
+      "actualGLBSHA256": "8784d5f270bc5e1c1cd4bcde24f0b5b1893b4ca7ccd5aca957022e9a521acd41",
+      "actualClosedComponentNodes": 719,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "complete-glazed-aquarium-viewing-corridor.glb",
+      "actualGLBSHA256": "247a5bf76f06a7dd5ea056ea8670064a1878408ad32bd9fc4fa33e3327da7a94",
+      "actualClosedComponentNodes": 1774,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "radial-striped-canvas-fish-market-counter-arcade.glb",
+      "actualGLBSHA256": "df1e5e9f24d35e0130b9398c0504bac6cdf195df25d50ed61771e7be09a947dc",
+      "actualClosedComponentNodes": 961,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "fixed-tiered-maintenance-cradle-facade-and-davits.glb",
+      "actualGLBSHA256": "ca7c2ce7dee914399df337f67c0d2979a8c8b0dbcb617de29d36c45f0a5dd8e8",
+      "actualClosedComponentNodes": 1189,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 2.7755575615628914e-17,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "bronze-gated-hedged-and-tiled-formal-forecourt.glb",
+      "actualGLBSHA256": "db8c576ade41a4d1348282c4b6890a5af593d5f59d3794e1200792738b7caa06",
+      "actualClosedComponentNodes": 573,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.001999999999999995,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

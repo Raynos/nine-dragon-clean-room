@@ -1,0 +1,122 @@
+[
+  {
+    "file": "three-wide-cantilevered-public-market-gorge-decks-and-structural-pier-ribs.glb",
+    "sha256": "aa283a1278c3221720a0e85ca836f231ef27a0274f0f44e6d3be391e36901f02",
+    "triangles": 4764,
+    "bytes": 1101216,
+    "materialPrimitives": 5,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.829999923706055,
+        0.0,
+        -4.684999942779541
+      ],
+      [
+        14.829999923706055,
+        11.755000114440918,
+        6.260000228881836
+      ]
+    ]
+  },
+  {
+    "file": "long-occupied-wooden-upper-dining-gallery-over-five-deep-market-kitchen-portal-bays.glb",
+    "sha256": "c149ce2e8704332002eb9ae734f239dd30957f1f4831d0bcc453cbeeaeeffef2",
+    "triangles": 5252,
+    "bytes": 1499292,
+    "materialPrimitives": 10,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.819999694824219,
+        0.0,
+        -3.734999895095825
+      ],
+      [
+        12.819999694824219,
+        8.9399995803833,
+        4.050000190734863
+      ]
+    ]
+  },
+  {
+    "file": "long-weathered-brick-industrial-yard-boundary-wall-bank-and-two-fixed-barred-gates.glb",
+    "sha256": "4bc0bb05f84ac6e671dca5329d7e163514b5d0e1596d556a8af0c2b8fb3ba9d7",
+    "triangles": 1880,
+    "bytes": 1084952,
+    "materialPrimitives": 5,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.899999618530273,
+        0.0,
+        -3.717103958129883
+      ],
+      [
+        20.30500030517578,
+        6.03000020980835,
+        1.3350000381469727
+      ]
+    ]
+  },
+  {
+    "file": "tall-fixed-shipyard-climbing-service-structure-with-return-landings-and-bearing-head.glb",
+    "sha256": "f51f9484810e19646ecb19da0250f22df9f4d954b03b4722e68b943efc5c6246",
+    "triangles": 9232,
+    "bytes": 1944680,
+    "materialPrimitives": 8,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -4.650000095367432,
+        0.0,
+        -3.0999999046325684
+      ],
+      [
+        4.650000095367432,
+        16.285999298095703,
+        3.0999999046325684
+      ]
+    ]
+  },
+  {
+    "file": "open-lantern-making-yard-structural-bamboo-arches-and-large-part-covered-paper-shell.glb",
+    "sha256": "a1a161d29f2a739be5c81b0436b0b567e269521d5672292815a5189a80696d35",
+    "triangles": 7212,
+    "bytes": 1424332,
+    "materialPrimitives": 6,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.899999618530273,
+        0.0,
+        -6.300000190734863
+      ],
+      [
+        9.899999618530273,
+        7.659830570220947,
+        6.300000190734863
+      ]
+    ]
+  }
+]

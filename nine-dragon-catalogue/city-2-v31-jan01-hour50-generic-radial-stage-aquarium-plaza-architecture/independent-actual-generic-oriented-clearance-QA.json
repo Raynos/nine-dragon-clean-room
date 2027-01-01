@@ -1,0 +1,99 @@
+{
+  "scope": "Actual independent generic model oriented local opening/route volumes: actual whole decoded world model triangles transformed into each independently authored generic frame, conservative AABB overlap and 13x13 ray probes. Not actual source, route/collision/nav, game placement or installed proof; geometry fit must be independently validated.",
+  "models": [
+    {
+      "model": "round-lacquered-stage-and-radial-lantern-court.glb",
+      "SHA256": "8784d5f270bc5e1c1cd4bcde24f0b5b1893b4ca7ccd5aca957022e9a521acd41",
+      "guards": [
+        {
+          "genericRole": "actual-clear-stage-south-public-approach",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-clear-stage-north-public-approach",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "complete-glazed-aquarium-viewing-corridor.glb",
+      "SHA256": "247a5bf76f06a7dd5ea056ea8670064a1878408ad32bd9fc4fa33e3327da7a94",
+      "guards": [
+        {
+          "genericRole": "entire-central-clear-aquarium-corridor",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "radial-striped-canvas-fish-market-counter-arcade.glb",
+      "SHA256": "df1e5e9f24d35e0130b9398c0504bac6cdf195df25d50ed61771e7be09a947dc",
+      "guards": [
+        {
+          "genericRole": "broad-opposed-northern-entry",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "broad-opposed-southern-entry",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-central-open-market-court",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "fixed-tiered-maintenance-cradle-facade-and-davits.glb",
+      "SHA256": "ca7c2ce7dee914399df337f67c0d2979a8c8b0dbcb617de29d36c45f0a5dd8e8",
+      "guards": [
+        {
+          "genericRole": "actual-clear-generic-foreground-walk",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "bronze-gated-hedged-and-tiled-formal-forecourt.glb",
+      "SHA256": "db8c576ade41a4d1348282c4b6890a5af593d5f59d3794e1200792738b7caa06",
+      "guards": [
+        {
+          "genericRole": "full-open-axial-pale-stone-plaza",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    }
+  ],
+  "allPASS": true,
+  "totalGenericLocalGuards": 8,
+  "totalExactLocalRayProbes": 1352
+}

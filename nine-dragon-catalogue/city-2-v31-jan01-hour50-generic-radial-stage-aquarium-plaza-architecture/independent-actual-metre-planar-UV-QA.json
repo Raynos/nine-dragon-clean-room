@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "round-lacquered-stage-and-radial-lantern-court.glb",
+      "SHA256": "8784d5f270bc5e1c1cd4bcde24f0b5b1893b4ca7ccd5aca957022e9a521acd41",
+      "actualTriangles": 51708,
+      "sharedGeometryAccessorTuples": 14,
+      "actualPerNodeUVPrimitives": 719,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366852789567413,
+        0.6192570694044,
+        1.13187780378885
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "complete-glazed-aquarium-viewing-corridor.glb",
+      "SHA256": "247a5bf76f06a7dd5ea056ea8670064a1878408ad32bd9fc4fa33e3327da7a94",
+      "actualTriangles": 148032,
+      "sharedGeometryAccessorTuples": 26,
+      "actualPerNodeUVPrimitives": 1774,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10873549413068309,
+        0.5711091568543719,
+        1.1318076524404799
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "radial-striped-canvas-fish-market-counter-arcade.glb",
+      "SHA256": "df1e5e9f24d35e0130b9398c0504bac6cdf195df25d50ed61771e7be09a947dc",
+      "actualTriangles": 104976,
+      "sharedGeometryAccessorTuples": 22,
+      "actualPerNodeUVPrimitives": 961,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10641146957268104,
+        0.5762805916709932,
+        1.562562887301681
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "fixed-tiered-maintenance-cradle-facade-and-davits.glb",
+      "SHA256": "ca7c2ce7dee914399df337f67c0d2979a8c8b0dbcb617de29d36c45f0a5dd8e8",
+      "actualTriangles": 45492,
+      "sharedGeometryAccessorTuples": 14,
+      "actualPerNodeUVPrimitives": 1189,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336599188658713,
+        0.6370422050988134,
+        1.1319453979325518
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "bronze-gated-hedged-and-tiled-formal-forecourt.glb",
+      "SHA256": "db8c576ade41a4d1348282c4b6890a5af593d5f59d3794e1200792738b7caa06",
+      "actualTriangles": 40764,
+      "sharedGeometryAccessorTuples": 12,
+      "actualPerNodeUVPrimitives": 573,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366686022524948,
+        0.584862112554179,
+        1.5564413774350472
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "three-wide-cantilevered-public-market-gorge-decks-and-structural-pier-ribs.glb",
+      "actualSHA256": "aa283a1278c3221720a0e85ca836f231ef27a0274f0f44e6d3be391e36901f02",
+      "positionWeldedActualMeshComponentCount": 177,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-occupied-wooden-upper-dining-gallery-over-five-deep-market-kitchen-portal-bays.glb",
+      "actualSHA256": "c149ce2e8704332002eb9ae734f239dd30957f1f4831d0bcc453cbeeaeeffef2",
+      "positionWeldedActualMeshComponentCount": 157,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-weathered-brick-industrial-yard-boundary-wall-bank-and-two-fixed-barred-gates.glb",
+      "actualSHA256": "4bc0bb05f84ac6e671dca5329d7e163514b5d0e1596d556a8af0c2b8fb3ba9d7",
+      "positionWeldedActualMeshComponentCount": 66,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "tall-fixed-shipyard-climbing-service-structure-with-return-landings-and-bearing-head.glb",
+      "actualSHA256": "f51f9484810e19646ecb19da0250f22df9f4d954b03b4722e68b943efc5c6246",
+      "positionWeldedActualMeshComponentCount": 361,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "open-lantern-making-yard-structural-bamboo-arches-and-large-part-covered-paper-shell.glb",
+      "actualSHA256": "a1a161d29f2a739be5c81b0436b0b567e269521d5672292815a5189a80696d35",
+      "positionWeldedActualMeshComponentCount": 533,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

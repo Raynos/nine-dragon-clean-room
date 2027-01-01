@@ -1,0 +1,20 @@
+{
+  "scope": "Actual final source-independent GLB literal perspective, independent analytical opaque first-hit geometry and depth-ordered front-sided linear source-over alpha. Not native PBR refraction, transmission, gameplay, engineering or source fit.",
+  "model": "complete-glazed-aquarium-viewing-corridor.glb",
+  "actualGLBSHA256": "247a5bf76f06a7dd5ea056ea8670064a1878408ad32bd9fc4fa33e3327da7a94",
+  "actualGlassMaterialCount": 1,
+  "actualClosedGlassPaneNodeCount": 24,
+  "actualSampleWidth": 1640,
+  "actualSampleHeight": 1200,
+  "actualVisibleGlassSamples": 248946,
+  "underlyingActualSculpturalFishSamples": 25511,
+  "actualChangedFromOpaqueControlRawRGBSamples": 248946,
+  "independentRawRGBChangedPixels": 248946,
+  "independentOffGlassRawRGBChangedPixels": 0,
+  "rawFinalPPMSHA256": "4c5ee53aef3fa225593183e7f0c7965d49eeae2c0229a9eb254e79ff1f14ae13",
+  "rawOpaquePPMSHA256": "60afd778fc07e481328857043df2f6cd42596f3d7d9afdfce8e8bb5284a22720",
+  "rawIndependentGlassMaskSHA256": "a4d263c7986b753f25e85cd13c3f54f8b489ead6617838b51a208d7d14df2010",
+  "actualReverseBlendTriangleOrderRawExact": true,
+  "actualZeroGlassAlphaRawExactOpaqueOnly": true,
+  "allGeometryAndCameraSameExceptAlphaOrBlendSubmission": true
+}
