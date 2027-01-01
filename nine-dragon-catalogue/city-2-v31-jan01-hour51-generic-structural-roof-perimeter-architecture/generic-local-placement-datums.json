@@ -1,0 +1,10 @@
+{
+ "scope":"Independent art model-local metre datums, Y-up glTF. Not source transforms, actual collision routes or game installation.",
+ "models":[
+ {"file":"monumental-flanged-red-lead-cylindrical-transfer-legs-and-open-square-bearing-deck.glb","front":"+Z","foundationY":0,"mainDeckY":16.35,"role":"Huge four closed flanged static cylindrical compression/transfer legs on mineral bearing feet supporting a high open deck."},
+ {"file":"three-adjoining-staggered-occupied-upper-facade-and-flat-roof-cap-parapet-cassettes.glb","front":"+Z","foundationY":0,"mainRoofLevelsY":[4.82,5.81,6.94],"role":"Independent staggered occupied upper-story shell grouping, dark cap bands, low roof parapets and fixed access-room structural openings."},
+ {"file":"large-occupied-yard-perimeter-return-shell-and-fixed-coloured-pinwheel-lattice-architectural-screen.glb","front":"+Z","foundationY":0,"lowerFloorY":0.64,"upperFloorY":3.915,"role":"Real lower open yard perimeter entry bays, upper occupied shell and physically integrated static colored geometric screen."},
+ {"file":"broad-asymmetric-over-edge-roof-slab-extension-with-fixed-legs-and-gap-board-crossing.glb","front":"+Z","foundationY":0,"mainRoofY":5.9,"role":"Large projecting mineral structural deck with actual underdeck rust beams and board crossing to separate narrow arrival ledge."},
+ {"file":"monumental-two-row-red-jade-column-perimeter-hall-and-open-upper-lightwell-frame.glb","front":"+Z","foundationY":0,"lowerFloorY":0.67,"upperRoofY":15.3,"role":"Tall two-row structural hall perimeter masonry pillars and roof bearing strips around true central open sky aperture."}
+ ]
+}

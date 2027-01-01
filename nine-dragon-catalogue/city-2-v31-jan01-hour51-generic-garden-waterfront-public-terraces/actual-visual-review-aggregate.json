@@ -1,0 +1,52 @@
+{
+  "scope": "Actual independent standalone GLB CPU approximate PBR and geometric shadow visual review, no source placement/game/native claim; exact matching full binary SHA on reused final views.",
+  "canonicalModels": 5,
+  "actualBinaryViewCount": 10,
+  "allReviewed": true,
+  "modelQA": [
+    {
+      "file": "high-garden-bath-bearing-pier-and-terrace.glb",
+      "actualModelSha256": "5d80cf1d89fa8d0b6e1c240691a883af0999518d10b1ea4aab785d70440a82d8",
+      "frontVisiblePixels": 316178,
+      "obliqueVisiblePixels": 258969,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "waterfront-home-stair-and-walled-court.glb",
+      "actualModelSha256": "c33163337f48488a3d45bd3d3bdd54c211f0d3f395e195e76510e7528c58ed2d",
+      "frontVisiblePixels": 256942,
+      "obliqueVisiblePixels": 237928,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "broad-bridge-street-deck-and-twin-catch-net-bays.glb",
+      "actualModelSha256": "3896148d3aee1cc37856d10eb45b6a7eb50982a70db96f7d6206f8bad6f94fcd",
+      "frontVisiblePixels": 86367,
+      "obliqueVisiblePixels": 112049,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "long-stone-avenue-with-clipped-trees-and-rill.glb",
+      "actualModelSha256": "48847b1787aeb1f815c61d293a663ecee22891f22b23a3be0ca25cd45ec55c47",
+      "frontVisiblePixels": 90424,
+      "obliqueVisiblePixels": 98691,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "red-radial-fan-and-cliff-drying-terrace.glb",
+      "actualModelSha256": "9550d08c4f0ac68b527f7f7b6a1a1a9253b2bdcf3f4148af975c590c213d8299",
+      "frontVisiblePixels": 290243,
+      "obliqueVisiblePixels": 226136,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    }
+  ],
+  "localGroundDatumAndBearingTests": 165,
+  "actualLocalGeometryRoleTests": 420,
+  "actualClosedMemberContactTests": 20,
+  "failed": 0
+}

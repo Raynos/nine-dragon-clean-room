@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent deterministic fresh source-neutral GLB regenerations, exact bitwise binary correspondence after real physical architecture revisions. No source integration/performance.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "monumental-flanged-red-lead-cylindrical-transfer-legs-and-open-square-bearing-deck.glb",
+      "canonicalSHA256": "16c4912fac741153b228482fccbb93d4fd0932c5e040355b1402433150098a0d",
+      "independentFreshSHA256": "16c4912fac741153b228482fccbb93d4fd0932c5e040355b1402433150098a0d",
+      "bytes": 1603996,
+      "bitwiseExact": true
+    },
+    {
+      "file": "three-adjoining-staggered-occupied-upper-facade-and-flat-roof-cap-parapet-cassettes.glb",
+      "canonicalSHA256": "1ce391b6ceb363eadae65ebb12bfcc4ce58f99b037e306864133a339febb70b6",
+      "independentFreshSHA256": "1ce391b6ceb363eadae65ebb12bfcc4ce58f99b037e306864133a339febb70b6",
+      "bytes": 1502880,
+      "bitwiseExact": true
+    },
+    {
+      "file": "large-occupied-yard-perimeter-return-shell-and-fixed-coloured-pinwheel-lattice-architectural-screen.glb",
+      "canonicalSHA256": "560aee3a54ef7c4621d93f756bf97accc42a99d66025e95e9734f73d5d488b7d",
+      "independentFreshSHA256": "560aee3a54ef7c4621d93f756bf97accc42a99d66025e95e9734f73d5d488b7d",
+      "bytes": 1414944,
+      "bitwiseExact": true
+    },
+    {
+      "file": "broad-asymmetric-over-edge-roof-slab-extension-with-fixed-legs-and-gap-board-crossing.glb",
+      "canonicalSHA256": "4f343257ad3ae0e3ab9f170dfbbed84a386a5a9761309470d509130d34af37fd",
+      "independentFreshSHA256": "4f343257ad3ae0e3ab9f170dfbbed84a386a5a9761309470d509130d34af37fd",
+      "bytes": 1150644,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-two-row-red-jade-column-perimeter-hall-and-open-upper-lightwell-frame.glb",
+      "canonicalSHA256": "431f474e78b13ae55a1fc855030dcd7b29e8c5c54cf1941f45c0c155b3a324fe",
+      "independentFreshSHA256": "431f474e78b13ae55a1fc855030dcd7b29e8c5c54cf1941f45c0c155b3a324fe",
+      "bytes": 1285360,
+      "bitwiseExact": true
+    }
+  ]
+}

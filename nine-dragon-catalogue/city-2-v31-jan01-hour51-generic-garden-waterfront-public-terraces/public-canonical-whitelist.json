@@ -1,0 +1,78 @@
+{
+  "scope": "Exact independently authored source-neutral canonical static visual art; no original source files/geometry/records, photos or installed placement.",
+  "distinctNewFamilies": 5,
+  "canonicalTriangleTotal": 80162,
+  "canonicalGLBByteTotal": 8648016,
+  "canonicalFiles": [
+    {
+      "path": "README.md",
+      "bytes": 1487,
+      "sha256": "242b4d7a96edd8d3e3f5d543799b8c5850f8cceed8d431210a6d45c827ae4a10"
+    },
+    {
+      "path": "actual-visual-review-aggregate.json",
+      "bytes": 2086,
+      "sha256": "b9a4621ca8f1f2224d1a4a031fe6f508a04a6dbe5f207c9e60f339cdd1204cb6"
+    },
+    {
+      "path": "art-role-geometry-validation.json",
+      "bytes": 250512,
+      "sha256": "27cf331e7bc30011b2709d7f8771662cc66626b3b85e71bbe964f29a5a9f5d73"
+    },
+    {
+      "path": "create_models.py",
+      "bytes": 55356,
+      "sha256": "241c600580749711e8837111544d491a9d325fea9b11a3f21f9939bde7fe79d1"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2565,
+      "sha256": "cc95e95c870eada16d54a1284a2ed7734016452d9b87d88c908efd03adb3b85d"
+    },
+    {
+      "path": "models/broad-bridge-street-deck-and-twin-catch-net-bays.glb",
+      "bytes": 2369844,
+      "sha256": "3896148d3aee1cc37856d10eb45b6a7eb50982a70db96f7d6206f8bad6f94fcd"
+    },
+    {
+      "path": "models/high-garden-bath-bearing-pier-and-terrace.glb",
+      "bytes": 1180176,
+      "sha256": "5d80cf1d89fa8d0b6e1c240691a883af0999518d10b1ea4aab785d70440a82d8"
+    },
+    {
+      "path": "models/long-stone-avenue-with-clipped-trees-and-rill.glb",
+      "bytes": 1444736,
+      "sha256": "48847b1787aeb1f815c61d293a663ecee22891f22b23a3be0ca25cd45ec55c47"
+    },
+    {
+      "path": "models/red-radial-fan-and-cliff-drying-terrace.glb",
+      "bytes": 2419752,
+      "sha256": "9550d08c4f0ac68b527f7f7b6a1a1a9253b2bdcf3f4148af975c590c213d8299"
+    },
+    {
+      "path": "models/waterfront-home-stair-and-walled-court.glb",
+      "bytes": 1233508,
+      "sha256": "c33163337f48488a3d45bd3d3bdd54c211f0d3f395e195e76510e7528c58ed2d"
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "bytes": 58048,
+      "sha256": "07711ed708d859214437715dde8cac460bc5d8f2dc875408cde1a0901e2fca57"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 71000,
+      "sha256": "1b4dc81bf9108b1c6821b4959ac1c2dd79bdb48ba5024d5116c25a2d55446799"
+    },
+    {
+      "path": "verify_art_roles.py",
+      "bytes": 13433,
+      "sha256": "aa6f314876b2adfa75ca861564b3db4903232bcd9076633bf59930d344fd8dab"
+    },
+    {
+      "path": "verify_models.py",
+      "bytes": 5897,
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "monumental-flanged-red-lead-cylindrical-transfer-legs-and-open-square-bearing-deck.glb",
+      "actualSHA256": "16c4912fac741153b228482fccbb93d4fd0932c5e040355b1402433150098a0d",
+      "positionWeldedActualMeshComponentCount": 113,
+      "maxConservativeNearestOtherComponentGapMetres": 0.010000228881835938,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "three-adjoining-staggered-occupied-upper-facade-and-flat-roof-cap-parapet-cassettes.glb",
+      "actualSHA256": "1ce391b6ceb363eadae65ebb12bfcc4ce58f99b037e306864133a339febb70b6",
+      "positionWeldedActualMeshComponentCount": 139,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "large-occupied-yard-perimeter-return-shell-and-fixed-coloured-pinwheel-lattice-architectural-screen.glb",
+      "actualSHA256": "560aee3a54ef7c4621d93f756bf97accc42a99d66025e95e9734f73d5d488b7d",
+      "positionWeldedActualMeshComponentCount": 148,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "broad-asymmetric-over-edge-roof-slab-extension-with-fixed-legs-and-gap-board-crossing.glb",
+      "actualSHA256": "4f343257ad3ae0e3ab9f170dfbbed84a386a5a9761309470d509130d34af37fd",
+      "positionWeldedActualMeshComponentCount": 126,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-two-row-red-jade-column-perimeter-hall-and-open-upper-lightwell-frame.glb",
+      "actualSHA256": "431f474e78b13ae55a1fc855030dcd7b29e8c5c54cf1941f45c0c155b3a324fe",
+      "positionWeldedActualMeshComponentCount": 97,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

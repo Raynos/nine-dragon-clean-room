@@ -1,0 +1,194 @@
+[
+  {
+    "file": "monumental-flanged-red-lead-cylindrical-transfer-legs-and-open-square-bearing-deck.glb",
+    "sha256": "16c4912fac741153b228482fccbb93d4fd0932c5e040355b1402433150098a0d",
+    "components": 113,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8588,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -10.99,
+        0.0,
+        -5.4
+      ],
+      [
+        10.99,
+        17.456000000000003,
+        6.255
+      ]
+    ],
+    "bytes": 1603996,
+    "roles": {
+      "actual large damp mineral lower foundation bearing plinth": 2,
+      "actual broad high lower mineral strut anchor block": 2,
+      "actual enormous weathered steel cylindrical structural transfer leg": 4,
+      "actual deep hollow structural pipe flange collar around original local leg": 28,
+      "actual closed heavy cylindrical compression endpoint bearing collar": 8,
+      "actual broad complete upper square-bearing concrete deck plate": 1,
+      "actual massive deep transverse bearing beam directly on top leg end nodes": 2,
+      "actual broad tall front compression spandrel edge": 1,
+      "actual continuous warm upper coping edge relief": 1,
+      "actual heavy rear rim parapet": 1,
+      "route continuous bent guardrail": 6,
+      "route intermediate guardrail post": 53,
+      "route unique guardrail bend/newel": 4
+    }
+  },
+  {
+    "file": "three-adjoining-staggered-occupied-upper-facade-and-flat-roof-cap-parapet-cassettes.glb",
+    "sha256": "1ce391b6ceb363eadae65ebb12bfcc4ce58f99b037e306864133a339febb70b6",
+    "components": 179,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5012,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -10.97,
+        0.0,
+        -3.5349999999999997
+      ],
+      [
+        10.92,
+        9.35,
+        3.5349999999999997
+      ]
+    ],
+    "bytes": 1502880,
+    "roles": {
+      "actual continuous upper-storey local occupied shell floor slab": 3,
+      "actual sectioned facade wall": 48,
+      "actual recessed opaque reflective pane": 12,
+      "actual separate window vertical frame": 36,
+      "actual separate window horizontal sill head trim": 24,
+      "actual projecting ceramic rain sill": 12,
+      "actual complete deep side upper story structural enclosing wall": 6,
+      "actual broad deep dark roof-cap spandrel band": 3,
+      "actual entire flat independently weathered roof bearing deck": 3,
+      "actual neat broad front/rear rooftop low parapet wall": 6,
+      "actual warm dressed roof coping top along front/rear parapet": 6,
+      "actual complete lateral rooftop low parapet wall": 6,
+      "actual warm dressed coping on lateral parapet": 6,
+      "actual complete small fixed roof access room side wall": 4,
+      "actual rear roof access room enclosing wall": 2,
+      "actual independent upper access room roof": 2
+    }
+  },
+  {
+    "file": "large-occupied-yard-perimeter-return-shell-and-fixed-coloured-pinwheel-lattice-architectural-screen.glb",
+    "sha256": "560aee3a54ef7c4621d93f756bf97accc42a99d66025e95e9734f73d5d488b7d",
+    "components": 213,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4620,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -12.600000000000001,
+        0.0,
+        -4.65
+      ],
+      [
+        12.600000000000001,
+        7.71,
+        4.65
+      ]
+    ],
+    "bytes": 1414944,
+    "roles": {
+      "actual continuous stone foundation under occupied yard perimeter wall": 1,
+      "actual sectioned facade wall": 36,
+      "actual recessed opaque reflective pane": 8,
+      "actual separate window vertical frame": 24,
+      "actual separate window horizontal sill head trim": 16,
+      "actual projecting ceramic rain sill": 8,
+      "actual substantial tall perimeter timber support column beside open entry": 8,
+      "actual deep continuous upper floor structural support plate": 4,
+      "actual full long roof plate over occupied yard perimeter wing": 1,
+      "actual deep occupied perimeter wing end and return wall": 2,
+      "actual full length deep architectural front screen supporting frame beam": 1,
+      "actual fixed projecting screen frame structural anchor bracket": 7,
+      "actual actual fixed bearing connector collar between lower screen beam and frame": 7,
+      "actual continuous lowest broad warm wooden screen frame beam": 1,
+      "actual continuous high warm wooden screen frame beam": 1,
+      "actual individually framed square fixed lattice-screen panel post": 11,
+      "actual separately framed square fixed lattice-screen panel post": 11,
+      "actual fixed hollow square diagonal screen support brace": 22,
+      "actual fixed geometric coloured triangular infill sector in architectural screen": 44
+    }
+  },
+  {
+    "file": "broad-asymmetric-over-edge-roof-slab-extension-with-fixed-legs-and-gap-board-crossing.glb",
+    "sha256": "4f343257ad3ae0e3ab9f170dfbbed84a386a5a9761309470d509130d34af37fd",
+    "components": 126,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3368,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -9.685,
+        0.0,
+        -5.085
+      ],
+      [
+        9.685,
+        6.986,
+        6.7995
+      ]
+    ],
+    "bytes": 1150644,
+    "roles": {
+      "actual massive deep lower stone existing-wall bearing leg": 2,
+      "actual thick aged oxide band around lower bearing leg": 2,
+      "actual weathered jade mineral upper collar": 2,
+      "actual heavy broad square leg cap on transfer slab underside": 2,
+      "actual full depth asymmetrical projecting mineral roof extension slab": 1,
+      "actual deep separate rusty steel under-extension transverse bearing beam": 4,
+      "actual continuous longitudinal deep edge bearing girder": 2,
+      "actual broad warm old roof projection fascia": 1,
+      "actual independent outer narrow mineral destination ledge": 1,
+      "actual structural timber bearing member under gap boards": 4,
+      "actual individual long distinct aged wood gap-crossing board": 45,
+      "route continuous bent guardrail": 6,
+      "route intermediate guardrail post": 50,
+      "route unique guardrail bend/newel": 4
+    }
+  },
+  {
+    "file": "monumental-two-row-red-jade-column-perimeter-hall-and-open-upper-lightwell-frame.glb",
+    "sha256": "431f474e78b13ae55a1fc855030dcd7b29e8c5c54cf1941f45c0c155b3a324fe",
+    "components": 99,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2564,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -12.905,
+        0.0,
+        -9.739999999999998
+      ],
+      [
+        12.905,
+        15.425,
+        9.739999999999998
+      ]
+    ],
+    "bytes": 1285360,
+    "roles": {
+      "actual thick perimeter hall foundation floor plate": 3,
+      "actual enormous tall masonry structural support column in perimeter hall": 16,
+      "actual tiled worn base skirt around massive hall column": 16,
+      "actual high red iron bearing collar at monumental column head": 16,
+      "actual broad upper mineral column capital directly beneath hall roof": 16,
+      "actual deep spanning oxide-red horizontal transverse hall roof support": 8,
+      "actual longitudinal continuous hall support beam across all massive column bays": 4,
+      "actual huge upper solid lateral hall roof-bearing ring plate": 2,
+      "actual coherent pale mineral deep upper perimeter roof fascia": 2,
+      "actual broad jade/bronze inner lightwell lip structural edge": 2,
+      "actual full upper rear cross span roof frame connecting lateral rings": 1,
+      "actual tall heavy rear cross-span masonry pillar": 4,
+      "actual rear red structural pillar head collar": 4,
+      "actual deep protective jade ceramic pillar base": 4,
+      "actual huge continuous cross-bearing hall rear roof primary beam": 1
+    }
+  }
+]

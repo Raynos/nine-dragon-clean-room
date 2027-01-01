@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "hidden-domestic-kitchen-and-family-dining-suite.glb",
+      "SHA256": "c2cc60052ef63ca4097ea87b791ba293e7c995a8c74a527c512d549893b24f02",
+      "actualTriangles": 48904,
+      "sharedGeometryAccessorTuples": 20,
+      "actualPerNodeUVPrimitives": 688,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13530432636457607,
+        0.6399999661402426,
+        1.262683221565479
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "furnished-weathered-rooftop-home-with-open-hatch.glb",
+      "SHA256": "003147a4c3e87138f8016fcf2326147d9c19fa2120b61c53500c21636fe35677",
+      "actualTriangles": 27940,
+      "sharedGeometryAccessorTuples": 24,
+      "actualPerNodeUVPrimitives": 322,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.14632189486785893,
+        0.671860172499502,
+        1.2626363199323332
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "complete-rope-chandler-workshop-and-shopfront.glb",
+      "SHA256": "bb41d5d89e5991a5e21e3a5618aa71bbd50429f136458fb5315c8840e687df73",
+      "actualTriangles": 98632,
+      "sharedGeometryAccessorTuples": 10,
+      "actualPerNodeUVPrimitives": 570,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.17200551521454743,
+        1.4070029865007911,
+        1.5625381762493251
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "tall-bamboo-scale-court-and-covered-weighing-bay.glb",
+      "SHA256": "86a2bfff5d3587cede1a374d24086de345bd8e55dbabe59d0acd3dda7401e6b0",
+      "actualTriangles": 79908,
+      "sharedGeometryAccessorTuples": 14,
+      "actualPerNodeUVPrimitives": 913,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336681483395415,
+        0.6680296616637298,
+        1.5625177907890486
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "two-level-paired-classrooms-and-open-gallery-lanes.glb",
+      "SHA256": "58d8bb6673ac7d93e6b7c173723af03ba44a0540dd9d8fb5e8620b273959ef6f",
+      "actualTriangles": 84820,
+      "sharedGeometryAccessorTuples": 17,
+      "actualPerNodeUVPrimitives": 1575,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366573305280555,
+        0.7151769533472648,
+        1.131951102916092
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "hidden-domestic-kitchen-and-family-dining-suite.glb",
+      "actualGLBSHA256": "c2cc60052ef63ca4097ea87b791ba293e7c995a8c74a527c512d549893b24f02",
+      "actualClosedComponentNodes": 688,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0050000000000000044,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "furnished-weathered-rooftop-home-with-open-hatch.glb",
+      "actualGLBSHA256": "003147a4c3e87138f8016fcf2326147d9c19fa2120b61c53500c21636fe35677",
+      "actualClosedComponentNodes": 322,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 4.440892098500626e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "complete-rope-chandler-workshop-and-shopfront.glb",
+      "actualGLBSHA256": "bb41d5d89e5991a5e21e3a5618aa71bbd50429f136458fb5315c8840e687df73",
+      "actualClosedComponentNodes": 570,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 1.1102230246251565e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "tall-bamboo-scale-court-and-covered-weighing-bay.glb",
+      "actualGLBSHA256": "86a2bfff5d3587cede1a374d24086de345bd8e55dbabe59d0acd3dda7401e6b0",
+      "actualClosedComponentNodes": 913,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "two-level-paired-classrooms-and-open-gallery-lanes.glb",
+      "actualGLBSHA256": "58d8bb6673ac7d93e6b7c173723af03ba44a0540dd9d8fb5e8620b273959ef6f",
+      "actualClosedComponentNodes": 1575,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

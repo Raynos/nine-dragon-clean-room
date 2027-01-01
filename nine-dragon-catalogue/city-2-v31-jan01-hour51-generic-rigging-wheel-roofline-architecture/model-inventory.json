@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic staggered exterior rigging gallery, industrial cliff edge bay bank, giant static double-rim crimson wheel visual, suspended paper-workshop bay pair and rooftop clock/chimney structural assemblies. Standalone models only; local geometry checks do not imply gameplay, game placement or structural engineering.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 37068,
+  "closedPositiveConstructionComponents": 1743,
+  "localOpeningAndRouteChecks": 59,
+  "totalGLBBytes": 4511756,
+  "models": [
+    {
+      "file": "01-staggered-high-exterior-rigging-galleries-and-corner-return.glb",
+      "sha256": "dc38d23724e7f9c4e69da2d3b98f3cb39d463c9d97b5b8e6ce86994d81465b53",
+      "bytes": 1446004,
+      "triangles": 14524,
+      "closedPositiveConstructionComponents": 799,
+      "genericLocalOpeningAndRouteChecks": 36,
+      "embeddedOriginalProceduralPBRMaps": 30,
+      "localBoundsM": [
+        [
+          -11.649999618530273,
+          -1.6200000047683716,
+          -4.0
+        ],
+        [
+          14.800000190734863,
+          34.08000183105469,
+          3.359999895095825
+        ]
+      ],
+      "actualGeometryDigest": "f8b86daa83b25d9ffdcd1e8f7e490902db7c0792656cc7c3825f58061c51d841",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-open-cliff-industrial-bay-bank-and-stepped-landings.glb",
+      "sha256": "049738e759e1dc600aa0cb54f176d7d2800a9f49ab7604bda57afb09363d7ff3",
+      "bytes": 621516,
+      "triangles": 4136,
+      "closedPositiveConstructionComponents": 158,
+      "genericLocalOpeningAndRouteChecks": 16,
+      "embeddedOriginalProceduralPBRMaps": 20,
+      "localBoundsM": [
+        [
+          -23.600000381469727,
+          -2.109999895095825,
+          -4.199999809265137
+        ],
+        [
+          23.600000381469727,
+          7.025000095367432,
+          3.5399999618530273
+        ]
+      ],
+      "actualGeometryDigest": "3b293da6fd2baf9e28ffb2c6259bc4afe4f8d8f9b1f142aab8c8b8d26c620b8b",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-giant-double-rim-wood-and-crimson-wheel-visual.glb",
+      "sha256": "92281075d8ed25dbbefd1101bfec12d1f2809d3e0b06a0ca7c09b201bd0427d6",
+      "bytes": 1102204,
+      "triangles": 10956,
+      "closedPositiveConstructionComponents": 477,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 16,
+      "localBoundsM": [
+        [
+          -5.715000152587891,
+          -5.715754508972168,
+          -1.2000000476837158
+        ],
+        [
+          5.715000152587891,
+          5.715754508972168,
+          1.2000000476837158
+        ]
+      ],
+      "actualGeometryDigest": "129d2dbd65bfd34005199999e1d019ae2e659dd526839a8934e47a9db110c837",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-hanging-pair-of-paper-workshop-tin-roof-bays.glb",
+      "sha256": "e90d746545817b171b2ba29a82b8fbe276e11e34b1d90c8af455e83cd8e7706f",
+      "bytes": 673440,
+      "triangles": 3228,
+      "closedPositiveConstructionComponents": 181,
+      "genericLocalOpeningAndRouteChecks": 5,
+      "embeddedOriginalProceduralPBRMaps": 28,
+      "localBoundsM": [
+        [
+          -10.170000076293945,
+          -2.619999885559082,
+          -1.1799999475479126
+        ],
+        [
+          10.170000076293945,
+          7.579999923706055,
+          5.070000171661377
+        ]
+      ],
+      "actualGeometryDigest": "fe9e3af596d139784e8dbc59b1b412a7794b68dfb1d5c95a3772bc49c46dbfa2",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-raised-clock-cupola-and-broad-chimney-roof-bank.glb",
+      "sha256": "f58a180d1976a64d715a046856c8e3592cf0f55430340c7ed1f1a4b8a5567047",
+      "bytes": 668592,
+      "triangles": 4224,
+      "closedPositiveConstructionComponents": 128,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 26,
+      "localBoundsM": [
+        [
+          -15.109999656677246,
+          -0.029999999329447746,
+          -6.635000228881836
+        ],
+        [
+          15.109999656677246,
+          7.989999771118164,
+          6.635000228881836
+        ]
+      ],
+      "actualGeometryDigest": "d24ac1b910afc80ef7cdc76d14a44c9ccda393c634593440e5f12430abfbcda1",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}
