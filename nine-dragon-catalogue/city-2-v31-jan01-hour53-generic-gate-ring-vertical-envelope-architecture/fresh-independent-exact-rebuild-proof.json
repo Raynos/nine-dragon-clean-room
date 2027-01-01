@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent deterministic fresh source-neutral GLB regenerations, exact bitwise binary correspondence after real physical architecture revisions. No source integration/performance.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "elevated-jade-timber-painted-gate-house-with-true-open-approach-and-double-roof-crown.glb",
+      "canonicalSHA256": "40246f0bdf2fced9fead69ec0ba0155fa922e52c9a38ca1f2800beda5488f150",
+      "independentFreshSHA256": "40246f0bdf2fced9fead69ec0ba0155fa922e52c9a38ca1f2800beda5488f150",
+      "bytes": 1541172,
+      "bitwiseExact": true
+    },
+    {
+      "file": "large-stationary-upper-shaft-head-bearing-frame-with-fixed-approach-landing-and-open-shaft.glb",
+      "canonicalSHA256": "498ecf29d792eb8b146a6a032f1b8a98ab472f328e95902e3fa8d01a6ca63528",
+      "independentFreshSHA256": "498ecf29d792eb8b146a6a032f1b8a98ab472f328e95902e3fa8d01a6ca63528",
+      "bytes": 794052,
+      "bitwiseExact": true
+    },
+    {
+      "file": "long-ten-bay-occupied-angled-ring-street-envelope-with-two-ceramic-bathhouse-entries.glb",
+      "canonicalSHA256": "69942385ca748a817a23e31a3e608f23b82e2dd529b5aa5274ba88ee44663007",
+      "independentFreshSHA256": "69942385ca748a817a23e31a3e608f23b82e2dd529b5aa5274ba88ee44663007",
+      "bytes": 2358244,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-elevated-rail-side-station-bearing-platform-with-two-staggered-porter-landings.glb",
+      "canonicalSHA256": "778f47d95d08e8bc4073d576638936495d2976348ff32506c86faaa80e0cf586",
+      "independentFreshSHA256": "778f47d95d08e8bc4073d576638936495d2976348ff32506c86faaa80e0cf586",
+      "bytes": 1089848,
+      "bitwiseExact": true
+    },
+    {
+      "file": "nine-level-stilt-supported-industrial-occupied-vertical-facade-and-structural-floor-envelope.glb",
+      "canonicalSHA256": "395f48ed92772e356bceef7fe018e1a164ca3557dc86845311c5287523445f93",
+      "independentFreshSHA256": "395f48ed92772e356bceef7fe018e1a164ca3557dc86845311c5287523445f93",
+      "bytes": 2606428,
+      "bitwiseExact": true
+    }
+  ]
+}

@@ -1,0 +1,5357 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "elevated-jade-timber-painted-gate-house-with-true-open-approach-and-double-roof-crown.glb",
+      "actualSHA256": "40246f0bdf2fced9fead69ec0ba0155fa922e52c9a38ca1f2800beda5488f150",
+      "tests": [
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            -2.8,
+            1.45,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -2.88,
+            1.3699999999999999,
+            -3.2
+          ],
+          "localMax": [
+            -2.7199999999999998,
+            1.53,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            -2.8,
+            2.65,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -2.88,
+            2.57,
+            -3.2
+          ],
+          "localMax": [
+            -2.7199999999999998,
+            2.73,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            -2.8,
+            3.67,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -2.88,
+            3.59,
+            -3.2
+          ],
+          "localMax": [
+            -2.7199999999999998,
+            3.75,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended occupied gatehouse mineral lower floor plate",
+          "localOrigin": [
+            -2.8,
+            5.5,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-dark-mineral-base",
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            -1.4,
+            1.45,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -1.48,
+            1.3699999999999999,
+            -3.2
+          ],
+          "localMax": [
+            -1.3199999999999998,
+            1.53,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            -1.4,
+            2.65,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -1.48,
+            2.57,
+            -3.2
+          ],
+          "localMax": [
+            -1.3199999999999998,
+            2.73,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            -1.4,
+            3.67,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -1.48,
+            3.59,
+            -3.2
+          ],
+          "localMax": [
+            -1.3199999999999998,
+            3.75,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended occupied gatehouse mineral lower floor plate",
+          "localOrigin": [
+            -1.4,
+            5.5,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-dark-mineral-base",
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            0.0,
+            1.45,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -0.08,
+            1.3699999999999999,
+            -3.2
+          ],
+          "localMax": [
+            0.08,
+            1.53,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            0.0,
+            2.65,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -0.08,
+            2.57,
+            -3.2
+          ],
+          "localMax": [
+            0.08,
+            2.73,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            0.0,
+            3.67,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            -0.08,
+            3.59,
+            -3.2
+          ],
+          "localMax": [
+            0.08,
+            3.75,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended occupied gatehouse mineral lower floor plate",
+          "localOrigin": [
+            0.0,
+            5.5,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-dark-mineral-base",
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            1.4,
+            1.45,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            1.3199999999999998,
+            1.3699999999999999,
+            -3.2
+          ],
+          "localMax": [
+            1.48,
+            1.53,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            1.4,
+            2.65,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            1.3199999999999998,
+            2.57,
+            -3.2
+          ],
+          "localMax": [
+            1.48,
+            2.73,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            1.4,
+            3.67,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            1.3199999999999998,
+            3.59,
+            -3.2
+          ],
+          "localMax": [
+            1.48,
+            3.75,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended occupied gatehouse mineral lower floor plate",
+          "localOrigin": [
+            1.4,
+            5.5,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-dark-mineral-base",
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            2.8,
+            1.45,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            2.7199999999999998,
+            1.3699999999999999,
+            -3.2
+          ],
+          "localMax": [
+            2.88,
+            1.53,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            2.8,
+            2.65,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            2.7199999999999998,
+            2.57,
+            -3.2
+          ],
+          "localMax": [
+            2.88,
+            2.73,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true tall open central ground gatehouse transit",
+          "localOrigin": [
+            2.8,
+            3.67,
+            5.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 10.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual ground gate transit free sample",
+          "localMin": [
+            2.7199999999999998,
+            3.59,
+            -3.2
+          ],
+          "localMax": [
+            2.88,
+            3.75,
+            3.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended occupied gatehouse mineral lower floor plate",
+          "localOrigin": [
+            2.8,
+            5.5,
+            -0.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-dark-mineral-base",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            -5.0600000000000005,
+            7.0600000000000005,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            -2.42,
+            7.0600000000000005,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            0.22,
+            7.0600000000000005,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            2.8600000000000003,
+            7.0600000000000005,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            5.5,
+            7.0600000000000005,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            -5.0600000000000005,
+            10.74,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            -2.42,
+            10.74,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            0.22,
+            10.74,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            2.8600000000000003,
+            10.74,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual separately deep recessed upper gatehouse opaque window",
+          "localOrigin": [
+            5.5,
+            10.74,
+            4.37
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "gate-opaque-dark-window",
+          "passed": true
+        },
+        {
+          "test": "actual wide separate upper roof crown sloping envelope",
+          "localOrigin": [
+            -4.46,
+            16.1,
+            -2.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.05,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "gate-russet-roof",
+          "passed": true
+        },
+        {
+          "test": "actual wide separate upper roof crown sloping envelope",
+          "localOrigin": [
+            -4.46,
+            16.1,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.05,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "gate-russet-roof",
+          "passed": true
+        },
+        {
+          "test": "actual wide separate upper roof crown sloping envelope",
+          "localOrigin": [
+            4.46,
+            16.1,
+            -2.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.05,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "gate-russet-roof",
+          "passed": true
+        },
+        {
+          "test": "actual wide separate upper roof crown sloping envelope",
+          "localOrigin": [
+            4.46,
+            16.1,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.05,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "gate-russet-roof",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "long-ten-bay-occupied-angled-ring-street-envelope-with-two-ceramic-bathhouse-entries.glb",
+      "actualSHA256": "69942385ca748a817a23e31a3e608f23b82e2dd529b5aa5274ba88ee44663007",
+      "tests": [
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -20.147702263831395,
+            1.47,
+            -6.131172576578976
+          ],
+          "localDirection": [
+            0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -20.147702263831395,
+            2.73,
+            -6.131172576578976
+          ],
+          "localDirection": [
+            0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -19.671375135617307,
+            1.47,
+            -5.608102319939437
+          ],
+          "localDirection": [
+            0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -19.671375135617307,
+            2.73,
+            -5.608102319939437
+          ],
+          "localDirection": [
+            0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -19.181472457167693,
+            1.47,
+            -5.0977246244025665
+          ],
+          "localDirection": [
+            0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -19.181472457167693,
+            2.73,
+            -5.0977246244025665
+          ],
+          "localDirection": [
+            0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -20.221245531969696,
+            4.82,
+            -6.138823411214041
+          ],
+          "localDirection": [
+            0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -19.178777551252924,
+            4.82,
+            -5.023833589485022
+          ],
+          "localDirection": [
+            0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            -17.056316725460977,
+            8.35,
+            -8.053070522487406
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -16.58073369178717,
+            1.47,
+            -2.779628414138603
+          ],
+          "localDirection": [
+            0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -16.58073369178717,
+            2.73,
+            -2.779628414138603
+          ],
+          "localDirection": [
+            0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -16.017599645736393,
+            1.47,
+            -2.35141109474095
+          ],
+          "localDirection": [
+            0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -16.017599645736393,
+            2.73,
+            -2.35141109474095
+          ],
+          "localDirection": [
+            0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -15.44341158200032,
+            1.47,
+            -1.938133834397906
+          ],
+          "localDirection": [
+            0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -15.44341158200032,
+            2.73,
+            -1.938133834397906
+          ],
+          "localDirection": [
+            0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -16.65444707212204,
+            4.82,
+            -2.7738417813800886
+          ],
+          "localDirection": [
+            0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -15.427387137686901,
+            4.82,
+            -1.8659509780986347
+          ],
+          "localDirection": [
+            0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            -13.888264081988297,
+            9.05,
+            -5.229314855633163
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-red",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -12.466059254914049,
+            1.47,
+            -0.12904973292910782
+          ],
+          "localDirection": [
+            0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -12.466059254914049,
+            2.73,
+            -0.12904973292910782
+          ],
+          "localDirection": [
+            0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -11.834720110791627,
+            1.47,
+            0.1901694888486496
+          ],
+          "localDirection": [
+            0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -11.834720110791627,
+            2.73,
+            0.1901694888486496
+          ],
+          "localDirection": [
+            0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -11.195213625226128,
+            1.47,
+            0.4926946636247287
+          ],
+          "localDirection": [
+            0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -11.195213625226128,
+            2.73,
+            0.4926946636247287
+          ],
+          "localDirection": [
+            0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -12.537507797854216,
+            4.82,
+            -0.1100167806935275
+          ],
+          "localDirection": [
+            0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -11.166388972656762,
+            4.82,
+            0.5607849490062016
+          ],
+          "localDirection": [
+            0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            -10.261445027366673,
+            9.75,
+            -3.0256049920305976
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -7.939597626223062,
+            1.47,
+            1.7330077824896541
+          ],
+          "localDirection": [
+            0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -7.939597626223062,
+            2.73,
+            1.7330077824896541
+          ],
+          "localDirection": [
+            0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -7.260908200128187,
+            1.47,
+            1.9326842441986969
+          ],
+          "localDirection": [
+            0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -7.260908200128187,
+            2.73,
+            1.9326842441986969
+          ],
+          "localDirection": [
+            0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -6.577207897907632,
+            1.47,
+            2.1144641198647136
+          ],
+          "localDirection": [
+            0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -6.577207897907632,
+            2.73,
+            2.1144641198647136
+          ],
+          "localDirection": [
+            0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -8.006421195798117,
+            4.82,
+            1.7646583450173985
+          ],
+          "localDirection": [
+            0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -6.536535192249714,
+            4.82,
+            2.176212630563672
+          ],
+          "localDirection": [
+            0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            -6.295663069921766,
+            8.35,
+            -1.5147353471206983
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -3.1508699081600504,
+            1.47,
+            2.745035405133631
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -3.1508699081600504,
+            2.73,
+            2.745035405133631
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -2.447249122317719,
+            1.47,
+            2.818573260584074
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -2.447249122317719,
+            2.73,
+            2.818573260584074
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -1.741939448272614,
+            1.47,
+            2.873603162928333
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            -1.741939448272614,
+            2.73,
+            2.873603162928333
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -3.210861143607473,
+            4.82,
+            2.7882580754417816
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            -1.6907622174930834,
+            4.82,
+            2.92697018091523
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            -2.121918566881498,
+            9.05,
+            -0.746613975691119
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-red",
+          "passed": true
+        },
+        {
+          "test": "actual fitted bathhouse turquoise ceramic structural entrance jamb",
+          "localOrigin": [
+            -4.276697757216085,
+            2.15,
+            2.618629872580275
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-ceramic-turquoise",
+          "passed": true
+        },
+        {
+          "test": "actual fitted bathhouse turquoise ceramic structural entrance jamb",
+          "localOrigin": [
+            -0.6118271380634243,
+            2.15,
+            2.9530567385803046
+          ],
+          "localDirection": [
+            0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-ceramic-turquoise",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            1.741939448272614,
+            1.47,
+            2.873603162928333
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            1.741939448272614,
+            2.73,
+            2.873603162928333
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            2.447249122317719,
+            1.47,
+            2.818573260584074
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            2.447249122317719,
+            2.73,
+            2.818573260584074
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            3.1508699081600504,
+            1.47,
+            2.745035405133631
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            3.1508699081600504,
+            2.73,
+            2.745035405133631
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            1.6907622174930834,
+            4.82,
+            2.92697018091523
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            3.210861143607473,
+            4.82,
+            2.7882580754417816
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            2.121918566881498,
+            9.75,
+            -0.746613975691119
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual fitted bathhouse turquoise ceramic structural entrance jamb",
+          "localOrigin": [
+            0.6118271380634243,
+            2.15,
+            2.9530567385803046
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-ceramic-turquoise",
+          "passed": true
+        },
+        {
+          "test": "actual fitted bathhouse turquoise ceramic structural entrance jamb",
+          "localOrigin": [
+            4.276697757216085,
+            2.15,
+            2.618629872580275
+          ],
+          "localDirection": [
+            -0.09087445682576008,
+            0.0,
+            -0.9958623565014509
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-ceramic-turquoise",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            6.577207897907632,
+            1.47,
+            2.1144641198647136
+          ],
+          "localDirection": [
+            -0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            6.577207897907632,
+            2.73,
+            2.1144641198647136
+          ],
+          "localDirection": [
+            -0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            7.260908200128187,
+            1.47,
+            1.9326842441986969
+          ],
+          "localDirection": [
+            -0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            7.260908200128187,
+            2.73,
+            1.9326842441986969
+          ],
+          "localDirection": [
+            -0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            7.939597626223062,
+            1.47,
+            1.7330077824896541
+          ],
+          "localDirection": [
+            -0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            7.939597626223062,
+            2.73,
+            1.7330077824896541
+          ],
+          "localDirection": [
+            -0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            6.536535192249714,
+            4.82,
+            2.176212630563672
+          ],
+          "localDirection": [
+            -0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            8.006421195798117,
+            4.82,
+            1.7646583450173985
+          ],
+          "localDirection": [
+            -0.26962154475039685,
+            0.0,
+            -0.962966366290334
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            6.295663069921766,
+            8.35,
+            -1.5147353471206983
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            11.195213625226128,
+            1.47,
+            0.4926946636247287
+          ],
+          "localDirection": [
+            -0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            11.195213625226128,
+            2.73,
+            0.4926946636247287
+          ],
+          "localDirection": [
+            -0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            11.834720110791627,
+            1.47,
+            0.1901694888486496
+          ],
+          "localDirection": [
+            -0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            11.834720110791627,
+            2.73,
+            0.1901694888486496
+          ],
+          "localDirection": [
+            -0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            12.466059254914049,
+            1.47,
+            -0.12904973292910782
+          ],
+          "localDirection": [
+            -0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            12.466059254914049,
+            2.73,
+            -0.12904973292910782
+          ],
+          "localDirection": [
+            -0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            11.166388972656762,
+            4.82,
+            0.5607849490062016
+          ],
+          "localDirection": [
+            -0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            12.537507797854216,
+            4.82,
+            -0.1100167806935275
+          ],
+          "localDirection": [
+            -0.4394623138058532,
+            0.0,
+            -0.8982610281785611
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            10.261445027366673,
+            9.05,
+            -3.0256049920305976
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-red",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            15.44341158200032,
+            1.47,
+            -1.938133834397906
+          ],
+          "localDirection": [
+            -0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            15.44341158200032,
+            2.73,
+            -1.938133834397906
+          ],
+          "localDirection": [
+            -0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            16.017599645736393,
+            1.47,
+            -2.35141109474095
+          ],
+          "localDirection": [
+            -0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            16.017599645736393,
+            2.73,
+            -2.35141109474095
+          ],
+          "localDirection": [
+            -0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            16.58073369178717,
+            1.47,
+            -2.779628414138603
+          ],
+          "localDirection": [
+            -0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            16.58073369178717,
+            2.73,
+            -2.779628414138603
+          ],
+          "localDirection": [
+            -0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            15.427387137686901,
+            4.82,
+            -1.8659509780986347
+          ],
+          "localDirection": [
+            -0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            16.65444707212204,
+            4.82,
+            -2.7738417813800886
+          ],
+          "localDirection": [
+            -0.5947864703206979,
+            0.0,
+            -0.8038837320927981
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            13.888264081988297,
+            9.75,
+            -5.229314855633163
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            19.181472457167693,
+            1.47,
+            -5.0977246244025665
+          ],
+          "localDirection": [
+            -0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            19.181472457167693,
+            2.73,
+            -5.0977246244025665
+          ],
+          "localDirection": [
+            -0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            19.671375135617307,
+            1.47,
+            -5.608102319939437
+          ],
+          "localDirection": [
+            -0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            19.671375135617307,
+            2.73,
+            -5.608102319939437
+          ],
+          "localDirection": [
+            -0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            20.147702263831395,
+            1.47,
+            -6.131172576578976
+          ],
+          "localDirection": [
+            -0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied angled ground entrance unobstructed to interior threshold",
+          "localOrigin": [
+            20.147702263831395,
+            2.73,
+            -6.131172576578976
+          ],
+          "localDirection": [
+            -0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            19.178777551252924,
+            4.82,
+            -5.023833589485022
+          ],
+          "localDirection": [
+            -0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual upper separate angled opaque window recess",
+          "localOrigin": [
+            20.221245531969696,
+            4.82,
+            -6.138823411214041
+          ],
+          "localDirection": [
+            -0.7304632430604273,
+            0.0,
+            -0.6829520118849076
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "ring-wood-deep",
+          "passed": true
+        },
+        {
+          "test": "actual separate angled roof shelter cap",
+          "localOrigin": [
+            17.056316725460977,
+            8.35,
+            -8.053070522487406
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "ring-roof-old-zinc",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "monumental-elevated-rail-side-station-bearing-platform-with-two-staggered-porter-landings.glb",
+      "actualSHA256": "778f47d95d08e8bc4073d576638936495d2976348ff32506c86faaa80e0cf586",
+      "tests": [
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            -6.4,
+            2.58,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            -6.470000000000001,
+            2.5100000000000002,
+            -1.0
+          ],
+          "localMax": [
+            -6.33,
+            2.65,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            -6.4,
+            11.28,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            -6.470000000000001,
+            11.209999999999999,
+            -1.0
+          ],
+          "localMax": [
+            -6.33,
+            11.35,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            -6.4,
+            19.08,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            -6.470000000000001,
+            19.009999999999998,
+            -1.0
+          ],
+          "localMax": [
+            -6.33,
+            19.15,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            -6.4,
+            24.2,
+            -2.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            -6.4,
+            24.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            -6.4,
+            24.2,
+            2.05
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            0.0,
+            2.58,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            -0.07,
+            2.5100000000000002,
+            -1.0
+          ],
+          "localMax": [
+            0.07,
+            2.65,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            0.0,
+            11.28,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            -0.07,
+            11.209999999999999,
+            -1.0
+          ],
+          "localMax": [
+            0.07,
+            11.35,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            0.0,
+            19.08,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            -0.07,
+            19.009999999999998,
+            -1.0
+          ],
+          "localMax": [
+            0.07,
+            19.15,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            0.0,
+            24.2,
+            -2.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            0.0,
+            24.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            0.0,
+            24.2,
+            2.05
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            6.4,
+            2.58,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            6.33,
+            2.5100000000000002,
+            -1.0
+          ],
+          "localMax": [
+            6.470000000000001,
+            2.65,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            6.4,
+            11.28,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            6.33,
+            11.209999999999999,
+            -1.0
+          ],
+          "localMax": [
+            6.470000000000001,
+            11.35,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open station undercroft and upper support bays without blocking route",
+          "localOrigin": [
+            6.4,
+            19.08,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.15,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual broad undercroft free central volume sample",
+          "localMin": [
+            6.33,
+            19.009999999999998,
+            -1.0
+          ],
+          "localMax": [
+            6.470000000000001,
+            19.15,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            6.4,
+            24.2,
+            -2.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            6.4,
+            24.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual upper complete rail-side deck floor plane",
+          "localOrigin": [
+            6.4,
+            24.2,
+            2.05
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            -8.75,
+            3.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            -8.75,
+            12.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            -8.75,
+            20.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            -2.35,
+            3.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            -2.35,
+            12.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            -2.35,
+            20.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            4.05,
+            3.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            4.05,
+            12.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            4.05,
+            20.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            10.45,
+            3.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            10.45,
+            12.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous full-height concrete platform bearing column",
+          "localOrigin": [
+            10.45,
+            20.0,
+            -3.55
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.64,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "station-cool-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            -9.3,
+            14.950000000000001,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            -9.3,
+            14.950000000000001,
+            5.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            -7.5,
+            14.950000000000001,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            -7.5,
+            14.950000000000001,
+            5.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            -5.7,
+            14.950000000000001,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            -5.7,
+            14.950000000000001,
+            5.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            4.8,
+            9.55,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            4.8,
+            9.55,
+            5.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            6.6,
+            9.55,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            6.6,
+            9.55,
+            5.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            8.4,
+            9.55,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        },
+        {
+          "test": "actual raised separate porter landing deck upper bearing floor",
+          "localOrigin": [
+            8.4,
+            9.55,
+            5.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.87,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "station-worn-deck",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "nine-level-stilt-supported-industrial-occupied-vertical-facade-and-structural-floor-envelope.glb",
+      "actualSHA256": "395f48ed92772e356bceef7fe018e1a164ca3557dc86845311c5287523445f93",
+      "tests": [
+        {
+          "test": "actual clear open lowest structural stilt-supported level",
+          "localOrigin": [
+            -2.8,
+            1.3,
+            4.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stilt base local open clear sample",
+          "localMin": [
+            -2.92,
+            1.2,
+            -1.8
+          ],
+          "localMax": [
+            -2.6799999999999997,
+            1.4000000000000001,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear open lowest structural stilt-supported level",
+          "localOrigin": [
+            -2.8,
+            2.35,
+            4.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stilt base local open clear sample",
+          "localMin": [
+            -2.92,
+            2.25,
+            -1.8
+          ],
+          "localMax": [
+            -2.6799999999999997,
+            2.45,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear open lowest structural stilt-supported level",
+          "localOrigin": [
+            -2.8,
+            2.98,
+            4.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stilt base local open clear sample",
+          "localMin": [
+            -2.92,
+            2.88,
+            -1.8
+          ],
+          "localMax": [
+            -2.6799999999999997,
+            3.08,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear open lowest structural stilt-supported level",
+          "localOrigin": [
+            2.8,
+            1.3,
+            4.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stilt base local open clear sample",
+          "localMin": [
+            2.6799999999999997,
+            1.2,
+            -1.8
+          ],
+          "localMax": [
+            2.92,
+            1.4000000000000001,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear open lowest structural stilt-supported level",
+          "localOrigin": [
+            2.8,
+            2.35,
+            4.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stilt base local open clear sample",
+          "localMin": [
+            2.6799999999999997,
+            2.25,
+            -1.8
+          ],
+          "localMax": [
+            2.92,
+            2.45,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear open lowest structural stilt-supported level",
+          "localOrigin": [
+            2.8,
+            2.98,
+            4.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stilt base local open clear sample",
+          "localMin": [
+            2.6799999999999997,
+            2.88,
+            -1.8
+          ],
+          "localMax": [
+            2.92,
+            3.08,
+            1.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -3.28,
+            5.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            3.72,
+            5.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            7.620000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            7.620000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            7.620000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            0.25,
+            5.685,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "stack-deep-frame",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -3.28,
+            9.150000000000002,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "stack-deep-frame",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            3.72,
+            9.150000000000002,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "stack-deep-frame",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            11.120000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            11.120000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            11.120000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            0.25,
+            9.185000000000002,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "stack-deep-frame",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -3.28,
+            12.650000000000002,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            3.72,
+            12.650000000000002,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            14.620000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            14.620000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            14.620000000000001,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            0.25,
+            12.685000000000002,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "stack-deep-frame",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -4.38,
+            16.150000000000002,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            0.22,
+            16.150000000000002,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            4.819999999999999,
+            16.150000000000002,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            18.119999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            18.119999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            18.119999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            -3.4,
+            16.185,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            3.9,
+            16.185,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -4.38,
+            19.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            0.22,
+            19.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            4.819999999999999,
+            19.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            21.619999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            21.619999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            21.619999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            -3.4,
+            19.685,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            3.9,
+            19.685,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -4.38,
+            23.15,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            0.22,
+            23.15,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            4.819999999999999,
+            23.15,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            25.119999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            25.119999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            25.119999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            -3.4,
+            23.185,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            3.9,
+            23.185,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -5.03,
+            26.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -1.53,
+            26.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            1.97,
+            26.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            5.47,
+            26.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            28.619999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            28.619999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            28.619999999999997,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            -3.4,
+            26.685,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            3.9,
+            26.685,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -5.03,
+            30.15,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -1.53,
+            30.15,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            1.97,
+            30.15,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            5.47,
+            30.15,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            32.12,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            32.12,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            32.12,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            -3.4,
+            30.185,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            3.9,
+            30.185,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -5.03,
+            33.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            -1.53,
+            33.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            1.97,
+            33.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque glazing/static architectural air panel across all nine levels",
+          "localOrigin": [
+            5.47,
+            33.65,
+            4.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            -3.4,
+            35.62,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            0.0,
+            35.62,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual full individual structural floor plate of each industrial envelope level",
+          "localOrigin": [
+            3.4,
+            35.62,
+            -0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            -3.4,
+            33.684999999999995,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual individually recessed opaque rear industrial service window or louver panel",
+          "localOrigin": [
+            3.9,
+            33.684999999999995,
+            -4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "stack-opaque-pane",
+          "passed": true
+        },
+        {
+          "test": "actual closure roof of nine-level independent envelope",
+          "localOrigin": [
+            -4.0,
+            36.35,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual closure roof of nine-level independent envelope",
+          "localOrigin": [
+            0.0,
+            36.35,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        },
+        {
+          "test": "actual closure roof of nine-level independent envelope",
+          "localOrigin": [
+            4.0,
+            36.35,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "stack-slate-deck",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "large-stationary-upper-shaft-head-bearing-frame-with-fixed-approach-landing-and-open-shaft.glb",
+      "actualSHA256": "498ecf29d792eb8b146a6a032f1b8a98ab472f328e95902e3fa8d01a6ca63528",
+      "tests": [
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            -2.1,
+            10.7,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            -2.18,
+            10.62,
+            4.35
+          ],
+          "localMax": [
+            -2.02,
+            10.78,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            -2.1,
+            12.5,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            -2.18,
+            12.42,
+            4.35
+          ],
+          "localMax": [
+            -2.02,
+            12.58,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            -2.1,
+            14.2,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            -2.18,
+            14.12,
+            4.35
+          ],
+          "localMax": [
+            -2.02,
+            14.28,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft vertical central void",
+          "localOrigin": [
+            -2.1,
+            1.2,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft vertical central void",
+          "localOrigin": [
+            -2.1,
+            1.2,
+            5.3
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            -2.1,
+            10.2,
+            1.05
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            -2.1,
+            10.2,
+            2.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            -2.1,
+            10.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            0.0,
+            10.7,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            -0.08,
+            10.62,
+            4.35
+          ],
+          "localMax": [
+            0.08,
+            10.78,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            0.0,
+            12.5,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            -0.08,
+            12.42,
+            4.35
+          ],
+          "localMax": [
+            0.08,
+            12.58,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            0.0,
+            14.2,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            -0.08,
+            14.12,
+            4.35
+          ],
+          "localMax": [
+            0.08,
+            14.28,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft vertical central void",
+          "localOrigin": [
+            0.0,
+            1.2,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft vertical central void",
+          "localOrigin": [
+            0.0,
+            1.2,
+            5.3
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            0.0,
+            10.2,
+            1.05
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            0.0,
+            10.2,
+            2.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            0.0,
+            10.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            2.1,
+            10.7,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            2.02,
+            10.62,
+            4.35
+          ],
+          "localMax": [
+            2.18,
+            10.78,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            2.1,
+            12.5,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            2.02,
+            12.42,
+            4.35
+          ],
+          "localMax": [
+            2.18,
+            12.58,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft void with no cage or mechanism",
+          "localOrigin": [
+            2.1,
+            14.2,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.67,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free shaft-side upper approach open volume",
+          "localMin": [
+            2.02,
+            14.12,
+            4.35
+          ],
+          "localMax": [
+            2.18,
+            14.28,
+            6.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft vertical central void",
+          "localOrigin": [
+            2.1,
+            1.2,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open shaft vertical central void",
+          "localOrigin": [
+            2.1,
+            1.2,
+            5.3
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 13.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            2.1,
+            10.2,
+            1.05
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            2.1,
+            10.2,
+            2.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual stationary projecting upper endpoint landing board",
+          "localOrigin": [
+            2.1,
+            10.2,
+            3.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-worn-boards",
+          "passed": true
+        },
+        {
+          "test": "actual fixed cantilever upper shaft bearing arm",
+          "localOrigin": [
+            -5.63,
+            15.8,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-dark-jade",
+          "passed": true
+        },
+        {
+          "test": "actual fixed cantilever upper shaft bearing arm",
+          "localOrigin": [
+            -5.63,
+            15.8,
+            5.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-dark-jade",
+          "passed": true
+        },
+        {
+          "test": "actual fixed cantilever upper shaft bearing arm",
+          "localOrigin": [
+            5.63,
+            15.8,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-dark-jade",
+          "passed": true
+        },
+        {
+          "test": "actual fixed cantilever upper shaft bearing arm",
+          "localOrigin": [
+            5.63,
+            15.8,
+            5.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-dark-jade",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

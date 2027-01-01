@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "elevated-jade-timber-painted-gate-house-with-true-open-approach-and-double-roof-crown.glb",
+      "actualSHA256": "40246f0bdf2fced9fead69ec0ba0155fa922e52c9a38ca1f2800beda5488f150",
+      "positionWeldedActualMeshComponentCount": 135,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-ten-bay-occupied-angled-ring-street-envelope-with-two-ceramic-bathhouse-entries.glb",
+      "actualSHA256": "69942385ca748a817a23e31a3e608f23b82e2dd529b5aa5274ba88ee44663007",
+      "positionWeldedActualMeshComponentCount": 303,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-elevated-rail-side-station-bearing-platform-with-two-staggered-porter-landings.glb",
+      "actualSHA256": "778f47d95d08e8bc4073d576638936495d2976348ff32506c86faaa80e0cf586",
+      "positionWeldedActualMeshComponentCount": 183,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "nine-level-stilt-supported-industrial-occupied-vertical-facade-and-structural-floor-envelope.glb",
+      "actualSHA256": "395f48ed92772e356bceef7fe018e1a164ca3557dc86845311c5287523445f93",
+      "positionWeldedActualMeshComponentCount": 375,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "large-stationary-upper-shaft-head-bearing-frame-with-fixed-approach-landing-and-open-shaft.glb",
+      "actualSHA256": "498ecf29d792eb8b146a6a032f1b8a98ab472f328e95902e3fa8d01a6ca63528",
+      "positionWeldedActualMeshComponentCount": 68,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

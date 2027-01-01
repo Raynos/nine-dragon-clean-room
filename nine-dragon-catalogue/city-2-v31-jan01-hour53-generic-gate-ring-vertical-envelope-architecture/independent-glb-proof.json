@@ -1,0 +1,122 @@
+[
+  {
+    "file": "elevated-jade-timber-painted-gate-house-with-true-open-approach-and-double-roof-crown.glb",
+    "sha256": "40246f0bdf2fced9fead69ec0ba0155fa922e52c9a38ca1f2800beda5488f150",
+    "triangles": 5452,
+    "bytes": 1541172,
+    "materialPrimitives": 9,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.640000343322754,
+        0.0,
+        -4.775000095367432
+      ],
+      [
+        8.640000343322754,
+        15.8100004196167,
+        4.53000020980835
+      ]
+    ]
+  },
+  {
+    "file": "long-ten-bay-occupied-angled-ring-street-envelope-with-two-ceramic-bathhouse-entries.glb",
+    "sha256": "69942385ca748a817a23e31a3e608f23b82e2dd529b5aa5274ba88ee44663007",
+    "triangles": 11900,
+    "bytes": 2358244,
+    "materialPrimitives": 11,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -20.700132369995117,
+        0.0,
+        -11.17418098449707
+      ],
+      [
+        20.700132369995117,
+        9.28499984741211,
+        2.4883687496185303
+      ]
+    ]
+  },
+  {
+    "file": "monumental-elevated-rail-side-station-bearing-platform-with-two-staggered-porter-landings.glb",
+    "sha256": "778f47d95d08e8bc4073d576638936495d2976348ff32506c86faaa80e0cf586",
+    "triangles": 4580,
+    "bytes": 1089848,
+    "materialPrimitives": 6,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.524999618530273,
+        0.0,
+        -5.340000152587891
+      ],
+      [
+        12.524999618530273,
+        25.020000457763672,
+        7.170000076293945
+      ]
+    ]
+  },
+  {
+    "file": "nine-level-stilt-supported-industrial-occupied-vertical-facade-and-structural-floor-envelope.glb",
+    "sha256": "395f48ed92772e356bceef7fe018e1a164ca3557dc86845311c5287523445f93",
+    "triangles": 14028,
+    "bytes": 2606428,
+    "materialPrimitives": 12,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.0600004196167,
+        0.0,
+        -4.565000057220459
+      ],
+      [
+        8.0600004196167,
+        35.845001220703125,
+        4.005000114440918
+      ]
+    ]
+  },
+  {
+    "file": "large-stationary-upper-shaft-head-bearing-frame-with-fixed-approach-landing-and-open-shaft.glb",
+    "sha256": "498ecf29d792eb8b146a6a032f1b8a98ab472f328e95902e3fa8d01a6ca63528",
+    "triangles": 1744,
+    "bytes": 794052,
+    "materialPrimitives": 5,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.849999904632568,
+        0.0,
+        -6.25
+      ],
+      [
+        7.849999904632568,
+        15.774999618530273,
+        6.949999809265137
+      ]
+    ]
+  }
+]

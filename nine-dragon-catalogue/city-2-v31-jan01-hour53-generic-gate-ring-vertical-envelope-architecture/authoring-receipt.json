@@ -1,0 +1,216 @@
+[
+  {
+    "file": "elevated-jade-timber-painted-gate-house-with-true-open-approach-and-double-roof-crown.glb",
+    "sha256": "40246f0bdf2fced9fead69ec0ba0155fa922e52c9a38ca1f2800beda5488f150",
+    "components": 197,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5452,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -8.64,
+        0.0,
+        -4.775
+      ],
+      [
+        8.64,
+        15.81,
+        4.53
+      ]
+    ],
+    "bytes": 1541172,
+    "roles": {
+      "actual full gatehouse mineral foundation strip": 1,
+      "actual full tall gate-house ground bearing post": 8,
+      "actual mineral base boot at ground gate bearing": 8,
+      "actual heavy deep timber ground bearing head collar": 8,
+      "actual entire ground gatehouse upper bearing cross girder": 2,
+      "actual complete occupied upper gate-house floor plate": 1,
+      "actual sectioned facade wall": 64,
+      "actual recessed opaque reflective pane": 10,
+      "actual separate window vertical frame": 30,
+      "actual separate window horizontal sill head trim": 20,
+      "actual projecting ceramic rain sill": 10,
+      "actual rear opaque inset occupied room pane": 10,
+      "actual deep upper occupied wooden side return": 4,
+      "actual broad separate dark green structural vertical fascia": 8,
+      "actual continuous broad warm timber upper front floor fascia": 2,
+      "actual complete intermediate occupied house floor": 1,
+      "actual complete upper bearing ceiling deck": 1,
+      "actual small upper timber roof-house crown wall": 2,
+      "actual broad dual roof crown tile silhouette pitched panel": 4,
+      "actual broad dual roof crown tile silhouette continuous ridge coping": 2,
+      "actual full wide lower roof edge rain eaves": 1
+    }
+  },
+  {
+    "file": "long-ten-bay-occupied-angled-ring-street-envelope-with-two-ceramic-bathhouse-entries.glb",
+    "sha256": "69942385ca748a817a23e31a3e608f23b82e2dd529b5aa5274ba88ee44663007",
+    "components": 425,
+    "componentClosedPositiveVolume": true,
+    "triangles": 11900,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -20.700133270887605,
+        0.0,
+        -11.174181307006062
+      ],
+      [
+        20.700133270887605,
+        9.285,
+        2.4883688152727714
+      ]
+    ],
+    "bytes": 2358244,
+    "roles": {
+      "actual separate local angled occupied ring bank foundation": 10,
+      "actual sectioned facade wall": 132,
+      "actual dark timber lower occupied entrance reveal posts": 16,
+      "actual projecting deep lower private occupied entry lintel": 8,
+      "actual recessed opaque reflective pane": 26,
+      "actual separate window vertical frame": 78,
+      "actual separate window horizontal sill head trim": 52,
+      "actual projecting ceramic rain sill": 26,
+      "actual deep individual occupied street bay side return": 20,
+      "actual solid rear separate house shell wall": 10,
+      "actual individual upper floor plate above open entry": 10,
+      "actual distinct continuous front ceramic lower upper wall belt": 10,
+      "actual individual deep staggered rooftop shell cap": 10,
+      "actual separate massive tiled bathhouse entry jamb": 4,
+      "actual ceramic bathhouse entrance continuous header": 2,
+      "actual rear decorative raised mineral bathhouse floor block": 2,
+      "actual shared narrow ring bank lower structural tie between separate bay footings": 9
+    }
+  },
+  {
+    "file": "monumental-elevated-rail-side-station-bearing-platform-with-two-staggered-porter-landings.glb",
+    "sha256": "778f47d95d08e8bc4073d576638936495d2976348ff32506c86faaa80e0cf586",
+    "components": 183,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4580,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -12.525,
+        0.0,
+        -5.34
+      ],
+      [
+        12.525,
+        25.02,
+        7.17
+      ]
+    ],
+    "bytes": 1089848,
+    "roles": {
+      "actual continuous tall elevated station bearing foundation strip": 1,
+      "actual giant full height stone concrete structural rail platform support column": 8,
+      "actual giant broad station column foot collar": 8,
+      "actual heavy deep column tier bearing capital": 24,
+      "actual full length deep station support beam web": 6,
+      "actual full length deep station support beam flange": 12,
+      "actual massive fixed side plane diagonal structure": 6,
+      "actual second heavy fixed crossed side-plane support": 6,
+      "actual massive complete elevated rail-side platform floor": 1,
+      "actual continuous upper rail-side platform strong edge fascia": 2,
+      "actual complete lower projecting independent porter landing deck": 2,
+      "actual huge landing projecting diagonal bearing strut": 4,
+      "actual large landing edge girder": 2,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 85,
+      "balcony newel": 8
+    }
+  },
+  {
+    "file": "nine-level-stilt-supported-industrial-occupied-vertical-facade-and-structural-floor-envelope.glb",
+    "sha256": "395f48ed92772e356bceef7fe018e1a164ca3557dc86845311c5287523445f93",
+    "components": 501,
+    "componentClosedPositiveVolume": true,
+    "triangles": 14028,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -8.06,
+        0.0,
+        -4.565
+      ],
+      [
+        8.06,
+        35.845,
+        4.005
+      ]
+    ],
+    "bytes": 2606428,
+    "roles": {
+      "actual continuous massive foundation bearing foot floor": 1,
+      "actual large deep original-independent lowest stilt bearing pier": 6,
+      "actual broad lower bearing horizontal support girder": 2,
+      "actual massive lowest suspended occupied floor plate": 1,
+      "actual sectioned facade wall": 90,
+      "actual recessed opaque reflective pane": 25,
+      "actual separate window vertical frame": 75,
+      "actual separate window horizontal sill head trim": 50,
+      "actual projecting ceramic rain sill": 25,
+      "actual additional large bay structural pane mullion": 8,
+      "actual broad deep mineral vertical lower-frame jamb accent": 8,
+      "actual full deep individually separated side return structural wall": 18,
+      "actual rear structural wall with separate deep service-panel apertures": 54,
+      "actual recessed rear opaque static service surface": 15,
+      "actual separate weathered rear service opening vertical frame": 30,
+      "actual rear full-width heavy sill weather shelf": 15,
+      "actual large static rear air-panel horizontal relief blade": 15,
+      "actual rear per-level solid mineral structural vertical edge reveal": 18,
+      "actual separate upper bearing floor plate for each occupied level": 9,
+      "actual wide contrasting upper floor frontage spandrel strip": 9,
+      "actual opaque recessed aged metal industrial ventilation panel": 2,
+      "actual deep full-width separate static horizontal ventilation relief blade": 14,
+      "actual separate broad panel edge structural post": 4,
+      "actual continuous tall recessed structural facade edge pilaster": 2,
+      "actual tall weathered exterior side wall structural stiffener spine": 4,
+      "actual weathered top flat closure slab (not rooftop conveyor hall)": 1
+    }
+  },
+  {
+    "file": "large-stationary-upper-shaft-head-bearing-frame-with-fixed-approach-landing-and-open-shaft.glb",
+    "sha256": "498ecf29d792eb8b146a6a032f1b8a98ab472f328e95902e3fa8d01a6ca63528",
+    "components": 68,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1744,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -7.85,
+        0.0,
+        -6.25
+      ],
+      [
+        7.85,
+        15.775,
+        6.95
+      ]
+    ],
+    "bytes": 794052,
+    "roles": {
+      "actual mineral lower structural foundation for fixed landing and bearing posts": 1,
+      "actual fixed deep supporting landing masonry pier": 4,
+      "actual broad fixed landing pier cap": 4,
+      "actual lower side solid diagonal landing bearing stay": 2,
+      "actual wide complete elevated mineral landward approach landing": 1,
+      "actual separate fixed projecting weathered landing board deck": 1,
+      "actual lower continuous transverse bearing beam anchoring projecting board braces": 1,
+      "actual fixed angled board landing underside brace": 2,
+      "actual large anchored upper stationary shaft head bearing tower post": 2,
+      "actual heavy weathered head foot flange over fixed landing": 2,
+      "actual broad cantilever fixed upper shaft head arm from post to open shaft": 2,
+      "actual massive fixed angled supporting arm triangulation": 2,
+      "actual fixed outer static head structural cap attachment": 2,
+      "actual giant fixed upper transverse head structural bearing frame": 2,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 24,
+      "balcony newel": 8
+    }
+  }
+]
