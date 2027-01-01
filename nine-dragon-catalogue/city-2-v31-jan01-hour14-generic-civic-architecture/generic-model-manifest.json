@@ -1,0 +1,1880 @@
+{
+  "scope": "Five independent original substantial civic city architecture systems; freely designed generic local dimensions and authored PBR, no source game code, coordinates, IDs, placement or integration claim.",
+  "distinctModelDesigns": 5,
+  "models": [
+    {
+      "model": "monumental-three-flight-stair-plaza.glb",
+      "description": "Complete massive stepped civic hill plaza with three wide real masonry stair flights, raised garden terraces, carved guard rails and crowning entry portal",
+      "sha256": "6a305f945564302f4584bb68e0c21977a219ab47737d0e725289d8a39022caff",
+      "bytes": 846288,
+      "actualInstanceTriangleCount": 45248,
+      "uniqueMeshTriangleCount": 972,
+      "closedComponents": 699,
+      "styleCounts": {
+        "mass-cool": 1,
+        "mass-stone": 8,
+        "stone-rose-block": 31,
+        "stone-pale-block": 102,
+        "stone-baluster": 144,
+        "dark-tie": 24,
+        "mass-ochre": 9,
+        "planter-soil": 6,
+        "copper-leaf": 144,
+        "jade-leaf": 144,
+        "sandstone-paver": 42,
+        "plaza-solid-wedge": 3,
+        "cream-carved-mass": 10,
+        "bronze-rosette": 28,
+        "lacquer-pillar": 2,
+        "wood-red-beam": 1
+      },
+      "bounds": [
+        [
+          -10.2,
+          -0.44,
+          -9.06
+        ],
+        [
+          10.2,
+          10.26,
+          9.06
+        ]
+      ],
+      "styleMeshQA": {
+        "mass-cool": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mass-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-rose-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9939499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-pale-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9915499999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-baluster": {
+          "triangles": 176,
+          "weldedVertices": 90,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.3598400412825434,
+          "bounds": [
+            [
+              -0.51,
+              -0.5,
+              -0.51
+            ],
+            [
+              0.51,
+              0.5,
+              0.51
+            ]
+          ]
+        },
+        "dark-tie": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "mass-ochre": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9939499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "planter-soil": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9950000000000002,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "copper-leaf": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6825000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "jade-leaf": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6825000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "sandstone-paver": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaza-solid-wedge": {
+          "triangles": 8,
+          "weldedVertices": 6,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-carved-mass": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rosette": {
+          "triangles": 56,
+          "weldedVertices": 30,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6201000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lacquer-pillar": {
+          "triangles": 264,
+          "weldedVertices": 134,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.39188699999999965,
+          "bounds": [
+            [
+              -0.48296291314453416,
+              -0.5,
+              -0.4829629131445342
+            ],
+            [
+              0.48296291314453416,
+              0.5,
+              0.48296291314453416
+            ]
+          ]
+        },
+        "wood-red-beam": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model": "three-tier-open-arcaded-public-terrace.glb",
+      "description": "Three progressively set-back open public decks on actual colonnades, accessible-looking central stairs and a raised roof pavilion",
+      "sha256": "d8c3a992c71846cb43ebe429483b633e887628d3bfa1ed86accbddb77a38658c",
+      "bytes": 1095692,
+      "actualInstanceTriangleCount": 81096,
+      "uniqueMeshTriangleCount": 2148,
+      "closedComponents": 922,
+      "styleCounts": {
+        "mass-cool": 2,
+        "stone-rose-block": 36,
+        "lacquer-pillar": 24,
+        "cream-carved-mass": 36,
+        "stone-curved-bracket": 72,
+        "mass-stone": 6,
+        "ochre-terracotta-plinth": 3,
+        "stone-baluster": 192,
+        "dark-tie": 21,
+        "stone-pale-block": 15,
+        "ochre-arch-voussoir": 60,
+        "stone-arch-voussoir": 120,
+        "paving-tread": 63,
+        "stair-nosing": 63,
+        "brass-handrail": 12,
+        "green-steel-post": 84,
+        "stiffener-plate": 72,
+        "green-lacquer-column": 24,
+        "moss-ceramic-roof": 2,
+        "wood-dark-beam": 12,
+        "green-roof-tile-rail": 3
+      },
+      "bounds": [
+        [
+          -10.68,
+          -0.35,
+          -5.89
+        ],
+        [
+          10.68,
+          15.159999999999998,
+          7.88
+        ]
+      ],
+      "styleMeshQA": {
+        "mass-cool": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-rose-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9939499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lacquer-pillar": {
+          "triangles": 264,
+          "weldedVertices": 134,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.39188699999999965,
+          "bounds": [
+            [
+              -0.48296291314453416,
+              -0.5,
+              -0.4829629131445342
+            ],
+            [
+              0.48296291314453416,
+              0.5,
+              0.48296291314453416
+            ]
+          ]
+        },
+        "cream-carved-mass": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-curved-bracket": {
+          "triangles": 32,
+          "weldedVertices": 18,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.57505,
+          "bounds": [
+            [
+              -0.5,
+              -0.46,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mass-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-terracotta-plinth": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9964720000000002,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-baluster": {
+          "triangles": 176,
+          "weldedVertices": 90,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.3598400412825434,
+          "bounds": [
+            [
+              -0.51,
+              -0.5,
+              -0.51
+            ],
+            [
+              0.51,
+              0.5,
+              0.51
+            ]
+          ]
+        },
+        "dark-tie": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "stone-pale-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9915499999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-arch-voussoir": {
+          "triangles": 20,
+          "weldedVertices": 12,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.06095099699469775,
+          "bounds": [
+            [
+              -0.12655937914181425,
+              0.7142105039055097,
+              -0.5
+            ],
+            [
+              0.12655937914181425,
+              1.0,
+              0.5
+            ]
+          ]
+        },
+        "stone-arch-voussoir": {
+          "triangles": 20,
+          "weldedVertices": 12,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.06095099699469775,
+          "bounds": [
+            [
+              -0.12655937914181425,
+              0.7142105039055097,
+              -0.5
+            ],
+            [
+              0.12655937914181425,
+              1.0,
+              0.5
+            ]
+          ]
+        },
+        "paving-tread": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-nosing": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9928000000000002,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brass-handrail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-steel-post": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "stiffener-plate": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9712,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-lacquer-column": {
+          "triangles": 264,
+          "weldedVertices": 134,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.39188699999999965,
+          "bounds": [
+            [
+              -0.48296291314453416,
+              -0.5,
+              -0.4829629131445342
+            ],
+            [
+              0.48296291314453416,
+              0.5,
+              0.48296291314453416
+            ]
+          ]
+        },
+        "moss-ceramic-roof": {
+          "triangles": 452,
+          "weldedVertices": 228,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.30999999999999966,
+          "bounds": [
+            [
+              -0.5,
+              -0.20901928348754717,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wood-dark-beam": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-roof-tile-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model": "four-storey-hanging-garden-court-frame.glb",
+      "description": "Large open-void structural garden court with asymmetric layered terraces, deep live planter forms, alternating bridges and rooftop trellises",
+      "sha256": "e3620d6ea298b6be0b35bfff646b85fb50a3b0d01bb7f03e26013383fa67f471",
+      "bytes": 1106524,
+      "actualInstanceTriangleCount": 132268,
+      "uniqueMeshTriangleCount": 1520,
+      "closedComponents": 2193,
+      "styleCounts": {
+        "mass-cool": 1,
+        "stone-rose-block": 6,
+        "cream-carved-mass": 36,
+        "mass-ochre": 32,
+        "brass-handrail": 24,
+        "oxide-rail": 304,
+        "stiffener-plate": 272,
+        "mass-stone": 4,
+        "planter-soil": 24,
+        "copper-leaf": 504,
+        "jade-leaf": 768,
+        "garden-stem": 144,
+        "rust-red-i-beam": 16,
+        "green-lacquer-column": 28,
+        "wood-dark-beam": 26,
+        "moss-ceramic-roof": 4
+      },
+      "bounds": [
+        [
+          -8.23,
+          -0.37,
+          -6.78
+        ],
+        [
+          8.23,
+          17.04973905,
+          6.78
+        ]
+      ],
+      "styleMeshQA": {
+        "mass-cool": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-rose-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9939499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-carved-mass": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mass-ochre": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9939499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brass-handrail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "oxide-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "stiffener-plate": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9712,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mass-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "planter-soil": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9950000000000002,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "copper-leaf": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6825000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "jade-leaf": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6825000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "garden-stem": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rust-red-i-beam": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-lacquer-column": {
+          "triangles": 264,
+          "weldedVertices": 134,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.39188699999999965,
+          "bounds": [
+            [
+              -0.48296291314453416,
+              -0.5,
+              -0.4829629131445342
+            ],
+            [
+              0.48296291314453416,
+              0.5,
+              0.48296291314453416
+            ]
+          ]
+        },
+        "wood-dark-beam": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-ceramic-roof": {
+          "triangles": 452,
+          "weldedVertices": 228,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.30999999999999966,
+          "bounds": [
+            [
+              -0.5,
+              -0.20901928348754717,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model": "stacked-balcony-theater-masonry-volume.glb",
+      "description": "Complete original masonry theater volume with deep multiple entry bays, stacked bowed balcony platforms, carved guardrails, bracketing and high roof silhouette",
+      "sha256": "b16773aff8d9c7aa6c8d98e259694c4235b54ff977260a3cc2a053d1930850d1",
+      "bytes": 1051976,
+      "actualInstanceTriangleCount": 50388,
+      "uniqueMeshTriangleCount": 1488,
+      "closedComponents": 1479,
+      "styleCounts": {
+        "mass-cool": 1,
+        "maroon-town-masonry": 225,
+        "recess-dark-return": 65,
+        "mass-stone": 63,
+        "mass-ochre": 63,
+        "green-steel-channel": 184,
+        "mint-folded-louver": 409,
+        "dark-louver": 262,
+        "stone-rose-block": 22,
+        "old-cream-brick": 24,
+        "cream-carved-mass": 13,
+        "ochre-arch-voussoir": 12,
+        "stone-arch-voussoir": 24,
+        "wood-dark-beam": 6,
+        "bronze-rosette": 6,
+        "bronze-baluster": 67,
+        "dark-tie": 10,
+        "stone-pale-block": 10,
+        "stone-curved-bracket": 10,
+        "indigo-ceramic-roof": 2,
+        "indigo-roof-tile-rail": 1
+      },
+      "bounds": [
+        [
+          -10.48,
+          -0.4,
+          -5.87
+        ],
+        [
+          10.48,
+          15.870000000000001,
+          7.6028
+        ]
+      ],
+      "styleMeshQA": {
+        "mass-cool": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "maroon-town-masonry": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "recess-dark-return": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9981999999999998,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mass-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mass-ochre": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9939499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-steel-channel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5102000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mint-folded-louver": {
+          "triangles": 20,
+          "weldedVertices": 12,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7584999999999998,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-louver": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9838000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-rose-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9939499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "old-cream-brick": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-carved-mass": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-arch-voussoir": {
+          "triangles": 20,
+          "weldedVertices": 12,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.06095099699469775,
+          "bounds": [
+            [
+              -0.12655937914181425,
+              0.7142105039055097,
+              -0.5
+            ],
+            [
+              0.12655937914181425,
+              1.0,
+              0.5
+            ]
+          ]
+        },
+        "stone-arch-voussoir": {
+          "triangles": 20,
+          "weldedVertices": 12,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.06095099699469775,
+          "bounds": [
+            [
+              -0.12655937914181425,
+              0.7142105039055097,
+              -0.5
+            ],
+            [
+              0.12655937914181425,
+              1.0,
+              0.5
+            ]
+          ]
+        },
+        "wood-dark-beam": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rosette": {
+          "triangles": 56,
+          "weldedVertices": 30,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6201000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-baluster": {
+          "triangles": 176,
+          "weldedVertices": 90,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.3598400412825434,
+          "bounds": [
+            [
+              -0.51,
+              -0.5,
+              -0.51
+            ],
+            [
+              0.51,
+              0.5,
+              0.51
+            ]
+          ]
+        },
+        "dark-tie": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "stone-pale-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9915499999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-curved-bracket": {
+          "triangles": 32,
+          "weldedVertices": 18,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.57505,
+          "bounds": [
+            [
+              -0.5,
+              -0.46,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "indigo-ceramic-roof": {
+          "triangles": 508,
+          "weldedVertices": 256,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.31000000000000094,
+          "bounds": [
+            [
+              -0.5,
+              -0.20901928348754722,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "indigo-roof-tile-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model": "long-ceremonial-double-eave-roof-arcade.glb",
+      "description": "Large original ceremonial covered passage with true swept layered tile roof profile, separate ornamental columns and brackets, and open raised walkway",
+      "sha256": "3a9fd3d7ce586f908953aa1269810c0800a03fc5235619e043d259f4199eecd1",
+      "bytes": 832636,
+      "actualInstanceTriangleCount": 96168,
+      "uniqueMeshTriangleCount": 2604,
+      "closedComponents": 459,
+      "styleCounts": {
+        "mass-stone": 1,
+        "stone-rose-block": 1,
+        "cream-carved-mass": 20,
+        "lacquer-pillar": 18,
+        "wood-dark-beam": 78,
+        "deep-curved-bracket": 72,
+        "bronze-rosette": 36,
+        "wood-red-beam": 2,
+        "moss-ceramic-roof": 90,
+        "indigo-ceramic-roof": 60,
+        "green-roof-tile-rail": 5,
+        "green-lacquer-column": 6,
+        "indigo-roof-tile-rail": 3,
+        "bronze-baluster": 3,
+        "stone-baluster": 48,
+        "dark-tie": 6,
+        "stone-pale-block": 6,
+        "sandstone-paver": 4
+      },
+      "bounds": [
+        [
+          -12.655,
+          -0.4,
+          -4.284616216792466
+        ],
+        [
+          12.65,
+          10.38,
+          4.284616216792466
+        ]
+      ],
+      "styleMeshQA": {
+        "mass-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-rose-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9939499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-carved-mass": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lacquer-pillar": {
+          "triangles": 264,
+          "weldedVertices": 134,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.39188699999999965,
+          "bounds": [
+            [
+              -0.48296291314453416,
+              -0.5,
+              -0.4829629131445342
+            ],
+            [
+              0.48296291314453416,
+              0.5,
+              0.48296291314453416
+            ]
+          ]
+        },
+        "wood-dark-beam": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "deep-curved-bracket": {
+          "triangles": 32,
+          "weldedVertices": 18,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.57505,
+          "bounds": [
+            [
+              -0.5,
+              -0.46,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rosette": {
+          "triangles": 56,
+          "weldedVertices": 30,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6201000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wood-red-beam": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-ceramic-roof": {
+          "triangles": 452,
+          "weldedVertices": 228,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.30999999999999966,
+          "bounds": [
+            [
+              -0.5,
+              -0.20901928348754717,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "indigo-ceramic-roof": {
+          "triangles": 508,
+          "weldedVertices": 256,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.31000000000000094,
+          "bounds": [
+            [
+              -0.5,
+              -0.20901928348754722,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-roof-tile-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-lacquer-column": {
+          "triangles": 264,
+          "weldedVertices": 134,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.39188699999999965,
+          "bounds": [
+            [
+              -0.48296291314453416,
+              -0.5,
+              -0.4829629131445342
+            ],
+            [
+              0.48296291314453416,
+              0.5,
+              0.48296291314453416
+            ]
+          ]
+        },
+        "indigo-roof-tile-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "bronze-baluster": {
+          "triangles": 176,
+          "weldedVertices": 90,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.3598400412825434,
+          "bounds": [
+            [
+              -0.51,
+              -0.5,
+              -0.51
+            ],
+            [
+              0.51,
+              0.5,
+              0.51
+            ]
+          ]
+        },
+        "stone-baluster": {
+          "triangles": 176,
+          "weldedVertices": 90,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.3598400412825434,
+          "bounds": [
+            [
+              -0.51,
+              -0.5,
+              -0.51
+            ],
+            [
+              0.51,
+              0.5,
+              0.51
+            ]
+          ]
+        },
+        "dark-tie": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "stone-pale-block": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9915499999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "sandstone-paver": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "totalBytes": 4933116
+}
