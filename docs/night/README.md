@@ -2,6 +2,8 @@
 
 **[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)** · [Watch You can still come back](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-you-can-still-come-back.mp4) · [Watch a full flight](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · [See the changes side by side](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-dragon-gate-before-and-after.mp4)
 
+[Watch On the same streets](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-on-the-same-streets.mp4) · [Compare the opening, the roof and the market](finale/README.md) · [The porter’s baskets on touch](finale/porter.md)
+
 [![Ren Tao on the second ascent, above the lanterns of Dragon Gate Square](flight.jpg)](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4)
 
 ## At the brass viewer

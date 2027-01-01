@@ -4,6 +4,20 @@
 
 For a wipe between views, open [compare.html](../compare.html) in a local copy of the repository. Drag the line or use the arrow keys. The first four scenes follow this walk. The other ten compare individual changes, from the rain on the paving to the family print. The viewer reads the screenshots from disk.
 
+## [On the same streets](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-on-the-same-streets.mp4)
+
+[English captions for the comparison](streets.vtt) · 46 seconds · Audio from the right side
+
+| Time | What to watch | Earlier and revised recordings |
+| --- | --- | --- |
+| 0:00 | Walk from the fruit stand to Ho. Look at the tools in the bucket as the car doors close. | The inherited game and the sixteenth review, both from fresh starts. |
+| 0:16 | Follow the tip of the sword under the brim, then watch Zhen look up. | [The earlier roof](../defeat/README.md) and the review build, aligned to the first sound cue of the scene. The roof starts at a checkpoint. |
+| 0:33 | Walk out through the people taking shelter. The pole and the white sleeve pass on the right. | The review build and [the shorter sidestep](https://github.com/Raynos/nine-dragon-clean-room/commit/70ff06a96). The runs use the same lane at x = −9.88 m. |
+| 0:38 | Look at the man in green. | [The loaded baskets](porter.md) before and after the touch fix. Both views show the same 600 × 376 crop from the portrait game. |
+| 0:41 | Give the photograph to the seller. See how long it takes to reach the clip. | The [first handoff](../family/response.md) and the review build. Both players give the print 0.85 seconds into the shot. |
+
+Each pair runs at recorded speed. The view on the left has a different starting build for each comparison. Moving people, camera position and weather vary between plays. The players use the same choices. Some routes use diagnostic travel or positioning to repeat an interaction.
+
 ## The first minute
 
 Two fresh games. The same starting pose on Dragon Gate Square, the same straight walk down the ramp, the same boarding prompt. The pictures include the game’s actual interface. Click any image for the full 1440 × 900 frame.
