@@ -1,0 +1,52 @@
+{
+  "scope": "Actual independent standalone GLB CPU PBR front/oblique visual review, no source placement or game/native claim. Prior views reused only when exact full GLB SHA matched; all final actual binaries reviewed.",
+  "canonicalModels": 5,
+  "actualBinaryViewCount": 10,
+  "allReviewed": true,
+  "modelQA": [
+    {
+      "file": "split-canopy-canyon-access-bridge.glb",
+      "actualModelSha256": "7ee11739ebbcc62fd74469d0f1a79b922fc8eac5e834e9713cd0fc54f7193a4f",
+      "frontVisiblePixels": 94927,
+      "obliqueVisiblePixels": 122433,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "double-curved-tin-roofed-shaft-landings.glb",
+      "actualModelSha256": "e5937354cc50935500a6fc79e6c994fbd3e242f9df4a5478f6f7030d3595669d",
+      "frontVisiblePixels": 205474,
+      "obliqueVisiblePixels": 218946,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "three-flight-exterior-stair-and-fixed-duct-bank.glb",
+      "actualModelSha256": "af9d89e631645f55d7fe816a4c3e9eb2a50736e4a1f8c8283d3d842c3ae13303",
+      "frontVisiblePixels": 344544,
+      "obliqueVisiblePixels": 258001,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "grated-cliff-service-platform-with-fixed-entry-frame.glb",
+      "actualModelSha256": "bf93f2e9dfeaf1542ca3d2d11f0a23d56976cddae881e11fa7b54b0f314791a8",
+      "frontVisiblePixels": 175665,
+      "obliqueVisiblePixels": 206671,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "inward-occupied-shaft-corner-and-red-column-galleries.glb",
+      "actualModelSha256": "1c9eec9d60199cacc4d8dbe038a5799ada732e5667bf2ac91315aac79514040e",
+      "frontVisiblePixels": 256367,
+      "obliqueVisiblePixels": 205893,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    }
+  ],
+  "localGroundDatumAndBearingTests": 132,
+  "actualLocalGeometryRoleTests": 650,
+  "actualClosedMemberContactTests": 26,
+  "failed": 0
+}

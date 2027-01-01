@@ -1,0 +1,9 @@
+{
+  "cases": 16384,
+  "eligibleCount": 6087,
+  "unchangedCount": 10297,
+  "nonzero": 6087,
+  "maxResidual": 4.440892098500626e-16,
+  "allAmountZeroAlphaExact": true,
+  "scope": "Generic artificial math only, not native source or actual scene proof."
+}

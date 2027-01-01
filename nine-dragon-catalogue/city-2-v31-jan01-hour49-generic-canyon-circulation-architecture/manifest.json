@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored major canyon circulation and occupied shaft architecture studies in generic local metres, no source geometry, exact source dimensions, placement or installation; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 43948,
+  "bytes": 5029684,
+  "models": [
+    {
+      "file": "split-canopy-canyon-access-bridge.glb",
+      "sha256": "7ee11739ebbcc62fd74469d0f1a79b922fc8eac5e834e9713cd0fc54f7193a4f",
+      "triangles": 6384,
+      "bytes": 826428,
+      "localBounds": [
+        [
+          -13.550000190734863,
+          -0.30000001192092896,
+          -3.200000047683716
+        ],
+        [
+          13.550000190734863,
+          8.385000228881836,
+          3.200000047683716
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "double-curved-tin-roofed-shaft-landings.glb",
+      "sha256": "e5937354cc50935500a6fc79e6c994fbd3e242f9df4a5478f6f7030d3595669d",
+      "triangles": 8176,
+      "bytes": 977960,
+      "localBounds": [
+        [
+          7.853799343109131,
+          -0.30000001192092896,
+          -14.176661491394043
+        ],
+        [
+          19.069046020507812,
+          10.774999618530273,
+          14.176661491394043
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "three-flight-exterior-stair-and-fixed-duct-bank.glb",
+      "sha256": "af9d89e631645f55d7fe816a4c3e9eb2a50736e4a1f8c8283d3d842c3ae13303",
+      "triangles": 10744,
+      "bytes": 1184400,
+      "localBounds": [
+        [
+          -7.599999904632568,
+          -0.30000001192092896,
+          -8.050000190734863
+        ],
+        [
+          3.0,
+          11.699999809265137,
+          8.050000190734863
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "grated-cliff-service-platform-with-fixed-entry-frame.glb",
+      "sha256": "bf93f2e9dfeaf1542ca3d2d11f0a23d56976cddae881e11fa7b54b0f314791a8",
+      "triangles": 4172,
+      "bytes": 569492,
+      "localBounds": [
+        [
+          -4.849999904632568,
+          -0.30000001192092896,
+          -12.100000381469727
+        ],
+        [
+          7.349999904632568,
+          8.149999618530273,
+          12.100000381469727
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "inward-occupied-shaft-corner-and-red-column-galleries.glb",
+      "sha256": "1c9eec9d60199cacc4d8dbe038a5799ada732e5667bf2ac91315aac79514040e",
+      "triangles": 14472,
+      "bytes": 1471404,
+      "localBounds": [
+        [
+          -17.280000686645508,
+          -0.30000001192092896,
+          -11.829999923706055
+        ],
+        [
+          11.369999885559082,
+          13.630000114440918,
+          14.369999885559082
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}
