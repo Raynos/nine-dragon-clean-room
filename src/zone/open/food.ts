@@ -7,6 +7,7 @@ import { Rng } from '../../core/rng';
 import { MEAL, Serving } from '../shops/serving';
 import { Broth } from '../shops/broth';
 import { Pastry } from '../shops/pastry';
+import { porcelain } from '../shops/porcelain';
 import { feed } from '../../life/fed';
 import { G_PLATFORM, G_VEIL, G_WORLD } from '../../core/physics';
 
@@ -27,7 +28,8 @@ function food(id: string, broth?: Broth, pastry?: Pastry): THREE.Group {
     put(pastry,baked);
     return g;
   }
-  put(new THREE.LatheGeometry([[0.028, 0], [0.03, 0.008], [0.05, 0.022], [0.066, 0.05], [0.07, 0.066], [0.066, 0.066], [0.05, 0.034], [0, 0.026]].map(([x, y]) => new THREE.Vector2(x, y)), 28), mat(0xe8ecea, 0.25));
+  if (broth) put(porcelain(),new THREE.MeshStandardNodeMaterial({vertexColors:true,roughness:.235}));
+  else put(new THREE.LatheGeometry([[0.028, 0], [0.03, 0.008], [0.05, 0.022], [0.066, 0.05], [0.07, 0.066], [0.066, 0.066], [0.05, 0.034], [0, 0.026]].map(([x, y]) => new THREE.Vector2(x, y)), 28), mat(0xe8ecea, 0.25));
   if (broth) {
     const cup = new THREE.Mesh(broth, mat(FILLED[id]!, .19));
     cup.name = 'broth';
