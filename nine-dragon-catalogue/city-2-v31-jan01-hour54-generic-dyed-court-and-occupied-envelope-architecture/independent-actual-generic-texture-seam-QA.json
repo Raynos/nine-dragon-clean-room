@@ -1,0 +1,1929 @@
+{
+  "scope": "Original generic actual embedded 256px mineral/PBR base-color+normal+metallic-roughness textures decoded; periodic wrapping tested against adjacent interior pixel gradients (not a visual source game/render match), independent SHA. No source textures or placements.",
+  "uniqueEmbeddedActualPNGS": 120,
+  "allPeriodicEdgeMagnitudePass": true,
+  "maxDecodedWrapRatio": 1.8312835693359375,
+  "maxDecodedWrapAdjacentMeanDelta": 0.03183721750974655,
+  "images": [
+    {
+      "material": "heritage-limestone-dark-damp",
+      "kind": "baseColor",
+      "sha256": "d35db5dbd2a79683d1cb6f2f252e4f58427fbb8848a083ebb4ba9d5a8c2b4b9b",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0003778594546020031,
+      "verticalWrapAdjacentMeanDelta": 0.00026552285999059677,
+      "horizontalMeanInteriorAdjacentDelta": 0.0014015041524544358,
+      "verticalMeanInteriorAdjacentDelta": 0.001885532750748098,
+      "horizontalWrapToInteriorRatio": 0.2696099281311035,
+      "verticalWrapToInteriorRatio": 0.14082112908363342,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "heritage-limestone-dark-damp",
+      "kind": "normal",
+      "sha256": "0ac69213baffd0cad38e9bf8a3550534350c0cccfe108c41982e607ad503f2af",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011182633461430669,
+      "verticalWrapAdjacentMeanDelta": 0.0013633616035804152,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016199916135519743,
+      "verticalMeanInteriorAdjacentDelta": 0.0021876420360058546,
+      "horizontalWrapToInteriorRatio": 0.6902896165847778,
+      "verticalWrapToInteriorRatio": 0.6232105493545532,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "heritage-limestone-dark-damp",
+      "kind": "metallicRoughness",
+      "sha256": "45d890ae08101aca6b8287b44b3ce062d4305071724da5e282d47f366db920be",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0006229574792087078,
+      "verticalWrapAdjacentMeanDelta": 0.0005923202261328697,
+      "horizontalMeanInteriorAdjacentDelta": 0.0012266114354133606,
+      "verticalMeanInteriorAdjacentDelta": 0.0011951732449233532,
+      "horizontalWrapToInteriorRatio": 0.5078686475753784,
+      "verticalWrapToInteriorRatio": 0.4955936074256897,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7176470756530762,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "dyed-court-old-ochre-stone",
+      "kind": "baseColor",
+      "sha256": "62753122b4da735c306584a56d7a3a75e9434a7542546c20156643d3de0d4a39",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009752859477885067,
+      "verticalWrapAdjacentMeanDelta": 0.0010774102993309498,
+      "horizontalMeanInteriorAdjacentDelta": 0.003684540744870901,
+      "verticalMeanInteriorAdjacentDelta": 0.006055343430489302,
+      "horizontalWrapToInteriorRatio": 0.26469674706459045,
+      "verticalWrapToInteriorRatio": 0.1779271960258484,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "dyed-court-old-ochre-stone",
+      "kind": "normal",
+      "sha256": "4365b1abf6c8d11d8d2c68020641e0a83d55570ae78d43833ade8b18f95aeb39",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011386884143576026,
+      "verticalWrapAdjacentMeanDelta": 0.0012203860096633434,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015967233339324594,
+      "verticalMeanInteriorAdjacentDelta": 0.002154121408239007,
+      "horizontalWrapToInteriorRatio": 0.7131407260894775,
+      "verticalWrapToInteriorRatio": 0.5665354132652283,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "dyed-court-old-ochre-stone",
+      "kind": "metallicRoughness",
+      "sha256": "e85cfb9f0c5eff1e802d844f41285b1bdceac24bf5d4e9047bd2689234ff555a",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005616829730570316,
+      "verticalWrapAdjacentMeanDelta": 0.0004136029165238142,
+      "horizontalMeanInteriorAdjacentDelta": 0.0013071894645690918,
+      "verticalMeanInteriorAdjacentDelta": 0.0013209062162786722,
+      "horizontalWrapToInteriorRatio": 0.4296875,
+      "verticalWrapToInteriorRatio": 0.313120573759079,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7450980544090271,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "dyed-court-pale-shutter-paper",
+      "kind": "baseColor",
+      "sha256": "f39bfae3befcb43392acdbc995b8ab03363171f65aecf56080d2687c9d412646",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.005177696235477924,
+      "verticalWrapAdjacentMeanDelta": 0.0016390932723879814,
+      "horizontalMeanInteriorAdjacentDelta": 0.004072111565619707,
+      "verticalMeanInteriorAdjacentDelta": 0.0035850193817168474,
+      "horizontalWrapToInteriorRatio": 1.2715015411376953,
+      "verticalWrapToInteriorRatio": 0.45720624923706055,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "dyed-court-pale-shutter-paper",
+      "kind": "normal",
+      "sha256": "dd71099d8675b721910691f1940d1abda4c83f3f13e6c7dac99bd1b72d003142",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.002982029691338539,
+      "verticalWrapAdjacentMeanDelta": 0.002456090645864606,
+      "horizontalMeanInteriorAdjacentDelta": 0.0030355353374034166,
+      "verticalMeanInteriorAdjacentDelta": 0.002592736389487982,
+      "horizontalWrapToInteriorRatio": 0.9823735952377319,
+      "verticalWrapToInteriorRatio": 0.947296679019928,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0017976760864257812
+    },
+    {
+      "material": "dyed-court-pale-shutter-paper",
+      "kind": "metallicRoughness",
+      "sha256": "bdd07d6da2b4c4bea64215169534d87d9ba03bd6e2e907f663d605f97de5b964",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0004799836315214634,
+      "verticalWrapAdjacentMeanDelta": 0.0005259395111352205,
+      "horizontalMeanInteriorAdjacentDelta": 0.0017122019780799747,
+      "verticalMeanInteriorAdjacentDelta": 0.0016144630499184132,
+      "horizontalWrapToInteriorRatio": 0.28033119440078735,
+      "verticalWrapToInteriorRatio": 0.325767457485199,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6627451181411743,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "dyed-court-weathered-red-trim",
+      "kind": "baseColor",
+      "sha256": "0e22e40ef05bd79f751cd1e02bccd1757e835f05b328aa566d9c9947b4624145",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.011458332650363445,
+      "verticalWrapAdjacentMeanDelta": 0.00011744280345737934,
+      "horizontalMeanInteriorAdjacentDelta": 0.006387927569448948,
+      "verticalMeanInteriorAdjacentDelta": 0.0005602611927315593,
+      "horizontalWrapToInteriorRatio": 1.7937480211257935,
+      "verticalWrapToInteriorRatio": 0.20962151885032654,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "dyed-court-weathered-red-trim",
+      "kind": "normal",
+      "sha256": "bd248a2465a5e036f2f0330293c3d3f6c7953c79de0c09d5c3875563f1abfc68",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0019658906385302544,
+      "verticalWrapAdjacentMeanDelta": 0.0007608283194713295,
+      "horizontalMeanInteriorAdjacentDelta": 0.002623612992465496,
+      "verticalMeanInteriorAdjacentDelta": 0.000757542613428086,
+      "horizontalWrapToInteriorRatio": 0.7493066191673279,
+      "verticalWrapToInteriorRatio": 1.0043373107910156,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.003392934799194336
+    },
+    {
+      "material": "dyed-court-weathered-red-trim",
+      "kind": "metallicRoughness",
+      "sha256": "5692051688c3f4f257e32dc12ef2c824139ac14783c0e4a4f3952ce9fdf526d1",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0003829656634479761,
+      "verticalWrapAdjacentMeanDelta": 0.0005361519288271666,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016384521732106805,
+      "verticalMeanInteriorAdjacentDelta": 0.0015710503794252872,
+      "horizontalWrapToInteriorRatio": 0.23373624682426453,
+      "verticalWrapToInteriorRatio": 0.34126973152160645,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6901960968971252,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "heritage-limestone-pale-repair",
+      "kind": "baseColor",
+      "sha256": "a7f9ff11e01823bd8cd78117e5a555904dd79d8ffdfd957541df8bb9379936cc",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0007965685799717903,
+      "verticalWrapAdjacentMeanDelta": 0.0005667891819030046,
+      "horizontalMeanInteriorAdjacentDelta": 0.005205289926379919,
+      "verticalMeanInteriorAdjacentDelta": 0.008822508156299591,
+      "horizontalWrapToInteriorRatio": 0.15303058922290802,
+      "verticalWrapToInteriorRatio": 0.06424354016780853,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "heritage-limestone-pale-repair",
+      "kind": "normal",
+      "sha256": "c7d821ce3399a37ccd9dd7eecbf7fc204dc304ac91ed134b3f722fa902b46e84",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.001021245145238936,
+      "verticalWrapAdjacentMeanDelta": 0.0010723070008680224,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015645843232050538,
+      "verticalMeanInteriorAdjacentDelta": 0.002113411668688059,
+      "horizontalWrapToInteriorRatio": 0.6527261734008789,
+      "verticalWrapToInteriorRatio": 0.5073819756507874,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "heritage-limestone-pale-repair",
+      "kind": "metallicRoughness",
+      "sha256": "b852fab49d3f362f32d5b076fb3c67cb4814b7ceebbee9faadabee893e1dc741",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0006127450615167618,
+      "verticalWrapAdjacentMeanDelta": 0.00036254082806408405,
+      "horizontalMeanInteriorAdjacentDelta": 0.0013690246269106865,
+      "verticalMeanInteriorAdjacentDelta": 0.001399441622197628,
+      "horizontalWrapToInteriorRatio": 0.4475778341293335,
+      "verticalWrapToInteriorRatio": 0.2590610682964325,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7176470756530762,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "dyed-court-worn-gold-linen",
+      "kind": "baseColor",
+      "sha256": "df3a9b620926eaade7a83fcd9af9cfd5cf376de8c35215e0bbfbf917fb520f52",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.03183721750974655,
+      "verticalWrapAdjacentMeanDelta": 0.0031913805287331343,
+      "horizontalMeanInteriorAdjacentDelta": 0.0290086530148983,
+      "verticalMeanInteriorAdjacentDelta": 0.0024671400897204876,
+      "horizontalWrapToInteriorRatio": 1.0975075960159302,
+      "verticalWrapToInteriorRatio": 1.293554663658142,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "dyed-court-worn-gold-linen",
+      "kind": "normal",
+      "sha256": "c40cb692de71ac512586857f8349cfc02dc9f580e2b529cb5cdc0f2aab2e36b4",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.002399918856099248,
+      "verticalWrapAdjacentMeanDelta": 0.0005412583122961223,
+      "horizontalMeanInteriorAdjacentDelta": 0.004524023272097111,
+      "verticalMeanInteriorAdjacentDelta": 0.0008006546413525939,
+      "horizontalWrapToInteriorRatio": 0.5304833054542542,
+      "verticalWrapToInteriorRatio": 0.6760197281837463,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0034542083740234375
+    },
+    {
+      "material": "dyed-court-worn-gold-linen",
+      "kind": "metallicRoughness",
+      "sha256": "d50aef17d2828517b7781efb8e04dd39e7a5892d8bd6ed3e4000d907bb8e609e",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005872140172868967,
+      "verticalWrapAdjacentMeanDelta": 0.0006229574792087078,
+      "horizontalMeanInteriorAdjacentDelta": 0.0013189837336540222,
+      "verticalMeanInteriorAdjacentDelta": 0.0013703062431886792,
+      "horizontalWrapToInteriorRatio": 0.4452018737792969,
+      "verticalWrapToInteriorRatio": 0.4546118676662445,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7176470756530762,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "old-dark-timber",
+      "kind": "baseColor",
+      "sha256": "fae66b3a5ed6f3ba0bf29b0ed3408ac6c7b7dfe50bbaca1b41531678ca3b35aa",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0029564949218183756,
+      "verticalWrapAdjacentMeanDelta": 8.68055722094141e-05,
+      "horizontalMeanInteriorAdjacentDelta": 0.008262107148766518,
+      "verticalMeanInteriorAdjacentDelta": 0.0008559408597648144,
+      "horizontalWrapToInteriorRatio": 0.35783788561820984,
+      "verticalWrapToInteriorRatio": 0.10141538828611374,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "old-dark-timber",
+      "kind": "normal",
+      "sha256": "1b1c20ee1fe2a140d9d84dad64c339bb78f94218ddd647f749bcbf597b5ecc38",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0014297408051788807,
+      "verticalWrapAdjacentMeanDelta": 0.00037786189932376146,
+      "horizontalMeanInteriorAdjacentDelta": 0.004684539046138525,
+      "verticalMeanInteriorAdjacentDelta": 0.0004257183463778347,
+      "horizontalWrapToInteriorRatio": 0.3052041530609131,
+      "verticalWrapToInteriorRatio": 0.8875865936279297,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "old-dark-timber",
+      "kind": "metallicRoughness",
+      "sha256": "735a332453ab8db17859a5684383f629d8c11233e4879dbf903cd94a0160b39d",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011386845726519823,
+      "verticalWrapAdjacentMeanDelta": 0.0004799836315214634,
+      "horizontalMeanInteriorAdjacentDelta": 0.00156988890375942,
+      "verticalMeanInteriorAdjacentDelta": 0.001650446793064475,
+      "horizontalWrapToInteriorRatio": 0.7253281474113464,
+      "verticalWrapToInteriorRatio": 0.2908204197883606,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6274510025978088,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "old-warm-cream-ceramic",
+      "kind": "baseColor",
+      "sha256": "80b7be10d5bcae4379896265336e79415ce673ccf0286c361b9e1ca032e5d3d3",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009599672630429268,
+      "verticalWrapAdjacentMeanDelta": 0.0012561273761093616,
+      "horizontalMeanInteriorAdjacentDelta": 0.0069546569138765335,
+      "verticalMeanInteriorAdjacentDelta": 0.007008442189544439,
+      "horizontalWrapToInteriorRatio": 0.13803230226039886,
+      "verticalWrapToInteriorRatio": 0.17923061549663544,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "old-warm-cream-ceramic",
+      "kind": "normal",
+      "sha256": "6cb0b56282e4ba0bb058d7beb4b5c4fc5a998376694def615d4344ff67a5428f",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.001276556751690805,
+      "verticalWrapAdjacentMeanDelta": 0.001016140216961503,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016195714706555009,
+      "verticalMeanInteriorAdjacentDelta": 0.0016037722816690803,
+      "horizontalWrapToInteriorRatio": 0.7882065176963806,
+      "verticalWrapToInteriorRatio": 0.6335937976837158,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0034542083740234375
+    },
+    {
+      "material": "old-warm-cream-ceramic",
+      "kind": "metallicRoughness",
+      "sha256": "3a0906980328ee265d71f61351bed3b0c91dfd120680d1b2421599d772a91e22",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005463643465191126,
+      "verticalWrapAdjacentMeanDelta": 0.0008374182507395744,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016813843976706266,
+      "verticalMeanInteriorAdjacentDelta": 0.0016747164772823453,
+      "horizontalWrapToInteriorRatio": 0.32494908571243286,
+      "verticalWrapToInteriorRatio": 0.50003582239151,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.5764706134796143,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.01568627543747425,
+        0.0235294122248888
+      ]
+    },
+    {
+      "material": "dyed-court-weathered-teal-trim",
+      "kind": "baseColor",
+      "sha256": "a6f547342d258e573306dfed0dd8eec8132d0194c5bdcf9000e01a2520ec27fa",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.011060050688683987,
+      "verticalWrapAdjacentMeanDelta": 0.00013276142999529839,
+      "horizontalMeanInteriorAdjacentDelta": 0.009466190822422504,
+      "verticalMeanInteriorAdjacentDelta": 0.0008118271944113076,
+      "horizontalWrapToInteriorRatio": 1.168373942375183,
+      "verticalWrapToInteriorRatio": 0.16353410482406616,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "dyed-court-weathered-teal-trim",
+      "kind": "normal",
+      "sha256": "39d6b68ba44caf05d9033cd4a19d455817c4caf2d15965f90dfb076d8dae7d95",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.004294324200600386,
+      "verticalWrapAdjacentMeanDelta": 0.0007557218777947128,
+      "horizontalMeanInteriorAdjacentDelta": 0.0025780373252928257,
+      "verticalMeanInteriorAdjacentDelta": 0.000709504063706845,
+      "horizontalWrapToInteriorRatio": 1.6657339334487915,
+      "verticalWrapToInteriorRatio": 1.065140962600708,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0034542083740234375
+    },
+    {
+      "material": "dyed-court-weathered-teal-trim",
+      "kind": "metallicRoughness",
+      "sha256": "44043de946890b323f1612810e2a1d1da54d2fd373a189d8a27b108fab0130ef",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005974264349788427,
+      "verticalWrapAdjacentMeanDelta": 0.00040339049883186817,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015169845428317785,
+      "verticalMeanInteriorAdjacentDelta": 0.0015008049085736275,
+      "horizontalWrapToInteriorRatio": 0.3938249945640564,
+      "verticalWrapToInteriorRatio": 0.26878276467323303,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6000000238418579,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "dyed-court-muted-crimson-linen",
+      "kind": "baseColor",
+      "sha256": "e2ad863ad150d9b3d09bde01360394e7372c5b312eddf3bc1de087c445d96fd7",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.002578635700047016,
+      "verticalWrapAdjacentMeanDelta": 0.0008833741885609925,
+      "horizontalMeanInteriorAdjacentDelta": 0.0019306078320369124,
+      "verticalMeanInteriorAdjacentDelta": 0.0017227551434189081,
+      "horizontalWrapToInteriorRatio": 1.3356599807739258,
+      "verticalWrapToInteriorRatio": 0.5127682685852051,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "dyed-court-muted-crimson-linen",
+      "kind": "normal",
+      "sha256": "9f26dc8e651ca1df089b577407224966221e83a6d45c1d84a1eee6e7d1d89001",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0029564991127699614,
+      "verticalWrapAdjacentMeanDelta": 0.0024918343406170607,
+      "horizontalMeanInteriorAdjacentDelta": 0.003039400326088071,
+      "verticalMeanInteriorAdjacentDelta": 0.0025947587564587593,
+      "horizontalWrapToInteriorRatio": 0.9727244973182678,
+      "verticalWrapToInteriorRatio": 0.9603337049484253,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0017976760864257812
+    },
+    {
+      "material": "dyed-court-muted-crimson-linen",
+      "kind": "metallicRoughness",
+      "sha256": "76037a29a262fca0cd768c5b96dd93fb85cce87bde51c141dcae3e26e833518b",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00042892154306173325,
+      "verticalWrapAdjacentMeanDelta": 0.0005055146757513285,
+      "horizontalMeanInteriorAdjacentDelta": 0.0012856433168053627,
+      "verticalMeanInteriorAdjacentDelta": 0.0012606729287654161,
+      "horizontalWrapToInteriorRatio": 0.33362406492233276,
+      "verticalWrapToInteriorRatio": 0.4009879529476166,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7098039388656616,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "dyed-court-muted-green-linen",
+      "kind": "baseColor",
+      "sha256": "c62d0b3355582b80b3c72afa6bb35f1b60b15be329807516fd95fb6a2d045777",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0032679736614227295,
+      "verticalWrapAdjacentMeanDelta": 0.001000816933810711,
+      "horizontalMeanInteriorAdjacentDelta": 0.002474689157679677,
+      "verticalMeanInteriorAdjacentDelta": 0.0022057623136788607,
+      "horizontalWrapToInteriorRatio": 1.3205592632293701,
+      "verticalWrapToInteriorRatio": 0.4537283778190613,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "dyed-court-muted-green-linen",
+      "kind": "normal",
+      "sha256": "c9ce2216bcd4c2d345913d4c526d3c2da742b2f2d505e523df632e915c28e7b9",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.003017773851752281,
+      "verticalWrapAdjacentMeanDelta": 0.0025786401238292456,
+      "horizontalMeanInteriorAdjacentDelta": 0.0030413225758820772,
+      "verticalMeanInteriorAdjacentDelta": 0.0025967410765588284,
+      "horizontalWrapToInteriorRatio": 0.9922570586204529,
+      "verticalWrapToInteriorRatio": 0.9930293560028076,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0019205808639526367
+    },
+    {
+      "material": "dyed-court-muted-green-linen",
+      "kind": "metallicRoughness",
+      "sha256": "fcf3b0f49a74b70379b0f8de11729cb6ab470217958a1911cfc55e7a1d160e0c",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005361519288271666,
+      "verticalWrapAdjacentMeanDelta": 0.0004901960492134094,
+      "horizontalMeanInteriorAdjacentDelta": 0.001222666702233255,
+      "verticalMeanInteriorAdjacentDelta": 0.0012510411906987429,
+      "horizontalWrapToInteriorRatio": 0.43851029872894287,
+      "verticalWrapToInteriorRatio": 0.3918304741382599,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7019608020782471,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "gilded-dining-muted-lantern-silk",
+      "kind": "baseColor",
+      "sha256": "3ed342ddad2fb051591e31ce1d3da571183b07e4bc1937d27421a20a3adea41c",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0036815765779465437,
+      "verticalWrapAdjacentMeanDelta": 0.001062091439962387,
+      "horizontalMeanInteriorAdjacentDelta": 0.0027097950223833323,
+      "verticalMeanInteriorAdjacentDelta": 0.0024524619802832603,
+      "horizontalWrapToInteriorRatio": 1.358618140220642,
+      "verticalWrapToInteriorRatio": 0.4330715239048004,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "gilded-dining-muted-lantern-silk",
+      "kind": "normal",
+      "sha256": "e6c531b197589995b550b75fd5e22477c59944b83b2b9ed802f6e431fc42782f",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.002859481843188405,
+      "verticalWrapAdjacentMeanDelta": 0.0025428966619074345,
+      "horizontalMeanInteriorAdjacentDelta": 0.0030393400229513645,
+      "verticalMeanInteriorAdjacentDelta": 0.0025946786627173424,
+      "horizontalWrapToInteriorRatio": 0.9408232569694519,
+      "verticalWrapToInteriorRatio": 0.9800429940223694,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.002288818359375
+    },
+    {
+      "material": "gilded-dining-muted-lantern-silk",
+      "kind": "metallicRoughness",
+      "sha256": "c6720354cbf4d852786c6122bcca556960a787cb5d166fd3d0e65cf462bed46a",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00045955879613757133,
+      "verticalWrapAdjacentMeanDelta": 0.0006127450615167618,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015037083066999912,
+      "verticalMeanInteriorAdjacentDelta": 0.00150967575609684,
+      "horizontalWrapToInteriorRatio": 0.30561697483062744,
+      "verticalWrapToInteriorRatio": 0.40587857365608215,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6980392336845398,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "wind-gap-stained-structural-stone",
+      "kind": "baseColor",
+      "sha256": "23235e087132f242e0e2b167e0d1ccb3eed895a1f93f2106ba61bf1ef3210146",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011233659461140633,
+      "verticalWrapAdjacentMeanDelta": 0.00035743461921811104,
+      "horizontalMeanInteriorAdjacentDelta": 0.0024332785978913307,
+      "verticalMeanInteriorAdjacentDelta": 0.003841871628537774,
+      "horizontalWrapToInteriorRatio": 0.46166762709617615,
+      "verticalWrapToInteriorRatio": 0.09303658455610275,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "wind-gap-stained-structural-stone",
+      "kind": "normal",
+      "sha256": "3425d2519dba2c02efcf908614c9dea40a4ac20603c6c62fcd5804a0a95ed431",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0010467739775776863,
+      "verticalWrapAdjacentMeanDelta": 0.0010927323019132018,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016060146735981107,
+      "verticalMeanInteriorAdjacentDelta": 0.002169079380109906,
+      "horizontalWrapToInteriorRatio": 0.6517835855484009,
+      "verticalWrapToInteriorRatio": 0.503777027130127,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "wind-gap-stained-structural-stone",
+      "kind": "metallicRoughness",
+      "sha256": "c045becef085e1ec82873aabb6209b8f83442fb12e435b3fb6357939c8990c10",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005310457199811935,
+      "verticalWrapAdjacentMeanDelta": 0.0005770015995949507,
+      "horizontalMeanInteriorAdjacentDelta": 0.0010791521053761244,
+      "verticalMeanInteriorAdjacentDelta": 0.001112532801926136,
+      "horizontalWrapToInteriorRatio": 0.49209535121917725,
+      "verticalWrapToInteriorRatio": 0.5186378359794617,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7254902124404907,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "wind-gap-muted-amber-grit",
+      "kind": "baseColor",
+      "sha256": "b7ba905482776ba7fd80dbadf4e0729138671cb16fb5be5ba141ba2e15cd3ada",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0012714461190626025,
+      "verticalWrapAdjacentMeanDelta": 0.0013786765048280358,
+      "horizontalMeanInteriorAdjacentDelta": 0.003396390238776803,
+      "verticalMeanInteriorAdjacentDelta": 0.005402089562267065,
+      "horizontalWrapToInteriorRatio": 0.37435218691825867,
+      "verticalWrapToInteriorRatio": 0.2552117109298706,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "wind-gap-muted-amber-grit",
+      "kind": "normal",
+      "sha256": "c7edcf8d4319ac1149ec4cd7465efad3ebdf0a8143e058f7b5da4c3cc538d55d",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0007404009811580181,
+      "verticalWrapAdjacentMeanDelta": 0.000684232683852315,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016025705263018608,
+      "verticalMeanInteriorAdjacentDelta": 0.0021347575820982456,
+      "horizontalWrapToInteriorRatio": 0.46200835704803467,
+      "verticalWrapToInteriorRatio": 0.3205200731754303,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "wind-gap-muted-amber-grit",
+      "kind": "metallicRoughness",
+      "sha256": "05c13ff947bf9e2f364ed375c9023e3ab417dfe51eca08f5572866e846416f8a",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0008323120418936014,
+      "verticalWrapAdjacentMeanDelta": 0.0005872140172868967,
+      "horizontalMeanInteriorAdjacentDelta": 0.0012791353510692716,
+      "verticalMeanInteriorAdjacentDelta": 0.0012549059465527534,
+      "horizontalWrapToInteriorRatio": 0.6506833434104919,
+      "verticalWrapToInteriorRatio": 0.4679346978664398,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7176470756530762,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "wind-gap-oxidized-red-steel",
+      "kind": "baseColor",
+      "sha256": "a9274a5d7742612730eb87e7b8154a3a70e2019064f87b94aba99f69ca55f845",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00014808005653321743,
+      "verticalWrapAdjacentMeanDelta": 0.00017871730960905552,
+      "horizontalMeanInteriorAdjacentDelta": 0.0008008337463252246,
+      "verticalMeanInteriorAdjacentDelta": 0.0007918227929621935,
+      "horizontalWrapToInteriorRatio": 0.18490736186504364,
+      "verticalWrapToInteriorRatio": 0.2257036715745926,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "wind-gap-oxidized-red-steel",
+      "kind": "normal",
+      "sha256": "848c6f027b9b3351ac258e6650bdb95c2f111df112deadc4f5d50b4d4849aa2a",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0012663441011682153,
+      "verticalWrapAdjacentMeanDelta": 0.0017156890826299787,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015512482495978475,
+      "verticalMeanInteriorAdjacentDelta": 0.0015240950742736459,
+      "horizontalWrapToInteriorRatio": 0.8163387775421143,
+      "verticalWrapToInteriorRatio": 1.1257100105285645,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0041283369064331055
+    },
+    {
+      "material": "wind-gap-oxidized-red-steel",
+      "kind": "metallicRoughness",
+      "sha256": "5548b6ec272c1e66d4b930e903e7f2e083c68540567c5edc5b614adf4325f150",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009599674376659095,
+      "verticalWrapAdjacentMeanDelta": 0.0007914624293334782,
+      "horizontalMeanInteriorAdjacentDelta": 0.0034418252762407064,
+      "verticalMeanInteriorAdjacentDelta": 0.003413931466639042,
+      "horizontalWrapToInteriorRatio": 0.2789123058319092,
+      "verticalWrapToInteriorRatio": 0.23183313012123108,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6274510025978088,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.2078431397676468,
+        0.5843137502670288
+      ]
+    },
+    {
+      "material": "wind-gap-oxidized-teal-steel",
+      "kind": "baseColor",
+      "sha256": "c4861dc417de3fad2304e9a1e96125fc25ade7759db342943e54ffbb921906e8",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00027573530678637326,
+      "verticalWrapAdjacentMeanDelta": 0.00042892154306173325,
+      "horizontalMeanInteriorAdjacentDelta": 0.0017373926239088178,
+      "verticalMeanInteriorAdjacentDelta": 0.0015512061072513461,
+      "horizontalWrapToInteriorRatio": 0.15870638191699982,
+      "verticalWrapToInteriorRatio": 0.2765084207057953,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "wind-gap-oxidized-teal-steel",
+      "kind": "normal",
+      "sha256": "ed5f43815484e34d76369fc4fa2c2e3f3f951f843b6b5a400f239b38860d830b",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.001547185587696731,
+      "verticalWrapAdjacentMeanDelta": 0.0015114409616217017,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015687294071540236,
+      "verticalMeanInteriorAdjacentDelta": 0.0015784413553774357,
+      "horizontalWrapToInteriorRatio": 0.9862667322158813,
+      "verticalWrapToInteriorRatio": 0.9575527906417847,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0041283369064331055
+    },
+    {
+      "material": "wind-gap-oxidized-teal-steel",
+      "kind": "metallicRoughness",
+      "sha256": "28a06e957c82496e356de6a4dffd2fd31af9acb1c42fe8f4c3c43a2299ede8e7",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0007761438027955592,
+      "verticalWrapAdjacentMeanDelta": 0.0006689134170301259,
+      "horizontalMeanInteriorAdjacentDelta": 0.0038092718459665775,
+      "verticalMeanInteriorAdjacentDelta": 0.0035036804620176554,
+      "horizontalWrapToInteriorRatio": 0.20375122129917145,
+      "verticalWrapToInteriorRatio": 0.19091735780239105,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.5960784554481506,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.2078431397676468,
+        0.5803921818733215
+      ]
+    },
+    {
+      "material": "worn-bronze-brass",
+      "kind": "baseColor",
+      "sha256": "c3a797dc8f1d0cbbee8364934438d0c5a546908929a758bb56d7504dc38f87d9",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0013122959062457085,
+      "verticalWrapAdjacentMeanDelta": 0.001148897223174572,
+      "horizontalMeanInteriorAdjacentDelta": 0.0028107177931815386,
+      "verticalMeanInteriorAdjacentDelta": 0.002874435856938362,
+      "horizontalWrapToInteriorRatio": 0.4668899476528168,
+      "verticalWrapToInteriorRatio": 0.39969485998153687,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "worn-bronze-brass",
+      "kind": "normal",
+      "sha256": "9a344fb53ee5d10445bfae02c6e28c66944792f71bf0337165ecdbc39a81dc4a",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0037581732030957937,
+      "verticalWrapAdjacentMeanDelta": 0.0034007385838776827,
+      "horizontalMeanInteriorAdjacentDelta": 0.00305960257537663,
+      "verticalMeanInteriorAdjacentDelta": 0.0030675320886075497,
+      "horizontalWrapToInteriorRatio": 1.2283207178115845,
+      "verticalWrapToInteriorRatio": 1.1086236238479614,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.00431215763092041
+    },
+    {
+      "material": "worn-bronze-brass",
+      "kind": "metallicRoughness",
+      "sha256": "d763d9ddb3a4e7005cb6f20eff25bef9958b4ad872b12133c39445c58d335dc2",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005667892401106656,
+      "verticalWrapAdjacentMeanDelta": 0.0005718953907489777,
+      "horizontalMeanInteriorAdjacentDelta": 0.0022058221511542797,
+      "verticalMeanInteriorAdjacentDelta": 0.0023408064153045416,
+      "horizontalWrapToInteriorRatio": 0.2569514811038971,
+      "verticalWrapToInteriorRatio": 0.24431554973125458,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.40392157435417175,
+        0.8705882430076599
+      ],
+      "decodedMetallicRange": [
+        0.4745098054409027,
+        0.8509804010391235
+      ]
+    },
+    {
+      "material": "oxidized-green-iron",
+      "kind": "baseColor",
+      "sha256": "9097df274ecb5627d499846967a4f118031ab23a6880e94c82f9ff35c8673834",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0004799836315214634,
+      "verticalWrapAdjacentMeanDelta": 0.0005463644047267735,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015217706095427275,
+      "verticalMeanInteriorAdjacentDelta": 0.0015662845689803362,
+      "horizontalWrapToInteriorRatio": 0.3154112994670868,
+      "verticalWrapToInteriorRatio": 0.3488283157348633,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "oxidized-green-iron",
+      "kind": "normal",
+      "sha256": "eab9781316b63044b800504f27dd16fb86d277b8b4eebdda8d74f3830f94884f",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00043403092422522604,
+      "verticalWrapAdjacentMeanDelta": 0.0005106242024339736,
+      "horizontalMeanInteriorAdjacentDelta": 0.00038785257493145764,
+      "verticalMeanInteriorAdjacentDelta": 0.0003986857773270458,
+      "horizontalWrapToInteriorRatio": 1.1190615892410278,
+      "verticalWrapToInteriorRatio": 1.2807685136795044,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.001736283302307129
+    },
+    {
+      "material": "oxidized-green-iron",
+      "kind": "metallicRoughness",
+      "sha256": "001c650f3c6e439637119e83f6292455adfc09b4c505561c8f645cdd47ea0573",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005821078084409237,
+      "verticalWrapAdjacentMeanDelta": 0.0006484885234385729,
+      "horizontalMeanInteriorAdjacentDelta": 0.001959102228283882,
+      "verticalMeanInteriorAdjacentDelta": 0.002078347373753786,
+      "horizontalWrapToInteriorRatio": 0.29712986946105957,
+      "verticalWrapToInteriorRatio": 0.3120212256908417,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.5490196347236633,
+        0.9764705896377563
+      ],
+      "decodedMetallicRange": [
+        0.32156863808631897,
+        0.5568627715110779
+      ]
+    },
+    {
+      "material": "dark-cast-iron",
+      "kind": "baseColor",
+      "sha256": "26ac5b9650087dc4e1704588b8d3c67949ec81577c5ff0f9db6b03481767bc0f",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0004187091253697872,
+      "verticalWrapAdjacentMeanDelta": 0.00031147876870818436,
+      "horizontalMeanInteriorAdjacentDelta": 0.0013503619702532887,
+      "verticalMeanInteriorAdjacentDelta": 0.0014261942123994231,
+      "horizontalWrapToInteriorRatio": 0.31007176637649536,
+      "verticalWrapToInteriorRatio": 0.2183985710144043,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "dark-cast-iron",
+      "kind": "normal",
+      "sha256": "ab3c9e2efaf97abfb8f03cb7a58b7a0b9227015dba6a7409c6432acedccb9f5c",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0003319054376333952,
+      "verticalWrapAdjacentMeanDelta": 0.0006587055395357311,
+      "horizontalMeanInteriorAdjacentDelta": 0.0003881329030264169,
+      "verticalMeanInteriorAdjacentDelta": 0.000400908465962857,
+      "horizontalWrapToInteriorRatio": 0.8551334738731384,
+      "verticalWrapToInteriorRatio": 1.643032193183899,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.001367807388305664
+    },
+    {
+      "material": "dark-cast-iron",
+      "kind": "metallicRoughness",
+      "sha256": "b15ccbf6889bc659769a8766f35ae32e02c7c9ee1357994f106ddcd327d349d3",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005821078084409237,
+      "verticalWrapAdjacentMeanDelta": 0.0006280636880546808,
+      "horizontalMeanInteriorAdjacentDelta": 0.002157503506168723,
+      "verticalMeanInteriorAdjacentDelta": 0.0021620490588247776,
+      "horizontalWrapToInteriorRatio": 0.2698062062263489,
+      "verticalWrapToInteriorRatio": 0.2904946506023407,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.48627451062202454,
+        0.95686274766922
+      ],
+      "decodedMetallicRange": [
+        0.4588235318660736,
+        0.7490196228027344
+      ]
+    },
+    {
+      "material": "drying-tower-weathered-pale-stone",
+      "kind": "baseColor",
+      "sha256": "d2c751d77eae58a226ffea5b44cb7e19e17a16fb1b9fa37257024e011e811823",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0004953023162670434,
+      "verticalWrapAdjacentMeanDelta": 0.00043402775190770626,
+      "horizontalMeanInteriorAdjacentDelta": 0.003912738058716059,
+      "verticalMeanInteriorAdjacentDelta": 0.006484624929726124,
+      "horizontalWrapToInteriorRatio": 0.1265871375799179,
+      "verticalWrapToInteriorRatio": 0.0669318214058876,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "drying-tower-weathered-pale-stone",
+      "kind": "normal",
+      "sha256": "b4e7bcb6b2918325ae4c817c3e2b229744bef04cc183d44af178bd9bc412ae8b",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009599702898412943,
+      "verticalWrapAdjacentMeanDelta": 0.0013327248161658645,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016180092934519053,
+      "verticalMeanInteriorAdjacentDelta": 0.00215211883187294,
+      "horizontalWrapToInteriorRatio": 0.5933033227920532,
+      "verticalWrapToInteriorRatio": 0.6192617416381836,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.00431215763092041
+    },
+    {
+      "material": "drying-tower-weathered-pale-stone",
+      "kind": "metallicRoughness",
+      "sha256": "6ef3d5f9f605226110c8809570404483e22b16892d9b0b393f430713a736a41f",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0006689133588224649,
+      "verticalWrapAdjacentMeanDelta": 0.00042892154306173325,
+      "horizontalMeanInteriorAdjacentDelta": 0.001213495503179729,
+      "verticalMeanInteriorAdjacentDelta": 0.0012499198783189058,
+      "horizontalWrapToInteriorRatio": 0.5512285232543945,
+      "verticalWrapToInteriorRatio": 0.3431592285633087,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7647058963775635,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "drying-tower-old-warm-brick",
+      "kind": "baseColor",
+      "sha256": "e3d82617f9dfa3b0ed719b3c4071fa850d6ad52756b63e7d1b1b56fb43244c0d",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00042381533421576023,
+      "verticalWrapAdjacentMeanDelta": 0.000730187923181802,
+      "horizontalMeanInteriorAdjacentDelta": 0.0022785908076912165,
+      "verticalMeanInteriorAdjacentDelta": 0.0035987161099910736,
+      "horizontalWrapToInteriorRatio": 0.18599887192249298,
+      "verticalWrapToInteriorRatio": 0.20290234684944153,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "drying-tower-old-warm-brick",
+      "kind": "normal",
+      "sha256": "0b26be40c5dda6b1c058db1c08c88464c3bec89b83f19954922ce517221632e3",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009650760912336409,
+      "verticalWrapAdjacentMeanDelta": 0.0012050674995407462,
+      "horizontalMeanInteriorAdjacentDelta": 0.0021422267891466618,
+      "verticalMeanInteriorAdjacentDelta": 0.003445191541686654,
+      "horizontalWrapToInteriorRatio": 0.45050135254859924,
+      "verticalWrapToInteriorRatio": 0.34978243708610535,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0041283369064331055
+    },
+    {
+      "material": "drying-tower-old-warm-brick",
+      "kind": "metallicRoughness",
+      "sha256": "fc4bf02923485a8e17cc86096611aeef2ef03e7453cac4ecde6d5b5c28131239",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00036254082806408405,
+      "verticalWrapAdjacentMeanDelta": 0.00039317808113992214,
+      "horizontalMeanInteriorAdjacentDelta": 0.0011977964313700795,
+      "verticalMeanInteriorAdjacentDelta": 0.0011595500400289893,
+      "horizontalWrapToInteriorRatio": 0.3026731610298157,
+      "verticalWrapToInteriorRatio": 0.3390781581401825,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.686274528503418,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "drying-tower-moss-green-iron",
+      "kind": "baseColor",
+      "sha256": "e10df413bce7472e58fa9504e9ef2d09260d0319331fbd7fbdd2c0a446188a7e",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.001082516391761601,
+      "verticalWrapAdjacentMeanDelta": 0.00033700981293804944,
+      "horizontalMeanInteriorAdjacentDelta": 0.0014869680162519217,
+      "verticalMeanInteriorAdjacentDelta": 0.0013138775248080492,
+      "horizontalWrapToInteriorRatio": 0.7280024886131287,
+      "verticalWrapToInteriorRatio": 0.2565001845359802,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "drying-tower-moss-green-iron",
+      "kind": "normal",
+      "sha256": "1f7b4ba6f7fe50e0493864577ffd698da77610082505db8b4bf907cfa2f51a77",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0014297418529167771,
+      "verticalWrapAdjacentMeanDelta": 0.0013684667646884918,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015168462414294481,
+      "verticalMeanInteriorAdjacentDelta": 0.0015542516484856606,
+      "horizontalWrapToInteriorRatio": 0.9425753355026245,
+      "verticalWrapToInteriorRatio": 0.880466639995575,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0041283369064331055
+    },
+    {
+      "material": "drying-tower-moss-green-iron",
+      "kind": "metallicRoughness",
+      "sha256": "4ac3e53f2466ac3595f129248fafe42ce15a89ba8e2a9be4615ee8d111e96c5c",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0021701387595385313,
+      "verticalWrapAdjacentMeanDelta": 0.0005310457781888545,
+      "horizontalMeanInteriorAdjacentDelta": 0.0035941104870289564,
+      "verticalMeanInteriorAdjacentDelta": 0.0032869167625904083,
+      "horizontalWrapToInteriorRatio": 0.6038041114807129,
+      "verticalWrapToInteriorRatio": 0.16156350076198578,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.5882353186607361,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.2078431397676468,
+        0.5803921818733215
+      ]
+    },
+    {
+      "material": "drying-tower-warm-dry-planks",
+      "kind": "baseColor",
+      "sha256": "486e3411bc838e3a12267b0a74488a56edef4f7bbe858f6646f162fb7e3f91f8",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.01681474596261978,
+      "verticalWrapAdjacentMeanDelta": 0.00018382356211077422,
+      "horizontalMeanInteriorAdjacentDelta": 0.009181945584714413,
+      "verticalMeanInteriorAdjacentDelta": 0.000850714510306716,
+      "horizontalWrapToInteriorRatio": 1.8312835693359375,
+      "verticalWrapToInteriorRatio": 0.2160813808441162,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "drying-tower-warm-dry-planks",
+      "kind": "normal",
+      "sha256": "a5bf20e33baaa122bf3256314c394bc7ea54390003370c0809625c2cfe843a0e",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0028645836282521486,
+      "verticalWrapAdjacentMeanDelta": 0.0006740228272974491,
+      "horizontalMeanInteriorAdjacentDelta": 0.002595258178189397,
+      "verticalMeanInteriorAdjacentDelta": 0.0007468295516446233,
+      "horizontalWrapToInteriorRatio": 1.103775978088379,
+      "verticalWrapToInteriorRatio": 0.90251225233078,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.003744065761566162
+    },
+    {
+      "material": "drying-tower-warm-dry-planks",
+      "kind": "metallicRoughness",
+      "sha256": "864e788984e7254ac541897a828ac2762305b7c17839bcd7e5e7272742b94f33",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00039317808113992214,
+      "verticalWrapAdjacentMeanDelta": 0.0004442401695996523,
+      "horizontalMeanInteriorAdjacentDelta": 0.0012685625115409493,
+      "verticalMeanInteriorAdjacentDelta": 0.001347178127616644,
+      "horizontalWrapToInteriorRatio": 0.3099398612976074,
+      "verticalWrapToInteriorRatio": 0.32975608110427856,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6901960968971252,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "drying-tower-oxidized-red-tin",
+      "kind": "baseColor",
+      "sha256": "18962f3f4c6a720b0ad969ec544109426656c8cf5a5bd50240b4b945abf5dba7",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00033190357498824596,
+      "verticalWrapAdjacentMeanDelta": 0.0002757352776825428,
+      "horizontalMeanInteriorAdjacentDelta": 0.0007760035223327577,
+      "verticalMeanInteriorAdjacentDelta": 0.0007760236621834338,
+      "horizontalWrapToInteriorRatio": 0.42770886421203613,
+      "verticalWrapToInteriorRatio": 0.3553181290626526,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "drying-tower-oxidized-red-tin",
+      "kind": "normal",
+      "sha256": "303ec11cf31bbe9abe2d3d887716fc483083d6e04900d2edbb83ae8b3337f85a",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0017718573799356818,
+      "verticalWrapAdjacentMeanDelta": 0.001965893432497978,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015312437899410725,
+      "verticalMeanInteriorAdjacentDelta": 0.0015680883079767227,
+      "horizontalWrapToInteriorRatio": 1.157136082649231,
+      "verticalWrapToInteriorRatio": 1.2536879777908325,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0041283369064331055
+    },
+    {
+      "material": "drying-tower-oxidized-red-tin",
+      "kind": "metallicRoughness",
+      "sha256": "fa58c19a1126614cedbab376d55c67f312ffc9c9ea1fa5f8a6eb1a2a88bafa4e",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00141952617559582,
+      "verticalWrapAdjacentMeanDelta": 0.0009395424276590347,
+      "horizontalMeanInteriorAdjacentDelta": 0.0039334227330982685,
+      "verticalMeanInteriorAdjacentDelta": 0.0038425526581704617,
+      "horizontalWrapToInteriorRatio": 0.36088827252388,
+      "verticalWrapToInteriorRatio": 0.2445099651813507,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.5568627715110779,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.20392157137393951,
+        0.572549045085907
+      ]
+    },
+    {
+      "material": "drying-tower-cream-sailcloth",
+      "kind": "baseColor",
+      "sha256": "bb73759bfa10ce5204821076c39171d68e5fc954319f0be9bc1d16d0890d709d",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.005647466983646154,
+      "verticalWrapAdjacentMeanDelta": 0.0018484477186575532,
+      "horizontalMeanInteriorAdjacentDelta": 0.00436414685100317,
+      "verticalMeanInteriorAdjacentDelta": 0.003850962733849883,
+      "horizontalWrapToInteriorRatio": 1.2940597534179688,
+      "verticalWrapToInteriorRatio": 0.4799962639808655,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "drying-tower-cream-sailcloth",
+      "kind": "normal",
+      "sha256": "2f55c5168cce8664f95b432e28a0e49b84c58ec3ad3c25edd8b628c9571128fa",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.003079048590734601,
+      "verticalWrapAdjacentMeanDelta": 0.002568428171798587,
+      "horizontalMeanInteriorAdjacentDelta": 0.0030291874427348375,
+      "verticalMeanInteriorAdjacentDelta": 0.0025912944693118334,
+      "horizontalWrapToInteriorRatio": 1.0164601802825928,
+      "verticalWrapToInteriorRatio": 0.9911757111549377,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0017976760864257812
+    },
+    {
+      "material": "drying-tower-cream-sailcloth",
+      "kind": "metallicRoughness",
+      "sha256": "750309df34b64618f5f37bf11984b89d58519c6f31016dae7cdc89ead200d946",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00029105390422046185,
+      "verticalWrapAdjacentMeanDelta": 0.0004544525872915983,
+      "horizontalMeanInteriorAdjacentDelta": 0.0012240284122526646,
+      "verticalMeanInteriorAdjacentDelta": 0.001202081679366529,
+      "horizontalWrapToInteriorRatio": 0.23778361082077026,
+      "verticalWrapToInteriorRatio": 0.378054678440094,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7098039388656616,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "footing-old-cream-tiled-dado",
+      "kind": "baseColor",
+      "sha256": "8354a08f7d50b84142a07b11f686436da50b5022a60c26751f88b2f666e46308",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00101613556034863,
+      "verticalWrapAdjacentMeanDelta": 0.001766748377121985,
+      "horizontalMeanInteriorAdjacentDelta": 0.006566605065017939,
+      "verticalMeanInteriorAdjacentDelta": 0.0067767612636089325,
+      "horizontalWrapToInteriorRatio": 0.15474291145801544,
+      "verticalWrapToInteriorRatio": 0.26070690155029297,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "footing-old-cream-tiled-dado",
+      "kind": "normal",
+      "sha256": "d3969f45ed28d925cfd8abf290dd9beabef394e9d9e890816d1ce4b16c0fe1c0",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011489010648801923,
+      "verticalWrapAdjacentMeanDelta": 0.0011795362224802375,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015665668761357665,
+      "verticalMeanInteriorAdjacentDelta": 0.0016269605839625,
+      "horizontalWrapToInteriorRatio": 0.73338782787323,
+      "verticalWrapToInteriorRatio": 0.7249937057495117,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0034542083740234375
+    },
+    {
+      "material": "footing-old-cream-tiled-dado",
+      "kind": "metallicRoughness",
+      "sha256": "2495964a6fc55b683530a558de800faa9005c0a4f42e4c5a48594294f8b7fbd6",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0008374182507395744,
+      "verticalWrapAdjacentMeanDelta": 0.0011284721549600363,
+      "horizontalMeanInteriorAdjacentDelta": 0.001583325327374041,
+      "verticalMeanInteriorAdjacentDelta": 0.001714464626275003,
+      "horizontalWrapToInteriorRatio": 0.5288984179496765,
+      "verticalWrapToInteriorRatio": 0.6582067012786865,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6392157077789307,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.01568627543747425,
+        0.0235294122248888
+      ]
+    },
+    {
+      "material": "footing-dark-damp-foundation",
+      "kind": "baseColor",
+      "sha256": "4014c1861c42b86e18e73eb4dad0042f2a5daeeee92cad69116ef3bb2e5c074f",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0010978349018841982,
+      "verticalWrapAdjacentMeanDelta": 0.0002808414865285158,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016508273547515273,
+      "verticalMeanInteriorAdjacentDelta": 0.00229356880299747,
+      "horizontalWrapToInteriorRatio": 0.6650210022926331,
+      "verticalWrapToInteriorRatio": 0.12244737893342972,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "footing-dark-damp-foundation",
+      "kind": "normal",
+      "sha256": "ee1b2152787ca65eb299f6907aabc1aab210e1af84008d81a83a302853dc6737",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0006229583523236215,
+      "verticalWrapAdjacentMeanDelta": 0.0011642194585874677,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016664281720295548,
+      "verticalMeanInteriorAdjacentDelta": 0.002163112163543701,
+      "horizontalWrapToInteriorRatio": 0.3738285005092621,
+      "verticalWrapToInteriorRatio": 0.5382150411605835,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "footing-dark-damp-foundation",
+      "kind": "metallicRoughness",
+      "sha256": "83648ad3ee9ad6e09a836a28696e92f006b85909a9e947b23956046fa555a3c2",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005463643465191126,
+      "verticalWrapAdjacentMeanDelta": 0.0004953022580593824,
+      "horizontalMeanInteriorAdjacentDelta": 0.0010257471585646272,
+      "verticalMeanInteriorAdjacentDelta": 0.0010100482031702995,
+      "horizontalWrapToInteriorRatio": 0.5326501131057739,
+      "verticalWrapToInteriorRatio": 0.4903748631477356,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7058823704719543,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "footing-aged-pale-mineral",
+      "kind": "baseColor",
+      "sha256": "20322859933d70d7b7cb1f6f715ca0a398c64baab753eb964724048b6c61d87a",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0016033496940508485,
+      "verticalWrapAdjacentMeanDelta": 0.0007914623711258173,
+      "horizontalMeanInteriorAdjacentDelta": 0.00365228159353137,
+      "verticalMeanInteriorAdjacentDelta": 0.005985619034618139,
+      "horizontalWrapToInteriorRatio": 0.4389994740486145,
+      "verticalWrapToInteriorRatio": 0.1322273164987564,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "footing-aged-pale-mineral",
+      "kind": "normal",
+      "sha256": "103711f4a52bb076b97333089310cc57ed856f58ad484bda6ff2d9ae62d41b88",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009140121401287615,
+      "verticalWrapAdjacentMeanDelta": 0.0011846435954794288,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016095390310510993,
+      "verticalMeanInteriorAdjacentDelta": 0.002150616841390729,
+      "horizontalWrapToInteriorRatio": 0.5678719878196716,
+      "verticalWrapToInteriorRatio": 0.5508390069007874,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "footing-aged-pale-mineral",
+      "kind": "metallicRoughness",
+      "sha256": "6c3e35ebb87dec6565294e66626a5fb0a3e2be313de8991a7d42d11c8e282ca0",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005310457199811935,
+      "verticalWrapAdjacentMeanDelta": 0.0006025326438248158,
+      "horizontalMeanInteriorAdjacentDelta": 0.0010975745972245932,
+      "verticalMeanInteriorAdjacentDelta": 0.001113313832320273,
+      "horizontalWrapToInteriorRatio": 0.4838356375694275,
+      "verticalWrapToInteriorRatio": 0.5412064790725708,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7254902124404907,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "footing-aged-timber-joinery",
+      "kind": "baseColor",
+      "sha256": "04fd958b93e00cd6ff75218c374efd589f3d78628d6d7c33712c779d87a840ae",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.001358251553028822,
+      "verticalWrapAdjacentMeanDelta": 9.701796807348728e-05,
+      "horizontalMeanInteriorAdjacentDelta": 0.00736928079277277,
+      "verticalMeanInteriorAdjacentDelta": 0.0006448040367104113,
+      "horizontalWrapToInteriorRatio": 0.1843126267194748,
+      "verticalWrapToInteriorRatio": 0.15046116709709167,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "footing-aged-timber-joinery",
+      "kind": "normal",
+      "sha256": "7a85f24261fc2d13ac6b2bcd936129e79ae60ee86362dfb5c8d840cb5db8c153",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009906082414090633,
+      "verticalWrapAdjacentMeanDelta": 0.0007506157271564007,
+      "horizontalMeanInteriorAdjacentDelta": 0.002620348474010825,
+      "verticalMeanInteriorAdjacentDelta": 0.000725263322237879,
+      "horizontalWrapToInteriorRatio": 0.378044456243515,
+      "verticalWrapToInteriorRatio": 1.0349560976028442,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.003392934799194336
+    },
+    {
+      "material": "footing-aged-timber-joinery",
+      "kind": "metallicRoughness",
+      "sha256": "fbc0a0952d292b684e3f22c2759a325929d4f27b2d5e9cf2e97acefbfd37adf2",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005770015995949507,
+      "verticalWrapAdjacentMeanDelta": 0.0005157270934432745,
+      "horizontalMeanInteriorAdjacentDelta": 0.001474012271501124,
+      "verticalMeanInteriorAdjacentDelta": 0.0014230303931981325,
+      "horizontalWrapToInteriorRatio": 0.3914496600627899,
+      "verticalWrapToInteriorRatio": 0.3624146580696106,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6431372761726379,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "footing-weathered-jade-shutters",
+      "kind": "baseColor",
+      "sha256": "d1c8570745c4bb5a9482bbac58b4f6bf95f69f9ab38de4484914f25fac2a35f0",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0004493464657571167,
+      "verticalWrapAdjacentMeanDelta": 0.000352328410372138,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015015058452263474,
+      "verticalMeanInteriorAdjacentDelta": 0.0013795376289635897,
+      "horizontalWrapToInteriorRatio": 0.2992638945579529,
+      "verticalWrapToInteriorRatio": 0.2553960084915161,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "footing-weathered-jade-shutters",
+      "kind": "normal",
+      "sha256": "cd22e7486c026c7dd2084d153c75a8ca7fff9a0c0668f41c8dfbed1696bb4b18",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0016237786039710045,
+      "verticalWrapAdjacentMeanDelta": 0.0018535573035478592,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015598185127601027,
+      "verticalMeanInteriorAdjacentDelta": 0.0015723337419331074,
+      "horizontalWrapToInteriorRatio": 1.0410047769546509,
+      "verticalWrapToInteriorRatio": 1.178857445716858,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004067063331604004
+    },
+    {
+      "material": "footing-weathered-jade-shutters",
+      "kind": "metallicRoughness",
+      "sha256": "278b5ae33974479aaf8fe43c7738f9ab7a1b79953b58b750c00778f4127c4efd",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005923202261328697,
+      "verticalWrapAdjacentMeanDelta": 0.000699550611898303,
+      "horizontalMeanInteriorAdjacentDelta": 0.0032020132057368755,
+      "verticalMeanInteriorAdjacentDelta": 0.002994861453771591,
+      "horizontalWrapToInteriorRatio": 0.18498368561267853,
+      "verticalWrapToInteriorRatio": 0.23358362913131714,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.615686297416687,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.1882352977991104,
+        0.545098066329956
+      ]
+    },
+    {
+      "material": "footing-aged-bronze-brackets",
+      "kind": "baseColor",
+      "sha256": "f4ee089c6efe1825e5de139bb7688636249a699226ab25fcb3be84a7f95c53f6",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00042381533421576023,
+      "verticalWrapAdjacentMeanDelta": 0.0003114787396043539,
+      "horizontalMeanInteriorAdjacentDelta": 0.0009716415661387146,
+      "verticalMeanInteriorAdjacentDelta": 0.0009002747246995568,
+      "horizontalWrapToInteriorRatio": 0.4361848533153534,
+      "verticalWrapToInteriorRatio": 0.3459818661212921,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "footing-aged-bronze-brackets",
+      "kind": "normal",
+      "sha256": "f5b44158c3eaccf773b1945d8b78660eb9c495c8cd63d808cfc517ef16de8abb",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0017105843871831894,
+      "verticalWrapAdjacentMeanDelta": 0.0018484513275325298,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015290010487660766,
+      "verticalMeanInteriorAdjacentDelta": 0.0015551727265119553,
+      "horizontalWrapToInteriorRatio": 1.1187595129013062,
+      "verticalWrapToInteriorRatio": 1.1885826587677002,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004238128662109375
+    },
+    {
+      "material": "footing-aged-bronze-brackets",
+      "kind": "metallicRoughness",
+      "sha256": "dbb4f88da9444ea04a344943dbf8041f61f1b7991a0e74860751abe3dfa63329",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0015625000232830644,
+      "verticalWrapAdjacentMeanDelta": 0.0007914623711258173,
+      "horizontalMeanInteriorAdjacentDelta": 0.0036488769110292196,
+      "verticalMeanInteriorAdjacentDelta": 0.003656546352431178,
+      "horizontalWrapToInteriorRatio": 0.4282139539718628,
+      "verticalWrapToInteriorRatio": 0.2164507955312729,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.5411764979362488,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.20000000298023224,
+        0.5647059082984924
+      ]
+    },
+    {
+      "material": "footing-oxide-maroon-shutters",
+      "kind": "baseColor",
+      "sha256": "ef0313992dd009481c78fd4d3444e6d365e4a03724ea1b7c03dd1b3fde3c1c5a",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0003165849484503269,
+      "verticalWrapAdjacentMeanDelta": 0.00022977939806878567,
+      "horizontalMeanInteriorAdjacentDelta": 0.0007388584199361503,
+      "verticalMeanInteriorAdjacentDelta": 0.0007062788354232907,
+      "horizontalWrapToInteriorRatio": 0.42847850918769836,
+      "verticalWrapToInteriorRatio": 0.32533806562423706,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "footing-oxide-maroon-shutters",
+      "kind": "normal",
+      "sha256": "a9e7ce39f8f641db55378af51d4176734eacd7c0542a8b54a56a4e498f27ddf8",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0019403634360060096,
+      "verticalWrapAdjacentMeanDelta": 0.0016850525280460715,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015522093744948506,
+      "verticalMeanInteriorAdjacentDelta": 0.001563142635859549,
+      "horizontalWrapToInteriorRatio": 1.250065565109253,
+      "verticalWrapToInteriorRatio": 1.0779902935028076,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0041283369064331055
+    },
+    {
+      "material": "footing-oxide-maroon-shutters",
+      "kind": "metallicRoughness",
+      "sha256": "21b5687b5226b89a251ab54a04c1d2133beb6abefff37352b1a9733980004c30",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011948528699576855,
+      "verticalWrapAdjacentMeanDelta": 0.0005667891819030046,
+      "horizontalMeanInteriorAdjacentDelta": 0.003545911982655525,
+      "verticalMeanInteriorAdjacentDelta": 0.0032749620731920004,
+      "horizontalWrapToInteriorRatio": 0.33696630597114563,
+      "verticalWrapToInteriorRatio": 0.17306740581989288,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6549019813537598,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.18039216101169586,
+        0.5411764979362488
+      ]
+    },
+    {
+      "material": "eaves-deep-warm-oxide-slab",
+      "kind": "baseColor",
+      "sha256": "4da69ddfe8a1680e9d06c751e9ca74ac0cdde9b438617f928840989063dda156",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0015573939308524132,
+      "verticalWrapAdjacentMeanDelta": 0.0009701799717731774,
+      "horizontalMeanInteriorAdjacentDelta": 0.0025417511351406574,
+      "verticalMeanInteriorAdjacentDelta": 0.004058695863932371,
+      "horizontalWrapToInteriorRatio": 0.612724781036377,
+      "verticalWrapToInteriorRatio": 0.23903736472129822,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "eaves-deep-warm-oxide-slab",
+      "kind": "normal",
+      "sha256": "2638e8aa32d7216fcb4cabe97a61f6c98fb1e09a5f2d7b61f8853a05ae4d8cb3",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0010620931861922145,
+      "verticalWrapAdjacentMeanDelta": 0.0012254922185093164,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016100396169349551,
+      "verticalMeanInteriorAdjacentDelta": 0.002143207937479019,
+      "horizontalWrapToInteriorRatio": 0.6596689820289612,
+      "verticalWrapToInteriorRatio": 0.5718027353286743,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004250884056091309
+    },
+    {
+      "material": "eaves-deep-warm-oxide-slab",
+      "kind": "metallicRoughness",
+      "sha256": "0711931d8bebafd4c2c28851cc4ed0a4987ad7fd6b2f56e196dfce6cacd8bcf5",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011642156168818474,
+      "verticalWrapAdjacentMeanDelta": 0.000699550611898303,
+      "horizontalMeanInteriorAdjacentDelta": 0.0014426741981878877,
+      "verticalMeanInteriorAdjacentDelta": 0.0014810208231210709,
+      "horizontalWrapToInteriorRatio": 0.8069844245910645,
+      "verticalWrapToInteriorRatio": 0.4723435342311859,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7333333492279053,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "eaves-old-ivory-mineral-reveal",
+      "kind": "baseColor",
+      "sha256": "a00d75f3fe981d24de526eab5a68eaa3f82bb466eae13e24415733011adf6460",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009242238593287766,
+      "verticalWrapAdjacentMeanDelta": 0.0004544525872915983,
+      "horizontalMeanInteriorAdjacentDelta": 0.0019415008137002587,
+      "verticalMeanInteriorAdjacentDelta": 0.0015657237963750958,
+      "horizontalWrapToInteriorRatio": 0.4760357737541199,
+      "verticalWrapToInteriorRatio": 0.2902508080005646,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "eaves-old-ivory-mineral-reveal",
+      "kind": "normal",
+      "sha256": "2fa4deb31760d7a55d79e227b9181718cf3a06c2cc4d14767eb21db98bf40edc",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0012101748725399375,
+      "verticalWrapAdjacentMeanDelta": 0.0010876260930672288,
+      "horizontalMeanInteriorAdjacentDelta": 0.0009618313633836806,
+      "verticalMeanInteriorAdjacentDelta": 0.0009614709415473044,
+      "horizontalWrapToInteriorRatio": 1.258198618888855,
+      "verticalWrapToInteriorRatio": 1.1312105655670166,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0017976760864257812
+    },
+    {
+      "material": "eaves-old-ivory-mineral-reveal",
+      "kind": "metallicRoughness",
+      "sha256": "f8da3cef86ecec0dc27b58778b7211231bad5ee9f63feb649e4c8032338f1724",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.00045955879613757133,
+      "verticalWrapAdjacentMeanDelta": 0.0004136029165238142,
+      "horizontalMeanInteriorAdjacentDelta": 0.0012968570226803422,
+      "verticalMeanInteriorAdjacentDelta": 0.0013110541040077806,
+      "horizontalWrapToInteriorRatio": 0.35436350107192993,
+      "verticalWrapToInteriorRatio": 0.3154735565185547,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.7254902124404907,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "material": "eaves-warm-bronze-edged-rail",
+      "kind": "baseColor",
+      "sha256": "958598fb45908e74ee9a4b272084b8a534a007dc51f37c1ec0324249698b1e5d",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005974264349788427,
+      "verticalWrapAdjacentMeanDelta": 0.00028594769537448883,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015007246984168887,
+      "verticalMeanInteriorAdjacentDelta": 0.0012983788037672639,
+      "horizontalWrapToInteriorRatio": 0.39809197187423706,
+      "verticalWrapToInteriorRatio": 0.22023440897464752,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "eaves-warm-bronze-edged-rail",
+      "kind": "normal",
+      "sha256": "4d581bec1839c2a518bcf3347f82af59a259dd38637e47a553c3fc3534fc59ce",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.001828025677241385,
+      "verticalWrapAdjacentMeanDelta": 0.0016952654113993049,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015739958034828305,
+      "verticalMeanInteriorAdjacentDelta": 0.0015757579822093248,
+      "horizontalWrapToInteriorRatio": 1.1613917350769043,
+      "verticalWrapToInteriorRatio": 1.0758411884307861,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0041283369064331055
+    },
+    {
+      "material": "eaves-warm-bronze-edged-rail",
+      "kind": "metallicRoughness",
+      "sha256": "c624eed7a9f9d5d1aee52382f749952383ec225450f981470729cabe4b750bc1",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009140113834291697,
+      "verticalWrapAdjacentMeanDelta": 0.0007914623711258173,
+      "horizontalMeanInteriorAdjacentDelta": 0.003904087468981743,
+      "verticalMeanInteriorAdjacentDelta": 0.003471842035651207,
+      "horizontalWrapToInteriorRatio": 0.23411652445793152,
+      "verticalWrapToInteriorRatio": 0.22796612977981567,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.47058823704719543,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.20392157137393951,
+        0.5529412031173706
+      ]
+    },
+    {
+      "material": "eaves-painted-teal-steel-rail",
+      "kind": "baseColor",
+      "sha256": "28e71edef86f27f56be28ec4718ea90f2ef1d4264b7094158a3f5237b7efdbd2",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0006382761057466269,
+      "verticalWrapAdjacentMeanDelta": 0.000347222201526165,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016480240738019347,
+      "verticalMeanInteriorAdjacentDelta": 0.0014909730525687337,
+      "horizontalWrapToInteriorRatio": 0.3872978091239929,
+      "verticalWrapToInteriorRatio": 0.23288294672966003,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "eaves-painted-teal-steel-rail",
+      "kind": "normal",
+      "sha256": "295cf9e069133d9aa7fbe174d9672644a10ccfffb09c91eda35dff713d385f73",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.001981212757527828,
+      "verticalWrapAdjacentMeanDelta": 0.0016595209017395973,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015514084370806813,
+      "verticalMeanInteriorAdjacentDelta": 0.001544700120575726,
+      "horizontalWrapToInteriorRatio": 1.2770413160324097,
+      "verticalWrapToInteriorRatio": 1.0743321180343628,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004238128662109375
+    },
+    {
+      "material": "eaves-painted-teal-steel-rail",
+      "kind": "metallicRoughness",
+      "sha256": "57074e08ee607a1cfc959f37933841d4ad901098cca8a51a3bcc4aebbc8367bc",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0012254901230335236,
+      "verticalWrapAdjacentMeanDelta": 0.0007863561622798443,
+      "horizontalMeanInteriorAdjacentDelta": 0.0038070292212069035,
+      "verticalMeanInteriorAdjacentDelta": 0.003497252706438303,
+      "horizontalWrapToInteriorRatio": 0.32190194725990295,
+      "verticalWrapToInteriorRatio": 0.22484968602657318,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.5686274766921997,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.2235294133424759,
+        0.6196078658103943
+      ]
+    },
+    {
+      "material": "eaves-weathered-slate-roof",
+      "kind": "baseColor",
+      "sha256": "5ccf5469c8a78d86bfcce7d6f07cd937400b87fc5096fa78aa4cc83b9c738874",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0005004085251130164,
+      "verticalWrapAdjacentMeanDelta": 0.0003114787396043539,
+      "horizontalMeanInteriorAdjacentDelta": 0.0013102734228596091,
+      "verticalMeanInteriorAdjacentDelta": 0.001236804062500596,
+      "horizontalWrapToInteriorRatio": 0.3819115161895752,
+      "verticalWrapToInteriorRatio": 0.25184163451194763,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "eaves-weathered-slate-roof",
+      "kind": "normal",
+      "sha256": "b97f123e7625ce63173e17168d7e858700e72d8b7d658b4a95cf7373b6ab9752",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0015165481017902493,
+      "verticalWrapAdjacentMeanDelta": 0.0016442034393548965,
+      "horizontalMeanInteriorAdjacentDelta": 0.001510858885012567,
+      "verticalMeanInteriorAdjacentDelta": 0.001542357262223959,
+      "horizontalWrapToInteriorRatio": 1.00376558303833,
+      "verticalWrapToInteriorRatio": 1.0660327672958374,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0041283369064331055
+    },
+    {
+      "material": "eaves-weathered-slate-roof",
+      "kind": "metallicRoughness",
+      "sha256": "56c7e996cc288a1801be8dc5a98d8e6931b375e2b11da4bee65f9fbb06de92b3",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011488971067592502,
+      "verticalWrapAdjacentMeanDelta": 0.0006127450615167618,
+      "horizontalMeanInteriorAdjacentDelta": 0.0033634298015385866,
+      "verticalMeanInteriorAdjacentDelta": 0.0032628073822706938,
+      "horizontalWrapToInteriorRatio": 0.3415849804878235,
+      "verticalWrapToInteriorRatio": 0.18779689073562622,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6078431606292725,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.20392157137393951,
+        0.5333333611488342
+      ]
+    },
+    {
+      "material": "eaves-old-sage-ceramic-parapet",
+      "kind": "baseColor",
+      "sha256": "ffa8495e2a8b359d7eb1baa6f91f6f21c9927864704b6ddf4d6a8ef7a5031241",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0026399102061986923,
+      "verticalWrapAdjacentMeanDelta": 0.0005923202843405306,
+      "horizontalMeanInteriorAdjacentDelta": 0.004548631142824888,
+      "verticalMeanInteriorAdjacentDelta": 0.00469518918544054,
+      "horizontalWrapToInteriorRatio": 0.5803746581077576,
+      "verticalWrapToInteriorRatio": 0.12615472078323364,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "eaves-old-sage-ceramic-parapet",
+      "kind": "normal",
+      "sha256": "15faad9c280483c9d921a5bc92d3ae0785274efb933aebebd8af064c18f338e6",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0011540059931576252,
+      "verticalWrapAdjacentMeanDelta": 0.0011284759966656566,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015651852590963244,
+      "verticalMeanInteriorAdjacentDelta": 0.0015896750846877694,
+      "horizontalWrapToInteriorRatio": 0.7372967600822449,
+      "verticalWrapToInteriorRatio": 0.7098783850669861,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0035768747329711914
+    },
+    {
+      "material": "eaves-old-sage-ceramic-parapet",
+      "kind": "metallicRoughness",
+      "sha256": "59df6cb645d96a1fd588dbf2d3fa386252552ef9156326f83119165e52d4e6e3",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.000995710724964738,
+      "verticalWrapAdjacentMeanDelta": 0.000704656820744276,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016531101427972317,
+      "verticalMeanInteriorAdjacentDelta": 0.0016847684746608138,
+      "horizontalWrapToInteriorRatio": 0.6023256778717041,
+      "verticalWrapToInteriorRatio": 0.4182514250278473,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.572549045085907,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.01568627543747425,
+        0.0235294122248888
+      ]
+    },
+    {
+      "material": "eaves-soft-cream-ceramic-parapet",
+      "kind": "baseColor",
+      "sha256": "6b4670a5b0bf944b45b17a16e3c1eeb419ca9e081373bc7edb8d75ad2100bdeb",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.002435661619529128,
+      "verticalWrapAdjacentMeanDelta": 0.0015573939308524132,
+      "horizontalMeanInteriorAdjacentDelta": 0.006450704298913479,
+      "verticalMeanInteriorAdjacentDelta": 0.006479298695921898,
+      "horizontalWrapToInteriorRatio": 0.3775807321071625,
+      "verticalWrapToInteriorRatio": 0.24036458134651184,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "eaves-soft-cream-ceramic-parapet",
+      "kind": "normal",
+      "sha256": "d4fc98a12d9c9dca775f830faf1a2d6a08db388fc3e9c6f3920e7b6c6f14243d",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.001266343635506928,
+      "verticalWrapAdjacentMeanDelta": 0.0009855000535026193,
+      "horizontalMeanInteriorAdjacentDelta": 0.001577280112542212,
+      "verticalMeanInteriorAdjacentDelta": 0.001587912905961275,
+      "horizontalWrapToInteriorRatio": 0.8028653860092163,
+      "verticalWrapToInteriorRatio": 0.6206260323524475,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.0035768747329711914
+    },
+    {
+      "material": "eaves-soft-cream-ceramic-parapet",
+      "kind": "metallicRoughness",
+      "sha256": "1fd924a85c72dec9eb3675ff3a10d62341271d464457e0208a14d0d7c2cf40fb",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0009140113834291697,
+      "verticalWrapAdjacentMeanDelta": 0.0005718953907489777,
+      "horizontalMeanInteriorAdjacentDelta": 0.0016582364914938807,
+      "verticalMeanInteriorAdjacentDelta": 0.0016651446931064129,
+      "horizontalWrapToInteriorRatio": 0.5511948466300964,
+      "verticalWrapToInteriorRatio": 0.3434508740901947,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6078431606292725,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.01568627543747425,
+        0.0235294122248888
+      ]
+    },
+    {
+      "material": "eaves-old-red-oxide-parapet",
+      "kind": "baseColor",
+      "sha256": "aaeb5e4361511ee361ef09cd736a9edd1b8e09804b3f2d67517bf5aadbbdb068",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0002553104714024812,
+      "verticalWrapAdjacentMeanDelta": 0.00019403593614697456,
+      "horizontalMeanInteriorAdjacentDelta": 0.0008640505839139223,
+      "verticalMeanInteriorAdjacentDelta": 0.0007542771636508405,
+      "horizontalWrapToInteriorRatio": 0.2954809367656708,
+      "verticalWrapToInteriorRatio": 0.25724753737449646,
+      "periodicTextureEdgeMagnitudePass": true
+    },
+    {
+      "material": "eaves-old-red-oxide-parapet",
+      "kind": "normal",
+      "sha256": "b327305fb7fce30f77a02a4c3a6418aa1f360637ca055037de66e0086e62499f",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0015012286603450775,
+      "verticalWrapAdjacentMeanDelta": 0.00188419537153095,
+      "horizontalMeanInteriorAdjacentDelta": 0.0015983852790668607,
+      "verticalMeanInteriorAdjacentDelta": 0.001564764534123242,
+      "horizontalWrapToInteriorRatio": 0.9392157793045044,
+      "verticalWrapToInteriorRatio": 1.2041398286819458,
+      "periodicTextureEdgeMagnitudePass": true,
+      "maxDecodedNormalUnitLengthError": 0.004067063331604004
+    },
+    {
+      "material": "eaves-old-red-oxide-parapet",
+      "kind": "metallicRoughness",
+      "sha256": "6a9095e35f1923efec0babeb6f7356820c2afc48c0bdff690224eca435f19676",
+      "size": 256,
+      "horizontalWrapAdjacentMeanDelta": 0.0007965685799717903,
+      "verticalWrapAdjacentMeanDelta": 0.0008067809976637363,
+      "horizontalMeanInteriorAdjacentDelta": 0.0037082689814269543,
+      "verticalMeanInteriorAdjacentDelta": 0.0031264417339116335,
+      "horizontalWrapToInteriorRatio": 0.21480873227119446,
+      "verticalWrapToInteriorRatio": 0.2580508589744568,
+      "periodicTextureEdgeMagnitudePass": true,
+      "decodedRoughnessRange": [
+        0.6274510025978088,
+        0.9882352948188782
+      ],
+      "decodedMetallicRange": [
+        0.20392157137393951,
+        0.5686274766921997
+      ]
+    }
+  ]
+}

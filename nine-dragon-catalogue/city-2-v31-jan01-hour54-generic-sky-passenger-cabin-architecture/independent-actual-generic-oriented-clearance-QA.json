@@ -1,0 +1,22 @@
+{
+  "scope": "Actual independent generic model oriented local opening/route volumes: actual whole decoded world model triangles transformed into each independently authored generic frame, conservative AABB overlap and 13x13 ray probes. Not actual source, route/collision/nav, game placement or installed proof; geometry fit must be independently validated.",
+  "models": [
+    {
+      "model": "weathered-ornamental-covered-passenger-cabin.glb",
+      "SHA256": "350e58a8ee97d9eee5ded5099e7229ea66e167a517377d59da4fbbc934f2e201",
+      "guards": [
+        {
+          "genericRole": "actual-full-axial-passenger-cabin-aisle",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    }
+  ],
+  "allPASS": true,
+  "totalGenericLocalGuards": 1,
+  "totalExactLocalRayProbes": 169
+}

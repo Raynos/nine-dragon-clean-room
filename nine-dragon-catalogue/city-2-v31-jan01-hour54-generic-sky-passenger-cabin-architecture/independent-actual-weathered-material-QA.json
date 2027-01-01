@@ -1,0 +1,198 @@
+{
+  "scope": "Actual embedded original independent generic PBR map bytes, no source game assets. Mean texture SRGB and metallic-roughness pixel distributions; correlations descriptive not a native renderer or image-quality claim.",
+  "uniqueWeatheredMaterialCount": 8,
+  "materials": [
+    {
+      "material": "cabin-aged-vermilion-lacquer-wood",
+      "exactActualBaseColorPNG_SHA256": "ecddab410ee470f47cbcf632d1ac5c29c01c8701a8ba1dba583f0c44ddc2efc2",
+      "exactActualNormalPNG_SHA256": "6112b25f76edcfbaed953b233325efdfeb923b2dd7154680e83c42613627981f",
+      "exactActualMetalRoughPNG_SHA256": "e303ee573dc61c1a53a48c4458af82ab75d18e2dad6c9a99c382db67e68f9bbc",
+      "actualBaseMeanSRGB255": [
+        113.90087890625,
+        42.474666595458984,
+        26.837722778320312
+      ],
+      "actualMeanSRGBChroma255": 87.0390853881836,
+      "actualRoughnessRange": [
+        0.6352941393852234,
+        0.8691982626914978,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.007843137718737125,
+        0.008772428147494793,
+        0.0117647061124444
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "cabin-dark-oxidized-steel-bearings",
+      "exactActualBaseColorPNG_SHA256": "3f8449a20e1e2a8ea8236fa0c0f4fac634f3dd17ec51a388a2b8ca52859bc1b3",
+      "exactActualNormalPNG_SHA256": "7ec582acaa4dde2f87832817c885abe0f68c3328dcbdd5f8f8ee25b003a5c532",
+      "exactActualMetalRoughPNG_SHA256": "be13bbaa165dd82ea4f15d0a854e7910fe09a1e47482721a0d8ceaa2fb9c8558",
+      "actualBaseMeanSRGB255": [
+        69.51012420654297,
+        59.70895004272461,
+        48.5654411315918
+      ],
+      "actualMeanSRGBChroma255": 20.979814529418945,
+      "actualRoughnessRange": [
+        0.6000000238418579,
+        0.8612971901893616,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.21568627655506134,
+        0.4135271906852722,
+        0.6000000238418579
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "cabin-muted-gilt-bronze-trim",
+      "exactActualBaseColorPNG_SHA256": "9ebf09bd2198772bae8ac5133406020dfbb6d75e72cb47ff0cf45a50cf802170",
+      "exactActualNormalPNG_SHA256": "c3205d21b804f4f7dbdf02aa62e710715211b6810e7d7f39ee57040784add0c0",
+      "exactActualMetalRoughPNG_SHA256": "78052d5a7493e8357119f1510ccd4987dad85b9a0603a6caf85e184347ee820c",
+      "actualBaseMeanSRGB255": [
+        131.14759826660156,
+        93.07635498046875,
+        48.64151382446289
+      ],
+      "actualMeanSRGBChroma255": 82.52545928955078,
+      "actualRoughnessRange": [
+        0.3764705955982208,
+        0.6848189830780029,
+        0.9803921580314636
+      ],
+      "actualMetalnessRange": [
+        0.2235294133424759,
+        0.4328058362007141,
+        0.6392157077789307
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "cabin-muted-jade-canvas-seats",
+      "exactActualBaseColorPNG_SHA256": "8a97f9ce4e08723339086861e0a647ff341d7abe72117ea7369b2039c46f7ac4",
+      "exactActualNormalPNG_SHA256": "d406d987c893f3176333d5916f4a3ddd91c28298a0e4de43747e46a950de9013",
+      "exactActualMetalRoughPNG_SHA256": "a282f99a29286432ef4e04b466aca29ff6a8b5f8563790ccf9bcab4a74fe360e",
+      "actualBaseMeanSRGB255": [
+        73.20206451416016,
+        108.66039276123047,
+        85.03036499023438
+      ],
+      "actualMeanSRGBChroma255": 35.41624450683594,
+      "actualRoughnessRange": [
+        0.7215686440467834,
+        0.9301844835281372,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "cabin-old-teak-deck-boards",
+      "exactActualBaseColorPNG_SHA256": "66ef7af2bd20465c828acf8ced0f13f347bf32ece54e749b866b8a6eb30a640e",
+      "exactActualNormalPNG_SHA256": "0c5828654520e481a6165a8ad5189e58c22dbd07a757d71035d92464f74c7c1c",
+      "exactActualMetalRoughPNG_SHA256": "f74b4027482e5fbcb1075fed7b459d73a4a797bedd59afe9bad354ee502951ca",
+      "actualBaseMeanSRGB255": [
+        118.42180633544922,
+        87.14804077148438,
+        53.6516227722168
+      ],
+      "actualMeanSRGBChroma255": 64.77029418945312,
+      "actualRoughnessRange": [
+        0.6745098233222961,
+        0.9066513776779175,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "cabin-warm-pale-paper-lantern",
+      "exactActualBaseColorPNG_SHA256": "c63e003460a0a9e622bff020a0c3df0956566bf166da4b3f1c7f49b888bfce67",
+      "exactActualNormalPNG_SHA256": "249c4ad60189d32dd92d6725378e153c30a5c33ed1ab3e6182d71905a03da317",
+      "exactActualMetalRoughPNG_SHA256": "a2781054e02998c1dd494c248de19d221dd86495178963f22a14b4da2e9a8c49",
+      "actualBaseMeanSRGB255": [
+        184.2315673828125,
+        144.04443359375,
+        85.02387237548828
+      ],
+      "actualMeanSRGBChroma255": 99.16932678222656,
+      "actualRoughnessRange": [
+        0.5764706134796143,
+        0.8778119087219238,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "cabin-weathered-patina-viridian-roof",
+      "exactActualBaseColorPNG_SHA256": "b9a68238854ad1dd7c295ed3d947d2492018f5cd5594142b1462075f91deee46",
+      "exactActualNormalPNG_SHA256": "c78083fdffbb0a243d324008d762d5f60f4a1d44b3dbc1220e7605b4d49d8d50",
+      "exactActualMetalRoughPNG_SHA256": "1ad40a6a5ba976d36e58d585985891dfc2517835134029e308eab6a782f4abbf",
+      "actualBaseMeanSRGB255": [
+        68.04456329345703,
+        96.65753936767578,
+        78.78472137451172
+      ],
+      "actualMeanSRGBChroma255": 31.542818069458008,
+      "actualRoughnessRange": [
+        0.5647059082984924,
+        0.8373521566390991,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.18039216101169586,
+        0.3503679037094116,
+        0.4941176474094391
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "cabin-weathered-red-canvas-seats",
+      "exactActualBaseColorPNG_SHA256": "0e277ce11e19b6721b3c115d36d429ab16b321e8cd8f5793aa4d940a53ea0207",
+      "exactActualNormalPNG_SHA256": "1eb50b597c955411e90e84d0b936bb3b546a00dc6be9ce21b3b2eea0f39c1baa",
+      "exactActualMetalRoughPNG_SHA256": "f28454eccfe5ae2db5b8fb30ad55501835e7c253ff43a90da33023528ef9213e",
+      "actualBaseMeanSRGB255": [
+        101.60636901855469,
+        42.519466400146484,
+        35.42486572265625
+      ],
+      "actualMeanSRGBChroma255": 66.12887573242188,
+      "actualRoughnessRange": [
+        0.7411764860153198,
+        0.9305437803268433,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    }
+  ]
+}

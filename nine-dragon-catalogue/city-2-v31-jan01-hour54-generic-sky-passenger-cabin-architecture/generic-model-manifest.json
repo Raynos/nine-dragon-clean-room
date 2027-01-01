@@ -1,0 +1,320 @@
+{
+  "scope": "One independently authored generic stationary ornamental covered passenger cabin. No original source asset, source fit, mechanism, cable/transport function, real safety or gameplay.",
+  "modelCount": 1,
+  "models": [
+    {
+      "model": "weathered-ornamental-covered-passenger-cabin.glb",
+      "description": "Original independent complete decorative stationary covered passenger cabin, open red-gold rails, curved weathered viridian roof, seating and real generic entry/aisle. No source assets/dimensions, actual route, mechanism, moving cable, suspension safety or gameplay.",
+      "sha256": "350e58a8ee97d9eee5ded5099e7229ea66e167a517377d59da4fbbc934f2e201",
+      "bytes": 2620172,
+      "actualInstanceTriangleCount": 60628,
+      "uniqueMeshTriangleCount": 8536,
+      "closedComponents": 425,
+      "styleCounts": {
+        "cabin-dark": 9,
+        "cabin-board": 20,
+        "cabin-brass": 22,
+        "cabin-red": 46,
+        "cabin-red-rod": 192,
+        "cabin-post": 16,
+        "cabin-seat-red": 4,
+        "cabin-seat-jade": 4,
+        "cabin-curved-roof": 1,
+        "cabin-curved-underroof": 1,
+        "cabin-gold-rod": 84,
+        "cabin-amber-lamp": 8,
+        "cabin-bonze-cap": 16,
+        "cabin-dark-i": 2
+      },
+      "bounds": [
+        [
+          -2.8763570518799386,
+          -0.37,
+          -4.499454938847348
+        ],
+        [
+          2.8763570518799386,
+          5.04,
+          4.499454938847348
+        ]
+      ],
+      "styleMeshQA": {
+        "cabin-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cabin-board": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cabin-brass": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cabin-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cabin-red-rod": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "cabin-post": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.835,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cabin-seat-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cabin-seat-jade": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cabin-curved-roof": {
+          "triangles": 3776,
+          "weldedVertices": 1890,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.031999999999999605,
+          "bounds": [
+            [
+              -0.5,
+              0.010999999999999996,
+              -0.5
+            ],
+            [
+              0.5,
+              0.33905624961624886,
+              0.5
+            ]
+          ]
+        },
+        "cabin-curved-underroof": {
+          "triangles": 3776,
+          "weldedVertices": 1890,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.018000000000000193,
+          "bounds": [
+            [
+              -0.5,
+              -0.008000000000000004,
+              -0.5
+            ],
+            [
+              0.5,
+              0.3060562496162489,
+              0.5
+            ]
+          ]
+        },
+        "cabin-gold-rod": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "cabin-amber-lamp": {
+          "triangles": 168,
+          "weldedVertices": 86,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5613398354136878,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4874639560909119
+            ],
+            [
+              0.5,
+              0.5,
+              0.4874639560909118
+            ]
+          ]
+        },
+        "cabin-bonze-cap": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cabin-dark-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "actual-full-axial-passenger-cabin-aisle",
+          "localMin": [
+            -0.87,
+            0.18,
+            -4.17
+          ],
+          "localMax": [
+            0.87,
+            2.48,
+            4.17
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "actualTotalModelBytes": 2620172,
+  "actualTotalInstanceTriangles": 60628
+}

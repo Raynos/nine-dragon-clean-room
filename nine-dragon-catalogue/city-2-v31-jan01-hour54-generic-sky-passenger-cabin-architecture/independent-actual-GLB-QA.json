@@ -1,0 +1,136 @@
+{
+  "scope": "Actual generic independent binary GLB decode and mesh topology/UV/embedded map/transform checks; no source or game integration claim.",
+  "models": [
+    {
+      "model": "weathered-ornamental-covered-passenger-cabin.glb",
+      "sha256": "350e58a8ee97d9eee5ded5099e7229ea66e167a517377d59da4fbbc934f2e201",
+      "actualBinaryBytes": 2620172,
+      "actualMeshEntriesPerNodeUV": 425,
+      "actualUniqueSharedGeometryAccessorTuples": 14,
+      "actualClosedComponentNodes": 425,
+      "actualInstancedTriangles": 60628,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 8,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 24,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -2.8763570531606675,
+          -0.37,
+          -4.499454940080643
+        ],
+        [
+          2.8763570531606675,
+          5.04,
+          4.499454940080643
+        ]
+      ]
+    }
+  ],
+  "uniqueDesigns": 1,
+  "actualTotalTriangles": 60628,
+  "actualTotalClosedComponents": 425,
+  "actualTotalGLBBytes": 2620172
+}

@@ -1,0 +1,5 @@
+# Five occupied exterior and structural role architectures
+
+Five complete independently authored large generic systems: paired dyed-string workshop and occupied exterior banks; irregular elevated cliff-edge gallery and separate deep bearing structure; tall square-core turning stair and roof drying tower; broad intact solid building footing with shallow closed decorative service/shopfront dress; layered eave/rail/parapet envelope preserving real local clear aperture holes. Original geometry, materials and independent model dimensions only. No original source object, source images, source identifiers or physical source fit; no game installation, actual route, structural engineering or safety certification. Dye strings and drying cloth are stationary visual art.
+
+The footing deliberately does not cut a doorway through the intact mass. The eaves have explicit independently authored clear aperture volumes, not any existing game window or lamp identity assignment. The local guard and actual binary checks certify only the declared generic geometry. Actual GLB visual inspection is independent analytical CPU raster, not installed gameplay.

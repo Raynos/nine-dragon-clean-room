@@ -1,0 +1,752 @@
+{
+  "scope": "Actual generic independent binary GLB decode and mesh topology/UV/embedded map/transform checks; no source or game integration claim.",
+  "models": [
+    {
+      "model": "opposed-dyed-string-workshop-and-occupied-court-banks.glb",
+      "sha256": "8b3c09e3215ffd976b3e9e5f50eed79fd4fde07202dad42cf7614d8bf8fc8d12",
+      "actualBinaryBytes": 3827680,
+      "actualMeshEntriesPerNodeUV": 1292,
+      "actualUniqueSharedGeometryAccessorTuples": 16,
+      "actualClosedComponentNodes": 1292,
+      "actualInstancedTriangles": 123092,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 12,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 36,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -11.645,
+          -0.22999999999999998,
+          -8.55
+        ],
+        [
+          11.645,
+          8.85,
+          8.55
+        ]
+      ]
+    },
+    {
+      "model": "irregular-cliff-edge-gallery-and-deep-structural-bearing.glb",
+      "sha256": "3d7213acfbe6a24da859bcca76713bac858acab93cd1d7831b3eb79a600076bb",
+      "actualBinaryBytes": 1194624,
+      "actualMeshEntriesPerNodeUV": 345,
+      "actualUniqueSharedGeometryAccessorTuples": 8,
+      "actualClosedComponentNodes": 345,
+      "actualInstancedTriangles": 20592,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 7,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 21,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -8.35,
+          -0.31000000000000005,
+          -11.35
+        ],
+        [
+          6.35,
+          7.373,
+          11.92375109184654
+        ]
+      ]
+    },
+    {
+      "model": "square-core-perimeter-stair-and-roof-drying-tower.glb",
+      "sha256": "234b23fd1aaca5e1d48656a873d7c63edf22e8bbd62923e101b86e45f77b1f70",
+      "actualBinaryBytes": 3386560,
+      "actualMeshEntriesPerNodeUV": 1092,
+      "actualUniqueSharedGeometryAccessorTuples": 13,
+      "actualClosedComponentNodes": 1092,
+      "actualInstancedTriangles": 100380,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 10,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 30,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -5.59,
+          -0.27385505,
+          -5.59
+        ],
+        [
+          5.59,
+          15.911600001335144,
+          5.59
+        ]
+      ]
+    },
+    {
+      "model": "broad-solid-building-footing-and-shallow-closed-service-front.glb",
+      "sha256": "cba638d4bb93231ca03ca994348c0cc3b82a002adc432fcf81bd53b3000e3ac3",
+      "actualBinaryBytes": 1330404,
+      "actualMeshEntriesPerNodeUV": 410,
+      "actualUniqueSharedGeometryAccessorTuples": 11,
+      "actualClosedComponentNodes": 410,
+      "actualInstancedTriangles": 19184,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 8,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 24,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -14.07,
+          -0.245,
+          -4.1000000000000005
+        ],
+        [
+          14.07,
+          6.6,
+          4.8
+        ]
+      ]
+    },
+    {
+      "model": "three-tier-layered-eave-parapet-and-clear-aperture-envelope.glb",
+      "sha256": "69f346af41e99e13084d9154fe70de6abb1464a10bbda4ca7e3aeeda2ffee40a",
+      "actualBinaryBytes": 2057424,
+      "actualMeshEntriesPerNodeUV": 418,
+      "actualUniqueSharedGeometryAccessorTuples": 14,
+      "actualClosedComponentNodes": 418,
+      "actualInstancedTriangles": 39088,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 12,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 36,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -9.75,
+          -0.7365573,
+          -1.785
+        ],
+        [
+          9.75,
+          12.22,
+          2.6500000000000004
+        ]
+      ]
+    }
+  ],
+  "uniqueDesigns": 5,
+  "actualTotalTriangles": 302336,
+  "actualTotalClosedComponents": 3557,
+  "actualTotalGLBBytes": 11796692
+}

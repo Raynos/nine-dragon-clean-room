@@ -1,0 +1,16 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "weathered-ornamental-covered-passenger-cabin.glb",
+      "actualGLBSHA256": "350e58a8ee97d9eee5ded5099e7229ea66e167a517377d59da4fbbc934f2e201",
+      "actualClosedComponentNodes": 425,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

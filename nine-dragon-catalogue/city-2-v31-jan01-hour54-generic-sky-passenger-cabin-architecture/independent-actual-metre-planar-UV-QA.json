@@ -1,0 +1,20 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 1,
+  "models": [
+    {
+      "model": "weathered-ornamental-covered-passenger-cabin.glb",
+      "SHA256": "350e58a8ee97d9eee5ded5099e7229ea66e167a517377d59da4fbbc934f2e201",
+      "actualTriangles": 60628,
+      "sharedGeometryAccessorTuples": 14,
+      "actualPerNodeUVPrimitives": 425,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.4075928519016636,
+        0.9135069023842182,
+        1.1318076524404799
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

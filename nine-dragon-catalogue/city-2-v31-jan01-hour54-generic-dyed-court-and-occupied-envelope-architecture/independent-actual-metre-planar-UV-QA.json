@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "opposed-dyed-string-workshop-and-occupied-court-banks.glb",
+      "SHA256": "8b3c09e3215ffd976b3e9e5f50eed79fd4fde07202dad42cf7614d8bf8fc8d12",
+      "actualTriangles": 123092,
+      "sharedGeometryAccessorTuples": 16,
+      "actualPerNodeUVPrimitives": 1292,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.16813455583063155,
+        0.6943658662084058,
+        1.5626980906577241
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "irregular-cliff-edge-gallery-and-deep-structural-bearing.glb",
+      "SHA256": "3d7213acfbe6a24da859bcca76713bac858acab93cd1d7831b3eb79a600076bb",
+      "actualTriangles": 20592,
+      "sharedGeometryAccessorTuples": 8,
+      "actualPerNodeUVPrimitives": 345,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11730814842623243,
+        0.5980603761904943,
+        0.7182305645774315
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "square-core-perimeter-stair-and-roof-drying-tower.glb",
+      "SHA256": "234b23fd1aaca5e1d48656a873d7c63edf22e8bbd62923e101b86e45f77b1f70",
+      "actualTriangles": 100380,
+      "sharedGeometryAccessorTuples": 13,
+      "actualPerNodeUVPrimitives": 1092,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12431021194484021,
+        0.6638669928250999,
+        1.131945936565003
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "broad-solid-building-footing-and-shallow-closed-service-front.glb",
+      "SHA256": "cba638d4bb93231ca03ca994348c0cc3b82a002adc432fcf81bd53b3000e3ac3",
+      "actualTriangles": 19184,
+      "sharedGeometryAccessorTuples": 11,
+      "actualPerNodeUVPrimitives": 410,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1435210323412343,
+        0.6400001343436595,
+        1.1317840485200685
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "three-tier-layered-eave-parapet-and-clear-aperture-envelope.glb",
+      "SHA256": "69f346af41e99e13084d9154fe70de6abb1464a10bbda4ca7e3aeeda2ffee40a",
+      "actualTriangles": 39088,
+      "sharedGeometryAccessorTuples": 14,
+      "actualPerNodeUVPrimitives": 418,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.14425950498188073,
+        0.6675477128703162,
+        0.7182231386758193
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

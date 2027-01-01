@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic lashed-post hanging dwelling row, curved mineral infill skins, stepped shop-house roofs, lower ring shop-house shell bank and twin cantilever drying decks",
+  "newDesignFamilies": 5,
+  "triangleTotal": 94892,
+  "closedPositiveConstructionComponents": 6129,
+  "localOpeningAndRouteChecks": 287,
+  "totalGLBBytes": 9471436,
+  "models": [
+    {
+      "file": "01-lasher-post-hanging-timber-dwelling-row.glb",
+      "sha256": "752d6a187c9067e49d6adde8af38bb3b3b3999b66010bea5192f3cefe4bba3f6",
+      "bytes": 4076612,
+      "triangles": 40908,
+      "closedPositiveConstructionComponents": 2313,
+      "genericLocalOpeningAndRouteChecks": 51,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -18.534347534179688,
+          -4.150000095367432,
+          -2.7391741275787354
+        ],
+        [
+          20.281147003173828,
+          8.579999923706055,
+          5.17478609085083
+        ]
+      ],
+      "actualGeometryDigest": "6f24f1b8d4a10740a8711bddc30ad179edd01fe8c00af29b2b1393883c00ca0b",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-six-bay-three-tier-curved-mineral-infill-skins.glb",
+      "sha256": "f7139e4022116fc9ca220f1b9e475e7c0eaf19ad019f8130ae940b81356f20c3",
+      "bytes": 888720,
+      "triangles": 7920,
+      "closedPositiveConstructionComponents": 564,
+      "genericLocalOpeningAndRouteChecks": 36,
+      "embeddedOriginalProceduralPBRMaps": 22,
+      "localBoundsM": [
+        [
+          -13.5096435546875,
+          0.15000000596046448,
+          8.29136848449707
+        ],
+        [
+          13.5096435546875,
+          11.680000305175781,
+          16.105884552001953
+        ]
+      ],
+      "actualGeometryDigest": "5dc6640e893591e5d2dfdb8c0d757a4f6926e103665dbdb1619c6be2b723d751",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-stepped-flat-roof-occupied-workshop-house-row.glb",
+      "sha256": "bc3c929d4724ce55ec21aff798a87aea6e29a4a6ac4f61b8e4b021fb260e0b0d",
+      "bytes": 2170380,
+      "triangles": 23232,
+      "closedPositiveConstructionComponents": 1680,
+      "genericLocalOpeningAndRouteChecks": 114,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -19.271970748901367,
+          0.09000000357627869,
+          -2.935626745223999
+        ],
+        [
+          19.613428115844727,
+          12.84000015258789,
+          5.154681205749512
+        ]
+      ],
+      "actualGeometryDigest": "6b535f9f5d92393bbe4d85c89d343b6941ccd293535c52a04beb317222729ca8",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-curved-lower-ring-shop-house-shell-bank.glb",
+      "sha256": "771b3f0e91095c86f24faa6074f6b5024a30d23cd086461049e2b3ab45526d1b",
+      "bytes": 1713508,
+      "triangles": 18408,
+      "closedPositiveConstructionComponents": 1326,
+      "genericLocalOpeningAndRouteChecks": 84,
+      "embeddedOriginalProceduralPBRMaps": 30,
+      "localBoundsM": [
+        [
+          -20.63158416748047,
+          0.17000000178813934,
+          5.938826560974121
+        ],
+        [
+          19.57895851135254,
+          18.3799991607666,
+          22.504030227661133
+        ]
+      ],
+      "actualGeometryDigest": "e579f3d351378fb1ca67e1e568655b32dbc92cd4c1711cfc4afa29a4c21f751d",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-paired-cantilever-drying-decks-and-textile-lanes.glb",
+      "sha256": "ea583872be29bbd8481ca3df55480ed2a7a1c068dda4934d942cc6396cef43d6",
+      "bytes": 622216,
+      "triangles": 4424,
+      "closedPositiveConstructionComponents": 246,
+      "genericLocalOpeningAndRouteChecks": 2,
+      "embeddedOriginalProceduralPBRMaps": 18,
+      "localBoundsM": [
+        [
+          -9.998570442199707,
+          0.06780902296304703,
+          -0.7300291061401367
+        ],
+        [
+          11.532873153686523,
+          7.545000076293945,
+          6.093057155609131
+        ]
+      ],
+      "actualGeometryDigest": "04a148961a29690418c7ce5ff37e238684c3c27ce904bacd81de8a5601ed1045",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}

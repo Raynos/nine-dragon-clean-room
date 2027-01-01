@@ -1,0 +1,46 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "paired-monumental-banner-masts-and-covered-arrival-platform.glb",
+      "actualGLBSHA256": "ee8dae9327272b81f111661ffa2fe2d3c145892034e27efd4f24ed21c0417165",
+      "actualClosedComponentNodes": 387,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "six-flight-folded-exterior-stair-tower-and-covered-bridgehead.glb",
+      "actualGLBSHA256": "f5a26784ed4e35ae526e2594614bce73800c43675c5b7b6a106327b1088b44ba",
+      "actualClosedComponentNodes": 1505,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "formal-planted-rooftop-lantern-garden-and-pavilion.glb",
+      "actualGLBSHA256": "20abd8963085dd9c3af62d69f924383d0220d43e6bccac96080295499c5c5185",
+      "actualClosedComponentNodes": 934,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.010000000000000009,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "four-occupied-craft-workshop-frontages-and-covered-upper-homes.glb",
+      "actualGLBSHA256": "080ff8f83bd1fe9333a703dc1a10a7825ee8e3e991ab3e9584c38c5ef3809995",
+      "actualClosedComponentNodes": 1270,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.020000000000000018,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

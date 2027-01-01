@@ -1,0 +1,62 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 4,
+  "models": [
+    {
+      "model": "paired-monumental-banner-masts-and-covered-arrival-platform.glb",
+      "SHA256": "ee8dae9327272b81f111661ffa2fe2d3c145892034e27efd4f24ed21c0417165",
+      "actualTriangles": 28188,
+      "sharedGeometryAccessorTuples": 20,
+      "actualPerNodeUVPrimitives": 387,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336680127470267,
+        0.6385820745903794,
+        1.562615490587861
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "six-flight-folded-exterior-stair-tower-and-covered-bridgehead.glb",
+      "SHA256": "f5a26784ed4e35ae526e2594614bce73800c43675c5b7b6a106327b1088b44ba",
+      "actualTriangles": 122276,
+      "sharedGeometryAccessorTuples": 17,
+      "actualPerNodeUVPrimitives": 1505,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366636141988267,
+        0.6493365397256099,
+        1.1322351742550611
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "formal-planted-rooftop-lantern-garden-and-pavilion.glb",
+      "SHA256": "20abd8963085dd9c3af62d69f924383d0220d43e6bccac96080295499c5c5185",
+      "actualTriangles": 102956,
+      "sharedGeometryAccessorTuples": 21,
+      "actualPerNodeUVPrimitives": 934,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366848808642007,
+        0.6577316839632035,
+        1.1317871665473491
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "four-occupied-craft-workshop-frontages-and-covered-upper-homes.glb",
+      "SHA256": "080ff8f83bd1fe9333a703dc1a10a7825ee8e3e991ab3e9584c38c5ef3809995",
+      "actualTriangles": 96632,
+      "sharedGeometryAccessorTuples": 20,
+      "actualPerNodeUVPrimitives": 1270,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.135309497494063,
+        0.663458162072825,
+        1.262636553903247
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}
