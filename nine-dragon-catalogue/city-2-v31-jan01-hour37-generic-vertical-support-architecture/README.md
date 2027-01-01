@@ -1,0 +1,6 @@
+# Five vertical architectural and building-support systems
+Five independently authored large structural visual modules in local metre-scale coordinates, no copied source model, texture, dimensions, identifiers or current placement. Designed to add visible architectural hierarchy to dense game-city forms: masonry cliff arches with tall red-gold upper paper-pane gallery frontage; a two-flight post-supported open stair with physically separate outer folded weather screens; twin staggered stilt-housing support cradle and open ground undercroft (not finished dwellings); high formed industrial ventilation facade with actual gap slots and weather hood; and raised timber lookout hall with support frame and connected side stair.
+
+Each GLB uses explicit normals, UVs, vertex tints, indexed closed solid component triangles and independently authored seeded procedural periodic PBR maps (base color, normal, packed roughness/metallic). All render/guard results refer only to actual exported local model bytes. No source installation, source collision, certified structural engineering, gameplay, platform performance or camera fidelity claims.
+
+To regenerate and validate: Python with NumPy/Pillow, `python generate.py` then `python verify_glbs.py`.

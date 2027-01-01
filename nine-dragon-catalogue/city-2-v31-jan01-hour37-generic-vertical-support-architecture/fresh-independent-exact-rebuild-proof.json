@@ -1,0 +1,41 @@
+{
+  "scope": "Each final source-neutral GLB independently regenerated from deterministic local procedural geometry and maps; after final brace enhancement four earlier exact model bytes remained unchanged and one changed model freshly regenerated again. No source/installation claim.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "tall-red-gold-restaurant-gallery-facade-on-cliff-arches.glb",
+      "canonicalSHA256": "7d99754ff0970e54b751204e9f7c8cea3c56d347f7388de52a4945f2c8290f54",
+      "independentFreshSHA256": "7d99754ff0970e54b751204e9f7c8cea3c56d347f7388de52a4945f2c8290f54",
+      "bytes": 1720072,
+      "bitwiseExact": true
+    },
+    {
+      "file": "tall-double-post-sheltered-open-stair-and-layered-windscreen.glb",
+      "canonicalSHA256": "6694399b493416618287196f032f3739ad583b960004a94e231ab527541ccf26",
+      "independentFreshSHA256": "6694399b493416618287196f032f3739ad583b960004a94e231ab527541ccf26",
+      "bytes": 2091608,
+      "bitwiseExact": true
+    },
+    {
+      "file": "twin-stepped-raised-stilt-housing-cradle-and-open-market-undercroft.glb",
+      "canonicalSHA256": "9442cf8c26cf602b9a169d36e9eb959066d335e40a5bd210d6e881e155d8ac8c",
+      "independentFreshSHA256": "9442cf8c26cf602b9a169d36e9eb959066d335e40a5bd210d6e881e155d8ac8c",
+      "bytes": 1523744,
+      "bitwiseExact": true
+    },
+    {
+      "file": "tall-folded-industrial-draught-screen-workshop-front-and-hood.glb",
+      "canonicalSHA256": "8c251aaa8f5be8c7bd7f023cbc63d4afaf19d26a304938f095cffe32bdb8667d",
+      "independentFreshSHA256": "8c251aaa8f5be8c7bd7f023cbc63d4afaf19d26a304938f095cffe32bdb8667d",
+      "bytes": 960080,
+      "bitwiseExact": true
+    },
+    {
+      "file": "high-cantilevered-timber-lookout-hall-and-open-stair-bay.glb",
+      "canonicalSHA256": "6727242702faa672277fc31863f62500d2248edc8b1f5df2b9e1f289f4b1a22f",
+      "independentFreshSHA256": "6727242702faa672277fc31863f62500d2248edc8b1f5df2b9e1f289f4b1a22f",
+      "bytes": 1791028,
+      "bitwiseExact": true
+    }
+  ]
+}

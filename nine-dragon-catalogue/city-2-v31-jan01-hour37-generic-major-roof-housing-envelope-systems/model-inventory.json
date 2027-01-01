@@ -1,0 +1,135 @@
+{
+  "scope": "Five independently authored source-neutral complete architectural roof/housing exterior designs; standalone generic model library only. Actual local geometry and clearance checks do not imply source placement, game collision, structural load certification, runtime rendering or gameplay.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 48496,
+  "closedPositiveConstructionComponents": 3094,
+  "localOpeningRecessRouteChecks": 123,
+  "totalGLBBytes": 6156784,
+  "models": [
+    {
+      "file": "01-paired-offset-rooftop-ventilation-bank.glb",
+      "sha256": "a4100bbee98d20ea2bf09362e1821d87989a6f94c3b0948497d2088e8d607851",
+      "bytes": 683220,
+      "triangles": 5148,
+      "closedPositiveConstructionComponents": 213,
+      "genericLocalOpeningRecessRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 22,
+      "localBoundsM": [
+        [
+          -11.895000457763672,
+          0.0,
+          -4.925000190734863
+        ],
+        [
+          11.895000457763672,
+          5.760000228881836,
+          4.925000190734863
+        ]
+      ],
+      "actualGeometryDigest": "8cbc0be2ef69a2695b5066e4eb21a8f6d67c0f2490945d87d974fac379d25b2c",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "02-offset-rim-housing-with-exposed-flitch-supports.glb",
+      "sha256": "5b03564188199657539d40bf70dced92026e0b8d1b57dbd70e1c49479fd759c1",
+      "bytes": 1111608,
+      "triangles": 6580,
+      "closedPositiveConstructionComponents": 309,
+      "genericLocalOpeningRecessRouteChecks": 9,
+      "embeddedOriginalProceduralPBRMaps": 42,
+      "localBoundsM": [
+        [
+          -7.474999904632568,
+          0.0,
+          -5.054999828338623
+        ],
+        [
+          7.474999904632568,
+          16.71500015258789,
+          4.84499979019165
+        ]
+      ],
+      "actualGeometryDigest": "31d45fb887e25644d3b6208d918a174e9d54b90247e65ef39fe84873b1f2e96f",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "03-stepped-L-rooftop-home-courtyard.glb",
+      "sha256": "d4c77954da587aac2a20b4f3ad8bde69e98a5530f8bfe71549c484fd314a28a8",
+      "bytes": 1167216,
+      "triangles": 7112,
+      "closedPositiveConstructionComponents": 442,
+      "genericLocalOpeningRecessRouteChecks": 18,
+      "embeddedOriginalProceduralPBRMaps": 46,
+      "localBoundsM": [
+        [
+          -10.699999809265137,
+          0.0,
+          -6.5
+        ],
+        [
+          12.100000381469727,
+          5.704999923706055,
+          6.355000019073486
+        ]
+      ],
+      "actualGeometryDigest": "6fe8eace524686867f888ae01b1c48cc57eb9c344cf6c6eb11f5dcad71c884f0",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "04-curved-institutional-and-residential-outer-envelope.glb",
+      "sha256": "9f816e5ab33e67ce9b6c20de7e28c670b91149a76388b32156880ea1832ae6db",
+      "bytes": 1722652,
+      "triangles": 16980,
+      "closedPositiveConstructionComponents": 1215,
+      "genericLocalOpeningRecessRouteChecks": 61,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -11.967830657958984,
+          0.0,
+          3.7912111282348633
+        ],
+        [
+          11.967830657958984,
+          13.8100004196167,
+          13.625
+        ]
+      ],
+      "actualGeometryDigest": "58a79011042f0c3a9af7e2c3dc5c8288ed61050f88ecf5627df860efcd147dfb",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "05-raised-waterline-domestic-row-and-deep-rain-eave.glb",
+      "sha256": "eb52079eda952faeb8843cd93de5332521fc67de23989737686ad59248134f3d",
+      "bytes": 1472088,
+      "triangles": 12676,
+      "closedPositiveConstructionComponents": 915,
+      "genericLocalOpeningRecessRouteChecks": 34,
+      "embeddedOriginalProceduralPBRMaps": 48,
+      "localBoundsM": [
+        [
+          -12.0,
+          0.0,
+          -5.900000095367432
+        ],
+        [
+          12.0,
+          7.457435131072998,
+          3.700000047683716
+        ]
+      ],
+      "actualGeometryDigest": "4c3f4a4c4dc16981c3076a434fbbd451f538034e24a38fefed6a2af8fb6c7e37",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    }
+  ]
+}

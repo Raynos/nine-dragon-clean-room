@@ -1,0 +1,1654 @@
+{
+  "scope": "Original generic V3 geometry/material triangle position multiset exact, original normal/UV numeric comparisons independently recorded; only additional closed bracing-member geometry. Vertex tint can differ after insertion due generic per-part weather variation. No source or engineering claim. Actual ray tests prove added cap and original steel member cross sections coincide at intended local attachment points.",
+  "originalSHA256": "7a462a2326d2da08dd3bbe4a5c265efc5aea4aa776ba7580468ee4a983d1d11f",
+  "finalSHA256": "6694399b493416618287196f032f3739ad583b960004a94e231ab527541ccf26",
+  "originalTrianglePositionsAndMaterialMultisetExact": true,
+  "originalNormalsMaxNumericDelta": 0.0,
+  "originalUVMaxNumericDelta": 0.0,
+  "originalMaterialsTexturesEmbeddedImageBytesIdentical": true,
+  "actualNewTriangleCount": 384,
+  "newClosedGenericBracingMembers": 32,
+  "actualEndpointTests": [
+    {
+      "actualLocalEndpoint": [
+        -10.8,
+        0.96,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -7.2,
+        3.142121212121212,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.31585
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -10.8,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.01788,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -7.2,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.05764
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -10.8,
+        0.96,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -7.2,
+        3.142121212121212,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.31585
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -10.8,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.01788,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -7.2,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.05764
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -7.2,
+        0.96,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        5.934848484848486,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.07158
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.21985,
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -7.2,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.00236,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -7.2,
+        0.96,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        5.934848484848486,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.07158
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.21985,
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -7.2,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.00236,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        1.444266666666667,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        7.37,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.05173
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.52504
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        2.24,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        5.944848484848486,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.20696,
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        1.444266666666667,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        7.37,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.05173
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.52504
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        2.24,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        -3.6,
+        5.944848484848486,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.20696,
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        1.76,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        8.805151515151515,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.04705
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.52504
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        2.6418424242424248,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        7.38,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.00667,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.49996
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        1.76,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        8.805151515151515,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.04705
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.52504
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        2.6418424242424248,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        0.0,
+        7.38,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.00667,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.49996
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        2.0757333333333334,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        11.597878787878788,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.04303
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.21985,
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        3.423806060606061,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        8.815151515151516,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.01175,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.49996
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        2.0757333333333334,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        11.597878787878788,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03,
+        0.04303
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.21985,
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        3.423806060606061,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        3.6,
+        8.815151515151516,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.01175,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.49996
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        2.6901333333333333,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        10.8,
+        13.77,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.31585
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        10.8,
+        0.94,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        10.8,
+        4.032000000000001,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        11.60787878787879,
+        -1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.0165,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.20696,
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        2.6901333333333333,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        10.8,
+        13.77,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23,
+          0.31585
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        10.8,
+        0.94,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        10.8,
+        4.032000000000001,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    },
+    {
+      "actualLocalEndpoint": [
+        7.2,
+        11.60787878787879,
+        1.94
+      ],
+      "actualNewMemberCapHits": [
+        0.0165,
+        0.03
+      ],
+      "originalSteelOpposingSectionHitDistances": [
+        [
+          0.23
+        ],
+        [
+          0.20696,
+          0.23
+        ],
+        [
+          0.225
+        ],
+        [
+          0.225
+        ]
+      ],
+      "bothActualMembersAtEndpoint": true
+    }
+  ],
+  "allPassed": true
+}

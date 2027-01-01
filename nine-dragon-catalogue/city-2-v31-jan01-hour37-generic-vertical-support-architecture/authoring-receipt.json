@@ -1,0 +1,241 @@
+[
+  {
+    "file": "tall-red-gold-restaurant-gallery-facade-on-cliff-arches.glb",
+    "sha256": "7d99754ff0970e54b751204e9f7c8cea3c56d347f7388de52a4945f2c8290f54",
+    "components": 311,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7396,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -9.025,
+        0.0,
+        -3.96
+      ],
+      [
+        9.025,
+        20.009999999999998,
+        3.7
+      ]
+    ],
+    "bytes": 1720072,
+    "roles": {
+      "broad weathered stone cliff-facing arch foundation": 8,
+      "tall existing-city restaurant arcade stone compression pier": 8,
+      "large dressed stone actual arch spring bearing cap": 8,
+      "actual independently dressed stone voussoir in open cliff arch": 72,
+      "actual upper deck cross-depth stone bearing member": 4,
+      "continuous real upper restaurant gallery floor plate": 3,
+      "continuous visible warm red lacquer upper gallery spandrel fascia": 6,
+      "fine broad continuous actual gold horizontal architectural cornice": 6,
+      "tall lacquered gallery structural load-bearing post": 16,
+      "broad gold post foot and upper collar": 16,
+      "broad oxidized gold post head and bearing cap": 16,
+      "continuous upper gallery strong red lacquer timber header": 4,
+      "opaque lower red wall spandrel at upper panel bay": 4,
+      "opaque high red window header": 4,
+      "actual tall opaque amber paper pane wall inset": 4,
+      "actual vertical window grid raised dark brown mullion": 20,
+      "actual horizontal dark window grid mullion": 16,
+      "gold tall raised exterior window frame outer edge": 8,
+      "red wall side return at open central upper entrance": 4,
+      "actual broad gold entrance jamb frame": 4,
+      "true open central upper entry gold header": 2,
+      "upper central red header wall infill": 2,
+      "route continuous bent guardrail": 16,
+      "route intermediate guardrail post": 40,
+      "route unique guardrail bend/newel": 10,
+      "upper rooftop raised stone pedestal supporting roof edge": 4,
+      "large visible layered weathered jade restaurant roof shell pitched panel": 2,
+      "large visible layered weathered jade restaurant roof shell continuous ridge coping": 1,
+      "long actual aged red lacquer eaves outer edge": 2,
+      "continuous aged-gold visible raised roof ridge rail": 1
+    }
+  },
+  {
+    "file": "tall-double-post-sheltered-open-stair-and-layered-windscreen.glb",
+    "sha256": "6694399b493416618287196f032f3739ad583b960004a94e231ab527541ccf26",
+    "components": 311,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6676,
+    "materialPrimitives": 13,
+    "bounds": [
+      [
+        -12.19,
+        0.0,
+        -2.7
+      ],
+      [
+        12.19,
+        17.61,
+        2.775
+      ]
+    ],
+    "bytes": 2091608,
+    "roles": {
+      "lower ascending open sheltered stair individual solid step": 24,
+      "lower ascending open sheltered stair exposed tread nosing": 24,
+      "lower ascending open sheltered stair load bearing stringer web": 2,
+      "lower ascending open sheltered stair load bearing stringer flange": 4,
+      "lower ascending open sheltered stair continuous handrail": 4,
+      "lower ascending open sheltered stair sloped rail upright": 18,
+      "upper ascending open sheltered stair individual solid step": 24,
+      "upper ascending open sheltered stair exposed tread nosing": 24,
+      "upper ascending open sheltered stair load bearing stringer web": 2,
+      "upper ascending open sheltered stair load bearing stringer flange": 4,
+      "upper ascending open sheltered stair continuous handrail": 4,
+      "upper ascending open sheltered stair sloped rail upright": 18,
+      "structural mid-flight continuous clear landing": 1,
+      "actual lower stair landing extension": 1,
+      "actual upper stair landing extension": 1,
+      "deep stone foot for tall stair-side structural post": 14,
+      "tall ascending-height structural metal stair shelter post": 14,
+      "warm oxidized bracket head at inclined shelter level": 14,
+      "upper transverse fixed outer shelter screen bearer": 14,
+      "clear tread deck support transverse pick-up": 7,
+      "outer fixed hanging screen upright connected to transverse top bearer": 7,
+      "long rising top shelter frame spine": 12,
+      "long rising lower structural stair-support band": 12,
+      "large lower structural diagonal anchored to both stair support posts": 12,
+      "continuous low longitudinal tie joining tall stair support posts": 12,
+      "upper opposing actual lateral diagonal anchored to both posts": 8,
+      "actual fixed folded hanging fabric windscreen strip outside open stair": 18,
+      "long exposed stair shelter outer screen upper carrier": 6,
+      "long exposed stair shelter outer screen lower tension stretcher": 6
+    }
+  },
+  {
+    "file": "twin-stepped-raised-stilt-housing-cradle-and-open-market-undercroft.glb",
+    "sha256": "9442cf8c26cf602b9a169d36e9eb959066d335e40a5bd210d6e881e155d8ac8c",
+    "components": 186,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4472,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -8.4695,
+        0.0,
+        -3.8
+      ],
+      [
+        8.4695,
+        9.7,
+        3.8
+      ]
+    ],
+    "bytes": 1523744,
+    "roles": {
+      "actual wide old stone stilt structural footing": 8,
+      "massive raised timber stilt on local stone pier": 8,
+      "heavy colored retaining iron stilt band": 16,
+      "thick broad stilt-load saddle upper head": 8,
+      "wide timber cross-depth upper floor bearing beam": 4,
+      "long level timber structural front upper cradle girder": 4,
+      "continuous real upper floor secondary structural joist": 20,
+      "actual load-bearing future stilt house floor plate": 2,
+      "full visible raised colored structural plinth fascia": 4,
+      "outer raised platform partial future housing sill post": 12,
+      "tiny broad green weather cap atop partial sill post": 12,
+      "large visible timber triangular upper knee anchored both ends": 8,
+      "open connecting raised floor transition stair individual solid step": 8,
+      "open connecting raised floor transition stair exposed tread nosing": 8,
+      "open connecting raised floor transition stair load bearing stringer web": 2,
+      "open connecting raised floor transition stair load bearing stringer flange": 4,
+      "open connecting raised floor transition stair continuous handrail": 4,
+      "open connecting raised floor transition stair sloped rail upright": 6,
+      "route continuous bent guardrail": 8,
+      "route intermediate guardrail post": 32,
+      "route unique guardrail bend/newel": 8
+    }
+  },
+  {
+    "file": "tall-folded-industrial-draught-screen-workshop-front-and-hood.glb",
+    "sha256": "8c251aaa8f5be8c7bd7f023cbc63d4afaf19d26a304938f095cffe32bdb8667d",
+    "components": 142,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3016,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -9.16,
+        0.0,
+        -1.4649999999999999
+      ],
+      [
+        9.16,
+        13.489841949017528,
+        3.625
+      ]
+    ],
+    "bytes": 960080,
+    "roles": {
+      "deep tall industrial masonry pier base": 4,
+      "tall primary facade masonry compression pier": 4,
+      "large teal structural pier colored collar": 12,
+      "broad masonry pier upper cap": 4,
+      "long continuous structural facade floor/header girder web": 6,
+      "long continuous structural facade floor/header girder flange": 12,
+      "actual folded standing draught-screen sheet panel": 30,
+      "actual narrow vertically integrated sheet edge trim": 30,
+      "actual upper screen narrow sill rail between facade piers": 12,
+      "roof overhood triangular steel outward support": 4,
+      "horizontal structural overhood frame arm": 4,
+      "continuous overhanging weather hood formed sheet": 1,
+      "long visible raised standing seam on overhood sheet": 18,
+      "broad high front colored industrial fascia": 1
+    }
+  },
+  {
+    "file": "high-cantilevered-timber-lookout-hall-and-open-stair-bay.glb",
+    "sha256": "6727242702faa672277fc31863f62500d2248edc8b1f5df2b9e1f289f4b1a22f",
+    "components": 223,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5828,
+    "materialPrimitives": 14,
+    "bounds": [
+      [
+        -15.147928608941069,
+        0.0,
+        -4.1499999999999995
+      ],
+      [
+        5.45,
+        16.34,
+        6.72914301028196
+      ]
+    ],
+    "bytes": 1791028,
+    "roles": {
+      "actual large stone cliff lookout fixed foundation": 4,
+      "tall massive lookout upper timber support post": 4,
+      "warm upper broad timber bearing capital": 4,
+      "aged green structural timber compression band": 8,
+      "massive beam supporting cantilevered lookout edge": 2,
+      "deep actual angled support raker linked to structural post": 2,
+      "continuous transverse major lookout support header": 3,
+      "actual upper hall and cantilevered lookout platform deck": 1,
+      "full wide contrasting upper lookout structural edge fascia": 2,
+      "upper lookout hall timber pillar": 4,
+      "upper lookout pillar gilt iron cap": 4,
+      "upper timber hall across header": 2,
+      "upper timber hall roof longitudinal bearing": 2,
+      "upper lookout compact pitched weather roof pitched panel": 2,
+      "upper lookout compact pitched weather roof continuous ridge coping": 1,
+      "rear stone gate side jamb above lookout deck": 2,
+      "rear stone gate exposed lintel": 1,
+      "open tall lookout side access stair individual solid step": 35,
+      "open tall lookout side access stair exposed tread nosing": 35,
+      "open tall lookout side access stair load bearing stringer web": 2,
+      "open tall lookout side access stair load bearing stringer flange": 4,
+      "open tall lookout side access stair continuous handrail": 4,
+      "open tall lookout side access stair sloped rail upright": 24,
+      "side stair actual connected upper hall transfer landing": 1,
+      "side stair lower masonry footing": 6,
+      "side stair elevated vertical support pole": 6,
+      "side access stair local transverse support": 3,
+      "route continuous bent guardrail": 18,
+      "route intermediate guardrail post": 27,
+      "route unique guardrail bend/newel": 10
+    }
+  }
+]

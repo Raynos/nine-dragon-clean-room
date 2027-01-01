@@ -1,0 +1,168 @@
+{
+  "scope": "Source-neutral generic model local Y up, independently verified exported bounds and nominal role datums. Tested portions only; no source fit or runtime collision.",
+  "models": [
+    {
+      "file": "tall-red-gold-restaurant-gallery-facade-on-cliff-arches.glb",
+      "actualGLBSHA256": "7d99754ff0970e54b751204e9f7c8cea3c56d347f7388de52a4945f2c8290f54",
+      "actualBoundsMetres": [
+        [
+          -9.025,
+          0.0,
+          -3.96
+        ],
+        [
+          9.025,
+          20.009999999999998,
+          3.7
+        ]
+      ],
+      "basePlaneLocalYMetres": 0,
+      "lowerArchThroughDirection": "local Z",
+      "archBayCenterXMetres": [
+        -5.2,
+        0,
+        5.2
+      ],
+      "galleryWalkSurfaceLocalYMetres": [
+        8.24,
+        12.82,
+        17.4
+      ],
+      "testedUpperCentralAccessLocalXMetres": [
+        -0.8,
+        0,
+        0.8
+      ],
+      "roofTopApproxYMetres": 20.01,
+      "note": "Visual partial gallery facade; source fit and collision untested."
+    },
+    {
+      "file": "tall-double-post-sheltered-open-stair-and-layered-windscreen.glb",
+      "actualGLBSHA256": "6694399b493416618287196f032f3739ad583b960004a94e231ab527541ccf26",
+      "actualBoundsMetres": [
+        [
+          -12.19,
+          0.0,
+          -2.7
+        ],
+        [
+          12.19,
+          17.61,
+          2.775
+        ]
+      ],
+      "basePlaneLocalYMetres": 0,
+      "localAscendingPathDirection": "positive local X",
+      "lowerFlightLocalXMetres": [
+        -10,
+        -1.75
+      ],
+      "upperFlightLocalXMetres": [
+        1.75,
+        10
+      ],
+      "landingSurfaceLocalYMetres": [
+        1.59,
+        8,
+        14.4
+      ],
+      "primaryCentralPathLocalZMetres": [
+        -1.59,
+        1.59
+      ],
+      "screenOutsidePositiveLocalZMetres": 2.63,
+      "addedStructuralBracesOnLocalZMetres": [
+        -1.94,
+        1.94
+      ],
+      "note": "No source collision or staircase safety/engineering claim."
+    },
+    {
+      "file": "twin-stepped-raised-stilt-housing-cradle-and-open-market-undercroft.glb",
+      "actualGLBSHA256": "9442cf8c26cf602b9a169d36e9eb959066d335e40a5bd210d6e881e155d8ac8c",
+      "actualBoundsMetres": [
+        [
+          -8.4695,
+          0.0,
+          -3.8
+        ],
+        [
+          8.4695,
+          9.7,
+          3.8
+        ]
+      ],
+      "basePlaneLocalYMetres": 0,
+      "raisedPlatformLocalYMetres": [
+        6.985,
+        8.435
+      ],
+      "connectedStairLocalXMetres": [
+        -1.9,
+        1.9
+      ],
+      "groundLowerClearUndercroftDirection": "local Z",
+      "note": "Only structural support platform no dwelling envelope."
+    },
+    {
+      "file": "tall-folded-industrial-draught-screen-workshop-front-and-hood.glb",
+      "actualGLBSHA256": "8c251aaa8f5be8c7bd7f023cbc63d4afaf19d26a304938f095cffe32bdb8667d",
+      "actualBoundsMetres": [
+        [
+          -9.16,
+          0.0,
+          -1.4649999999999999
+        ],
+        [
+          9.16,
+          13.489841949017528,
+          3.625
+        ]
+      ],
+      "basePlaneLocalYMetres": 0,
+      "lowerOpenUseableBayLocalCentersXMetres": [
+        -5.6,
+        0,
+        5.6
+      ],
+      "foldedScreenTiersLocalYMetres": [
+        [
+          5.18,
+          8.05
+        ],
+        [
+          8.86,
+          12.11
+        ]
+      ],
+      "openVentilationSlitLocalXWidthMetres": 0.15,
+      "hoodFarEdgePositiveLocalZMetres": 3.55,
+      "note": "Static art, no ventilation functional or source proof."
+    },
+    {
+      "file": "high-cantilevered-timber-lookout-hall-and-open-stair-bay.glb",
+      "actualGLBSHA256": "6727242702faa672277fc31863f62500d2248edc8b1f5df2b9e1f289f4b1a22f",
+      "actualBoundsMetres": [
+        [
+          -15.147928608941069,
+          0.0,
+          -4.1499999999999995
+        ],
+        [
+          5.45,
+          16.34,
+          6.72914301028196
+        ]
+      ],
+      "basePlaneLocalYMetres": 0,
+      "upperLookoutSurfaceYMetres": 10.15,
+      "sideStairLocalXMetres": [
+        -15,
+        -6.02
+      ],
+      "sideStairDirection": "positive local X",
+      "openRearGateAlongLocalZ": true,
+      "note": "Actual source-neutral lookout structure and stairs, no source placement or engineering."
+    }
+  ]
+}

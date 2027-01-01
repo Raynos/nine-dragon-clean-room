@@ -1,0 +1,22 @@
+{
+  "scope": "Actual WebGPU compute dispatch of source-neutral standalone WGSL on reported software adapter only; not native game renderer, timing/FPS or target-device certification.",
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 4,
+    "subgroupMaxSize": 4
+  },
+  "compileMessages": [],
+  "uncapturedErrors": [],
+  "caseCount": 16384,
+  "threeDispatchesBitExact": true,
+  "protectedOriginalTransmissionBitExact": 11270,
+  "strictlyClearerTransmissionCount": 1862,
+  "maxAbsoluteDensityError": 2.147609204101314e-8,
+  "maxAbsoluteTransmissionError": 8.277476934992478e-7,
+  "inputSHA256": "562e46dd12229286b6aa1d6f3e8f41de325dfad6d70d6d25ba00e1619ed2e1a1",
+  "resultSHA256": "04742a783660882f41ee02841f9dbc87e1ba8b0488802476aceb14ffcf684c8c",
+  "shaderSHA256": "c11105ebf5f43e07d23ef730063fe6a6afcb16a7938a177dbd19369b609f1d2f"
+}
