@@ -1,0 +1,487 @@
+{
+  "scope": "Actual generic independent binary GLB decode and mesh topology/UV/embedded map/transform checks; no source or game integration claim.",
+  "models": [
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "sha256": "23509ffe9e8c45ff18422eb662dc7778ebe1bde622a76f6df1d1b7ca745d410e",
+      "actualBinaryBytes": 1313628,
+      "actualMeshEntriesPerNodeUV": 347,
+      "actualUniqueSharedGeometryAccessorTuples": 11,
+      "actualClosedComponentNodes": 347,
+      "actualInstancedTriangles": 28996,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 10,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 20,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -13.51,
+          -0.78,
+          -3.245
+        ],
+        [
+          13.549999999999999,
+          11.459999999999999,
+          3.245
+        ]
+      ]
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "sha256": "c9bd55544788896f803ceba1932bed747737db1bda69a67b7a624785c765d7fa",
+      "actualBinaryBytes": 774220,
+      "actualMeshEntriesPerNodeUV": 284,
+      "actualUniqueSharedGeometryAccessorTuples": 11,
+      "actualClosedComponentNodes": 284,
+      "actualInstancedTriangles": 9084,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 7,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 14,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -10.61499995,
+          -0.5800000000000001,
+          -1.49
+        ],
+        [
+          10.61499995,
+          10.620000000000001,
+          1.64
+        ]
+      ]
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "sha256": "7f93d8f95a6bb30a738c588c6456073af16153a22f0986c2334eee626e182695",
+      "actualBinaryBytes": 1113324,
+      "actualMeshEntriesPerNodeUV": 408,
+      "actualUniqueSharedGeometryAccessorTuples": 10,
+      "actualClosedComponentNodes": 408,
+      "actualInstancedTriangles": 17760,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 9,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 18,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -14.9276345,
+          -0.25,
+          -2.4
+        ],
+        [
+          14.875562799999999,
+          10.8941264,
+          2.56
+        ]
+      ]
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "sha256": "4bba27e3fa688f4880b0d379beec3f6b793fc88adcf9d676fbd10cb8dc091d9d",
+      "actualBinaryBytes": 1627812,
+      "actualMeshEntriesPerNodeUV": 938,
+      "actualUniqueSharedGeometryAccessorTuples": 9,
+      "actualClosedComponentNodes": 938,
+      "actualInstancedTriangles": 32120,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 9,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 18,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -9.790000050000002,
+          -0.22999999999999998,
+          -1.49
+        ],
+        [
+          9.790000050000002,
+          13.03,
+          1.8395970233843564
+        ]
+      ]
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "sha256": "3bf438f68c0a36a9692991b4089a22dcdf3b9c0c622766aac463a1b3dd74b629",
+      "actualBinaryBytes": 822340,
+      "actualMeshEntriesPerNodeUV": 392,
+      "actualUniqueSharedGeometryAccessorTuples": 8,
+      "actualClosedComponentNodes": 392,
+      "actualInstancedTriangles": 12016,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 6,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 12,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -10.0479357,
+          -0.55,
+          -4.1780273
+        ],
+        [
+          10.0479357,
+          6.26,
+          1.5
+        ]
+      ]
+    }
+  ],
+  "uniqueDesigns": 5,
+  "actualTotalTriangles": 99976,
+  "actualTotalClosedComponents": 2369,
+  "actualTotalGLBBytes": 5651324
+}

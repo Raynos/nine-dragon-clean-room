@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "SHA256": "23509ffe9e8c45ff18422eb662dc7778ebe1bde622a76f6df1d1b7ca745d410e",
+      "actualTriangles": 28996,
+      "sharedGeometryAccessorTuples": 11,
+      "actualPerNodeUVPrimitives": 347,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.259726766661805,
+        0.7051293936060096,
+        0.7181971765919958
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "SHA256": "c9bd55544788896f803ceba1932bed747737db1bda69a67b7a624785c765d7fa",
+      "actualTriangles": 9084,
+      "sharedGeometryAccessorTuples": 11,
+      "actualPerNodeUVPrimitives": 284,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.26669629872726436,
+        0.36730917615261843,
+        0.7181933952662285
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "SHA256": "7f93d8f95a6bb30a738c588c6456073af16153a22f0986c2334eee626e182695",
+      "actualTriangles": 17760,
+      "sharedGeometryAccessorTuples": 10,
+      "actualPerNodeUVPrimitives": 408,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.35275987479446813,
+        0.6437612923649486,
+        0.7182048849045531
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "SHA256": "4bba27e3fa688f4880b0d379beec3f6b793fc88adcf9d676fbd10cb8dc091d9d",
+      "actualTriangles": 32120,
+      "sharedGeometryAccessorTuples": 9,
+      "actualPerNodeUVPrimitives": 938,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.3401934640030059,
+        0.3673094886143994,
+        0.7181928861117474
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "SHA256": "3bf438f68c0a36a9692991b4089a22dcdf3b9c0c622766aac463a1b3dd74b629",
+      "actualTriangles": 12016,
+      "sharedGeometryAccessorTuples": 8,
+      "actualPerNodeUVPrimitives": 392,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.24669939010324965,
+        0.35419151502234164,
+        0.36731655501200583
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}
