@@ -1,9 +1,9 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
   "canonicalDesignFamilies": 55,
-  "optionalSameFamilyVariants": 20,
-  "standardGLBFilesInThisDeliveryIndex": 75,
-  "additionalGenericMaterialAndMethodReferences": 5,
+  "optionalSameFamilyVariants": 25,
+  "standardGLBFilesInThisDeliveryIndex": 80,
+  "additionalGenericMaterialAndMethodReferences": 6,
   "totalCanonicalBytes": 77930792,
   "totalCanonicalSceneInstanceTriangles": 1256244,
   "models": [
@@ -559,6 +559,13 @@
           "gitBlobSHA": "3481fc9093f5ab5105cd772a0e54b900489ddfbf",
           "bytes": 2086508,
           "firstPublishedCommit": "0c3327044d8fe24c41af4706bc3ea99626f408d6"
+        },
+        {
+          "kind": "same-art modular role scenes",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-modular-roles/models/cut-face-terrace-bearing-rock-relief-modular-roles.glb",
+          "gitBlobSHA": "67df23406e1090994e0fc75b54f367e0f2cf26e2",
+          "bytes": 1462076,
+          "firstPublishedCommit": "8ec0a3f5b206e852695297bb2949102fff4baf2c"
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-structural-architecture/README.md"
@@ -580,6 +587,13 @@
           "gitBlobSHA": "063cf54b0af0cfd4c65948d9222d05fc6fff193e",
           "bytes": 1893964,
           "firstPublishedCommit": "0c3327044d8fe24c41af4706bc3ea99626f408d6"
+        },
+        {
+          "kind": "same-art modular role scenes",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-modular-roles/models/rock-home-entry-rain-canopy-drain-frame-modular-roles.glb",
+          "gitBlobSHA": "a33c071b346b7d2046729233be2dd63a21cef7b9",
+          "bytes": 1495228,
+          "firstPublishedCommit": "8ec0a3f5b206e852695297bb2949102fff4baf2c"
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-structural-architecture/README.md"
@@ -601,6 +615,13 @@
           "gitBlobSHA": "ecb7392e08d88a6ddb21bc7ffdd275790ddc3f2d",
           "bytes": 1876088,
           "firstPublishedCommit": "0c3327044d8fe24c41af4706bc3ea99626f408d6"
+        },
+        {
+          "kind": "same-art modular role scenes",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-modular-roles/models/side-anchored-rock-opening-service-ledge-modular-roles.glb",
+          "gitBlobSHA": "7463097666cbf653dcd9b0a0c91f0c7f0fd91545",
+          "bytes": 1557396,
+          "firstPublishedCommit": "8ec0a3f5b206e852695297bb2949102fff4baf2c"
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-structural-architecture/README.md"
@@ -622,6 +643,13 @@
           "gitBlobSHA": "40e25640380cef6f404bf6043e936ce63bc0cc2b",
           "bytes": 1853260,
           "firstPublishedCommit": "0c3327044d8fe24c41af4706bc3ea99626f408d6"
+        },
+        {
+          "kind": "same-art modular role scenes",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-modular-roles/models/tall-paired-rock-home-retaining-frame-modular-roles.glb",
+          "gitBlobSHA": "d2ec494607a145309214b88172b0089f754d125c",
+          "bytes": 1315772,
+          "firstPublishedCommit": "8ec0a3f5b206e852695297bb2949102fff4baf2c"
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-structural-architecture/README.md"
@@ -643,6 +671,13 @@
           "gitBlobSHA": "a362dbea903edcddd6068866dfcb55162d29f302",
           "bytes": 1914320,
           "firstPublishedCommit": "0c3327044d8fe24c41af4706bc3ea99626f408d6"
+        },
+        {
+          "kind": "same-art modular role scenes",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-modular-roles/models/tiered-mineral-rock-opening-bank-modular-roles.glb",
+          "gitBlobSHA": "089aebcaa0a700ea73f1f6cdd3afa1e37c5d1304",
+          "bytes": 1353180,
+          "firstPublishedCommit": "8ec0a3f5b206e852695297bb2949102fff4baf2c"
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-rock-opening-structural-architecture/README.md"
@@ -907,6 +942,12 @@
       "README": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-conservative-contact-certificate/README.md",
       "gitTreeSHA": "9cd75006ef6245cf0c36e1e904fc2e036049a432",
       "firstPublishedCommit": "0f23f53de05a470b7c4398510f4d756bdab80d52"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-far-chromatic-mipmap-array",
+      "README": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-far-chromatic-mipmap-array/README.md",
+      "gitTreeSHA": "39f0d8c1fa91e04408f232ef3ccc370333fc3dfa",
+      "firstPublishedCommit": "8ec0a3f5b206e852695297bb2949102fff4baf2c"
     },
     {
       "bankPath": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-neutral-mineral-substrate",
