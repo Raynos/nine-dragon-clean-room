@@ -1,0 +1,240 @@
+{
+  "scope": "Independent actual embedded PBR maps comparison of source-free variants. Every original base, normal and roughness-metalness texel preserved under one common integer cyclic shift per triple. Actual geometry refinement in four models deliberately distinct; prior render variants not independent model counts.",
+  "allTextureTriplesExactCommonCyclicPhase": true,
+  "models": [
+    {
+      "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+      "originalVariantModelSHA256": "e5915fbaae8fbf1a66821b0f8689f739b902012dda0f81d867dd44bac0767942",
+      "finalModelSHA256": "be9914f18a0d5544a3a3c24c4ee9d3c655f576e01254dedf59ccc30e2b191b01",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "open-industrial-rolling-bed-structural-shelter-and-bearing-bank.glb",
+      "originalVariantModelSHA256": "101954ea8f8958b236a359a549c011b141ee149df2f64b4af2b6bd02c311505f",
+      "finalModelSHA256": "ec812fd1767417bda7b701b8207882a3b8aaf477796196978e32f71a431bda1a",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules.glb",
+      "originalVariantModelSHA256": "53781400916c0b35c0709f4fd08536816320d4152365f78c1b2418e9ca3d2ffa",
+      "finalModelSHA256": "53781400916c0b35c0709f4fd08536816320d4152365f78c1b2418e9ca3d2ffa",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": true,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+      "originalVariantModelSHA256": "f550dab2357a258df6e8c6fb5499f58aa6f195bb717c86965bb08700ef6fa041",
+      "finalModelSHA256": "495d40967d17706f351837e2a784f15bd544073ed55244405105687d8c9182e6",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+      "originalVariantModelSHA256": "be540e34935d64cfbc7330098c7919e4a0aca7f36a266bff57301cf38ca57812",
+      "finalModelSHA256": "5945e160d83aa65b7a4b177dbe05017dd01eb07c564686914f2d2ae410a670ec",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    }
+  ]
+}

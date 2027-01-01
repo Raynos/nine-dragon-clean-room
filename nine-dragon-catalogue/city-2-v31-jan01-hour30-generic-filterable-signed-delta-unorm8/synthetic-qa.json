@@ -1,0 +1,41 @@
+{
+  "status": "PASS_SYNTHETIC_CPU_ONLY",
+  "mip_levels": 7,
+  "synthetic_base_texels": 1457,
+  "filtered_uv_lod_samples": 10200,
+  "mixed_role_samples": 7376,
+  "protected_only_samples_zero_exact": 571,
+  "same_channel_step_for_all_mips": [
+    0.0037767027970403433,
+    0.0024354637134820223,
+    0.0014936230145394802
+  ],
+  "max_texel_error_by_channel": [
+    0.001886419951915741,
+    0.0012163519859313965,
+    0.0007467069081030786
+  ],
+  "max_trilinear_error_by_channel": [
+    0.0017076218766934464,
+    0.0011242846208194303,
+    0.0007043817070530624
+  ],
+  "p95_trilinear_error_by_channel": [
+    0.0012346968473365273,
+    0.0008195014776497132,
+    0.00043625178326915003
+  ],
+  "bound_half_quantization_step": [
+    0.0018883513985201716,
+    0.0012177318567410111,
+    0.0007468115072697401
+  ],
+  "protected_nonzero_input_rejected": true,
+  "theoretical_uncompressed_delta_storage": {
+    "texels": 1970,
+    "rgba8_bytes": 7880,
+    "rgba16f_bytes": 15760,
+    "saving_fraction": 0.5
+  },
+  "native_GPU_or_game_integration": false
+}

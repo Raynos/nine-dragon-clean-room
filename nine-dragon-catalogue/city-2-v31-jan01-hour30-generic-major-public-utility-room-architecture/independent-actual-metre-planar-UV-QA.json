@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "riverside-tiered-washing-gallery.glb",
+      "SHA256": "7713a6a7e42a95d40a86373eef716354024a529b473cd478dfbdd51ba54d3114",
+      "actualTriangles": 40112,
+      "sharedGeometryAccessorTuples": 26,
+      "actualPerNodeUVPrimitives": 436,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12803604438730293,
+        0.6778450684530112,
+        1.2626493300845356
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "two-level-receiving-records-inspection-gallery.glb",
+      "SHA256": "f626162b506711d558679ec760a22654c0793aafddcf0abed2f866b5fa9f2081",
+      "actualTriangles": 49484,
+      "sharedGeometryAccessorTuples": 23,
+      "actualPerNodeUVPrimitives": 811,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10921961367219242,
+        0.7109019616856207,
+        1.2627343759626326
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "stepped-school-service-teaching-courtyard.glb",
+      "SHA256": "8ddda1b0903ed5196749e7dacef2c85ff709beb96a9453a7ee348827e9ef07dd",
+      "actualTriangles": 31860,
+      "sharedGeometryAccessorTuples": 27,
+      "actualPerNodeUVPrimitives": 586,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1185947687035166,
+        0.6154505050772962,
+        1.2625868085583292
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "wheel-pin-grease-service-gantry-shop.glb",
+      "SHA256": "fcfe964e0e8d7ed7d99c3c8cc4fc1838eb3b9d617d53dc0f575c375734435ee9",
+      "actualTriangles": 38248,
+      "sharedGeometryAccessorTuples": 23,
+      "actualPerNodeUVPrimitives": 522,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12803760347912424,
+        0.6591737737434816,
+        1.2624888379132628
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "dry-grain-weighing-and-storage-hall.glb",
+      "SHA256": "6ff5cc602dddc16e134af85571770955f0fd71ac45355545106fd98b522bf189",
+      "actualTriangles": 46276,
+      "sharedGeometryAccessorTuples": 29,
+      "actualPerNodeUVPrimitives": 665,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12485901175949948,
+        0.656624023709631,
+        1.2626523626246173
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

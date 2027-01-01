@@ -1,0 +1,4418 @@
+{
+  "scope": "Five independently authored source-neutral original major public/industrial room architecture systems. Freely designed local geometry and PBR base-color, normal, metallic-roughness textures. Actual independent local empty route clearance only; no source measurements, assets, identity, nav, actual source fit or installation. Fittings are integrated and not counted separately.",
+  "modelCount": 5,
+  "actualTotalModelBytes": 13625120,
+  "actualTotalInstanceTriangles": 205980,
+  "models": [
+    {
+      "model": "riverside-tiered-washing-gallery.glb",
+      "description": "Complete original two-tier open timber and oxidized iron riverside washing/drying service gallery, physical basin/linen forms, separate real stair and clear public access.",
+      "sha256": "7713a6a7e42a95d40a86373eef716354024a529b473cd478dfbdd51ba54d3114",
+      "bytes": 3291972,
+      "actualInstanceTriangleCount": 40112,
+      "uniqueMeshTriangleCount": 7860,
+      "closedComponents": 436,
+      "styleCounts": {
+        "foundation": 1,
+        "stone-pier": 5,
+        "green-i": 24,
+        "timber-deck": 97,
+        "stair-timber": 18,
+        "stair-edge": 18,
+        "bronze-rail": 8,
+        "green-rail": 41,
+        "rail-foot": 61,
+        "carbon-steel": 2,
+        "dark-rail": 33,
+        "wall-plaster": 16,
+        "dark-timber": 23,
+        "rust-timber": 4,
+        "brick-plinth": 2,
+        "jade-panel": 8,
+        "cream-wall-tile": 30,
+        "bronze": 12,
+        "timber-post": 10,
+        "lndry-ivory": 2,
+        "lndry-blue": 2,
+        "lndry-red": 2,
+        "lndry-ochre": 1,
+        "lndry-moss": 2,
+        "weather-roof": 11,
+        "ivory-lamp": 3
+      },
+      "bounds": [
+        [
+          -8.2,
+          -2.35,
+          -4.8
+        ],
+        [
+          8.2,
+          6.4986,
+          4.46
+        ]
+      ],
+      "styleMeshQA": {
+        "foundation": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-pier": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "timber-deck": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9991999999999998,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "wall-plaster": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "rust-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-plinth": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "jade-panel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-wall-tile": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "timber-post": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.835,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lndry-ivory": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.022555940000000024,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.16354384482875117
+            ],
+            [
+              0.5,
+              0.5,
+              0.17781081429037757
+            ]
+          ]
+        },
+        "lndry-blue": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.02255593999999998,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.178454600499527
+            ],
+            [
+              0.5,
+              0.5,
+              0.1832573870852182
+            ]
+          ]
+        },
+        "lndry-red": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.022555940000000028,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.17436929650451133
+            ],
+            [
+              0.5,
+              0.5,
+              0.15676528810614485
+            ]
+          ]
+        },
+        "lndry-ochre": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.022555939999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.15939716372345208
+            ],
+            [
+              0.5,
+              0.5,
+              0.1559114548016323
+            ]
+          ]
+        },
+        "lndry-moss": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.022555939999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.17298267824385408
+            ],
+            [
+              0.5,
+              0.5,
+              0.16546389753397975
+            ]
+          ]
+        },
+        "weather-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "ivory-lamp": {
+          "triangles": 120,
+          "weldedVertices": 62,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6275839999999994,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "lower-open-washing-deck-public-walk",
+          "localMin": [
+            -7.0,
+            0.095,
+            -0.9
+          ],
+          "localMax": [
+            3.68,
+            2.46,
+            3.78
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-drying-gallery-open-public-walk",
+          "localMin": [
+            -7.0,
+            3.37,
+            -0.87
+          ],
+          "localMax": [
+            2.8,
+            5.73,
+            1.57
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-stair-head-and-rear-connecting-walk",
+          "localMin": [
+            2.3,
+            3.37,
+            -3.33
+          ],
+          "localMax": [
+            7.32,
+            5.23,
+            -2.62
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-01",
+          "localMin": [
+            4.47,
+            0.21555555555555556,
+            3.7269999999999994
+          ],
+          "localMax": [
+            7.3100000000000005,
+            2.0805555555555553,
+            4.023
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-02",
+          "localMin": [
+            4.47,
+            0.3961111111111111,
+            3.3569999999999993
+          ],
+          "localMax": [
+            7.3100000000000005,
+            2.261111111111111,
+            3.6529999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-03",
+          "localMin": [
+            4.47,
+            0.5766666666666667,
+            2.986999999999999
+          ],
+          "localMax": [
+            7.3100000000000005,
+            2.4416666666666664,
+            3.2829999999999995
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-04",
+          "localMin": [
+            4.47,
+            0.7572222222222222,
+            2.6169999999999995
+          ],
+          "localMax": [
+            7.3100000000000005,
+            2.6222222222222222,
+            2.913
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-05",
+          "localMin": [
+            4.47,
+            0.9377777777777778,
+            2.2469999999999994
+          ],
+          "localMax": [
+            7.3100000000000005,
+            2.8027777777777776,
+            2.5429999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-06",
+          "localMin": [
+            4.47,
+            1.1183333333333332,
+            1.8769999999999993
+          ],
+          "localMax": [
+            7.3100000000000005,
+            2.9833333333333334,
+            2.1729999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-07",
+          "localMin": [
+            4.47,
+            1.2988888888888888,
+            1.5069999999999997
+          ],
+          "localMax": [
+            7.3100000000000005,
+            3.1638888888888888,
+            1.803
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-08",
+          "localMin": [
+            4.47,
+            1.4794444444444443,
+            1.1369999999999996
+          ],
+          "localMax": [
+            7.3100000000000005,
+            3.344444444444444,
+            1.4329999999999998
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-09",
+          "localMin": [
+            4.47,
+            1.66,
+            0.7669999999999997
+          ],
+          "localMax": [
+            7.3100000000000005,
+            3.525,
+            1.0629999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-10",
+          "localMin": [
+            4.47,
+            1.8405555555555555,
+            0.3969999999999995
+          ],
+          "localMax": [
+            7.3100000000000005,
+            3.7055555555555557,
+            0.6929999999999995
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-11",
+          "localMin": [
+            4.47,
+            2.0211111111111113,
+            0.026999999999999434
+          ],
+          "localMax": [
+            7.3100000000000005,
+            3.886111111111111,
+            0.32299999999999945
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-12",
+          "localMin": [
+            4.47,
+            2.2016666666666667,
+            -0.3430000000000007
+          ],
+          "localMax": [
+            7.3100000000000005,
+            4.066666666666666,
+            -0.04700000000000067
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-13",
+          "localMin": [
+            4.47,
+            2.3822222222222225,
+            -0.7129999999999999
+          ],
+          "localMax": [
+            7.3100000000000005,
+            4.247222222222222,
+            -0.41699999999999987
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-14",
+          "localMin": [
+            4.47,
+            2.562777777777778,
+            -1.0830000000000002
+          ],
+          "localMax": [
+            7.3100000000000005,
+            4.427777777777777,
+            -0.787
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-15",
+          "localMin": [
+            4.47,
+            2.7433333333333336,
+            -1.4530000000000003
+          ],
+          "localMax": [
+            7.3100000000000005,
+            4.608333333333333,
+            -1.157
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-16",
+          "localMin": [
+            4.47,
+            2.923888888888889,
+            -1.8230000000000004
+          ],
+          "localMax": [
+            7.3100000000000005,
+            4.788888888888889,
+            -1.5270000000000001
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-17",
+          "localMin": [
+            4.47,
+            3.1044444444444443,
+            -2.1930000000000005
+          ],
+          "localMax": [
+            7.3100000000000005,
+            4.969444444444444,
+            -1.8970000000000002
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "washing-open-stair-tread-18",
+          "localMin": [
+            4.47,
+            3.285,
+            -2.5630000000000006
+          ],
+          "localMax": [
+            7.3100000000000005,
+            5.15,
+            -2.2670000000000003
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "two-level-receiving-records-inspection-gallery.glb",
+      "description": "Complete original double-height receiving/records inspection gallery with real open rear and return upper walkway, integrated check-in counters/shelves and separate service stair.",
+      "sha256": "f626162b506711d558679ec760a22654c0793aafddcf0abed2f866b5fa9f2081",
+      "bytes": 2766292,
+      "actualInstanceTriangleCount": 49484,
+      "uniqueMeshTriangleCount": 2108,
+      "closedComponents": 811,
+      "styleCounts": {
+        "foundation": 1,
+        "cream-floor": 112,
+        "wall-solid": 29,
+        "oxblood-timber": 124,
+        "rust-timber": 30,
+        "jade-panel": 17,
+        "dark-timber": 29,
+        "red-post": 5,
+        "bronze": 32,
+        "ochre-floor": 60,
+        "stair-stone": 20,
+        "stair-edge": 20,
+        "bronze-rail": 7,
+        "green-rail": 20,
+        "rail-foot": 60,
+        "carbon-steel": 2,
+        "dark-rail": 50,
+        "weather-roof": 17,
+        "red-i": 4,
+        "oxide-roof": 17,
+        "pale-cabinet": 32,
+        "record-paper": 120,
+        "bronze-lamp": 3
+      },
+      "bounds": [
+        [
+          -9.165000000000001,
+          -0.365,
+          -5.255000000000001
+        ],
+        [
+          9.165000000000001,
+          7.0086,
+          5.24
+        ]
+      ],
+      "styleMeshQA": {
+        "foundation": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wall-solid": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxblood-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "rust-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "jade-panel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "red-post": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.835,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-stone": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 1.0,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "weather-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "red-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxide-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "pale-cabinet": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "record-paper": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-lamp": {
+          "triangles": 120,
+          "weldedVertices": 62,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6275839999999994,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "lower-open-receiving-public-court",
+          "localMin": [
+            -4.6,
+            0.095,
+            -2.03
+          ],
+          "localMax": [
+            6.55,
+            2.65,
+            4.42
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-rear-open-record-retrieval-aisle",
+          "localMin": [
+            -5.08,
+            3.44,
+            -4.13
+          ],
+          "localMax": [
+            8.48,
+            5.3,
+            -3.4
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-receiving-stair-head-access",
+          "localMin": [
+            -8.19,
+            3.44,
+            -4.05
+          ],
+          "localMax": [
+            -5.6,
+            5.3,
+            -3.27
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-open-right-return-gallery",
+          "localMin": [
+            7.2,
+            3.44,
+            -3.13
+          ],
+          "localMax": [
+            8.5,
+            5.4,
+            2.77
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-front-open-record-gallery",
+          "localMin": [
+            -4.52,
+            3.44,
+            3.14
+          ],
+          "localMax": [
+            6.82,
+            5.32,
+            4.43
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-01",
+          "localMin": [
+            -8.2,
+            0.2005,
+            3.8950000000000005
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.0655,
+            4.1930000000000005
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-02",
+          "localMin": [
+            -8.2,
+            0.366,
+            3.5230000000000006
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.231,
+            3.8210000000000006
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-03",
+          "localMin": [
+            -8.2,
+            0.5315000000000001,
+            3.1510000000000007
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.3965,
+            3.4490000000000007
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-04",
+          "localMin": [
+            -8.2,
+            0.6970000000000001,
+            2.7790000000000004
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.562,
+            3.0770000000000004
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-05",
+          "localMin": [
+            -8.2,
+            0.8625,
+            2.4070000000000005
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.7275,
+            2.7050000000000005
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-06",
+          "localMin": [
+            -8.2,
+            1.028,
+            2.0350000000000006
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.893,
+            2.3330000000000006
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-07",
+          "localMin": [
+            -8.2,
+            1.1935,
+            1.6630000000000003
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.0585,
+            1.9610000000000003
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-08",
+          "localMin": [
+            -8.2,
+            1.359,
+            1.2910000000000004
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.224,
+            1.5890000000000004
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-09",
+          "localMin": [
+            -8.2,
+            1.5245,
+            0.9190000000000005
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.3895,
+            1.2170000000000005
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-10",
+          "localMin": [
+            -8.2,
+            1.69,
+            0.5470000000000006
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.5549999999999997,
+            0.8450000000000005
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-11",
+          "localMin": [
+            -8.2,
+            1.8555,
+            0.17500000000000068
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.7205,
+            0.4730000000000007
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-12",
+          "localMin": [
+            -8.2,
+            2.0210000000000004,
+            -0.1969999999999992
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.886,
+            0.10100000000000078
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-13",
+          "localMin": [
+            -8.2,
+            2.1865,
+            -0.569
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.0515,
+            -0.27099999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-14",
+          "localMin": [
+            -8.2,
+            2.3520000000000003,
+            -0.9409999999999998
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.2170000000000005,
+            -0.6429999999999999
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-15",
+          "localMin": [
+            -8.2,
+            2.5175,
+            -1.3129999999999997
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.3825,
+            -1.0149999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-16",
+          "localMin": [
+            -8.2,
+            2.6830000000000003,
+            -1.6849999999999996
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.548,
+            -1.3869999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-17",
+          "localMin": [
+            -8.2,
+            2.8485000000000005,
+            -2.0569999999999995
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.7135,
+            -1.7589999999999995
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-18",
+          "localMin": [
+            -8.2,
+            3.0140000000000002,
+            -2.4289999999999994
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.879,
+            -2.1309999999999993
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-19",
+          "localMin": [
+            -8.2,
+            3.1795000000000004,
+            -2.8009999999999993
+          ],
+          "localMax": [
+            -5.569999999999999,
+            5.0445,
+            -2.5029999999999992
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-20",
+          "localMin": [
+            -8.2,
+            3.345,
+            -3.172999999999999
+          ],
+          "localMax": [
+            -5.569999999999999,
+            5.21,
+            -2.874999999999999
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "stepped-school-service-teaching-courtyard.glb",
+      "description": "Complete original low-rise stepped school teaching/service court with two open broad stair accesses, three open classroom frontage bays and sheltered teaching furniture/chalk walls.",
+      "sha256": "8ddda1b0903ed5196749e7dacef2c85ff709beb96a9453a7ee348827e9ef07dd",
+      "bytes": 2531848,
+      "actualInstanceTriangleCount": 31860,
+      "uniqueMeshTriangleCount": 1732,
+      "closedComponents": 586,
+      "styleCounts": {
+        "foundation": 1,
+        "cream-floor": 144,
+        "stone-pier": 1,
+        "ochre-floor": 80,
+        "brick-plinth": 3,
+        "jade-panel": 18,
+        "cream-wall-tile": 3,
+        "stair-stone": 20,
+        "stair-edge": 20,
+        "bronze-rail": 9,
+        "green-rail": 46,
+        "rail-foot": 37,
+        "carbon-steel": 4,
+        "wall-solid": 23,
+        "red-post": 13,
+        "oxblood-timber": 11,
+        "rust-timber": 73,
+        "green-roof": 16,
+        "red-i": 2,
+        "dark-timber": 3,
+        "chalkboard": 3,
+        "chalk-white": 9,
+        "pale-cabinet": 35,
+        "ivory-lamp": 3,
+        "dark-rail": 3,
+        "walk-stone": 2,
+        "green-iron": 4
+      },
+      "bounds": [
+        [
+          -8.65,
+          -0.355,
+          -5.26
+        ],
+        [
+          8.65,
+          5.5686,
+          5.05
+        ]
+      ],
+      "styleMeshQA": {
+        "foundation": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-pier": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-plinth": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "jade-panel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-wall-tile": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-stone": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 1.0,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wall-solid": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "red-post": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.835,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxblood-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "rust-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "red-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "chalkboard": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "chalk-white": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pale-cabinet": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ivory-lamp": {
+          "triangles": 120,
+          "weldedVertices": 62,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6275839999999994,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "walk-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-iron": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "school-lower-open-service-and-public-court",
+          "localMin": [
+            -3.65,
+            0.095,
+            0.25
+          ],
+          "localMax": [
+            3.65,
+            2.62,
+            4.77
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-upper-teaching-access-cross-walk",
+          "localMin": [
+            -7.72,
+            1.85,
+            -1.74
+          ],
+          "localMax": [
+            7.72,
+            4.12,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-left-class-access-landing",
+          "localMin": [
+            -7.3,
+            1.85,
+            -0.98
+          ],
+          "localMax": [
+            -4.2,
+            3.7,
+            -0.47
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-right-class-access-landing",
+          "localMin": [
+            4.2,
+            1.85,
+            -0.98
+          ],
+          "localMax": [
+            7.3,
+            3.7,
+            -0.47
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-01",
+          "localMin": [
+            -7.36,
+            0.20650000000000002,
+            2.342
+          ],
+          "localMax": [
+            -4.15,
+            2.0715,
+            2.563
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-02",
+          "localMin": [
+            -7.36,
+            0.378,
+            2.047
+          ],
+          "localMax": [
+            -4.15,
+            2.243,
+            2.2680000000000002
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-03",
+          "localMin": [
+            -7.36,
+            0.5495000000000001,
+            1.7519999999999998
+          ],
+          "localMax": [
+            -4.15,
+            2.4145,
+            1.9729999999999999
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-04",
+          "localMin": [
+            -7.36,
+            0.7210000000000001,
+            1.4569999999999999
+          ],
+          "localMax": [
+            -4.15,
+            2.586,
+            1.678
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-05",
+          "localMin": [
+            -7.36,
+            0.8925000000000001,
+            1.162
+          ],
+          "localMax": [
+            -4.15,
+            2.7575,
+            1.383
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-06",
+          "localMin": [
+            -7.36,
+            1.064,
+            0.867
+          ],
+          "localMax": [
+            -4.15,
+            2.9290000000000003,
+            1.088
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-07",
+          "localMin": [
+            -7.36,
+            1.2355,
+            0.5719999999999998
+          ],
+          "localMax": [
+            -4.15,
+            3.1005000000000003,
+            0.7929999999999998
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-08",
+          "localMin": [
+            -7.36,
+            1.407,
+            0.27699999999999964
+          ],
+          "localMax": [
+            -4.15,
+            3.2720000000000002,
+            0.4979999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-09",
+          "localMin": [
+            -7.36,
+            1.5785,
+            -0.018000000000000273
+          ],
+          "localMax": [
+            -4.15,
+            3.4435000000000002,
+            0.20299999999999976
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-west-open-stair-tread-10",
+          "localMin": [
+            -7.36,
+            1.75,
+            -0.3130000000000002
+          ],
+          "localMax": [
+            -4.15,
+            3.615,
+            -0.09200000000000016
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-01",
+          "localMin": [
+            4.15,
+            0.20650000000000002,
+            2.342
+          ],
+          "localMax": [
+            7.36,
+            2.0715,
+            2.563
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-02",
+          "localMin": [
+            4.15,
+            0.378,
+            2.047
+          ],
+          "localMax": [
+            7.36,
+            2.243,
+            2.2680000000000002
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-03",
+          "localMin": [
+            4.15,
+            0.5495000000000001,
+            1.7519999999999998
+          ],
+          "localMax": [
+            7.36,
+            2.4145,
+            1.9729999999999999
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-04",
+          "localMin": [
+            4.15,
+            0.7210000000000001,
+            1.4569999999999999
+          ],
+          "localMax": [
+            7.36,
+            2.586,
+            1.678
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-05",
+          "localMin": [
+            4.15,
+            0.8925000000000001,
+            1.162
+          ],
+          "localMax": [
+            7.36,
+            2.7575,
+            1.383
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-06",
+          "localMin": [
+            4.15,
+            1.064,
+            0.867
+          ],
+          "localMax": [
+            7.36,
+            2.9290000000000003,
+            1.088
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-07",
+          "localMin": [
+            4.15,
+            1.2355,
+            0.5719999999999998
+          ],
+          "localMax": [
+            7.36,
+            3.1005000000000003,
+            0.7929999999999998
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-08",
+          "localMin": [
+            4.15,
+            1.407,
+            0.27699999999999964
+          ],
+          "localMax": [
+            7.36,
+            3.2720000000000002,
+            0.4979999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-09",
+          "localMin": [
+            4.15,
+            1.5785,
+            -0.018000000000000273
+          ],
+          "localMax": [
+            7.36,
+            3.4435000000000002,
+            0.20299999999999976
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "school-east-open-stair-tread-10",
+          "localMin": [
+            4.15,
+            1.75,
+            -0.3130000000000002
+          ],
+          "localMax": [
+            7.36,
+            3.615,
+            -0.09200000000000016
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "wheel-pin-grease-service-gantry-shop.glb",
+      "description": "Complete original heavy wheel-pin servicing grease shop, real open rail-hung front leaves, brick/ribbed metal enclosure, fixed structural gantry and nonfunctional decorative actual annular wheel cradle. No rail tracks.",
+      "sha256": "fcfe964e0e8d7ed7d99c3c8cc4fc1838eb3b9d617d53dc0f575c375734435ee9",
+      "bytes": 2109552,
+      "actualInstanceTriangleCount": 38248,
+      "uniqueMeshTriangleCount": 2984,
+      "closedComponents": 522,
+      "styleCounts": {
+        "foundation": 1,
+        "walk-stone": 126,
+        "brick-plinth": 27,
+        "zinc-iron": 46,
+        "carbon-steel": 103,
+        "oxide-red": 52,
+        "red-i": 30,
+        "carbon-i": 8,
+        "zinc-drum": 5,
+        "bronze": 6,
+        "weather-roof": 32,
+        "oxide-roof": 6,
+        "rail-foot": 4,
+        "machine-steel": 7,
+        "wheel-metal": 18,
+        "wheel-rim": 2,
+        "machined-rim": 2,
+        "axle-drum": 3,
+        "rust-timber": 30,
+        "dark-drum": 4,
+        "zinc-channel": 2,
+        "ivory-lamp": 4,
+        "dark-rail": 4
+      },
+      "bounds": [
+        [
+          -8.39,
+          -0.41000000000000003,
+          -5.484999999999999
+        ],
+        [
+          8.39,
+          6.51,
+          5.53
+        ]
+      ],
+      "styleMeshQA": {
+        "foundation": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "walk-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-plinth": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "zinc-iron": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxide-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "red-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "zinc-drum": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "weather-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "oxide-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "machine-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wheel-metal": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wheel-rim": {
+          "triangles": 256,
+          "weldedVertices": 128,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4404359109836112,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "machined-rim": {
+          "triangles": 224,
+          "weldedVertices": 112,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.32897494876101513,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "axle-drum": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "rust-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-drum": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "zinc-channel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5102000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ivory-lamp": {
+          "triangles": 120,
+          "weldedVertices": 62,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6275839999999994,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "grease-service-main-front-open-sliding-door",
+          "localMin": [
+            -2.85,
+            0.11,
+            0.82
+          ],
+          "localMax": [
+            2.85,
+            3.35,
+            4.9
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "grease-service-left-mechanic-route",
+          "localMin": [
+            -6.45,
+            0.11,
+            -2.42
+          ],
+          "localMax": [
+            -2.75,
+            2.65,
+            4.3
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "grease-service-right-mechanic-route",
+          "localMin": [
+            2.75,
+            0.11,
+            -2.42
+          ],
+          "localMax": [
+            6.45,
+            2.65,
+            4.3
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "dry-grain-weighing-and-storage-hall.glb",
+      "description": "Complete original dry grain goods architecture with elevated bin service gallery, tapered bin/chute physical art, weighing areas, bag handling ledges and open public approach, no mill/actual source placement.",
+      "sha256": "6ff5cc602dddc16e134af85571770955f0fd71ac45355545106fd98b522bf189",
+      "bytes": 2925456,
+      "actualInstanceTriangleCount": 46276,
+      "uniqueMeshTriangleCount": 2472,
+      "closedComponents": 665,
+      "styleCounts": {
+        "foundation": 3,
+        "ochre-floor": 192,
+        "brick-plinth": 25,
+        "wall-plaster": 23,
+        "dark-timber": 77,
+        "oxblood-timber": 49,
+        "jade-panel": 7,
+        "timber-post": 8,
+        "bronze": 40,
+        "stair-stone": 20,
+        "stair-edge": 20,
+        "bronze-rail": 5,
+        "green-rail": 28,
+        "rail-foot": 36,
+        "carbon-steel": 2,
+        "dark-rail": 23,
+        "grain-hopper": 2,
+        "pale-cabinet": 9,
+        "rust-timber": 22,
+        "zinc-channel": 4,
+        "enamel-hopper": 2,
+        "jute-sack": 18,
+        "timber-deck": 2,
+        "machine-steel": 2,
+        "green-i": 4,
+        "green-roof": 17,
+        "red-i": 4,
+        "oxide-roof": 17,
+        "ivory-lamp": 4
+      },
+      "bounds": [
+        [
+          -9.1,
+          -0.405,
+          -5.31
+        ],
+        [
+          9.1,
+          6.8886,
+          5.34
+        ]
+      ],
+      "styleMeshQA": {
+        "foundation": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-plinth": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wall-plaster": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxblood-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "jade-panel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "timber-post": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.835,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-stone": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 1.0,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "grain-hopper": {
+          "triangles": 20,
+          "weldedVertices": 12,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.8656,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pale-cabinet": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "rust-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "zinc-channel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5102000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "enamel-hopper": {
+          "triangles": 20,
+          "weldedVertices": 12,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.8656,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "jute-sack": {
+          "triangles": 224,
+          "weldedVertices": 114,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5985848494632792,
+          "bounds": [
+            [
+              -0.4975020826390129,
+              -0.5,
+              -0.4961361792895129
+            ],
+            [
+              0.4975020826390129,
+              0.5,
+              0.4961361792895129
+            ]
+          ]
+        },
+        "timber-deck": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "machine-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "red-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxide-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "ivory-lamp": {
+          "triangles": 120,
+          "weldedVertices": 62,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6275839999999994,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "dry-goods-public-front-approach",
+          "localMin": [
+            -5.3,
+            0.095,
+            0.9
+          ],
+          "localMax": [
+            5.3,
+            2.64,
+            4.88
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-clear-central-weigh-approach",
+          "localMin": [
+            -2.12,
+            0.095,
+            -2.25
+          ],
+          "localMax": [
+            2.12,
+            2.64,
+            4.88
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-raised-grain-service-aisle",
+          "localMin": [
+            -8.35,
+            3.44,
+            -3.01
+          ],
+          "localMax": [
+            8.24,
+            5.5,
+            -1.99
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-upper-stair-head-service-access",
+          "localMin": [
+            5.9,
+            3.44,
+            -2.85
+          ],
+          "localMax": [
+            8.18,
+            5.32,
+            -1.99
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-01",
+          "localMin": [
+            5.89,
+            0.2005,
+            3.9539999999999997
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.0655,
+            4.183
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-02",
+          "localMin": [
+            5.89,
+            0.366,
+            3.651
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.231,
+            3.88
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-03",
+          "localMin": [
+            5.89,
+            0.5315000000000001,
+            3.348
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.3965,
+            3.577
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-04",
+          "localMin": [
+            5.89,
+            0.6970000000000001,
+            3.045
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.562,
+            3.274
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-05",
+          "localMin": [
+            5.89,
+            0.8625,
+            2.742
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.7275,
+            2.971
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-06",
+          "localMin": [
+            5.89,
+            1.028,
+            2.439
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.893,
+            2.668
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-07",
+          "localMin": [
+            5.89,
+            1.1935,
+            2.1359999999999997
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.0585,
+            2.3649999999999998
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-08",
+          "localMin": [
+            5.89,
+            1.359,
+            1.8329999999999997
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.224,
+            2.062
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-09",
+          "localMin": [
+            5.89,
+            1.5245,
+            1.5299999999999998
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.3895,
+            1.759
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-10",
+          "localMin": [
+            5.89,
+            1.69,
+            1.2269999999999999
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.5549999999999997,
+            1.456
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-11",
+          "localMin": [
+            5.89,
+            1.8555,
+            0.924
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.7205,
+            1.153
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-12",
+          "localMin": [
+            5.89,
+            2.0210000000000004,
+            0.6210000000000001
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.886,
+            0.85
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-13",
+          "localMin": [
+            5.89,
+            2.1865,
+            0.3179999999999996
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.0515,
+            0.5469999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-14",
+          "localMin": [
+            5.89,
+            2.3520000000000003,
+            0.014999999999999701
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.2170000000000005,
+            0.2439999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-15",
+          "localMin": [
+            5.89,
+            2.5175,
+            -0.28800000000000026
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.3825,
+            -0.05900000000000024
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-16",
+          "localMin": [
+            5.89,
+            2.6830000000000003,
+            -0.5910000000000001
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.548,
+            -0.36200000000000015
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-17",
+          "localMin": [
+            5.89,
+            2.8485000000000005,
+            -0.894
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.7135,
+            -0.6650000000000001
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-18",
+          "localMin": [
+            5.89,
+            3.0140000000000002,
+            -1.197
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.879,
+            -0.9680000000000001
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-19",
+          "localMin": [
+            5.89,
+            3.1795000000000004,
+            -1.5
+          ],
+          "localMax": [
+            8.149999999999999,
+            5.0445,
+            -1.271
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-20",
+          "localMin": [
+            5.89,
+            3.345,
+            -1.803
+          ],
+          "localMax": [
+            8.149999999999999,
+            5.21,
+            -1.5739999999999998
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+    "sha256": "be9914f18a0d5544a3a3c24c4ee9d3c655f576e01254dedf59ccc30e2b191b01",
+    "triangles": 5868,
+    "bytes": 1635280,
+    "materialPrimitives": 12,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.25,
+        0.0,
+        -5.617499828338623
+      ],
+      [
+        11.25,
+        9.739999771118164,
+        5.617499828338623
+      ]
+    ]
+  },
+  {
+    "file": "open-industrial-rolling-bed-structural-shelter-and-bearing-bank.glb",
+    "sha256": "ec812fd1767417bda7b701b8207882a3b8aaf477796196978e32f71a431bda1a",
+    "triangles": 4220,
+    "bytes": 1433964,
+    "materialPrimitives": 13,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.265913009643555,
+        0.0,
+        -4.159999847412109
+      ],
+      [
+        10.265913009643555,
+        6.019999980926514,
+        4.159999847412109
+      ]
+    ]
+  },
+  {
+    "file": "curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules.glb",
+    "sha256": "53781400916c0b35c0709f4fd08536816320d4152365f78c1b2418e9ca3d2ffa",
+    "triangles": 6200,
+    "bytes": 1367200,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.829318523406982,
+        0.0,
+        -2.0821096897125244
+      ],
+      [
+        7.829318523406982,
+        8.819999694824219,
+        2.0821096897125244
+      ]
+    ]
+  },
+  {
+    "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+    "sha256": "495d40967d17706f351837e2a784f15bd544073ed55244405105687d8c9182e6",
+    "triangles": 6620,
+    "bytes": 1479520,
+    "materialPrimitives": 10,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.800000190734863,
+        0.0,
+        -3.9175000190734863
+      ],
+      [
+        7.800000190734863,
+        3.1801297664642334,
+        3.9175000190734863
+      ]
+    ]
+  },
+  {
+    "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+    "sha256": "5945e160d83aa65b7a4b177dbe05017dd01eb07c564686914f2d2ae410a670ec",
+    "triangles": 9992,
+    "bytes": 2325976,
+    "materialPrimitives": 9,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.024999618530273,
+        0.0,
+        -4.869999885559082
+      ],
+      [
+        4.699999809265137,
+        13.413875579833984,
+        4.869999885559082
+      ]
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "scope": "Original independent source-neutral canonical local model full fresh regeneration. No original source fit or installation.",
+  "allFiveByteIdentical": true,
+  "models": [
+    {
+      "file": "curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules.glb",
+      "modelSHA256": "53781400916c0b35c0709f4fd08536816320d4152365f78c1b2418e9ca3d2ffa",
+      "freshIndependentBuildSHA256": "53781400916c0b35c0709f4fd08536816320d4152365f78c1b2418e9ca3d2ffa",
+      "byteIdentical": true,
+      "bytes": 1367200
+    },
+    {
+      "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+      "modelSHA256": "be9914f18a0d5544a3a3c24c4ee9d3c655f576e01254dedf59ccc30e2b191b01",
+      "freshIndependentBuildSHA256": "be9914f18a0d5544a3a3c24c4ee9d3c655f576e01254dedf59ccc30e2b191b01",
+      "byteIdentical": true,
+      "bytes": 1635280
+    },
+    {
+      "file": "open-industrial-rolling-bed-structural-shelter-and-bearing-bank.glb",
+      "modelSHA256": "ec812fd1767417bda7b701b8207882a3b8aaf477796196978e32f71a431bda1a",
+      "freshIndependentBuildSHA256": "ec812fd1767417bda7b701b8207882a3b8aaf477796196978e32f71a431bda1a",
+      "byteIdentical": true,
+      "bytes": 1433964
+    },
+    {
+      "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+      "modelSHA256": "5945e160d83aa65b7a4b177dbe05017dd01eb07c564686914f2d2ae410a670ec",
+      "freshIndependentBuildSHA256": "5945e160d83aa65b7a4b177dbe05017dd01eb07c564686914f2d2ae410a670ec",
+      "byteIdentical": true,
+      "bytes": 2325976
+    },
+    {
+      "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+      "modelSHA256": "495d40967d17706f351837e2a784f15bd544073ed55244405105687d8c9182e6",
+      "freshIndependentBuildSHA256": "495d40967d17706f351837e2a784f15bd544073ed55244405105687d8c9182e6",
+      "byteIdentical": true,
+      "bytes": 1479520
+    }
+  ]
+}
