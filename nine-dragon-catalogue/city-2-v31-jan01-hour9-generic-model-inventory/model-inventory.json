@@ -1,0 +1,643 @@
+{
+  "scope": "Source-independent canonical GLB inventory, measured directly from standard embedded GLB bytes. No source world IDs, placements, original physical or runtime data, source screenshots, collision/gameplay or hardware acceptance. No size or LOD variants counted.",
+  "canonicalDesigns": 20,
+  "standardGLBFiles": 20,
+  "canonicalTriangles": 79744,
+  "standardGLBBytes": 6677472,
+  "distinctFileSHAs": 20,
+  "distinctGeometrySHAs": 20,
+  "distinctNormalizedPerPrimitiveShapeSHAs": 20,
+  "olderH7H8ExactFileOrGeometryOverlap": 0,
+  "models": [
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-architectural-profile-modules",
+      "path": "city-2-v31-jan01-hour9-generic-architectural-profile-modules/models/arched-coffer-transfer-header.glb",
+      "canonicalDesignKey": "architectural-profile-modules/arched-coffer-transfer-header",
+      "role": "canonical-design",
+      "sha256": "00d6e892407128b00b2260a26d7e9ff481aeb8341c4f56fd4ac3261bc2fc58ac",
+      "geometrySHA256": "39f6471955361dd7a2757255fc5b09233c17a59f1e3a104d77a04a5f70f4127c",
+      "normalizedPerPrimitiveShapeSHA256": "15289ff14666bf758686444806e866b393a31b16c838d4d79eb7bf742417702f",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 701296,
+      "indexedTriangles": 6464,
+      "meshLocalBoundsM": [
+        [
+          -3.75,
+          -1.25,
+          -1.399999976158142
+        ],
+        [
+          3.75,
+          1.25,
+          1.399999976158142
+        ]
+      ],
+      "materialNames": [
+        "Warm mineral concrete",
+        "Deep stone relief",
+        "Dressed bearing cap"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-architectural-profile-modules",
+      "path": "city-2-v31-jan01-hour9-generic-architectural-profile-modules/models/deep-return-terrace-fascia.glb",
+      "canonicalDesignKey": "architectural-profile-modules/deep-return-terrace-fascia",
+      "role": "canonical-design",
+      "sha256": "c6b3450e142843a440f3fd2ddd98884114f282ea2d5893429a4db337e606dc6b",
+      "geometrySHA256": "b8b80c70046f551efc17abe856b1a29babb0b3fcf6f7a3526b7e5bce3f5f5666",
+      "normalizedPerPrimitiveShapeSHA256": "ea939e7e22cc13bab1363ffd9d7a0ec33c4dd4d88b847570c704d5d501306d0f",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 749836,
+      "indexedTriangles": 6912,
+      "meshLocalBoundsM": [
+        [
+          -4.400000095367432,
+          -0.550000011920929,
+          -1.7000000476837158
+        ],
+        [
+          4.400000095367432,
+          0.550000011920929,
+          1.7000000476837158
+        ]
+      ],
+      "materialNames": [
+        "Warm mineral concrete",
+        "Deep stone relief",
+        "Dressed bearing cap"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-architectural-profile-modules",
+      "path": "city-2-v31-jan01-hour9-generic-architectural-profile-modules/models/folded-steel-chord-web.glb",
+      "canonicalDesignKey": "architectural-profile-modules/folded-steel-chord-web",
+      "role": "canonical-design",
+      "sha256": "8b53522daa246471432e8ac0746e51c746ae51f74b988f2cec025df08d28da5c",
+      "geometrySHA256": "ad8aeb06353c8b21298542d68d677ecd1f86884b58d55e7c2e5572038b02896f",
+      "normalizedPerPrimitiveShapeSHA256": "2a02c249abb312b9f4687dc382b0eeda9316c549fe80c510d28099c88507c57e",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 665084,
+      "indexedTriangles": 6128,
+      "meshLocalBoundsM": [
+        [
+          -6,
+          -0.6000000238418579,
+          -0.6000000238418579
+        ],
+        [
+          6,
+          0.6000000238418579,
+          0.6000000238418579
+        ]
+      ],
+      "materialNames": [
+        "Weathered fabricated steel",
+        "Dark oxide web",
+        "Compression flange"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-architectural-profile-modules",
+      "path": "city-2-v31-jan01-hour9-generic-architectural-profile-modules/models/four-corner-fluted-compression-pier.glb",
+      "canonicalDesignKey": "architectural-profile-modules/four-corner-fluted-compression-pier",
+      "role": "canonical-design",
+      "sha256": "5622924007e78ee270436c29caf2303620c578c5c1c7711f29f19b7c60dcddf5",
+      "geometrySHA256": "6227242ad9f21facf55e58044f8d3117c69bcb4794bb2e7a33123ae90bf2bf22",
+      "normalizedPerPrimitiveShapeSHA256": "9d2445ffca9e11b8937669eed930dfe763baac27ee879cd12247ec303c5503f7",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 798160,
+      "indexedTriangles": 7360,
+      "meshLocalBoundsM": [
+        [
+          -0.699999988079071,
+          -11,
+          -0.699999988079071
+        ],
+        [
+          0.699999988079071,
+          11,
+          0.699999988079071
+        ]
+      ],
+      "materialNames": [
+        "Warm mineral concrete",
+        "Deep stone relief",
+        "Dressed bearing cap"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-architectural-profile-modules",
+      "path": "city-2-v31-jan01-hour9-generic-architectural-profile-modules/models/laced-waist-transfer-pier.glb",
+      "canonicalDesignKey": "architectural-profile-modules/laced-waist-transfer-pier",
+      "role": "canonical-design",
+      "sha256": "2e93796b354d0310bbaa560fc3d92132cb57fea349226d7615d51cea14b4cb57",
+      "geometrySHA256": "625971f706af4f5178ede770361b1f3a4f22a6f0e2956e7eb32ee81b75537bd8",
+      "normalizedPerPrimitiveShapeSHA256": "31397d5befdb551fcb1b6bbf237eb2d5e07afd88a40f29cc83f8f34f43574eae",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 1122896,
+      "indexedTriangles": 10368,
+      "meshLocalBoundsM": [
+        [
+          -0.75,
+          -8.5,
+          -0.75
+        ],
+        [
+          0.75,
+          8.5,
+          0.75
+        ]
+      ],
+      "materialNames": [
+        "Warm mineral concrete",
+        "Deep stone relief",
+        "Dressed bearing cap"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-concrete-structural-bank",
+      "path": "city-2-v31-jan01-hour9-generic-concrete-structural-bank/models/counterfort-cast-crosswall.glb",
+      "canonicalDesignKey": "concrete-structural-bank/counterfort-cast-crosswall",
+      "role": "canonical-design",
+      "sha256": "df91190da56e84319e21c3d46f6fe303c298bc1c99f63ea38fe5c825b46af845",
+      "geometrySHA256": "f667c6615c7b34d6ddda647cacffe83df46ad05c902ad5bf4665b594c29c0acf",
+      "normalizedPerPrimitiveShapeSHA256": "12fd935063b919251893717879a578c2e8a38089e2d0fe3255341ab958db78dc",
+      "localNodeTransformSHA256": "cf97d3442c66c158611b9e8a3bb2755b1dd8b4414e28ffe5c79ea1f75b71ab82",
+      "bytes": 427596,
+      "indexedTriangles": 9600,
+      "meshLocalBoundsM": [
+        [
+          -4,
+          -1.2999999523162842,
+          -1.399999976158142
+        ],
+        [
+          4,
+          1.2999999523162842,
+          1.399999976158142
+        ]
+      ],
+      "materialNames": [
+        "Cast mineral body",
+        "Recessed patina",
+        "Bearing cap"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-concrete-structural-bank",
+      "path": "city-2-v31-jan01-hour9-generic-concrete-structural-bank/models/cross-web-retaining-diaphragm.glb",
+      "canonicalDesignKey": "concrete-structural-bank/cross-web-retaining-diaphragm",
+      "role": "canonical-design",
+      "sha256": "e88d39e1ce86cf9158d84d75b775de1f02845a2d5897050ae41eba902e35cdba",
+      "geometrySHA256": "a67a9e29e56bef221a209b2005e60f429767f6629e8fc8e86dd7dab3fc2eb2c3",
+      "normalizedPerPrimitiveShapeSHA256": "f1697202304c5de4f686983142184a7ac19e2cb36148f36bcd6bbd7fdf01ac22",
+      "localNodeTransformSHA256": "cf97d3442c66c158611b9e8a3bb2755b1dd8b4414e28ffe5c79ea1f75b71ab82",
+      "bytes": 413356,
+      "indexedTriangles": 9472,
+      "meshLocalBoundsM": [
+        [
+          -1.8650000095367432,
+          -3.200000047683716,
+          -0.3100000023841858
+        ],
+        [
+          1.8650000095367432,
+          3.200000047683716,
+          0.3100000023841858
+        ]
+      ],
+      "materialNames": [
+        "Cast mineral body",
+        "Recessed patina",
+        "Bearing cap"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-concrete-structural-bank",
+      "path": "city-2-v31-jan01-hour9-generic-concrete-structural-bank/models/radial-compression-ring-collar.glb",
+      "canonicalDesignKey": "concrete-structural-bank/radial-compression-ring-collar",
+      "role": "canonical-design",
+      "sha256": "7aede0ad6458de4cee977ee785ed2d70a1b77eec76e34ecc2bf528f8fb03b6ab",
+      "geometrySHA256": "cd3d7cd4344580edfcd26ecfa924f11b39325efbbfa030af0db6b0032bdf3a65",
+      "normalizedPerPrimitiveShapeSHA256": "b85fc6b1b55f001bf64927d803dbca87b575020890417c100ee4e7c30a8feee7",
+      "localNodeTransformSHA256": "cf97d3442c66c158611b9e8a3bb2755b1dd8b4414e28ffe5c79ea1f75b71ab82",
+      "bytes": 378796,
+      "indexedTriangles": 8000,
+      "meshLocalBoundsM": [
+        [
+          -4.01200008392334,
+          -1.809999942779541,
+          -1.6074999570846558
+        ],
+        [
+          4.01200008392334,
+          1.809999942779541,
+          1.6074999570846558
+        ]
+      ],
+      "materialNames": [
+        "Cast mineral body",
+        "Recessed patina",
+        "Bearing cap"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-concrete-structural-bank",
+      "path": "city-2-v31-jan01-hour9-generic-concrete-structural-bank/models/stacked-terrace-corbel-collector.glb",
+      "canonicalDesignKey": "concrete-structural-bank/stacked-terrace-corbel-collector",
+      "role": "canonical-design",
+      "sha256": "319419bddf4639667a531d8e3a77eca1b2a95e81840063a3b5129425d1f25125",
+      "geometrySHA256": "21baced3be905f7790763eadb9c60fa547749e99a2a470e5dfd487e6cb371d41",
+      "normalizedPerPrimitiveShapeSHA256": "9d43b0bc79a1fb019c537b29b0e1cae0904114aefdf3895aedd8457d29d2aa34",
+      "localNodeTransformSHA256": "d8bbd42627b553d404f213964b6c2f75c81ecf213b0d535e1f636a0823638856",
+      "bytes": 488828,
+      "indexedTriangles": 9792,
+      "meshLocalBoundsM": [
+        [
+          -0.44999998807907104,
+          -0.6100000143051147,
+          -2.430000066757202
+        ],
+        [
+          0.44999998807907104,
+          0.6100000143051147,
+          2.430000066757202
+        ]
+      ],
+      "materialNames": [
+        "Cast mineral body",
+        "Recessed patina",
+        "Bearing cap"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-concrete-structural-bank",
+      "path": "city-2-v31-jan01-hour9-generic-concrete-structural-bank/models/t-flange-cast-buttress-mast.glb",
+      "canonicalDesignKey": "concrete-structural-bank/t-flange-cast-buttress-mast",
+      "role": "canonical-design",
+      "sha256": "962d0ec4e2a71abce053dd1f616dbc2443bb133df7a52bda347b40aa7e67e6bd",
+      "geometrySHA256": "b5b8ac09ca90a5bd2a395a630e04034605e627b7e22b5f901e51c31340f675a2",
+      "normalizedPerPrimitiveShapeSHA256": "f6577cd0ec17010f205a8843096edbd67c104db5b4e16073bab5ee40595bf15c",
+      "localNodeTransformSHA256": "cf97d3442c66c158611b9e8a3bb2755b1dd8b4414e28ffe5c79ea1f75b71ab82",
+      "bytes": 85748,
+      "indexedTriangles": 160,
+      "meshLocalBoundsM": [
+        [
+          -1.1399999856948853,
+          -6.099999904632568,
+          -1.0260000228881836
+        ],
+        [
+          1.1399999856948853,
+          6.099999904632568,
+          1.0260000228881836
+        ]
+      ],
+      "materialNames": [
+        "Cast mineral body",
+        "Recessed patina",
+        "Bearing cap"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles",
+      "path": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles/01-twin-pier-cast-envelope.glb",
+      "canonicalDesignKey": "housing-envelope-profiles/01-twin-pier-cast-envelope",
+      "role": "canonical-design",
+      "sha256": "5617e283999be81d7d22c608173e260f4a458e667d948e2ee3e9ea22b04f7843",
+      "geometrySHA256": "7b4475e2a04d2f90b377b7f20bfdce155b9bd987c445e70c32c337eb55a68c50",
+      "normalizedPerPrimitiveShapeSHA256": "1377200daed22e755b125252cc92db8018b7d791038ce609889eee2f1e9db9b7",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 41256,
+      "indexedTriangles": 348,
+      "meshLocalBoundsM": [
+        [
+          -1.399999976158142,
+          0,
+          -0.7799999713897705
+        ],
+        [
+          1.399999976158142,
+          10,
+          0
+        ]
+      ],
+      "materialNames": [
+        "weathered cast skin",
+        "deep recessed mineral return",
+        "architectural reinforced shoulder",
+        "opaque closed backing"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles",
+      "path": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles/02-stepped-transfer-frieze.glb",
+      "canonicalDesignKey": "housing-envelope-profiles/02-stepped-transfer-frieze",
+      "role": "canonical-design",
+      "sha256": "de7621919448155d0a4033d6d586badfdaacb1ae072863954ad0c4e24d2171f9",
+      "geometrySHA256": "17c3d5a860b034f820d16c147137b31f477a44a62fa0d2cc17047fd78f04394e",
+      "normalizedPerPrimitiveShapeSHA256": "1d53664c38dbca7f368d129f48937a8bbfd690cedcc126a4db535970111cdff2",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 36468,
+      "indexedTriangles": 304,
+      "meshLocalBoundsM": [
+        [
+          -4.5,
+          0,
+          -0.7799999713897705
+        ],
+        [
+          4.5,
+          2.4000000953674316,
+          0
+        ]
+      ],
+      "materialNames": [
+        "weathered cast skin",
+        "deep recessed mineral return",
+        "architectural reinforced shoulder",
+        "opaque closed backing"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles",
+      "path": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles/03-folded-ceramic-diaphragm.glb",
+      "canonicalDesignKey": "housing-envelope-profiles/03-folded-ceramic-diaphragm",
+      "role": "canonical-design",
+      "sha256": "97c244fb5c177e79e8cb2190c90f9a51b48ccb9e882e3aa96dfcebec3ac4a2a1",
+      "geometrySHA256": "c8a1b6f25b4aeb1d8f2fa249e1c4e5dc0ec78e0e1a7aea2e863c6a33a4ce738c",
+      "normalizedPerPrimitiveShapeSHA256": "985a2bdcd875a2df46f10093dae6ef8407eef0ada226abf09e6b68874fdfb173",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 24300,
+      "indexedTriangles": 192,
+      "meshLocalBoundsM": [
+        [
+          -3,
+          0,
+          -0.7200000286102295
+        ],
+        [
+          3,
+          5,
+          0
+        ]
+      ],
+      "materialNames": [
+        "weathered cast skin",
+        "deep recessed mineral return",
+        "architectural reinforced shoulder",
+        "opaque closed backing"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles",
+      "path": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles/04-four-flute-service-spine.glb",
+      "canonicalDesignKey": "housing-envelope-profiles/04-four-flute-service-spine",
+      "role": "canonical-design",
+      "sha256": "50b784aff07f93f7dcf978e6ebdbf1bfb7fcd07e259aafedd1b0fcd4c89ffdc3",
+      "geometrySHA256": "59abd59851883d60ac5ab5caaa5d3c8b9ca4a06028661bfe683efbc02ac4eb10",
+      "normalizedPerPrimitiveShapeSHA256": "9131d599094f71b813d8645922f4e81449ef77d7d2c91294aa5f8042c5ec2347",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 51632,
+      "indexedTriangles": 444,
+      "meshLocalBoundsM": [
+        [
+          -1.7999999523162842,
+          0,
+          -0.7799999713897705
+        ],
+        [
+          1.7999999523162842,
+          12,
+          0
+        ]
+      ],
+      "materialNames": [
+        "weathered cast skin",
+        "deep recessed mineral return",
+        "architectural reinforced shoulder",
+        "opaque closed backing"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles",
+      "path": "city-2-v31-jan01-hour9-generic-housing-envelope-profiles/05-faceted-buttress-envelope.glb",
+      "canonicalDesignKey": "housing-envelope-profiles/05-faceted-buttress-envelope",
+      "role": "canonical-design",
+      "sha256": "b6f198e76f5d88df271f53306f3229a3500eef75538674466704f2fd6d67b6d5",
+      "geometrySHA256": "5cbf69bac05dfc1e3945a511d2e744028bf4cfbbdcbcb6303e8b00ef3cda5e61",
+      "normalizedPerPrimitiveShapeSHA256": "cb4a2c17bc2608efdb432c642fe901254b068e36ab85c067835b283586f966d1",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 34276,
+      "indexedTriangles": 284,
+      "meshLocalBoundsM": [
+        [
+          -2.75,
+          0,
+          -0.800000011920929
+        ],
+        [
+          2.75,
+          8.5,
+          0
+        ]
+      ],
+      "materialNames": [
+        "weathered cast skin",
+        "deep recessed mineral return",
+        "architectural reinforced shoulder",
+        "opaque closed backing"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives",
+      "path": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives/models/deep-trussed-structural-bracket-alternative.glb",
+      "canonicalDesignKey": "roof-structural-alternatives/deep-trussed-structural-bracket-alternative",
+      "role": "canonical-design",
+      "sha256": "8c273178aa3ac5786ea4cd01907bc07ccfec6b96126d7739c749da97dd062e5d",
+      "geometrySHA256": "44147ab2026915e893651bc560562c6f3baaf19c4cf91b176bd2df7d8ea23464",
+      "normalizedPerPrimitiveShapeSHA256": "5196e2972f7864a93c19e009a33aa3c3b0af729367d52c3259084d5c24b05e99",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 104808,
+      "indexedTriangles": 396,
+      "meshLocalBoundsM": [
+        [
+          -10.24050235748291,
+          -3.3982865810394287,
+          -2.299999952316284
+        ],
+        [
+          10.24050235748291,
+          3.3982865810394287,
+          2.299999952316284
+        ]
+      ],
+      "materialNames": [
+        "deep-trussed-structural-bracket_retained_surface_proxy",
+        "deep-trussed-structural-bracket_outer",
+        "deep-trussed-structural-bracket_bevel",
+        "deep-trussed-structural-bracket_shadowfield"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives",
+      "path": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives/models/diagonal-spliced-steel-brace-alternative.glb",
+      "canonicalDesignKey": "roof-structural-alternatives/diagonal-spliced-steel-brace-alternative",
+      "role": "canonical-design",
+      "sha256": "06322980125d3dd749a66db395dfa4218d40da6706549a669c008421cc265990",
+      "geometrySHA256": "1c82e77865c6f0db4f34f9722e3fa686a397dda2a2e32ca4a46b26c1011b2c11",
+      "normalizedPerPrimitiveShapeSHA256": "7d92f4c15b29892f6295003f9333ee3bdbda1c15d396ed025f7c20936253783d",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 131888,
+      "indexedTriangles": 700,
+      "meshLocalBoundsM": [
+        [
+          -31.98081398010254,
+          -1.2000000476837158,
+          -1.2000000476837158
+        ],
+        [
+          31.98081398010254,
+          1.2000000476837158,
+          1.2000000476837158
+        ]
+      ],
+      "materialNames": [
+        "diagonal-spliced-steel-brace_retained_surface_proxy",
+        "diagonal-spliced-steel-brace_outer",
+        "diagonal-spliced-steel-brace_bevel",
+        "diagonal-spliced-steel-brace_shadowfield"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives",
+      "path": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives/models/fluted-bridge-support-pier-alternative.glb",
+      "canonicalDesignKey": "roof-structural-alternatives/fluted-bridge-support-pier-alternative",
+      "role": "canonical-design",
+      "sha256": "f418b50b23a3c46940c5e112ca966b90cc7e0edfe30a4f2b3ad0e2a98570c2c6",
+      "geometrySHA256": "750a144a80fcbd512c4af5cbbf1e7e025f4d6197e59139e99b4ac69e073c1584",
+      "normalizedPerPrimitiveShapeSHA256": "668a24d4d4d27a1dee67c9f65ab7ede07e02265c333baf984bda7778420af4a9",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 145420,
+      "indexedTriangles": 1004,
+      "meshLocalBoundsM": [
+        [
+          -1.2595000267028809,
+          -8.899999618530273,
+          -1.2595000267028809
+        ],
+        [
+          1.2595000267028809,
+          8.899999618530273,
+          1.2595000267028809
+        ]
+      ],
+      "materialNames": [
+        "fluted-bridge-support-pier_outer",
+        "fluted-bridge-support-pier_bevel",
+        "fluted-bridge-support-pier_shadowfield",
+        "fluted-bridge-support-pier_retained_surface_proxy"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives",
+      "path": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives/models/long-terrace-roof-edge-alternative.glb",
+      "canonicalDesignKey": "roof-structural-alternatives/long-terrace-roof-edge-alternative",
+      "role": "canonical-design",
+      "sha256": "32a7595fe464d92b5368e3c04ea538922b34f345c627063dd6931e8fa24850d4",
+      "geometrySHA256": "af4fc3b3d9612fa73cbd44e51eb1749ba396b44e5c8bb0d4838b6525da4cdd54",
+      "normalizedPerPrimitiveShapeSHA256": "64981e392e3f3ca4f50daa1471a0996f81cfe8affa0909493eca4f47a346432b",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 95380,
+      "indexedTriangles": 332,
+      "meshLocalBoundsM": [
+        [
+          -4,
+          -0.45500001311302185,
+          -8.550000190734863
+        ],
+        [
+          4,
+          0.45500001311302185,
+          8.550000190734863
+        ]
+      ],
+      "materialNames": [
+        "long-terrace-roof-edge_outer",
+        "long-terrace-roof-edge_bevel",
+        "long-terrace-roof-edge_shadowfield",
+        "long-terrace-roof-edge_retained_surface_proxy"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives",
+      "path": "city-2-v31-jan01-hour9-generic-roof-structural-alternatives/models/segmented-vertical-steel-mast-alternative.glb",
+      "canonicalDesignKey": "roof-structural-alternatives/segmented-vertical-steel-mast-alternative",
+      "role": "canonical-design",
+      "sha256": "a2b4be93eba6365273a94e447c1245797a718329ba565e4fb03af36f3f528638",
+      "geometrySHA256": "90c721de2a45f055ade9676e80a68489a927b12053ae3a8f986bd603b53f65da",
+      "normalizedPerPrimitiveShapeSHA256": "0172bbbecc9f5b7107c32837aa12c5949201dc8dffd463294220d785c504d09c",
+      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "bytes": 180448,
+      "indexedTriangles": 1484,
+      "meshLocalBoundsM": [
+        [
+          -53.70537567138672,
+          -1.2000000476837158,
+          -1.2000000476837158
+        ],
+        [
+          53.70537567138672,
+          1.2000000476837158,
+          1.2000000476837158
+        ]
+      ],
+      "materialNames": [
+        "segmented-vertical-steel-mast_retained_surface_proxy",
+        "segmented-vertical-steel-mast_outer",
+        "segmented-vertical-steel-mast_bevel",
+        "segmented-vertical-steel-mast_shadowfield"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    }
+  ]
+}

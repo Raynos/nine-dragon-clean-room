@@ -1,0 +1,116 @@
+{
+  "scope": "Independent generic complete solid architectural profiles, no source world geometry/placement/source identity metadata, no actual gameplay fit claim. Canonical geometry includes wide intact bearing mounts for compression piers and terrace end zones.",
+  "designCount": 5,
+  "models": [
+    {
+      "name": "four-corner-fluted-compression-pier",
+      "canonicalGenericDimensionsM": [
+        1.4,
+        22,
+        1.4
+      ],
+      "triangles": 7360,
+      "weldedVertices": 3682,
+      "watertightClosedSphereTopology": true,
+      "allFacesOutward": true,
+      "originalGenericBoundingEnvelopeExact": true,
+      "inwardOnlyDeformation": true,
+      "protectedCompletePlanes": 2,
+      "protectedPlaneAreaExact": true,
+      "relativeVolumeRetained": 0.8874220756236955,
+      "maxRelativeFaceDepth": 0.13947056440705577,
+      "style": "stone",
+      "actualWorldFit": false,
+      "standardGLBBytes": 798160,
+      "sha256": "5622924007e78ee270436c29caf2303620c578c5c1c7711f29f19b7c60dcddf5"
+    },
+    {
+      "name": "laced-waist-transfer-pier",
+      "canonicalGenericDimensionsM": [
+        1.5,
+        17,
+        1.5
+      ],
+      "triangles": 10368,
+      "weldedVertices": 5186,
+      "watertightClosedSphereTopology": true,
+      "allFacesOutward": true,
+      "originalGenericBoundingEnvelopeExact": true,
+      "inwardOnlyDeformation": true,
+      "protectedCompletePlanes": 2,
+      "protectedPlaneAreaExact": true,
+      "relativeVolumeRetained": 0.9114504578028623,
+      "maxRelativeFaceDepth": 0.149416388192704,
+      "style": "stone",
+      "actualWorldFit": false,
+      "standardGLBBytes": 1122896,
+      "sha256": "2e93796b354d0310bbaa560fc3d92132cb57fea349226d7615d51cea14b4cb57"
+    },
+    {
+      "name": "arched-coffer-transfer-header",
+      "canonicalGenericDimensionsM": [
+        7.5,
+        2.5,
+        2.8
+      ],
+      "triangles": 6464,
+      "weldedVertices": 3234,
+      "watertightClosedSphereTopology": true,
+      "allFacesOutward": true,
+      "originalGenericBoundingEnvelopeExact": true,
+      "inwardOnlyDeformation": true,
+      "protectedCompletePlanes": 4,
+      "protectedPlaneAreaExact": true,
+      "relativeVolumeRetained": 0.9234428698288443,
+      "maxRelativeFaceDepth": 0.155,
+      "style": "stone",
+      "actualWorldFit": false,
+      "standardGLBBytes": 701296,
+      "sha256": "00d6e892407128b00b2260a26d7e9ff481aeb8341c4f56fd4ac3261bc2fc58ac"
+    },
+    {
+      "name": "folded-steel-chord-web",
+      "canonicalGenericDimensionsM": [
+        12,
+        1.2,
+        1.2
+      ],
+      "triangles": 6128,
+      "weldedVertices": 3066,
+      "watertightClosedSphereTopology": true,
+      "allFacesOutward": true,
+      "originalGenericBoundingEnvelopeExact": true,
+      "inwardOnlyDeformation": true,
+      "protectedCompletePlanes": 4,
+      "protectedPlaneAreaExact": true,
+      "relativeVolumeRetained": 0.9437270188964857,
+      "maxRelativeFaceDepth": 0.152,
+      "style": "steel",
+      "actualWorldFit": false,
+      "standardGLBBytes": 665084,
+      "sha256": "8b53522daa246471432e8ac0746e51c746ae51f74b988f2cec025df08d28da5c"
+    },
+    {
+      "name": "deep-return-terrace-fascia",
+      "canonicalGenericDimensionsM": [
+        8.8,
+        1.1,
+        3.4
+      ],
+      "triangles": 6912,
+      "weldedVertices": 3458,
+      "watertightClosedSphereTopology": true,
+      "allFacesOutward": true,
+      "originalGenericBoundingEnvelopeExact": true,
+      "inwardOnlyDeformation": true,
+      "protectedCompletePlanes": 4,
+      "protectedPlaneAreaExact": true,
+      "relativeVolumeRetained": 0.9782960209640207,
+      "maxRelativeFaceDepth": 0.11970733023695819,
+      "style": "stone",
+      "actualWorldFit": false,
+      "standardGLBBytes": 749836,
+      "sha256": "c6b3450e142843a440f3fd2ddd98884114f282ea2d5893429a4db337e606dc6b"
+    }
+  ]
+}
