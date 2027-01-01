@@ -1,0 +1,899 @@
+{
+  "scope": "Source-independent canonical GLB inventory, measured directly from standard embedded GLB bytes. No source world IDs, placements, original physical or runtime data, source screenshots, collision/gameplay or hardware acceptance. No size or LOD variants counted.",
+  "canonicalDesigns": 20,
+  "standardGLBFiles": 20,
+  "canonicalUniqueMeshTriangles": 153008,
+  "canonicalSceneNodeInstanceTriangles": 255872,
+  "standardGLBBytes": 16581176,
+  "distinctFileSHAs": 20,
+  "distinctGeometrySHAs": 20,
+  "distinctNormalizedPerPrimitiveShapeSHAs": 20,
+  "olderH7ThroughH20ExactFileGeometryOrShapeOverlap": 0,
+  "models": [
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-dense-lower-architecture",
+      "path": "city-2-v31-jan01-hour21-generic-dense-lower-architecture/models/deep-ventilated-service-retaining-wall.glb",
+      "canonicalDesignKey": "dense-lower-architecture/deep-ventilated-service-retaining-wall",
+      "role": "canonical-design",
+      "sha256": "709423ecbff77b607c2a05bc59bd0d58b32ad966a2c9e2f771671607e8872a30",
+      "geometrySHA256": "05a7bde2248af8a5aac57ec74578e017d35462e7dd1ac4fd00f8bb1966a80b6d",
+      "normalizedPerPrimitiveShapeSHA256": "d0ccfac8d1f96884920b6fae285c8b7d9fd0768cc7b6dbc0e0bad57ddbb23708",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 529364,
+      "indexedTriangles": 8132,
+      "sceneNodeInstanceTriangles": 8132,
+      "meshLocalBoundsM": [
+        [
+          -7.625,
+          0.0,
+          -2.2950000762939453
+        ],
+        [
+          7.625,
+          8.619500160217285,
+          2.140000104904175
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-dense-lower-architecture",
+      "path": "city-2-v31-jan01-hour21-generic-dense-lower-architecture/models/faceted-lower-tenement-corner-envelope.glb",
+      "canonicalDesignKey": "dense-lower-architecture/faceted-lower-tenement-corner-envelope",
+      "role": "canonical-design",
+      "sha256": "9c9aac505b06c86bdd1d6ad9ff6f33b145f2121c947a5976f3506b7aa157ee55",
+      "geometrySHA256": "3b46dea3fb685630ed714c8ab03123620dc34ab63b7dfc0f1d7fd71cea0b44da",
+      "normalizedPerPrimitiveShapeSHA256": "4f00673416eb2047367236badf86511c3f58c80a89c4a9e381e9d69f5f4909de",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1479632,
+      "indexedTriangles": 20856,
+      "sceneNodeInstanceTriangles": 20856,
+      "meshLocalBoundsM": [
+        [
+          2.0334885120391846,
+          -0.07000000029802322,
+          -6.371117115020752
+        ],
+        [
+          7.407774925231934,
+          11.149999618530273,
+          6.371117115020752
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-dense-lower-architecture",
+      "path": "city-2-v31-jan01-hour21-generic-dense-lower-architecture/models/sloped-ashlar-foundation-wedge.glb",
+      "canonicalDesignKey": "dense-lower-architecture/sloped-ashlar-foundation-wedge",
+      "role": "canonical-design",
+      "sha256": "1b8f6183faa38a84b25d683ebbc3b13b03b4de5785e929fc425a7fd3ebeb1d83",
+      "geometrySHA256": "4afcad570951715270aa8c725fb774f1eec4d6bbfa47ea43d708dc2fd72f979f",
+      "normalizedPerPrimitiveShapeSHA256": "40461a521a82845fcb4e0b79ac4a3afc95e14ae09646bb7c328928c1c39b4663",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 957612,
+      "indexedTriangles": 12096,
+      "sceneNodeInstanceTriangles": 12096,
+      "meshLocalBoundsM": [
+        [
+          -8.640000343322754,
+          -0.4399999976158142,
+          -2.569143533706665
+        ],
+        [
+          8.640000343322754,
+          5.330232620239258,
+          1.940000057220459
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-dense-lower-architecture",
+      "path": "city-2-v31-jan01-hour21-generic-dense-lower-architecture/models/split-alley-upper-structural-overhang.glb",
+      "canonicalDesignKey": "dense-lower-architecture/split-alley-upper-structural-overhang",
+      "role": "canonical-design",
+      "sha256": "4d86ae27fa83e29ea70940923e5a22e984f83ea8f735858bb797ee682a30ee75",
+      "geometrySHA256": "3e6faec1dbb36c52f271568f2962b3d91da8d3dd381c1ff683e2f1ea5599b2b9",
+      "normalizedPerPrimitiveShapeSHA256": "63c1f27515e08a528a71a90aa3c6bc3e41f24365718d14ab70a7b8fc73a52463",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 889404,
+      "indexedTriangles": 14352,
+      "sceneNodeInstanceTriangles": 14352,
+      "meshLocalBoundsM": [
+        [
+          -6.335000038146973,
+          0.0,
+          -3.7100000381469727
+        ],
+        [
+          6.335000038146973,
+          8.4975004196167,
+          3.7100000381469727
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-dense-lower-architecture",
+      "path": "city-2-v31-jan01-hour21-generic-dense-lower-architecture/models/stepped-workshop-loading-front-bank.glb",
+      "canonicalDesignKey": "dense-lower-architecture/stepped-workshop-loading-front-bank",
+      "role": "canonical-design",
+      "sha256": "88e2e147135f908cb6af2b35c22360eba7f19255ebab42fc975a48d579f96e2e",
+      "geometrySHA256": "fb7d13b3abf9b18e0a721eddbe6d0c2b24292438c0e57db4d846bc5fd3038bd7",
+      "normalizedPerPrimitiveShapeSHA256": "6c48616b8c9bc0c6b4af24eebae2a64226bd1cea2f5110558cdca1d08a6fb1ae",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1282976,
+      "indexedTriangles": 19344,
+      "sceneNodeInstanceTriangles": 19344,
+      "meshLocalBoundsM": [
+        [
+          -8.265000343322754,
+          0.0,
+          -3.359999895095825
+        ],
+        [
+          8.265000343322754,
+          10.140000343322754,
+          4.429999828338623
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements",
+      "path": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements/models/curved-upper-crown-bronze-ring-cassette.glb",
+      "canonicalDesignKey": "monumental-retrofit-elements/curved-upper-crown-bronze-ring-cassette",
+      "role": "canonical-design",
+      "sha256": "875a553a1c4db49329cfa371128e83d4728b99df9643bd8d7f093e1cb40428d2",
+      "geometrySHA256": "1eed6d5eb176f7b2da7d298388711f4a8a8ca1c9d98de5398484cc8adf51930b",
+      "normalizedPerPrimitiveShapeSHA256": "68d33f878fa1565499b19a0e50ad26e5ffcade54c26c888734aa125bca812263",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 440032,
+      "indexedTriangles": 4960,
+      "sceneNodeInstanceTriangles": 4960,
+      "meshLocalBoundsM": [
+        [
+          -8.89229679107666,
+          0.05000000074505806,
+          -0.5673165321350098
+        ],
+        [
+          8.89229679107666,
+          8.710000038146973,
+          3.7162442207336426
+        ]
+      ],
+      "materialNames": [
+        "sandstone",
+        "dark-bronze",
+        "bronze-edge",
+        "ivory-stone",
+        "aged-bronze",
+        "stone-shadow"
+      ],
+      "embeddedImageCount": 12,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements",
+      "path": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements/models/monumental-crossed-bronze-exterior-brace.glb",
+      "canonicalDesignKey": "monumental-retrofit-elements/monumental-crossed-bronze-exterior-brace",
+      "role": "canonical-design",
+      "sha256": "217f3f3fbe4df93d62b993c170b1fa1464b0158ac1f60d9d50561f08e5f677a4",
+      "geometrySHA256": "613e58aff087f0f83cadfec0cad75b8e89d67e50b925f228753dc73685e47f86",
+      "normalizedPerPrimitiveShapeSHA256": "78b57744027a866fb2be11d1e1ab3fa5f170346e1005652a13c67478609d26d4",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 226884,
+      "indexedTriangles": 2264,
+      "sceneNodeInstanceTriangles": 2264,
+      "meshLocalBoundsM": [
+        [
+          -7.784999847412109,
+          -0.03999999910593033,
+          -0.27000001072883606
+        ],
+        [
+          7.784999847412109,
+          22.139999389648438,
+          0.9700000286102295
+        ]
+      ],
+      "materialNames": [
+        "dark-bronze",
+        "aged-bronze",
+        "bronze-edge",
+        "oxidized-bronze",
+        "iron-shadow"
+      ],
+      "embeddedImageCount": 10,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements",
+      "path": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements/models/open-upper-garden-stone-colonnade-and-cornice.glb",
+      "canonicalDesignKey": "monumental-retrofit-elements/open-upper-garden-stone-colonnade-and-cornice",
+      "role": "canonical-design",
+      "sha256": "eb9a43f51217b547e9d368709a49b0afad997b560a212e013c0b85a5cfc70f6b",
+      "geometrySHA256": "b391b5240b4b1b965dd7cc92c5c540f1837686503c6cfa60a2e1879b6a11475d",
+      "normalizedPerPrimitiveShapeSHA256": "c29066a9a5edda77d905290df69840b84e67bbb914184ea281687e13b5c39f17",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 398284,
+      "indexedTriangles": 3404,
+      "sceneNodeInstanceTriangles": 3404,
+      "meshLocalBoundsM": [
+        [
+          -9.109999656677246,
+          0.0,
+          -1.375
+        ],
+        [
+          9.109999656677246,
+          6.46999979019165,
+          1.0850000381469727
+        ]
+      ],
+      "materialNames": [
+        "jade-granite",
+        "dark-bronze",
+        "ivory-stone",
+        "sealed-limestone",
+        "sandstone",
+        "bronze-edge",
+        "warm-metal-cove",
+        "stone-shadow",
+        "aged-bronze"
+      ],
+      "embeddedImageCount": 18,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements",
+      "path": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements/models/recessed-limestone-bronze-open-facade-bank.glb",
+      "canonicalDesignKey": "monumental-retrofit-elements/recessed-limestone-bronze-open-facade-bank",
+      "role": "canonical-design",
+      "sha256": "1e9f16b2259090d5d3d1f259c1143cbe777f3d585b99aefcb729fb6bfa1d24c7",
+      "geometrySHA256": "34aa2a9c72e21e755c62e3b51ded4b679bde813fdf8d8d4d8639337dcfea41cc",
+      "normalizedPerPrimitiveShapeSHA256": "b8dd7e1976129950105055f13c6a2d772b105b30fa4080852a34a5e607a30dff",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 991228,
+      "indexedTriangles": 11352,
+      "sceneNodeInstanceTriangles": 11352,
+      "meshLocalBoundsM": [
+        [
+          -7.235000133514404,
+          0.0,
+          -0.35499998927116394
+        ],
+        [
+          7.235000133514404,
+          18.434999465942383,
+          0.6800000071525574
+        ]
+      ],
+      "materialNames": [
+        "sandstone",
+        "sealed-limestone",
+        "aged-bronze",
+        "stone-shadow",
+        "ivory-stone",
+        "dark-bronze",
+        "bronze-edge"
+      ],
+      "embeddedImageCount": 14,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements",
+      "path": "city-2-v31-jan01-hour21-generic-monumental-retrofit-elements/models/tall-recessed-stone-bronze-service-spine.glb",
+      "canonicalDesignKey": "monumental-retrofit-elements/tall-recessed-stone-bronze-service-spine",
+      "role": "canonical-design",
+      "sha256": "5b8877fc9fa503ff9675416a7e38d22d3f4c31af4a4cb4ba9bb66eb62a53127a",
+      "geometrySHA256": "798920a80e19c2041c171bc352cd3bf6f7ce707960bc7ab2992071720a5030e3",
+      "normalizedPerPrimitiveShapeSHA256": "627e732190ba9e62c9ecd98f2773c66d669993b08491770f374718d4ad131bd3",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 555240,
+      "indexedTriangles": 5368,
+      "sceneNodeInstanceTriangles": 5368,
+      "meshLocalBoundsM": [
+        [
+          -2.190000057220459,
+          0.012500000186264515,
+          -0.7799999713897705
+        ],
+        [
+          2.190000057220459,
+          24.587499618530273,
+          0.6600000262260437
+        ]
+      ],
+      "materialNames": [
+        "ivory-stone",
+        "sealed-limestone",
+        "stone-shadow",
+        "aged-bronze",
+        "dark-bronze",
+        "sandstone",
+        "iron-shadow",
+        "warm-enamel"
+      ],
+      "embeddedImageCount": 16,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-major-structural-systems",
+      "path": "city-2-v31-jan01-hour21-generic-major-structural-systems/models/double-height-floorplate-outrigger-frame.glb",
+      "canonicalDesignKey": "major-structural-systems/double-height-floorplate-outrigger-frame",
+      "role": "canonical-design",
+      "sha256": "408487d8e6429db05ad5ce2ae611bc7b3ad058833b66ab7e0bacfdecabb8d556",
+      "geometrySHA256": "db77df378722f75938a96b32782e07721ec7979ab0c45d56ff994c07001c2ce6",
+      "normalizedPerPrimitiveShapeSHA256": "686029468294f8bb8de2056c4f4fc2a3d56e8f760715c68dec2508e3a235ef7a",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 744100,
+      "indexedTriangles": 7816,
+      "sceneNodeInstanceTriangles": 7816,
+      "meshLocalBoundsM": [
+        [
+          -12.800000190734863,
+          -0.7049999833106995,
+          -4.400000095367432
+        ],
+        [
+          12.800000190734863,
+          10.569999694824219,
+          4.545000076293945
+        ]
+      ],
+      "materialNames": [
+        "aged-bronze",
+        "deep-steel",
+        "old-concrete",
+        "oxide-russet",
+        "petrol-blue-metal",
+        "sandstone",
+        "weathered-zinc"
+      ],
+      "embeddedImageCount": 2,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-major-structural-systems",
+      "path": "city-2-v31-jan01-hour21-generic-major-structural-systems/models/paired-vertical-lift-landing-mass.glb",
+      "canonicalDesignKey": "major-structural-systems/paired-vertical-lift-landing-mass",
+      "role": "canonical-design",
+      "sha256": "7313b4c646031a73e3f82aa82ec767e44e35b05f2ac71f188836689a6f14975b",
+      "geometrySHA256": "25b464929701f8f08801f3f1742859ffb265481ea3e8926469930dbefc621fde",
+      "normalizedPerPrimitiveShapeSHA256": "fe8af5f19926ce64e487321d144cb3eb839931544e5d332dcbd4ea372d436c75",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 600228,
+      "indexedTriangles": 5516,
+      "sceneNodeInstanceTriangles": 5516,
+      "meshLocalBoundsM": [
+        [
+          -5.340000152587891,
+          0.0,
+          -2.7699999809265137
+        ],
+        [
+          5.340000152587891,
+          25.399999618530273,
+          1.8300000429153442
+        ]
+      ],
+      "materialNames": [
+        "aged-bronze",
+        "bottle-green-ceramic",
+        "cool-reflected-glazing",
+        "dark-brick",
+        "deep-steel",
+        "old-concrete",
+        "petrol-blue-metal",
+        "sandstone",
+        "smoked-blue-glazing",
+        "warm-lime-plaster",
+        "weathered-zinc"
+      ],
+      "embeddedImageCount": 5,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-major-structural-systems",
+      "path": "city-2-v31-jan01-hour21-generic-major-structural-systems/models/recessed-duplex-mechanical-wing.glb",
+      "canonicalDesignKey": "major-structural-systems/recessed-duplex-mechanical-wing",
+      "role": "canonical-design",
+      "sha256": "1384f18b1a54a02aab26028f4611c022e09940448021aa13639c1ab0ee193fe6",
+      "geometrySHA256": "2f27d633b70827691502cd689ae050c652d5a90a3765dd01f126a48685efe472",
+      "normalizedPerPrimitiveShapeSHA256": "a8e6d279935946a59e63827f37c6ee4dcdee6b674d3db82313a40d408863284b",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 704156,
+      "indexedTriangles": 7008,
+      "sceneNodeInstanceTriangles": 7008,
+      "meshLocalBoundsM": [
+        [
+          -9.664999961853027,
+          -0.019999999552965164,
+          -1.9149999618530273
+        ],
+        [
+          9.664999961853027,
+          10.114999771118164,
+          2.7249999046325684
+        ]
+      ],
+      "materialNames": [
+        "aged-bronze",
+        "dark-brick",
+        "deep-steel",
+        "old-concrete",
+        "oxide-russet",
+        "petrol-blue-metal",
+        "sandstone",
+        "weathered-zinc"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-major-structural-systems",
+      "path": "city-2-v31-jan01-hour21-generic-major-structural-systems/models/staggered-suspended-apartment-balcony-pods.glb",
+      "canonicalDesignKey": "major-structural-systems/staggered-suspended-apartment-balcony-pods",
+      "role": "canonical-design",
+      "sha256": "13b7f00a1db37a91bec49f640afdcd9c7abc7bc93b366db43ab6cd94f95f3ac4",
+      "geometrySHA256": "ca48d167b69a9bad6c9e5de1c1ce6b1c5109a2611886bd9ea4eb35ae91fc4b34",
+      "normalizedPerPrimitiveShapeSHA256": "47cc1ab32f0af563fa3ea096439138e2e047a55e71b30c0f55c14d5c1c4833c0",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1595288,
+      "indexedTriangles": 16704,
+      "sceneNodeInstanceTriangles": 16704,
+      "meshLocalBoundsM": [
+        [
+          -6.380000114440918,
+          0.0,
+          -0.6150000095367432
+        ],
+        [
+          6.380000114440918,
+          16.584999084472656,
+          2.8499999046325684
+        ]
+      ],
+      "materialNames": [
+        "aged-bronze",
+        "charcoal-glazing",
+        "cool-reflected-glazing",
+        "dark-brick",
+        "deep-steel",
+        "old-concrete",
+        "old-mahogany",
+        "oxide-russet",
+        "petrol-blue-metal",
+        "sandstone",
+        "smoked-blue-glazing",
+        "warm-lime-plaster",
+        "weathered-zinc"
+      ],
+      "embeddedImageCount": 5,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-major-structural-systems",
+      "path": "city-2-v31-jan01-hour21-generic-major-structural-systems/models/staggered-vierendeel-concrete-transfer-frame.glb",
+      "canonicalDesignKey": "major-structural-systems/staggered-vierendeel-concrete-transfer-frame",
+      "role": "canonical-design",
+      "sha256": "12e8dfd684f689dbb330d41af208b07f849e16b76d2b8fb35ed60f6610eee95a",
+      "geometrySHA256": "cef55ce648a5d41f392c327f3fc1237d01980c3e634d96347e14d69256190b0d",
+      "normalizedPerPrimitiveShapeSHA256": "69aab310c2bd780bba2fe7420efe42b4ef1fe89dc9e595f74544c20a44f906aa",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 336824,
+      "indexedTriangles": 3304,
+      "sceneNodeInstanceTriangles": 3304,
+      "meshLocalBoundsM": [
+        [
+          -13.0,
+          0.0,
+          -2.325000047683716
+        ],
+        [
+          13.0,
+          12.199999809265137,
+          2.325000047683716
+        ]
+      ],
+      "materialNames": [
+        "aged-bronze",
+        "deep-steel",
+        "old-concrete",
+        "sandstone",
+        "warm-lime-plaster"
+      ],
+      "embeddedImageCount": 2,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-industrial-envelopes",
+      "path": "city-2-v31-jan01-hour21-generic-industrial-envelopes/models/covered-municipal-filter-basin-hall.glb",
+      "canonicalDesignKey": "industrial-envelopes/covered-municipal-filter-basin-hall",
+      "role": "canonical-design",
+      "sha256": "6396b0368aaf033a4abc468eeade4fd40c3a5ed700be7dad025f2b6e0cd7eca3",
+      "geometrySHA256": "371490d1fad55b15d16f95c5de9d33b45ae9e387e8714b1c81e7220ad955f51d",
+      "normalizedPerPrimitiveShapeSHA256": "f68251e6272a102076e8d1e66b933d0cb6eb6213c3184ce4617a8fc86db35c82",
+      "localNodeTransformSHA256": "621f26fed74259b3d1c58ef75285c666231008cf209823403917390a2f3b0131",
+      "bytes": 929852,
+      "indexedTriangles": 1676,
+      "sceneNodeInstanceTriangles": 17728,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "warm-weathered-concrete",
+        "deep-filter-water-colour",
+        "old-public-aqua-ceramic",
+        "ochre-old-concrete",
+        "filter-bed-olive-mineral",
+        "aged-yellow-brass",
+        "deep-oxide-iron",
+        "warm-industrial-lime-plaster",
+        "dark-industrial-iron",
+        "kiln-fired-oxide-masonry",
+        "industrial-window-amber",
+        "old-pine-green-steel",
+        "salvaged-red-painted-steel",
+        "dull-galvanized-roof",
+        "slate-roof-corrugated",
+        "industrial-window-dark-teal"
+      ],
+      "embeddedImageCount": 34,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-industrial-envelopes",
+      "path": "city-2-v31-jan01-hour21-generic-industrial-envelopes/models/enclosed-inclined-goods-chute-exchange-hall.glb",
+      "canonicalDesignKey": "industrial-envelopes/enclosed-inclined-goods-chute-exchange-hall",
+      "role": "canonical-design",
+      "sha256": "48403e91cbc3edc50cae54cb19940998a85b89069ebbf5555f45f29d053ab76d",
+      "geometrySHA256": "d0f390c190e0b828dcf4d5704694fe53b1a45bda4670a55a8fd317c5c3b4db41",
+      "normalizedPerPrimitiveShapeSHA256": "4022c8bf2e4821659a612e572b58af18bf9b632d09339a6be784b827e3c06dad",
+      "localNodeTransformSHA256": "71ed577d07075741ac7a3e54a737ce90e72e0d8a39be659764f73d1597019a83",
+      "bytes": 1013552,
+      "indexedTriangles": 1704,
+      "sceneNodeInstanceTriangles": 26152,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "kiln-fired-oxide-masonry",
+        "industrial-window-dark-teal",
+        "ochre-old-concrete",
+        "warm-weathered-concrete",
+        "old-pine-green-steel",
+        "salvaged-red-painted-steel",
+        "industrial-window-amber",
+        "warm-industrial-lime-plaster",
+        "old-coal-metal",
+        "dark-industrial-iron",
+        "industrial-blue-green-enamel",
+        "dull-ochre-industrial-panel",
+        "deep-oxide-iron",
+        "aged-yellow-brass",
+        "slate-roof-corrugated",
+        "dull-galvanized-roof"
+      ],
+      "embeddedImageCount": 34,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-industrial-envelopes",
+      "path": "city-2-v31-jan01-hour21-generic-industrial-envelopes/models/full-depth-rail-maintenance-cross-bay-shed.glb",
+      "canonicalDesignKey": "industrial-envelopes/full-depth-rail-maintenance-cross-bay-shed",
+      "role": "canonical-design",
+      "sha256": "9623e2cfb64fca6dae8195eab87789b1ec92ea09f7401e24292c98b7f495e8bf",
+      "geometrySHA256": "800f67338dc835ea51bf9eb95c115dbfdb3282d88929bc20a09f6477e14358f0",
+      "normalizedPerPrimitiveShapeSHA256": "8d8ae2e01ec60e8f905bf4af10adbfd76e39a8498455c52d86328925db656357",
+      "localNodeTransformSHA256": "fe2ec0ab41005296b59a6a4c0a5d060ab1a891cced8fd805a9cca616fbc2c46f",
+      "bytes": 860276,
+      "indexedTriangles": 2072,
+      "sceneNodeInstanceTriangles": 23392,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "aged-timber-warm",
+        "dark-industrial-iron",
+        "kiln-fired-oxide-masonry",
+        "industrial-window-dark-teal",
+        "ochre-old-concrete",
+        "warm-weathered-concrete",
+        "old-pine-green-steel",
+        "salvaged-red-painted-steel",
+        "industrial-window-amber",
+        "aged-yellow-brass",
+        "deep-oxide-iron",
+        "slate-roof-corrugated",
+        "dull-galvanized-roof"
+      ],
+      "embeddedImageCount": 28,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-industrial-envelopes",
+      "path": "city-2-v31-jan01-hour21-generic-industrial-envelopes/models/three-bay-brick-kiln-works-envelope.glb",
+      "canonicalDesignKey": "industrial-envelopes/three-bay-brick-kiln-works-envelope",
+      "role": "canonical-design",
+      "sha256": "88f787a1ff40d26084215bd1dec2686255672fba2b4e7c5c9cad3eb3368d4d16",
+      "geometrySHA256": "404f8bfb804ebd39d3a41c6da9ac64cec675b81399cbaf4b7679fb824d36a137",
+      "normalizedPerPrimitiveShapeSHA256": "b96f4683826190e22b05fae8cb2e547cefd6560b2a06164254c105b551176f8b",
+      "localNodeTransformSHA256": "0f1b332b0cb99306944259e5669753d78503a63066d201e452621261badad8c1",
+      "bytes": 963980,
+      "indexedTriangles": 2808,
+      "sceneNodeInstanceTriangles": 21112,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          1.0,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "kiln-fired-oxide-masonry",
+        "ochre-old-concrete",
+        "kiln-blackened-refractory",
+        "old-coal-metal",
+        "deep-oxide-iron",
+        "warm-industrial-lime-plaster",
+        "industrial-window-dark-teal",
+        "warm-weathered-concrete",
+        "old-pine-green-steel",
+        "salvaged-red-painted-steel",
+        "industrial-window-amber",
+        "weathered-aubergine-roof",
+        "dull-galvanized-roof",
+        "dark-industrial-iron"
+      ],
+      "embeddedImageCount": 30,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour21-generic-industrial-envelopes",
+      "path": "city-2-v31-jan01-hour21-generic-industrial-envelopes/models/tiled-public-steam-bathhouse-clerestory.glb",
+      "canonicalDesignKey": "industrial-envelopes/tiled-public-steam-bathhouse-clerestory",
+      "role": "canonical-design",
+      "sha256": "269e9c2086a1574b3da9df3953a1e6b1fe85bc460ac6a9292f8d715db6eb448d",
+      "geometrySHA256": "a1b704556e842bd78ee9a2353847d21fd1c83cf890a0c201e2ea2c4e4c43760f",
+      "normalizedPerPrimitiveShapeSHA256": "5b95c0c68a3315643bb4b28953cdf5f76adc64bec8d22db2039f266803589a00",
+      "localNodeTransformSHA256": "0ecf7974a69a4402c9984e1c3c2fbf6f4897c6186aaf47e44bbc0b53d2fe922b",
+      "bytes": 1082264,
+      "indexedTriangles": 2272,
+      "sceneNodeInstanceTriangles": 25012,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "warm-industrial-lime-plaster",
+        "industrial-window-dark-teal",
+        "ochre-old-concrete",
+        "warm-weathered-concrete",
+        "old-pine-green-steel",
+        "salvaged-red-painted-steel",
+        "old-public-cream-tile",
+        "old-public-aqua-ceramic",
+        "aged-timber-warm",
+        "old-bronze-stained-mortar",
+        "industrial-window-amber",
+        "weathered-aubergine-roof",
+        "slate-roof-corrugated",
+        "dull-galvanized-roof",
+        "dark-industrial-iron",
+        "kiln-fired-oxide-masonry",
+        "blue-green-plant-iron"
+      ],
+      "embeddedImageCount": 36,
+      "externalResourceURI": false
+    }
+  ]
+}
