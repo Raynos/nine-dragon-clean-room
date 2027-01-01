@@ -11,7 +11,7 @@
 // BAKE=1 gives a body to what he walks through (tools/zone/find-bodies.ts) and writes src/zone/city/bodies/<city>/<id>.json, for that district and with none of its old ones; run it once more without
 // BAKE to see what is left. A thing gets one only if it is drawn on the phone too, and both before and after the missions.
 // With WHOLE=1 BAKE=1 adds to src/zone/city/unseen/<city>/<id>.json what of the city stands there unseen (none that somebody walks on). First that, then the bodies
-// The game as it is for whoever has just begun; DONE=1: for whoever has finished everything. Without ONLY it does nothing. It doesn't know people, nor what a story sets up later, and it leaves out the unseen edges (src/core/physics.ts).
+// The game as it is for whoever has just begun; DONE=1: for whoever has finished everything. Without ONLY it checks the loaded walls and skips the district survey. It doesn't know people, nor what a story sets up later, and it leaves out the unseen edges (src/core/physics.ts).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import type RAPIER from '@dimforge/rapier3d-compat';
@@ -58,7 +58,8 @@ beforeAll(() => {
   vi.stubGlobal('addEventListener', () => {}); vi.stubGlobal('document', { createElement: canvas, createElementNS: canvas, addEventListener: () => {}, fonts: { load: async () => [], ready: Promise.resolve(), add: () => {} } });
   vi.stubGlobal('fetch', async (what: string | URL | Request, how?: RequestInit) => { const at = String(what instanceof Request ? what.url : what); return at.startsWith('/') ? new Response(readFileSync(`.${at.split('?')[0]!}`)) : web(what, how); });
   vi.spyOn(THREE.ImageLoader.prototype, 'load').mockImplementation((_, done) => { const c = canvas() as HTMLImageElement; done?.(c); return c; });
-  if (!existsSync(path) || !tried.length) return;
+  // The room swap below needs the city's walls even when no district was selected.
+  if (!existsSync(path) || (env.BAKE && !tried.length)) return;
   const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed;
   undress(file);
   solids = builtCity(file, places as never).geo.solids as Solid[];
@@ -67,6 +68,7 @@ beforeAll(() => {
   // early.ts in order, including the intact wall and its cut pieces.
   if (!(env.BAKE && env.WHOLE)) hollows(solids);
   if (!env.BAKE) expect(cutRooms(solids, ROOMS).left).toEqual([]);
+  if (!tried.length) return;
   solids.push(...roofSolids(JSON.parse(readFileSync(`src/zone/city/roofs/${now.city}.json`, 'utf8')) as RoofRow[], file.palette, EVERY));
   land = unpackLand(zipped(`src/zone/city/land/${now.city}.land`)); const ways = new Ways(zipped(`src/zone/city/ways/${now.city}.ways`)); nav = new TileNav(); for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 }, 240_000);
@@ -79,7 +81,7 @@ function active(W: Physics, cards: readonly Pick<Card, 'id'>[]): (b: Solid) => b
   for (const c of cards) W.openRoom(roomOf(c.id), true);
   return b => !W.absent(b);
 }
-test.runIf(tried.length > 0 && !env.BAKE && existsSync(path))('only a loaded group exchanges its whole walls for the cut ones', async () => {
+test.runIf(!env.BAKE && existsSync(path))('only a loaded group exchanges its whole walls for the cut ones', async () => {
   const world = await Physics.create();
   try {
     const marked = solids.filter(b => b.room?.startsWith('cut '));
@@ -263,4 +265,4 @@ test.each(tried.map((c) => [c.id, c] as const))('%s', async (_, card) => {
   }
   expect(stands.length).toBeGreaterThan(0);
 }, 600_000);
-test.skipIf(tried.length)('nothing asked', () => { expect(only).toEqual([]); });
+test.skipIf(tried.length)('no district selected for the ray survey', () => { expect(only).toEqual([]); });
