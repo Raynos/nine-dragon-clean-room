@@ -1,0 +1,3836 @@
+{
+  "scope": "Same original high-detail geometry, optional full512px compact texture encodings. No added design or source fit. All decoded ORM exact; albedo and tangent normal decoded error documented; no hidden lower resolution.",
+  "models": [
+    {
+      "file": "01-uneven-three-house-party-wall-roofline.glb",
+      "originalCanonicalSHA256": "d9cbd5e622926b4bf72c709ae1f2b7faa193155e26284f897ea7209af6eb3d41",
+      "deliveryCompactSHA256": "a8011696474d12f2e1718dcb825c815d7dfd7fd22400931252b230d5ae7cf55f",
+      "originalBytes": 15398928,
+      "deliveryBytes": 10439936,
+      "allNonImageBufferViewsExactlyByteIdentical": 60,
+      "allGeometryIndicesPositionUVNormalsAndAttributesByteExact": true,
+      "allMaterialParametersTextureSlotsSamplersSceneNodesExact": true,
+      "full512TextureDimensionsAll": true,
+      "allRoughnessMetallicOcclusionDecodedPixelExact": true,
+      "sourceFitClaim": false,
+      "originalNormalMapsDecodedExact": 0,
+      "originalNormalMapsTotal": 15,
+      "maxP95TangentAngleDegrees": 1.0080677205322406,
+      "maxTangentAngleDegrees": 2.4411412426896812,
+      "minNonExactAlbedoPSNRdB": 44.383638865693285,
+      "maxAlbedoP95MaximumChannel": 4.0,
+      "maps": [
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.42925262451171875,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.040382557715446,
+          "tangentNormalAngleP95Degrees": 1.0009411333375626,
+          "tangentNormalAngleMaxDegrees": 1.8999878308775275,
+          "decodedNormalLengthErrorMax": 0.01370083786916898,
+          "name": "moss-stained-foundation-normal",
+          "oldBytes": 355589,
+          "newBytes": 211086,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "cf34837b35c15d6b0e8f7253a956656c0b8f09f400bc393dedd6967a607f0545",
+          "deliveredEncodedSHA256": "5a746021d61387ca42b370007891264aab975145e303d8ef3742ba512f89a0fa"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5816472172737122,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.53763625542426,
+          "name": "moss-stained-foundation-albedo",
+          "oldBytes": 208851,
+          "newBytes": 57184,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "c7bd8e25f065f1f56534f435dfbd231f7919a9a8548bf974312a19eeb6dd6a41",
+          "deliveredEncodedSHA256": "2c5adf67bfae2032bec9f4420861a03b992219e3c5dc3a23d872c3ada5be35c7"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "moss-stained-foundation-roughness",
+          "oldBytes": 228297,
+          "newBytes": 169989,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "2a73c9684fccee170b381c94cc70b8d596d874930b28c921ff4650bca3f95b1a",
+          "deliveredEncodedSHA256": "bccf88494795030da4adc30deb1ec71de7f6da1eee46d66ab76f3fd3a45dcd24"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.42791876196861267,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.0570438106478,
+          "tangentNormalAngleP95Degrees": 1.0005686025914224,
+          "tangentNormalAngleMaxDegrees": 1.8992885808128765,
+          "decodedNormalLengthErrorMax": 0.015108364323579537,
+          "name": "warm-mineral-render-normal",
+          "oldBytes": 355884,
+          "newBytes": 211320,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "987314ef4f106affb8984d0b60a5f46f49e831d63b96e9111b8a640a527b650a",
+          "deliveredEncodedSHA256": "0593aae056aa133d569dc2b204b155859dbb74bc4d3e7e197b1a84110b7a6047"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8263626098632812,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 12.0,
+          "RGBPSNRdB": 46.51225282993545,
+          "name": "warm-mineral-render-albedo",
+          "oldBytes": 247980,
+          "newBytes": 84477,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "5b9666c096967eba5c0d95828c6af3421c95cbac57c066752649b15cd2d92712",
+          "deliveredEncodedSHA256": "bf2e0f7078ef867d7c9d1b194bf025c81205d9d57dcb54f9853c07e397165328"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "warm-mineral-render-roughness",
+          "oldBytes": 227615,
+          "newBytes": 169518,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6a9ee7d5ebd23a1f7752eccf2fa9b0cb8fde30df8775bfa33e85b87fc1829020",
+          "deliveredEncodedSHA256": "908356b646f181e875c3fcfa1f8ac61bacb7d0690d67864384855f412324cfd5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5483169555664062,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.45796016806885,
+          "tangentNormalAngleP95Degrees": 1.0048015780948798,
+          "tangentNormalAngleMaxDegrees": 2.3967643685422706,
+          "decodedNormalLengthErrorMax": 0.020956875277536202,
+          "name": "petrol-glazed-ceramic-normal",
+          "oldBytes": 363878,
+          "newBytes": 199957,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "d4de283f53137481a45175422afabb1ce760e94e26daf8cb10080ef5ff924a0e",
+          "deliveredEncodedSHA256": "5dc31b897307fe08910019d746f16333827e7f5d7890c8cf02da45a72ca9ef15"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8087031245231628,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 17.0,
+          "RGBPSNRdB": 46.66241641937518,
+          "name": "petrol-glazed-ceramic-albedo",
+          "oldBytes": 195533,
+          "newBytes": 93779,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "41a1dc7e0671eb874a8853e2f346ddbe1b5a34a17b043918cb596b5340167dfd",
+          "deliveredEncodedSHA256": "6fedb5904644e5b8b3d9d57065a66c8b286fa94aa3be463428bc6b0a94087d7e"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "petrol-glazed-ceramic-roughness",
+          "oldBytes": 231638,
+          "newBytes": 173692,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "c4574e3f1b057a71fbdf35bd2fc60be97929a98d9c19204e5cd78b90954059b6",
+          "deliveredEncodedSHA256": "2cd3304a7ed4f0159c17134ac74f19c0825d6456a0e50a763ac924985b28d965"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5650660395622253,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.29215751138318,
+          "tangentNormalAngleP95Degrees": 1.0076941223475246,
+          "tangentNormalAngleMaxDegrees": 2.3204024526565346,
+          "decodedNormalLengthErrorMax": 0.02143877839470054,
+          "name": "deep-slate-brick-normal",
+          "oldBytes": 365640,
+          "newBytes": 203939,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "e4f27f2494384e46e8763093aab62b35451bd1cb1feb39e55d230d317cc62d9f",
+          "deliveredEncodedSHA256": "723a1df45138f5247ff24eed2350cd7952fb236761e25988906aea2c890fe759"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7743415832519531,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 7.0,
+          "RGBPSNRdB": 47.44588946890165,
+          "name": "deep-slate-brick-albedo",
+          "oldBytes": 184045,
+          "newBytes": 70371,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e382ca89fbaddeb37ee7cdff4b9292b74f618e6e8767c786f0a70d2cb28162bb",
+          "deliveredEncodedSHA256": "5b8b5122062dbbecfb9f1501d18768da5f408ffdbc97f3269bedb7f5cd4fdee5"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-slate-brick-roughness",
+          "oldBytes": 220449,
+          "newBytes": 166177,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "dd86eb87c8e50b397bbc813b115340bbb1c3cec3dfcf1c2a51e4e496a1e8c58b",
+          "deliveredEncodedSHA256": "c31586d2070e21257dd99fa647ee79590251398da637e0a4eb526004626403ba"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4288686215877533,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.04344808260429,
+          "tangentNormalAngleP95Degrees": 1.0009276364013402,
+          "tangentNormalAngleMaxDegrees": 1.851990172348307,
+          "decodedNormalLengthErrorMax": 0.01560815871250365,
+          "name": "charcoal-wet-concrete-normal",
+          "oldBytes": 355916,
+          "newBytes": 211311,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "6a048f8724dc312d16a9db19db9a637e87e21438e331ae175c55f8c3b2323f49",
+          "deliveredEncodedSHA256": "017125373a2179df29234ae565a007c0d575e87721d7008686e61f69862c7d87"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6311416625976562,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.237549908811495,
+          "name": "charcoal-wet-concrete-albedo",
+          "oldBytes": 191774,
+          "newBytes": 49603,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1ca96815b4c890161198ae1d815bef7272c3915e8aa5f3253d517c21d593007",
+          "deliveredEncodedSHA256": "50e6b4ec800ed73c94e4a4fd4686ece8d9d96665d00fb605ac9c1210652e5467"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "charcoal-wet-concrete-roughness",
+          "oldBytes": 227977,
+          "newBytes": 169815,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "24eb6fa3429162b69f165fb94cf4c401b2e288f0c20de52377a5f722004980ba",
+          "deliveredEncodedSHA256": "4e725a91eaea9b50d12d2b52d901906b873060ebfae0ddec39c6d84121d5489d"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.43330129981040955,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.999652851145655,
+          "tangentNormalAngleP95Degrees": 1.0008143824152822,
+          "tangentNormalAngleMaxDegrees": 1.9021693193195977,
+          "decodedNormalLengthErrorMax": 0.015670650854405888,
+          "name": "oxide-red-painted-metal-normal",
+          "oldBytes": 358977,
+          "newBytes": 214907,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "33a01064554af817a7264da8176011ef20ed39258d32d1dadab792e463dfb397",
+          "deliveredEncodedSHA256": "f0c896f724175902ef108fc16f10fe78ac044a5c48dc4d34bef1497b0a37007f"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5545184016227722,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.78747046395008,
+          "name": "oxide-red-painted-metal-albedo",
+          "oldBytes": 168367,
+          "newBytes": 52477,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "ac8cf4c7535d6f6eb9ab8538ec9725eb2a745a1f7abbca5920f93e6e1e729cff",
+          "deliveredEncodedSHA256": "a9065edfee208a60d07160289b3dc20c25e443d48f63a84495ec308776abde32"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxide-red-painted-metal-roughness",
+          "oldBytes": 228627,
+          "newBytes": 170368,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "e69dba124f8880a713eaf85038413d02deeb0514a0d3e70c64e1ad2282bfcda0",
+          "deliveredEncodedSHA256": "0d1e95be1c3f6ef87392999b9515b8196e998c92f43470ff61d21c6507c38507"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.43277740478515625,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.00346009137251,
+          "tangentNormalAngleP95Degrees": 1.000751732459957,
+          "tangentNormalAngleMaxDegrees": 1.9041518956086616,
+          "decodedNormalLengthErrorMax": 0.014359147927929805,
+          "name": "blackened-ironwork-normal",
+          "oldBytes": 359074,
+          "newBytes": 214978,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "bde321a1f4afe7c96069fea656ed19f502f6b0690720b1067feb999aead10abf",
+          "deliveredEncodedSHA256": "5aaff4f9669b4a830f0d4c914c6c9b5165415fdc3c968eb2190cb6243023c1dd"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5366363525390625,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.216819035376794,
+          "name": "blackened-ironwork-albedo",
+          "oldBytes": 139340,
+          "newBytes": 39702,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "65bc80f1ac49dd6a360e4c9391e60f2975dee97a316e0292ac3c4eea1f05caa7",
+          "deliveredEncodedSHA256": "3b4877d12ba0cc571a9446d6ae1c3313becb8deb7e5f48cbb2d79afa655ba989"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "blackened-ironwork-roughness",
+          "oldBytes": 228559,
+          "newBytes": 170382,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0a7b67cf1419a58087d63fb997f470bc69e8bd88d1987c577c9eb913a15534aa",
+          "deliveredEncodedSHA256": "b0b80609e435e346d693728d66f50911100fdceab82249ca802d5c6bb6324d58"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4295145571231842,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.03708161947682,
+          "tangentNormalAngleP95Degrees": 1.0009411333375626,
+          "tangentNormalAngleMaxDegrees": 2.0072211652813134,
+          "decodedNormalLengthErrorMax": 0.01548318632875334,
+          "name": "deep-roof-tar-normal",
+          "oldBytes": 355878,
+          "newBytes": 211439,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "9ae142b5cc6e632a4f5562b08a7e43d665e384902390b432cb6952e376797563",
+          "deliveredEncodedSHA256": "c990f33e3563dc3e87e7eac61f8ec8f971cc8a83d407f71b998ba37b636b1a1b"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5767542719841003,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.75319544558655,
+          "name": "deep-roof-tar-albedo",
+          "oldBytes": 183276,
+          "newBytes": 46689,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "8fb54092c3be1cfeb6a56c264651c95e7acd900ed6fe10bcb0c0d71d598bd024",
+          "deliveredEncodedSHA256": "d804a86af980f3f35784920839c013da476c8290892825b49de325f5497aa948"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-roof-tar-roughness",
+          "oldBytes": 228455,
+          "newBytes": 170094,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "167a2d2ebea9c26619f5769de6b736378e06713154cf05a926142cb6381c5c66",
+          "deliveredEncodedSHA256": "bd7e996c5152b050970f11a1e6c7d0629ca9c117b2e6a13ed618a50189932d4e"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5635388493537903,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.30036914391384,
+          "tangentNormalAngleP95Degrees": 1.0076941223475246,
+          "tangentNormalAngleMaxDegrees": 2.4158369853032577,
+          "decodedNormalLengthErrorMax": 0.023544436821579584,
+          "name": "clinker-red-brick-normal",
+          "oldBytes": 365532,
+          "newBytes": 203709,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "e8e49d0073f64c1fcfa07bd58e5236b4b59c75c48d5378d0265544c823071a3c",
+          "deliveredEncodedSHA256": "434d556cd442940eb266a409a41274c6ef1e0401d53d41fba1a84f2748ebeb74"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.9586283564567566,
+          "RGBP95MaximumChannel": 4.0,
+          "RGBMaxAbsolute": 15.0,
+          "RGBPSNRdB": 45.24738151335795,
+          "name": "clinker-red-brick-albedo",
+          "oldBytes": 209140,
+          "newBytes": 120217,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "500c869fdacaa14ef0ad36af0fb1be65578770ce72db22af47b68cf3ab209ed3",
+          "deliveredEncodedSHA256": "e6d65e93a4d44e448bb93c00069412abe83918fbd5bc2e7a0501443ce208e540"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "clinker-red-brick-roughness",
+          "oldBytes": 226812,
+          "newBytes": 170960,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0ec25bf5afce5ccca5033e470a9e0b70593e485a5211a08798ee24f71e051b75",
+          "deliveredEncodedSHA256": "a0b3a18da35e66527e761a909e878a52c4c2e19f11df3b71f6ed7c77b0525be5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5479723811149597,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.466116381217105,
+          "tangentNormalAngleP95Degrees": 1.0048015780948798,
+          "tangentNormalAngleMaxDegrees": 2.4411412426896812,
+          "decodedNormalLengthErrorMax": 0.02307278965238646,
+          "name": "deep-jade-ceramic-normal",
+          "oldBytes": 363501,
+          "newBytes": 199797,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "b1c79106282e34e516d9d632b449262f0aac32cd5ade73ca3830326673c7be30",
+          "deliveredEncodedSHA256": "8efec380553fd03e2c7f7cc456ceda72265ba1b8485428c558bade098be5ec6c"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6511713862419128,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 11.0,
+          "RGBPSNRdB": 48.54931430656918,
+          "name": "deep-jade-ceramic-albedo",
+          "oldBytes": 183054,
+          "newBytes": 74318,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e0721a59b7a2672acecd48bf22870df5b86de2db3313a941d232f0c786bfd981",
+          "deliveredEncodedSHA256": "91837f33b83b6f5ebbad0980f98b257c1311247e655bca7a1a2d2f254f3e6440"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-jade-ceramic-roughness",
+          "oldBytes": 231627,
+          "newBytes": 173867,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6f4663e25ce3fc9e72530c21b0be94d3b6f6df1d80fe0ccfe82ab719da21ad2a",
+          "deliveredEncodedSHA256": "4f94f49802079e60061a864734e040eed42ef89a955b3f8ff43cd54c28abe2ef"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5661608576774597,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.27682298307242,
+          "tangentNormalAngleP95Degrees": 1.0080677205322406,
+          "tangentNormalAngleMaxDegrees": 2.397756749665881,
+          "decodedNormalLengthErrorMax": 0.021751362893084325,
+          "name": "old-buff-brick-normal",
+          "oldBytes": 366067,
+          "newBytes": 204256,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "87129652376b7cec18ce88ff54e3285c96e28f800962afe97be128b07fed4191",
+          "deliveredEncodedSHA256": "c9720476a101eeec3d7a0e950f34d0754f485b3cdc3b03a20c69c03b26e97970"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 1.058961272239685,
+          "RGBP95MaximumChannel": 4.0,
+          "RGBMaxAbsolute": 17.0,
+          "RGBPSNRdB": 44.383638865693285,
+          "name": "old-buff-brick-albedo",
+          "oldBytes": 235865,
+          "newBytes": 148483,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "89afa7ba976b9820c0498f2256769ad2b0d2acd795b46bebb3b079da1497db9f",
+          "deliveredEncodedSHA256": "20c6a108394ece6739a7b6641399b6642891cad801f36f0de7998b3d308bd8d8"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "old-buff-brick-roughness",
+          "oldBytes": 223330,
+          "newBytes": 168349,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1b6301eb2bf3b5345c6696158ca79ad5a385652ec9c70533faf2a16655cbd460",
+          "deliveredEncodedSHA256": "828cc9e3129fef09a4df66cc8d7b292656ea62c6b3fda36fd7176945ffe7c6c9"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4334958493709564,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.99045785864034,
+          "tangentNormalAngleP95Degrees": 1.0009904486608625,
+          "tangentNormalAngleMaxDegrees": 1.8519834686387568,
+          "decodedNormalLengthErrorMax": 0.01902698386672763,
+          "name": "oxidized-teal-metal-normal",
+          "oldBytes": 358818,
+          "newBytes": 215228,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "b4d44864ca58707a70a2177f52e64af6f5cc2f3c3a97036be469c95d4fcb6f98",
+          "deliveredEncodedSHA256": "1fd89248a9af3957f48b26a1896e72fd71b56d94747d6ba605119505182b6453"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5501683354377747,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.970675688014275,
+          "name": "oxidized-teal-metal-albedo",
+          "oldBytes": 185132,
+          "newBytes": 57173,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "1f475e1f82a95eead2f61d2a568e5025173574f84095b739675364e203990b41",
+          "deliveredEncodedSHA256": "2c4b90669064a32feb9a3c2fda8b5e1017246a2cb50de50b2a703d8b14d0391f"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxidized-teal-metal-roughness",
+          "oldBytes": 228641,
+          "newBytes": 170336,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "74722cffe8317205a1753d96cbcddce74adb4f1351232ecdb840d9d4e9658be7",
+          "deliveredEncodedSHA256": "c9687120a44ab5bf4c3a5815ffa9032dd00dfb972ef347fe53d6f8a4deac338a"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4276822507381439,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.06333181609979,
+          "tangentNormalAngleP95Degrees": 1.0008127980985986,
+          "tangentNormalAngleMaxDegrees": 1.9324948184706283,
+          "decodedNormalLengthErrorMax": 0.013859986561064352,
+          "name": "weathered-sage-render-normal",
+          "oldBytes": 355332,
+          "newBytes": 210378,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "1ceed0234c1c474b20d3ae8794a4fde88ba8d7e61606e1e3b07ad32919183198",
+          "deliveredEncodedSHA256": "a34847aa2e3c0d1b8aa3d3c279634f3f2f2a5777feae94b566a386704d1707b8"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6781883239746094,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 7.0,
+          "RGBPSNRdB": 48.397734088955005,
+          "name": "weathered-sage-render-albedo",
+          "oldBytes": 230699,
+          "newBytes": 67255,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "d7f11ef42abe7a09eb2bb88db3709f163d3f2c43cbdcba3ab64dd0003ff2ce20",
+          "deliveredEncodedSHA256": "2bcfb41a01f16645c37a419e67cb490edf15d08fced5c3cacd202034aa929821"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "weathered-sage-render-roughness",
+          "oldBytes": 227419,
+          "newBytes": 168946,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "ade0c46e3e2730d23adc5cd401eb047f08267f78b86a5fd9b2efd97c227cc520",
+          "deliveredEncodedSHA256": "1ea9e4a3e603fd6ea5c85fbaec9dc0d7b39e99f7e9472de1a24563b539369ba9"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4470329284667969,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.85896726763841,
+          "tangentNormalAngleP95Degrees": 1.0008143824152822,
+          "tangentNormalAngleMaxDegrees": 1.9466562063073778,
+          "decodedNormalLengthErrorMax": 0.01999223221777724,
+          "name": "aged-ivory-ceramic-normal",
+          "oldBytes": 363245,
+          "newBytes": 225052,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "f1233831fdea39a98978cd38cf788d10dc2196597e5673112593ca0edafa6475",
+          "deliveredEncodedSHA256": "412a5f062b2eae000924f0467ab0ca156d4045deb49181de37cb83b25a621c2f"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8435757756233215,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 17.0,
+          "RGBPSNRdB": 46.462050649632154,
+          "name": "aged-ivory-ceramic-albedo",
+          "oldBytes": 224679,
+          "newBytes": 111588,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "457b252e42e69d221345c67fcd80e1de7d6c2471ddcae577e1144e355177c747",
+          "deliveredEncodedSHA256": "3eb04b610ce7d366fc4db4358948cd8b2a7eaa4e41c9184058ac62fd1cf333e6"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "aged-ivory-ceramic-roughness",
+          "oldBytes": 231265,
+          "newBytes": 173434,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "2cc4337ee46aab4c4a927732c3438792bd3d52ed467f48d24eb6cc7772f91497",
+          "deliveredEncodedSHA256": "cb6a0a88a0b237948bd59ed46eb1ac868a7c05b2e0b3b42f8e52c87ff38386b5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4340108335018158,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.994502798751704,
+          "tangentNormalAngleP95Degrees": 1.0008127980985986,
+          "tangentNormalAngleMaxDegrees": 1.9051172039997475,
+          "decodedNormalLengthErrorMax": 0.01548318632875334,
+          "name": "ochre-copper-metal-normal",
+          "oldBytes": 358899,
+          "newBytes": 215156,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "fc2e0898db78b5f18b96f1d8548a5fd88c9b0615ba807ce147301ac8246c105f",
+          "deliveredEncodedSHA256": "58034b37d8949e6ea108687b6fb179a94de5e31a51d303964e7bdbb8845e3340"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6120414733886719,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.117573740801404,
+          "name": "ochre-copper-metal-albedo",
+          "oldBytes": 194260,
+          "newBytes": 62493,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1003dee32adcd675acd0a227be41e9a91c64f2d54850fdb859270c2e00cdcee",
+          "deliveredEncodedSHA256": "28d46f5ea41bd262e5bc04dd37b09d97be6b8a4853aea3d8dfc8b94f5a3522c8"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "ochre-copper-metal-roughness",
+          "oldBytes": 228420,
+          "newBytes": 170131,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1c52cb6c3a60a0585311ef6b0fe256525981d4b83ee6d06ab24ba119c10c0f95",
+          "deliveredEncodedSHA256": "ac4fc221c0c9c8310148b305d198f0e92456800ab0ef94b26a71893b4b61d7eb"
+        }
+      ]
+    },
+    {
+      "file": "02-tall-mansard-crowned-occupied-apartment.glb",
+      "originalCanonicalSHA256": "bac1e8401cf53ee8e8756327e8bfd37524cb5af68455ce547893f5db6788bf18",
+      "deliveryCompactSHA256": "eeca2db5c56c65b18f2d06ffb2d6a95b247a8e5a8023a84964b3dfe22aa96c66",
+      "originalBytes": 12982476,
+      "deliveryBytes": 10339804,
+      "allNonImageBufferViewsExactlyByteIdentical": 48,
+      "allGeometryIndicesPositionUVNormalsAndAttributesByteExact": true,
+      "allMaterialParametersTextureSlotsSamplersSceneNodesExact": true,
+      "full512TextureDimensionsAll": true,
+      "allRoughnessMetallicOcclusionDecodedPixelExact": true,
+      "sourceFitClaim": false,
+      "originalNormalMapsDecodedExact": 5,
+      "originalNormalMapsTotal": 12,
+      "maxP95TangentAngleDegrees": 0.635403407268444,
+      "maxTangentAngleDegrees": 1.6191761853789302,
+      "minNonExactAlbedoPSNRdB": 46.981774371593914,
+      "maxAlbedoP95MaximumChannel": 3.0,
+      "maps": [
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004979719062408239,
+          "name": "deep-slate-brick-normal",
+          "oldBytes": 365640,
+          "newBytes": 365640,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "e4f27f2494384e46e8763093aab62b35451bd1cb1feb39e55d230d317cc62d9f",
+          "deliveredEncodedSHA256": "e4f27f2494384e46e8763093aab62b35451bd1cb1feb39e55d230d317cc62d9f"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6547635197639465,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 6.0,
+          "RGBPSNRdB": 48.73198704791068,
+          "name": "deep-slate-brick-albedo",
+          "oldBytes": 184045,
+          "newBytes": 93701,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e382ca89fbaddeb37ee7cdff4b9292b74f618e6e8767c786f0a70d2cb28162bb",
+          "deliveredEncodedSHA256": "baeea2b3fbfda0cacf2b6897ea084b1996886a7dccb51e7c1849e44ac1520a08"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-slate-brick-roughness",
+          "oldBytes": 220449,
+          "newBytes": 166177,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "dd86eb87c8e50b397bbc813b115340bbb1c3cec3dfcf1c2a51e4e496a1e8c58b",
+          "deliveredEncodedSHA256": "c31586d2070e21257dd99fa647ee79590251398da637e0a4eb526004626403ba"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.0048020036369751384,
+          "name": "old-buff-brick-normal",
+          "oldBytes": 366067,
+          "newBytes": 366067,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "87129652376b7cec18ce88ff54e3285c96e28f800962afe97be128b07fed4191",
+          "deliveredEncodedSHA256": "87129652376b7cec18ce88ff54e3285c96e28f800962afe97be128b07fed4191"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7976417541503906,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 9.0,
+          "RGBPSNRdB": 46.981774371593914,
+          "name": "old-buff-brick-albedo",
+          "oldBytes": 235865,
+          "newBytes": 187542,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "89afa7ba976b9820c0498f2256769ad2b0d2acd795b46bebb3b079da1497db9f",
+          "deliveredEncodedSHA256": "cadad023fa2b2bd88021d39b753107bca418628c21a3585dcb0d314762f40eed"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "old-buff-brick-roughness",
+          "oldBytes": 223330,
+          "newBytes": 168349,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1b6301eb2bf3b5345c6696158ca79ad5a385652ec9c70533faf2a16655cbd460",
+          "deliveredEncodedSHA256": "828cc9e3129fef09a4df66cc8d7b292656ea62c6b3fda36fd7176945ffe7c6c9"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.0048020036369751384,
+          "name": "aged-ivory-ceramic-normal",
+          "oldBytes": 363245,
+          "newBytes": 363245,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "f1233831fdea39a98978cd38cf788d10dc2196597e5673112593ca0edafa6475",
+          "deliveredEncodedSHA256": "f1233831fdea39a98978cd38cf788d10dc2196597e5673112593ca0edafa6475"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6162605285644531,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 10.0,
+          "RGBPSNRdB": 48.658684318886884,
+          "name": "aged-ivory-ceramic-albedo",
+          "oldBytes": 224679,
+          "newBytes": 140892,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "457b252e42e69d221345c67fcd80e1de7d6c2471ddcae577e1144e355177c747",
+          "deliveredEncodedSHA256": "b4be731cb1dece0f2b01311b40986af455b83131a4f2409e53f453f0a52c5389"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "aged-ivory-ceramic-roughness",
+          "oldBytes": 231265,
+          "newBytes": 173434,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "2cc4337ee46aab4c4a927732c3438792bd3d52ed467f48d24eb6cc7772f91497",
+          "deliveredEncodedSHA256": "cb6a0a88a0b237948bd59ed46eb1ac868a7c05b2e0b3b42f8e52c87ff38386b5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.3096771240234375,
+          "RGBP95MaximumChannel": 1.0,
+          "RGBMaxAbsolute": 3.0,
+          "RGBPSNRdB": 52.99549218336814,
+          "tangentNormalAngleP95Degrees": 0.635393636616465,
+          "tangentNormalAngleMaxDegrees": 1.41954288794324,
+          "decodedNormalLengthErrorMax": 0.014671252193784734,
+          "name": "charcoal-wet-concrete-normal",
+          "oldBytes": 355916,
+          "newBytes": 238465,
+          "encoding": "JPEG 98 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "6a048f8724dc312d16a9db19db9a637e87e21438e331ae175c55f8c3b2323f49",
+          "deliveredEncodedSHA256": "f958ba22db1bf68612731151db03a6bc4ef7474797422627900f7e9b0ee2b81b"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5914904475212097,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.70905871065707,
+          "name": "charcoal-wet-concrete-albedo",
+          "oldBytes": 191774,
+          "newBytes": 66185,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1ca96815b4c890161198ae1d815bef7272c3915e8aa5f3253d517c21d593007",
+          "deliveredEncodedSHA256": "a7164ea13af4776f1a37bb8c1b0c2c59733269527744f7b1e665568278c401ba"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "charcoal-wet-concrete-roughness",
+          "oldBytes": 227977,
+          "newBytes": 169815,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "24eb6fa3429162b69f165fb94cf4c401b2e288f0c20de52377a5f722004980ba",
+          "deliveredEncodedSHA256": "4e725a91eaea9b50d12d2b52d901906b873060ebfae0ddec39c6d84121d5489d"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004856081420822389,
+          "name": "clinker-red-brick-normal",
+          "oldBytes": 365532,
+          "newBytes": 365532,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "e8e49d0073f64c1fcfa07bd58e5236b4b59c75c48d5378d0265544c823071a3c",
+          "deliveredEncodedSHA256": "e8e49d0073f64c1fcfa07bd58e5236b4b59c75c48d5378d0265544c823071a3c"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7265002131462097,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 8.0,
+          "RGBPSNRdB": 47.70215323636375,
+          "name": "clinker-red-brick-albedo",
+          "oldBytes": 209140,
+          "newBytes": 154058,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "500c869fdacaa14ef0ad36af0fb1be65578770ce72db22af47b68cf3ab209ed3",
+          "deliveredEncodedSHA256": "11f8458e81d0aabf67fb1cbf3ee49309b8debe14ff7dc779a924efc93c6e3d46"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "clinker-red-brick-roughness",
+          "oldBytes": 226812,
+          "newBytes": 170960,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0ec25bf5afce5ccca5033e470a9e0b70593e485a5211a08798ee24f71e051b75",
+          "deliveredEncodedSHA256": "a0b3a18da35e66527e761a909e878a52c4c2e19f11df3b71f6ed7c77b0525be5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.31333670020103455,
+          "RGBP95MaximumChannel": 1.0,
+          "RGBMaxAbsolute": 3.0,
+          "RGBPSNRdB": 52.94547264227128,
+          "tangentNormalAngleP95Degrees": 0.635403407268444,
+          "tangentNormalAngleMaxDegrees": 1.6191761853789302,
+          "decodedNormalLengthErrorMax": 0.015420706085394698,
+          "name": "oxidized-teal-metal-normal",
+          "oldBytes": 358818,
+          "newBytes": 242351,
+          "encoding": "JPEG 98 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "b4d44864ca58707a70a2177f52e64af6f5cc2f3c3a97036be469c95d4fcb6f98",
+          "deliveredEncodedSHA256": "88bfcc0e39bc65559f132e9190c83eb243e38c3140ce9cf49c5be7d0c2baaded"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.49224600195884705,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.62141801129897,
+          "name": "oxidized-teal-metal-albedo",
+          "oldBytes": 185132,
+          "newBytes": 74890,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "1f475e1f82a95eead2f61d2a568e5025173574f84095b739675364e203990b41",
+          "deliveredEncodedSHA256": "c1eb7bbbac31d49516952678f3ef40224f3ad13c1a0988b1e7fce0f9d85ba683"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxidized-teal-metal-roughness",
+          "oldBytes": 228641,
+          "newBytes": 170336,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "74722cffe8317205a1753d96cbcddce74adb4f1351232ecdb840d9d4e9658be7",
+          "deliveredEncodedSHA256": "c9687120a44ab5bf4c3a5815ffa9032dd00dfb972ef347fe53d6f8a4deac338a"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.31160736083984375,
+          "RGBP95MaximumChannel": 1.0,
+          "RGBMaxAbsolute": 3.0,
+          "RGBPSNRdB": 52.971824350342835,
+          "tangentNormalAngleP95Degrees": 0.635393636616465,
+          "tangentNormalAngleMaxDegrees": 1.4203802160861312,
+          "decodedNormalLengthErrorMax": 0.014983455350433217,
+          "name": "blackened-ironwork-normal",
+          "oldBytes": 359074,
+          "newBytes": 242240,
+          "encoding": "JPEG 98 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "bde321a1f4afe7c96069fea656ed19f502f6b0690720b1067feb999aead10abf",
+          "deliveredEncodedSHA256": "fbaa11ddcc846ab9e80050011a1fbe7083a60849bcc3c527e9eb4aa9164aeccb"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5059306025505066,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.59455369278616,
+          "name": "blackened-ironwork-albedo",
+          "oldBytes": 139340,
+          "newBytes": 53623,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "65bc80f1ac49dd6a360e4c9391e60f2975dee97a316e0292ac3c4eea1f05caa7",
+          "deliveredEncodedSHA256": "830480717c101f255a330089bc0c4b30f5c851c00874b9583e7fb71b9d0171cd"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "blackened-ironwork-roughness",
+          "oldBytes": 228559,
+          "newBytes": 170382,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0a7b67cf1419a58087d63fb997f470bc69e8bd88d1987c577c9eb913a15534aa",
+          "deliveredEncodedSHA256": "b0b80609e435e346d693728d66f50911100fdceab82249ca802d5c6bb6324d58"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.005103372068672063,
+          "name": "petrol-glazed-ceramic-normal",
+          "oldBytes": 363878,
+          "newBytes": 363878,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "d4de283f53137481a45175422afabb1ce760e94e26daf8cb10080ef5ff924a0e",
+          "deliveredEncodedSHA256": "d4de283f53137481a45175422afabb1ce760e94e26daf8cb10080ef5ff924a0e"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6192410588264465,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 8.0,
+          "RGBPSNRdB": 48.70251980166391,
+          "name": "petrol-glazed-ceramic-albedo",
+          "oldBytes": 195533,
+          "newBytes": 120240,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "41a1dc7e0671eb874a8853e2f346ddbe1b5a34a17b043918cb596b5340167dfd",
+          "deliveredEncodedSHA256": "7b209ece3cecceff54649811b883c5be33e2d903401b67e38b3b0a1435736aaf"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "petrol-glazed-ceramic-roughness",
+          "oldBytes": 231638,
+          "newBytes": 173692,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "c4574e3f1b057a71fbdf35bd2fc60be97929a98d9c19204e5cd78b90954059b6",
+          "deliveredEncodedSHA256": "2cd3304a7ed4f0159c17134ac74f19c0825d6456a0e50a763ac924985b28d965"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.30911126732826233,
+          "RGBP95MaximumChannel": 1.0,
+          "RGBMaxAbsolute": 3.0,
+          "RGBPSNRdB": 52.99862476213222,
+          "tangentNormalAngleP95Degrees": 0.635393636616465,
+          "tangentNormalAngleMaxDegrees": 1.447692175409641,
+          "decodedNormalLengthErrorMax": 0.015108364323579537,
+          "name": "warm-mineral-render-normal",
+          "oldBytes": 355884,
+          "newBytes": 238173,
+          "encoding": "JPEG 98 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "987314ef4f106affb8984d0b60a5f46f49e831d63b96e9111b8a640a527b650a",
+          "deliveredEncodedSHA256": "ebcb32a895c0332f73e3e34a65201c08109fa1c8c6c204b18ac423771c8a878b"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7242927551269531,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 9.0,
+          "RGBPSNRdB": 47.651060873782384,
+          "name": "warm-mineral-render-albedo",
+          "oldBytes": 247980,
+          "newBytes": 116691,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "5b9666c096967eba5c0d95828c6af3421c95cbac57c066752649b15cd2d92712",
+          "deliveredEncodedSHA256": "2162416933f10870bfdad52365069e6e0a603dae11ce104b751d7c7889b704c6"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "warm-mineral-render-roughness",
+          "oldBytes": 227615,
+          "newBytes": 169518,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6a9ee7d5ebd23a1f7752eccf2fa9b0cb8fde30df8775bfa33e85b87fc1829020",
+          "deliveredEncodedSHA256": "908356b646f181e875c3fcfa1f8ac61bacb7d0690d67864384855f412324cfd5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.3127326965332031,
+          "RGBP95MaximumChannel": 1.0,
+          "RGBMaxAbsolute": 3.0,
+          "RGBPSNRdB": 52.95510541321808,
+          "tangentNormalAngleP95Degrees": 0.635403407268444,
+          "tangentNormalAngleMaxDegrees": 1.43407938611619,
+          "decodedNormalLengthErrorMax": 0.01521678906360524,
+          "name": "ochre-copper-metal-normal",
+          "oldBytes": 358899,
+          "newBytes": 242637,
+          "encoding": "JPEG 98 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "fc2e0898db78b5f18b96f1d8548a5fd88c9b0615ba807ce147301ac8246c105f",
+          "deliveredEncodedSHA256": "9f21cf70c577c29e0e10d878358f40a3cafd69c9a18dcaeea2af7724dbee0a08"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5424982905387878,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.86341288500023,
+          "name": "ochre-copper-metal-albedo",
+          "oldBytes": 194260,
+          "newBytes": 83234,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1003dee32adcd675acd0a227be41e9a91c64f2d54850fdb859270c2e00cdcee",
+          "deliveredEncodedSHA256": "7d41685fa296beca7a97760c7515555db0aa34904901705a680162a8f00d77dc"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "ochre-copper-metal-roughness",
+          "oldBytes": 228420,
+          "newBytes": 170131,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1c52cb6c3a60a0585311ef6b0fe256525981d4b83ee6d06ab24ba119c10c0f95",
+          "deliveredEncodedSHA256": "ac4fc221c0c9c8310148b305d198f0e92456800ab0ef94b26a71893b4b61d7eb"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.3105379641056061,
+          "RGBP95MaximumChannel": 1.0,
+          "RGBMaxAbsolute": 3.0,
+          "RGBPSNRdB": 52.976759814461396,
+          "tangentNormalAngleP95Degrees": 0.635393636616465,
+          "tangentNormalAngleMaxDegrees": 1.419787017172676,
+          "decodedNormalLengthErrorMax": 0.014489415197928679,
+          "name": "deep-roof-tar-normal",
+          "oldBytes": 355878,
+          "newBytes": 238474,
+          "encoding": "JPEG 98 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "9ae142b5cc6e632a4f5562b08a7e43d665e384902390b432cb6952e376797563",
+          "deliveredEncodedSHA256": "dfada245cada6bb70e7c8d6e6386373704d9faafcbf607cf4b86a0e237747f56"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5371932983398438,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.18439126544986,
+          "name": "deep-roof-tar-albedo",
+          "oldBytes": 183276,
+          "newBytes": 61865,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "8fb54092c3be1cfeb6a56c264651c95e7acd900ed6fe10bcb0c0d71d598bd024",
+          "deliveredEncodedSHA256": "02f4a9937e71f26ffb8cbabe478fbc34ae05dc7500fe3656567619f6bd9e95ed"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-roof-tar-roughness",
+          "oldBytes": 228455,
+          "newBytes": 170094,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "167a2d2ebea9c26619f5769de6b736378e06713154cf05a926142cb6381c5c66",
+          "deliveredEncodedSHA256": "bd7e996c5152b050970f11a1e6c7d0629ca9c117b2e6a13ed618a50189932d4e"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.31224188208580017,
+          "RGBP95MaximumChannel": 1.0,
+          "RGBMaxAbsolute": 3.0,
+          "RGBPSNRdB": 52.959635886601035,
+          "tangentNormalAngleP95Degrees": 0.635403407268444,
+          "tangentNormalAngleMaxDegrees": 1.4206596360194332,
+          "decodedNormalLengthErrorMax": 0.015295757491936235,
+          "name": "oxide-red-painted-metal-normal",
+          "oldBytes": 358977,
+          "newBytes": 242178,
+          "encoding": "JPEG 98 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "33a01064554af817a7264da8176011ef20ed39258d32d1dadab792e463dfb397",
+          "deliveredEncodedSHA256": "1553e787d447bcbff34f0e9e67217cdaab9cfbce30cffaa2cc995053e2987d30"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.49636077880859375,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.48297268016196,
+          "name": "oxide-red-painted-metal-albedo",
+          "oldBytes": 168367,
+          "newBytes": 71260,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "ac8cf4c7535d6f6eb9ab8538ec9725eb2a745a1f7abbca5920f93e6e1e729cff",
+          "deliveredEncodedSHA256": "07868abd1189553bbb4c886fd84b0f02639e8088e1be7b9c920105d140c3418c"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxide-red-painted-metal-roughness",
+          "oldBytes": 228627,
+          "newBytes": 170368,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "e69dba124f8880a713eaf85038413d02deeb0514a0d3e70c64e1ad2282bfcda0",
+          "deliveredEncodedSHA256": "0d1e95be1c3f6ef87392999b9515b8196e998c92f43470ff61d21c6507c38507"
+        }
+      ]
+    },
+    {
+      "file": "03-expanding-full-floor-corbel-dwelling.glb",
+      "originalCanonicalSHA256": "fc56a5d11daaa55f917195fb32bb0865aac371d3908ad942a5e137992403761b",
+      "deliveryCompactSHA256": "3782fc8d09d32ad97ad61dd0e81c5713fc0691db376338b6dfeee66ca5b1f180",
+      "originalBytes": 11460488,
+      "deliveryBytes": 9595704,
+      "allNonImageBufferViewsExactlyByteIdentical": 48,
+      "allGeometryIndicesPositionUVNormalsAndAttributesByteExact": true,
+      "allMaterialParametersTextureSlotsSamplersSceneNodesExact": true,
+      "full512TextureDimensionsAll": true,
+      "allRoughnessMetallicOcclusionDecodedPixelExact": true,
+      "sourceFitClaim": false,
+      "originalNormalMapsDecodedExact": 12,
+      "originalNormalMapsTotal": 12,
+      "maxP95TangentAngleDegrees": 1.2074182697257333e-06,
+      "maxTangentAngleDegrees": 1.7075472925031877e-06,
+      "minNonExactAlbedoPSNRdB": 46.981774371593914,
+      "maxAlbedoP95MaximumChannel": 3.0,
+      "maps": [
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004979719062408239,
+          "name": "deep-slate-brick-normal",
+          "oldBytes": 365640,
+          "newBytes": 365640,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "e4f27f2494384e46e8763093aab62b35451bd1cb1feb39e55d230d317cc62d9f",
+          "deliveredEncodedSHA256": "e4f27f2494384e46e8763093aab62b35451bd1cb1feb39e55d230d317cc62d9f"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6547635197639465,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 6.0,
+          "RGBPSNRdB": 48.73198704791068,
+          "name": "deep-slate-brick-albedo",
+          "oldBytes": 184045,
+          "newBytes": 93701,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e382ca89fbaddeb37ee7cdff4b9292b74f618e6e8767c786f0a70d2cb28162bb",
+          "deliveredEncodedSHA256": "baeea2b3fbfda0cacf2b6897ea084b1996886a7dccb51e7c1849e44ac1520a08"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-slate-brick-roughness",
+          "oldBytes": 220449,
+          "newBytes": 166177,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "dd86eb87c8e50b397bbc813b115340bbb1c3cec3dfcf1c2a51e4e496a1e8c58b",
+          "deliveredEncodedSHA256": "c31586d2070e21257dd99fa647ee79590251398da637e0a4eb526004626403ba"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004618324390354811,
+          "name": "warm-mineral-render-normal",
+          "oldBytes": 355884,
+          "newBytes": 355884,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "987314ef4f106affb8984d0b60a5f46f49e831d63b96e9111b8a640a527b650a",
+          "deliveredEncodedSHA256": "987314ef4f106affb8984d0b60a5f46f49e831d63b96e9111b8a640a527b650a"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7242927551269531,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 9.0,
+          "RGBPSNRdB": 47.651060873782384,
+          "name": "warm-mineral-render-albedo",
+          "oldBytes": 247980,
+          "newBytes": 116691,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "5b9666c096967eba5c0d95828c6af3421c95cbac57c066752649b15cd2d92712",
+          "deliveredEncodedSHA256": "2162416933f10870bfdad52365069e6e0a603dae11ce104b751d7c7889b704c6"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "warm-mineral-render-roughness",
+          "oldBytes": 227615,
+          "newBytes": 169518,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6a9ee7d5ebd23a1f7752eccf2fa9b0cb8fde30df8775bfa33e85b87fc1829020",
+          "deliveredEncodedSHA256": "908356b646f181e875c3fcfa1f8ac61bacb7d0690d67864384855f412324cfd5"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.0048020036369751384,
+          "name": "aged-ivory-ceramic-normal",
+          "oldBytes": 363245,
+          "newBytes": 363245,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "f1233831fdea39a98978cd38cf788d10dc2196597e5673112593ca0edafa6475",
+          "deliveredEncodedSHA256": "f1233831fdea39a98978cd38cf788d10dc2196597e5673112593ca0edafa6475"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6162605285644531,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 10.0,
+          "RGBPSNRdB": 48.658684318886884,
+          "name": "aged-ivory-ceramic-albedo",
+          "oldBytes": 224679,
+          "newBytes": 140892,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "457b252e42e69d221345c67fcd80e1de7d6c2471ddcae577e1144e355177c747",
+          "deliveredEncodedSHA256": "b4be731cb1dece0f2b01311b40986af455b83131a4f2409e53f453f0a52c5389"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "aged-ivory-ceramic-roughness",
+          "oldBytes": 231265,
+          "newBytes": 173434,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "2cc4337ee46aab4c4a927732c3438792bd3d52ed467f48d24eb6cc7772f91497",
+          "deliveredEncodedSHA256": "cb6a0a88a0b237948bd59ed46eb1ac868a7c05b2e0b3b42f8e52c87ff38386b5"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004547054499755121,
+          "name": "weathered-sage-render-normal",
+          "oldBytes": 355332,
+          "newBytes": 355332,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "1ceed0234c1c474b20d3ae8794a4fde88ba8d7e61606e1e3b07ad32919183198",
+          "deliveredEncodedSHA256": "1ceed0234c1c474b20d3ae8794a4fde88ba8d7e61606e1e3b07ad32919183198"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5997174382209778,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 6.0,
+          "RGBPSNRdB": 49.26596538226925,
+          "name": "weathered-sage-render-albedo",
+          "oldBytes": 230699,
+          "newBytes": 90948,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "d7f11ef42abe7a09eb2bb88db3709f163d3f2c43cbdcba3ab64dd0003ff2ce20",
+          "deliveredEncodedSHA256": "617cfa8e116078130b2703f7533f8a7b58867a71d08f68aaad9902cf6613ba45"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "weathered-sage-render-roughness",
+          "oldBytes": 227419,
+          "newBytes": 168946,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "ade0c46e3e2730d23adc5cd401eb047f08267f78b86a5fd9b2efd97c227cc520",
+          "deliveredEncodedSHA256": "1ea9e4a3e603fd6ea5c85fbaec9dc0d7b39e99f7e9472de1a24563b539369ba9"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004618324390354811,
+          "name": "charcoal-wet-concrete-normal",
+          "oldBytes": 355916,
+          "newBytes": 355916,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "6a048f8724dc312d16a9db19db9a637e87e21438e331ae175c55f8c3b2323f49",
+          "deliveredEncodedSHA256": "6a048f8724dc312d16a9db19db9a637e87e21438e331ae175c55f8c3b2323f49"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5914904475212097,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.70905871065707,
+          "name": "charcoal-wet-concrete-albedo",
+          "oldBytes": 191774,
+          "newBytes": 66185,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1ca96815b4c890161198ae1d815bef7272c3915e8aa5f3253d517c21d593007",
+          "deliveredEncodedSHA256": "a7164ea13af4776f1a37bb8c1b0c2c59733269527744f7b1e665568278c401ba"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "charcoal-wet-concrete-roughness",
+          "oldBytes": 227977,
+          "newBytes": 169815,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "24eb6fa3429162b69f165fb94cf4c401b2e288f0c20de52377a5f722004980ba",
+          "deliveredEncodedSHA256": "4e725a91eaea9b50d12d2b52d901906b873060ebfae0ddec39c6d84121d5489d"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004495852899795372,
+          "name": "blackened-ironwork-normal",
+          "oldBytes": 359074,
+          "newBytes": 359074,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "bde321a1f4afe7c96069fea656ed19f502f6b0690720b1067feb999aead10abf",
+          "deliveredEncodedSHA256": "bde321a1f4afe7c96069fea656ed19f502f6b0690720b1067feb999aead10abf"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5059306025505066,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.59455369278616,
+          "name": "blackened-ironwork-albedo",
+          "oldBytes": 139340,
+          "newBytes": 53623,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "65bc80f1ac49dd6a360e4c9391e60f2975dee97a316e0292ac3c4eea1f05caa7",
+          "deliveredEncodedSHA256": "830480717c101f255a330089bc0c4b30f5c851c00874b9583e7fb71b9d0171cd"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "blackened-ironwork-roughness",
+          "oldBytes": 228559,
+          "newBytes": 170382,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0a7b67cf1419a58087d63fb997f470bc69e8bd88d1987c577c9eb913a15534aa",
+          "deliveredEncodedSHA256": "b0b80609e435e346d693728d66f50911100fdceab82249ca802d5c6bb6324d58"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.0048020036369751384,
+          "name": "old-buff-brick-normal",
+          "oldBytes": 366067,
+          "newBytes": 366067,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "87129652376b7cec18ce88ff54e3285c96e28f800962afe97be128b07fed4191",
+          "deliveredEncodedSHA256": "87129652376b7cec18ce88ff54e3285c96e28f800962afe97be128b07fed4191"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7976417541503906,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 9.0,
+          "RGBPSNRdB": 46.981774371593914,
+          "name": "old-buff-brick-albedo",
+          "oldBytes": 235865,
+          "newBytes": 187542,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "89afa7ba976b9820c0498f2256769ad2b0d2acd795b46bebb3b079da1497db9f",
+          "deliveredEncodedSHA256": "cadad023fa2b2bd88021d39b753107bca418628c21a3585dcb0d314762f40eed"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "old-buff-brick-roughness",
+          "oldBytes": 223330,
+          "newBytes": 168349,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1b6301eb2bf3b5345c6696158ca79ad5a385652ec9c70533faf2a16655cbd460",
+          "deliveredEncodedSHA256": "828cc9e3129fef09a4df66cc8d7b292656ea62c6b3fda36fd7176945ffe7c6c9"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004856081420822389,
+          "name": "clinker-red-brick-normal",
+          "oldBytes": 365532,
+          "newBytes": 365532,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "e8e49d0073f64c1fcfa07bd58e5236b4b59c75c48d5378d0265544c823071a3c",
+          "deliveredEncodedSHA256": "e8e49d0073f64c1fcfa07bd58e5236b4b59c75c48d5378d0265544c823071a3c"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7265002131462097,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 8.0,
+          "RGBPSNRdB": 47.70215323636375,
+          "name": "clinker-red-brick-albedo",
+          "oldBytes": 209140,
+          "newBytes": 154058,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "500c869fdacaa14ef0ad36af0fb1be65578770ce72db22af47b68cf3ab209ed3",
+          "deliveredEncodedSHA256": "11f8458e81d0aabf67fb1cbf3ee49309b8debe14ff7dc779a924efc93c6e3d46"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "clinker-red-brick-roughness",
+          "oldBytes": 226812,
+          "newBytes": 170960,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0ec25bf5afce5ccca5033e470a9e0b70593e485a5211a08798ee24f71e051b75",
+          "deliveredEncodedSHA256": "a0b3a18da35e66527e761a909e878a52c4c2e19f11df3b71f6ed7c77b0525be5"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004856081420822389,
+          "name": "deep-jade-ceramic-normal",
+          "oldBytes": 363501,
+          "newBytes": 363501,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "b1c79106282e34e516d9d632b449262f0aac32cd5ade73ca3830326673c7be30",
+          "deliveredEncodedSHA256": "b1c79106282e34e516d9d632b449262f0aac32cd5ade73ca3830326673c7be30"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5218467712402344,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 7.0,
+          "RGBPSNRdB": 50.03227624441604,
+          "name": "deep-jade-ceramic-albedo",
+          "oldBytes": 183054,
+          "newBytes": 96211,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e0721a59b7a2672acecd48bf22870df5b86de2db3313a941d232f0c786bfd981",
+          "deliveredEncodedSHA256": "b1b20c57bf11f75c95b05e1eef2aee219100ce250de5609dee08238cc31e454a"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-jade-ceramic-roughness",
+          "oldBytes": 231627,
+          "newBytes": 173867,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6f4663e25ce3fc9e72530c21b0be94d3b6f6df1d80fe0ccfe82ab719da21ad2a",
+          "deliveredEncodedSHA256": "4f94f49802079e60061a864734e040eed42ef89a955b3f8ff43cd54c28abe2ef"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004618324390354811,
+          "name": "oxide-red-painted-metal-normal",
+          "oldBytes": 358977,
+          "newBytes": 358977,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "33a01064554af817a7264da8176011ef20ed39258d32d1dadab792e463dfb397",
+          "deliveredEncodedSHA256": "33a01064554af817a7264da8176011ef20ed39258d32d1dadab792e463dfb397"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.49636077880859375,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.48297268016196,
+          "name": "oxide-red-painted-metal-albedo",
+          "oldBytes": 168367,
+          "newBytes": 71260,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "ac8cf4c7535d6f6eb9ab8538ec9725eb2a745a1f7abbca5920f93e6e1e729cff",
+          "deliveredEncodedSHA256": "07868abd1189553bbb4c886fd84b0f02639e8088e1be7b9c920105d140c3418c"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxide-red-painted-metal-roughness",
+          "oldBytes": 228627,
+          "newBytes": 170368,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "e69dba124f8880a713eaf85038413d02deeb0514a0d3e70c64e1ad2282bfcda0",
+          "deliveredEncodedSHA256": "0d1e95be1c3f6ef87392999b9515b8196e998c92f43470ff61d21c6507c38507"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004618324390354811,
+          "name": "deep-roof-tar-normal",
+          "oldBytes": 355878,
+          "newBytes": 355878,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "9ae142b5cc6e632a4f5562b08a7e43d665e384902390b432cb6952e376797563",
+          "deliveredEncodedSHA256": "9ae142b5cc6e632a4f5562b08a7e43d665e384902390b432cb6952e376797563"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5371932983398438,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.18439126544986,
+          "name": "deep-roof-tar-albedo",
+          "oldBytes": 183276,
+          "newBytes": 61865,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "8fb54092c3be1cfeb6a56c264651c95e7acd900ed6fe10bcb0c0d71d598bd024",
+          "deliveredEncodedSHA256": "02f4a9937e71f26ffb8cbabe478fbc34ae05dc7500fe3656567619f6bd9e95ed"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-roof-tar-roughness",
+          "oldBytes": 228455,
+          "newBytes": 170094,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "167a2d2ebea9c26619f5769de6b736378e06713154cf05a926142cb6381c5c66",
+          "deliveredEncodedSHA256": "bd7e996c5152b050970f11a1e6c7d0629ca9c117b2e6a13ed618a50189932d4e"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "tangentNormalAngleP95Degrees": 1.2074182697257333e-06,
+          "tangentNormalAngleMaxDegrees": 1.7075472925031877e-06,
+          "decodedNormalLengthErrorMax": 0.004495852899795372,
+          "name": "ochre-copper-metal-normal",
+          "oldBytes": 358899,
+          "newBytes": 358899,
+          "encoding": "original byte-exact PNG",
+          "originalEncodedSHA256": "fc2e0898db78b5f18b96f1d8548a5fd88c9b0615ba807ce147301ac8246c105f",
+          "deliveredEncodedSHA256": "fc2e0898db78b5f18b96f1d8548a5fd88c9b0615ba807ce147301ac8246c105f"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5424982905387878,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.86341288500023,
+          "name": "ochre-copper-metal-albedo",
+          "oldBytes": 194260,
+          "newBytes": 83234,
+          "encoding": "JPEG 98 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1003dee32adcd675acd0a227be41e9a91c64f2d54850fdb859270c2e00cdcee",
+          "deliveredEncodedSHA256": "7d41685fa296beca7a97760c7515555db0aa34904901705a680162a8f00d77dc"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "ochre-copper-metal-roughness",
+          "oldBytes": 228420,
+          "newBytes": 170131,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1c52cb6c3a60a0585311ef6b0fe256525981d4b83ee6d06ab24ba119c10c0f95",
+          "deliveredEncodedSHA256": "ac4fc221c0c9c8310148b305d198f0e92456800ab0ef94b26a71893b4b61d7eb"
+        }
+      ]
+    },
+    {
+      "file": "04-layered-painted-narrow-housing-facade.glb",
+      "originalCanonicalSHA256": "e96c9bca20109a60df1a2e854b23b2de579b126568edf092d696154fe793c5ba",
+      "deliveryCompactSHA256": "a7b7927de4e00f7f4f53e0eb4f44342b95696b432d7dd0980a0b292372f04fc9",
+      "originalBytes": 15356592,
+      "deliveryBytes": 10448392,
+      "allNonImageBufferViewsExactlyByteIdentical": 60,
+      "allGeometryIndicesPositionUVNormalsAndAttributesByteExact": true,
+      "allMaterialParametersTextureSlotsSamplersSceneNodesExact": true,
+      "full512TextureDimensionsAll": true,
+      "allRoughnessMetallicOcclusionDecodedPixelExact": true,
+      "sourceFitClaim": false,
+      "originalNormalMapsDecodedExact": 0,
+      "originalNormalMapsTotal": 15,
+      "maxP95TangentAngleDegrees": 1.0080677205322406,
+      "maxTangentAngleDegrees": 2.4158369853032577,
+      "minNonExactAlbedoPSNRdB": 44.383638865693285,
+      "maxAlbedoP95MaximumChannel": 4.0,
+      "maps": [
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.42925262451171875,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.040382557715446,
+          "tangentNormalAngleP95Degrees": 1.0009411333375626,
+          "tangentNormalAngleMaxDegrees": 1.8999878308775275,
+          "decodedNormalLengthErrorMax": 0.01370083786916898,
+          "name": "moss-stained-foundation-normal",
+          "oldBytes": 355589,
+          "newBytes": 211086,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "cf34837b35c15d6b0e8f7253a956656c0b8f09f400bc393dedd6967a607f0545",
+          "deliveredEncodedSHA256": "5a746021d61387ca42b370007891264aab975145e303d8ef3742ba512f89a0fa"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5816472172737122,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.53763625542426,
+          "name": "moss-stained-foundation-albedo",
+          "oldBytes": 208851,
+          "newBytes": 57184,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "c7bd8e25f065f1f56534f435dfbd231f7919a9a8548bf974312a19eeb6dd6a41",
+          "deliveredEncodedSHA256": "2c5adf67bfae2032bec9f4420861a03b992219e3c5dc3a23d872c3ada5be35c7"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "moss-stained-foundation-roughness",
+          "oldBytes": 228297,
+          "newBytes": 169989,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "2a73c9684fccee170b381c94cc70b8d596d874930b28c921ff4650bca3f95b1a",
+          "deliveredEncodedSHA256": "bccf88494795030da4adc30deb1ec71de7f6da1eee46d66ab76f3fd3a45dcd24"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5635388493537903,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.30036914391384,
+          "tangentNormalAngleP95Degrees": 1.0076941223475246,
+          "tangentNormalAngleMaxDegrees": 2.4158369853032577,
+          "decodedNormalLengthErrorMax": 0.023544436821579584,
+          "name": "clinker-red-brick-normal",
+          "oldBytes": 365532,
+          "newBytes": 203709,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "e8e49d0073f64c1fcfa07bd58e5236b4b59c75c48d5378d0265544c823071a3c",
+          "deliveredEncodedSHA256": "434d556cd442940eb266a409a41274c6ef1e0401d53d41fba1a84f2748ebeb74"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.9586283564567566,
+          "RGBP95MaximumChannel": 4.0,
+          "RGBMaxAbsolute": 15.0,
+          "RGBPSNRdB": 45.24738151335795,
+          "name": "clinker-red-brick-albedo",
+          "oldBytes": 209140,
+          "newBytes": 120217,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "500c869fdacaa14ef0ad36af0fb1be65578770ce72db22af47b68cf3ab209ed3",
+          "deliveredEncodedSHA256": "e6d65e93a4d44e448bb93c00069412abe83918fbd5bc2e7a0501443ce208e540"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "clinker-red-brick-roughness",
+          "oldBytes": 226812,
+          "newBytes": 170960,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0ec25bf5afce5ccca5033e470a9e0b70593e485a5211a08798ee24f71e051b75",
+          "deliveredEncodedSHA256": "a0b3a18da35e66527e761a909e878a52c4c2e19f11df3b71f6ed7c77b0525be5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4470329284667969,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.85896726763841,
+          "tangentNormalAngleP95Degrees": 1.0008143824152822,
+          "tangentNormalAngleMaxDegrees": 1.9466562063073778,
+          "decodedNormalLengthErrorMax": 0.01999223221777724,
+          "name": "aged-ivory-ceramic-normal",
+          "oldBytes": 363245,
+          "newBytes": 225052,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "f1233831fdea39a98978cd38cf788d10dc2196597e5673112593ca0edafa6475",
+          "deliveredEncodedSHA256": "412a5f062b2eae000924f0467ab0ca156d4045deb49181de37cb83b25a621c2f"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8435757756233215,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 17.0,
+          "RGBPSNRdB": 46.462050649632154,
+          "name": "aged-ivory-ceramic-albedo",
+          "oldBytes": 224679,
+          "newBytes": 111588,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "457b252e42e69d221345c67fcd80e1de7d6c2471ddcae577e1144e355177c747",
+          "deliveredEncodedSHA256": "3eb04b610ce7d366fc4db4358948cd8b2a7eaa4e41c9184058ac62fd1cf333e6"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "aged-ivory-ceramic-roughness",
+          "oldBytes": 231265,
+          "newBytes": 173434,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "2cc4337ee46aab4c4a927732c3438792bd3d52ed467f48d24eb6cc7772f91497",
+          "deliveredEncodedSHA256": "cb6a0a88a0b237948bd59ed46eb1ac868a7c05b2e0b3b42f8e52c87ff38386b5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5650660395622253,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.29215751138318,
+          "tangentNormalAngleP95Degrees": 1.0076941223475246,
+          "tangentNormalAngleMaxDegrees": 2.3204024526565346,
+          "decodedNormalLengthErrorMax": 0.02143877839470054,
+          "name": "deep-slate-brick-normal",
+          "oldBytes": 365640,
+          "newBytes": 203939,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "e4f27f2494384e46e8763093aab62b35451bd1cb1feb39e55d230d317cc62d9f",
+          "deliveredEncodedSHA256": "723a1df45138f5247ff24eed2350cd7952fb236761e25988906aea2c890fe759"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7743415832519531,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 7.0,
+          "RGBPSNRdB": 47.44588946890165,
+          "name": "deep-slate-brick-albedo",
+          "oldBytes": 184045,
+          "newBytes": 70371,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e382ca89fbaddeb37ee7cdff4b9292b74f618e6e8767c786f0a70d2cb28162bb",
+          "deliveredEncodedSHA256": "5b8b5122062dbbecfb9f1501d18768da5f408ffdbc97f3269bedb7f5cd4fdee5"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-slate-brick-roughness",
+          "oldBytes": 220449,
+          "newBytes": 166177,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "dd86eb87c8e50b397bbc813b115340bbb1c3cec3dfcf1c2a51e4e496a1e8c58b",
+          "deliveredEncodedSHA256": "c31586d2070e21257dd99fa647ee79590251398da637e0a4eb526004626403ba"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4288686215877533,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.04344808260429,
+          "tangentNormalAngleP95Degrees": 1.0009276364013402,
+          "tangentNormalAngleMaxDegrees": 1.851990172348307,
+          "decodedNormalLengthErrorMax": 0.01560815871250365,
+          "name": "charcoal-wet-concrete-normal",
+          "oldBytes": 355916,
+          "newBytes": 211311,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "6a048f8724dc312d16a9db19db9a637e87e21438e331ae175c55f8c3b2323f49",
+          "deliveredEncodedSHA256": "017125373a2179df29234ae565a007c0d575e87721d7008686e61f69862c7d87"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6311416625976562,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.237549908811495,
+          "name": "charcoal-wet-concrete-albedo",
+          "oldBytes": 191774,
+          "newBytes": 49603,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1ca96815b4c890161198ae1d815bef7272c3915e8aa5f3253d517c21d593007",
+          "deliveredEncodedSHA256": "50e6b4ec800ed73c94e4a4fd4686ece8d9d96665d00fb605ac9c1210652e5467"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "charcoal-wet-concrete-roughness",
+          "oldBytes": 227977,
+          "newBytes": 169815,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "24eb6fa3429162b69f165fb94cf4c401b2e288f0c20de52377a5f722004980ba",
+          "deliveredEncodedSHA256": "4e725a91eaea9b50d12d2b52d901906b873060ebfae0ddec39c6d84121d5489d"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4473673403263092,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.849383418823564,
+          "tangentNormalAngleP95Degrees": 1.0008597800463563,
+          "tangentNormalAngleMaxDegrees": 1.9043306829762623,
+          "decodedNormalLengthErrorMax": 0.02246206838025655,
+          "name": "deep-jade-ceramic-normal",
+          "oldBytes": 363501,
+          "newBytes": 225101,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "b1c79106282e34e516d9d632b449262f0aac32cd5ade73ca3830326673c7be30",
+          "deliveredEncodedSHA256": "5e576f1a489cdb0a6f50268cbed851ef53bb03ca3e354c418379185599c66b5a"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6511713862419128,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 11.0,
+          "RGBPSNRdB": 48.54931430656918,
+          "name": "deep-jade-ceramic-albedo",
+          "oldBytes": 183054,
+          "newBytes": 74318,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e0721a59b7a2672acecd48bf22870df5b86de2db3313a941d232f0c786bfd981",
+          "deliveredEncodedSHA256": "91837f33b83b6f5ebbad0980f98b257c1311247e655bca7a1a2d2f254f3e6440"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-jade-ceramic-roughness",
+          "oldBytes": 231627,
+          "newBytes": 173867,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6f4663e25ce3fc9e72530c21b0be94d3b6f6df1d80fe0ccfe82ab719da21ad2a",
+          "deliveredEncodedSHA256": "4f94f49802079e60061a864734e040eed42ef89a955b3f8ff43cd54c28abe2ef"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.42791876196861267,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.0570438106478,
+          "tangentNormalAngleP95Degrees": 1.0005686025914224,
+          "tangentNormalAngleMaxDegrees": 1.8992885808128765,
+          "decodedNormalLengthErrorMax": 0.015108364323579537,
+          "name": "warm-mineral-render-normal",
+          "oldBytes": 355884,
+          "newBytes": 211320,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "987314ef4f106affb8984d0b60a5f46f49e831d63b96e9111b8a640a527b650a",
+          "deliveredEncodedSHA256": "0593aae056aa133d569dc2b204b155859dbb74bc4d3e7e197b1a84110b7a6047"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8263626098632812,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 12.0,
+          "RGBPSNRdB": 46.51225282993545,
+          "name": "warm-mineral-render-albedo",
+          "oldBytes": 247980,
+          "newBytes": 84477,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "5b9666c096967eba5c0d95828c6af3421c95cbac57c066752649b15cd2d92712",
+          "deliveredEncodedSHA256": "bf2e0f7078ef867d7c9d1b194bf025c81205d9d57dcb54f9853c07e397165328"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "warm-mineral-render-roughness",
+          "oldBytes": 227615,
+          "newBytes": 169518,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6a9ee7d5ebd23a1f7752eccf2fa9b0cb8fde30df8775bfa33e85b87fc1829020",
+          "deliveredEncodedSHA256": "908356b646f181e875c3fcfa1f8ac61bacb7d0690d67864384855f412324cfd5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5661608576774597,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.27682298307242,
+          "tangentNormalAngleP95Degrees": 1.0080677205322406,
+          "tangentNormalAngleMaxDegrees": 2.397756749665881,
+          "decodedNormalLengthErrorMax": 0.021751362893084325,
+          "name": "old-buff-brick-normal",
+          "oldBytes": 366067,
+          "newBytes": 204256,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "87129652376b7cec18ce88ff54e3285c96e28f800962afe97be128b07fed4191",
+          "deliveredEncodedSHA256": "c9720476a101eeec3d7a0e950f34d0754f485b3cdc3b03a20c69c03b26e97970"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 1.058961272239685,
+          "RGBP95MaximumChannel": 4.0,
+          "RGBMaxAbsolute": 17.0,
+          "RGBPSNRdB": 44.383638865693285,
+          "name": "old-buff-brick-albedo",
+          "oldBytes": 235865,
+          "newBytes": 148483,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "89afa7ba976b9820c0498f2256769ad2b0d2acd795b46bebb3b079da1497db9f",
+          "deliveredEncodedSHA256": "20c6a108394ece6739a7b6641399b6642891cad801f36f0de7998b3d308bd8d8"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "old-buff-brick-roughness",
+          "oldBytes": 223330,
+          "newBytes": 168349,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1b6301eb2bf3b5345c6696158ca79ad5a385652ec9c70533faf2a16655cbd460",
+          "deliveredEncodedSHA256": "828cc9e3129fef09a4df66cc8d7b292656ea62c6b3fda36fd7176945ffe7c6c9"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.44772467017173767,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.84441905225815,
+          "tangentNormalAngleP95Degrees": 1.0009867511585517,
+          "tangentNormalAngleMaxDegrees": 2.0107289081884905,
+          "decodedNormalLengthErrorMax": 0.018236253559212212,
+          "name": "petrol-glazed-ceramic-normal",
+          "oldBytes": 363878,
+          "newBytes": 225451,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "d4de283f53137481a45175422afabb1ce760e94e26daf8cb10080ef5ff924a0e",
+          "deliveredEncodedSHA256": "bb6ddf6f5292152c78aa31d2aa550d7ff61e05575070b285b26dce6c4577d3dd"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8087031245231628,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 17.0,
+          "RGBPSNRdB": 46.66241641937518,
+          "name": "petrol-glazed-ceramic-albedo",
+          "oldBytes": 195533,
+          "newBytes": 93779,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "41a1dc7e0671eb874a8853e2f346ddbe1b5a34a17b043918cb596b5340167dfd",
+          "deliveredEncodedSHA256": "6fedb5904644e5b8b3d9d57065a66c8b286fa94aa3be463428bc6b0a94087d7e"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "petrol-glazed-ceramic-roughness",
+          "oldBytes": 231638,
+          "newBytes": 173692,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "c4574e3f1b057a71fbdf35bd2fc60be97929a98d9c19204e5cd78b90954059b6",
+          "deliveredEncodedSHA256": "2cd3304a7ed4f0159c17134ac74f19c0825d6456a0e50a763ac924985b28d965"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.43330129981040955,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.999652851145655,
+          "tangentNormalAngleP95Degrees": 1.0008143824152822,
+          "tangentNormalAngleMaxDegrees": 1.9021693193195977,
+          "decodedNormalLengthErrorMax": 0.015670650854405888,
+          "name": "oxide-red-painted-metal-normal",
+          "oldBytes": 358977,
+          "newBytes": 214907,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "33a01064554af817a7264da8176011ef20ed39258d32d1dadab792e463dfb397",
+          "deliveredEncodedSHA256": "f0c896f724175902ef108fc16f10fe78ac044a5c48dc4d34bef1497b0a37007f"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5545184016227722,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.78747046395008,
+          "name": "oxide-red-painted-metal-albedo",
+          "oldBytes": 168367,
+          "newBytes": 52477,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "ac8cf4c7535d6f6eb9ab8538ec9725eb2a745a1f7abbca5920f93e6e1e729cff",
+          "deliveredEncodedSHA256": "a9065edfee208a60d07160289b3dc20c25e443d48f63a84495ec308776abde32"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxide-red-painted-metal-roughness",
+          "oldBytes": 228627,
+          "newBytes": 170368,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "e69dba124f8880a713eaf85038413d02deeb0514a0d3e70c64e1ad2282bfcda0",
+          "deliveredEncodedSHA256": "0d1e95be1c3f6ef87392999b9515b8196e998c92f43470ff61d21c6507c38507"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.43277740478515625,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.00346009137251,
+          "tangentNormalAngleP95Degrees": 1.000751732459957,
+          "tangentNormalAngleMaxDegrees": 1.9041518956086616,
+          "decodedNormalLengthErrorMax": 0.014359147927929805,
+          "name": "blackened-ironwork-normal",
+          "oldBytes": 359074,
+          "newBytes": 214978,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "bde321a1f4afe7c96069fea656ed19f502f6b0690720b1067feb999aead10abf",
+          "deliveredEncodedSHA256": "5aaff4f9669b4a830f0d4c914c6c9b5165415fdc3c968eb2190cb6243023c1dd"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5366363525390625,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.216819035376794,
+          "name": "blackened-ironwork-albedo",
+          "oldBytes": 139340,
+          "newBytes": 39702,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "65bc80f1ac49dd6a360e4c9391e60f2975dee97a316e0292ac3c4eea1f05caa7",
+          "deliveredEncodedSHA256": "3b4877d12ba0cc571a9446d6ae1c3313becb8deb7e5f48cbb2d79afa655ba989"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "blackened-ironwork-roughness",
+          "oldBytes": 228559,
+          "newBytes": 170382,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0a7b67cf1419a58087d63fb997f470bc69e8bd88d1987c577c9eb913a15534aa",
+          "deliveredEncodedSHA256": "b0b80609e435e346d693728d66f50911100fdceab82249ca802d5c6bb6324d58"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4340108335018158,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.994502798751704,
+          "tangentNormalAngleP95Degrees": 1.0008127980985986,
+          "tangentNormalAngleMaxDegrees": 1.9051172039997475,
+          "decodedNormalLengthErrorMax": 0.01548318632875334,
+          "name": "ochre-copper-metal-normal",
+          "oldBytes": 358899,
+          "newBytes": 215156,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "fc2e0898db78b5f18b96f1d8548a5fd88c9b0615ba807ce147301ac8246c105f",
+          "deliveredEncodedSHA256": "58034b37d8949e6ea108687b6fb179a94de5e31a51d303964e7bdbb8845e3340"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6120414733886719,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.117573740801404,
+          "name": "ochre-copper-metal-albedo",
+          "oldBytes": 194260,
+          "newBytes": 62493,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1003dee32adcd675acd0a227be41e9a91c64f2d54850fdb859270c2e00cdcee",
+          "deliveredEncodedSHA256": "28d46f5ea41bd262e5bc04dd37b09d97be6b8a4853aea3d8dfc8b94f5a3522c8"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "ochre-copper-metal-roughness",
+          "oldBytes": 228420,
+          "newBytes": 170131,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1c52cb6c3a60a0585311ef6b0fe256525981d4b83ee6d06ab24ba119c10c0f95",
+          "deliveredEncodedSHA256": "ac4fc221c0c9c8310148b305d198f0e92456800ab0ef94b26a71893b4b61d7eb"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4276822507381439,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.06333181609979,
+          "tangentNormalAngleP95Degrees": 1.0008127980985986,
+          "tangentNormalAngleMaxDegrees": 1.9324948184706283,
+          "decodedNormalLengthErrorMax": 0.013859986561064352,
+          "name": "weathered-sage-render-normal",
+          "oldBytes": 355332,
+          "newBytes": 210378,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "1ceed0234c1c474b20d3ae8794a4fde88ba8d7e61606e1e3b07ad32919183198",
+          "deliveredEncodedSHA256": "a34847aa2e3c0d1b8aa3d3c279634f3f2f2a5777feae94b566a386704d1707b8"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6781883239746094,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 7.0,
+          "RGBPSNRdB": 48.397734088955005,
+          "name": "weathered-sage-render-albedo",
+          "oldBytes": 230699,
+          "newBytes": 67255,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "d7f11ef42abe7a09eb2bb88db3709f163d3f2c43cbdcba3ab64dd0003ff2ce20",
+          "deliveredEncodedSHA256": "2bcfb41a01f16645c37a419e67cb490edf15d08fced5c3cacd202034aa929821"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "weathered-sage-render-roughness",
+          "oldBytes": 227419,
+          "newBytes": 168946,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "ade0c46e3e2730d23adc5cd401eb047f08267f78b86a5fd9b2efd97c227cc520",
+          "deliveredEncodedSHA256": "1ea9e4a3e603fd6ea5c85fbaec9dc0d7b39e99f7e9472de1a24563b539369ba9"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4334958493709564,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.99045785864034,
+          "tangentNormalAngleP95Degrees": 1.0009904486608625,
+          "tangentNormalAngleMaxDegrees": 1.8519834686387568,
+          "decodedNormalLengthErrorMax": 0.01902698386672763,
+          "name": "oxidized-teal-metal-normal",
+          "oldBytes": 358818,
+          "newBytes": 215228,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "b4d44864ca58707a70a2177f52e64af6f5cc2f3c3a97036be469c95d4fcb6f98",
+          "deliveredEncodedSHA256": "1fd89248a9af3957f48b26a1896e72fd71b56d94747d6ba605119505182b6453"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5501683354377747,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.970675688014275,
+          "name": "oxidized-teal-metal-albedo",
+          "oldBytes": 185132,
+          "newBytes": 57173,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "1f475e1f82a95eead2f61d2a568e5025173574f84095b739675364e203990b41",
+          "deliveredEncodedSHA256": "2c4b90669064a32feb9a3c2fda8b5e1017246a2cb50de50b2a703d8b14d0391f"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxidized-teal-metal-roughness",
+          "oldBytes": 228641,
+          "newBytes": 170336,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "74722cffe8317205a1753d96cbcddce74adb4f1351232ecdb840d9d4e9658be7",
+          "deliveredEncodedSHA256": "c9687120a44ab5bf4c3a5815ffa9032dd00dfb972ef347fe53d6f8a4deac338a"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4295145571231842,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.03708161947682,
+          "tangentNormalAngleP95Degrees": 1.0009411333375626,
+          "tangentNormalAngleMaxDegrees": 2.0072211652813134,
+          "decodedNormalLengthErrorMax": 0.01548318632875334,
+          "name": "deep-roof-tar-normal",
+          "oldBytes": 355878,
+          "newBytes": 211439,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "9ae142b5cc6e632a4f5562b08a7e43d665e384902390b432cb6952e376797563",
+          "deliveredEncodedSHA256": "c990f33e3563dc3e87e7eac61f8ec8f971cc8a83d407f71b998ba37b636b1a1b"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5767542719841003,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.75319544558655,
+          "name": "deep-roof-tar-albedo",
+          "oldBytes": 183276,
+          "newBytes": 46689,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "8fb54092c3be1cfeb6a56c264651c95e7acd900ed6fe10bcb0c0d71d598bd024",
+          "deliveredEncodedSHA256": "d804a86af980f3f35784920839c013da476c8290892825b49de325f5497aa948"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-roof-tar-roughness",
+          "oldBytes": 228455,
+          "newBytes": 170094,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "167a2d2ebea9c26619f5769de6b736378e06713154cf05a926142cb6381c5c66",
+          "deliveredEncodedSHA256": "bd7e996c5152b050970f11a1e6c7d0629ca9c117b2e6a13ed618a50189932d4e"
+        }
+      ]
+    },
+    {
+      "file": "05-stair-step-irregular-backstreet-housing-row.glb",
+      "originalCanonicalSHA256": "53adb8b79bd7993560e6ad4ab17286d291682ddf999299810e9e54c511f78a3f",
+      "deliveryCompactSHA256": "3d3503f8f7686272ba7c8b1e007c91dfe0a301f6b2444f12d2b955b4e7f070cd",
+      "originalBytes": 15664056,
+      "deliveryBytes": 10427968,
+      "allNonImageBufferViewsExactlyByteIdentical": 60,
+      "allGeometryIndicesPositionUVNormalsAndAttributesByteExact": true,
+      "allMaterialParametersTextureSlotsSamplersSceneNodesExact": true,
+      "full512TextureDimensionsAll": true,
+      "allRoughnessMetallicOcclusionDecodedPixelExact": true,
+      "sourceFitClaim": false,
+      "originalNormalMapsDecodedExact": 0,
+      "originalNormalMapsTotal": 15,
+      "maxP95TangentAngleDegrees": 1.0080677205322406,
+      "maxTangentAngleDegrees": 2.4411412426896812,
+      "minNonExactAlbedoPSNRdB": 44.383638865693285,
+      "maxAlbedoP95MaximumChannel": 4.0,
+      "maps": [
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5250434875488281,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.66156993049201,
+          "tangentNormalAngleP95Degrees": 1.004579614959484,
+          "tangentNormalAngleMaxDegrees": 2.2704392292984092,
+          "decodedNormalLengthErrorMax": 0.015670650854405888,
+          "name": "moss-stained-foundation-normal",
+          "oldBytes": 355589,
+          "newBytes": 186949,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "cf34837b35c15d6b0e8f7253a956656c0b8f09f400bc393dedd6967a607f0545",
+          "deliveredEncodedSHA256": "6b0e820331f25bc4710d7fcf051583eed9f45bbf1f74b52a1b5d2b5a4eceeffe"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5816472172737122,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.53763625542426,
+          "name": "moss-stained-foundation-albedo",
+          "oldBytes": 208851,
+          "newBytes": 57184,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "c7bd8e25f065f1f56534f435dfbd231f7919a9a8548bf974312a19eeb6dd6a41",
+          "deliveredEncodedSHA256": "2c5adf67bfae2032bec9f4420861a03b992219e3c5dc3a23d872c3ada5be35c7"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "moss-stained-foundation-roughness",
+          "oldBytes": 228297,
+          "newBytes": 169989,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "2a73c9684fccee170b381c94cc70b8d596d874930b28c921ff4650bca3f95b1a",
+          "deliveredEncodedSHA256": "bccf88494795030da4adc30deb1ec71de7f6da1eee46d66ab76f3fd3a45dcd24"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5650660395622253,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.29215751138318,
+          "tangentNormalAngleP95Degrees": 1.0076941223475246,
+          "tangentNormalAngleMaxDegrees": 2.3204024526565346,
+          "decodedNormalLengthErrorMax": 0.02143877839470054,
+          "name": "deep-slate-brick-normal",
+          "oldBytes": 365640,
+          "newBytes": 203939,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "e4f27f2494384e46e8763093aab62b35451bd1cb1feb39e55d230d317cc62d9f",
+          "deliveredEncodedSHA256": "723a1df45138f5247ff24eed2350cd7952fb236761e25988906aea2c890fe759"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.7743415832519531,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 7.0,
+          "RGBPSNRdB": 47.44588946890165,
+          "name": "deep-slate-brick-albedo",
+          "oldBytes": 184045,
+          "newBytes": 70371,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e382ca89fbaddeb37ee7cdff4b9292b74f618e6e8767c786f0a70d2cb28162bb",
+          "deliveredEncodedSHA256": "5b8b5122062dbbecfb9f1501d18768da5f408ffdbc97f3269bedb7f5cd4fdee5"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-slate-brick-roughness",
+          "oldBytes": 220449,
+          "newBytes": 166177,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "dd86eb87c8e50b397bbc813b115340bbb1c3cec3dfcf1c2a51e4e496a1e8c58b",
+          "deliveredEncodedSHA256": "c31586d2070e21257dd99fa647ee79590251398da637e0a4eb526004626403ba"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5470123291015625,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.473324454954124,
+          "tangentNormalAngleP95Degrees": 1.0047768560166552,
+          "tangentNormalAngleMaxDegrees": 2.2785276739702085,
+          "decodedNormalLengthErrorMax": 0.022462068380256328,
+          "name": "aged-ivory-ceramic-normal",
+          "oldBytes": 363245,
+          "newBytes": 199925,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "f1233831fdea39a98978cd38cf788d10dc2196597e5673112593ca0edafa6475",
+          "deliveredEncodedSHA256": "0ae6ccf45998da9e5e63f82a9239517ad8477bd62aeb4bf9952218ede0e0bd04"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8435757756233215,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 17.0,
+          "RGBPSNRdB": 46.462050649632154,
+          "name": "aged-ivory-ceramic-albedo",
+          "oldBytes": 224679,
+          "newBytes": 111588,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "457b252e42e69d221345c67fcd80e1de7d6c2471ddcae577e1144e355177c747",
+          "deliveredEncodedSHA256": "3eb04b610ce7d366fc4db4358948cd8b2a7eaa4e41c9184058ac62fd1cf333e6"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "aged-ivory-ceramic-roughness",
+          "oldBytes": 231265,
+          "newBytes": 173434,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "2cc4337ee46aab4c4a927732c3438792bd3d52ed467f48d24eb6cc7772f91497",
+          "deliveredEncodedSHA256": "cb6a0a88a0b237948bd59ed46eb1ac868a7c05b2e0b3b42f8e52c87ff38386b5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.42791876196861267,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.0570438106478,
+          "tangentNormalAngleP95Degrees": 1.0005686025914224,
+          "tangentNormalAngleMaxDegrees": 1.8992885808128765,
+          "decodedNormalLengthErrorMax": 0.015108364323579537,
+          "name": "warm-mineral-render-normal",
+          "oldBytes": 355884,
+          "newBytes": 211320,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "987314ef4f106affb8984d0b60a5f46f49e831d63b96e9111b8a640a527b650a",
+          "deliveredEncodedSHA256": "0593aae056aa133d569dc2b204b155859dbb74bc4d3e7e197b1a84110b7a6047"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8263626098632812,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 12.0,
+          "RGBPSNRdB": 46.51225282993545,
+          "name": "warm-mineral-render-albedo",
+          "oldBytes": 247980,
+          "newBytes": 84477,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "5b9666c096967eba5c0d95828c6af3421c95cbac57c066752649b15cd2d92712",
+          "deliveredEncodedSHA256": "bf2e0f7078ef867d7c9d1b194bf025c81205d9d57dcb54f9853c07e397165328"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "warm-mineral-render-roughness",
+          "oldBytes": 227615,
+          "newBytes": 169518,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6a9ee7d5ebd23a1f7752eccf2fa9b0cb8fde30df8775bfa33e85b87fc1829020",
+          "deliveredEncodedSHA256": "908356b646f181e875c3fcfa1f8ac61bacb7d0690d67864384855f412324cfd5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5258305668830872,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.650499402680275,
+          "tangentNormalAngleP95Degrees": 1.0046162083966494,
+          "tangentNormalAngleMaxDegrees": 2.241490015909708,
+          "decodedNormalLengthErrorMax": 0.01503499446305856,
+          "name": "charcoal-wet-concrete-normal",
+          "oldBytes": 355916,
+          "newBytes": 187209,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "6a048f8724dc312d16a9db19db9a637e87e21438e331ae175c55f8c3b2323f49",
+          "deliveredEncodedSHA256": "6f645b3402a22437ee843ae6ff7765f6ae39c413d46bf0627a018cb79bf08cb1"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6311416625976562,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.237549908811495,
+          "name": "charcoal-wet-concrete-albedo",
+          "oldBytes": 191774,
+          "newBytes": 49603,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1ca96815b4c890161198ae1d815bef7272c3915e8aa5f3253d517c21d593007",
+          "deliveredEncodedSHA256": "50e6b4ec800ed73c94e4a4fd4686ece8d9d96665d00fb605ac9c1210652e5467"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "charcoal-wet-concrete-roughness",
+          "oldBytes": 227977,
+          "newBytes": 169815,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "24eb6fa3429162b69f165fb94cf4c401b2e288f0c20de52377a5f722004980ba",
+          "deliveredEncodedSHA256": "4e725a91eaea9b50d12d2b52d901906b873060ebfae0ddec39c6d84121d5489d"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5327771306037903,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.589488016440306,
+          "tangentNormalAngleP95Degrees": 1.0046285694927968,
+          "tangentNormalAngleMaxDegrees": 2.3157293718617145,
+          "decodedNormalLengthErrorMax": 0.019427467573417512,
+          "name": "oxidized-teal-metal-normal",
+          "oldBytes": 358818,
+          "newBytes": 190659,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "b4d44864ca58707a70a2177f52e64af6f5cc2f3c3a97036be469c95d4fcb6f98",
+          "deliveredEncodedSHA256": "9f3067a59b8fff588259a0a158d8ec73b15a8a0200a0404e07873b1646a599c6"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5501683354377747,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.970675688014275,
+          "name": "oxidized-teal-metal-albedo",
+          "oldBytes": 185132,
+          "newBytes": 57173,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "1f475e1f82a95eead2f61d2a568e5025173574f84095b739675364e203990b41",
+          "deliveredEncodedSHA256": "2c4b90669064a32feb9a3c2fda8b5e1017246a2cb50de50b2a703d8b14d0391f"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxidized-teal-metal-roughness",
+          "oldBytes": 228641,
+          "newBytes": 170336,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "74722cffe8317205a1753d96cbcddce74adb4f1351232ecdb840d9d4e9658be7",
+          "deliveredEncodedSHA256": "c9687120a44ab5bf4c3a5815ffa9032dd00dfb972ef347fe53d6f8a4deac338a"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5304858088493347,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.62506792983326,
+          "tangentNormalAngleP95Degrees": 1.0046162083966494,
+          "tangentNormalAngleMaxDegrees": 2.4170617604390134,
+          "decodedNormalLengthErrorMax": 0.016851477898603973,
+          "name": "blackened-ironwork-normal",
+          "oldBytes": 359074,
+          "newBytes": 190289,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "bde321a1f4afe7c96069fea656ed19f502f6b0690720b1067feb999aead10abf",
+          "deliveredEncodedSHA256": "c4f855be8ab4d0e381da69229ecccc7122fa37fa3532ebf506d24623c251451a"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5366363525390625,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 50.216819035376794,
+          "name": "blackened-ironwork-albedo",
+          "oldBytes": 139340,
+          "newBytes": 39702,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "65bc80f1ac49dd6a360e4c9391e60f2975dee97a316e0292ac3c4eea1f05caa7",
+          "deliveredEncodedSHA256": "3b4877d12ba0cc571a9446d6ae1c3313becb8deb7e5f48cbb2d79afa655ba989"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "blackened-ironwork-roughness",
+          "oldBytes": 228559,
+          "newBytes": 170382,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0a7b67cf1419a58087d63fb997f470bc69e8bd88d1987c577c9eb913a15534aa",
+          "deliveredEncodedSHA256": "b0b80609e435e346d693728d66f50911100fdceab82249ca802d5c6bb6324d58"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5253346562385559,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.663762299145546,
+          "tangentNormalAngleP95Degrees": 1.004505045725071,
+          "tangentNormalAngleMaxDegrees": 2.2884803697507445,
+          "decodedNormalLengthErrorMax": 0.014983455350433217,
+          "name": "deep-roof-tar-normal",
+          "oldBytes": 355878,
+          "newBytes": 187268,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "9ae142b5cc6e632a4f5562b08a7e43d665e384902390b432cb6952e376797563",
+          "deliveredEncodedSHA256": "e49afa2579f1f7b99c92d905e8cebce98fc9fab37bd20a79836dfae0528d1ea5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5767542719841003,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.75319544558655,
+          "name": "deep-roof-tar-albedo",
+          "oldBytes": 183276,
+          "newBytes": 46689,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "8fb54092c3be1cfeb6a56c264651c95e7acd900ed6fe10bcb0c0d71d598bd024",
+          "deliveredEncodedSHA256": "d804a86af980f3f35784920839c013da476c8290892825b49de325f5497aa948"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-roof-tar-roughness",
+          "oldBytes": 228455,
+          "newBytes": 170094,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "167a2d2ebea9c26619f5769de6b736378e06713154cf05a926142cb6381c5c66",
+          "deliveredEncodedSHA256": "bd7e996c5152b050970f11a1e6c7d0629ca9c117b2e6a13ed618a50189932d4e"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5235264897346497,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.678595721483305,
+          "tangentNormalAngleP95Degrees": 1.0044926889995787,
+          "tangentNormalAngleMaxDegrees": 2.2876161006776883,
+          "decodedNormalLengthErrorMax": 0.018000240953088387,
+          "name": "washed-sandstone-normal",
+          "oldBytes": 354575,
+          "newBytes": 186244,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "cd6df656b5b9a11023a1fbd49c71da31c9dfcd1eed39b5ebeb301064ceed0c48",
+          "deliveredEncodedSHA256": "7793103dbec733317ccf0649dac5cf29a5476a81c282e03a10a9ec655a5ddc6c"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.8472620844841003,
+          "RGBP95MaximumChannel": 3.0,
+          "RGBMaxAbsolute": 10.0,
+          "RGBPSNRdB": 46.56589551545931,
+          "name": "washed-sandstone-albedo",
+          "oldBytes": 265085,
+          "newBytes": 86644,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "b42f901f5fedc2c82d9cff852f7be9d51200f01bca750684de30ec1f44586fb5",
+          "deliveredEncodedSHA256": "2d8aae36fb4f6bc9699c2d19fc614718f72799dd941046a4698271610c6074f7"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "washed-sandstone-roughness",
+          "oldBytes": 227418,
+          "newBytes": 169207,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "24d4d1dfbeb729c88be2cf4785dad56fff9cb27436d67678e0dd2feba7cd88c5",
+          "deliveredEncodedSHA256": "9288f32db50918069d500c5887c4545cd031227e857016309553771afb48b4ed"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5661608576774597,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.27682298307242,
+          "tangentNormalAngleP95Degrees": 1.0080677205322406,
+          "tangentNormalAngleMaxDegrees": 2.397756749665881,
+          "decodedNormalLengthErrorMax": 0.021751362893084325,
+          "name": "old-buff-brick-normal",
+          "oldBytes": 366067,
+          "newBytes": 204256,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "87129652376b7cec18ce88ff54e3285c96e28f800962afe97be128b07fed4191",
+          "deliveredEncodedSHA256": "c9720476a101eeec3d7a0e950f34d0754f485b3cdc3b03a20c69c03b26e97970"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 1.058961272239685,
+          "RGBP95MaximumChannel": 4.0,
+          "RGBMaxAbsolute": 17.0,
+          "RGBPSNRdB": 44.383638865693285,
+          "name": "old-buff-brick-albedo",
+          "oldBytes": 235865,
+          "newBytes": 148483,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "89afa7ba976b9820c0498f2256769ad2b0d2acd795b46bebb3b079da1497db9f",
+          "deliveredEncodedSHA256": "20c6a108394ece6739a7b6641399b6642891cad801f36f0de7998b3d308bd8d8"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "old-buff-brick-roughness",
+          "oldBytes": 223330,
+          "newBytes": 168349,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1b6301eb2bf3b5345c6696158ca79ad5a385652ec9c70533faf2a16655cbd460",
+          "deliveredEncodedSHA256": "828cc9e3129fef09a4df66cc8d7b292656ea62c6b3fda36fd7176945ffe7c6c9"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5304209589958191,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.62266141958713,
+          "tangentNormalAngleP95Degrees": 1.0046162083966494,
+          "tangentNormalAngleMaxDegrees": 2.2457763768556993,
+          "decodedNormalLengthErrorMax": 0.019364736023897877,
+          "name": "oxide-red-painted-metal-normal",
+          "oldBytes": 358977,
+          "newBytes": 190366,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "33a01064554af817a7264da8176011ef20ed39258d32d1dadab792e463dfb397",
+          "deliveredEncodedSHA256": "5b4b054a404248dc5dccb1a9ccd64065a6715c48584279cdd1611648b1b40e25"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5545184016227722,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 49.78747046395008,
+          "name": "oxide-red-painted-metal-albedo",
+          "oldBytes": 168367,
+          "newBytes": 52477,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "ac8cf4c7535d6f6eb9ab8538ec9725eb2a745a1f7abbca5920f93e6e1e729cff",
+          "deliveredEncodedSHA256": "a9065edfee208a60d07160289b3dc20c25e443d48f63a84495ec308776abde32"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "oxide-red-painted-metal-roughness",
+          "oldBytes": 228627,
+          "newBytes": 170368,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "e69dba124f8880a713eaf85038413d02deeb0514a0d3e70c64e1ad2282bfcda0",
+          "deliveredEncodedSHA256": "0d1e95be1c3f6ef87392999b9515b8196e998c92f43470ff61d21c6507c38507"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5319926142692566,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.607055523302805,
+          "tangentNormalAngleP95Degrees": 1.0046162083966494,
+          "tangentNormalAngleMaxDegrees": 2.4090380119797334,
+          "decodedNormalLengthErrorMax": 0.01739579050660578,
+          "name": "ochre-copper-metal-normal",
+          "oldBytes": 358899,
+          "newBytes": 190756,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "fc2e0898db78b5f18b96f1d8548a5fd88c9b0615ba807ce147301ac8246c105f",
+          "deliveredEncodedSHA256": "433e4056f1f7d5248251d7048d07d91e844f03bec732024c8e39494c6e943ed9"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6120414733886719,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.117573740801404,
+          "name": "ochre-copper-metal-albedo",
+          "oldBytes": 194260,
+          "newBytes": 62493,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e1003dee32adcd675acd0a227be41e9a91c64f2d54850fdb859270c2e00cdcee",
+          "deliveredEncodedSHA256": "28d46f5ea41bd262e5bc04dd37b09d97be6b8a4853aea3d8dfc8b94f5a3522c8"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "ochre-copper-metal-roughness",
+          "oldBytes": 228420,
+          "newBytes": 170131,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "1c52cb6c3a60a0585311ef6b0fe256525981d4b83ee6d06ab24ba119c10c0f95",
+          "deliveredEncodedSHA256": "ac4fc221c0c9c8310148b305d198f0e92456800ab0ef94b26a71893b4b61d7eb"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.4276822507381439,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 4.0,
+          "RGBPSNRdB": 51.06333181609979,
+          "tangentNormalAngleP95Degrees": 1.0008127980985986,
+          "tangentNormalAngleMaxDegrees": 1.9324948184706283,
+          "decodedNormalLengthErrorMax": 0.013859986561064352,
+          "name": "weathered-sage-render-normal",
+          "oldBytes": 355332,
+          "newBytes": 210378,
+          "encoding": "JPEG 97 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "1ceed0234c1c474b20d3ae8794a4fde88ba8d7e61606e1e3b07ad32919183198",
+          "deliveredEncodedSHA256": "a34847aa2e3c0d1b8aa3d3c279634f3f2f2a5777feae94b566a386704d1707b8"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6781883239746094,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 7.0,
+          "RGBPSNRdB": 48.397734088955005,
+          "name": "weathered-sage-render-albedo",
+          "oldBytes": 230699,
+          "newBytes": 67255,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "d7f11ef42abe7a09eb2bb88db3709f163d3f2c43cbdcba3ab64dd0003ff2ce20",
+          "deliveredEncodedSHA256": "2bcfb41a01f16645c37a419e67cb490edf15d08fced5c3cacd202034aa929821"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "weathered-sage-render-roughness",
+          "oldBytes": 227419,
+          "newBytes": 168946,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "ade0c46e3e2730d23adc5cd401eb047f08267f78b86a5fd9b2efd97c227cc520",
+          "deliveredEncodedSHA256": "1ea9e4a3e603fd6ea5c85fbaec9dc0d7b39e99f7e9472de1a24563b539369ba9"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5635388493537903,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.30036914391384,
+          "tangentNormalAngleP95Degrees": 1.0076941223475246,
+          "tangentNormalAngleMaxDegrees": 2.4158369853032577,
+          "decodedNormalLengthErrorMax": 0.023544436821579584,
+          "name": "clinker-red-brick-normal",
+          "oldBytes": 365532,
+          "newBytes": 203709,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "e8e49d0073f64c1fcfa07bd58e5236b4b59c75c48d5378d0265544c823071a3c",
+          "deliveredEncodedSHA256": "434d556cd442940eb266a409a41274c6ef1e0401d53d41fba1a84f2748ebeb74"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.9586283564567566,
+          "RGBP95MaximumChannel": 4.0,
+          "RGBMaxAbsolute": 15.0,
+          "RGBPSNRdB": 45.24738151335795,
+          "name": "clinker-red-brick-albedo",
+          "oldBytes": 209140,
+          "newBytes": 120217,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "500c869fdacaa14ef0ad36af0fb1be65578770ce72db22af47b68cf3ab209ed3",
+          "deliveredEncodedSHA256": "e6d65e93a4d44e448bb93c00069412abe83918fbd5bc2e7a0501443ce208e540"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "clinker-red-brick-roughness",
+          "oldBytes": 226812,
+          "newBytes": 170960,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "0ec25bf5afce5ccca5033e470a9e0b70593e485a5211a08798ee24f71e051b75",
+          "deliveredEncodedSHA256": "a0b3a18da35e66527e761a909e878a52c4c2e19f11df3b71f6ed7c77b0525be5"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.5479723811149597,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 5.0,
+          "RGBPSNRdB": 49.466116381217105,
+          "tangentNormalAngleP95Degrees": 1.0048015780948798,
+          "tangentNormalAngleMaxDegrees": 2.4411412426896812,
+          "decodedNormalLengthErrorMax": 0.02307278965238646,
+          "name": "deep-jade-ceramic-normal",
+          "oldBytes": 363501,
+          "newBytes": 199797,
+          "encoding": "JPEG 96 4:4:4 direct RGB tangent normal",
+          "originalEncodedSHA256": "b1c79106282e34e516d9d632b449262f0aac32cd5ade73ca3830326673c7be30",
+          "deliveredEncodedSHA256": "8efec380553fd03e2c7f7cc456ceda72265ba1b8485428c558bade098be5ec6c"
+        },
+        {
+          "decodedExact": false,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.6511713862419128,
+          "RGBP95MaximumChannel": 2.0,
+          "RGBMaxAbsolute": 11.0,
+          "RGBPSNRdB": 48.54931430656918,
+          "name": "deep-jade-ceramic-albedo",
+          "oldBytes": 183054,
+          "newBytes": 74318,
+          "encoding": "JPEG 96 4:4:4 YCbCr",
+          "originalEncodedSHA256": "e0721a59b7a2672acecd48bf22870df5b86de2db3313a941d232f0c786bfd981",
+          "deliveredEncodedSHA256": "91837f33b83b6f5ebbad0980f98b257c1311247e655bca7a1a2d2f254f3e6440"
+        },
+        {
+          "decodedExact": true,
+          "actualSize": [
+            512,
+            512
+          ],
+          "RGBMeanAbsolute": 0.0,
+          "RGBP95MaximumChannel": 0.0,
+          "RGBMaxAbsolute": 0.0,
+          "RGBPSNRdB": null,
+          "name": "deep-jade-ceramic-roughness",
+          "oldBytes": 231627,
+          "newBytes": 173867,
+          "encoding": "lossless optimized PNG",
+          "originalEncodedSHA256": "6f4663e25ce3fc9e72530c21b0be94d3b6f6df1d80fe0ccfe82ab719da21ad2a",
+          "deliveredEncodedSHA256": "4f94f49802079e60061a864734e040eed42ef89a955b3f8ff43cd54c28abe2ef"
+        }
+      ]
+    }
+  ]
+}

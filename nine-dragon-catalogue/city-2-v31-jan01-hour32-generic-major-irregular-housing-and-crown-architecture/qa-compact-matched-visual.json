@@ -1,0 +1,171 @@
+{
+  "scope": "Actual same original and compact texture transfer high geometry, 1280x1000 fixed camera software actual model geometry/UV/texture PBR approximation, original canonical Cycles art review is a separate quality gate. No source placement or gameplay.",
+  "allTenPairedNumericVisualAndManualReviewPassed": true,
+  "models": [
+    {
+      "file": "01-uneven-three-house-party-wall-roofline.glb",
+      "originalSHA256": "d9cbd5e622926b4bf72c709ae1f2b7faa193155e26284f897ea7209af6eb3d41",
+      "compactSHA256": "a8011696474d12f2e1718dcb825c815d7dfd7fd22400931252b230d5ae7cf55f",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "c0420f2d2cb22c009fbe2d2aebeda8597822870b25b52034784776d054175f26",
+          "actualModelOccupiedPixels": 525777,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.490462064743042,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 3.0,
+          "modelOnlyMaxChannelRGB": 38.0,
+          "modelOnlyPSNRdB": 50.379090611994954
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "d7b876e0d1d2090fa8d8f2294f02dff5235f8c90cb9260cffa08feac0c22c16f",
+          "actualModelOccupiedPixels": 507046,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.5068948268890381,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 3.0,
+          "modelOnlyMaxChannelRGB": 25.0,
+          "modelOnlyPSNRdB": 50.19235267506568
+        }
+      ]
+    },
+    {
+      "file": "02-tall-mansard-crowned-occupied-apartment.glb",
+      "originalSHA256": "bac1e8401cf53ee8e8756327e8bfd37524cb5af68455ce547893f5db6788bf18",
+      "compactSHA256": "eeca2db5c56c65b18f2d06ffb2d6a95b247a8e5a8023a84964b3dfe22aa96c66",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "2c46c2e0c526a6dc8387b77ba0be98445375035485d82f504d6b02a327199650",
+          "actualModelOccupiedPixels": 339534,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4343806505203247,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 6.0,
+          "modelOnlyPSNRdB": 51.228842723868354
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "8a95d8ebe89ea9b83a5a33fc73f26f2fb64d14c8cba2df2c01a0281a6039f78f",
+          "actualModelOccupiedPixels": 336721,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4278804361820221,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 5.0,
+          "modelOnlyPSNRdB": 51.29781469988532
+        }
+      ]
+    },
+    {
+      "file": "03-expanding-full-floor-corbel-dwelling.glb",
+      "originalSHA256": "fc56a5d11daaa55f917195fb32bb0865aac371d3908ad942a5e137992403761b",
+      "compactSHA256": "3782fc8d09d32ad97ad61dd0e81c5713fc0691db376338b6dfeee66ca5b1f180",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "1f1053cd38fe1846e3793f2c9671b9c0fc1eb77119755e698cc8bf282f51f408",
+          "actualModelOccupiedPixels": 402703,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.42448240518569946,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 5.0,
+          "modelOnlyPSNRdB": 51.3983995861173
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "744f081cb30320c49f7a7a9137ef0877ba217b14b6bcee01af6a36b1ad7ff226",
+          "actualModelOccupiedPixels": 401051,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4048030376434326,
+          "modelOnlyP95MaximumChannelRGB": 1.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 6.0,
+          "modelOnlyPSNRdB": 51.71849434250351
+        }
+      ]
+    },
+    {
+      "file": "04-layered-painted-narrow-housing-facade.glb",
+      "originalSHA256": "e96c9bca20109a60df1a2e854b23b2de579b126568edf092d696154fe793c5ba",
+      "compactSHA256": "a7b7927de4e00f7f4f53e0eb4f44342b95696b432d7dd0980a0b292372f04fc9",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "9f917a1574554b0b0820f92fe4fc168be952c5cdb219e42f400709aee4193e1d",
+          "actualModelOccupiedPixels": 250363,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.5356808304786682,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 3.0,
+          "modelOnlyMaxChannelRGB": 32.0,
+          "modelOnlyPSNRdB": 49.78315905111942
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "24501d87fd5c4f6db7dd12cf38489a100bcddbbca4aa4af7b9293ecaaabf05df",
+          "actualModelOccupiedPixels": 250780,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.5617101192474365,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 3.0,
+          "modelOnlyMaxChannelRGB": 11.0,
+          "modelOnlyPSNRdB": 49.38072978147154
+        }
+      ]
+    },
+    {
+      "file": "05-stair-step-irregular-backstreet-housing-row.glb",
+      "originalSHA256": "53adb8b79bd7993560e6ad4ab17286d291682ddf999299810e9e54c511f78a3f",
+      "compactSHA256": "3d3503f8f7686272ba7c8b1e007c91dfe0a301f6b2444f12d2b955b4e7f070cd",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "e1c04aa586ba48ee317f877683a316dcbd0ba6713aaa5958e539d87b2d68b52f",
+          "actualModelOccupiedPixels": 443710,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4931374192237854,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 39.0,
+          "modelOnlyPSNRdB": 50.406379370185945
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "e1f268b74c27d33bb110381f7862f64b10ec3b3284e1c11024153be203eb1dcf",
+          "actualModelOccupiedPixels": 407323,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.5008768439292908,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 3.0,
+          "modelOnlyMaxChannelRGB": 15.0,
+          "modelOnlyPSNRdB": 50.18928278954475
+        }
+      ]
+    }
+  ]
+}

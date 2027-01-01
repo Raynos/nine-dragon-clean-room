@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-uneven-three-house-party-wall-roofline.glb",
+    "name": "Uneven three-house party-wall row",
+    "scope": "Optional same-design far LOD1B generic architecture assembly, not a new design. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 5082084,
+    "sha256": "1cb8dfae537a3a9ecfca2e6c4503b310b2336068e803fef46f4d8ffb94c6aba4",
+    "normalizedGeometrySHA256": "a463fb760261b4896544b1eafff016c3311316d495666b32715fd8487ebbc2f8",
+    "actualTriangles": 21048,
+    "actualVertexRows": 45576,
+    "localBoundsXYZ": [
+      [
+        -6.977499961853027,
+        -4.251152992248535,
+        0.0
+      ],
+      [
+        6.872499942779541,
+        3.497499942779541,
+        11.897500038146973
+      ]
+    ],
+    "localGuardPrisms": 52,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 15,
+    "actualEmbeddedTextureCount": 45,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "02-tall-mansard-crowned-occupied-apartment.glb",
+    "name": "Tall mansard-crowned occupied apartment",
+    "scope": "Optional same-design far LOD1B generic architecture assembly, not a new design. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 4447620,
+    "sha256": "87d9e53767638c765c514cc5da0bfcdc25aa7fc25a9be12671526f2f738309e4",
+    "normalizedGeometrySHA256": "2621cdb9a4f2c872fb5b86053fdfcc109088fa11d163b675a22d6921745fe367",
+    "actualTriangles": 21568,
+    "actualVertexRows": 46770,
+    "localBoundsXYZ": [
+      [
+        -4.785627365112305,
+        -4.5411529541015625,
+        0.0
+      ],
+      [
+        4.785627365112305,
+        4.034332752227783,
+        18.52750015258789
+      ]
+    ],
+    "localGuardPrisms": 65,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 12,
+    "actualEmbeddedTextureCount": 36,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "03-expanding-full-floor-corbel-dwelling.glb",
+    "name": "Expanding full-floor corbel dwelling",
+    "scope": "Optional same-design far LOD1B generic architecture assembly, not a new design. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 3704552,
+    "sha256": "98a6287dad7c7be08cdab883d23a3d7bbdbfa5c36d74b82e7cee131e786d818e",
+    "normalizedGeometrySHA256": "91dd7722e3897ecd6fcd7bee8e4e41142843368b7bacae38b4ead2f0872f840e",
+    "actualTriangles": 11604,
+    "actualVertexRows": 25320,
+    "localBoundsXYZ": [
+      [
+        -4.772500038146973,
+        -4.491153240203857,
+        0.0
+      ],
+      [
+        4.772500038146973,
+        3.382499933242798,
+        12.767499923706055
+      ]
+    ],
+    "localGuardPrisms": 32,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 12,
+    "actualEmbeddedTextureCount": 36,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "04-layered-painted-narrow-housing-facade.glb",
+    "name": "Layered painted narrow housing facade",
+    "scope": "Optional same-design far LOD1B generic architecture assembly, not a new design. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 5076256,
+    "sha256": "75580ac91928e4751ef1d26b8fbd4f45ca7b37692b82cfd73092540ab708a40c",
+    "normalizedGeometrySHA256": "39f5738ccd5c9aade827d723a5bee941d81c81ebf06d626981cab5d73021cc20",
+    "actualTriangles": 20536,
+    "actualVertexRows": 44808,
+    "localBoundsXYZ": [
+      [
+        -2.950000047683716,
+        -4.7911529541015625,
+        0.0
+      ],
+      [
+        2.950000047683716,
+        3.4049999713897705,
+        19.457500457763672
+      ]
+    ],
+    "localGuardPrisms": 50,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 15,
+    "actualEmbeddedTextureCount": 45,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "05-stair-step-irregular-backstreet-housing-row.glb",
+    "name": "Stair-step irregular back-street housing row",
+    "scope": "Optional same-design far LOD1B generic architecture assembly, not a new design. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 5197328,
+    "sha256": "73769261db2082908d5998610d5be17355ec3ae8a3b0f79a293e4e15a0f07619",
+    "normalizedGeometrySHA256": "57ff46b26c92ec38efd455c84e1c946221f5ee0dc2bb3a21ce30b2ccf0f35ed6",
+    "actualTriangles": 22000,
+    "actualVertexRows": 48000,
+    "localBoundsXYZ": [
+      [
+        -6.675000190734863,
+        -7.207499980926514,
+        0.0
+      ],
+      [
+        6.519999980926514,
+        3.3399999141693115,
+        12.844698905944824
+      ]
+    ],
+    "localGuardPrisms": 57,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 15,
+    "actualEmbeddedTextureCount": 45,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  }
+]

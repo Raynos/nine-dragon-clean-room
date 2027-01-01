@@ -1,0 +1,161 @@
+{
+  "scope": "Actual original generic architecture design LOD0 vs single-chamfer LOD1B independent CPU actual binary geometry silhouette/depth and same large local guard prisms, not source fit, not new designs.",
+  "actualDesignCount": 5,
+  "actualLOD1BVariants": 5,
+  "actualNewDesignCount": 0,
+  "allSameLocalBoundsGuardHoles": true,
+  "minSilhouetteIoU": 0.9992134116319007,
+  "minOverlapMaterialAgreement": 0.9933586441568104,
+  "models": [
+    {
+      "file": "01-uneven-three-house-party-wall-roofline.glb",
+      "actualHighTriangles": 51144,
+      "actualFarLOD1BTriangles": 21048,
+      "triangleReduction": 0.5884561238854997,
+      "originalLocalGuardPrismsExactlySame": 52,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 197758,
+          "lowOccupiedPixels": 197700,
+          "silhouetteIoU": 0.9997067122442581,
+          "materialClassAgreementOnOverlap": 0.9957511380880122,
+          "depthAbsoluteP95Meters": 0.00515202060341835,
+          "silhouetteChangedPixels": 58
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 197731,
+          "lowOccupiedPixels": 197668,
+          "silhouetteIoU": 0.9996813853164147,
+          "materialClassAgreementOnOverlap": 0.9972479106380395,
+          "depthAbsoluteP95Meters": 0.004711151123046875,
+          "silhouetteChangedPixels": 63
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "02-tall-mansard-crowned-occupied-apartment.glb",
+      "actualHighTriangles": 50624,
+      "actualFarLOD1BTriangles": 21568,
+      "triangleReduction": 0.5739570164348926,
+      "originalLocalGuardPrismsExactlySame": 65,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 125305,
+          "lowOccupiedPixels": 125266,
+          "silhouetteIoU": 0.9996887594269981,
+          "materialClassAgreementOnOverlap": 0.9969504893586448,
+          "depthAbsoluteP95Meters": 0.0057007260620594025,
+          "silhouetteChangedPixels": 39
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 125494,
+          "lowOccupiedPixels": 125455,
+          "silhouetteIoU": 0.9996892281702711,
+          "materialClassAgreementOnOverlap": 0.9949463951217568,
+          "depthAbsoluteP95Meters": 0.005119606852531433,
+          "silhouetteChangedPixels": 39
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "03-expanding-full-floor-corbel-dwelling.glb",
+      "actualHighTriangles": 28484,
+      "actualFarLOD1BTriangles": 11604,
+      "triangleReduction": 0.5926133969948041,
+      "originalLocalGuardPrismsExactlySame": 32,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 149384,
+          "lowOccupiedPixels": 149313,
+          "silhouetteIoU": 0.9995247148288974,
+          "materialClassAgreementOnOverlap": 0.9967183031618144,
+          "depthAbsoluteP95Meters": 0.004541086032986641,
+          "silhouetteChangedPixels": 71
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 150924,
+          "lowOccupiedPixels": 150866,
+          "silhouetteIoU": 0.9996157006175294,
+          "materialClassAgreementOnOverlap": 0.996288096721594,
+          "depthAbsoluteP95Meters": 0.003997236490249634,
+          "silhouetteChangedPixels": 58
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "04-layered-painted-narrow-housing-facade.glb",
+      "actualHighTriangles": 50408,
+      "actualFarLOD1BTriangles": 20536,
+      "triangleReduction": 0.5926043485161085,
+      "originalLocalGuardPrismsExactlySame": 50,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 91442,
+          "lowOccupiedPixels": 91397,
+          "silhouetteIoU": 0.999507884779423,
+          "materialClassAgreementOnOverlap": 0.9933586441568104,
+          "depthAbsoluteP95Meters": 0.006169598549604416,
+          "silhouetteChangedPixels": 45
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 90494,
+          "lowOccupiedPixels": 90454,
+          "silhouetteIoU": 0.999557981744646,
+          "materialClassAgreementOnOverlap": 0.9954120326353727,
+          "depthAbsoluteP95Meters": 0.005769781768321991,
+          "silhouetteChangedPixels": 40
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "05-stair-step-irregular-backstreet-housing-row.glb",
+      "actualHighTriangles": 54000,
+      "actualFarLOD1BTriangles": 22000,
+      "triangleReduction": 0.5925925925925926,
+      "originalLocalGuardPrismsExactlySame": 57,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 166542,
+          "lowOccupiedPixels": 166411,
+          "silhouetteIoU": 0.9992134116319007,
+          "materialClassAgreementOnOverlap": 0.9933778416090282,
+          "depthAbsoluteP95Meters": 0.004980176687240601,
+          "silhouetteChangedPixels": 131
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 156806,
+          "lowOccupiedPixels": 156746,
+          "silhouetteIoU": 0.9996173615805518,
+          "materialClassAgreementOnOverlap": 0.9950748344455361,
+          "depthAbsoluteP95Meters": 0.005142837762832642,
+          "silhouetteChangedPixels": 60
+        }
+      ],
+      "sourceFitClaim": false
+    }
+  ]
+}

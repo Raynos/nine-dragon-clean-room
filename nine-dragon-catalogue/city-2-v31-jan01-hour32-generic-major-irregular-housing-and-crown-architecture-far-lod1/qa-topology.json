@@ -1,0 +1,602 @@
+{
+  "scope": "Exact actual GLB float32 welded per-material oriented edge chains; independent architecture assemblies may intersect, not one manifold-solid claim. No source fit.",
+  "models": [
+    {
+      "file": "01-uneven-three-house-party-wall-roofline.glb",
+      "primitives": [
+        {
+          "material": "moss-stained-foundation",
+          "uniqueWeldedEdges": 198,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 1230,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 24,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "petrol-glazed-ceramic",
+          "uniqueWeldedEdges": 5214,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 4308,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 48,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 660,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "oxide-red-painted-metal",
+          "uniqueWeldedEdges": 312,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "blackened-ironwork",
+          "uniqueWeldedEdges": 4170,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 198,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 1556,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 28,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 4554,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 1832,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 16,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "oxidized-teal-metal",
+          "uniqueWeldedEdges": 444,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 1230,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 24,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 5214,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "ochre-copper-metal",
+          "uniqueWeldedEdges": 312,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 140,
+      "nonzeroOrientedIncidentSumEdges": 0
+    },
+    {
+      "file": "02-tall-mansard-crowned-occupied-apartment.glb",
+      "primitives": [
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 1308,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 12,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 6012,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 60,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 17754,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 330,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 792,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "oxidized-teal-metal",
+          "uniqueWeldedEdges": 690,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "blackened-ironwork",
+          "uniqueWeldedEdges": 2646,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "petrol-glazed-ceramic",
+          "uniqueWeldedEdges": 198,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 1700,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 16,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "ochre-copper-metal",
+          "uniqueWeldedEdges": 648,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 66,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "oxide-red-painted-metal",
+          "uniqueWeldedEdges": 120,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 88,
+      "nonzeroOrientedIncidentSumEdges": 0
+    },
+    {
+      "file": "03-expanding-full-floor-corbel-dwelling.glb",
+      "primitives": [
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 726,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 1048,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 8,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 8382,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 3648,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 48,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 264,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "blackened-ironwork",
+          "uniqueWeldedEdges": 1518,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 528,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 784,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 8,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 132,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "oxide-red-painted-metal",
+          "uniqueWeldedEdges": 198,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 66,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "ochre-copper-metal",
+          "uniqueWeldedEdges": 48,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 64,
+      "nonzeroOrientedIncidentSumEdges": 0
+    },
+    {
+      "file": "04-layered-painted-narrow-housing-facade.glb",
+      "primitives": [
+        {
+          "material": "moss-stained-foundation",
+          "uniqueWeldedEdges": 66,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 782,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 10,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 13860,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 1440,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 12,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 396,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 990,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 980,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 10,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 5348,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 64,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "petrol-glazed-ceramic",
+          "uniqueWeldedEdges": 528,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "oxide-red-painted-metal",
+          "uniqueWeldedEdges": 528,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "blackened-ironwork",
+          "uniqueWeldedEdges": 4554,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "ochre-copper-metal",
+          "uniqueWeldedEdges": 330,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 652,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 8,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "oxidized-teal-metal",
+          "uniqueWeldedEdges": 180,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 66,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 104,
+      "nonzeroOrientedIncidentSumEdges": 0
+    },
+    {
+      "file": "05-stair-step-irregular-backstreet-housing-row.glb",
+      "primitives": [
+        {
+          "material": "moss-stained-foundation",
+          "uniqueWeldedEdges": 198,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 1626,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 24,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 14520,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 3384,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 48,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 858,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "oxidized-teal-metal",
+          "uniqueWeldedEdges": 396,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "blackened-ironwork",
+          "uniqueWeldedEdges": 3432,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 198,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "washed-sandstone",
+          "uniqueWeldedEdges": 1452,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 1374,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 12,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "oxide-red-painted-metal",
+          "uniqueWeldedEdges": 660,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "ochre-copper-metal",
+          "uniqueWeldedEdges": 66,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 1556,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 28,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 2872,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 32,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 264,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 144,
+      "nonzeroOrientedIncidentSumEdges": 0
+    }
+  ]
+}

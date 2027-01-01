@@ -1,0 +1,240 @@
+{
+  "scope": "Five original generic major irregular occupied envelope architectures. Delivered same original high-detail geometry compact full512 map representations; optional same family lower geometric detail separate. No source fit or gameplay.",
+  "designFamilies": 5,
+  "actualHighDetailTriangles": 234660,
+  "sameFamilyLOD1BVariants": 5,
+  "actualLODTriangles": 96756,
+  "actualLocalApertureAccessPrisms": 256,
+  "models": [
+    {
+      "family": "Uneven three-house party-wall row",
+      "file": "01-uneven-three-house-party-wall-roofline.glb",
+      "role": "Three attached independent occupied house envelopes, unequal roof crowns and genuinely exterior side apertures.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -6.977499961853027,
+          -4.251152992248535,
+          0.0
+        ],
+        [
+          6.872499942779541,
+          3.497499942779541,
+          11.897500038146973
+        ]
+      ],
+      "actualLocalClearancePrisms": 52,
+      "actualStrictGuardIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 51144,
+        "actualGLBSHA256": "a8011696474d12f2e1718dcb825c815d7dfd7fd22400931252b230d5ae7cf55f",
+        "bytes": 10439936,
+        "sameOriginalHighGeometryByteExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "originalORMDecodedExactly": true,
+        "compactNonIdenticalTextureRepresentation": true,
+        "minimumNonExactAlbedoPSNRdB": 44.383638865693285,
+        "maxP95NormalAngleDegrees": 1.0080677205322406,
+        "originalExactNormalMaps": 0
+      },
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "d9cbd5e622926b4bf72c709ae1f2b7faa193155e26284f897ea7209af6eb3d41",
+        "bytes": 15398928,
+        "notDeliveredDueTransportLimit": true
+      },
+      "optionalLOD1B": {
+        "sameDesignFamilyNoNewCount": true,
+        "triangles": 21048,
+        "actualGLBSHA256": "1cb8dfae537a3a9ecfca2e6c4503b310b2336068e803fef46f4d8ffb94c6aba4",
+        "bytes": 5082084,
+        "minimumSilhouetteIoU": 0.9996813853164147,
+        "minimumMaterialClassAgreement": 0.9957511380880122,
+        "maximumP95DepthMeters": 0.00515202060341835
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Tall mansard-crowned occupied apartment",
+      "file": "02-tall-mansard-crowned-occupied-apartment.glb",
+      "role": "Five full apartment floors, major steep mansard roof and real raised clerestory monitor apertures.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -4.785627365112305,
+          -4.5411529541015625,
+          0.0
+        ],
+        [
+          4.785627365112305,
+          4.034332752227783,
+          18.52750015258789
+        ]
+      ],
+      "actualLocalClearancePrisms": 65,
+      "actualStrictGuardIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 50624,
+        "actualGLBSHA256": "eeca2db5c56c65b18f2d06ffb2d6a95b247a8e5a8023a84964b3dfe22aa96c66",
+        "bytes": 10339804,
+        "sameOriginalHighGeometryByteExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "originalORMDecodedExactly": true,
+        "compactNonIdenticalTextureRepresentation": true,
+        "minimumNonExactAlbedoPSNRdB": 46.981774371593914,
+        "maxP95NormalAngleDegrees": 0.635403407268444,
+        "originalExactNormalMaps": 5
+      },
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "bac1e8401cf53ee8e8756327e8bfd37524cb5af68455ce547893f5db6788bf18",
+        "bytes": 12982476,
+        "notDeliveredDueTransportLimit": true
+      },
+      "optionalLOD1B": {
+        "sameDesignFamilyNoNewCount": true,
+        "triangles": 21568,
+        "actualGLBSHA256": "87d9e53767638c765c514cc5da0bfcdc25aa7fc25a9be12671526f2f738309e4",
+        "bytes": 4447620,
+        "minimumSilhouetteIoU": 0.9996887594269981,
+        "minimumMaterialClassAgreement": 0.9949463951217568,
+        "maximumP95DepthMeters": 0.0057007260620594025
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Expanding full-floor corbel dwelling",
+      "file": "03-expanding-full-floor-corbel-dwelling.glb",
+      "role": "Expanded complete upper floor mass envelopes with attached heavy corbel supports clear of actual windows.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -4.772500038146973,
+          -4.491153240203857,
+          0.0
+        ],
+        [
+          4.772500038146973,
+          3.382499933242798,
+          12.767499923706055
+        ]
+      ],
+      "actualLocalClearancePrisms": 32,
+      "actualStrictGuardIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 28484,
+        "actualGLBSHA256": "3782fc8d09d32ad97ad61dd0e81c5713fc0691db376338b6dfeee66ca5b1f180",
+        "bytes": 9595704,
+        "sameOriginalHighGeometryByteExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "originalORMDecodedExactly": true,
+        "compactNonIdenticalTextureRepresentation": true,
+        "minimumNonExactAlbedoPSNRdB": 46.981774371593914,
+        "maxP95NormalAngleDegrees": 1.2074182697257333e-06,
+        "originalExactNormalMaps": 12
+      },
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "fc56a5d11daaa55f917195fb32bb0865aac371d3908ad942a5e137992403761b",
+        "bytes": 11460488,
+        "notDeliveredDueTransportLimit": true
+      },
+      "optionalLOD1B": {
+        "sameDesignFamilyNoNewCount": true,
+        "triangles": 11604,
+        "actualGLBSHA256": "98a6287dad7c7be08cdab883d23a3d7bbdbfa5c36d74b82e7cee131e786d818e",
+        "bytes": 3704552,
+        "minimumSilhouetteIoU": 0.9995247148288974,
+        "minimumMaterialClassAgreement": 0.996288096721594,
+        "maximumP95DepthMeters": 0.004541086032986641
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Layered painted narrow housing facade",
+      "file": "04-layered-painted-narrow-housing-facade.glb",
+      "role": "Six-tier narrow weathered painted housing, coherent ceramic pier bands, genuine awnings/shutters and roof access headhouse.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -2.950000047683716,
+          -4.7911529541015625,
+          0.0
+        ],
+        [
+          2.950000047683716,
+          3.4049999713897705,
+          19.457500457763672
+        ]
+      ],
+      "actualLocalClearancePrisms": 50,
+      "actualStrictGuardIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 50408,
+        "actualGLBSHA256": "a7b7927de4e00f7f4f53e0eb4f44342b95696b432d7dd0980a0b292372f04fc9",
+        "bytes": 10448392,
+        "sameOriginalHighGeometryByteExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "originalORMDecodedExactly": true,
+        "compactNonIdenticalTextureRepresentation": true,
+        "minimumNonExactAlbedoPSNRdB": 44.383638865693285,
+        "maxP95NormalAngleDegrees": 1.0080677205322406,
+        "originalExactNormalMaps": 0
+      },
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "e96c9bca20109a60df1a2e854b23b2de579b126568edf092d696154fe793c5ba",
+        "bytes": 15356592,
+        "notDeliveredDueTransportLimit": true
+      },
+      "optionalLOD1B": {
+        "sameDesignFamilyNoNewCount": true,
+        "triangles": 20536,
+        "actualGLBSHA256": "75580ac91928e4751ef1d26b8fbd4f45ca7b37692b82cfd73092540ab708a40c",
+        "bytes": 5076256,
+        "minimumSilhouetteIoU": 0.999507884779423,
+        "minimumMaterialClassAgreement": 0.9933586441568104,
+        "maximumP95DepthMeters": 0.006169598549604416
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Stair-step irregular back-street housing row",
+      "file": "05-stair-step-irregular-backstreet-housing-row.glb",
+      "role": "Three genuine irregular raised terrain-facing full house envelopes with actual external entry steps and independent sloping roof caps.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -6.675000190734863,
+          -7.207499980926514,
+          0.0
+        ],
+        [
+          6.519999980926514,
+          3.3399999141693115,
+          12.844698905944824
+        ]
+      ],
+      "actualLocalClearancePrisms": 57,
+      "actualStrictGuardIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 54000,
+        "actualGLBSHA256": "3d3503f8f7686272ba7c8b1e007c91dfe0a301f6b2444f12d2b955b4e7f070cd",
+        "bytes": 10427968,
+        "sameOriginalHighGeometryByteExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "originalORMDecodedExactly": true,
+        "compactNonIdenticalTextureRepresentation": true,
+        "minimumNonExactAlbedoPSNRdB": 44.383638865693285,
+        "maxP95NormalAngleDegrees": 1.0080677205322406,
+        "originalExactNormalMaps": 0
+      },
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "53adb8b79bd7993560e6ad4ab17286d291682ddf999299810e9e54c511f78a3f",
+        "bytes": 15664056,
+        "notDeliveredDueTransportLimit": true
+      },
+      "optionalLOD1B": {
+        "sameDesignFamilyNoNewCount": true,
+        "triangles": 22000,
+        "actualGLBSHA256": "73769261db2082908d5998610d5be17355ec3ae8a3b0f79a293e4e15a0f07619",
+        "bytes": 5197328,
+        "minimumSilhouetteIoU": 0.9992134116319007,
+        "minimumMaterialClassAgreement": 0.9933778416090282,
+        "maximumP95DepthMeters": 0.005142837762832642
+      },
+      "sourceFitOrPlacementClaim": false
+    }
+  ]
+}

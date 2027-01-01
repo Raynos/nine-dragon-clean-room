@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-uneven-three-house-party-wall-roofline.glb",
+    "name": "Uneven three-house party-wall row",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10439936,
+    "sha256": "a8011696474d12f2e1718dcb825c815d7dfd7fd22400931252b230d5ae7cf55f",
+    "normalizedGeometrySHA256": "0670f64abb74fc573645b1b978f150e059733524be3a0fe6793892e005a638cf",
+    "actualTriangles": 51144,
+    "actualVertexRows": 102006,
+    "localBoundsXYZ": [
+      [
+        -6.977499961853027,
+        -4.251152992248535,
+        0.0
+      ],
+      [
+        6.872499942779541,
+        3.497499942779541,
+        11.897500038146973
+      ]
+    ],
+    "localGuardPrisms": 52,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 15,
+    "actualEmbeddedTextureCount": 45,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "02-tall-mansard-crowned-occupied-apartment.glb",
+    "name": "Tall mansard-crowned occupied apartment",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10339804,
+    "sha256": "eeca2db5c56c65b18f2d06ffb2d6a95b247a8e5a8023a84964b3dfe22aa96c66",
+    "normalizedGeometrySHA256": "ce9739a2a06dc1d177e7a5d39f5cfa18175de226f3a70d0dbb214f4eee65dcf7",
+    "actualTriangles": 50624,
+    "actualVertexRows": 101250,
+    "localBoundsXYZ": [
+      [
+        -4.785627365112305,
+        -4.5411529541015625,
+        0.0
+      ],
+      [
+        4.785627365112305,
+        4.034332752227783,
+        18.52750015258789
+      ]
+    ],
+    "localGuardPrisms": 65,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 12,
+    "actualEmbeddedTextureCount": 36,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "03-expanding-full-floor-corbel-dwelling.glb",
+    "name": "Expanding full-floor corbel dwelling",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 9595704,
+    "sha256": "3782fc8d09d32ad97ad61dd0e81c5713fc0691db376338b6dfeee66ca5b1f180",
+    "normalizedGeometrySHA256": "bf74dbbef0c7470af03ed809c75eb3c541b92aef65187a187090a15df6d4493a",
+    "actualTriangles": 28484,
+    "actualVertexRows": 56970,
+    "localBoundsXYZ": [
+      [
+        -4.772500038146973,
+        -4.491153240203857,
+        0.0
+      ],
+      [
+        4.772500038146973,
+        3.382499933242798,
+        12.767499923706055
+      ]
+    ],
+    "localGuardPrisms": 32,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 12,
+    "actualEmbeddedTextureCount": 36,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "04-layered-painted-narrow-housing-facade.glb",
+    "name": "Layered painted narrow housing facade",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10448392,
+    "sha256": "a7b7927de4e00f7f4f53e0eb4f44342b95696b432d7dd0980a0b292372f04fc9",
+    "normalizedGeometrySHA256": "396ec792a436ff1622d522e8b7c40c79c7361a235332a8735844de32cae0f4ec",
+    "actualTriangles": 50408,
+    "actualVertexRows": 100818,
+    "localBoundsXYZ": [
+      [
+        -2.950000047683716,
+        -4.7911529541015625,
+        0.0
+      ],
+      [
+        2.950000047683716,
+        3.4049999713897705,
+        19.457500457763672
+      ]
+    ],
+    "localGuardPrisms": 50,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 15,
+    "actualEmbeddedTextureCount": 45,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "05-stair-step-irregular-backstreet-housing-row.glb",
+    "name": "Stair-step irregular back-street housing row",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10427968,
+    "sha256": "3d3503f8f7686272ba7c8b1e007c91dfe0a301f6b2444f12d2b955b4e7f070cd",
+    "normalizedGeometrySHA256": "ea1ec7d65461478609ee49a98995cf0e75577e20a42ea4c1ecc356803741ce1d",
+    "actualTriangles": 54000,
+    "actualVertexRows": 108000,
+    "localBoundsXYZ": [
+      [
+        -6.675000190734863,
+        -7.207499980926514,
+        0.0
+      ],
+      [
+        6.519999980926514,
+        3.3399999141693115,
+        12.844698905944824
+      ]
+    ],
+    "localGuardPrisms": 57,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 15,
+    "actualEmbeddedTextureCount": 45,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  }
+]
