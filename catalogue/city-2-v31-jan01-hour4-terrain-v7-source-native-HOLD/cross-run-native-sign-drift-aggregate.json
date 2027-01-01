@@ -1,0 +1,21 @@
+{
+  "scope": "Actual native exact individual MSAA change masks and resolved half-float arrays for separate original stock runs. Matching observed stock-drift indices are identities, not proof of native causality or native pass. Original glyph CPU/GPU exact all modes; strict V7 HOLD unchanged. Prior exact source drift indices are not exposed.",
+  "priorV6ActualNativeStockDriftSamples": 8,
+  "currentV7ActualNativeStockDriftSamples": 6,
+  "currentV7TrueStockDriftIndicesAlsoPreviouslyObserved": 6,
+  "V7CandidateNativeSamplesOffTarget": 8,
+  "V7CandidateOffTargetIndicesMatchingCurrentStockDrift": 6,
+  "V7CandidateOffTargetIndicesMatchingAnyPreviousOrCurrentStockDrift": 8,
+  "V7CandidateOffTargetIndicesNotPreviouslyOrCurrentlyObservedStockDrift": 0,
+  "V7RepeatCandidateOffTargetIndicesMatchingAnyPreviousOrCurrentStockDrift": 5,
+  "V7RepeatCandidateOffTargetIndicesNotPreviouslyOrCurrentlyObservedStockDrift": 0,
+  "candidateRepeatChangedMaskXorInsideOriginalEligibleSamples": 0,
+  "candidateRepeatChangedMaskXorOutsideOriginalEligibleSamples": 3,
+  "candidateRepeatResolvedRawChangedPixels": 2,
+  "candidateRepeatResolvedRawChangedPixelsInsideOrMixedOriginalEligible": 0,
+  "candidateRepeatResolvedRawChangedPixelsOutsideAllOriginalEligible": 2,
+  "candidateRepeatResolvedRawChangedPixelsOnlyAtAnyObservedStockDriftPixels": 2,
+  "candidateRepeatFinalActualDisplayPixelDifferences": 0,
+  "candidateRepeatFinalActualDisplayPeakRGBDelta": 0,
+  "allEightPriorActualNativeDriftSentinelsExactNativeOriginalSignageKind20": true
+}

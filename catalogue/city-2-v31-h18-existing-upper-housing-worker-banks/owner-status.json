@@ -1,0 +1,677 @@
+{
+  "sourceMain": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+  "placementSHA256": "a839bbb4c4792903249c7d4c8d3efe5c0ba1486c4902defba088f8b2fe9ba739",
+  "coverage": {
+    "exactOwners": 21,
+    "geometryOwners": 16,
+    "geometryScreenScopeFAR": 11885,
+    "geometryScreenScopeFARwall": 11660,
+    "stockOnlyOwners": 5,
+    "pockets": 254,
+    "pocketSurfaceM2": 728.9559434866478,
+    "addedTriangles": 7240
+  },
+  "owners": [
+    {
+      "piece": "19485",
+      "row": 257171,
+      "cell": "1,5,2",
+      "sourceMeshHash": "a6b43d1bf6ea17fcedd002a3850e5a6697d4da66a0d65a00bbee9627bd0fad97",
+      "paintPhase": 71,
+      "center": [
+        -133.538,
+        342.5,
+        -67.4
+      ],
+      "half": [
+        3.575,
+        4.75,
+        3.15
+      ],
+      "stockScreenFAR": 1032,
+      "stockScreenFARwall": 1027,
+      "design": "01-upper-compact-mid-floor-jambs",
+      "geometryFaceIds": [
+        20,
+        21,
+        22
+      ],
+      "stockPlaneFaceIds": [
+        23
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 6,
+      "pocketSurfaceM2": 15.180996406709287,
+      "addedTriangles": 144
+    },
+    {
+      "piece": "19474",
+      "row": 257160,
+      "cell": "4,5,3",
+      "sourceMeshHash": "9fd1902e4729a42146545418e63b7c8a3036e3a609a46637dce62521695536af",
+      "paintPhase": 71,
+      "center": [
+        54.618,
+        341,
+        -54.6
+      ],
+      "half": [
+        2.674999999999997,
+        3.25,
+        3.1499999999999986
+      ],
+      "stockScreenFAR": 1005,
+      "stockScreenFARwall": 965,
+      "design": "02-upper-short-service-fascias",
+      "geometryFaceIds": [
+        16,
+        17,
+        19
+      ],
+      "stockPlaneFaceIds": [
+        18
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 10,
+      "pocketSurfaceM2": 16.92718602190114,
+      "addedTriangles": 240
+    },
+    {
+      "piece": "20734",
+      "row": 258745,
+      "cell": "1,5,2",
+      "sourceMeshHash": "665320d5e165aacc4bef66bd6bd02f6a2d2d66153568e0edc57b6a8933e3cab4",
+      "paintPhase": 68,
+      "center": [
+        -170.122,
+        337.15,
+        -80.677
+      ],
+      "half": [
+        3.9,
+        12.15,
+        5.4145
+      ],
+      "stockScreenFAR": 983,
+      "stockScreenFARwall": 954,
+      "design": "05-court-tall-rainscreen-bands",
+      "geometryFaceIds": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "stockPlaneFaceIds": [],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 17,
+      "pocketSurfaceM2": 50.02683731196022,
+      "addedTriangles": 544
+    },
+    {
+      "piece": "22484",
+      "row": 261168,
+      "cell": "7,5,2",
+      "sourceMeshHash": "fb8be0d8623bba577bc98522573833a9151ceb7b2e0dd194a231edc7bc0228cd",
+      "paintPhase": 64,
+      "center": [
+        210.873,
+        344.75,
+        -68.173
+      ],
+      "half": [
+        3.426,
+        14.75,
+        5.75
+      ],
+      "stockScreenFAR": 957,
+      "stockScreenFARwall": 957,
+      "design": "08-upper-phase64-high-gallery",
+      "geometryFaceIds": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "stockPlaneFaceIds": [],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 31,
+      "pocketSurfaceM2": 117.80383428203231,
+      "addedTriangles": 744
+    },
+    {
+      "piece": "20714",
+      "row": 258725,
+      "cell": "1,5,1",
+      "sourceMeshHash": "a3304493a277278ea97fe2f851b83972d5d77b15c5971db64aa139b215ddd062",
+      "paintPhase": 68,
+      "center": [
+        -158.68,
+        338.85,
+        -183.551
+      ],
+      "half": [
+        4.65,
+        13.85,
+        5.067
+      ],
+      "stockScreenFAR": 943,
+      "stockScreenFARwall": 903,
+      "design": "06-court-long-terrace-spines",
+      "geometryFaceIds": [
+        5,
+        6,
+        7
+      ],
+      "stockPlaneFaceIds": [
+        4
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 25,
+      "pocketSurfaceM2": 60.13936900603153,
+      "addedTriangles": 600
+    },
+    {
+      "piece": "19468",
+      "row": 257155,
+      "cell": "2,5,3",
+      "sourceMeshHash": "e446e1365b44ebceb3bcde4afad59c825d5742123f7d1cb15cebd01e9c2d60dd",
+      "paintPhase": 71,
+      "center": [
+        -81.498,
+        341,
+        -54.6
+      ],
+      "half": [
+        2.674999999999997,
+        3.25,
+        3.1499999999999986
+      ],
+      "stockScreenFAR": 875,
+      "stockScreenFARwall": 873,
+      "design": "02-upper-short-service-fascias",
+      "geometryFaceIds": [],
+      "stockPlaneFaceIds": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "wholeOwnerStatus": "no physically admissible pocket; stock geometry retained",
+      "pockets": 0,
+      "pocketSurfaceM2": 0,
+      "addedTriangles": 0
+    },
+    {
+      "piece": "20716",
+      "row": 258727,
+      "cell": "1,5,1",
+      "sourceMeshHash": "b61fb853a9640b7153cb004a3d931bb66f6f9af683084cad8c4dee377c5f3136",
+      "paintPhase": 68,
+      "center": [
+        -158.655,
+        338.85,
+        -175.661
+      ],
+      "half": [
+        3.9,
+        13.85,
+        5.1905
+      ],
+      "stockScreenFAR": 874,
+      "stockScreenFARwall": 839,
+      "design": "06-court-long-terrace-spines",
+      "geometryFaceIds": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "stockPlaneFaceIds": [],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 20,
+      "pocketSurfaceM2": 67.61560655431333,
+      "addedTriangles": 480
+    },
+    {
+      "piece": "22502",
+      "row": 261186,
+      "cell": "7,6,2",
+      "sourceMeshHash": "16aab2ef27eeb075701d6a24b56f7bbb5292ae181c24993d3046349308a01ea8",
+      "paintPhase": 72,
+      "center": [
+        239.284,
+        405.75,
+        -76.962
+      ],
+      "half": [
+        5.034,
+        10.75,
+        5.75
+      ],
+      "stockScreenFAR": 831,
+      "stockScreenFARwall": 831,
+      "design": "09-upper-phase72-crown-raincap",
+      "geometryFaceIds": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "stockPlaneFaceIds": [],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 29,
+      "pocketSurfaceM2": 84.46320262700429,
+      "addedTriangles": 928
+    },
+    {
+      "piece": "22431",
+      "row": 261115,
+      "cell": "7,4,5",
+      "sourceMeshHash": "183950e53f3e1e7d43eebe961b2d5cadce86b55408a2f75faad577451305efe8",
+      "paintPhase": 68,
+      "center": [
+        214.249,
+        272.11,
+        72.251
+      ],
+      "half": [
+        4.65,
+        18.99000000000001,
+        5.75
+      ],
+      "stockScreenFAR": 828,
+      "stockScreenFARwall": 828,
+      "design": "10-upper-tall-phase68-pilaster-shafts",
+      "geometryFaceIds": [
+        69,
+        70,
+        71
+      ],
+      "stockPlaneFaceIds": [
+        68
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 19,
+      "pocketSurfaceM2": 61.07146307263639,
+      "addedTriangles": 608
+    },
+    {
+      "piece": "19500",
+      "row": 257185,
+      "cell": "5,5,2",
+      "sourceMeshHash": "b24e2dbbbf16c70a403778dbd05c5406fdc1e607518fcd77a4fe8558b8598a35",
+      "paintPhase": 71,
+      "center": [
+        123.527,
+        342.5,
+        -67.4
+      ],
+      "half": [
+        2.675,
+        4.75,
+        3.15
+      ],
+      "stockScreenFAR": 823,
+      "stockScreenFARwall": 823,
+      "design": "04-upper-tall-narrow-gallery",
+      "geometryFaceIds": [],
+      "stockPlaneFaceIds": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "wholeOwnerStatus": "no physically admissible pocket; stock geometry retained",
+      "pockets": 0,
+      "pocketSurfaceM2": 0,
+      "addedTriangles": 0
+    },
+    {
+      "piece": "20720",
+      "row": 258731,
+      "cell": "1,5,1",
+      "sourceMeshHash": "74ef56728d51d093b085e37415477200f526c5ef1a93f76aef520afeb58d00a5",
+      "paintPhase": 68,
+      "center": [
+        -158.765,
+        333.75,
+        -151.371
+      ],
+      "half": [
+        6.4,
+        8.75,
+        5.2315
+      ],
+      "stockScreenFAR": 788,
+      "stockScreenFARwall": 737,
+      "design": "07-court-wide-mid-rise",
+      "geometryFaceIds": [
+        12,
+        13
+      ],
+      "stockPlaneFaceIds": [
+        14,
+        15
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 2,
+      "pocketSurfaceM2": 1.6559677715449372,
+      "addedTriangles": 48
+    },
+    {
+      "piece": "19505",
+      "row": 257189,
+      "cell": "2,5,2",
+      "sourceMeshHash": "665efd42615fe0127498618aa7ce411f4f7dc62f2cc5db2f7902939fa314e970",
+      "paintPhase": 71,
+      "center": [
+        -104,
+        341,
+        -67.4
+      ],
+      "half": [
+        4.8,
+        3.25,
+        3.05
+      ],
+      "stockScreenFAR": 765,
+      "stockScreenFARwall": 765,
+      "design": "03-upper-long-gallery-housing",
+      "geometryFaceIds": [],
+      "stockPlaneFaceIds": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "wholeOwnerStatus": "no physically admissible pocket; stock geometry retained",
+      "pockets": 0,
+      "pocketSurfaceM2": 0,
+      "addedTriangles": 0
+    },
+    {
+      "piece": "19491",
+      "row": 257176,
+      "cell": "2,5,2",
+      "sourceMeshHash": "befad7fe051bf8c6480ef2c293e9aa97fe01e3b326fc7bbdde42fbfb45648c08",
+      "paintPhase": 71,
+      "center": [
+        -69.554,
+        341,
+        -67.4
+      ],
+      "half": [
+        4.875,
+        3.25,
+        3.15
+      ],
+      "stockScreenFAR": 734,
+      "stockScreenFARwall": 734,
+      "design": "03-upper-long-gallery-housing",
+      "geometryFaceIds": [
+        48,
+        50,
+        51
+      ],
+      "stockPlaneFaceIds": [
+        49
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 9,
+      "pocketSurfaceM2": 22.427427406876173,
+      "addedTriangles": 288
+    },
+    {
+      "piece": "19486",
+      "row": 257172,
+      "cell": "2,5,2",
+      "sourceMeshHash": "459225749cf3e1b5f7b3b663a1f065e582cadc4d1afa53c3088b8b336a458a3f",
+      "paintPhase": 71,
+      "center": [
+        -124.654,
+        341,
+        -67.4
+      ],
+      "half": [
+        4.175,
+        3.25,
+        3.15
+      ],
+      "stockScreenFAR": 698,
+      "stockScreenFARwall": 696,
+      "design": "03-upper-long-gallery-housing",
+      "geometryFaceIds": [
+        46,
+        47
+      ],
+      "stockPlaneFaceIds": [
+        44,
+        45
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 2,
+      "pocketSurfaceM2": 1.891936923423883,
+      "addedTriangles": 64
+    },
+    {
+      "piece": "20698",
+      "row": 258709,
+      "cell": "1,5,2",
+      "sourceMeshHash": "e4de4dda3d8ed7971dc92079170c75282bc49488af04690f623446b62ea70773",
+      "paintPhase": 68,
+      "center": [
+        -149.905,
+        328.3,
+        -84.411
+      ],
+      "half": [
+        4.45,
+        3.3,
+        3.6
+      ],
+      "stockScreenFAR": 684,
+      "stockScreenFARwall": 684,
+      "design": "12-upper-broad-phase68-base-belt",
+      "geometryFaceIds": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "stockPlaneFaceIds": [],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 13,
+      "pocketSurfaceM2": 33.59225210382098,
+      "addedTriangles": 416
+    },
+    {
+      "piece": "20730",
+      "row": 258741,
+      "cell": "1,5,2",
+      "sourceMeshHash": "bfe7f98739b93d1af974ee9c9245fa9730b14ac27adac12d5c3456b137840488",
+      "paintPhase": 68,
+      "center": [
+        -162.661,
+        338.85,
+        -92.749
+      ],
+      "half": [
+        3.9,
+        13.85,
+        4.8305
+      ],
+      "stockScreenFAR": 652,
+      "stockScreenFARwall": 629,
+      "design": "05-court-tall-rainscreen-bands",
+      "geometryFaceIds": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "stockPlaneFaceIds": [],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 37,
+      "pocketSurfaceM2": 122.33293206127189,
+      "addedTriangles": 1184
+    },
+    {
+      "piece": "19501",
+      "row": 257186,
+      "cell": "6,5,2",
+      "sourceMeshHash": "cfa20c391b66864a0d6b7815aae5f6f301f1e43e6a682afc232238f0fce7a29c",
+      "paintPhase": 71,
+      "center": [
+        129.127,
+        344,
+        -67.4
+      ],
+      "half": [
+        2.675,
+        6.25,
+        3.15
+      ],
+      "stockScreenFAR": 645,
+      "stockScreenFARwall": 645,
+      "design": "04-upper-tall-narrow-gallery",
+      "geometryFaceIds": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "stockPlaneFaceIds": [],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 17,
+      "pocketSurfaceM2": 38.0745289122821,
+      "addedTriangles": 544
+    },
+    {
+      "piece": "20677",
+      "row": 258688,
+      "cell": "1,5,1",
+      "sourceMeshHash": "a63f1eab85123e861d538b509f0e879b55c519fcdc64f37f4efeef664bc2d5e7",
+      "paintPhase": 68,
+      "center": [
+        -142.828,
+        328.3,
+        -146.895
+      ],
+      "half": [
+        2.95,
+        3.3,
+        3.6
+      ],
+      "stockScreenFAR": 619,
+      "stockScreenFARwall": 619,
+      "design": "11-upper-sixm-phase68-pier-cassette",
+      "geometryFaceIds": [],
+      "stockPlaneFaceIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "wholeOwnerStatus": "no physically admissible pocket; stock geometry retained",
+      "pockets": 0,
+      "pocketSurfaceM2": 0,
+      "addedTriangles": 0
+    },
+    {
+      "piece": "20686",
+      "row": 258697,
+      "cell": "1,5,2",
+      "sourceMeshHash": "d9fa78e0e506fe67d6a1cf578c37d5491eaf0929383a0c836c79a5b2f41982a3",
+      "paintPhase": 68,
+      "center": [
+        -143.944,
+        328.3,
+        -120.135
+      ],
+      "half": [
+        2.95,
+        3.3,
+        3.6
+      ],
+      "stockScreenFAR": 453,
+      "stockScreenFARwall": 453,
+      "design": "11-upper-sixm-phase68-pier-cassette",
+      "geometryFaceIds": [],
+      "stockPlaneFaceIds": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "wholeOwnerStatus": "no physically admissible pocket; stock geometry retained",
+      "pockets": 0,
+      "pocketSurfaceM2": 0,
+      "addedTriangles": 0
+    },
+    {
+      "piece": "20648",
+      "row": 258659,
+      "cell": "1,5,0",
+      "sourceMeshHash": "9d1e2444198206a2b02b1a5eba485c79db91944355d0913e20a4e1965d09a987",
+      "paintPhase": 68,
+      "center": [
+        -145.127,
+        328.3,
+        -220.751
+      ],
+      "half": [
+        3.7,
+        3.3,
+        3.6
+      ],
+      "stockScreenFAR": 139,
+      "stockScreenFARwall": 139,
+      "design": "13-upper-phase68-mid-floor-reveals",
+      "geometryFaceIds": [
+        78,
+        79
+      ],
+      "stockPlaneFaceIds": [
+        76,
+        77
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 2,
+      "pocketSurfaceM2": 8.441492296286812,
+      "addedTriangles": 48
+    },
+    {
+      "piece": "20645",
+      "row": 258656,
+      "cell": "1,5,0",
+      "sourceMeshHash": "17ae8ed48da2c5a131f5545fd962c7b17f0ccf3d6d74dc1c0579c233fe133540",
+      "paintPhase": 68,
+      "center": [
+        -145.976,
+        328.3,
+        -226.662
+      ],
+      "half": [
+        3.7,
+        3.3,
+        3.6
+      ],
+      "stockScreenFAR": 92,
+      "stockScreenFARwall": 92,
+      "design": "13-upper-phase68-mid-floor-reveals",
+      "geometryFaceIds": [
+        72,
+        74,
+        75
+      ],
+      "stockPlaneFaceIds": [
+        73
+      ],
+      "wholeOwnerStatus": "fitted inward relief with all untouched stock faces retained",
+      "pockets": 15,
+      "pocketSurfaceM2": 27.31091072855252,
+      "addedTriangles": 360
+    }
+  ],
+  "scope": "Source ranking stock owner total screen coverage is a candidate opportunity before replacement. It is not the number of changed pixels or installed or remastered buildings. Physical geometry candidate owners require separate native shader/engine/memory/visibility approval."
+}

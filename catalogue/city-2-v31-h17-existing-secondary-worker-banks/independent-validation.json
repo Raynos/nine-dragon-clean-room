@@ -1,0 +1,150 @@
+{
+  "exactProtectedTexels": 1130044,
+  "sourceFaces": 80,
+  "sourceCornerByteComparisons": 640,
+  "verifiedCandidateTriangles": 12696,
+  "candidateRecessPockets": 426,
+  "nativeFractionalCoordCount": 6240,
+  "independentPocketRectangleChecks": 119797,
+  "inwardTriangles": 9980,
+  "retainedGeometryFaces": 58,
+  "retainedGeometryPockets": 426,
+  "retainedGeometryAddedTriangles": 12536,
+  "screenHeldFaces": 6,
+  "models": {
+    "07-court-high-housing-pilasters": {
+      "hash": "3b04db0ca8e64f4bb96ea2a5ded81a6a6153cc6263a9f0700d45c93631ff6809",
+      "triangles": 50,
+      "vertices": 150,
+      "texture": [
+        85,
+        212
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 66,
+      "screenHeld": false
+    },
+    "12-phase64-tall-gallery-shell": {
+      "hash": "b6df177c06a3a289b6e903275bd0ac8f57074ac0ae8aa29ba475f0a371bf49aa",
+      "triangles": 194,
+      "vertices": 582,
+      "texture": [
+        86,
+        257
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 10,
+      "screenHeld": false
+    },
+    "02-bridge-backwall-fascia": {
+      "hash": "2d52da5af895ef7b1ed117facb9706c27d12b86c77a3660ec18a9f3a3366e861",
+      "triangles": 258,
+      "vertices": 774,
+      "texture": [
+        175,
+        134
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 15,
+      "screenHeld": false
+    },
+    "03-upper-compact-six-metre-housing": {
+      "hash": "c88165b9d04bd225f058a495876df1e4c3ce53a2a8a4dce1b09fe6222acdb917",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        55,
+        109
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 20,
+      "screenHeld": false
+    },
+    "06-upper-wide-short-housing-fascia": {
+      "hash": "f9d7d7ec4c3d0504a546a69a75b42bd9ad6c241977ceb6042adca2222e948976",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        85,
+        83
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 34,
+      "screenHeld": false
+    },
+    "05-upper-short-floor-spandrel": {
+      "hash": "dbe13c53b0f5151cc5606490edb26d7376eced24957591f70e93aa7b241c2159",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        63,
+        83
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 38,
+      "screenHeld": false
+    },
+    "01-tall-backwall-gallery-spines": {
+      "hash": "2dae71da8b5f240b127a300af74d25e329ed094b0a3c0af34f78e2bfd9048d11",
+      "triangles": 674,
+      "vertices": 2022,
+      "texture": [
+        154,
+        535
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 46,
+      "screenHeld": false
+    },
+    "11-high-phase72-terrace-panels": {
+      "hash": "391ec52da731bd47f24eec0f420c40e79b20b20b8beddbc3bd7937df4e4aee97",
+      "triangles": 194,
+      "vertices": 582,
+      "texture": [
+        129,
+        187
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 55,
+      "screenHeld": false
+    },
+    "10-tall-occupied-service-spines": {
+      "hash": "3e0d432124686c24eca7b05565dc239c1af7dd1dd87574c0bc132cb503b52e85",
+      "triangles": 642,
+      "vertices": 1926,
+      "texture": [
+        79,
+        514
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 59,
+      "screenHeld": false
+    },
+    "13-phase64-compact-house": {
+      "hash": "39a0c9fbd594857632eac416cdcd1f4a2f5f76d40c94e49ff286991fb7d8b540",
+      "triangles": 26,
+      "vertices": 78,
+      "texture": [
+        87,
+        109
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 68,
+      "screenHeld": false
+    },
+    "09-crown-compact-and-low-housing": {
+      "hash": "47480c9ea8c38cc0cd92dee6eae607de7772c611c03635f85ca555fdd6e1cafb",
+      "triangles": 130,
+      "vertices": 390,
+      "texture": [
+        120,
+        83
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 74,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 20,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

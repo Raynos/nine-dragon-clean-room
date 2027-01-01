@@ -1,0 +1,56 @@
+{
+  "source": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "priorSource": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "checkedFiles": [
+    {
+      "path": "tools/media/shots/golden.js",
+      "H14": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "H15": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "unchanged": true
+    },
+    {
+      "path": "pages/city/places.json",
+      "H14": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "H15": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/district.ts",
+      "H14": "9bf61a296da2eeac42f49424bbd922886ff376f0",
+      "H15": "9bf61a296da2eeac42f49424bbd922886ff376f0",
+      "unchanged": true
+    },
+    {
+      "path": "src/page/cells.ts",
+      "H14": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "H15": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/fronts/878defec.fronts",
+      "H14": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "H15": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/cuts/878defec.json",
+      "H14": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "H15": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/night/harbour/controls.csv",
+      "H14": "49563272845f64e6a1f2399ef9e0f13621ea6ca8",
+      "H15": "49563272845f64e6a1f2399ef9e0f13621ea6ca8",
+      "unchanged": true
+    },
+    {
+      "path": "docs/night/galleries/controls.csv",
+      "H14": "4264ba6853b265817e21cdd5bb041953b17bc357",
+      "H15": "4264ba6853b265817e21cdd5bb041953b17bc357",
+      "unchanged": true
+    }
+  ],
+  "sourceRoutesSHA256": "73ac7e48766250d16a2d2b5c919c4ae897de7af654e99c086d0b212179db30fd",
+  "scope": "Prior H14 exact source route and fixed camera proof key Git dependencies independently unchanged at H15; camera poses reused without simulating motion again."
+}

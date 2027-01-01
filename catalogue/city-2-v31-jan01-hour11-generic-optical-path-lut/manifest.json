@@ -1,0 +1,35 @@
+{
+  "scope": "Source-neutral fixed density model numerical texture and exact CPU interpolation QA. No source geometry, camera, owner, shader, or native runtime integration. Texture stores raw unclamped optical-depth ratio then renderer applies bounded ratio and independent distance fade.",
+  "file": "relative-dry-air-integral.rg8",
+  "sha256": "a627cbf3d3ec75d27f78a6580e9fd231e5bc803cf6893a68d065321323eda528",
+  "width": 192,
+  "height": 192,
+  "format": "RG8Unorm",
+  "byteLength": 73728,
+  "channelOrder": "high_byte,low_byte",
+  "verticalTextureCoordinate": "ascending target height; no flip",
+  "heightRangeMeters": [
+    -100.0,
+    600.0
+  ],
+  "sampler": "clamp+linear, no mipmaps, no color space conversion",
+  "textureCoordinates": "uv=(0.5 + normalized_height*(N-1))/N",
+  "decode": "(r*255*256 + g*255)/65535; clamp after texture sample to [0.52,1]",
+  "densityParameters": {
+    "floor": 0.0006,
+    "base": 0.004,
+    "heightDatum": 120,
+    "referenceHalfHeight": 130,
+    "dryHalfHeight": 65,
+    "drySuppression": 0.3,
+    "suppressionStart": 85,
+    "suppressionEnd": 180
+  },
+  "outsideHeightRangeFallback": "16 midpoint path evaluations with actual endpoints; never clamp outside domain",
+  "referenceIntegrationStepMeters": 0.025,
+  "independentRawByteBilinearCases": 320000,
+  "p99OpticalRatioAbsoluteError": 0.00014377338130323937,
+  "maxOpticalRatioAbsoluteError": 0.0017326595838735859,
+  "maxTransmissionAbsoluteError": 0.0006379701523793746,
+  "nativeGpuVerified": false
+}

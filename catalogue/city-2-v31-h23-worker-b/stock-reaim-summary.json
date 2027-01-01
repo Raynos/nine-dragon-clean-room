@@ -1,0 +1,234 @@
+[
+  {
+    "id": "1059-zone-bird-market",
+    "targetGroup": "1059",
+    "sourceEye": "zone/bird-market",
+    "stockFirstHitOwners": 35,
+    "stockFirstHitPixels": 3611,
+    "framePixels": 256000
+  },
+  {
+    "id": "1059-zone-drowned-market",
+    "targetGroup": "1059",
+    "sourceEye": "zone/drowned-market",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "1273-zone-foundry",
+    "targetGroup": "1273",
+    "sourceEye": "zone/foundry",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "1273-zone-lantern-terrace",
+    "targetGroup": "1273",
+    "sourceEye": "zone/lantern-terrace",
+    "stockFirstHitOwners": 7,
+    "stockFirstHitPixels": 79,
+    "framePixels": 256000
+  },
+  {
+    "id": "1425-golden-bridges",
+    "targetGroup": "1425",
+    "sourceEye": "golden/bridges",
+    "stockFirstHitOwners": 58,
+    "stockFirstHitPixels": 5066,
+    "framePixels": 256000
+  },
+  {
+    "id": "1425-zone-black-streets",
+    "targetGroup": "1425",
+    "sourceEye": "zone/black-streets",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "1425-zone-foundry",
+    "targetGroup": "1425",
+    "sourceEye": "zone/foundry",
+    "stockFirstHitOwners": 23,
+    "stockFirstHitPixels": 2283,
+    "framePixels": 256000
+  },
+  {
+    "id": "1427-golden-bridges",
+    "targetGroup": "1427",
+    "sourceEye": "golden/bridges",
+    "stockFirstHitOwners": 81,
+    "stockFirstHitPixels": 10462,
+    "framePixels": 256000
+  },
+  {
+    "id": "1427-zone-scrap-yard",
+    "targetGroup": "1427",
+    "sourceEye": "zone/scrap-yard",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "1427-zone-west-market",
+    "targetGroup": "1427",
+    "sourceEye": "zone/west-market",
+    "stockFirstHitOwners": 3,
+    "stockFirstHitPixels": 10,
+    "framePixels": 256000
+  },
+  {
+    "id": "1443-golden-bridges",
+    "targetGroup": "1443",
+    "sourceEye": "golden/bridges",
+    "stockFirstHitOwners": 70,
+    "stockFirstHitPixels": 6908,
+    "framePixels": 256000
+  },
+  {
+    "id": "1443-golden-coils",
+    "targetGroup": "1443",
+    "sourceEye": "golden/coils",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "1668-golden-masks",
+    "targetGroup": "1668",
+    "sourceEye": "golden/masks",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "1668-zone-floating-market",
+    "targetGroup": "1668",
+    "sourceEye": "zone/floating-market",
+    "stockFirstHitOwners": 12,
+    "stockFirstHitPixels": 652,
+    "framePixels": 256000
+  },
+  {
+    "id": "5043-zone-coffin-makers",
+    "targetGroup": "5043",
+    "sourceEye": "zone/coffin-makers",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "5043-zone-first-station",
+    "targetGroup": "5043",
+    "sourceEye": "zone/first-station",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "5052-golden-bridges",
+    "targetGroup": "5052",
+    "sourceEye": "golden/bridges",
+    "stockFirstHitOwners": 26,
+    "stockFirstHitPixels": 4512,
+    "framePixels": 256000
+  },
+  {
+    "id": "5052-zone-kitchen-line",
+    "targetGroup": "5052",
+    "sourceEye": "zone/kitchen-line",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "5053-zone-coffin-row",
+    "targetGroup": "5053",
+    "sourceEye": "zone/coffin-row",
+    "stockFirstHitOwners": 63,
+    "stockFirstHitPixels": 2615,
+    "framePixels": 256000
+  },
+  {
+    "id": "5053-zone-spiral",
+    "targetGroup": "5053",
+    "sourceEye": "zone/spiral",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "5061-golden-train-bridge",
+    "targetGroup": "5061",
+    "sourceEye": "golden/train-bridge",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "5061-zone-station-road",
+    "targetGroup": "5061",
+    "sourceEye": "zone/station-road",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "805-golden-train-bridge",
+    "targetGroup": "805",
+    "sourceEye": "golden/train-bridge",
+    "stockFirstHitOwners": 26,
+    "stockFirstHitPixels": 107,
+    "framePixels": 256000
+  },
+  {
+    "id": "805-zone-dragon-gate",
+    "targetGroup": "805",
+    "sourceEye": "zone/dragon-gate",
+    "stockFirstHitOwners": 69,
+    "stockFirstHitPixels": 1009,
+    "framePixels": 256000
+  },
+  {
+    "id": "806-golden-masks",
+    "targetGroup": "806",
+    "sourceEye": "golden/masks",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "806-zone-drowned-market",
+    "targetGroup": "806",
+    "sourceEye": "zone/drowned-market",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  },
+  {
+    "id": "806-zone-red-door",
+    "targetGroup": "806",
+    "sourceEye": "zone/red-door",
+    "stockFirstHitOwners": 3,
+    "stockFirstHitPixels": 15,
+    "framePixels": 256000
+  },
+  {
+    "id": "895-golden-train-bridge",
+    "targetGroup": "895",
+    "sourceEye": "golden/train-bridge",
+    "stockFirstHitOwners": 23,
+    "stockFirstHitPixels": 104,
+    "framePixels": 256000
+  },
+  {
+    "id": "895-zone-foundry",
+    "targetGroup": "895",
+    "sourceEye": "zone/foundry",
+    "stockFirstHitOwners": 0,
+    "stockFirstHitPixels": 0,
+    "framePixels": 256000
+  }
+]

@@ -1,0 +1,194 @@
+{
+  "artifact": "Residual original urban radial transfer belts and lower bridge shafts \u2014 complete render-only architecture models",
+  "status": "PASS_SOURCE_GEOMETRY_AND_MATCHED_CPU_VISIBILITY_NOT_RUNTIME_INTEGRATED",
+  "actualDistinctNovelCompleteGLBs": 5,
+  "mappedOriginalWholeFARSourceOwners": 9,
+  "priorNormalizedGeometryHashesIndependentlyCompared": 728,
+  "priorNormalizedOrBinaryOverlap": 0,
+  "sourceWholeOpaqueReliefSections": 38,
+  "sourceOpaqueReliefAreaM2": 94.82,
+  "actualRepresentativeGLBTriangles": 706,
+  "candidateFittedSourceTriangles": 1274,
+  "exactOriginalCapsTrianglesAcrossFits": 36,
+  "exactOriginalSourceCornersAcrossFits": 216,
+  "sourceCutAndAdjacentGuardRectanglesIndependentlyCheckedAcrossFits": 283,
+  "sourceCutAndAdjacentOverlapViolations": 0,
+  "originalPriorModeledOrHeldGeometryExcluded": true,
+  "globalExactOffendingSourceFacesHeldStockAcrossAllContexts": 12,
+  "originalNearAndCollisionUntouched": true,
+  "newGeometryWhollyInsideStockNativeOwnerEnvelope": true,
+  "allActualRepresentativeGLBsStandardMetadataFree": true,
+  "allDesignFamiliesSourceScreenPositive": true,
+  "sourceCurrentMatchedCPUViews": 9,
+  "sourceCurrentMatchedCPUViewMeasure": [
+    {
+      "nativeCpuSize": [
+        1536,
+        960
+      ],
+      "firstHitOriginalOwnerPixels": 210,
+      "firstHitPocketSupportPixels": 85,
+      "significant": 85,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    },
+    {
+      "nativeCpuSize": [
+        1280,
+        800
+      ],
+      "firstHitOriginalOwnerPixels": 149,
+      "firstHitPocketSupportPixels": 62,
+      "significant": 62,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    },
+    {
+      "nativeCpuSize": [
+        1280,
+        800
+      ],
+      "firstHitOriginalOwnerPixels": 175,
+      "firstHitPocketSupportPixels": 63,
+      "significant": 63,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    },
+    {
+      "nativeCpuSize": [
+        1536,
+        960
+      ],
+      "firstHitOriginalOwnerPixels": 488,
+      "firstHitPocketSupportPixels": 177,
+      "significant": 177,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    },
+    {
+      "nativeCpuSize": [
+        1280,
+        800
+      ],
+      "firstHitOriginalOwnerPixels": 340,
+      "firstHitPocketSupportPixels": 122,
+      "significant": 122,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    },
+    {
+      "nativeCpuSize": [
+        1536,
+        960
+      ],
+      "firstHitOriginalOwnerPixels": 1287,
+      "firstHitPocketSupportPixels": 462,
+      "significant": 462,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    },
+    {
+      "nativeCpuSize": [
+        1280,
+        800
+      ],
+      "firstHitOriginalOwnerPixels": 877,
+      "firstHitPocketSupportPixels": 328,
+      "significant": 328,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    },
+    {
+      "nativeCpuSize": [
+        1536,
+        960
+      ],
+      "firstHitOriginalOwnerPixels": 1171,
+      "firstHitPocketSupportPixels": 241,
+      "significant": 240,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    },
+    {
+      "nativeCpuSize": [
+        1280,
+        800
+      ],
+      "firstHitOriginalOwnerPixels": 823,
+      "firstHitPocketSupportPixels": 167,
+      "significant": 167,
+      "offTargetChanged": 0,
+      "outsidePocketChanged": 0,
+      "protectedCutChanged": 0,
+      "protectedCutMovedWorldGT1mm": 0,
+      "candidateFirstHitTagChangedOutsidePocket": 0
+    }
+  ],
+  "modelFiles": [
+    {
+      "file": "01-radial-transfer-vault.glb",
+      "triangles": 116,
+      "bytes": 75524,
+      "sha256": "79902a9f1524ebefad0052bf4dcc709ad47839707338c2d1772f52ed18174097",
+      "normalizedGeometrySHA256": "c6c874919f7f29a00297b78688f0b8a0fe7d3440c440297517b028bde3f7377e",
+      "closedManifold": true
+    },
+    {
+      "file": "02-upper-ring-splayed-bronze-frieze.glb",
+      "triangles": 50,
+      "bytes": 68392,
+      "sha256": "78ed29bdbd86d20b62d9944fec80c52783b3f2648fbdd07c0a85ced3e94938ac",
+      "normalizedGeometrySHA256": "961ae01cec6dcf8fb7eedb36cb40155dcded1202df1a8a4b890d20158ba64df6",
+      "closedManifold": true
+    },
+    {
+      "file": "04-radial-buttress-fan.glb",
+      "triangles": 116,
+      "bytes": 77788,
+      "sha256": "65e57c36a3b185522bf946d23ebae079bf315403c4efb0e20a32164586579f0b",
+      "normalizedGeometrySHA256": "a1e84e4041a6d095905c8655ee648957fea9134df90b2103c946780d26524f9f",
+      "closedManifold": true
+    },
+    {
+      "file": "05-bridge-upper-lancet-spine.glb",
+      "triangles": 240,
+      "bytes": 93412,
+      "sha256": "b89ef8693dae6fa08b350f66b61d14efe60a44f0c0f7336b7ef5e27bd32144a0",
+      "normalizedGeometrySHA256": "0e5b8b1d6d65d3c05c7d3ee1cb6f419883b9ea8b04259334321f7eeca9508939",
+      "closedManifold": true
+    },
+    {
+      "file": "06-bridge-lower-triple-angled-core.glb",
+      "triangles": 184,
+      "bytes": 85156,
+      "sha256": "ce7e6dcbbb4f07eae70a15849bd371c461d21f4cd442affb3e77beb24dc56ee4",
+      "normalizedGeometrySHA256": "a5e09232f76167e6217d53cbeb9d8c5fdd10a45f8a2e2b2accd34bde62192143",
+      "closedManifold": true
+    }
+  ],
+  "scope": "Actual complete distinct binary model candidates mapped to currently exact residual original source architectural owners. Exact original source geometry and conservative adjacent/cut projection guards; matched current original source camera CPU palette+lighting proxy only, not native source WebGPU or gameplay, no integration. Prior source material, other existing ring geometry and near/collision untouched. Source current appearance change modest after strict holds. Original source per-face fit sidecar and private source screenshots omitted. All source-negative/guard-violating model families not counted."
+}

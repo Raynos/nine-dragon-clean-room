@@ -1,0 +1,256 @@
+[
+  {
+    "id": "01-shallow-kingpost-transfer-lattice",
+    "file": "01-shallow-kingpost-transfer-lattice.glb",
+    "description": "Actual 39.356m shallow lattice bridge: paired alternating kingpost fields, exact continuous deck",
+    "group": "286",
+    "piece": "2778",
+    "sourceOwners": [
+      "2778"
+    ],
+    "sha256": "b1b96208969bfd4d986755eea52630b6b9bc4eea760c9f4ddbd44d4f91d27b76",
+    "normalizedGeometrySHA256": "b970046c1e88484b0798686fc7870f47cab4712820893df7f96c0a8c278626c7",
+    "candidateTriangles": 2352,
+    "half": [
+      19.678,
+      1.4,
+      2.8
+    ],
+    "memberPrisms": 196
+  },
+  {
+    "id": "02-deep-k-braced-transfer-truss",
+    "file": "02-deep-k-braced-transfer-truss.glb",
+    "description": "Actual 53.381m deep native open truss: full K compression lattice panels, cross ties and original deck",
+    "group": "299",
+    "piece": "2948",
+    "sourceOwners": [
+      "2948"
+    ],
+    "sha256": "b7273850589a5d32eeb71cad8b9b49e82c60bc7c8853cc4800f6d477a8bbb0a1",
+    "normalizedGeometrySHA256": "04a8d6036561592fa17a54137e806dbba08525497689b30504fe7ff6784e9ec2",
+    "candidateTriangles": 1680,
+    "half": [
+      26.6905,
+      2.5,
+      4.0
+    ],
+    "memberPrisms": 148
+  },
+  {
+    "id": "03-x-chevron-rail-lattice",
+    "file": "03-x-chevron-rail-lattice.glb",
+    "description": "Actual 41.243m native truss: alternate full X wind braces and opposing lower chevron lattice, exact deck",
+    "group": "123",
+    "piece": "485",
+    "sourceOwners": [
+      "485"
+    ],
+    "sha256": "6c9d21ff744dca4b2d9c82a4bbd50aa67da226a2e0d9149f3031bacb69ef16aa",
+    "normalizedGeometrySHA256": "130dfbe2fd84d338d96681bf4e0b957d83d9275997c179ba6c44fa82fd93fbff",
+    "candidateTriangles": 1908,
+    "half": [
+      20.6215,
+      2.1,
+      2.5
+    ],
+    "memberPrisms": 159
+  },
+  {
+    "id": "04-folded-closed-steel-transfer-web",
+    "file": "04-folded-closed-steel-transfer-web.glb",
+    "description": "Actual two 18.6m steel girder spans, large folded web panel, opaque backing and stock intact top/base",
+    "group": "4+7",
+    "piece": "205",
+    "sourceOwners": [
+      "205",
+      "252"
+    ],
+    "sha256": "d5631d88f691427f1c832fbb674a453032a7373730625c015f331bdae358b8bb",
+    "normalizedGeometrySHA256": "61b3a10ec2f72db298300ca7d70f4a8b48621e4b7cee45e34c1249f242c7a94a",
+    "candidateTriangles": 996,
+    "half": [
+      9.3,
+      1.05,
+      2.1
+    ],
+    "memberPrisms": 83
+  },
+  {
+    "id": "05-shouldered-masonry-portal-pier",
+    "file": "05-shouldered-masonry-portal-pier.glb",
+    "description": "Actual tall closed 17.4m square portal piers, full load-bearing core and stepped shoulder collars",
+    "group": "4+7",
+    "piece": "202",
+    "sourceOwners": [
+      "202",
+      "204",
+      "249",
+      "251"
+    ],
+    "sha256": "00429d9d4ab78582e7faabbd695dcf59b5d9f98df4a3bebfcbf48fca49313cf7",
+    "normalizedGeometrySHA256": "14b4fb1f574a9684cbf8f1a57993fa127fd0705852e374efbf1f8c0e07736b5e",
+    "candidateTriangles": 540,
+    "half": [
+      1.6645,
+      8.7,
+      1.6645
+    ],
+    "memberPrisms": 45
+  },
+  {
+    "id": "06-tiered-square-bearing-footing",
+    "file": "06-tiered-square-bearing-footing.glb",
+    "description": "Actual square 6.459m bearing pedestal bases, full stock top/base and stepped cast shoulder courses",
+    "group": "4+7",
+    "piece": "201",
+    "sourceOwners": [
+      "201",
+      "203",
+      "248"
+    ],
+    "sha256": "fad3bf8eb7d4433b6fa4e0c8d084f37f2f1293e0ef363547757860152142ec53",
+    "normalizedGeometrySHA256": "948e894941cfa4bbf08f31a18a04215cc4f7c2e9d9991fa8081e5f73beee0464",
+    "candidateTriangles": 444,
+    "half": [
+      3.2295,
+      2.0,
+      3.2295
+    ],
+    "memberPrisms": 37
+  },
+  {
+    "id": "07-folded-steel-lap-wall-bank",
+    "file": "07-folded-steel-lap-wall-bank.glb",
+    "description": "Actual thirteen 18.6m narrow closed steel lap skins, real repeated source positions, coarse geometric seams and folded plates",
+    "group": "2125",
+    "piece": "19594",
+    "sourceOwners": [
+      "19594",
+      "19588",
+      "19548",
+      "19582",
+      "19524",
+      "19530",
+      "19553",
+      "19536",
+      "19542",
+      "19570",
+      "19576",
+      "19558",
+      "19564"
+    ],
+    "sha256": "2acd02649e260727e3cfd64e60c748e9b4f569cefbf7c5dde1262c3d1834f0a6",
+    "normalizedGeometrySHA256": "08d02499b51768c7563741388c003543e2400634856ebaaa954cdee375f06ad0",
+    "candidateTriangles": 876,
+    "half": [
+      9.3,
+      0.99,
+      0.3
+    ],
+    "memberPrisms": 73
+  },
+  {
+    "id": "08-haunched-transfer-deck-fascia",
+    "file": "08-haunched-transfer-deck-fascia.glb",
+    "description": "Actual four 28\u201331m original closed bridge spans, deep edge lip, tapered haunches and full original deck/underside",
+    "group": "1799",
+    "piece": "17427",
+    "sourceOwners": [
+      "17427",
+      "17431",
+      "17439",
+      "17443"
+    ],
+    "sha256": "c0f59071a9f947b8023458866d9b7ee8405454c07b3fb776737ebc7471312721",
+    "normalizedGeometrySHA256": "9a1ad437008d76d2392964239e7144cc715e6bbdb5a2613af3de98961df6e4d6",
+    "candidateTriangles": 1020,
+    "half": [
+      14.08,
+      0.9,
+      3.2
+    ],
+    "memberPrisms": 85
+  },
+  {
+    "id": "09-tall-collared-compression-pier",
+    "file": "09-tall-collared-compression-pier.glb",
+    "description": "Actual tall 42.5m opaque compression piers with three flutes, stepped collar fields and closed bearing core",
+    "group": "2576",
+    "piece": "21206",
+    "sourceOwners": [
+      "21206",
+      "21203",
+      "21209",
+      "21202"
+    ],
+    "sha256": "47b4079ca867301b5c29449a951afa9f2b863d14745237df52b019ce7a2fd01d",
+    "normalizedGeometrySHA256": "14ebb64846d5131f92da820c3978b08670aba726e7e862f1dea3e5a9fdfe69cc",
+    "candidateTriangles": 1260,
+    "half": [
+      1.7,
+      21.25,
+      1.7
+    ],
+    "memberPrisms": 105
+  },
+  {
+    "id": "10-short-crossfold-pier",
+    "file": "10-short-crossfold-pier.glb",
+    "description": "Actual 18.5m shorter opaque poles: twin load rails, diagonal buttress panels, retaining original caps",
+    "group": "2576",
+    "piece": "21210",
+    "sourceOwners": [
+      "21210",
+      "21207",
+      "21204"
+    ],
+    "sha256": "3aa3aa8738b9f0fc809496cf80856ae500619baa17bb375dd1a0609a20f24122",
+    "normalizedGeometrySHA256": "935ba7f69813eb97df1e0d3a15a67e396c05e65a86c00adc887069174e658b9d",
+    "candidateTriangles": 588,
+    "half": [
+      1.7,
+      9.25,
+      1.7
+    ],
+    "memberPrisms": 49
+  },
+  {
+    "id": "11-deep-platform-drip-fascia",
+    "file": "11-deep-platform-drip-fascia.glb",
+    "description": "Actual broad 21\u00d718m low platform with entire original top/underside, coarse drip returns on all edges",
+    "group": "2576",
+    "piece": "21240",
+    "sourceOwners": [
+      "21240"
+    ],
+    "sha256": "401911860c88c05fb3a7848a52eec502e0167f0f729b0c927a5c07a272ce9662",
+    "normalizedGeometrySHA256": "461db22f0a8eca4657984b8bd5d950b203e16a3806278e3def9de4025f59b7da",
+    "candidateTriangles": 564,
+    "half": [
+      10.5,
+      0.3,
+      9.0
+    ],
+    "memberPrisms": 47
+  },
+  {
+    "id": "12-broad-tiered-bearing-base",
+    "file": "12-broad-tiered-bearing-base.glb",
+    "description": "Actual 25\u00d727m heavy load-transfer base, three recessed bearing courses and complete original upper/lower planes",
+    "group": "2576",
+    "piece": "21211",
+    "sourceOwners": [
+      "21211"
+    ],
+    "sha256": "c99084e5eded6ecb24ba2e85c620ae3045a524bf7172d425aebda42bcb4381fa",
+    "normalizedGeometrySHA256": "9e5550452c2ef51b6844d77f69f1720f817fb28b537ddca22634c4d34f65c26d",
+    "candidateTriangles": 852,
+    "half": [
+      12.5,
+      1.55,
+      13.5
+    ],
+    "memberPrisms": 71
+  }
+]

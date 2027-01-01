@@ -1,0 +1,4750 @@
+{
+  "coarseSourcePin": "049726043ac62e634b1e81867733ae8253763554",
+  "currentRegister": "1ff66fe307719e5b73676a0d892389c37bbbfe28",
+  "scope": "Historical nine-camera coarse base-ray candidates joined by verified packed source owner. Live masks, current camera, actual screen pixel coverage unverified.",
+  "mappedRows": 5690,
+  "screenPositiveOwnerGroups": 132,
+  "unassignedPositiveRows": 0,
+  "ranked": [
+    {
+      "group": "4931",
+      "score": 185,
+      "rows": [
+        283186,
+        283003,
+        283184,
+        282636,
+        282819,
+        282820,
+        283185,
+        283131,
+        283159,
+        283340,
+        283719,
+        282431,
+        282441,
+        282988,
+        283001,
+        283002,
+        283560,
+        283734,
+        284112,
+        282847,
+        283507,
+        283145,
+        283326,
+        283704,
+        283146,
+        283327,
+        283705,
+        283158,
+        283339,
+        283706,
+        283533,
+        283901,
+        282626,
+        282805,
+        282818,
+        283171,
+        283172,
+        283354,
+        283561,
+        283562,
+        283732,
+        283747,
+        283748,
+        284100,
+        284111,
+        282459,
+        282654,
+        283407,
+        282777,
+        282947,
+        283314,
+        283690,
+        283872,
+        284058,
+        282778,
+        282962,
+        283519,
+        283886,
+        282779,
+        282963,
+        283520,
+        283887,
+        284073,
+        282790,
+        282975,
+        283532,
+        283888,
+        284074,
+        282196,
+        282791,
+        282976,
+        284085,
+        282418,
+        282419,
+        282430,
+        282625,
+        282806,
+        282989,
+        283160,
+        283341,
+        283355,
+        283367,
+        283368,
+        283369,
+        283534,
+        283547,
+        283548,
+        283720,
+        283733,
+        283902,
+        283914,
+        284098,
+        284099,
+        282931,
+        283114,
+        283030,
+        284790,
+        284362,
+        284577,
+        284804,
+        282760,
+        282943,
+        283115,
+        283298,
+        283674,
+        283031,
+        284805
+      ],
+      "viewHits": {
+        "v3/title": 80,
+        "v3/canyon": 74,
+        "v3/terrace": 31
+      },
+      "maxWidthArea": 78.413905,
+      "register": {
+        "id": "4931",
+        "sourcePieces": 4599,
+        "housingBlocks": 418,
+        "windowViews": 18101,
+        "facadeFaces": 4368,
+        "facadeAreaM2": 222106.33158969003,
+        "coveredHousing": 74,
+        "bands": {
+          "storey": 1675,
+          "trim": 642
+        },
+        "locations": {
+          "unassigned": 206,
+          "ring-foot": 67,
+          "ring-below": 88,
+          "white-wards": 38,
+          "ring-above": 16,
+          "tower-bridge": 1,
+          "hum-street": 2
+        },
+        "types": {
+          "balcony.bars": 388,
+          "window.wide": 13190,
+          "window.barred": 2241,
+          "window.shutters": 1754,
+          "balcony.wall": 528
+        }
+      }
+    },
+    {
+      "group": "2700",
+      "score": 179.25,
+      "rows": [
+        263376,
+        263380,
+        263381,
+        263383,
+        263384,
+        263385,
+        263396,
+        263397,
+        263357,
+        263362,
+        263363,
+        263366,
+        263367,
+        263377,
+        263378,
+        263394,
+        263395,
+        263361,
+        263379,
+        263382,
+        263321,
+        263327,
+        263340,
+        263342,
+        263347,
+        263349,
+        263359,
+        263365,
+        263398,
+        263400,
+        263401,
+        263328,
+        263341,
+        263343,
+        263344,
+        263346,
+        263348,
+        263358,
+        263360,
+        263364,
+        263375,
+        263393,
+        263399,
+        263320,
+        263322,
+        263329,
+        263338,
+        263345,
+        263356,
+        263402,
+        262380,
+        261428,
+        261430,
+        261432,
+        261434,
+        261435,
+        261437,
+        261439,
+        261456,
+        261458,
+        261460,
+        261478,
+        261480,
+        261481,
+        261483,
+        261485,
+        261487,
+        261489,
+        261507,
+        261509,
+        261511,
+        261513,
+        261514,
+        261516,
+        261518,
+        261520,
+        261522,
+        261540,
+        261559,
+        261561,
+        261563,
+        261565,
+        261566,
+        261568,
+        261570,
+        261590,
+        261592,
+        261594
+      ],
+      "viewHits": {
+        "v3/terrace": 170,
+        "v3/cube": 37
+      },
+      "maxWidthArea": 239.757,
+      "register": {
+        "id": "2700",
+        "sourcePieces": 997,
+        "housingBlocks": 576,
+        "windowViews": 11629,
+        "facadeFaces": 1106,
+        "facadeAreaM2": 112075.84611387999,
+        "coveredHousing": 0,
+        "bands": {
+          "trim": 394,
+          "storey": 2304
+        },
+        "locations": {
+          "unassigned": 530,
+          "new-tower": 24,
+          "hanging-galleries": 22
+        },
+        "types": {
+          "window.wide": 8452,
+          "balcony.wall": 377,
+          "window.shutters": 897,
+          "window.barred": 1508,
+          "balcony.bars": 395
+        }
+      }
+    },
+    {
+      "group": "1963",
+      "score": 67,
+      "rows": [
+        256499,
+        256526,
+        256501,
+        256524
+      ],
+      "viewHits": {
+        "v3/market": 52,
+        "v3/flight": 4,
+        "v3/canyon": 10,
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 228.80000000000013,
+      "register": {
+        "id": "1963",
+        "sourcePieces": 8,
+        "housingBlocks": 4,
+        "windowViews": 801,
+        "facadeFaces": 16,
+        "facadeAreaM2": 9027.120374946593,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 58
+        },
+        "locations": {
+          "unassigned": 1,
+          "the-well-west": 1,
+          "kitchen-line": 2
+        },
+        "types": {
+          "balcony.wall": 213,
+          "window.shutters": 73,
+          "window.barred": 151,
+          "window.wide": 332,
+          "balcony.bars": 32
+        }
+      }
+    },
+    {
+      "group": "0",
+      "score": 52,
+      "rows": [
+        234997,
+        234999,
+        234940,
+        234941,
+        234998,
+        234938,
+        234952,
+        234954,
+        234955,
+        234974,
+        234975,
+        234976,
+        234977,
+        234981,
+        234985,
+        234995,
+        234996,
+        234919,
+        234932,
+        234933,
+        234959,
+        234960,
+        234962,
+        234963,
+        234973,
+        234982,
+        234984
+      ],
+      "viewHits": {
+        "v3/title": 16,
+        "v3/canyon": 36
+      },
+      "maxWidthArea": 620,
+      "register": {
+        "id": "0",
+        "sourcePieces": 127,
+        "housingBlocks": 0,
+        "windowViews": 8185,
+        "facadeFaces": 400,
+        "facadeAreaM2": 172375.686252594,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 4277,
+          "window.shutters": 1264,
+          "window.barred": 1391,
+          "balcony.bars": 634,
+          "balcony.wall": 619
+        }
+      }
+    },
+    {
+      "group": "2634",
+      "score": 29,
+      "rows": [
+        260263,
+        260268,
+        260318,
+        260368,
+        260393,
+        260269,
+        260294,
+        260344,
+        260369,
+        260394,
+        260262,
+        260287,
+        260312,
+        260337,
+        260387,
+        260313,
+        260338,
+        260388,
+        260257,
+        260282,
+        260332,
+        260357,
+        260276,
+        260351,
+        260325,
+        260350,
+        260296,
+        260346
+      ],
+      "viewHits": {
+        "v3/canyon": 29
+      },
+      "maxWidthArea": 112.70000000000002,
+      "register": {
+        "id": "2634",
+        "sourcePieces": 150,
+        "housingBlocks": 96,
+        "windowViews": 867,
+        "facadeFaces": 288,
+        "facadeAreaM2": 16337.067555641566,
+        "coveredHousing": 69,
+        "bands": {
+          "trim": 54,
+          "storey": 144,
+          "unknown": 24
+        },
+        "locations": {
+          "station-road-north": 96
+        },
+        "types": {
+          "window.shutters": 175,
+          "balcony.wall": 48,
+          "window.wide": 421,
+          "window.barred": 148,
+          "balcony.bars": 75
+        }
+      }
+    },
+    {
+      "group": "2642",
+      "score": 22,
+      "rows": [
+        260590
+      ],
+      "viewHits": {
+        "v3/terrace": 4,
+        "v3/market": 15,
+        "v3/flight": 3
+      },
+      "maxWidthArea": 812.52,
+      "register": {
+        "id": "2642",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 282,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2887.740101203919,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 18,
+          "trim": 1
+        },
+        "locations": {
+          "west-market": 1
+        },
+        "types": {
+          "window.wide": 78,
+          "window.barred": 85,
+          "window.shutters": 75,
+          "balcony.wall": 37,
+          "balcony.bars": 7
+        }
+      }
+    },
+    {
+      "group": "1966",
+      "score": 22,
+      "rows": [
+        256537,
+        256538,
+        256535
+      ],
+      "viewHits": {
+        "v3/terrace": 1,
+        "v3/market": 15,
+        "v3/flight": 6
+      },
+      "maxWidthArea": 268.79999999999995,
+      "register": {
+        "id": "1966",
+        "sourcePieces": 5,
+        "housingBlocks": 3,
+        "windowViews": 314,
+        "facadeFaces": 12,
+        "facadeAreaM2": 3201.6000022888184,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 26,
+          "trim": 2
+        },
+        "locations": {
+          "kitchen-line": 2,
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 135,
+          "window.shutters": 64,
+          "window.barred": 34,
+          "balcony.wall": 24,
+          "balcony.bars": 57
+        }
+      }
+    },
+    {
+      "group": "1443",
+      "score": 13,
+      "rows": [
+        249307,
+        249273,
+        249573,
+        249433,
+        249570,
+        249528,
+        249389,
+        249525,
+        249411
+      ],
+      "viewHits": {
+        "v3/terrace": 4,
+        "v3/market": 4,
+        "v3/flight": 5
+      },
+      "maxWidthArea": 100.82,
+      "register": {
+        "id": "1443",
+        "sourcePieces": 407,
+        "housingBlocks": 84,
+        "windowViews": 586,
+        "facadeFaces": 344,
+        "facadeAreaM2": 11627.162412766651,
+        "coveredHousing": 0,
+        "bands": {
+          "trim": 84,
+          "storey": 130
+        },
+        "locations": {
+          "unassigned": 84
+        },
+        "types": {
+          "window.barred": 117,
+          "window.wide": 344,
+          "balcony.wall": 39,
+          "window.shutters": 66,
+          "balcony.bars": 20
+        }
+      }
+    },
+    {
+      "group": "2649",
+      "score": 10,
+      "rows": [
+        260604
+      ],
+      "viewHits": {
+        "v3/title": 2,
+        "v3/terrace": 4,
+        "v3/flight": 4
+      },
+      "maxWidthArea": 736,
+      "register": {
+        "id": "2649",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 255,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2794.5000219345093,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 19,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "balcony.bars": 122,
+          "window.barred": 13,
+          "window.shutters": 77,
+          "window.wide": 43
+        }
+      }
+    },
+    {
+      "group": "2639",
+      "score": 10,
+      "rows": [
+        260499
+      ],
+      "viewHits": {
+        "v3/title": 2,
+        "v3/canyon": 5,
+        "v3/terrace": 1,
+        "v3/flight": 2
+      },
+      "maxWidthArea": 608.2800000000001,
+      "register": {
+        "id": "2639",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 212,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2161.8599354171747,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 13,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 112,
+          "window.shutters": 70,
+          "balcony.wall": 23,
+          "balcony.bars": 2,
+          "window.barred": 5
+        }
+      }
+    },
+    {
+      "group": "2653",
+      "score": 9,
+      "rows": [
+        260612
+      ],
+      "viewHits": {
+        "v3/terrace": 3,
+        "v3/flight": 6
+      },
+      "maxWidthArea": 539.35,
+      "register": {
+        "id": "2653",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 192,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2091.74008594513,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 15,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "balcony.bars": 21,
+          "window.shutters": 13,
+          "balcony.wall": 44,
+          "window.barred": 46,
+          "window.wide": 68
+        }
+      }
+    },
+    {
+      "group": "2637",
+      "score": 9,
+      "rows": [
+        260495
+      ],
+      "viewHits": {
+        "v3/canyon": 1,
+        "v3/terrace": 4,
+        "v3/flight": 4
+      },
+      "maxWidthArea": 410.55,
+      "register": {
+        "id": "2637",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 134,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1485.1200453567508,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 12
+        },
+        "locations": {
+          "gold-street": 1
+        },
+        "types": {
+          "balcony.wall": 1,
+          "window.wide": 113,
+          "window.barred": 10,
+          "balcony.bars": 3,
+          "window.shutters": 7
+        }
+      }
+    },
+    {
+      "group": "445",
+      "score": 9,
+      "rows": [
+        281897,
+        281910,
+        281784,
+        281075,
+        279783,
+        280121,
+        279815,
+        279826
+      ],
+      "viewHits": {
+        "v3/flight": 7,
+        "v3/canyon": 1,
+        "v3/cube": 4
+      },
+      "maxWidthArea": 181.296,
+      "register": {
+        "id": "445",
+        "sourcePieces": 3074,
+        "housingBlocks": 312,
+        "windowViews": 15897,
+        "facadeFaces": 2820,
+        "facadeAreaM2": 216590.55389711758,
+        "coveredHousing": 124,
+        "bands": {
+          "storey": 1111,
+          "trim": 222
+        },
+        "locations": {
+          "unassigned": 148,
+          "the-well": 125,
+          "tower-lift": 23,
+          "low-bridge": 16
+        },
+        "types": {
+          "window.wide": 10286,
+          "balcony.wall": 783,
+          "balcony.bars": 516,
+          "window.barred": 2288,
+          "window.shutters": 2024
+        }
+      }
+    },
+    {
+      "group": "2641",
+      "score": 9,
+      "rows": [
+        260584,
+        260573,
+        260568,
+        260579
+      ],
+      "viewHits": {
+        "v3/market": 8,
+        "v3/flight": 1
+      },
+      "maxWidthArea": 106,
+      "register": {
+        "id": "2641",
+        "sourcePieces": 22,
+        "housingBlocks": 12,
+        "windowViews": 179,
+        "facadeFaces": 32,
+        "facadeAreaM2": 1872.6727594139102,
+        "coveredHousing": 12,
+        "bands": {
+          "storey": 14,
+          "trim": 8,
+          "unknown": 4
+        },
+        "locations": {
+          "unassigned": 5,
+          "kitchen-line-arm": 1,
+          "west-market": 6
+        },
+        "types": {
+          "balcony.wall": 15,
+          "window.wide": 87,
+          "window.shutters": 27,
+          "balcony.bars": 9,
+          "window.barred": 41
+        }
+      }
+    },
+    {
+      "group": "2287",
+      "score": 9,
+      "rows": [
+        257821,
+        257477,
+        257644,
+        257728,
+        257543,
+        257801,
+        257781,
+        257803
+      ],
+      "viewHits": {
+        "v3/market": 2,
+        "v3/terrace": 4,
+        "v3/canyon": 2,
+        "v3/flight": 1
+      },
+      "maxWidthArea": 172.08315,
+      "register": {
+        "id": "2287",
+        "sourcePieces": 195,
+        "housingBlocks": 0,
+        "windowViews": 770,
+        "facadeFaces": 145,
+        "facadeAreaM2": 9842.83312155437,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.shutters": 164,
+          "window.barred": 110,
+          "window.wide": 300,
+          "balcony.bars": 75,
+          "balcony.wall": 121
+        }
+      }
+    },
+    {
+      "group": "295",
+      "score": 7.25,
+      "rows": [
+        237749,
+        237748,
+        237747
+      ],
+      "viewHits": {
+        "v3/terrace": 4,
+        "v3/cube": 9,
+        "v3/flight": 1
+      },
+      "maxWidthArea": 1088.5676999999998,
+      "register": {
+        "id": "295",
+        "sourcePieces": 4,
+        "housingBlocks": 0,
+        "windowViews": 807,
+        "facadeFaces": 12,
+        "facadeAreaM2": 8155.032843881032,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.shutters": 169,
+          "window.wide": 197,
+          "balcony.wall": 140,
+          "window.barred": 274,
+          "balcony.bars": 27
+        }
+      }
+    },
+    {
+      "group": "185",
+      "score": 7.25,
+      "rows": [
+        235592,
+        235593,
+        235591
+      ],
+      "viewHits": {
+        "v3/canyon": 4,
+        "v3/flight": 3,
+        "v3/cube": 1
+      },
+      "maxWidthArea": 162.1436129999999,
+      "register": {
+        "id": "185",
+        "sourcePieces": 5,
+        "housingBlocks": 0,
+        "windowViews": 272,
+        "facadeFaces": 16,
+        "facadeAreaM2": 2842.7730235452073,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 50,
+          "balcony.bars": 32,
+          "window.shutters": 68,
+          "balcony.wall": 56,
+          "window.barred": 66
+        }
+      }
+    },
+    {
+      "group": "2647",
+      "score": 7,
+      "rows": [
+        260600
+      ],
+      "viewHits": {
+        "v3/market": 7
+      },
+      "maxWidthArea": 608.2800000000001,
+      "register": {
+        "id": "2647",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 206,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2161.8599354171747,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 13,
+          "trim": 1
+        },
+        "locations": {
+          "porters-row": 1
+        },
+        "types": {
+          "window.wide": 158,
+          "window.shutters": 11,
+          "window.barred": 31,
+          "balcony.wall": 6
+        }
+      }
+    },
+    {
+      "group": "2646",
+      "score": 7,
+      "rows": [
+        260598
+      ],
+      "viewHits": {
+        "v3/terrace": 3,
+        "v3/market": 4
+      },
+      "maxWidthArea": 520.9499999999999,
+      "register": {
+        "id": "2646",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 190,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2020.3799832534787,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 15,
+          "trim": 1
+        },
+        "locations": {
+          "porters-row": 1
+        },
+        "types": {
+          "window.barred": 53,
+          "balcony.bars": 73,
+          "window.shutters": 17,
+          "window.wide": 32,
+          "balcony.wall": 15
+        }
+      }
+    },
+    {
+      "group": "2093",
+      "score": 7,
+      "rows": [
+        257185
+      ],
+      "viewHits": {
+        "v3/canyon": 4,
+        "v3/terrace": 3
+      },
+      "maxWidthArea": 79.32499999999995,
+      "register": {
+        "id": "2093",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 26,
+        "facadeFaces": 4,
+        "facadeAreaM2": 278.3500108718872,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-east": 1
+        },
+        "types": {
+          "window.wide": 18,
+          "window.barred": 4,
+          "window.shutters": 4
+        }
+      }
+    },
+    {
+      "group": "5052",
+      "score": 7,
+      "rows": [
+        302428,
+        301731,
+        301065,
+        301728,
+        301730
+      ],
+      "viewHits": {
+        "v3/market": 4,
+        "v3/terrace": 3
+      },
+      "maxWidthArea": 142.3575,
+      "register": {
+        "id": "5052",
+        "sourcePieces": 830,
+        "housingBlocks": 158,
+        "windowViews": 1113,
+        "facadeFaces": 561,
+        "facadeAreaM2": 14589.462659937588,
+        "coveredHousing": 158,
+        "bands": {
+          "storey": 213,
+          "trim": 76
+        },
+        "locations": {
+          "foundry-stair": 42,
+          "the-arches": 54,
+          "rope-street": 62
+        },
+        "types": {
+          "window.shutters": 170,
+          "balcony.wall": 116,
+          "window.barred": 206,
+          "window.wide": 549,
+          "balcony.bars": 72
+        }
+      }
+    },
+    {
+      "group": "2651",
+      "score": 6.25,
+      "rows": [
+        260608
+      ],
+      "viewHits": {
+        "v3/terrace": 3,
+        "v3/cube": 1,
+        "v3/flight": 3
+      },
+      "maxWidthArea": 539.35,
+      "register": {
+        "id": "2651",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 204,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2091.74008594513,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 15,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.shutters": 26,
+          "window.wide": 172,
+          "balcony.wall": 6
+        }
+      }
+    },
+    {
+      "group": "2648",
+      "score": 6,
+      "rows": [
+        260602
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/canyon": 1,
+        "v3/terrace": 3,
+        "v3/flight": 1
+      },
+      "maxWidthArea": 557.75,
+      "register": {
+        "id": "2648",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 197,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2163.1000185012817,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 16,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 32,
+          "window.shutters": 20,
+          "balcony.bars": 119,
+          "window.barred": 26
+        }
+      }
+    },
+    {
+      "group": "2650",
+      "score": 6,
+      "rows": [
+        260606
+      ],
+      "viewHits": {
+        "v3/terrace": 3,
+        "v3/flight": 3
+      },
+      "maxWidthArea": 557.75,
+      "register": {
+        "id": "2650",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 226,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2163.1000185012817,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 16,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "balcony.wall": 45,
+          "window.barred": 41,
+          "window.wide": 81,
+          "window.shutters": 59
+        }
+      }
+    },
+    {
+      "group": "2643",
+      "score": 6,
+      "rows": [
+        260592
+      ],
+      "viewHits": {
+        "v3/terrace": 2,
+        "v3/market": 4
+      },
+      "maxWidthArea": 439.3,
+      "register": {
+        "id": "2643",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 135,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1543.5092360733033,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 13
+        },
+        "locations": {
+          "west-market": 1
+        },
+        "types": {
+          "window.barred": 34,
+          "balcony.bars": 18,
+          "window.shutters": 53,
+          "window.wide": 30
+        }
+      }
+    },
+    {
+      "group": "2092",
+      "score": 6,
+      "rows": [
+        257184
+      ],
+      "viewHits": {
+        "v3/canyon": 4,
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 121.875,
+      "register": {
+        "id": "2092",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 32,
+        "facadeFaces": 4,
+        "facadeAreaM2": 401.2500047683716,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 4,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-east": 1
+        },
+        "types": {
+          "balcony.bars": 21,
+          "window.shutters": 4,
+          "window.wide": 7
+        }
+      }
+    },
+    {
+      "group": "2076",
+      "score": 6,
+      "rows": [
+        257170
+      ],
+      "viewHits": {
+        "v3/title": 2,
+        "v3/canyon": 2,
+        "v3/terrace": 1,
+        "v3/flight": 1
+      },
+      "maxWidthArea": 110.82499999999965,
+      "register": {
+        "id": "2076",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 30,
+        "facadeFaces": 4,
+        "facadeAreaM2": 416.95000886917114,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 5,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-west": 1
+        },
+        "types": {
+          "window.barred": 19,
+          "window.wide": 4,
+          "window.shutters": 3,
+          "balcony.bars": 4
+        }
+      }
+    },
+    {
+      "group": "2571",
+      "score": 5.5,
+      "rows": [
+        259702,
+        259716,
+        259715,
+        259810
+      ],
+      "viewHits": {
+        "v3/canyon": 5,
+        "v3/cube": 2
+      },
+      "maxWidthArea": 728,
+      "register": {
+        "id": "2571",
+        "sourcePieces": 133,
+        "housingBlocks": 5,
+        "windowViews": 43,
+        "facadeFaces": 8,
+        "facadeAreaM2": 1073.9039939270006,
+        "coveredHousing": 4,
+        "bands": {
+          "storey": 4,
+          "trim": 2,
+          "unknown": 3
+        },
+        "locations": {
+          "four-towers": 5
+        },
+        "types": {
+          "window.wide": 28,
+          "window.barred": 1,
+          "window.shutters": 14
+        }
+      }
+    },
+    {
+      "group": "2663",
+      "score": 5.5,
+      "rows": [
+        260760,
+        260746,
+        260765,
+        260751,
+        260770,
+        260754
+      ],
+      "viewHits": {
+        "v3/terrace": 5,
+        "v3/cube": 2
+      },
+      "maxWidthArea": 130.732,
+      "register": {
+        "id": "2663",
+        "sourcePieces": 44,
+        "housingBlocks": 25,
+        "windowViews": 414,
+        "facadeFaces": 64,
+        "facadeAreaM2": 3961.6017894918423,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 27,
+          "trim": 21,
+          "unknown": 9
+        },
+        "locations": {
+          "unassigned": 25
+        },
+        "types": {
+          "window.wide": 262,
+          "window.barred": 58,
+          "balcony.wall": 16,
+          "window.shutters": 75,
+          "balcony.bars": 3
+        }
+      }
+    },
+    {
+      "group": "2638",
+      "score": 5,
+      "rows": [
+        260497
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/terrace": 1,
+        "v3/flight": 3
+      },
+      "maxWidthArea": 526.08,
+      "register": {
+        "id": "2638",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 177,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1997.4599415206903,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 13,
+          "trim": 1
+        },
+        "locations": {
+          "gold-street": 1
+        },
+        "types": {
+          "window.wide": 90,
+          "window.barred": 28,
+          "window.shutters": 27,
+          "balcony.wall": 29,
+          "balcony.bars": 3
+        }
+      }
+    },
+    {
+      "group": "2153",
+      "score": 5,
+      "rows": [
+        258748
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/terrace": 2,
+        "v3/flight": 2
+      },
+      "maxWidthArea": 280.7118,
+      "register": {
+        "id": "2153",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 37,
+        "facadeFaces": 3,
+        "facadeAreaM2": 795.9318276283266,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 9,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 19,
+          "window.barred": 11,
+          "balcony.bars": 6,
+          "window.shutters": 1
+        }
+      }
+    },
+    {
+      "group": "2079",
+      "score": 5,
+      "rows": [
+        257172
+      ],
+      "viewHits": {
+        "v3/title": 2,
+        "v3/canyon": 2,
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 129.42500000000035,
+      "register": {
+        "id": "2079",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 42,
+        "facadeFaces": 4,
+        "facadeAreaM2": 454.1500177383423,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 5,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-west": 1
+        },
+        "types": {
+          "window.shutters": 14,
+          "window.wide": 20,
+          "window.barred": 4,
+          "balcony.bars": 4
+        }
+      }
+    },
+    {
+      "group": "5043",
+      "score": 5,
+      "rows": [
+        294564,
+        295219
+      ],
+      "viewHits": {
+        "v3/title": 2,
+        "v3/flight": 2,
+        "v3/canyon": 1
+      },
+      "maxWidthArea": 142.3575,
+      "register": {
+        "id": "5043",
+        "sourcePieces": 790,
+        "housingBlocks": 106,
+        "windowViews": 999,
+        "facadeFaces": 407,
+        "facadeAreaM2": 13600.191318084819,
+        "coveredHousing": 41,
+        "bands": {
+          "storey": 160,
+          "trim": 50
+        },
+        "locations": {
+          "boat-yards": 7,
+          "unassigned": 63,
+          "gorge-stairs": 36
+        },
+        "types": {
+          "window.wide": 502,
+          "window.barred": 207,
+          "window.shutters": 122,
+          "balcony.wall": 110,
+          "balcony.bars": 58
+        }
+      }
+    },
+    {
+      "group": "2576",
+      "score": 5,
+      "rows": [
+        259849,
+        259853
+      ],
+      "viewHits": {
+        "v3/canyon": 5
+      },
+      "maxWidthArea": 962,
+      "register": {
+        "id": "2576",
+        "sourcePieces": 36,
+        "housingBlocks": 5,
+        "windowViews": 80,
+        "facadeFaces": 8,
+        "facadeAreaM2": 1002.519971923828,
+        "coveredHousing": 5,
+        "bands": {
+          "storey": 5,
+          "trim": 1,
+          "unknown": 3
+        },
+        "locations": {
+          "four-towers": 5
+        },
+        "types": {
+          "window.wide": 55,
+          "window.shutters": 3,
+          "balcony.wall": 16,
+          "window.barred": 6
+        }
+      }
+    },
+    {
+      "group": "2316",
+      "score": 5,
+      "rows": [
+        257895,
+        257896,
+        257897
+      ],
+      "viewHits": {
+        "v3/terrace": 4,
+        "v3/flight": 1
+      },
+      "maxWidthArea": 225,
+      "register": {
+        "id": "2316",
+        "sourcePieces": 3,
+        "housingBlocks": 0,
+        "windowViews": 162,
+        "facadeFaces": 12,
+        "facadeAreaM2": 1539,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 67,
+          "window.barred": 40,
+          "balcony.wall": 16,
+          "window.shutters": 29,
+          "balcony.bars": 10
+        }
+      }
+    },
+    {
+      "group": "5053",
+      "score": 5,
+      "rows": [
+        303662,
+        303663,
+        303661
+      ],
+      "viewHits": {
+        "v3/canyon": 5
+      },
+      "maxWidthArea": 159.49724999999998,
+      "register": {
+        "id": "5053",
+        "sourcePieces": 746,
+        "housingBlocks": 124,
+        "windowViews": 1050,
+        "facadeFaces": 453,
+        "facadeAreaM2": 14531.988567851744,
+        "coveredHousing": 22,
+        "bands": {
+          "storey": 178,
+          "trim": 57
+        },
+        "locations": {
+          "unassigned": 98,
+          "noodle-yard": 7,
+          "hum-stair": 17,
+          "hum-street": 2
+        },
+        "types": {
+          "window.barred": 188,
+          "window.shutters": 157,
+          "window.wide": 543,
+          "balcony.bars": 83,
+          "balcony.wall": 79
+        }
+      }
+    },
+    {
+      "group": "2655",
+      "score": 4.25,
+      "rows": [
+        260616
+      ],
+      "viewHits": {
+        "v3/terrace": 4,
+        "v3/cube": 1
+      },
+      "maxWidthArea": 674.5600000000001,
+      "register": {
+        "id": "2655",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 239,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2472.157027748108,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 17,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "balcony.wall": 103,
+          "window.wide": 66,
+          "window.shutters": 59,
+          "window.barred": 11
+        }
+      }
+    },
+    {
+      "group": "2644",
+      "score": 4,
+      "rows": [
+        260594
+      ],
+      "viewHits": {
+        "v3/terrace": 1,
+        "v3/market": 3
+      },
+      "maxWidthArea": 405.95,
+      "register": {
+        "id": "2644",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 127,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1468.4799817275998,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 12
+        },
+        "locations": {
+          "porters-row": 1
+        },
+        "types": {
+          "window.barred": 33,
+          "window.shutters": 17,
+          "window.wide": 55,
+          "balcony.bars": 6,
+          "balcony.wall": 16
+        }
+      }
+    },
+    {
+      "group": "2645",
+      "score": 4,
+      "rows": [
+        260596
+      ],
+      "viewHits": {
+        "v3/terrace": 2,
+        "v3/market": 2
+      },
+      "maxWidthArea": 385.25,
+      "register": {
+        "id": "2645",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 139,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1293.1000127792358,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 11,
+          "trim": 1
+        },
+        "locations": {
+          "porters-row": 1
+        },
+        "types": {
+          "balcony.wall": 43,
+          "window.barred": 65,
+          "window.wide": 25,
+          "window.shutters": 6
+        }
+      }
+    },
+    {
+      "group": "2652",
+      "score": 4,
+      "rows": [
+        260610
+      ],
+      "viewHits": {
+        "v3/terrace": 2,
+        "v3/flight": 2
+      },
+      "maxWidthArea": 336.95,
+      "register": {
+        "id": "2652",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 94,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1083.5725820678708,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 10
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.barred": 21,
+          "balcony.wall": 6,
+          "window.wide": 55,
+          "window.shutters": 2,
+          "balcony.bars": 10
+        }
+      }
+    },
+    {
+      "group": "2163",
+      "score": 4,
+      "rows": [
+        258768
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/canyon": 2,
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 263.1447,
+      "register": {
+        "id": "2163",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 68,
+        "facadeFaces": 4,
+        "facadeAreaM2": 905.3694038330068,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 8,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-west": 1
+        },
+        "types": {
+          "window.wide": 26,
+          "balcony.bars": 40,
+          "window.shutters": 2
+        }
+      }
+    },
+    {
+      "group": "1965",
+      "score": 4,
+      "rows": [
+        256533
+      ],
+      "viewHits": {
+        "v3/market": 4
+      },
+      "maxWidthArea": 72.00000000000001,
+      "register": {
+        "id": "1965",
+        "sourcePieces": 7,
+        "housingBlocks": 2,
+        "windowViews": 127,
+        "facadeFaces": 16,
+        "facadeAreaM2": 1557.5999965667725,
+        "coveredHousing": 2,
+        "bands": {
+          "storey": 10,
+          "trim": 1
+        },
+        "locations": {
+          "kitchen-line": 2
+        },
+        "types": {
+          "window.wide": 63,
+          "window.barred": 49,
+          "balcony.bars": 1,
+          "balcony.wall": 4,
+          "window.shutters": 10
+        }
+      }
+    },
+    {
+      "group": "2090",
+      "score": 4,
+      "rows": [
+        257182
+      ],
+      "viewHits": {
+        "v3/canyon": 3,
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 67.92500000000005,
+      "register": {
+        "id": "2090",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 24,
+        "facadeFaces": 4,
+        "facadeAreaM2": 255.5500054359436,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-east": 1
+        },
+        "types": {
+          "window.barred": 22,
+          "window.wide": 2
+        }
+      }
+    },
+    {
+      "group": "1444",
+      "score": 4,
+      "rows": [
+        249922,
+        249902
+      ],
+      "viewHits": {
+        "v3/market": 4
+      },
+      "maxWidthArea": 98.832,
+      "register": {
+        "id": "1444",
+        "sourcePieces": 198,
+        "housingBlocks": 44,
+        "windowViews": 393,
+        "facadeFaces": 280,
+        "facadeAreaM2": 9521.626614702414,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 64,
+          "trim": 56
+        },
+        "locations": {
+          "unassigned": 41,
+          "west-market": 3
+        },
+        "types": {
+          "window.wide": 222,
+          "balcony.bars": 36,
+          "balcony.wall": 39,
+          "window.barred": 65,
+          "window.shutters": 31
+        }
+      }
+    },
+    {
+      "group": "2124",
+      "score": 4,
+      "rows": [
+        257223,
+        257224
+      ],
+      "viewHits": {
+        "v3/canyon": 4
+      },
+      "maxWidthArea": 62.4,
+      "register": {
+        "id": "2124",
+        "sourcePieces": 4,
+        "housingBlocks": 3,
+        "windowViews": 58,
+        "facadeFaces": 11,
+        "facadeAreaM2": 687.7500126361847,
+        "coveredHousing": 3,
+        "bands": {
+          "storey": 6,
+          "trim": 3
+        },
+        "locations": {
+          "goodnight-bridge-end": 3
+        },
+        "types": {
+          "window.barred": 42,
+          "window.wide": 13,
+          "window.shutters": 3
+        }
+      }
+    },
+    {
+      "group": "4972",
+      "score": 4,
+      "rows": [
+        287598,
+        287746,
+        287969
+      ],
+      "viewHits": {
+        "v3/terrace": 4
+      },
+      "maxWidthArea": 215.832,
+      "register": {
+        "id": "4972",
+        "sourcePieces": 1485,
+        "housingBlocks": 221,
+        "windowViews": 8067,
+        "facadeFaces": 1336,
+        "facadeAreaM2": 121401.70645103735,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 789,
+          "trim": 209
+        },
+        "locations": {
+          "scrap-yard": 23,
+          "unassigned": 12,
+          "round-tower": 185,
+          "return-flue": 1
+        },
+        "types": {
+          "balcony.wall": 272,
+          "window.wide": 5639,
+          "window.barred": 992,
+          "window.shutters": 986,
+          "balcony.bars": 178
+        }
+      }
+    },
+    {
+      "group": "2640",
+      "score": 4,
+      "rows": [
+        260519,
+        260543,
+        260562
+      ],
+      "viewHits": {
+        "v3/canyon": 4
+      },
+      "maxWidthArea": 128.95139999999998,
+      "register": {
+        "id": "2640",
+        "sourcePieces": 67,
+        "housingBlocks": 39,
+        "windowViews": 345,
+        "facadeFaces": 100,
+        "facadeAreaM2": 4527.589540255926,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 33,
+          "trim": 29,
+          "unknown": 14
+        },
+        "locations": {
+          "north-road": 7,
+          "lunch-line": 2,
+          "unassigned": 30
+        },
+        "types": {
+          "window.wide": 183,
+          "window.barred": 65,
+          "balcony.bars": 19,
+          "window.shutters": 44,
+          "balcony.wall": 34
+        }
+      }
+    },
+    {
+      "group": "5050",
+      "score": 4,
+      "rows": [
+        299160,
+        299179,
+        299171,
+        299172
+      ],
+      "viewHits": {
+        "v3/terrace": 1,
+        "v3/canyon": 3
+      },
+      "maxWidthArea": 144.375,
+      "register": {
+        "id": "5050",
+        "sourcePieces": 305,
+        "housingBlocks": 28,
+        "windowViews": 373,
+        "facadeFaces": 126,
+        "facadeAreaM2": 5006.282703103352,
+        "coveredHousing": 28,
+        "bands": {
+          "storey": 52,
+          "trim": 8
+        },
+        "locations": {
+          "cliff-stair": 24,
+          "kitchen-line": 4
+        },
+        "types": {
+          "window.wide": 186,
+          "balcony.bars": 26,
+          "window.shutters": 28,
+          "window.barred": 74,
+          "balcony.wall": 59
+        }
+      }
+    },
+    {
+      "group": "2693",
+      "score": 3.25,
+      "rows": [
+        261223
+      ],
+      "viewHits": {
+        "v3/terrace": 3,
+        "v3/cube": 1
+      },
+      "maxWidthArea": 361.2305,
+      "register": {
+        "id": "2693",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 130,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1358.5590286254883,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 11,
+          "trim": 1
+        },
+        "locations": {
+          "sky-cable": 1
+        },
+        "types": {
+          "window.barred": 33,
+          "window.shutters": 43,
+          "balcony.wall": 11,
+          "window.wide": 43
+        }
+      }
+    },
+    {
+      "group": "2084",
+      "score": 3.25,
+      "rows": [
+        257177
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/canyon": 2,
+        "v3/cube": 1
+      },
+      "maxWidthArea": 78.74999999999997,
+      "register": {
+        "id": "2084",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 28,
+        "facadeFaces": 4,
+        "facadeAreaM2": 311.2500071525574,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 4,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge": 1
+        },
+        "types": {
+          "window.barred": 28
+        }
+      }
+    },
+    {
+      "group": "140",
+      "score": 3,
+      "rows": [
+        235432
+      ],
+      "viewHits": {
+        "v3/canyon": 3
+      },
+      "maxWidthArea": 2242.916455,
+      "register": {
+        "id": "140",
+        "sourcePieces": 2,
+        "housingBlocks": 0,
+        "windowViews": 512,
+        "facadeFaces": 4,
+        "facadeAreaM2": 5269.3845032799145,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 88,
+          "window.shutters": 113,
+          "window.barred": 204,
+          "balcony.bars": 40,
+          "balcony.wall": 67
+        }
+      }
+    },
+    {
+      "group": "2654",
+      "score": 3,
+      "rows": [
+        260614
+      ],
+      "viewHits": {
+        "v3/terrace": 3
+      },
+      "maxWidthArea": 539.35,
+      "register": {
+        "id": "2654",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 208,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2091.74008594513,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 15,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 166,
+          "window.barred": 35,
+          "balcony.bars": 6,
+          "window.shutters": 1
+        }
+      }
+    },
+    {
+      "group": "2657",
+      "score": 3,
+      "rows": [
+        260620
+      ],
+      "viewHits": {
+        "v3/canyon": 1,
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 439.3,
+      "register": {
+        "id": "2657",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 142,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1589.120046310425,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 13
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 76,
+          "window.barred": 12,
+          "window.shutters": 52,
+          "balcony.wall": 2
+        }
+      }
+    },
+    {
+      "group": "2692",
+      "score": 3,
+      "rows": [
+        261221
+      ],
+      "viewHits": {
+        "v3/terrace": 3
+      },
+      "maxWidthArea": 422.4015,
+      "register": {
+        "id": "2692",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 139,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1647.0610122680664,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 11,
+          "trim": 1
+        },
+        "locations": {
+          "sky-cable": 1
+        },
+        "types": {
+          "window.wide": 60,
+          "window.shutters": 48,
+          "balcony.wall": 27,
+          "balcony.bars": 4
+        }
+      }
+    },
+    {
+      "group": "2160",
+      "score": 3,
+      "rows": [
+        258762
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/canyon": 1,
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 354.56,
+      "register": {
+        "id": "2160",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 100,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1285.3354472366336,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 9,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 24,
+          "window.barred": 62,
+          "window.shutters": 5,
+          "balcony.bars": 9
+        }
+      }
+    },
+    {
+      "group": "2157",
+      "score": 3,
+      "rows": [
+        258756
+      ],
+      "viewHits": {
+        "v3/terrace": 3
+      },
+      "maxWidthArea": 311.04,
+      "register": {
+        "id": "2157",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 102,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1141.322374177551,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 8,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.shutters": 50,
+          "window.wide": 36,
+          "window.barred": 3,
+          "balcony.bars": 13
+        }
+      }
+    },
+    {
+      "group": "2154",
+      "score": 3,
+      "rows": [
+        258750
+      ],
+      "viewHits": {
+        "v3/canyon": 1,
+        "v3/terrace": 1,
+        "v3/flight": 1
+      },
+      "maxWidthArea": 287.5537,
+      "register": {
+        "id": "2154",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 75,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1007.2274142166134,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 9,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "balcony.bars": 4,
+          "window.shutters": 9,
+          "window.wide": 44,
+          "window.barred": 18
+        }
+      }
+    },
+    {
+      "group": "2150",
+      "score": 3,
+      "rows": [
+        258742
+      ],
+      "viewHits": {
+        "v3/canyon": 1,
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 189,
+      "register": {
+        "id": "2150",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 44,
+        "facadeFaces": 3,
+        "facadeAreaM2": 566.0550117492676,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 6
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 37,
+          "window.shutters": 4,
+          "window.barred": 3
+        }
+      }
+    },
+    {
+      "group": "2083",
+      "score": 3,
+      "rows": [
+        257176
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/canyon": 2
+      },
+      "maxWidthArea": 129.84350000000015,
+      "register": {
+        "id": "2083",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 0,
+        "facadeFaces": 0,
+        "facadeAreaM2": 0,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 5,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge": 1
+        },
+        "types": {}
+      }
+    },
+    {
+      "group": "2104",
+      "score": 3,
+      "rows": [
+        257196
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/canyon": 2
+      },
+      "maxWidthArea": 110.825,
+      "register": {
+        "id": "2104",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 38,
+        "facadeFaces": 4,
+        "facadeAreaM2": 416.95000886917114,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 5,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-west": 1
+        },
+        "types": {
+          "window.shutters": 28,
+          "window.barred": 4,
+          "balcony.wall": 4,
+          "window.wide": 2
+        }
+      }
+    },
+    {
+      "group": "2081",
+      "score": 3,
+      "rows": [
+        257174
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/canyon": 2
+      },
+      "maxWidthArea": 78.74999999999997,
+      "register": {
+        "id": "2081",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 28,
+        "facadeFaces": 4,
+        "facadeAreaM2": 291.2500023841858,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 4,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-west": 1
+        },
+        "types": {
+          "window.shutters": 25,
+          "window.wide": 3
+        }
+      }
+    },
+    {
+      "group": "5054",
+      "score": 3,
+      "rows": [
+        304254,
+        304255
+      ],
+      "viewHits": {
+        "v3/canyon": 3
+      },
+      "maxWidthArea": 150,
+      "register": {
+        "id": "5054",
+        "sourcePieces": 324,
+        "housingBlocks": 38,
+        "windowViews": 428,
+        "facadeFaces": 150,
+        "facadeAreaM2": 5624.159569707108,
+        "coveredHousing": 38,
+        "bands": {
+          "storey": 63,
+          "trim": 13
+        },
+        "locations": {
+          "station-road-north": 37,
+          "four-towers": 1
+        },
+        "types": {
+          "window.barred": 87,
+          "window.wide": 200,
+          "balcony.wall": 40,
+          "window.shutters": 71,
+          "balcony.bars": 30
+        }
+      }
+    },
+    {
+      "group": "5049",
+      "score": 3,
+      "rows": [
+        298467,
+        298466
+      ],
+      "viewHits": {
+        "v3/canyon": 2,
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 118.125,
+      "register": {
+        "id": "5049",
+        "sourcePieces": 312,
+        "housingBlocks": 30,
+        "windowViews": 229,
+        "facadeFaces": 120,
+        "facadeAreaM2": 3840.216585150859,
+        "coveredHousing": 30,
+        "bands": {
+          "storey": 47,
+          "trim": 18
+        },
+        "locations": {
+          "coffin-stair": 30
+        },
+        "types": {
+          "window.wide": 107,
+          "window.barred": 64,
+          "balcony.bars": 15,
+          "balcony.wall": 20,
+          "window.shutters": 23
+        }
+      }
+    },
+    {
+      "group": "2664",
+      "score": 3,
+      "rows": [
+        260815,
+        260779,
+        260810
+      ],
+      "viewHits": {
+        "v3/canyon": 3
+      },
+      "maxWidthArea": 135.06640000000002,
+      "register": {
+        "id": "2664",
+        "sourcePieces": 109,
+        "housingBlocks": 64,
+        "windowViews": 454,
+        "facadeFaces": 104,
+        "facadeAreaM2": 4963.4667598506885,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 70,
+          "trim": 42,
+          "unknown": 24
+        },
+        "locations": {
+          "unassigned": 64
+        },
+        "types": {
+          "window.wide": 239,
+          "window.barred": 85,
+          "window.shutters": 72,
+          "balcony.wall": 20,
+          "balcony.bars": 38
+        }
+      }
+    },
+    {
+      "group": "2665",
+      "score": 3,
+      "rows": [
+        260903,
+        260924,
+        260898
+      ],
+      "viewHits": {
+        "v3/canyon": 3
+      },
+      "maxWidthArea": 82.0624,
+      "register": {
+        "id": "2665",
+        "sourcePieces": 103,
+        "housingBlocks": 57,
+        "windowViews": 372,
+        "facadeFaces": 123,
+        "facadeAreaM2": 5434.648920616148,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 57,
+          "trim": 38,
+          "unknown": 19
+        },
+        "locations": {
+          "dam-gardens": 24,
+          "unassigned": 33
+        },
+        "types": {
+          "window.shutters": 29,
+          "window.wide": 228,
+          "balcony.bars": 39,
+          "window.barred": 43,
+          "balcony.wall": 33
+        }
+      }
+    },
+    {
+      "group": "2581",
+      "score": 2.75,
+      "rows": [
+        259898
+      ],
+      "viewHits": {
+        "v3/canyon": 2,
+        "v3/cube": 3
+      },
+      "maxWidthArea": 2236,
+      "register": {
+        "id": "2581",
+        "sourcePieces": 36,
+        "housingBlocks": 12,
+        "windowViews": 64,
+        "facadeFaces": 6,
+        "facadeAreaM2": 1648.0639664611808,
+        "coveredHousing": 12,
+        "bands": {
+          "storey": 29,
+          "trim": 3,
+          "unknown": 10
+        },
+        "locations": {
+          "four-towers": 11,
+          "mill-roofs": 1
+        },
+        "types": {
+          "window.barred": 10,
+          "window.wide": 41,
+          "window.shutters": 10,
+          "balcony.bars": 1,
+          "balcony.wall": 2
+        }
+      }
+    },
+    {
+      "group": "1",
+      "score": 2.75,
+      "rows": [
+        235007,
+        235013,
+        235019,
+        235023,
+        235027,
+        235031
+      ],
+      "viewHits": {
+        "v3/cube": 11
+      },
+      "maxWidthArea": 2045.4730000000002,
+      "register": {
+        "id": "1",
+        "sourcePieces": 30,
+        "housingBlocks": 0,
+        "windowViews": 3222,
+        "facadeFaces": 82,
+        "facadeAreaM2": 48838.3304233551,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 1269,
+          "balcony.wall": 493,
+          "window.shutters": 465,
+          "window.barred": 680,
+          "balcony.bars": 315
+        }
+      }
+    },
+    {
+      "group": "2656",
+      "score": 2.5,
+      "rows": [
+        260618
+      ],
+      "viewHits": {
+        "v3/terrace": 2,
+        "v3/cube": 2
+      },
+      "maxWidthArea": 282.15900000000005,
+      "register": {
+        "id": "2656",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 82,
+        "facadeFaces": 4,
+        "facadeAreaM2": 972.34977088089,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 10
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "balcony.wall": 26,
+          "window.barred": 33,
+          "window.wide": 19,
+          "window.shutters": 4
+        }
+      }
+    },
+    {
+      "group": "471",
+      "score": 2.5,
+      "rows": [
+        238226
+      ],
+      "viewHits": {
+        "v3/terrace": 2,
+        "v3/cube": 2
+      },
+      "maxWidthArea": 226.32,
+      "register": {
+        "id": "471",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 74,
+        "facadeFaces": 4,
+        "facadeAreaM2": 895.4400045013426,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 8,
+          "trim": 1
+        },
+        "locations": {
+          "lantern-terrace": 1
+        },
+        "types": {
+          "window.wide": 24,
+          "window.shutters": 6,
+          "balcony.wall": 40,
+          "window.barred": 4
+        }
+      }
+    },
+    {
+      "group": "459",
+      "score": 2.5,
+      "rows": [
+        238208
+      ],
+      "viewHits": {
+        "v3/terrace": 2,
+        "v3/cube": 2
+      },
+      "maxWidthArea": 207.36,
+      "register": {
+        "id": "459",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 67,
+        "facadeFaces": 4,
+        "facadeAreaM2": 803.5200306701663,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 7,
+          "trim": 1
+        },
+        "locations": {
+          "dragon-gate": 1
+        },
+        "types": {
+          "window.shutters": 7,
+          "window.barred": 7,
+          "balcony.wall": 7,
+          "window.wide": 46
+        }
+      }
+    },
+    {
+      "group": "455",
+      "score": 2.25,
+      "rows": [
+        238204
+      ],
+      "viewHits": {
+        "v3/terrace": 2,
+        "v3/cube": 1,
+        "v3/flight": 0
+      },
+      "maxWidthArea": 178.56,
+      "register": {
+        "id": "455",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 59,
+        "facadeFaces": 4,
+        "facadeAreaM2": 691.920028381348,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 6,
+          "trim": 1
+        },
+        "locations": {
+          "dragon-gate": 1
+        },
+        "types": {
+          "window.wide": 26,
+          "window.shutters": 18,
+          "balcony.bars": 15
+        }
+      }
+    },
+    {
+      "group": "128",
+      "score": 2,
+      "rows": [
+        235377
+      ],
+      "viewHits": {
+        "v3/canyon": 2
+      },
+      "maxWidthArea": 1071.614523,
+      "register": {
+        "id": "128",
+        "sourcePieces": 3,
+        "housingBlocks": 0,
+        "windowViews": 485,
+        "facadeFaces": 8,
+        "facadeAreaM2": 5025.159587058457,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.barred": 145,
+          "window.wide": 137,
+          "window.shutters": 137,
+          "balcony.bars": 32,
+          "balcony.wall": 34
+        }
+      }
+    },
+    {
+      "group": "2658",
+      "score": 2,
+      "rows": [
+        260622
+      ],
+      "viewHits": {
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 410.55,
+      "register": {
+        "id": "2658",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 143,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1378.0200430679324,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 12
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 19,
+          "window.barred": 114,
+          "window.shutters": 2,
+          "balcony.bars": 4,
+          "balcony.wall": 4
+        }
+      }
+    },
+    {
+      "group": "457",
+      "score": 2,
+      "rows": [
+        238206
+      ],
+      "viewHits": {
+        "v3/terrace": 2,
+        "v3/flight": 0
+      },
+      "maxWidthArea": 149.76,
+      "register": {
+        "id": "457",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 47,
+        "facadeFaces": 4,
+        "facadeAreaM2": 580.3200260925296,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 5,
+          "trim": 1
+        },
+        "locations": {
+          "dragon-gate": 1
+        },
+        "types": {
+          "window.wide": 28,
+          "window.barred": 4,
+          "balcony.wall": 15
+        }
+      }
+    },
+    {
+      "group": "2688",
+      "score": 2,
+      "rows": [
+        261215
+      ],
+      "viewHits": {
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 130.454,
+      "register": {
+        "id": "2688",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 27,
+        "facadeFaces": 4,
+        "facadeAreaM2": 439.96400260925293,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.shutters": 17,
+          "window.wide": 8,
+          "balcony.wall": 2
+        }
+      }
+    },
+    {
+      "group": "466",
+      "score": 2,
+      "rows": [
+        238224
+      ],
+      "viewHits": {
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 115.91999999999999,
+      "register": {
+        "id": "466",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 35,
+        "facadeFaces": 4,
+        "facadeAreaM2": 458.64000907897935,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 4,
+          "trim": 1
+        },
+        "locations": {
+          "lantern-terrace": 1
+        },
+        "types": {
+          "balcony.wall": 7,
+          "window.wide": 28
+        }
+      }
+    },
+    {
+      "group": "2115",
+      "score": 2,
+      "rows": [
+        257206
+      ],
+      "viewHits": {
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 92.625,
+      "register": {
+        "id": "2115",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 29,
+        "facadeFaces": 4,
+        "facadeAreaM2": 304.9500036239624,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-east": 1
+        },
+        "types": {
+          "window.wide": 16,
+          "window.shutters": 8,
+          "balcony.wall": 5
+        }
+      }
+    },
+    {
+      "group": "2114",
+      "score": 2,
+      "rows": [
+        257205
+      ],
+      "viewHits": {
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 79.325,
+      "register": {
+        "id": "2114",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 22,
+        "facadeFaces": 4,
+        "facadeAreaM2": 278.3500108718872,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-east": 1
+        },
+        "types": {
+          "window.wide": 3,
+          "window.barred": 16,
+          "window.shutters": 3
+        }
+      }
+    },
+    {
+      "group": "2089",
+      "score": 2,
+      "rows": [
+        257181
+      ],
+      "viewHits": {
+        "v3/canyon": 2
+      },
+      "maxWidthArea": 79.32499999999995,
+      "register": {
+        "id": "2089",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 24,
+        "facadeFaces": 4,
+        "facadeAreaM2": 278.3500108718872,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-east": 1
+        },
+        "types": {
+          "window.barred": 18,
+          "window.wide": 6
+        }
+      }
+    },
+    {
+      "group": "2086",
+      "score": 2,
+      "rows": [
+        257179
+      ],
+      "viewHits": {
+        "v3/canyon": 2
+      },
+      "maxWidthArea": 78.74999999999997,
+      "register": {
+        "id": "2086",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 31,
+        "facadeFaces": 4,
+        "facadeAreaM2": 311.2500071525574,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 4,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge": 1
+        },
+        "types": {
+          "window.wide": 14,
+          "balcony.bars": 17
+        }
+      }
+    },
+    {
+      "group": "2087",
+      "score": 2,
+      "rows": [
+        257180
+      ],
+      "viewHits": {
+        "v3/canyon": 2
+      },
+      "maxWidthArea": 78.74999999999997,
+      "register": {
+        "id": "2087",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 23,
+        "facadeFaces": 4,
+        "facadeAreaM2": 311.2500071525574,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 4,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge": 1
+        },
+        "types": {
+          "window.barred": 22,
+          "window.wide": 1
+        }
+      }
+    },
+    {
+      "group": "2077",
+      "score": 2,
+      "rows": [
+        257171
+      ],
+      "viewHits": {
+        "v3/title": 1,
+        "v3/canyon": 1
+      },
+      "maxWidthArea": 67.92499999999978,
+      "register": {
+        "id": "2077",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 14,
+        "facadeFaces": 4,
+        "facadeAreaM2": 255.5500054359436,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-west": 1
+        },
+        "types": {
+          "window.wide": 12,
+          "window.barred": 2
+        }
+      }
+    },
+    {
+      "group": "5045",
+      "score": 2,
+      "rows": [
+        296730,
+        296710
+      ],
+      "viewHits": {
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 153.045,
+      "register": {
+        "id": "5045",
+        "sourcePieces": 341,
+        "housingBlocks": 55,
+        "windowViews": 430,
+        "facadeFaces": 210,
+        "facadeAreaM2": 6406.160100539583,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 79,
+          "trim": 20
+        },
+        "locations": {
+          "unassigned": 43,
+          "last-stair": 12
+        },
+        "types": {
+          "window.wide": 214,
+          "window.barred": 57,
+          "balcony.wall": 71,
+          "window.shutters": 59,
+          "balcony.bars": 29
+        }
+      }
+    },
+    {
+      "group": "5051",
+      "score": 2,
+      "rows": [
+        299884,
+        299885
+      ],
+      "viewHits": {
+        "v3/terrace": 2
+      },
+      "maxWidthArea": 135.9375,
+      "register": {
+        "id": "5051",
+        "sourcePieces": 325,
+        "housingBlocks": 39,
+        "windowViews": 555,
+        "facadeFaces": 169,
+        "facadeAreaM2": 7381.927490943238,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 62,
+          "trim": 14
+        },
+        "locations": {
+          "unassigned": 38,
+          "sky-cable": 1
+        },
+        "types": {
+          "window.wide": 240,
+          "balcony.bars": 63,
+          "balcony.wall": 30,
+          "window.barred": 145,
+          "window.shutters": 77
+        }
+      }
+    },
+    {
+      "group": "2152",
+      "score": 1,
+      "rows": [
+        258746
+      ],
+      "viewHits": {
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 279.7659,
+      "register": {
+        "id": "2152",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 66,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1030.9517357437144,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 8,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 56,
+          "window.shutters": 8,
+          "balcony.wall": 2
+        }
+      }
+    },
+    {
+      "group": "2161",
+      "score": 1,
+      "rows": [
+        258764
+      ],
+      "viewHits": {
+        "v3/title": 1
+      },
+      "maxWidthArea": 267.6097,
+      "register": {
+        "id": "2161",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 43,
+        "facadeFaces": 4,
+        "facadeAreaM2": 967.3394511581428,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 9,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 33,
+          "balcony.bars": 9,
+          "window.barred": 1
+        }
+      }
+    },
+    {
+      "group": "2162",
+      "score": 1,
+      "rows": [
+        258766
+      ],
+      "viewHits": {
+        "v3/title": 1
+      },
+      "maxWidthArea": 244.7496,
+      "register": {
+        "id": "2162",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 41,
+        "facadeFaces": 4,
+        "facadeAreaM2": 941.4791578338627,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 8,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-west": 1
+        },
+        "types": {
+          "window.wide": 26,
+          "window.barred": 12,
+          "balcony.wall": 2,
+          "window.shutters": 1
+        }
+      }
+    },
+    {
+      "group": "56",
+      "score": 1,
+      "rows": [
+        235201
+      ],
+      "viewHits": {
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 235.008,
+      "register": {
+        "id": "56",
+        "sourcePieces": 3,
+        "housingBlocks": 0,
+        "windowViews": 123,
+        "facadeFaces": 8,
+        "facadeAreaM2": 1209.3119999008177,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 35,
+          "window.shutters": 40,
+          "window.barred": 11,
+          "balcony.wall": 15,
+          "balcony.bars": 22
+        }
+      }
+    },
+    {
+      "group": "2159",
+      "score": 1,
+      "rows": [
+        258760
+      ],
+      "viewHits": {
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 232.0407,
+      "register": {
+        "id": "2159",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 87,
+        "facadeFaces": 4,
+        "facadeAreaM2": 843.1613724151612,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 8,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 14,
+          "balcony.bars": 7,
+          "window.shutters": 55,
+          "window.barred": 11
+        }
+      }
+    },
+    {
+      "group": "2156",
+      "score": 1,
+      "rows": [
+        258754
+      ],
+      "viewHits": {
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 224,
+      "register": {
+        "id": "2156",
+        "sourcePieces": 3,
+        "housingBlocks": 1,
+        "windowViews": 81,
+        "facadeFaces": 4,
+        "facadeAreaM2": 814.2050170898438,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 6
+        },
+        "locations": {
+          "gold-street": 1
+        },
+        "types": {
+          "window.wide": 36,
+          "window.barred": 11,
+          "window.shutters": 20,
+          "balcony.bars": 3,
+          "balcony.wall": 11
+        }
+      }
+    },
+    {
+      "group": "5058",
+      "score": 1,
+      "rows": [
+        306911
+      ],
+      "viewHits": {
+        "v3/canyon": 1
+      },
+      "maxWidthArea": 133.87275,
+      "register": {
+        "id": "5058",
+        "sourcePieces": 258,
+        "housingBlocks": 42,
+        "windowViews": 271,
+        "facadeFaces": 151,
+        "facadeAreaM2": 4116.877401685153,
+        "coveredHousing": 42,
+        "bands": {
+          "storey": 61,
+          "trim": 23
+        },
+        "locations": {
+          "stair-to-red-door": 41,
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 107,
+          "window.barred": 60,
+          "balcony.bars": 16,
+          "window.shutters": 49,
+          "balcony.wall": 39
+        }
+      }
+    },
+    {
+      "group": "461",
+      "score": 1,
+      "rows": [
+        238210
+      ],
+      "viewHits": {
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 120.96,
+      "register": {
+        "id": "461",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 29,
+        "facadeFaces": 3,
+        "facadeAreaM2": 355.3200203704837,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 4,
+          "trim": 1
+        },
+        "locations": {
+          "dragon-gate": 1
+        },
+        "types": {
+          "balcony.bars": 14,
+          "window.barred": 12,
+          "window.wide": 3
+        }
+      }
+    },
+    {
+      "group": "2689",
+      "score": 1,
+      "rows": [
+        261217
+      ],
+      "viewHits": {
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 111.0125,
+      "register": {
+        "id": "2689",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 37,
+        "facadeFaces": 4,
+        "facadeAreaM2": 440.79999923706055,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 4,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.barred": 19,
+          "window.wide": 7,
+          "balcony.wall": 11
+        }
+      }
+    },
+    {
+      "group": "502",
+      "score": 1,
+      "rows": [
+        238256
+      ],
+      "viewHits": {
+        "v3/title": 1
+      },
+      "maxWidthArea": 98.56,
+      "register": {
+        "id": "502",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 29,
+        "facadeFaces": 4,
+        "facadeAreaM2": 378.1800079345703,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "north-road": 1
+        },
+        "types": {
+          "balcony.bars": 19,
+          "window.wide": 10
+        }
+      }
+    },
+    {
+      "group": "2109",
+      "score": 1,
+      "rows": [
+        257200
+      ],
+      "viewHits": {
+        "v3/canyon": 1
+      },
+      "maxWidthArea": 97.64999999999999,
+      "register": {
+        "id": "2109",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 40,
+        "facadeFaces": 4,
+        "facadeAreaM2": 361.1500029563904,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 5,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge": 1
+        },
+        "types": {
+          "window.wide": 29,
+          "window.shutters": 8,
+          "balcony.wall": 3
+        }
+      }
+    },
+    {
+      "group": "475",
+      "score": 1,
+      "rows": [
+        238230
+      ],
+      "viewHits": {
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 88.32,
+      "register": {
+        "id": "475",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 28,
+        "facadeFaces": 4,
+        "facadeAreaM2": 349.4400102233885,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "lantern-terrace": 1
+        },
+        "types": {
+          "window.wide": 23,
+          "balcony.wall": 5
+        }
+      }
+    },
+    {
+      "group": "1427",
+      "score": 1,
+      "rows": [
+        248815
+      ],
+      "viewHits": {
+        "v3/flight": 1
+      },
+      "maxWidthArea": 86.61999999999999,
+      "register": {
+        "id": "1427",
+        "sourcePieces": 325,
+        "housingBlocks": 66,
+        "windowViews": 626,
+        "facadeFaces": 426,
+        "facadeAreaM2": 13872.962064235955,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 108,
+          "trim": 54
+        },
+        "locations": {
+          "temple-yard": 6,
+          "unassigned": 60
+        },
+        "types": {
+          "window.shutters": 89,
+          "window.wide": 368,
+          "window.barred": 114,
+          "balcony.wall": 28,
+          "balcony.bars": 27
+        }
+      }
+    },
+    {
+      "group": "472",
+      "score": 1,
+      "rows": [
+        238227
+      ],
+      "viewHits": {
+        "v3/terrace": 1
+      },
+      "maxWidthArea": 86.39999999999999,
+      "register": {
+        "id": "472",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 19,
+        "facadeFaces": 4,
+        "facadeAreaM2": 345.60001373291016,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "lantern-terrace": 1
+        },
+        "types": {
+          "window.wide": 10,
+          "window.barred": 3,
+          "balcony.bars": 6
+        }
+      }
+    },
+    {
+      "group": "2095",
+      "score": 1,
+      "rows": [
+        257187
+      ],
+      "viewHits": {
+        "v3/canyon": 1
+      },
+      "maxWidthArea": 79.32499999999995,
+      "register": {
+        "id": "2095",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 22,
+        "facadeFaces": 4,
+        "facadeAreaM2": 278.3500108718872,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-end": 1
+        },
+        "types": {
+          "window.barred": 12,
+          "window.wide": 10
+        }
+      }
+    },
+    {
+      "group": "1951",
+      "score": 1,
+      "rows": [
+        255176
+      ],
+      "viewHits": {
+        "v3/flight": 1
+      },
+      "maxWidthArea": 78.084,
+      "register": {
+        "id": "1951",
+        "sourcePieces": 300,
+        "housingBlocks": 72,
+        "windowViews": 722,
+        "facadeFaces": 479,
+        "facadeAreaM2": 16795.35158486053,
+        "coveredHousing": 0,
+        "bands": {
+          "trim": 42,
+          "storey": 120
+        },
+        "locations": {
+          "unassigned": 72
+        },
+        "types": {
+          "window.wide": 450,
+          "balcony.bars": 60,
+          "window.shutters": 105,
+          "window.barred": 71,
+          "balcony.wall": 36
+        }
+      }
+    },
+    {
+      "group": "2636",
+      "score": 1,
+      "rows": [
+        260491
+      ],
+      "viewHits": {
+        "v3/flight": 1
+      },
+      "maxWidthArea": 63.802,
+      "register": {
+        "id": "2636",
+        "sourcePieces": 45,
+        "housingBlocks": 25,
+        "windowViews": 142,
+        "facadeFaces": 36,
+        "facadeAreaM2": 1527.7461804616928,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 25,
+          "trim": 20,
+          "unknown": 10
+        },
+        "locations": {
+          "dam-meadow": 15,
+          "unassigned": 10
+        },
+        "types": {
+          "window.wide": 82,
+          "balcony.wall": 16,
+          "window.barred": 19,
+          "window.shutters": 13,
+          "balcony.bars": 12
+        }
+      }
+    },
+    {
+      "group": "1425",
+      "score": 1,
+      "rows": [
+        247893
+      ],
+      "viewHits": {
+        "v3/flight": 1
+      },
+      "maxWidthArea": 62.559999999999995,
+      "register": {
+        "id": "1425",
+        "sourcePieces": 308,
+        "housingBlocks": 78,
+        "windowViews": 761,
+        "facadeFaces": 456,
+        "facadeAreaM2": 15071.692858090104,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 114,
+          "trim": 78
+        },
+        "locations": {
+          "slag-road": 24,
+          "unassigned": 54
+        },
+        "types": {
+          "window.shutters": 88,
+          "window.wide": 474,
+          "window.barred": 116,
+          "balcony.wall": 40,
+          "balcony.bars": 43
+        }
+      }
+    },
+    {
+      "group": "294",
+      "score": 1,
+      "rows": [
+        237745,
+        237744
+      ],
+      "viewHits": {
+        "v3/cube": 4
+      },
+      "maxWidthArea": 1057.9257,
+      "register": {
+        "id": "294",
+        "sourcePieces": 4,
+        "housingBlocks": 0,
+        "windowViews": 801,
+        "facadeFaces": 12,
+        "facadeAreaM2": 7980.843251801492,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.shutters": 84,
+          "window.barred": 173,
+          "balcony.bars": 166,
+          "window.wide": 264,
+          "balcony.wall": 114
+        }
+      }
+    },
+    {
+      "group": "212",
+      "score": 0.75,
+      "rows": [
+        235696,
+        236779,
+        236621
+      ],
+      "viewHits": {
+        "v3/cube": 3
+      },
+      "maxWidthArea": 302.9900999999999,
+      "register": {
+        "id": "212",
+        "sourcePieces": 2205,
+        "housingBlocks": 0,
+        "windowViews": 4169,
+        "facadeFaces": 252,
+        "facadeAreaM2": 43392.75605977938,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 2004,
+          "window.shutters": 658,
+          "window.barred": 762,
+          "balcony.wall": 461,
+          "balcony.bars": 284
+        }
+      }
+    },
+    {
+      "group": "1739",
+      "score": 0.75,
+      "rows": [
+        253842,
+        253819,
+        253832
+      ],
+      "viewHits": {
+        "v3/cube": 3
+      },
+      "maxWidthArea": 265.95999999999987,
+      "register": {
+        "id": "1739",
+        "sourcePieces": 27,
+        "housingBlocks": 0,
+        "windowViews": 734,
+        "facadeFaces": 60,
+        "facadeAreaM2": 8760.7995798111,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "balcony.wall": 109,
+          "window.wide": 385,
+          "balcony.bars": 67,
+          "window.barred": 114,
+          "window.shutters": 59
+        }
+      }
+    },
+    {
+      "group": "894",
+      "score": 0.75,
+      "rows": [
+        240886,
+        241122,
+        240623
+      ],
+      "viewHits": {
+        "v3/cube": 3
+      },
+      "maxWidthArea": 80.9975,
+      "register": {
+        "id": "894",
+        "sourcePieces": 528,
+        "housingBlocks": 126,
+        "windowViews": 955,
+        "facadeFaces": 754,
+        "facadeAreaM2": 25894.770667737925,
+        "coveredHousing": 62,
+        "bands": {
+          "storey": 210,
+          "trim": 140
+        },
+        "locations": {
+          "unassigned": 47,
+          "sparrow-town": 42,
+          "bird-market": 14,
+          "lampless-lane": 20,
+          "drowned-market": 3
+        },
+        "types": {
+          "window.wide": 564,
+          "window.shutters": 146,
+          "balcony.bars": 35,
+          "window.barred": 142,
+          "balcony.wall": 68
+        }
+      }
+    },
+    {
+      "group": "622",
+      "score": 0.5,
+      "rows": [
+        238711
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 979.37,
+      "register": {
+        "id": "622",
+        "sourcePieces": 1,
+        "housingBlocks": 0,
+        "windowViews": 252,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2363.3399024009705,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.shutters": 58,
+          "window.barred": 64,
+          "window.wide": 36,
+          "balcony.wall": 56,
+          "balcony.bars": 38
+        }
+      }
+    },
+    {
+      "group": "2674",
+      "score": 0.5,
+      "rows": [
+        261187
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 822.8800000000001,
+      "register": {
+        "id": "2674",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 270,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2924.5599409484857,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 18,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "balcony.wall": 41,
+          "window.barred": 56,
+          "balcony.bars": 75,
+          "window.wide": 90,
+          "window.shutters": 8
+        }
+      }
+    },
+    {
+      "group": "2554",
+      "score": 0.5,
+      "rows": [
+        258772
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 742.9200000000001,
+      "register": {
+        "id": "2554",
+        "sourcePieces": 255,
+        "housingBlocks": 9,
+        "windowViews": 454,
+        "facadeFaces": 20,
+        "facadeAreaM2": 5603.200110816956,
+        "coveredHousing": 0,
+        "bands": {
+          "unknown": 9
+        },
+        "locations": {
+          "last-roof": 9
+        },
+        "types": {
+          "balcony.bars": 66,
+          "window.wide": 102,
+          "window.barred": 134,
+          "window.shutters": 126,
+          "balcony.wall": 26
+        }
+      }
+    },
+    {
+      "group": "156",
+      "score": 0.5,
+      "rows": [
+        235498
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 482.313,
+      "register": {
+        "id": "156",
+        "sourcePieces": 3,
+        "housingBlocks": 0,
+        "windowViews": 233,
+        "facadeFaces": 8,
+        "facadeAreaM2": 2447.1720270996084,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 65,
+          "window.shutters": 46,
+          "window.barred": 100,
+          "balcony.wall": 20,
+          "balcony.bars": 2
+        }
+      }
+    },
+    {
+      "group": "1907",
+      "score": 0.5,
+      "rows": [
+        254276
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 476.841,
+      "register": {
+        "id": "1907",
+        "sourcePieces": 8,
+        "housingBlocks": 1,
+        "windowViews": 170,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1907.3639450073242,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 17,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 86,
+          "window.barred": 44,
+          "window.shutters": 16,
+          "balcony.bars": 19,
+          "balcony.wall": 5
+        }
+      }
+    },
+    {
+      "group": "1896",
+      "score": 0.5,
+      "rows": [
+        254254
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 303.835,
+      "register": {
+        "id": "1896",
+        "sourcePieces": 8,
+        "housingBlocks": 1,
+        "windowViews": 120,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1215.3399658203125,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 11,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 70,
+          "window.barred": 21,
+          "balcony.bars": 22,
+          "balcony.wall": 5,
+          "window.shutters": 2
+        }
+      }
+    },
+    {
+      "group": "2617",
+      "score": 0.5,
+      "rows": [
+        260126
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 299.04,
+      "register": {
+        "id": "2617",
+        "sourcePieces": 46,
+        "housingBlocks": 3,
+        "windowViews": 354,
+        "facadeFaces": 16,
+        "facadeAreaM2": 3379.1997558593794,
+        "coveredHousing": 0,
+        "bands": {
+          "trim": 2,
+          "storey": 8
+        },
+        "locations": {
+          "rain-garden": 1,
+          "unassigned": 1,
+          "cloud-gardens": 1
+        },
+        "types": {
+          "window.wide": 194,
+          "window.barred": 37,
+          "balcony.bars": 23,
+          "window.shutters": 66,
+          "balcony.wall": 34
+        }
+      }
+    },
+    {
+      "group": "2586",
+      "score": 0.5,
+      "rows": [
+        259944,
+        259945
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 576.8000000000001,
+      "register": {
+        "id": "2586",
+        "sourcePieces": 28,
+        "housingBlocks": 5,
+        "windowViews": 8,
+        "facadeFaces": 4,
+        "facadeAreaM2": 674.543992706298,
+        "coveredHousing": 3,
+        "bands": {
+          "storey": 3,
+          "trim": 1,
+          "unknown": 4
+        },
+        "locations": {
+          "four-towers": 4,
+          "mill-roofs": 1
+        },
+        "types": {
+          "window.wide": 8
+        }
+      }
+    },
+    {
+      "group": "1273",
+      "score": 0.5,
+      "rows": [
+        246494,
+        246015
+      ],
+      "viewHits": {
+        "v3/cube": 2
+      },
+      "maxWidthArea": 69.55199999999999,
+      "register": {
+        "id": "1273",
+        "sourcePieces": 491,
+        "housingBlocks": 136,
+        "windowViews": 1144,
+        "facadeFaces": 836,
+        "facadeAreaM2": 27098.564146605793,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 272,
+          "trim": 82
+        },
+        "locations": {
+          "unassigned": 135,
+          "foundry-rolls": 1
+        },
+        "types": {
+          "balcony.bars": 60,
+          "window.wide": 674,
+          "window.shutters": 147,
+          "balcony.wall": 101,
+          "window.barred": 162
+        }
+      }
+    },
+    {
+      "group": "625",
+      "score": 0.25,
+      "rows": [
+        238714
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 1024.1734999999996,
+      "register": {
+        "id": "625",
+        "sourcePieces": 1,
+        "housingBlocks": 0,
+        "windowViews": 242,
+        "facadeFaces": 4,
+        "facadeAreaM2": 2452.9469332695007,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "balcony.wall": 52,
+          "window.wide": 122,
+          "balcony.bars": 4,
+          "window.shutters": 62,
+          "window.barred": 2
+        }
+      }
+    },
+    {
+      "group": "120",
+      "score": 0.25,
+      "rows": [
+        235365
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 666.3060000000003,
+      "register": {
+        "id": "120",
+        "sourcePieces": 2,
+        "housingBlocks": 0,
+        "windowViews": 157,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1601.6419446067812,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.shutters": 74,
+          "window.wide": 69,
+          "balcony.wall": 12,
+          "balcony.bars": 2
+        }
+      }
+    },
+    {
+      "group": "2679",
+      "score": 0.25,
+      "rows": [
+        261197
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 505.6,
+      "register": {
+        "id": "2679",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 151,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1919.7000150680542,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 13,
+          "trim": 1
+        },
+        "locations": {
+          "goodnight-bridge-end": 1
+        },
+        "types": {
+          "window.wide": 79,
+          "window.shutters": 9,
+          "window.barred": 60,
+          "balcony.bars": 3
+        }
+      }
+    },
+    {
+      "group": "1905",
+      "score": 0.25,
+      "rows": [
+        254272
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 407.007,
+      "register": {
+        "id": "1905",
+        "sourcePieces": 10,
+        "housingBlocks": 1,
+        "windowViews": 141,
+        "facadeFaces": 4,
+        "facadeAreaM2": 1628.0280075073242,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 13,
+          "trim": 1
+        },
+        "locations": {
+          "unassigned": 1
+        },
+        "types": {
+          "window.wide": 132,
+          "window.barred": 5,
+          "balcony.wall": 2,
+          "window.shutters": 2
+        }
+      }
+    },
+    {
+      "group": "100",
+      "score": 0.25,
+      "rows": [
+        235251
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 278.748,
+      "register": {
+        "id": "100",
+        "sourcePieces": 3,
+        "housingBlocks": 0,
+        "windowViews": 110,
+        "facadeFaces": 8,
+        "facadeAreaM2": 1300.1119266204842,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.shutters": 14,
+          "window.wide": 45,
+          "window.barred": 8,
+          "balcony.wall": 33,
+          "balcony.bars": 10
+        }
+      }
+    },
+    {
+      "group": "2698",
+      "score": 0.25,
+      "rows": [
+        261233
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 259.1365,
+      "register": {
+        "id": "2698",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 103,
+        "facadeFaces": 4,
+        "facadeAreaM2": 972.355993270874,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 8,
+          "trim": 1
+        },
+        "locations": {
+          "kite-fall": 1
+        },
+        "types": {
+          "balcony.bars": 48,
+          "window.wide": 38,
+          "window.barred": 9,
+          "window.shutters": 6,
+          "balcony.wall": 2
+        }
+      }
+    },
+    {
+      "group": "503",
+      "score": 0.25,
+      "rows": [
+        238291
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 255.3,
+      "register": {
+        "id": "503",
+        "sourcePieces": 29,
+        "housingBlocks": 4,
+        "windowViews": 144,
+        "facadeFaces": 19,
+        "facadeAreaM2": 1567.110008277893,
+        "coveredHousing": 4,
+        "bands": {
+          "unknown": 1,
+          "storey": 10,
+          "trim": 2
+        },
+        "locations": {
+          "station-road": 4
+        },
+        "types": {
+          "window.wide": 121,
+          "window.shutters": 6,
+          "window.barred": 4,
+          "balcony.bars": 9,
+          "balcony.wall": 4
+        }
+      }
+    },
+    {
+      "group": "458",
+      "score": 0.25,
+      "rows": [
+        238207
+      ],
+      "viewHits": {
+        "v3/cube": 1,
+        "v3/flight": 0
+      },
+      "maxWidthArea": 207.36,
+      "register": {
+        "id": "458",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 65,
+        "facadeFaces": 4,
+        "facadeAreaM2": 803.5200306701663,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 7,
+          "trim": 1
+        },
+        "locations": {
+          "dragon-gate": 1
+        },
+        "types": {
+          "window.barred": 2,
+          "window.wide": 57,
+          "window.shutters": 4,
+          "balcony.bars": 2
+        }
+      }
+    },
+    {
+      "group": "2068",
+      "score": 0.25,
+      "rows": [
+        257156
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 185.871,
+      "register": {
+        "id": "2068",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 64,
+        "facadeFaces": 4,
+        "facadeAreaM2": 654.7379894256592,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 7
+        },
+        "locations": {
+          "yard-stair": 1
+        },
+        "types": {
+          "window.wide": 16,
+          "balcony.bars": 31,
+          "balcony.wall": 14,
+          "window.shutters": 3
+        }
+      }
+    },
+    {
+      "group": "495",
+      "score": 0.25,
+      "rows": [
+        238249
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 167.4,
+      "register": {
+        "id": "495",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 66,
+        "facadeFaces": 4,
+        "facadeAreaM2": 669.6000137329102,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 6,
+          "trim": 1
+        },
+        "locations": {
+          "lantern-terrace": 1
+        },
+        "types": {
+          "window.wide": 25,
+          "balcony.wall": 41
+        }
+      }
+    },
+    {
+      "group": "500",
+      "score": 0.25,
+      "rows": [
+        238253
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 143.51999999999998,
+      "register": {
+        "id": "500",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 39,
+        "facadeFaces": 4,
+        "facadeAreaM2": 567.8400079345702,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 5,
+          "trim": 1
+        },
+        "locations": {
+          "radio-lane": 1
+        },
+        "types": {
+          "window.wide": 16,
+          "window.shutters": 10,
+          "window.barred": 3,
+          "balcony.bars": 10
+        }
+      }
+    },
+    {
+      "group": "487",
+      "score": 0.25,
+      "rows": [
+        238241
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 140.4,
+      "register": {
+        "id": "487",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 45,
+        "facadeFaces": 4,
+        "facadeAreaM2": 561.6000137329102,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 5,
+          "trim": 1
+        },
+        "locations": {
+          "lantern-terrace": 1
+        },
+        "types": {
+          "window.barred": 31,
+          "window.wide": 13,
+          "balcony.wall": 1
+        }
+      }
+    },
+    {
+      "group": "283",
+      "score": 0.25,
+      "rows": [
+        237288
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 138.00600000000003,
+      "register": {
+        "id": "283",
+        "sourcePieces": 384,
+        "housingBlocks": 0,
+        "windowViews": 537,
+        "facadeFaces": 39,
+        "facadeAreaM2": 5292.287979125977,
+        "coveredHousing": 0,
+        "bands": {},
+        "locations": {},
+        "types": {
+          "window.wide": 250,
+          "balcony.bars": 50,
+          "window.barred": 84,
+          "balcony.wall": 109,
+          "window.shutters": 44
+        }
+      }
+    },
+    {
+      "group": "5055",
+      "score": 0.25,
+      "rows": [
+        305643
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 131.67000000000002,
+      "register": {
+        "id": "5055",
+        "sourcePieces": 306,
+        "housingBlocks": 24,
+        "windowViews": 311,
+        "facadeFaces": 116,
+        "facadeAreaM2": 4665.266751075277,
+        "coveredHousing": 24,
+        "bands": {
+          "storey": 44,
+          "trim": 9
+        },
+        "locations": {
+          "kite-stair": 24
+        },
+        "types": {
+          "window.barred": 42,
+          "balcony.bars": 25,
+          "window.wide": 184,
+          "window.shutters": 31,
+          "balcony.wall": 29
+        }
+      }
+    },
+    {
+      "group": "2606",
+      "score": 0.25,
+      "rows": [
+        260055
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 129,
+      "register": {
+        "id": "2606",
+        "sourcePieces": 2,
+        "housingBlocks": 1,
+        "windowViews": 51,
+        "facadeFaces": 4,
+        "facadeAreaM2": 498.0000114440918,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 5
+        },
+        "locations": {
+          "kite-roofs": 1
+        },
+        "types": {
+          "window.wide": 20,
+          "balcony.bars": 27,
+          "window.barred": 4
+        }
+      }
+    },
+    {
+      "group": "2669",
+      "score": 0.25,
+      "rows": [
+        261123
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 105.252,
+      "register": {
+        "id": "2669",
+        "sourcePieces": 33,
+        "housingBlocks": 18,
+        "windowViews": 204,
+        "facadeFaces": 48,
+        "facadeAreaM2": 2445.72356970253,
+        "coveredHousing": 0,
+        "bands": {
+          "storey": 21,
+          "unknown": 6,
+          "trim": 12
+        },
+        "locations": {
+          "unassigned": 18
+        },
+        "types": {
+          "balcony.wall": 5,
+          "window.wide": 136,
+          "window.barred": 22,
+          "window.shutters": 30,
+          "balcony.bars": 11
+        }
+      }
+    },
+    {
+      "group": "1693",
+      "score": 0.25,
+      "rows": [
+        252732
+      ],
+      "viewHits": {
+        "v3/cube": 1
+      },
+      "maxWidthArea": 61.92,
+      "register": {
+        "id": "1693",
+        "sourcePieces": 1,
+        "housingBlocks": 1,
+        "windowViews": 23,
+        "facadeFaces": 4,
+        "facadeAreaM2": 230.48000366210908,
+        "coveredHousing": 1,
+        "bands": {
+          "storey": 3
+        },
+        "locations": {
+          "foundry": 1
+        },
+        "types": {
+          "window.wide": 15,
+          "window.shutters": 4,
+          "window.barred": 4
+        }
+      }
+    }
+  ]
+}

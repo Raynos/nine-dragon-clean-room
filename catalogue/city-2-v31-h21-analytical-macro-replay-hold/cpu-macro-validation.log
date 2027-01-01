@@ -1,0 +1,30 @@
+[
+  {
+    "name": "golden/whole-city exact authored source eye, viewport crop; all conservative native supported FAR crop context, no gameplay",
+    "counts": {
+      "candidatePixelsSynthetic": 368330,
+      "h19PixelsSynthetic": 368330,
+      "h20VsH19Synthetic": 368330,
+      "analyticVsH20Synthetic": 137081,
+      "analyticPixelsSynthetic": 368330,
+      "analyticProtectedViolation": 0,
+      "analyticNegativeViolation": 0,
+      "protectedSynthetic": 1053378,
+      "guardedSynthetic": 1199830,
+      "protectedViolation": 0,
+      "phaseChanges": 0,
+      "nearChanged": 0,
+      "stockZeroAmountChanged": 0,
+      "offOwnerChanged": 0,
+      "negativeControls": 4704480,
+      "minMultiplier": 0.5488000000000001,
+      "maxMultiplier": 1.4512,
+      "faces": 360,
+      "opaqueFaces": 0,
+      "housingFaces": 360,
+      "sourceTrianglesTagged": 720,
+      "sourceVertexBytes": 207600
+    },
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081"
+  }
+]

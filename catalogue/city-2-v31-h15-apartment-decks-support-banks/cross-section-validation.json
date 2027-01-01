@@ -1,0 +1,583 @@
+{
+  "models": 14,
+  "totalCrossSections": 82,
+  "scope": "Independent actual binary GLB simple one-loop cross-section topology, every side band of flat-bottom models and above entire inward lower grid on soffit models. Not a full arbitrary mesh self-intersection or collision certificate.",
+  "passes": [
+    {
+      "model": "01-long-blade-pier-double-field.glb",
+      "testedSections": 12,
+      "sections": [
+        {
+          "sliceHeightM": -8.44375,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.918749999999999,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.4375,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.0,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -6.5625,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -6.125,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.08749999999999991,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 6.34375,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 7.0875,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 7.875,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 8.3125,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 8.61875,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "02-short-blade-pier-recessed-web.glb",
+      "testedSections": 8,
+      "sections": [
+        {
+          "sliceHeightM": -8.3125,
+          "perimeterVertices": 64,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.65625,
+          "perimeterVertices": 64,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.13125,
+          "perimeterVertices": 64,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -6.69375,
+          "perimeterVertices": 64,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -6.34375,
+          "perimeterVertices": 64,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.5687500000000001,
+          "perimeterVertices": 64,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 7.48125,
+          "perimeterVertices": 64,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 8.225,
+          "perimeterVertices": 64,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "03-upper-harbour-pier-lapped-course.glb",
+      "testedSections": 11,
+      "sections": [
+        {
+          "sliceHeightM": -8.90625,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -8.203125,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.6875,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.171875,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -3.703125,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.234375,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.234375,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.703125,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 4.125,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 7.59375,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 8.625,
+          "perimeterVertices": 100,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "04-hill-terrace-pier-twin-collars.glb",
+      "testedSections": 12,
+      "sections": [
+        {
+          "sliceHeightM": -8.4,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.875,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -7.35,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -6.825,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -6.25625,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.21875,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 5.6,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 6.25625,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 6.95625,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 7.525,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 8.05,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 8.4875,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "05-square-column-paired-bearing.glb",
+      "testedSections": 9,
+      "sections": [
+        {
+          "sliceHeightM": -6.532,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -5.822,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -5.396,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -4.899,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.1419999999999999,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 4.615,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 5.254,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 5.8575,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 6.5675,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "06-compact-gallery-ribbed-soffit.glb",
+      "testedSections": 3,
+      "sections": [
+        {
+          "sliceHeightM": 0.00875,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.11625,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1925,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "07-wide-gallery-edge-beam.glb",
+      "testedSections": 3,
+      "sections": [
+        {
+          "sliceHeightM": 0.04,
+          "perimeterVertices": 124,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0925,
+          "perimeterVertices": 124,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.18,
+          "perimeterVertices": 124,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "08-long-cantilever-gallery-ribs.glb",
+      "testedSections": 4,
+      "sections": [
+        {
+          "sliceHeightM": 0.0315,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.105,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.177,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.2475,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "09-apartment-deck-two-bay-coffers.glb",
+      "testedSections": 2,
+      "sections": [
+        {
+          "sliceHeightM": 0.172,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.302,
+          "perimeterVertices": 88,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "10-deep-terrace-transfer-grid.glb",
+      "testedSections": 4,
+      "sections": [
+        {
+          "sliceHeightM": 0.068,
+          "perimeterVertices": 136,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.162,
+          "perimeterVertices": 136,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.222,
+          "perimeterVertices": 136,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.324,
+          "perimeterVertices": 136,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "11-steel-deck-inset-channel.glb",
+      "testedSections": 3,
+      "sections": [
+        {
+          "sliceHeightM": 0.032,
+          "perimeterVertices": 76,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.278,
+          "perimeterVertices": 76,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.356,
+          "perimeterVertices": 76,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "12-concrete-small-platform-coffers.glb",
+      "testedSections": 2,
+      "sections": [
+        {
+          "sliceHeightM": 0.0405,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.140625,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "13-broad-bearing-transfer-platform.glb",
+      "testedSections": 4,
+      "sections": [
+        {
+          "sliceHeightM": 0.081,
+          "perimeterVertices": 136,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.20925,
+          "perimeterVertices": 136,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.33975,
+          "perimeterVertices": 136,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.4095,
+          "perimeterVertices": 136,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "14-long-transfer-deck-continuous-web.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": 0.03,
+          "perimeterVertices": 272,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.075,
+          "perimeterVertices": 272,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1335,
+          "perimeterVertices": 272,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.195,
+          "perimeterVertices": 272,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.2595,
+          "perimeterVertices": 272,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    }
+  ]
+}

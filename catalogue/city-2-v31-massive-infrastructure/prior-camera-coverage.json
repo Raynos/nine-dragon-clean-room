@@ -1,0 +1,638 @@
+{
+  "pin": "c7cd286cee4e531283634407392ca300b0b25588",
+  "source": {
+    "id": "golden/train-bridge",
+    "source": {
+      "id": "golden/train-bridge",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        70,
+        290,
+        60
+      ],
+      "target": [
+        0,
+        270,
+        -120
+      ],
+      "fov": 54
+    },
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "at": [
+      0,
+      270,
+      -120
+    ],
+    "hero": {
+      "x": 70,
+      "y": 287,
+      "z": 60
+    },
+    "W": 960,
+    "H": 600,
+    "triangles": 498214,
+    "vertices": 1054698,
+    "cells": 113,
+    "raster": "498214 triangles, 178606 raster candidates"
+  },
+  "scope": "Current stock first-hit native geometry, >=90m, broad >=30m2, including horizontal structural fields. Possible current open district covers within 130m and static skyline flagged, not actual live admission. Clear = no potential cover in this conservative test. No rerender/occlusion retrace.",
+  "nativeInfo": {
+    "source": "c7cd286cee4e531283634407392ca300b0b25588",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "ranked": [
+    {
+      "key": "group:9",
+      "total": 10753,
+      "wall": 4990,
+      "clear": 10753,
+      "coverRisk": 0,
+      "skyline": 0,
+      "nearCell": 0,
+      "rows": [
+        {
+          "cell": "3,3,3",
+          "row": 235125,
+          "piece": "263",
+          "group": "9",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -30.55,
+            242.9,
+            -5.699999999999999
+          ],
+          "half": [
+            31.980814561233434,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 5404,
+          "wallPixels": 2370
+        },
+        {
+          "cell": "3,3,4",
+          "row": 235126,
+          "piece": "264",
+          "group": "9",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -30.55,
+            242.9,
+            4.300000000000001
+          ],
+          "half": [
+            31.980814561233434,
+            1.2,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 5349,
+          "wallPixels": 2620
+        }
+      ]
+    },
+    {
+      "key": "group:8",
+      "total": 4806,
+      "wall": 4716,
+      "clear": 4806,
+      "coverRisk": 0,
+      "skyline": 0,
+      "nearCell": 0,
+      "rows": [
+        {
+          "cell": "3,3,3",
+          "row": 235120,
+          "piece": "258",
+          "group": "8",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -46.1,
+            224.9,
+            -7.3
+          ],
+          "half": [
+            1.4965,
+            8.9,
+            1.4965
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1367,
+          "wallPixels": 1358
+        },
+        {
+          "cell": "3,3,3",
+          "row": 235121,
+          "piece": "259",
+          "group": "8",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -46.1,
+            242.7,
+            -7.3
+          ],
+          "half": [
+            1.378,
+            8.9,
+            1.378
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 809,
+          "wallPixels": 803
+        },
+        {
+          "cell": "3,3,3",
+          "row": 235124,
+          "piece": "262",
+          "group": "8",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -46.1,
+            248.7,
+            -0.7
+          ],
+          "half": [
+            8.3,
+            1.3,
+            1.2
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 382,
+          "wallPixels": 307
+        },
+        {
+          "cell": "3,4,3",
+          "row": 235122,
+          "piece": "260",
+          "group": "8",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -46.1,
+            260.5,
+            -7.3
+          ],
+          "half": [
+            1.2595,
+            8.9,
+            1.2595
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 2239,
+          "wallPixels": 2239
+        },
+        {
+          "cell": "3,4,3",
+          "row": 235123,
+          "piece": "261",
+          "group": "8",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -46.1,
+            270.45,
+            -0.7
+          ],
+          "half": [
+            8.3,
+            1.05,
+            1.8
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 9,
+          "wallPixels": 9
+        }
+      ]
+    },
+    {
+      "key": "group:17",
+      "total": 3811,
+      "wall": 2857,
+      "clear": 3811,
+      "coverRisk": 0,
+      "skyline": 0,
+      "nearCell": 0,
+      "rows": [
+        {
+          "cell": "3,4,4",
+          "row": 235147,
+          "piece": "285",
+          "group": "17",
+          "kind": "truss",
+          "paint": 38,
+          "center": [
+            -30.55,
+            275,
+            1.65
+          ],
+          "half": [
+            15.55,
+            3,
+            1.65
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 3216,
+          "wallPixels": 2857
+        },
+        {
+          "cell": "3,4,3",
+          "row": 235147,
+          "piece": "285",
+          "group": "17",
+          "kind": "truss",
+          "paint": 38,
+          "center": [
+            -30.55,
+            275,
+            -2.35
+          ],
+          "half": [
+            15.55,
+            3,
+            2.35
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 595,
+          "wallPixels": 0
+        }
+      ]
+    },
+    {
+      "key": "group:18",
+      "total": 3750,
+      "wall": 2734,
+      "clear": 3750,
+      "coverRisk": 0,
+      "skyline": 0,
+      "nearCell": 519,
+      "rows": [
+        {
+          "cell": "3,4,4",
+          "row": 235148,
+          "piece": "286",
+          "group": "18",
+          "kind": "truss",
+          "paint": 38,
+          "center": [
+            -7.5,
+            275,
+            1.65
+          ],
+          "half": [
+            7.5,
+            3,
+            1.65
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 2784,
+          "wallPixels": 2427
+        },
+        {
+          "cell": "3,4,3",
+          "row": 235148,
+          "piece": "286",
+          "group": "18",
+          "kind": "truss",
+          "paint": 38,
+          "center": [
+            -7.5,
+            275,
+            -2.35
+          ],
+          "half": [
+            7.5,
+            3,
+            2.35
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 447,
+          "wallPixels": 0
+        },
+        {
+          "cell": "4,4,4",
+          "row": 235148,
+          "piece": "286",
+          "group": "18",
+          "kind": "truss",
+          "paint": 38,
+          "center": [
+            9.5,
+            275,
+            1.65
+          ],
+          "half": [
+            9.5,
+            3,
+            1.65
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 324,
+          "wallPixels": 307
+        },
+        {
+          "cell": "4,4,3",
+          "row": 235148,
+          "piece": "286",
+          "group": "18",
+          "kind": "truss",
+          "paint": 38,
+          "center": [
+            9.5,
+            275,
+            -2.35
+          ],
+          "half": [
+            9.5,
+            3,
+            2.35
+          ],
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 195,
+          "wallPixels": 0
+        }
+      ]
+    },
+    {
+      "key": "group:184",
+      "total": 3353,
+      "wall": 3340,
+      "clear": 3353,
+      "coverRisk": 0,
+      "skyline": 0,
+      "nearCell": 0,
+      "rows": [
+        {
+          "cell": "2,3,1",
+          "row": 235572,
+          "piece": "695",
+          "group": "184",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -102.5,
+            247.45,
+            -159.494
+          ],
+          "half": [
+            4.75,
+            1.7,
+            4.75
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 1,
+          "wallPixels": 0
+        },
+        {
+          "cell": "2,4,1",
+          "row": 235569,
+          "piece": "692",
+          "group": "184",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -102.5,
+            260.392,
+            -147.494
+          ],
+          "half": [
+            1.9385,
+            11.2415,
+            1.9385
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 598,
+          "wallPixels": 597
+        },
+        {
+          "cell": "2,4,1",
+          "row": 235570,
+          "piece": "693",
+          "group": "184",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -102.5,
+            281.45,
+            -147.494
+          ],
+          "half": [
+            1.803,
+            9.8165,
+            1.803
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 564,
+          "wallPixels": 564
+        },
+        {
+          "cell": "2,4,1",
+          "row": 235571,
+          "piece": "694",
+          "group": "184",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -102.5,
+            301.083,
+            -147.494
+          ],
+          "half": [
+            1.6675,
+            9.8165,
+            1.6675
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 527,
+          "wallPixels": 527
+        },
+        {
+          "cell": "2,4,1",
+          "row": 235573,
+          "piece": "696",
+          "group": "184",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -102.5,
+            260.392,
+            -159.494
+          ],
+          "half": [
+            1.9385,
+            11.2415,
+            1.9385
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 596,
+          "wallPixels": 596
+        },
+        {
+          "cell": "2,4,1",
+          "row": 235574,
+          "piece": "697",
+          "group": "184",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -102.5,
+            281.45,
+            -159.494
+          ],
+          "half": [
+            1.803,
+            9.8165,
+            1.803
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 470,
+          "wallPixels": 470
+        },
+        {
+          "cell": "2,4,1",
+          "row": 235575,
+          "piece": "698",
+          "group": "184",
+          "kind": "",
+          "paint": 16,
+          "center": [
+            -102.5,
+            301.083,
+            -159.494
+          ],
+          "half": [
+            1.6675,
+            9.8165,
+            1.6675
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 438,
+          "wallPixels": 438
+        },
+        {
+          "cell": "2,4,1",
+          "row": 235576,
+          "piece": "699",
+          "group": "184",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -101.6,
+            311.95,
+            -153.494
+          ],
+          "half": [
+            7.7,
+            1.05,
+            0.87
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 134,
+          "wallPixels": 127
+        },
+        {
+          "cell": "2,4,1",
+          "row": 235591,
+          "piece": "714",
+          "group": "184",
+          "kind": "",
+          "paint": 19,
+          "center": [
+            -103.4,
+            311.95,
+            -153.494
+          ],
+          "half": [
+            7.7,
+            1.05,
+            0.87
+          ],
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false,
+          "pixels": 25,
+          "wallPixels": 21
+        }
+      ]
+    }
+  ],
+  "sourceFullRankSHA256": "32d2a236c1aef7bf06f192fa0a8099149036c449eebb0a0f2c789de07dc7b3d7"
+}

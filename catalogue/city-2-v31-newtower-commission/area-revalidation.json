@@ -1,0 +1,39 @@
+{
+  "prior": "c7cd286cee4e531283634407392ca300b0b25588",
+  "current": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+  "allTwelveNativeSourceCameraPosesIdentical": true,
+  "fiveHighResolutionDataSetsUnchanged": {
+    "golden-mills.json": {
+      "rankedGroups": 22,
+      "unchanged": true,
+      "triangles": 116835,
+      "vertices": 243489
+    },
+    "golden-train-bridge.json": {
+      "rankedGroups": 199,
+      "unchanged": true,
+      "triangles": 498214,
+      "vertices": 1054698
+    },
+    "zone-hanging-village.json": {
+      "rankedGroups": 44,
+      "unchanged": true,
+      "triangles": 795366,
+      "vertices": 1673790
+    },
+    "zone-mill-roofs.json": {
+      "rankedGroups": 66,
+      "unchanged": true,
+      "triangles": 404653,
+      "vertices": 860163
+    },
+    "zone-west-market.json": {
+      "rankedGroups": 1,
+      "unchanged": true,
+      "triangles": 251004,
+      "vertices": 522780
+    }
+  },
+  "samples": 2880000,
+  "scope": "Stock source-only, not live render or current shader output."
+}

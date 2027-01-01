@@ -1,0 +1,180 @@
+{
+  "scope": "Original generic bakery complete model exports only. No source scene identities, placements, imports or gameplay assertions. Y up local metres.",
+  "uniqueDesignFamilies": 5,
+  "glbFiles": 5,
+  "models": [
+    {
+      "path": "../city-2-v31-jan01-hour6-bakery-fixtures-models/four-panel-traditional-bakery-menu-fascia.glb",
+      "designFamily": "four-panel-traditional-bakery-menu-fascia",
+      "bytes": 1369216,
+      "sha256": "8e4b6658e335520318e9afe3cd6701f0271e4eba9f75b8776876da7f1850d330",
+      "triangles": 1008,
+      "localModelAABB": [
+        [
+          -1.7999999523162842,
+          0.0,
+          -0.014000000432133675
+        ],
+        [
+          1.7999999523162842,
+          0.550000011920929,
+          0.010999999940395355
+        ]
+      ],
+      "materials": [
+        "dark_lacquer_wood",
+        "warm_walnut",
+        "red_lacquer",
+        "generic_menu_panel_0",
+        "warm_brass",
+        "generic_menu_panel_1",
+        "generic_menu_panel_2",
+        "generic_menu_panel_3"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-bakery-fixtures-models/hardwood-bakery-pastry-display.glb",
+      "designFamily": "hardwood-bakery-pastry-display",
+      "bytes": 4313592,
+      "sha256": "6281734b77f5cdc8cb6aaba5f290ba5cb5495e05fba3bfd9f51ae1b950b2dd41",
+      "triangles": 24264,
+      "localModelAABB": [
+        [
+          -0.574999988079071,
+          0.0,
+          -0.17000000178813934
+        ],
+        [
+          0.574999988079071,
+          1.0499999523162842,
+          0.1809999942779541
+        ]
+      ],
+      "materials": [
+        "dark_lacquer_wood",
+        "warm_walnut",
+        "old_teak",
+        "bakery_cream_enamel",
+        "warm_brass",
+        "brushed_stainless",
+        "aged_steel",
+        "paper_cream",
+        "mooncake_baked",
+        "mooncake_imprint",
+        "sesame_gold",
+        "sesame_seed",
+        "bean_cake",
+        "bun_steamed",
+        "bun_cream_seam",
+        "tart_shell",
+        "tart_custard",
+        "ceramic_cream",
+        "bun_gold",
+        "bun_crust_dark"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-bakery-fixtures-models/suspended-bakery-utensil-rail.glb",
+      "designFamily": "suspended-bakery-utensil-rail",
+      "bytes": 1185788,
+      "sha256": "8c33d119fa71b0c6dce9cc413b9321fb7c3c2a3fd5c61f356bad007ded032903",
+      "triangles": 3808,
+      "localModelAABB": [
+        [
+          -0.4189999997615814,
+          0.07402520626783371,
+          -0.11400000005960464
+        ],
+        [
+          0.4189999997615814,
+          0.7300000190734863,
+          0.11400000005960464
+        ]
+      ],
+      "materials": [
+        "dark_hardware",
+        "warm_brass",
+        "aged_steel",
+        "brushed_stainless",
+        "bamboo_woven",
+        "bamboo_dark"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-bakery-fixtures-models/three-tier-historic-bakery-pastry-counter.glb",
+      "designFamily": "three-tier-historic-bakery-pastry-counter",
+      "bytes": 6419452,
+      "sha256": "132b6fcf9e2f95930d933c3859c8a6b317bab7933d36da099e6a5afc5b287b9f",
+      "triangles": 53672,
+      "localModelAABB": [
+        [
+          -1.1920000314712524,
+          0.0,
+          -0.35899999737739563
+        ],
+        [
+          1.1920000314712524,
+          1.1236573457717896,
+          0.3400000035762787
+        ]
+      ],
+      "materials": [
+        "dark_lacquer_wood",
+        "old_teak",
+        "bakery_cream_enamel",
+        "red_lacquer",
+        "warm_brass",
+        "brushed_stainless",
+        "aged_steel",
+        "paper_cream",
+        "bun_steamed",
+        "bun_cream_seam",
+        "price_cream",
+        "tart_shell",
+        "tart_custard",
+        "bun_gold",
+        "bun_crust_dark",
+        "mooncake_baked",
+        "mooncake_imprint",
+        "sesame_gold",
+        "sesame_seed",
+        "bean_cake",
+        "bamboo_woven",
+        "bamboo_dark"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-bakery-fixtures-models/wall-mounted-bakery-cooling-rack.glb",
+      "designFamily": "wall-mounted-bakery-cooling-rack",
+      "bytes": 3037376,
+      "sha256": "6b69b95322f3ec4f2198f5eebfcc2ad84c647c59f7edb0dfd96921ec1ff7a1d9",
+      "triangles": 21272,
+      "localModelAABB": [
+        [
+          -0.4350000023841858,
+          0.0,
+          -0.17000000178813934
+        ],
+        [
+          0.4359999895095825,
+          0.7599999904632568,
+          0.16599999368190765
+        ]
+      ],
+      "materials": [
+        "bakery_olive_enamel",
+        "aged_steel",
+        "brushed_stainless",
+        "paper_cream",
+        "tart_shell",
+        "tart_custard",
+        "bun_gold",
+        "bun_crust_dark",
+        "mooncake_baked",
+        "mooncake_imprint",
+        "bamboo_woven",
+        "bamboo_dark"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "pin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "moduleCount": 37,
+  "allExactGitBlobs": true,
+  "modules": {
+    "pages/city/facade.ts": {
+      "actual": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "expected": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "bytes": 29971,
+      "exact": true
+    },
+    "pages/city/fronts.ts": {
+      "actual": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "expected": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "bytes": 7843,
+      "exact": true
+    },
+    "pages/city/letters.ts": {
+      "actual": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "expected": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "bytes": 2242,
+      "exact": true
+    },
+    "pages/city/look.ts": {
+      "actual": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "expected": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "bytes": 29804,
+      "exact": true
+    },
+    "pages/city/tenement.ts": {
+      "actual": "dcb90911edbf422e97573268b0981baff6698209",
+      "expected": "dcb90911edbf422e97573268b0981baff6698209",
+      "bytes": 4034,
+      "exact": true
+    },
+    "src/actors/camera.ts": {
+      "actual": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "expected": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "bytes": 59146,
+      "exact": true
+    },
+    "src/actors/steady.ts": {
+      "actual": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "expected": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "bytes": 12709,
+      "exact": true
+    },
+    "src/core/canvas-roof.ts": {
+      "actual": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "expected": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "bytes": 2290,
+      "exact": true
+    },
+    "src/core/ends.ts": {
+      "actual": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "expected": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "bytes": 1180,
+      "exact": true
+    },
+    "src/core/frees.ts": {
+      "actual": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "expected": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "bytes": 1284,
+      "exact": true
+    },
+    "src/core/hook.ts": {
+      "actual": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "expected": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "bytes": 4117,
+      "exact": true
+    },
+    "src/core/physics.ts": {
+      "actual": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "expected": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "bytes": 41363,
+      "exact": true
+    },
+    "src/core/place.ts": {
+      "actual": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "expected": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "bytes": 5913,
+      "exact": true
+    },
+    "src/core/rng.ts": {
+      "actual": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "expected": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "bytes": 3286,
+      "exact": true
+    },
+    "src/core/space.ts": {
+      "actual": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "expected": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "bytes": 3755,
+      "exact": true
+    },
+    "src/core/world-stamp.ts": {
+      "actual": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "expected": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "bytes": 6091,
+      "exact": true
+    },
+    "src/draw/bounds.ts": {
+      "actual": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "expected": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "bytes": 1676,
+      "exact": true
+    },
+    "src/draw/in-cube.ts": {
+      "actual": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "expected": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "bytes": 2334,
+      "exact": true
+    },
+    "src/draw/indexed.ts": {
+      "actual": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "expected": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "bytes": 2958,
+      "exact": true
+    },
+    "src/draw/one-build.ts": {
+      "actual": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "expected": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "bytes": 3842,
+      "exact": true
+    },
+    "src/draw/shared.ts": {
+      "actual": "405ed347872805010078f630154c1599fb0cf1ec",
+      "expected": "405ed347872805010078f630154c1599fb0cf1ec",
+      "bytes": 13387,
+      "exact": true
+    },
+    "src/draw/uploaded.ts": {
+      "actual": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "expected": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "bytes": 5124,
+      "exact": true
+    },
+    "src/draw/wall-tiles.ts": {
+      "actual": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "expected": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "bytes": 2401,
+      "exact": true
+    },
+    "src/draw/whole.ts": {
+      "actual": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "expected": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "bytes": 10627,
+      "exact": true
+    },
+    "src/look/common.ts": {
+      "actual": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "expected": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "bytes": 1447,
+      "exact": true
+    },
+    "src/look/letters/signs.css": {
+      "actual": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "expected": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "bytes": 386,
+      "exact": true
+    },
+    "src/look/light/reflections.ts": {
+      "actual": "37bf470b1366c038ba81c775366e505383b928e5",
+      "expected": "37bf470b1366c038ba81c775366e505383b928e5",
+      "bytes": 7477,
+      "exact": true
+    },
+    "src/look/noise.ts": {
+      "actual": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "expected": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "bytes": 4031,
+      "exact": true
+    },
+    "src/look/price.ts": {
+      "actual": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "expected": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "bytes": 1877,
+      "exact": true
+    },
+    "src/look/signs.ts": {
+      "actual": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "expected": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "bytes": 32790,
+      "exact": true
+    },
+    "src/look/tsl.ts": {
+      "actual": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "expected": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "bytes": 1056,
+      "exact": true
+    },
+    "src/metrics.ts": {
+      "actual": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "expected": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "bytes": 10258,
+      "exact": true
+    },
+    "src/page/cells.ts": {
+      "actual": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "expected": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "bytes": 14425,
+      "exact": true
+    },
+    "src/page/draw.ts": {
+      "actual": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "expected": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "bytes": 13456,
+      "exact": true
+    },
+    "src/page/land.ts": {
+      "actual": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "expected": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "bytes": 4979,
+      "exact": true
+    },
+    "src/page/pieces.ts": {
+      "actual": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "expected": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "bytes": 17206,
+      "exact": true
+    },
+    "src/page/rock.ts": {
+      "actual": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "expected": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "bytes": 19234,
+      "exact": true
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "sourceCommit": "c7cd286cee4e531283634407392ca300b0b25588",
+  "sourceGroups": [
+    "100"
+  ],
+  "uniqueDesigns": 5,
+  "representativeModuleGLBs": 4,
+  "assemblyGLBs": 3,
+  "modulePlacements": 24,
+  "profileSystems": {
+    "01-transfer-spandrel": {
+      "description": "Layered deep lateral transfer ledge, horizontal structural shadow courses",
+      "fittedPlacements": 14
+    },
+    "04-raked-masonry": {
+      "description": "Asymmetric angled masonry ledgers with repeated sloping face steps",
+      "fittedPlacements": 4
+    },
+    "02-shear-slot": {
+      "description": "Folded vertical shear recess with central ridge and two angled recessed channels",
+      "fittedPlacements": 2
+    },
+    "03-diamond-coffer": {
+      "description": "Deep diamond concrete cassette, diamond tension pattern in solid wall",
+      "fittedPlacements": 4
+    }
+  },
+  "capDesign": "arch-05-stepped-bearing-shelf",
+  "placements": 3,
+  "uniqueSourcePieces": 3,
+  "sourceClosedAddresses": 110,
+  "sourceFaces": 8,
+  "matchedWindowAddresses": 110,
+  "actualCuts": 289,
+  "designs": {
+    "lower-bank": {
+      "placements": 1,
+      "triangles": 1108,
+      "stockTriangles": 12,
+      "pockets": 14
+    },
+    "upper-bank": {
+      "placements": 1,
+      "triangles": 964,
+      "stockTriangles": 12,
+      "pockets": 10
+    },
+    "arch-05-stepped-bearing-shelf": {
+      "placements": 1,
+      "triangles": 52,
+      "stockTriangles": 12,
+      "pockets": 0
+    }
+  },
+  "directHoleGuards": 112,
+  "directWorkerFacesMatched": 8,
+  "faces": 8,
+  "nominalProtectedTexels": 159217,
+  "actualProtectedTexels": 222423,
+  "unionProtectedTexels": 230793,
+  "changedOpaqueTexels": 77731,
+  "nonplanarTrianglesSafe": 1312,
+  "pockets": 24,
+  "profilePatchArea_m2": 97.46434670897867,
+  "directFullBayGuards": 51,
+  "directWalkGuards": 2,
+  "directFixtureGuards": 49,
+  "addedTriangles": 2088,
+  "directWorkerApproaches": 334,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "sourceRenderChanged": false,
+  "scope": "Native actual source row fragments. All new vertices inside source envelope. Nominal and actual mask union byte-identical CPU proxy; no live shader/near/far runtime or physical collision change. Far-only candidates, hold until exact per-face runtime masks/handoff/Whole capacity proven."
+}

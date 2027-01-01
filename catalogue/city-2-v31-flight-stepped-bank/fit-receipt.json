@@ -1,0 +1,150 @@
+{
+  "source": {
+    "source": "5d502e81f370f7e6b195d766661a28ebf1cf45f9",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 5,
+  "GLBs": 5,
+  "sourceOwners": 109,
+  "sourceFaces": 218,
+  "sourceTrainFacingFaces": 109,
+  "workerMatchedFaces": 52,
+  "actualGuardHoleAddresses": 235,
+  "actualGuardFixtures": 193,
+  "walkBays": 27,
+  "nominalProtectedTexels": 221373,
+  "actualProtectedTexels": 107501,
+  "unionProtectedTexels": 232746,
+  "changedOpaqueTexels": 382305,
+  "opaqueSurfaceM2": 3030.50882632241,
+  "nonPlanarTrianglesSafe": 6978,
+  "stockOutwardTriangles": 436,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Phase-correct nominal housing aperture and bounce masks; all source-matched raw/clipped worker guards. Paint16 concrete and paint18 slab edge are opaque stock domains; no top/bottom changes. Every pocket is independently clear of known rectangles; unmatched housing held.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Five exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "04-core-racetrack-rebate": {
+      "sourceFaces": 58,
+      "changedFaces": 58,
+      "pockets": 98,
+      "candidateTriangles": 5996,
+      "surfaceM2": 1102.57376244093,
+      "pocketAreaM2": 769.5441166464856,
+      "heldNoWorker": 0
+    },
+    "01-lower-twin-jamb-recess": {
+      "sourceFaces": 42,
+      "changedFaces": 19,
+      "pockets": 28,
+      "candidateTriangles": 1404,
+      "surfaceM2": 2128.8386834376624,
+      "pocketAreaM2": 87.68506389981985,
+      "heldNoWorker": 16
+    },
+    "05-slab-drip-channel": {
+      "sourceFaces": 80,
+      "changedFaces": 80,
+      "pockets": 80,
+      "candidateTriangles": 4000,
+      "surfaceM2": 447.2143418572757,
+      "pocketAreaM2": 222.9112204955993,
+      "heldNoWorker": 0
+    },
+    "02-mid-housing-fan-spandrel": {
+      "sourceFaces": 24,
+      "changedFaces": 13,
+      "pockets": 34,
+      "candidateTriangles": 2456,
+      "surfaceM2": 1505.9196402952075,
+      "pocketAreaM2": 88.79658923234125,
+      "heldNoWorker": 8
+    },
+    "03-upper-clerestory-shingle": {
+      "sourceFaces": 14,
+      "changedFaces": 6,
+      "pockets": 10,
+      "candidateTriangles": 762,
+      "surfaceM2": 881.9339901856147,
+      "pocketAreaM2": 35.11739041039171,
+      "heldNoWorker": 4
+    }
+  },
+  "initialStripAddedTriangles": 14182,
+  "designs": {
+    "04-core-racetrack-rebate": {
+      "sourceFaces": 58,
+      "sourceAreaM2": 1102.57376244093,
+      "initialConstrainedTriangles": 3252,
+      "initialGeometryCandidates": 58,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 58,
+      "retainedPockets": 98,
+      "retainedPocketM2": 769.5441166464853,
+      "finalTriangles": 3252,
+      "finalAddedTriangles": 3136
+    },
+    "01-lower-twin-jamb-recess": {
+      "sourceFaces": 42,
+      "sourceAreaM2": 2128.8386834376624,
+      "initialConstrainedTriangles": 806,
+      "initialGeometryCandidates": 19,
+      "screenHolds": 1,
+      "retainedGeometryFaces": 18,
+      "retainedPockets": 27,
+      "retainedPocketM2": 84.9370595124679,
+      "finalTriangles": 780,
+      "finalAddedTriangles": 696
+    },
+    "05-slab-drip-channel": {
+      "sourceFaces": 80,
+      "sourceAreaM2": 447.2143418572757,
+      "initialConstrainedTriangles": 2080,
+      "initialGeometryCandidates": 80,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 80,
+      "retainedPockets": 80,
+      "retainedPocketM2": 222.9112204955993,
+      "finalTriangles": 2080,
+      "finalAddedTriangles": 1920
+    },
+    "02-mid-housing-fan-spandrel": {
+      "sourceFaces": 24,
+      "sourceAreaM2": 1505.9196402952075,
+      "initialConstrainedTriangles": 794,
+      "initialGeometryCandidates": 13,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 13,
+      "retainedPockets": 34,
+      "retainedPocketM2": 88.79658923234126,
+      "finalTriangles": 794,
+      "finalAddedTriangles": 746
+    },
+    "03-upper-clerestory-shingle": {
+      "sourceFaces": 14,
+      "sourceAreaM2": 881.9339901856147,
+      "initialConstrainedTriangles": 222,
+      "initialGeometryCandidates": 6,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 6,
+      "retainedPockets": 10,
+      "retainedPocketM2": 35.11739041039171,
+      "finalTriangles": 222,
+      "finalAddedTriangles": 194
+    }
+  },
+  "screenGeometryHolds": 1,
+  "retainedGeometryFaces": 175,
+  "retainedPockets": 249,
+  "retainedPocketM2": 1201.3063762972856,
+  "addedOutwardTriangles": 6692,
+  "finalOutwardTriangles": 7128,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus five distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane",
+  "selectedMaterial": "restrained sandstone/oxide housing courses and opaque thin slab drip edges; original pane/fixture union exact. Candidate visual proof, not live game."
+}

@@ -1,0 +1,333 @@
+[
+  {
+    "id": "01-long-blade-pier-double-field",
+    "file": "01-long-blade-pier-double-field.glb",
+    "description": "17.5m existing pier walls, broad rectilinear recessed fields separated by a continuous rib and shallow compression collars",
+    "group": "5052",
+    "piece": "47387",
+    "sourceOwners": [
+      "47387",
+      "47407",
+      "47406",
+      "47398",
+      "47397",
+      "47121",
+      "47114",
+      "46914",
+      "47113"
+    ],
+    "sha256": "a8374c6d956fd2bc34eea548ec8aadf1bda0e2dd6b01252adb22a4c6335c6e2e",
+    "normalizedGeometrySHA256": "8856cb0b261f9074d4836b9b69a02beb65bd0706872ec256d3a1d96aeee89fd2",
+    "candidateTriangles": 1144,
+    "half": [
+      0.5,
+      8.75,
+      2.005
+    ],
+    "shellBands": 13
+  },
+  {
+    "id": "02-short-blade-pier-recessed-web",
+    "file": "02-short-blade-pier-recessed-web.glb",
+    "description": "17.5m existing narrower blade piers, one broad sealed inset field, stepped footing with square shoulder",
+    "group": "5052",
+    "piece": "47386",
+    "sourceOwners": [
+      "47386",
+      "47405",
+      "47404",
+      "47112",
+      "47120",
+      "47396"
+    ],
+    "sha256": "275e74e47e1892536390699e62d8ed942c7d8527c9363352d89f13933f7c8c61",
+    "normalizedGeometrySHA256": "75a3bf5419ea440f3ebfe273af0eba036b9d20b0ca45e4e143538cea3523207d",
+    "candidateTriangles": 576,
+    "half": [
+      0.5,
+      8.75,
+      1.13
+    ],
+    "shellBands": 9
+  },
+  {
+    "id": "03-upper-harbour-pier-lapped-course",
+    "file": "03-upper-harbour-pier-lapped-course.glb",
+    "description": "18.75m existing group5044 slender blade support walls, vertical closed lapped panels and transverse load-bearing course",
+    "group": "5044",
+    "piece": "44465",
+    "sourceOwners": [
+      "44465",
+      "44484",
+      "44483",
+      "44464"
+    ],
+    "sha256": "780e68180622c878301d88551c45378fc4b87da68e0e326632d7458454196542",
+    "normalizedGeometrySHA256": "f0ede784672ee5bd164b868f1a6e4148586619758b1d8ebd98f1cd7aeb2a87e1",
+    "candidateTriangles": 1200,
+    "half": [
+      0.5,
+      9.375,
+      2.13
+    ],
+    "shellBands": 12
+  },
+  {
+    "id": "04-hill-terrace-pier-twin-collars",
+    "file": "04-hill-terrace-pier-twin-collars.glb",
+    "description": "17.5m existing group5049 blade piers, separate paired cap bands and long constant-section recessed shaft",
+    "group": "5049",
+    "piece": "45960",
+    "sourceOwners": [
+      "45960",
+      "45959"
+    ],
+    "sha256": "91082199f4f020ebfe5a8a854ad38d555c9e968b0604a2d4885f2699d19e4bba",
+    "normalizedGeometrySHA256": "70c39260e548a82ca51b06dd2a9fbeedd87354fb32f949f9ef705eeaf606851a",
+    "candidateTriangles": 1040,
+    "half": [
+      0.5,
+      8.75,
+      2.255
+    ],
+    "shellBands": 13
+  },
+  {
+    "id": "05-square-column-paired-bearing",
+    "file": "05-square-column-paired-bearing.glb",
+    "description": "14.2m existing group2617 square support columns, two orthogonal shallow recessed channels and heavy square cap and foot",
+    "group": "2617",
+    "piece": "21493",
+    "sourceOwners": [
+      "21493",
+      "21494",
+      "21495",
+      "21496",
+      "21497"
+    ],
+    "sha256": "6d3472e7bc9b77883d9eb8099dbb0a2d0e17b57b76bb2fcb5c406bffb0260c7d",
+    "normalizedGeometrySHA256": "dcdb611bcb17b997afabe969944ab884240caeca0571559b4e5b17a66e2d3a43",
+    "candidateTriangles": 880,
+    "half": [
+      1.2,
+      7.1,
+      1.2
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "06-compact-gallery-ribbed-soffit",
+    "file": "06-compact-gallery-ribbed-soffit.glb",
+    "description": "Existing 6.3\u20136.4m \u00d75m compact apartment decks, orthogonal transverse support ribs, closed planar coffers and continuous rim",
+    "group": "5049+5052",
+    "piece": "47432",
+    "sourceOwners": [
+      "47432",
+      "47470",
+      "47408",
+      "47451",
+      "47413",
+      "47150",
+      "47129",
+      "46942",
+      "47171",
+      "46042",
+      "46006",
+      "46024"
+    ],
+    "sha256": "62d619a6250cfe6632a3698cca50ab564a4d4c5acb887b908c4bbf689e168525",
+    "normalizedGeometrySHA256": "bbde7a5be3f89128d1ebc4bc92afa937af302c06baeed5c6da80248889277f6c",
+    "candidateTriangles": 1008,
+    "half": [
+      3.148,
+      0.25,
+      2.5
+    ],
+    "shellBands": 6
+  },
+  {
+    "id": "07-wide-gallery-edge-beam",
+    "file": "07-wide-gallery-edge-beam.glb",
+    "description": "Existing 7.4m \u00d75m apartment deck strips, recessed edge web and broad paired underside spandrel beams",
+    "group": "5044+5052",
+    "piece": "47434",
+    "sourceOwners": [
+      "47434",
+      "47472",
+      "47453",
+      "46944",
+      "46923",
+      "47131",
+      "47152",
+      "47173",
+      "47415",
+      "44495",
+      "44491",
+      "44533",
+      "44514",
+      "44552"
+    ],
+    "sha256": "9f29cdf57f0f791c9bcc65d7a5bb36c822168a9b806d0f00500ff9dfd5c440a4",
+    "normalizedGeometrySHA256": "6ea7417a6be121431598e6a4f7d7d0045ead938558eee52142cfdf28ac662bdb",
+    "candidateTriangles": 1370,
+    "half": [
+      3.7,
+      0.25,
+      2.5
+    ],
+    "shellBands": 8
+  },
+  {
+    "id": "08-long-cantilever-gallery-ribs",
+    "file": "08-long-cantilever-gallery-ribs.glb",
+    "description": "Existing 7.5\u201312.35m deep narrow gallery decks with a longitudinal continuous rib/channel system and stepped edge",
+    "group": "5044+5052",
+    "piece": "47471",
+    "sourceOwners": [
+      "47471",
+      "47192",
+      "47193",
+      "47452",
+      "44494"
+    ],
+    "sha256": "486538bc9fd9e5a10ddf84bf50cc600c5fd7dd7c4ac0882a9f16ef25dcb6a572",
+    "normalizedGeometrySHA256": "b85d3cb5cf7e3e69ac565c255e25cc05fdc8ed826514a53807e30e221f07d6e5",
+    "candidateTriangles": 1160,
+    "half": [
+      2.658,
+      0.3,
+      6.175
+    ],
+    "shellBands": 8
+  },
+  {
+    "id": "09-apartment-deck-two-bay-coffers",
+    "file": "09-apartment-deck-two-bay-coffers.glb",
+    "description": "Existing group1444 8.6\u20138.83m \u00d75m slab, wider two-bay aligned panel and cast stepped end return",
+    "group": "1444",
+    "piece": "13531",
+    "sourceOwners": [
+      "13531",
+      "13639",
+      "13574",
+      "13589",
+      "13546",
+      "13677",
+      "13559",
+      "13697",
+      "13657"
+    ],
+    "sha256": "ee51a963c4340edfda6d6668b4671d36edef0ba9197ee97f350621c9135f3f62",
+    "normalizedGeometrySHA256": "a9411560c9f9481f346da752db873d090603905ce36601e6c9935bf4c6bfb761",
+    "candidateTriangles": 884,
+    "half": [
+      4.415,
+      0.4,
+      2.5
+    ],
+    "shellBands": 8
+  },
+  {
+    "id": "10-deep-terrace-transfer-grid",
+    "file": "10-deep-terrace-transfer-grid.glb",
+    "description": "Existing 9.6\u201315.5m deep apartment terrace transfer deck, orthogonal coffer rhythm and a broad load-bearing edge",
+    "group": "1444",
+    "piece": "13603",
+    "sourceOwners": [
+      "13603",
+      "13716",
+      "13588"
+    ],
+    "sha256": "ee351e4ee415bd27f532252b32cd72fa035ccc90b53d984783a517f2c7983ddc",
+    "normalizedGeometrySHA256": "1fb97079851bd615c4ff3bd856f03bf074c2f6c9d1bfe17a276a67ef58de13c9",
+    "candidateTriangles": 1684,
+    "half": [
+      4.415,
+      0.4,
+      7.75
+    ],
+    "shellBands": 9
+  },
+  {
+    "id": "11-steel-deck-inset-channel",
+    "file": "11-steel-deck-inset-channel.glb",
+    "description": "Existing group1444 8.6m \u00d75m opaque steel slab, rectilinear single return flange and recessed longitudinal channels",
+    "group": "1444",
+    "piece": "13619",
+    "sourceOwners": [
+      "13619"
+    ],
+    "sha256": "468ffb238651b9899531d9d4faf894578f6a9ace0c8f883b5a65365682288f3c",
+    "normalizedGeometrySHA256": "2e53f1a94db71535bfb885ea1964e0ecfe85c4560a54c8316bb43c6c8d99c101",
+    "candidateTriangles": 586,
+    "half": [
+      4.3005,
+      0.4,
+      2.5
+    ],
+    "shellBands": 6
+  },
+  {
+    "id": "12-concrete-small-platform-coffers",
+    "file": "12-concrete-small-platform-coffers.glb",
+    "description": "Existing group5052/5049 5.42m \u00d75.58\u20137.33m concrete platforms, shallow aligned coffers preserving original upper perimeter",
+    "group": "5049+5052",
+    "piece": "47588",
+    "sourceOwners": [
+      "47588",
+      "47631",
+      "47576",
+      "47619",
+      "47643",
+      "46215"
+    ],
+    "sha256": "e6c30d19126a50d2b6482e6bd2fcbe10c0080a69d1d518386621d8ddb7da8c13",
+    "normalizedGeometrySHA256": "51da3494f8b57c064fe0a560e25806d26af66b6eb8c64227228a31652aae44b1",
+    "candidateTriangles": 1008,
+    "half": [
+      2.71,
+      0.225,
+      2.915
+    ],
+    "shellBands": 6
+  },
+  {
+    "id": "13-broad-bearing-transfer-platform",
+    "file": "13-broad-bearing-transfer-platform.glb",
+    "description": "Existing group56 8m \u00d715.36m deck and group2681 14.8m \u00d77.81m bearing transfer block, broad continuous compression band and square-panel soffit",
+    "group": "2681+56",
+    "piece": "327",
+    "sourceOwners": [
+      "327",
+      "22493"
+    ],
+    "sha256": "dfa9e47a2199c34d7750f6d2f535d584b68d27c2d5e122d91014b011d6935f03",
+    "normalizedGeometrySHA256": "aa60bcd6dd92f660b5d666a7b07be53460b55e206fe13a5004fc39d9eecfd7f2",
+    "candidateTriangles": 1852,
+    "half": [
+      4.0,
+      0.45,
+      7.68
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "14-long-transfer-deck-continuous-web",
+    "file": "14-long-transfer-deck-continuous-web.glb",
+    "description": "Existing group2617 35.6 \u00d712.4m long deck, repetitive rectilinear underside secondary beam bays with continuous central web and load-bearing rim",
+    "group": "2617",
+    "piece": "21501",
+    "sourceOwners": [
+      "21501"
+    ],
+    "sha256": "0989f1880be1f577216a9a70d567f6058dd3ae405067548560cc10dd29031e1f",
+    "normalizedGeometrySHA256": "52561089aa7d1873d6b3b75e6fcf5e9e84ff74697c1d9847d97d3ce65021113d",
+    "candidateTriangles": 4384,
+    "half": [
+      17.8,
+      0.3,
+      6.2
+    ],
+    "shellBands": 10
+  }
+]

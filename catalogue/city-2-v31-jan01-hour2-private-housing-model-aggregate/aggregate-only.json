@@ -1,0 +1,44 @@
+{
+  "release": "Nine Dragon current-source housing H25",
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "privateNewCompleteModelFamilies": 16,
+  "privateCompleteRepresentativeTriangles": 4792,
+  "previousVerifiedDistinctModelCorpus": 699,
+  "allNewNormalizedAndBinaryNovel": true,
+  "sourceFitOwnerCount": 415,
+  "originalNormalFovPositiveOwnerCount": 392,
+  "finalOwnerStatus": {
+    "material-only": 167,
+    "stock-held": 104,
+    "geometry": 144
+  },
+  "physicalInwardFaces": 350,
+  "physicalPocketCount": 613,
+  "physicalProjectedAreaM2": 1107.228210546489,
+  "protectedOriginalClosedAddressCount": 1810,
+  "exactCanonicalRegisterUniqueMatches": 1807,
+  "canonicalRegisterOwnerUnmatched": 3,
+  "initialTopologyHeldFaces": 182,
+  "wholeFaceScreenHeld": 39,
+  "actualOriginalMatchedCPUViews": 17,
+  "actualNormalMatchedCPUViews": 14,
+  "matchedSourceCPUAggregates": {
+    "stockTargetVisiblePixels": 153887,
+    "exactGuardScreenPixels": 129975,
+    "guardRGBBitExact": 129975,
+    "recessGeomPixels": 4326,
+    "fullFrameSignificantChangePixels": 7500,
+    "offTargetNativePositionAndRGBBitExactPixels": 17254113,
+    "occlusionTransitionPixels": 685
+  },
+  "normalOriginalMatchedCPUAggregates": {
+    "stockTargetVisiblePixels": 89209,
+    "exactGuardScreenPixels": 75463,
+    "guardRGBBitExact": 75463,
+    "recessGeomPixels": 2526,
+    "fullFrameSignificantChangePixels": 4533,
+    "offTargetNativePositionAndRGBBitExactPixels": 14246791,
+    "occlusionTransitionPixels": 550
+  },
+  "status": "Private complete source-fitted candidate GLBs held from public model publication due embedded original source provenance fields. No runtime integration, no new scenery, no gameplay or actual full source GPU. Public aggregate only if allowed. No hidden metadata redaction/reencoding."
+}

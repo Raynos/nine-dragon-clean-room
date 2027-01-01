@@ -1,0 +1,51 @@
+{
+  "scope": "All stock original serialized source arrays rehashed, owner-face tag reconstructed independently from exact current source native normal/tone and owner offsets; target/context cells disjoint, all context stock has no macro attribute and every original array byte preserved. Not GPU or rendered-pixel claim.",
+  "lenses": [
+    {
+      "lens": "archive-wide-4000ms",
+      "sourcePin": "76438c94347052e73e1384f053cf29a1f3a42646",
+      "sourceDataSHA256": "1086c44524eca23c94292e5b91042b19ae1b2ae7e9fb6878e61a8ad356edfc03",
+      "ownerCount": 278,
+      "exactFaceTags": 1112,
+      "banks": {
+        "context": {
+          "cells": 70,
+          "vertices": 526782,
+          "triangles": 247614,
+          "originalSourceBytes": 12979668,
+          "maskBytes": 0
+        },
+        "target": {
+          "cells": 15,
+          "vertices": 132579,
+          "triangles": 63477,
+          "originalSourceBytes": 3280725,
+          "maskBytes": 530316
+        }
+      }
+    },
+    {
+      "lens": "zone-tea-terraces",
+      "sourcePin": "76438c94347052e73e1384f053cf29a1f3a42646",
+      "sourceDataSHA256": "a7d1c00a3b8deb70af7516966c411db77a0f0dd89ed21e614e4f24f6ba028be3",
+      "ownerCount": 92,
+      "exactFaceTags": 368,
+      "banks": {
+        "context": {
+          "cells": 21,
+          "vertices": 169038,
+          "triangles": 80486,
+          "originalSourceBytes": 4177554,
+          "maskBytes": 0
+        },
+        "target": {
+          "cells": 5,
+          "vertices": 10272,
+          "triangles": 5136,
+          "originalSourceBytes": 256800,
+          "maskBytes": 41088
+        }
+      }
+    }
+  ]
+}

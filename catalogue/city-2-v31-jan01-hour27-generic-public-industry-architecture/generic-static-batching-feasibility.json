@@ -1,0 +1,91 @@
+{
+  "scope": "Actual GLB position buffers and node matrices loaded into Three.js CPU objects; generic opaque static instance helper executed, per-mesh ordering and all original matrix instances checked, original transparent objects preserved exactly. Textures not decoded and no GPU/render/gameplay/performance claim.",
+  "threeRevision": "187",
+  "models": [
+    {
+      "model": "circular-updraft-kiln-rotunda-firing-hall.glb",
+      "originalActualGLBNodes": 1270,
+      "actualSceneMeshObjectsAfterCPUHelper": 35,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 1270,
+      "maxLocalMatrixElementDifferenceFromOriginal": 9.155273446026513e-7,
+      "stats": {
+        "sourceMeshes": 1270,
+        "eligibleOpaque": 1270,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 1269,
+        "newInstancedMeshes": 34,
+        "estimatedOpaqueDrawObjectsSaved": 1235
+      }
+    },
+    {
+      "model": "dye-wash-sluice-hanging-gallery-court.glb",
+      "originalActualGLBNodes": 811,
+      "actualSceneMeshObjectsAfterCPUHelper": 26,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 811,
+      "maxLocalMatrixElementDifferenceFromOriginal": 8.392333974427402e-7,
+      "stats": {
+        "sourceMeshes": 811,
+        "eligibleOpaque": 811,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 810,
+        "newInstancedMeshes": 25,
+        "estimatedOpaqueDrawObjectsSaved": 785
+      }
+    },
+    {
+      "model": "open-radial-panoramic-civic-stair-terrace.glb",
+      "originalActualGLBNodes": 541,
+      "actualSceneMeshObjectsAfterCPUHelper": 52,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 541,
+      "maxLocalMatrixElementDifferenceFromOriginal": 6.103515630684342e-7,
+      "stats": {
+        "sourceMeshes": 541,
+        "eligibleOpaque": 541,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 535,
+        "newInstancedMeshes": 46,
+        "estimatedOpaqueDrawObjectsSaved": 489
+      }
+    },
+    {
+      "model": "stepped-four-level-woodblock-printing-veranda.glb",
+      "originalActualGLBNodes": 1453,
+      "actualSceneMeshObjectsAfterCPUHelper": 23,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 1453,
+      "maxLocalMatrixElementDifferenceFromOriginal": 4.760742182696731e-7,
+      "stats": {
+        "sourceMeshes": 1453,
+        "eligibleOpaque": 1453,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 1452,
+        "newInstancedMeshes": 22,
+        "estimatedOpaqueDrawObjectsSaved": 1430
+      }
+    },
+    {
+      "model": "stepped-thermal-court-water-galleries.glb",
+      "originalActualGLBNodes": 1080,
+      "actualSceneMeshObjectsAfterCPUHelper": 22,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 1080,
+      "maxLocalMatrixElementDifferenceFromOriginal": 7.629394538355427e-7,
+      "stats": {
+        "sourceMeshes": 1080,
+        "eligibleOpaque": 1080,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 1080,
+        "newInstancedMeshes": 22,
+        "estimatedOpaqueDrawObjectsSaved": 1058
+      }
+    }
+  ]
+}

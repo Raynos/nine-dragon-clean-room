@@ -1,0 +1,69 @@
+{
+  "prototype": "V4 original physical wall-only registered optical art; coarse source texture CPU filtered comparison",
+  "weathered": {
+    "faces": 303,
+    "texels": 7999845,
+    "exactPhysicalWallTexels": 5374027,
+    "artChangedOnlyWallTexels": 5374027,
+    "artSignificantWallLinear4pct": 5287577,
+    "exactOriginalOtherComponentTexels": 2625818,
+    "protectedOriginalReferenceCoverageEmissionBytes": 111997830,
+    "protectedOriginalFixtureGlassColorValues": 7877454
+  },
+  "sourceTeaSignificantRGB8VsStock": 341192,
+  "exactOriginalSourceEligibleMaskOffTargetChangesV4FullResolution": 0,
+  "lod": [
+    {
+      "linearTexelsPerMApprox": 12.0,
+      "actualOriginalFaces": 94,
+      "manualTileCount": 941,
+      "optimizedExactGutterShelfDimensions": [
+        2048,
+        1934
+      ],
+      "threeRGBA16FloatPageBytes": 95075168,
+      "productionOneRGBA8SRGBAlbedoAndOneRGBA16FloatEmissionBytes": 47545184
+    },
+    {
+      "linearTexelsPerMApprox": 6.0,
+      "actualOriginalFaces": 94,
+      "manualTileCount": 941,
+      "optimizedExactGutterShelfDimensions": [
+        1024,
+        1059
+      ],
+      "threeRGBA16FloatPageBytes": 26041184,
+      "productionOneRGBA8SRGBAlbedoAndOneRGBA16FloatEmissionBytes": 13028192,
+      "meanAbsRGBOnOriginalChangedSourceScreen": 1.4515095548944257,
+      "medianMaximumChannelDifference": 1.0,
+      "percentile90MaximumChannelDifference": 5.0,
+      "percentile95MaximumChannelDifference": 8.0,
+      "percentile99MaximumChannelDifference": 17.0,
+      "significantRGB8VersusHighResOnSameSource": 21797,
+      "candidateRGBChangesOutsideHighResChangedSrcMask": 90,
+      "maxDifferenceEntireCamera": 55,
+      "stockRawFrameExact": true
+    },
+    {
+      "linearTexelsPerMApprox": 3.0,
+      "actualOriginalFaces": 94,
+      "manualTileCount": 941,
+      "optimizedExactGutterShelfDimensions": [
+        1024,
+        304
+      ],
+      "threeRGBA16FloatPageBytes": 7486304,
+      "productionOneRGBA8SRGBAlbedoAndOneRGBA16FloatEmissionBytes": 3750752,
+      "meanAbsRGBOnOriginalChangedSourceScreen": 4.125994971917045,
+      "medianMaximumChannelDifference": 3.0,
+      "percentile90MaximumChannelDifference": 14.0,
+      "percentile95MaximumChannelDifference": 19.0,
+      "percentile99MaximumChannelDifference": 34.0,
+      "significantRGB8VersusHighResOnSameSource": 80207,
+      "candidateRGBChangesOutsideHighResChangedSrcMask": 114,
+      "maxDifferenceEntireCamera": 86,
+      "stockRawFrameExact": true
+    }
+  ],
+  "scope": "CPU same authored original source Tea camera and simplified source optical diagnostic, not gameplay or native runtime proof. Coarser optical texture filtering displaces a few source coverage edge contributions; use independent raw physical source admission to restrict writes. 8-bit sRGB production art plus 16F emission estimate is shelf occupancy only, not tested runtime quantization."
+}

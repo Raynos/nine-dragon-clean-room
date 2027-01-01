@@ -1,0 +1,82 @@
+{
+  "source": "zone/hanging-village",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "zone/hanging-village",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "hanging-village/view",
+    "feet": {
+      "x": -175,
+      "y": 358.445,
+      "z": -123.8
+    },
+    "headingDegrees": 29.999999999999996,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.665191429188092,
+    "eyes": [
+      -177.40234479813813,
+      360.4693534895098,
+      -126.72115743136382
+    ],
+    "target": [
+      -167.49966411072242,
+      357.6858914703085,
+      -109.56921134962872
+    ],
+    "arm": 3.7678014928942054,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "0,5,1",
+      "0,5,2",
+      "1,5,1",
+      "1,5,2"
+    ],
+    "stockSolids": 8224,
+    "fov": 52,
+    "eye": [
+      -177.40234479813813,
+      360.4693534895098,
+      -126.72115743136382
+    ],
+    "hero": {
+      "x": -175,
+      "y": 358.445,
+      "z": -123.8
+    }
+  },
+  "eye": [
+    -177.40234479813813,
+    360.4693534895098,
+    -126.72115743136382
+  ],
+  "at": [
+    -167.49966411072242,
+    357.6858914703085,
+    -109.56921134962872
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 795366,
+  "vertices": 1673790,
+  "cells": 146,
+  "nearTarget": 20,
+  "farTarget": 32,
+  "nativeInfo": {
+    "source": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

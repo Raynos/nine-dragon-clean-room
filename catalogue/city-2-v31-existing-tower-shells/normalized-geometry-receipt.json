@@ -1,0 +1,32 @@
+[
+  {
+    "file": "01-south-cast-spandrel.glb",
+    "sourceVertexCount": 870,
+    "normalizedGeometrySha256": "39c78d4f8a275340609a874512434ee9cd38dd7ccd78c15c84c12af635a847c3",
+    "binarySha256": "662c1f647d5659e4946c6e001116ad8a73cbc3413a1ab25473e20842e977dad2"
+  },
+  {
+    "file": "02-tall-east-ward-arcade.glb",
+    "sourceVertexCount": 1194,
+    "normalizedGeometrySha256": "e4439fb88e61457f3ba25cf45c4d8018f61f56d52c911014cecabf3f21815e5b",
+    "binarySha256": "af7e1f9bac35c8ab1df79b192be7a7f88f7d0246e266dcffc48c78bfe049c42b"
+  },
+  {
+    "file": "03-high-west-ashlar-panel.glb",
+    "sourceVertexCount": 528,
+    "normalizedGeometrySha256": "8ca5d6e8352e6a5cfbffaed0d410ea5f87f93c2336e839691a2f841de39504ef",
+    "binarySha256": "7323ac1839932f0037b6e65129b8fe3fc7360d94ec4ec064c4e5b6626742c1d7"
+  },
+  {
+    "file": "04-north-east-ward-reed-return.glb",
+    "sourceVertexCount": 870,
+    "normalizedGeometrySha256": "9b8ae1406f3478a2536ac84a9d458101cd38245701ef7050aad60cfe94ba2058",
+    "binarySha256": "a12d265bd9c26ce939f1a6f895a5f6c4ab42dec3ad380edeb19ea3352e0f3526"
+  },
+  {
+    "file": "05-original-transfer-fascia.glb",
+    "sourceVertexCount": 114,
+    "normalizedGeometrySha256": "1150d0272d62b59725f7f9fefa7919a2c0336e2e4afdad177490ac4b5a466cbb",
+    "binarySha256": "63908e42a2da252e351a3a1dc4f776f49b8d3fcee6a3f3c8a45fc1b1082d3912"
+  }
+]

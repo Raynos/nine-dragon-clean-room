@@ -1,0 +1,10 @@
+zone-goodnight-bridge admitted 12 target cells 5 context cells 59 tagged faces 48 rank 31153 area 32173 held 0 exclusions {
+  nearCells: 12,
+  coverRows: 5221,
+  skylineRows: 5,
+  notFarRows: 238179,
+  emptyCells: 3,
+  offFrustumCells: 251
+}
+(node:7) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

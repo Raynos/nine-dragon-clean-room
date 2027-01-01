@@ -1,0 +1,192 @@
+[
+  {
+    "file": "01-plinth-buttress-relief.glb",
+    "source": {
+      "piece": "23657",
+      "row": 263414,
+      "activePieceIndex": 23505,
+      "group": "2700",
+      "cell": "6,4,5",
+      "center": [
+        141.887,
+        265.208,
+        113.331
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9415440651830208,
+        "z": 0,
+        "w": -0.33688985339221994
+      },
+      "face": 4,
+      "paint": {
+        "as": 70,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "96a42d67fa9eb9ba2f0d18f7883e209d7cde6189fa0e06646ee011feec44a109",
+      "priorFirstHit": false
+    },
+    "design": "01-plinth-buttress-relief",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "b479886b7168a30c04ecb656cea4500b94cebdcf937e6eced48296e49ea98f0f"
+  },
+  {
+    "file": "02-transfer-spandrel.glb",
+    "source": {
+      "piece": "22891",
+      "row": 261588,
+      "activePieceIndex": 22739,
+      "group": "2700",
+      "cell": "5,4,5",
+      "center": [
+        93.331,
+        276.625,
+        118.113
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9039892931234433,
+        "z": 0,
+        "w": 0.4275550934302822
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "dfa9ea94c59830bf43521758d24811cc3d85b731431fc22e343ed015b5388e39",
+      "priorFirstHit": false
+    },
+    "design": "02-transfer-spandrel",
+    "triangles": 102,
+    "vertices": 306,
+    "sha256": "dc190e267d1c1b0b27ff7baa2b13897e1d94460367185d5d26587d25884e1225"
+  },
+  {
+    "file": "03-ashlar-coffer-field.glb",
+    "source": {
+      "piece": "22698",
+      "row": 261395,
+      "activePieceIndex": 22546,
+      "group": "2700",
+      "cell": "5,4,6",
+      "center": [
+        123.382,
+        299.458,
+        174.334
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.049067674327418015,
+        "z": 0,
+        "w": 0.9987954562051724
+      },
+      "face": 4,
+      "paint": {
+        "as": 75,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "3b906c4a6b78b8436c9bf0c644d27458cc999f533f624bb604f5d94aad29ed87",
+      "priorFirstHit": false
+    },
+    "design": "03-ashlar-coffer-field",
+    "triangles": 62,
+    "vertices": 186,
+    "sha256": "9bef6eee3e42a71629c5e3704873f678e5ecc57a413c6b6d6260ce9485c75538"
+  },
+  {
+    "file": "04-terracotta-bay-fold.glb",
+    "source": {
+      "piece": "23606",
+      "row": 263363,
+      "activePieceIndex": 23454,
+      "group": "2700",
+      "cell": "5,4,5",
+      "center": [
+        123.382,
+        299.458,
+        105.666
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9987954562051724,
+        "z": 0,
+        "w": -0.04906767432741801
+      },
+      "face": 4,
+      "paint": {
+        "as": 75,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "0e2c3abb1c3278103a1ef8798d1a34e2beaa05850ad6f24afc5def14c2e551a8",
+      "priorFirstHit": false
+    },
+    "design": "04-terracotta-bay-fold",
+    "triangles": 224,
+    "vertices": 672,
+    "sha256": "aee38404c301be9c9784909e4f5fec4813b8688a0ceab7c3588da40e6072b2ed"
+  },
+  {
+    "file": "05-splay-transition-casing.glb",
+    "source": {
+      "piece": "22672",
+      "row": 261369,
+      "activePieceIndex": 22520,
+      "group": "2700",
+      "cell": "6,5,6",
+      "center": [
+        136.263,
+        322.292,
+        170.426
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.24298017990326387,
+        "z": 0,
+        "w": 0.970031253194544
+      },
+      "face": 4,
+      "paint": {
+        "as": 70,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "d60c48d9c2f66e42fa6a3ca1997416b0cdb61e53442b8e6aff5c21a1cea757b4",
+      "priorFirstHit": false
+    },
+    "design": "05-splay-transition-casing",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "5be9f47b02b8bd003af5624f828919a2dd1b343af94a25d18b759950163e4ff7"
+  }
+]

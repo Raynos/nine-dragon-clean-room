@@ -1,0 +1,197 @@
+{
+  "stableIDsCurrentAdmitted": 194,
+  "priorLocalPlacementsManifests": [
+    {
+      "package": "nd2-v31-hour2-housing",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour3-drowned",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour3-round",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour3-well",
+      "distinctStableIDs": 929,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour3-white-wards",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour4-adjacent-housing",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour4-blindbacks",
+      "distinctStableIDs": 261,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour4-kitchen-line",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour4-west-market",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour5-2664",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour5-5053",
+      "distinctStableIDs": 108,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour5-bridge",
+      "distinctStableIDs": 6,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour5-hanging",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour5-station",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour6-100",
+      "distinctStableIDs": 3,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour6-2668",
+      "distinctStableIDs": 0,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour6-5045",
+      "distinctStableIDs": 24,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour6-crossing",
+      "distinctStableIDs": 368,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour6-white-bank",
+      "distinctStableIDs": 142,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour7-infra",
+      "distinctStableIDs": 28,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour7-lower",
+      "distinctStableIDs": 210,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour7-middle",
+      "distinctStableIDs": 210,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour7-upper",
+      "distinctStableIDs": 156,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour7-white",
+      "distinctStableIDs": 113,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour8-2640-2665",
+      "distinctStableIDs": 170,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour8-2664",
+      "distinctStableIDs": 109,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour8-5062",
+      "distinctStableIDs": 276,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour8-flight-banks",
+      "distinctStableIDs": 259,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour8-flight-towers",
+      "distinctStableIDs": 18,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour8-major",
+      "distinctStableIDs": 5,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour8-major-column",
+      "distinctStableIDs": 32,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour9-1966",
+      "distinctStableIDs": 5,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour9-2571",
+      "distinctStableIDs": 127,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour9-2634",
+      "distinctStableIDs": 81,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour9-2663",
+      "distinctStableIDs": 44,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour9-more-shells",
+      "distinctStableIDs": 8,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour9-steel",
+      "distinctStableIDs": 6,
+      "overlap": []
+    },
+    {
+      "package": "nd2-v31-hour9-ward-towers",
+      "distinctStableIDs": 10,
+      "overlap": []
+    }
+  ],
+  "overlap": [],
+  "scope": "Exact stable ID check against local previous packages with placements manifests; no global claim about external unpublished work or old source-key formats."
+}

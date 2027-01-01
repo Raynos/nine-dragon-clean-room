@@ -1,0 +1,1039 @@
+{
+  "scope": "Independent actual binary GLB triangle/winding/normal/closed shell/physical repeat UV and embedded PBR texture validity/seam checks, standalone generic assets, no source binding or installed scene.",
+  "modelDesigns": 5,
+  "uniqueStoredIndexedTriangles": 110400,
+  "renderedNodeInstanceTriangles": 110400,
+  "bytes": 10123620,
+  "models": [
+    {
+      "file": "covered-goods-tram-transfer-terminal.glb",
+      "triangles": 20740,
+      "bytes": 1890744,
+      "sha256": "670ec59431fac6feebb58e5e0fedd7271fd7f948887a01d08618e9578fcc402a",
+      "geometrysha256": "e3be869dda5d56fe877c35681a021fa9b326bcb6f5c88c9d8ebfdfeab15e5198",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 20740,
+      "closedPositiveVolumeShells": 621,
+      "renderedClosedPositiveVolumeShells": 621,
+      "smallestClosedShellVolume": 0.003689233256718584,
+      "minActualNormalDot": 0.9999825626714501,
+      "minimumDoubledTriangleArea": 9.020822656126643e-05,
+      "genericRoleCount": 31,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 21,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "bronze-copper base",
+          "bytes": 14614,
+          "sha256": "7bcc191229b5c62ca8a3a04336f8cefdfcddd0b152f60f41b605c39768fa1577",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "bronze-copper normal",
+          "bytes": 7638,
+          "sha256": "87006aab598279da22fd75e1f46d8c03f6b5250aa7cb12bb9b13ca014ddedb34",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "bronze-copper mr",
+          "bytes": 19198,
+          "sha256": "47d8bcaef14cad6e718448270bfdc100c34554608af45a82ff48d20e90bd9b1b",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic base",
+          "bytes": 10262,
+          "sha256": "6151972b42b68171b858a4fac71fe5227da8894d80b2d03348b2a0988ccfdc1f",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic normal",
+          "bytes": 8052,
+          "sha256": "d7b843b071e0e16469d14dade94186410293ae4676d9853cfdc433bb2d586369",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic mr",
+          "bytes": 15110,
+          "sha256": "eca4ab4b0eb4a699afc510d4d5ef2292734a0db9196ab27484b61633e34449b0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster base",
+          "bytes": 13431,
+          "sha256": "d7b7268e3be7d3882e47f4eaaeb4de717cfe4d33e09df173193dec8d8334f5bb",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster normal",
+          "bytes": 7042,
+          "sha256": "abb49b9b57fa4996dac99419ec0ad57243c2add1b2b9160892b8e7eedfa2df09",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster mr",
+          "bytes": 15697,
+          "sha256": "9835f4a4dbaa3b4910dda8b66e727a086bfce7398388a0a4d027190b93b3c05d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone base",
+          "bytes": 15866,
+          "sha256": "052042ee35869f7ff095583a7defbcad7d4c84fd3306444c0b00512e7646bf86",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone normal",
+          "bytes": 12508,
+          "sha256": "d67517f82201de58b9a4176547088646fd25c110b28e7e449dfb14f759d9f036",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone mr",
+          "bytes": 21541,
+          "sha256": "27be730bfbfd832586cd0c506289c4695a5042602861e5d6d1c5957cbea6dba0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber base",
+          "bytes": 29533,
+          "sha256": "652dc5a17038804cc840e0a00e43afb36aed8ce07be34a8750929ec3cc74a9ab",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber normal",
+          "bytes": 23542,
+          "sha256": "2041fd9f40b5feab897489ad165480d51d389624af242dd93e33ef4ab62e7266",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber mr",
+          "bytes": 15739,
+          "sha256": "a4bc3c2b2118848ef47e4d422075d7f4abff2311099806428ebbb114e91d58a4",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron base",
+          "bytes": 15011,
+          "sha256": "9ab6497f43d89748509590ccb999ddde9f417086843dae57c94390d739275dbc",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron normal",
+          "bytes": 8036,
+          "sha256": "3a26fe39b319cd351ae73ae7afb07d994d7fc55d325a1744a31ae2277cf5253a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron mr",
+          "bytes": 22428,
+          "sha256": "7032133632305a932c4ce8d07069a3e1f1f957cf167bb2c3bee024bebe9e5bb6",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet base",
+          "bytes": 13022,
+          "sha256": "b9e4d2bf3d95c43f6fa1be43116f4aa884457aeb2d987ef962a3d143d37d550a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet normal",
+          "bytes": 7303,
+          "sha256": "7ea965c535f2101efb46cd41532d8b3b10d2010b4c552df25fd1ba737da9bc36",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet mr",
+          "bytes": 17566,
+          "sha256": "256cd36a260419daa0d47bf995ed80befc777a41d1be72e0043f93d7f6921e1f",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    },
+    {
+      "file": "multi-tier-fish-exchange-sorting-hall.glb",
+      "triangles": 34496,
+      "bytes": 3138572,
+      "sha256": "6eeb4f84701b665b8dfe5374943ad26d4ef7fed61e0178f416eb5d08294520e1",
+      "geometrysha256": "a41b6784464903885da1a34ddbe9c40ef0aa0c1485a3e2e5155a6e456fc83df0",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 34496,
+      "closedPositiveVolumeShells": 936,
+      "renderedClosedPositiveVolumeShells": 936,
+      "smallestClosedShellVolume": 0.0006467952271413082,
+      "minActualNormalDot": 0.9999879099500668,
+      "minimumDoubledTriangleArea": 5.773216375832091e-05,
+      "genericRoleCount": 50,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 21,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "bronze-copper base",
+          "bytes": 14614,
+          "sha256": "7bcc191229b5c62ca8a3a04336f8cefdfcddd0b152f60f41b605c39768fa1577",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "bronze-copper normal",
+          "bytes": 7638,
+          "sha256": "87006aab598279da22fd75e1f46d8c03f6b5250aa7cb12bb9b13ca014ddedb34",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "bronze-copper mr",
+          "bytes": 19198,
+          "sha256": "47d8bcaef14cad6e718448270bfdc100c34554608af45a82ff48d20e90bd9b1b",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic base",
+          "bytes": 10262,
+          "sha256": "6151972b42b68171b858a4fac71fe5227da8894d80b2d03348b2a0988ccfdc1f",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic normal",
+          "bytes": 8052,
+          "sha256": "d7b843b071e0e16469d14dade94186410293ae4676d9853cfdc433bb2d586369",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic mr",
+          "bytes": 15110,
+          "sha256": "eca4ab4b0eb4a699afc510d4d5ef2292734a0db9196ab27484b61633e34449b0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster base",
+          "bytes": 13431,
+          "sha256": "d7b7268e3be7d3882e47f4eaaeb4de717cfe4d33e09df173193dec8d8334f5bb",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster normal",
+          "bytes": 7042,
+          "sha256": "abb49b9b57fa4996dac99419ec0ad57243c2add1b2b9160892b8e7eedfa2df09",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster mr",
+          "bytes": 15697,
+          "sha256": "9835f4a4dbaa3b4910dda8b66e727a086bfce7398388a0a4d027190b93b3c05d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone base",
+          "bytes": 15866,
+          "sha256": "052042ee35869f7ff095583a7defbcad7d4c84fd3306444c0b00512e7646bf86",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone normal",
+          "bytes": 12508,
+          "sha256": "d67517f82201de58b9a4176547088646fd25c110b28e7e449dfb14f759d9f036",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone mr",
+          "bytes": 21541,
+          "sha256": "27be730bfbfd832586cd0c506289c4695a5042602861e5d6d1c5957cbea6dba0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber base",
+          "bytes": 29533,
+          "sha256": "652dc5a17038804cc840e0a00e43afb36aed8ce07be34a8750929ec3cc74a9ab",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber normal",
+          "bytes": 23542,
+          "sha256": "2041fd9f40b5feab897489ad165480d51d389624af242dd93e33ef4ab62e7266",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber mr",
+          "bytes": 15739,
+          "sha256": "a4bc3c2b2118848ef47e4d422075d7f4abff2311099806428ebbb114e91d58a4",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron base",
+          "bytes": 15011,
+          "sha256": "9ab6497f43d89748509590ccb999ddde9f417086843dae57c94390d739275dbc",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron normal",
+          "bytes": 8036,
+          "sha256": "3a26fe39b319cd351ae73ae7afb07d994d7fc55d325a1744a31ae2277cf5253a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron mr",
+          "bytes": 22428,
+          "sha256": "7032133632305a932c4ce8d07069a3e1f1f957cf167bb2c3bee024bebe9e5bb6",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet base",
+          "bytes": 13022,
+          "sha256": "b9e4d2bf3d95c43f6fa1be43116f4aa884457aeb2d987ef962a3d143d37d550a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet normal",
+          "bytes": 7303,
+          "sha256": "7ea965c535f2101efb46cd41532d8b3b10d2010b4c552df25fd1ba737da9bc36",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet mr",
+          "bytes": 17566,
+          "sha256": "256cd36a260419daa0d47bf995ed80befc777a41d1be72e0043f93d7f6921e1f",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    },
+    {
+      "file": "octagonal-stacked-receiving-shaft-chamber.glb",
+      "triangles": 22600,
+      "bytes": 1932556,
+      "sha256": "6b71b000015a97d4016b5e64e40a2a39c8cbf61929ace4edf40e688988ec4d3e",
+      "geometrysha256": "1b7fccf96335abdc9a6c558f9836f2587bc4296740d5ea128750f3f921387f18",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 22600,
+      "closedPositiveVolumeShells": 365,
+      "renderedClosedPositiveVolumeShells": 365,
+      "smallestClosedShellVolume": 0.0028331851919415597,
+      "minActualNormalDot": 0.9999839001664514,
+      "minimumDoubledTriangleArea": 5.7732163813019555e-05,
+      "genericRoleCount": 24,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 18,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "bronze-copper base",
+          "bytes": 14614,
+          "sha256": "7bcc191229b5c62ca8a3a04336f8cefdfcddd0b152f60f41b605c39768fa1577",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "bronze-copper normal",
+          "bytes": 7638,
+          "sha256": "87006aab598279da22fd75e1f46d8c03f6b5250aa7cb12bb9b13ca014ddedb34",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "bronze-copper mr",
+          "bytes": 19198,
+          "sha256": "47d8bcaef14cad6e718448270bfdc100c34554608af45a82ff48d20e90bd9b1b",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic base",
+          "bytes": 10262,
+          "sha256": "6151972b42b68171b858a4fac71fe5227da8894d80b2d03348b2a0988ccfdc1f",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic normal",
+          "bytes": 8052,
+          "sha256": "d7b843b071e0e16469d14dade94186410293ae4676d9853cfdc433bb2d586369",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "glazed-ceramic mr",
+          "bytes": 15110,
+          "sha256": "eca4ab4b0eb4a699afc510d4d5ef2292734a0db9196ab27484b61633e34449b0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster base",
+          "bytes": 13431,
+          "sha256": "d7b7268e3be7d3882e47f4eaaeb4de717cfe4d33e09df173193dec8d8334f5bb",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster normal",
+          "bytes": 7042,
+          "sha256": "abb49b9b57fa4996dac99419ec0ad57243c2add1b2b9160892b8e7eedfa2df09",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster mr",
+          "bytes": 15697,
+          "sha256": "9835f4a4dbaa3b4910dda8b66e727a086bfce7398388a0a4d027190b93b3c05d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone base",
+          "bytes": 15866,
+          "sha256": "052042ee35869f7ff095583a7defbcad7d4c84fd3306444c0b00512e7646bf86",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone normal",
+          "bytes": 12508,
+          "sha256": "d67517f82201de58b9a4176547088646fd25c110b28e7e449dfb14f759d9f036",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone mr",
+          "bytes": 21541,
+          "sha256": "27be730bfbfd832586cd0c506289c4695a5042602861e5d6d1c5957cbea6dba0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber base",
+          "bytes": 29533,
+          "sha256": "652dc5a17038804cc840e0a00e43afb36aed8ce07be34a8750929ec3cc74a9ab",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber normal",
+          "bytes": 23542,
+          "sha256": "2041fd9f40b5feab897489ad165480d51d389624af242dd93e33ef4ab62e7266",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber mr",
+          "bytes": 15739,
+          "sha256": "a4bc3c2b2118848ef47e4d422075d7f4abff2311099806428ebbb114e91d58a4",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron base",
+          "bytes": 15011,
+          "sha256": "9ab6497f43d89748509590ccb999ddde9f417086843dae57c94390d739275dbc",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron normal",
+          "bytes": 8036,
+          "sha256": "3a26fe39b319cd351ae73ae7afb07d994d7fc55d325a1744a31ae2277cf5253a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron mr",
+          "bytes": 22428,
+          "sha256": "7032133632305a932c4ce8d07069a3e1f1f957cf167bb2c3bee024bebe9e5bb6",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    },
+    {
+      "file": "rail-maintenance-arcade-underplatform.glb",
+      "triangles": 19260,
+      "bytes": 1832848,
+      "sha256": "bdfff26fae28181e0c160148037dfe4ffb51f22ca8f698a318c96ea5b63cd533",
+      "geometrysha256": "c2561ecc74ab7b7ffb635ab2e24016ba0edab4a89effa197da40fd7049b3b99d",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 19260,
+      "closedPositiveVolumeShells": 735,
+      "renderedClosedPositiveVolumeShells": 735,
+      "smallestClosedShellVolume": 0.0022795992648780923,
+      "minActualNormalDot": 0.9999850594809199,
+      "minimumDoubledTriangleArea": 5.773216375832091e-05,
+      "genericRoleCount": 29,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 15,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "lime-plaster base",
+          "bytes": 13431,
+          "sha256": "d7b7268e3be7d3882e47f4eaaeb4de717cfe4d33e09df173193dec8d8334f5bb",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster normal",
+          "bytes": 7042,
+          "sha256": "abb49b9b57fa4996dac99419ec0ad57243c2add1b2b9160892b8e7eedfa2df09",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster mr",
+          "bytes": 15697,
+          "sha256": "9835f4a4dbaa3b4910dda8b66e727a086bfce7398388a0a4d027190b93b3c05d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone base",
+          "bytes": 15866,
+          "sha256": "052042ee35869f7ff095583a7defbcad7d4c84fd3306444c0b00512e7646bf86",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone normal",
+          "bytes": 12508,
+          "sha256": "d67517f82201de58b9a4176547088646fd25c110b28e7e449dfb14f759d9f036",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone mr",
+          "bytes": 21541,
+          "sha256": "27be730bfbfd832586cd0c506289c4695a5042602861e5d6d1c5957cbea6dba0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber base",
+          "bytes": 29533,
+          "sha256": "652dc5a17038804cc840e0a00e43afb36aed8ce07be34a8750929ec3cc74a9ab",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber normal",
+          "bytes": 23542,
+          "sha256": "2041fd9f40b5feab897489ad165480d51d389624af242dd93e33ef4ab62e7266",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber mr",
+          "bytes": 15739,
+          "sha256": "a4bc3c2b2118848ef47e4d422075d7f4abff2311099806428ebbb114e91d58a4",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron base",
+          "bytes": 15011,
+          "sha256": "9ab6497f43d89748509590ccb999ddde9f417086843dae57c94390d739275dbc",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron normal",
+          "bytes": 8036,
+          "sha256": "3a26fe39b319cd351ae73ae7afb07d994d7fc55d325a1744a31ae2277cf5253a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron mr",
+          "bytes": 22428,
+          "sha256": "7032133632305a932c4ce8d07069a3e1f1f957cf167bb2c3bee024bebe9e5bb6",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet base",
+          "bytes": 13022,
+          "sha256": "b9e4d2bf3d95c43f6fa1be43116f4aa884457aeb2d987ef962a3d143d37d550a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet normal",
+          "bytes": 7303,
+          "sha256": "7ea965c535f2101efb46cd41532d8b3b10d2010b4c552df25fd1ba737da9bc36",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet mr",
+          "bytes": 17566,
+          "sha256": "256cd36a260419daa0d47bf995ed80befc777a41d1be72e0043f93d7f6921e1f",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    },
+    {
+      "file": "staggered-suspended-exterior-stair-court.glb",
+      "triangles": 13304,
+      "bytes": 1328900,
+      "sha256": "62007146cb73c2d74d3aa7f92277137416e2a2f80ce41e7f4261c9503b3a7dd3",
+      "geometrysha256": "ed66505db2125e5433df2ef6b0fee215b9d086d0c152765b46f9ac59ca43ebb6",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 13304,
+      "closedPositiveVolumeShells": 588,
+      "renderedClosedPositiveVolumeShells": 588,
+      "smallestClosedShellVolume": 0.004274978286427933,
+      "minActualNormalDot": 0.9999853776051731,
+      "minimumDoubledTriangleArea": 9.020822656126643e-05,
+      "genericRoleCount": 54,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 18,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "bronze-copper base",
+          "bytes": 14614,
+          "sha256": "7bcc191229b5c62ca8a3a04336f8cefdfcddd0b152f60f41b605c39768fa1577",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "bronze-copper normal",
+          "bytes": 7638,
+          "sha256": "87006aab598279da22fd75e1f46d8c03f6b5250aa7cb12bb9b13ca014ddedb34",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "bronze-copper mr",
+          "bytes": 19198,
+          "sha256": "47d8bcaef14cad6e718448270bfdc100c34554608af45a82ff48d20e90bd9b1b",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster base",
+          "bytes": 13431,
+          "sha256": "d7b7268e3be7d3882e47f4eaaeb4de717cfe4d33e09df173193dec8d8334f5bb",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster normal",
+          "bytes": 7042,
+          "sha256": "abb49b9b57fa4996dac99419ec0ad57243c2add1b2b9160892b8e7eedfa2df09",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster mr",
+          "bytes": 15697,
+          "sha256": "9835f4a4dbaa3b4910dda8b66e727a086bfce7398388a0a4d027190b93b3c05d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone base",
+          "bytes": 15866,
+          "sha256": "052042ee35869f7ff095583a7defbcad7d4c84fd3306444c0b00512e7646bf86",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone normal",
+          "bytes": 12508,
+          "sha256": "d67517f82201de58b9a4176547088646fd25c110b28e7e449dfb14f759d9f036",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "mineral-stone mr",
+          "bytes": 21541,
+          "sha256": "27be730bfbfd832586cd0c506289c4695a5042602861e5d6d1c5957cbea6dba0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber base",
+          "bytes": 29533,
+          "sha256": "652dc5a17038804cc840e0a00e43afb36aed8ce07be34a8750929ec3cc74a9ab",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber normal",
+          "bytes": 23542,
+          "sha256": "2041fd9f40b5feab897489ad165480d51d389624af242dd93e33ef4ab62e7266",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber mr",
+          "bytes": 15739,
+          "sha256": "a4bc3c2b2118848ef47e4d422075d7f4abff2311099806428ebbb114e91d58a4",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron base",
+          "bytes": 15011,
+          "sha256": "9ab6497f43d89748509590ccb999ddde9f417086843dae57c94390d739275dbc",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron normal",
+          "bytes": 8036,
+          "sha256": "3a26fe39b319cd351ae73ae7afb07d994d7fc55d325a1744a31ae2277cf5253a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron mr",
+          "bytes": 22428,
+          "sha256": "7032133632305a932c4ce8d07069a3e1f1f957cf167bb2c3bee024bebe9e5bb6",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet base",
+          "bytes": 13022,
+          "sha256": "b9e4d2bf3d95c43f6fa1be43116f4aa884457aeb2d987ef962a3d143d37d550a",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet normal",
+          "bytes": 7303,
+          "sha256": "7ea965c535f2101efb46cd41532d8b3b10d2010b4c552df25fd1ba737da9bc36",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "rolled-sheet mr",
+          "bytes": 17566,
+          "sha256": "256cd36a260419daa0d47bf995ed80befc777a41d1be72e0043f93d7f6921e1f",
+          "dimensions": [
+            128,
+            128
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    }
+  ]
+}

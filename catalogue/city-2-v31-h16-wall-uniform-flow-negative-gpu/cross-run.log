@@ -1,0 +1,523 @@
+{
+  "parentOriginalRepeatAcrossBrowsers": {
+    "changed": 3,
+    "significant": 0,
+    "maxDelta": 7,
+    "aboveOnePositionsXY": [
+      [
+        32,
+        93,
+        7
+      ],
+      [
+        32,
+        94,
+        7
+      ],
+      [
+        175,
+        120,
+        7
+      ]
+    ]
+  },
+  "parentOptInStockRepeat": {
+    "changed": 2,
+    "significant": 0,
+    "maxDelta": 6,
+    "aboveOnePositionsXY": [
+      [
+        32,
+        94,
+        6
+      ]
+    ]
+  },
+  "parentCandidateRepeat": {
+    "changed": 1,
+    "significant": 0,
+    "maxDelta": 7,
+    "aboveOnePositionsXY": [
+      [
+        175,
+        120,
+        7
+      ]
+    ]
+  },
+  "uniformOptInStockVsOriginal": {
+    "changed": 65253,
+    "significant": 56739,
+    "maxDelta": 199,
+    "aboveOnePositionsXY": [
+      [
+        10,
+        92,
+        3
+      ],
+      [
+        11,
+        92,
+        3
+      ],
+      [
+        12,
+        92,
+        4
+      ],
+      [
+        13,
+        92,
+        2
+      ],
+      [
+        14,
+        92,
+        3
+      ],
+      [
+        15,
+        92,
+        3
+      ],
+      [
+        16,
+        92,
+        3
+      ],
+      [
+        10,
+        93,
+        3
+      ],
+      [
+        11,
+        93,
+        3
+      ],
+      [
+        12,
+        93,
+        3
+      ],
+      [
+        13,
+        93,
+        3
+      ],
+      [
+        14,
+        93,
+        3
+      ],
+      [
+        15,
+        93,
+        3
+      ],
+      [
+        16,
+        93,
+        3
+      ],
+      [
+        17,
+        93,
+        3
+      ],
+      [
+        18,
+        93,
+        3
+      ],
+      [
+        19,
+        93,
+        3
+      ],
+      [
+        20,
+        93,
+        3
+      ],
+      [
+        21,
+        93,
+        5
+      ],
+      [
+        22,
+        93,
+        7
+      ]
+    ]
+  },
+  "uniformOptInStockRepeat": {
+    "changed": 2,
+    "significant": 1,
+    "maxDelta": 9,
+    "aboveOnePositionsXY": [
+      [
+        32,
+        93,
+        5
+      ],
+      [
+        32,
+        94,
+        9
+      ]
+    ]
+  },
+  "uniformCandidateRepeat": {
+    "changed": 2,
+    "significant": 2,
+    "maxDelta": 17,
+    "aboveOnePositionsXY": [
+      [
+        32,
+        93,
+        12
+      ],
+      [
+        32,
+        94,
+        17
+      ]
+    ]
+  },
+  "uniformRestore": {
+    "changed": 2,
+    "significant": 0,
+    "maxDelta": 5,
+    "aboveOnePositionsXY": [
+      [
+        32,
+        94,
+        5
+      ]
+    ]
+  },
+  "crossRunStock": {
+    "changed": 65253,
+    "significant": 56739,
+    "maxDelta": 199,
+    "aboveOnePositionsXY": [
+      [
+        10,
+        92,
+        3
+      ],
+      [
+        11,
+        92,
+        3
+      ],
+      [
+        12,
+        92,
+        4
+      ],
+      [
+        13,
+        92,
+        2
+      ],
+      [
+        14,
+        92,
+        3
+      ],
+      [
+        15,
+        92,
+        3
+      ],
+      [
+        16,
+        92,
+        3
+      ],
+      [
+        10,
+        93,
+        3
+      ],
+      [
+        11,
+        93,
+        3
+      ],
+      [
+        12,
+        93,
+        3
+      ],
+      [
+        13,
+        93,
+        3
+      ],
+      [
+        14,
+        93,
+        3
+      ],
+      [
+        15,
+        93,
+        3
+      ],
+      [
+        16,
+        93,
+        3
+      ],
+      [
+        17,
+        93,
+        3
+      ],
+      [
+        18,
+        93,
+        3
+      ],
+      [
+        19,
+        93,
+        3
+      ],
+      [
+        20,
+        93,
+        3
+      ],
+      [
+        21,
+        93,
+        5
+      ],
+      [
+        22,
+        93,
+        7
+      ]
+    ]
+  },
+  "crossRunCandidate": {
+    "changed": 65253,
+    "significant": 56662,
+    "maxDelta": 199,
+    "aboveOnePositionsXY": [
+      [
+        10,
+        92,
+        3
+      ],
+      [
+        11,
+        92,
+        3
+      ],
+      [
+        12,
+        92,
+        4
+      ],
+      [
+        13,
+        92,
+        2
+      ],
+      [
+        14,
+        92,
+        3
+      ],
+      [
+        15,
+        92,
+        3
+      ],
+      [
+        16,
+        92,
+        3
+      ],
+      [
+        10,
+        93,
+        3
+      ],
+      [
+        11,
+        93,
+        3
+      ],
+      [
+        12,
+        93,
+        3
+      ],
+      [
+        13,
+        93,
+        3
+      ],
+      [
+        14,
+        93,
+        3
+      ],
+      [
+        15,
+        93,
+        3
+      ],
+      [
+        16,
+        93,
+        3
+      ],
+      [
+        17,
+        93,
+        3
+      ],
+      [
+        18,
+        93,
+        3
+      ],
+      [
+        19,
+        93,
+        3
+      ],
+      [
+        20,
+        93,
+        3
+      ],
+      [
+        21,
+        93,
+        5
+      ],
+      [
+        22,
+        93,
+        7
+      ]
+    ]
+  },
+  "crossRunGeometryOnly": {
+    "changed": 65253,
+    "significant": 56709,
+    "maxDelta": 199,
+    "aboveOnePositionsXY": [
+      [
+        10,
+        92,
+        3
+      ],
+      [
+        11,
+        92,
+        3
+      ],
+      [
+        12,
+        92,
+        4
+      ],
+      [
+        13,
+        92,
+        2
+      ],
+      [
+        14,
+        92,
+        3
+      ],
+      [
+        15,
+        92,
+        3
+      ],
+      [
+        16,
+        92,
+        3
+      ],
+      [
+        10,
+        93,
+        3
+      ],
+      [
+        11,
+        93,
+        3
+      ],
+      [
+        12,
+        93,
+        3
+      ],
+      [
+        13,
+        93,
+        3
+      ],
+      [
+        14,
+        93,
+        3
+      ],
+      [
+        15,
+        93,
+        3
+      ],
+      [
+        16,
+        93,
+        3
+      ],
+      [
+        17,
+        93,
+        3
+      ],
+      [
+        18,
+        93,
+        3
+      ],
+      [
+        19,
+        93,
+        3
+      ],
+      [
+        20,
+        93,
+        3
+      ],
+      [
+        21,
+        93,
+        5
+      ],
+      [
+        22,
+        93,
+        7
+      ]
+    ]
+  },
+  "scope": "Exactly same final native data and current Coffin authored source camera. Independent actual software WebGPU browser runs; only new tagged-result select TSL uniformFlow differs. Pixel comparisons are actual rendered outputs, not a claim of full runtime integration."
+}

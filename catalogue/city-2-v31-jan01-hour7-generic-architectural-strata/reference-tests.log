@@ -1,0 +1,9 @@
+test_bounds_and_finite_outputs (__main__.Tests.test_bounds_and_finite_outputs) ... ok
+test_far_alias_extinction (__main__.Tests.test_far_alias_extinction) ... ok
+test_near_relief_and_tier_separation (__main__.Tests.test_near_relief_and_tier_separation) ... ok
+test_neutral_style_identity (__main__.Tests.test_neutral_style_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.436s
+
+OK

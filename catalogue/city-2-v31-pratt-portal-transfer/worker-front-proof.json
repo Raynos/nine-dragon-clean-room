@@ -1,0 +1,14 @@
+{
+  "source": {
+    "source": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "workerFrontsScanned": 44493,
+  "selectedStablePiece": "708",
+  "matchingWorkerFronts": 0,
+  "scope": "Native packed front owner centers; no worker front or aperture added or altered."
+}

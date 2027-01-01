@@ -1,0 +1,591 @@
+{
+  "scope": "Actual generic independent binary GLB decode and mesh topology/UV/embedded map/transform checks; no source or game integration claim.",
+  "models": [
+    {
+      "model": "tiered-mineral-rock-opening-bank.glb",
+      "sha256": "e6a5f1808d6206f9716b1a0187ede2c24d82a97852188ba6ada619bc1a1c9df9",
+      "actualBinaryBytes": 1352688,
+      "actualMeshEntriesPerNodeUV": 136,
+      "actualUniqueSharedGeometryAccessorTuples": 11,
+      "actualClosedComponentNodes": 136,
+      "actualInstancedTriangles": 16692,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 9,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 18,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -6.359999999999999,
+          -0.10800000000000004,
+          -1.7855541000000001
+        ],
+        [
+          6.359999999999999,
+          9.25,
+          1.1572824
+        ]
+      ]
+    },
+    {
+      "model": "side-anchored-rock-opening-service-ledge.glb",
+      "sha256": "4d641d13c6833a919523c81c9ff9c1fdc03b3c5d16dce3cb7c9c38c295c189e6",
+      "actualBinaryBytes": 1556876,
+      "actualMeshEntriesPerNodeUV": 163,
+      "actualUniqueSharedGeometryAccessorTuples": 17,
+      "actualClosedComponentNodes": 163,
+      "actualInstancedTriangles": 12644,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 14,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 28,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -6.6,
+          -0.26098025,
+          -1.8655541000000002
+        ],
+        [
+          6.6,
+          7.65,
+          2.55
+        ]
+      ]
+    },
+    {
+      "model": "cut-face-terrace-bearing-rock-relief.glb",
+      "sha256": "6fc79aa177ffe2b3be148e2885222ffa7b37bf56a0ae517648b0bcd1b8056c7e",
+      "actualBinaryBytes": 1461588,
+      "actualMeshEntriesPerNodeUV": 176,
+      "actualUniqueSharedGeometryAccessorTuples": 13,
+      "actualClosedComponentNodes": 176,
+      "actualInstancedTriangles": 18472,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 10,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 20,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -7.3999999999999995,
+          -0.30800000000000005,
+          -2.3455541
+        ],
+        [
+          7.3999999999999995,
+          10.23,
+          2.237596
+        ]
+      ]
+    },
+    {
+      "model": "tall-paired-rock-home-retaining-frame.glb",
+      "sha256": "375acb25e1d2944c2f5f833d472c37d4f6e74bfe2973b64b96d611e202f8cee8",
+      "actualBinaryBytes": 1315284,
+      "actualMeshEntriesPerNodeUV": 150,
+      "actualUniqueSharedGeometryAccessorTuples": 11,
+      "actualClosedComponentNodes": 150,
+      "actualInstancedTriangles": 15856,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 9,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 18,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -5.82,
+          -0.18800000000000006,
+          -1.97775305
+        ],
+        [
+          5.82,
+          11.39,
+          1.84
+        ]
+      ]
+    },
+    {
+      "model": "rock-home-entry-rain-canopy-drain-frame.glb",
+      "sha256": "db2db2572146e7eedd69391c3bb8aa0cd7b9036da87f25542b849875b8a02162",
+      "actualBinaryBytes": 1494776,
+      "actualMeshEntriesPerNodeUV": 133,
+      "actualUniqueSharedGeometryAccessorTuples": 17,
+      "actualClosedComponentNodes": 133,
+      "actualInstancedTriangles": 14392,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 12,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 24,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -4.76,
+          -0.14800005,
+          -1.8755541
+        ],
+        [
+          4.76,
+          5.99,
+          2.96
+        ]
+      ]
+    }
+  ],
+  "uniqueDesigns": 5,
+  "actualTotalTriangles": 78056,
+  "actualTotalClosedComponents": 758,
+  "actualTotalGLBBytes": 7181212
+}

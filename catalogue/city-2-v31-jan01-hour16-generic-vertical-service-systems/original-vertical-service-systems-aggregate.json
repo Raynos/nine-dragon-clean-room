@@ -1,0 +1,141 @@
+{
+  "scope": "Five independent original generic large vertical/service building modules. Closed component geometry and actual modeled pipes, vents, cisterns, mechanical fans, structural cores; no source placement, mechanical operation or gameplay collision guarantee.",
+  "models": [
+    {
+      "file": "01-multistorey-external-utility-spine.glb",
+      "actualBinarySHA256": "62ae90e24eabe82e89f11883fadcdf6cdc748a1dae0a65a9083b5d6fc6c6483b",
+      "dimensionsBoundsM": [
+        [
+          -3.6500000953674316,
+          -0.25999999046325684,
+          -3.2200000286102295
+        ],
+        [
+          3.6500000953674316,
+          19.06999969482422,
+          1.5951000452041626
+        ]
+      ],
+      "triangles": 11096,
+      "independentClosedPositiveVolumeComponents": 386,
+      "componentVolumeM3": 139.01201245913222,
+      "actualVisibleUtilityPipeSegments": 30,
+      "actualLouverBankCount": 0,
+      "deepStructuralServiceDoorApertures": 0,
+      "clearStructuralApertureRays": 0,
+      "clearStraightPlatformLaneRays": 0,
+      "distinctArchitecturalConstructionRoles": 13,
+      "embeddedPBRMaps": 3,
+      "bytes": 1370424
+    },
+    {
+      "file": "02-roof-cistern-superstructure.glb",
+      "actualBinarySHA256": "7967aa3b167c1b8932ef3336592d0932c3b135e4d0b2f94d6fbb85fe027b88cb",
+      "dimensionsBoundsM": [
+        [
+          -6.599999904632568,
+          0.0,
+          -3.3499999046325684
+        ],
+        [
+          6.599999904632568,
+          8.630000114440918,
+          3.5269999504089355
+        ]
+      ],
+      "triangles": 6312,
+      "independentClosedPositiveVolumeComponents": 278,
+      "componentVolumeM3": 111.8868156001933,
+      "actualVisibleUtilityPipeSegments": 8,
+      "actualLouverBankCount": 0,
+      "deepStructuralServiceDoorApertures": 0,
+      "clearStructuralApertureRays": 0,
+      "clearStraightPlatformLaneRays": 0,
+      "distinctArchitecturalConstructionRoles": 18,
+      "embeddedPBRMaps": 3,
+      "bytes": 861628
+    },
+    {
+      "file": "03-deep-vertical-ventilation-bank.glb",
+      "actualBinarySHA256": "58ea6e7192e1007111ba4c394d650c58f52da6efefac30eeaac4641c64b74447",
+      "dimensionsBoundsM": [
+        [
+          -4.400000095367432,
+          -0.23999999463558197,
+          -4.329999923706055
+        ],
+        [
+          4.400000095367432,
+          20.270000457763672,
+          0.40700000524520874
+        ]
+      ],
+      "triangles": 4860,
+      "independentClosedPositiveVolumeComponents": 313,
+      "componentVolumeM3": 225.26084380850705,
+      "actualVisibleUtilityPipeSegments": 0,
+      "actualLouverBankCount": 10,
+      "deepStructuralServiceDoorApertures": 0,
+      "clearStructuralApertureRays": 0,
+      "clearStraightPlatformLaneRays": 0,
+      "distinctArchitecturalConstructionRoles": 15,
+      "embeddedPBRMaps": 3,
+      "bytes": 704960
+    },
+    {
+      "file": "04-rooftop-mechanical-plant.glb",
+      "actualBinarySHA256": "32728504e253d1e157a972e0370e04e4b02163bd6c7f5a60158e596c64b2196a",
+      "dimensionsBoundsM": [
+        [
+          -7.300000190734863,
+          -0.03999999910593033,
+          -5.099999904632568
+        ],
+        [
+          7.300000190734863,
+          4.340000152587891,
+          4.5
+        ]
+      ],
+      "triangles": 9008,
+      "independentClosedPositiveVolumeComponents": 493,
+      "componentVolumeM3": 174.77926018072958,
+      "actualVisibleUtilityPipeSegments": 9,
+      "actualLouverBankCount": 3,
+      "deepStructuralServiceDoorApertures": 0,
+      "clearStructuralApertureRays": 0,
+      "clearStraightPlatformLaneRays": 12,
+      "distinctArchitecturalConstructionRoles": 22,
+      "embeddedPBRMaps": 3,
+      "bytes": 1146180
+    },
+    {
+      "file": "05-service-elevator-core-shell.glb",
+      "actualBinarySHA256": "eb13324016e49b7a21b05423dea2bc1a4d13f80b9e025f242dc8ce9ee039a12c",
+      "dimensionsBoundsM": [
+        [
+          -4.03000020980835,
+          -0.14000000059604645,
+          -5.699999809265137
+        ],
+        [
+          4.4070000648498535,
+          21.329999923706055,
+          1.850000023841858
+        ]
+      ],
+      "triangles": 3860,
+      "independentClosedPositiveVolumeComponents": 231,
+      "componentVolumeM3": 268.24527319907094,
+      "actualVisibleUtilityPipeSegments": 0,
+      "actualLouverBankCount": 2,
+      "deepStructuralServiceDoorApertures": 10,
+      "clearStructuralApertureRays": 90,
+      "clearStraightPlatformLaneRays": 0,
+      "distinctArchitecturalConstructionRoles": 25,
+      "embeddedPBRMaps": 3,
+      "bytes": 593604
+    }
+  ],
+  "totalTriangles": 35136
+}

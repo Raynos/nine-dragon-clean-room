@@ -1,0 +1,48 @@
+--- a/src/zone/city/stream.ts
++++ b/src/zone/city/stream.ts
+@@ -28,6 +28,7 @@
+ import type { Land } from './land';
+ import { roomOf } from './cut';
+ import { Painted, signed, type Site } from './painted';
++import type { FarArtPilot, PilotData } from './v31-far-art-pilot';
+ 
+ // Red Door has 748 covers. Decode each cell once, then test all of its boxes
+ // against those same bounds. Shared faces alone never change the next cell.
+@@ -131,15 +132,15 @@
+   /** is what stood there out of the city just now (`clears`)? For a district that has drawn something of its own on it */
+   isOut(p: Vec): boolean { for (const all of this.clear.values()) for (const { min, max } of all) if (p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y && p.z >= min.z && p.z <= max.z) return true; return false; }
+   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
+-  private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, phone: boolean) {
++  private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, phone: boolean, artPilot: FarArtPilot | null = null) {
+     this.cleared = new Cleared(phys, (boxes) => cells.ids.filter((id) => boxes.some(meets(id))));
+     this.place = new Place(phys);
+     this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => this.fresh(id) }, {
+       add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); this.painted?.near(id, true); const t = this.ways?.tile(id); if (t) this.nav.put(id, t); },
+       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.painted?.near(id, false); this.nav.drop(id); },
+     });
+-    const thin = phone ? THIN_PHONE : undefined, ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b, thin))]));
+-    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b, thin) || bare(b) || !!this.painted?.takes(b as Solid, true)).mesh; } }, drawing.whole(rooms), seen);
++    const thin = phone ? THIN_PHONE : undefined, ids = inOrder(cells.ids), stockFar = (b: BoxCol) => !showsFar(b, thin), rooms = new Map(ids.map((id) => [id, artPilot ? artPilot.most(id, stockFar) : cells.most(id, stockFar)]));
++    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); const absent = (b: BoxCol) => phys.isGone(b.of ?? '') || !showsFar(b, thin) || bare(b) || !!this.painted?.takes(b as Solid, true); return artPilot ? artPilot.make(id, absent) : cells.make(id, absent).mesh; } }, drawing.whole(rooms), seen);
+   }
+   private ways: Ways | null = null;
+   /** The floors of whoever walks: they come after the ground, and must be in before anybody is put on it. The ground that is in gets its own at once, the rest with its cell. What was shut meanwhile is shut in them too (ways/nav.ts) */
+@@ -150,7 +151,17 @@
+   }
+   static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {
+     const drawing = new Drawing(o.renderer, o.tier, o.camera); await drawing.use(look, o.tier);
+-    const cells = laid.get(built) ?? new Cells(built, o.land); laid.delete(built); return new CityGround(await Physics.create(), cells, drawing, o.seen, o.tier.name === 'phone');
++    const cells = laid.get(built) ?? new Cells(built, o.land); laid.delete(built); const phone = o.tier.name === 'phone'; let artPilot: FarArtPilot | null = null;
++    // Default path and phone path do not load the pilot data or reserve its extra buffers.
++    if (!phone && typeof location !== 'undefined' && new URLSearchParams(location.search).get('v31FarArt') === 'metal-pilot') {
++      try {
++        const { FarArtPilot } = await import('./v31-far-art-pilot');
++        const json = (await import('./v31-far-art-pilot-data.json')).default as PilotData;
++        const pilot = new FarArtPilot(cells, json); if (pilot.accepted) artPilot = pilot;
++        console.info('V3.1 FAR metal pilot', { accepted: pilot.accepted, held: pilot.held });
++      } catch (error) { console.warn('V3.1 FAR metal pilot held; using stock', error); }
++    }
++    return new CityGround(await Physics.create(), cells, drawing, o.seen, phone, artPilot);
+   }
+ 
+   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */

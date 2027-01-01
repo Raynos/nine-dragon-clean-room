@@ -1,0 +1,60 @@
+{
+  "source": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "archiveSHA256": "a72768e4c3b355d6f0b3ab9c32fb3fa27f71c9a524c5b58b49ef90733e36a73f",
+  "targetBlocks": 3,
+  "foundationPieces": 2,
+  "targetFragments": 16,
+  "sourceFronts": 12,
+  "sourceBays": 391,
+  "sourceOpenings": 318,
+  "nativeClosedViews": 307,
+  "nominalStockWindows": 356,
+  "nominalStockMasks": 745,
+  "stockPaintMaskChecks": 25752,
+  "nativeOpeningsApproachChecks": 54348,
+  "overlapChecks": 3697,
+  "fittedBlocksIncludingFoundations": 5,
+  "fittedFaces": 19,
+  "designs": {
+    "01-roof-cornice": "Stepped warm limestone crown and storm lip",
+    "02-floor-belt": "Long glazed green floor course with recessed shadow trim",
+    "03-pier-rib": "Vertical twin-channel piers on existing blank seams",
+    "04-blind-panel": "Recessed terracotta masonry panel with capping frame",
+    "05-foundation": "Beveled dark stone base fascia and broad ceramic ledge"
+  },
+  "fitCounts": {
+    "01-roof-cornice": 20,
+    "02-floor-belt": 63,
+    "03-pier-rib": 27,
+    "04-blind-panel": 10,
+    "05-foundation": 12
+  },
+  "attemptCounts": {
+    "02-floor-belt": 145,
+    "03-pier-rib": 76,
+    "04-blind-panel": 88,
+    "01-roof-cornice": 20,
+    "05-foundation": 12
+  },
+  "rejectCounts": {
+    "neighbor packed OBB": 209
+  },
+  "candidateModuleInstances": 132,
+  "partCount": 355,
+  "farTriangles": 3550,
+  "envelopeMaxDepthM": 0.12,
+  "sourceCuts": 289,
+  "approaches": 334,
+  "note": "Headless current source-native worker windows, per-fragment exact packed paint bytes nominal masks, original source piece/cell matching and Passages aperture/mount fit. Optional far visual geometry, no live shader/scene/gameplay or frame cost claim. No seed continuity patch proposed.",
+  "nativeApproachChecks": 355,
+  "approachRejections": 0,
+  "secondPassStockMaskChecks": 11192,
+  "secondPassNativeBayChecks": 23308,
+  "sourceStockRenderTriangles": 192,
+  "registerClosedViews": 314,
+  "nativeClosedNonWalkViews": 307,
+  "nativeClosedWalkViews": 7,
+  "representativeGLBs": 5,
+  "actualModuleTriangles": 160
+}

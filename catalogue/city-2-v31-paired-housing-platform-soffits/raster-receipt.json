@@ -1,0 +1,246 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide actual native scene geometry CPU depth raster, recorded source camera, current native desktop cell and conservative cover masking; no live shader or gameplay; actual GLBs isolated separately.",
+  "results": {
+    "golden-bridges": {
+      "sourceVisibleStockPixels": 0,
+      "candidatePixels": 0,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 0,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-bridges-lower-bank1273": {
+      "sourceVisibleStockPixels": 6442,
+      "candidatePixels": 6442,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1897,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 1133,
+        "2": 674,
+        "3": 1,
+        "4": 0,
+        "5": 89,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-square-from-above": {
+      "sourceVisibleStockPixels": 295,
+      "candidatePixels": 295,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 0,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-swallows": {
+      "sourceVisibleStockPixels": 0,
+      "candidatePixels": 0,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 0,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-swallows-lower-bank894": {
+      "sourceVisibleStockPixels": 1392,
+      "candidatePixels": 1392,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 220,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 220,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "nearOrCoveredTargetsHeld": 20
+    },
+    "golden-whole-city": {
+      "sourceVisibleStockPixels": 2330,
+      "candidatePixels": 2329,
+      "stockPixelsRevealingExistingDepth": 1,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 810,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 86,
+        "2": 257,
+        "3": 137,
+        "4": 144,
+        "5": 170,
+        "6": 0,
+        "7": 9,
+        "8": 7
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-whole-city-bank894": {
+      "sourceVisibleStockPixels": 16533,
+      "candidatePixels": 16532,
+      "stockPixelsRevealingExistingDepth": 1,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 5009,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 803,
+        "2": 1208,
+        "3": 916,
+        "4": 906,
+        "5": 1074,
+        "6": 0,
+        "7": 102,
+        "8": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-whole-city-bank1273": {
+      "sourceVisibleStockPixels": 10984,
+      "candidatePixels": 10984,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 4159,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 266,
+        "2": 1731,
+        "3": 620,
+        "4": 707,
+        "5": 710,
+        "6": 3,
+        "7": 13,
+        "8": 109
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "zone-lantern-terrace": {
+      "sourceVisibleStockPixels": 0,
+      "candidatePixels": 0,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 0,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "matched-golden-whole-city.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "3ebc2634386805d5d456136259696ba750e30642daf85f90a92fe898a6ea884d"
+    },
+    {
+      "file": "matched-inspection-bridges-lower-bank1273.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "2012c161d786f29883b019e033ad1be2ee01a1828768f0235d0fcec3c486d1d9"
+    },
+    {
+      "file": "matched-inspection-swallows-lower-bank894.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "ef1e0e9dfefeea1808eb0e34e9a9842cbd1187efa5782dd959e890341718f729"
+    },
+    {
+      "file": "matched-inspection-whole-city-bank1273.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "e429b762c84734ecea286d015f0f5f3b7c25f831c77afc37d6a8d3635ee5938f"
+    },
+    {
+      "file": "matched-inspection-whole-city-bank894.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "f3c3e972f619f3f1556036c5f4828e419ffe89bd720ed47b6738265e703dcc4a"
+    },
+    {
+      "file": "model-board-01.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "7c8ee1ec21fc57dcfb5c152113549c076c686dc35f3868ffd80a04e78a73c66b"
+    },
+    {
+      "file": "model-board-02.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "2a7721146f61a2d975beb954acf615c7cefc002fdb14dcffc3f506722888c626"
+    },
+    {
+      "file": "model-board-03.jpg",
+      "dimensions": [
+        2040,
+        1062
+      ],
+      "sha256": "b3171247b61c30d11296e78ab9047a75a79ffb9d248ff8311780948cf2457046"
+    }
+  ]
+}

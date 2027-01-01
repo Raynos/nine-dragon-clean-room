@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/9d7164ac4279/nd2-v31-hour20-worker-b/publish/validate.py", line 63, in <module>
+    assert min(c,x1)-max(a,x)<=1e-7 or min(e,y1)-max(b,y)<=1e-7,(identity,typ,(a,b,c,e),(x,y,x1,y1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('25236', 268001, '0,4,5', 4), 'nominal-aperture+bounce', (0.3076923076923077, 0.06666666666666667, 0.358974358974359, 0.7333333333333333), (np.float64(0.35659337810364355), 0, np.float64(0.6501449540089868), np.float64(0.07333333333334242)))

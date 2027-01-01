@@ -1,0 +1,680 @@
+[
+  {
+    "id": "archive/wide-2000ms",
+    "eye": [
+      -2.85676,
+      256.35975,
+      119.03657
+    ],
+    "target": [
+      17.972792081499566,
+      259.282358813216,
+      97.64526060087695
+    ],
+    "hero": {
+      "x": 0.59213,
+      "y": 255.09753,
+      "z": 114.57376
+    },
+    "fov": 52,
+    "source": {
+      "id": "archive/wide-2000ms",
+      "eye": [
+        -2.85676,
+        256.35975,
+        119.03657
+      ],
+      "target": [
+        17.972792081499566,
+        259.282358813216,
+        97.64526060087695
+      ],
+      "hero": {
+        "x": 0.59213,
+        "y": 255.09753,
+        "z": 114.57376
+      },
+      "fov": 52,
+      "trace": {
+        "view": "wide",
+        "elapsed_ms": "2037.13742",
+        "simulation_s": "11.81667",
+        "x": "0.59213",
+        "y": "255.09753",
+        "z": "114.57376",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "2.22481",
+        "yaw": "5.50323",
+        "hands_off": "14.21596",
+        "eye_x": "-2.85676",
+        "eye_y": "256.35975",
+        "eye_z": "119.03657",
+        "qx": "-0.04518",
+        "qy": "0.37608",
+        "qz": "-0.01836",
+        "qw": "-0.9253",
+        "fov": "52",
+        "hp": "100",
+        "pitch": "",
+        "vy": "",
+        "opened": "",
+        "spray_quads": "",
+        "scarf_dx": "",
+        "scarf_dy": "",
+        "scarf_dz": ""
+      },
+      "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+      "quat": [
+        -0.045180122474442,
+        0.37608101948180944,
+        -0.018360049770490376,
+        -0.9253025083134393
+      ],
+      "up": [
+        -0.06795997325179098,
+        0.9952433302112391,
+        0.06980082883217359
+      ]
+    },
+    "quat": [
+      -0.045180122474442,
+      0.37608101948180944,
+      -0.018360049770490376,
+      -0.9253025083134393
+    ],
+    "up": [
+      -0.06795997325179098,
+      0.9952433302112391,
+      0.06980082883217359
+    ]
+  },
+  {
+    "id": "golden/masks",
+    "eye": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ],
+    "target": [
+      116.01204528899065,
+      193.60000000000002,
+      9.411142302338014
+    ],
+    "hero": {
+      "x": 127.4,
+      "y": 192.10000000000002,
+      "z": -1.1
+    },
+    "fov": 52,
+    "source": {
+      "id": "golden/masks",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "mask-yard/gorge",
+      "feet": {
+        "x": 127.4,
+        "y": 192.10000000000002,
+        "z": -1.1
+      },
+      "headingDegrees": 315,
+      "requestedPitch": 0,
+      "zoom": 1.05,
+      "actualPitch": 0,
+      "actualYaw": 8.63937979737193,
+      "eyes": [
+        130.1541809127216,
+        193.60000000000002,
+        -4.730993321392918
+      ],
+      "target": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ],
+      "arm": 4.515,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "5,2,3",
+        "5,2,4",
+        "5,3,3",
+        "5,3,4",
+        "6,2,3",
+        "6,2,4",
+        "6,3,3",
+        "6,3,4"
+      ],
+      "stockSolids": 10662,
+      "fov": 52
+    }
+  },
+  {
+    "id": "inspection-masks-long-girder300",
+    "eye": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ],
+    "target": [
+      -126,
+      247.5,
+      142
+    ],
+    "hero": {
+      "x": 127.4,
+      "y": 192.10000000000002,
+      "z": -1.1
+    },
+    "fov": 20,
+    "source": {
+      "id": "golden/masks",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "mask-yard/gorge",
+      "feet": {
+        "x": 127.4,
+        "y": 192.10000000000002,
+        "z": -1.1
+      },
+      "headingDegrees": 315,
+      "requestedPitch": 0,
+      "zoom": 1.05,
+      "actualPitch": 0,
+      "actualYaw": 8.63937979737193,
+      "eyes": [
+        130.1541809127216,
+        193.60000000000002,
+        -4.730993321392918
+      ],
+      "target": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ],
+      "arm": 4.515,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "5,2,3",
+        "5,2,4",
+        "5,3,3",
+        "5,3,4",
+        "6,2,3",
+        "6,2,4",
+        "6,3,3",
+        "6,3,4"
+      ],
+      "stockSolids": 10662,
+      "fov": 52
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "golden/own-window",
+    "eye": [
+      -12.768281661312445,
+      250.92835267769757,
+      -240.74162568167876
+    ],
+    "target": [
+      -11.677046413549323,
+      253.01892194305066,
+      -220.88114417239
+    ],
+    "hero": {
+      "x": -11.762090390153437,
+      "y": 250.17000000000002,
+      "z": -233.72996467752878
+    },
+    "fov": 52,
+    "source": {
+      "id": "golden/own-window",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "north-dam/city",
+      "feet": {
+        "x": -11.762090390153437,
+        "y": 250.17000000000002,
+        "z": -233.72996467752878
+      },
+      "headingDegrees": 3.1449574646980243,
+      "requestedPitch": 6,
+      "zoom": 1.7,
+      "actualPitch": 0.10471975511965977,
+      "actualYaw": 3.196482516183947,
+      "eyes": [
+        -12.768281661312445,
+        250.92835267769757,
+        -240.74162568167876
+      ],
+      "target": [
+        -11.677046413549323,
+        253.01892194305066,
+        -220.88114417239
+      ],
+      "arm": 7.095108685941428,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "3,3,0",
+        "3,4,0",
+        "4,3,0",
+        "4,4,0"
+      ],
+      "stockSolids": 283,
+      "fov": 52
+    }
+  },
+  {
+    "id": "golden/tea-hill",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      224.1382747236857,
+      422.6747581016009,
+      -15.463199626680549
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "fov": 52,
+    "source": {
+      "id": "golden/tea-hill",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "tea-terraces/stop",
+      "feet": {
+        "x": 236.6548170065829,
+        "y": 422.05,
+        "z": -14.843199626680548
+      },
+      "headingDegrees": -90,
+      "requestedPitch": -4,
+      "zoom": 1.7,
+      "actualPitch": -0.06981317007977318,
+      "actualYaw": 1.5707963267948966,
+      "eyes": [
+        244.08955572888217,
+        424.0698875764834,
+        -15.463199626680547
+      ],
+      "target": [
+        224.1382747236857,
+        422.6747581016009,
+        -15.463199626680549
+      ],
+      "arm": 7.452893596519277,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "7,6,3",
+        "7,6,4"
+      ],
+      "stockSolids": 1332,
+      "fov": 52
+    }
+  },
+  {
+    "id": "inspection-tea-hill-columns297",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      -151,
+      224,
+      145
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "fov": 17,
+    "source": {
+      "id": "golden/tea-hill",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "tea-terraces/stop",
+      "feet": {
+        "x": 236.6548170065829,
+        "y": 422.05,
+        "z": -14.843199626680548
+      },
+      "headingDegrees": -90,
+      "requestedPitch": -4,
+      "zoom": 1.7,
+      "actualPitch": -0.06981317007977318,
+      "actualYaw": 1.5707963267948966,
+      "eyes": [
+        244.08955572888217,
+        424.0698875764834,
+        -15.463199626680547
+      ],
+      "target": [
+        224.1382747236857,
+        422.6747581016009,
+        -15.463199626680549
+      ],
+      "arm": 7.452893596519277,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "7,6,3",
+        "7,6,4"
+      ],
+      "stockSolids": 1332,
+      "fov": 52
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "golden/whole-city",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 46,
+    "source": {
+      "id": "golden/whole-city",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        520,
+        330,
+        560
+      ],
+      "target": [
+        0,
+        235,
+        0
+      ],
+      "fov": 46
+    }
+  },
+  {
+    "id": "zone/hanging-village",
+    "eye": [
+      -177.40234479813813,
+      360.4693534895098,
+      -126.72115743136382
+    ],
+    "target": [
+      -167.49966411072242,
+      357.6858914703085,
+      -109.56921134962872
+    ],
+    "hero": {
+      "x": -175,
+      "y": 358.445,
+      "z": -123.8
+    },
+    "fov": 52,
+    "source": {
+      "id": "zone/hanging-village",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "hanging-village/view",
+      "feet": {
+        "x": -175,
+        "y": 358.445,
+        "z": -123.8
+      },
+      "headingDegrees": 29.999999999999996,
+      "requestedPitch": -8,
+      "zoom": 1.35,
+      "actualPitch": -0.13962634015954636,
+      "actualYaw": 3.665191429188092,
+      "eyes": [
+        -177.40234479813813,
+        360.4693534895098,
+        -126.72115743136382
+      ],
+      "target": [
+        -167.49966411072242,
+        357.6858914703085,
+        -109.56921134962872
+      ],
+      "arm": 3.7678014928942054,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "0,5,1",
+        "0,5,2",
+        "1,5,1",
+        "1,5,2"
+      ],
+      "stockSolids": 8224,
+      "fov": 52
+    }
+  },
+  {
+    "id": "inspection-hanging-village-columns6",
+    "eye": [
+      -177.40234479813813,
+      360.4693534895098,
+      -126.72115743136382
+    ],
+    "target": [
+      146,
+      235,
+      0
+    ],
+    "hero": {
+      "x": -175,
+      "y": 358.445,
+      "z": -123.8
+    },
+    "fov": 22,
+    "source": {
+      "id": "zone/hanging-village",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "hanging-village/view",
+      "feet": {
+        "x": -175,
+        "y": 358.445,
+        "z": -123.8
+      },
+      "headingDegrees": 29.999999999999996,
+      "requestedPitch": -8,
+      "zoom": 1.35,
+      "actualPitch": -0.13962634015954636,
+      "actualYaw": 3.665191429188092,
+      "eyes": [
+        -177.40234479813813,
+        360.4693534895098,
+        -126.72115743136382
+      ],
+      "target": [
+        -167.49966411072242,
+        357.6858914703085,
+        -109.56921134962872
+      ],
+      "arm": 3.7678014928942054,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "0,5,1",
+        "0,5,2",
+        "1,5,1",
+        "1,5,2"
+      ],
+      "stockSolids": 8224,
+      "fov": 52
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "zone/low-bridge",
+    "eye": [
+      -97.57324614364707,
+      162.439484998911,
+      -1.980000000000001
+    ],
+    "target": [
+      -77.76788476881566,
+      159.65602297970972,
+      -1.9799999999999975
+    ],
+    "hero": {
+      "x": -91.6,
+      "y": 160.10000000000002,
+      "z": -2.6
+    },
+    "fov": 52,
+    "source": {
+      "id": "zone/low-bridge",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "low-bridge/stop",
+      "feet": {
+        "x": -91.6,
+        "y": 160.10000000000002,
+        "z": -2.6
+      },
+      "headingDegrees": 90,
+      "requestedPitch": -8,
+      "zoom": 1.35,
+      "actualPitch": -0.13962634015954636,
+      "actualYaw": 4.71238898038469,
+      "eyes": [
+        -97.57324614364707,
+        162.439484998911,
+        -1.980000000000001
+      ],
+      "target": [
+        -77.76788476881566,
+        159.65602297970972,
+        -1.9799999999999975
+      ],
+      "arm": 6.031948653295326,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "2,2,3",
+        "2,2,4"
+      ],
+      "stockSolids": 3371,
+      "fov": 52
+    }
+  },
+  {
+    "id": "inspection-low-bridge-columns212",
+    "eye": [
+      -97.57324614364707,
+      162.439484998911,
+      -1.980000000000001
+    ],
+    "target": [
+      26,
+      145,
+      89
+    ],
+    "hero": {
+      "x": -91.6,
+      "y": 160.10000000000002,
+      "z": -2.6
+    },
+    "fov": 26,
+    "source": {
+      "id": "zone/low-bridge",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "low-bridge/stop",
+      "feet": {
+        "x": -91.6,
+        "y": 160.10000000000002,
+        "z": -2.6
+      },
+      "headingDegrees": 90,
+      "requestedPitch": -8,
+      "zoom": 1.35,
+      "actualPitch": -0.13962634015954636,
+      "actualYaw": 4.71238898038469,
+      "eyes": [
+        -97.57324614364707,
+        162.439484998911,
+        -1.980000000000001
+      ],
+      "target": [
+        -77.76788476881566,
+        159.65602297970972,
+        -1.9799999999999975
+      ],
+      "arm": 6.031948653295326,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "2,2,3",
+        "2,2,4"
+      ],
+      "stockSolids": 3371,
+      "fov": 52
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "inspection-lower-bay1668",
+    "eye": [
+      -97.57324614364707,
+      162.439484998911,
+      -1.980000000000001
+    ],
+    "target": [
+      61,
+      101,
+      -90
+    ],
+    "hero": {
+      "x": -91.6,
+      "y": 160.10000000000002,
+      "z": -2.6
+    },
+    "fov": 24,
+    "source": {
+      "id": "zone/low-bridge",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "low-bridge/stop",
+      "feet": {
+        "x": -91.6,
+        "y": 160.10000000000002,
+        "z": -2.6
+      },
+      "headingDegrees": 90,
+      "requestedPitch": -8,
+      "zoom": 1.35,
+      "actualPitch": -0.13962634015954636,
+      "actualYaw": 4.71238898038469,
+      "eyes": [
+        -97.57324614364707,
+        162.439484998911,
+        -1.980000000000001
+      ],
+      "target": [
+        -77.76788476881566,
+        159.65602297970972,
+        -1.9799999999999975
+      ],
+      "arm": 6.031948653295326,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "2,2,3",
+        "2,2,4"
+      ],
+      "stockSolids": 3371,
+      "fov": 52
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  }
+]

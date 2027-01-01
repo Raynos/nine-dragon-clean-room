@@ -1,0 +1,14 @@
+{
+  "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "exactCurrentRecomputed": [
+    "golden/whole-city",
+    "golden/tea-hill",
+    "golden/own-window",
+    "golden/bridges",
+    "zone/low-bridge",
+    "golden/masks",
+    "golden/from-the-temple"
+  ],
+  "recomputedChanged": [],
+  "newLensCoordinatesUsed": true
+}

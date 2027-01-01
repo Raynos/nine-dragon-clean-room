@@ -1,0 +1,78 @@
+{
+  "inwardTriangles": 5212,
+  "exactProtectedTexels": 232746,
+  "sourceFaces": 218,
+  "sourceCornerByteComparisons": 1744,
+  "verifiedCandidateTriangles": 7128,
+  "candidateRecessPockets": 249,
+  "nativeFractionalCoordCount": 3343,
+  "retainedGeometryFaces": 175,
+  "retainedGeometryPockets": 249,
+  "retainedGeometryAddedTriangles": 6692,
+  "independentPocketRectangleChecks": 2743,
+  "screenHeldFaces": 1,
+  "models": {
+    "04-core-racetrack-rebate": {
+      "hash": "c3b41dc265f1708605a4799afa498ccba37502bf519750e458aa6fac922dce48",
+      "triangles": 34,
+      "vertices": 102,
+      "texture": [
+        109,
+        36
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 0,
+      "screenHeld": false
+    },
+    "01-lower-twin-jamb-recess": {
+      "hash": "8a79d5bf9f4d0ebff720a002b4f3d509139a3950bb1df8b82ea1be6d718cd717",
+      "triangles": 128,
+      "vertices": 384,
+      "texture": [
+        77,
+        64
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 190,
+      "screenHeld": false
+    },
+    "05-slab-drip-channel": {
+      "hash": "5e4a74a146b377d3f106034c7b0d846392a30d7978660baf65279e4ecfcf596a",
+      "triangles": 26,
+      "vertices": 78,
+      "texture": [
+        145,
+        24
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 164,
+      "screenHeld": false
+    },
+    "02-mid-housing-fan-spandrel": {
+      "hash": "d9bf6f3938e50fcf55f769efc470b8637c56d345d82fafd0e1083813b8228814",
+      "triangles": 112,
+      "vertices": 336,
+      "texture": [
+        132,
+        78
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 46,
+      "screenHeld": false
+    },
+    "03-upper-clerestory-shingle": {
+      "hash": "5701d497f4bde417bd453be4636de767a53b6c2ca2446d483af6609815e251bd",
+      "triangles": 78,
+      "vertices": 234,
+      "texture": [
+        145,
+        46
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 162,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 109,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

@@ -1,0 +1,107 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 1904,
+  "sourceFaces": 476,
+  "oldFullStripCandidateTriangles": 19996,
+  "newConstrainedCandidateTriangles": 9361,
+  "actualNonPlanarGuardRectangleChecks": 175798,
+  "designs": {
+    "02-tea-mid-retaining-double-rebate": {
+      "sourceFaces": 80,
+      "geometryCandidates": 33,
+      "pockets": 65,
+      "candidateTriangles": 1712,
+      "candidateVertices": 1100,
+      "pocketM2": 292.0626427924652
+    },
+    "10-tea-phase70-long-housing-courses": {
+      "sourceFaces": 40,
+      "geometryCandidates": 10,
+      "pockets": 18,
+      "candidateTriangles": 648,
+      "candidateVertices": 448,
+      "pocketM2": 46.10721485093344
+    },
+    "01-tea-low-retaining-reveal": {
+      "sourceFaces": 28,
+      "geometryCandidates": 9,
+      "pockets": 17,
+      "candidateTriangles": 328,
+      "candidateVertices": 248,
+      "pocketM2": 77.29556482983463
+    },
+    "03-tea-upper-retaining-flutes": {
+      "sourceFaces": 32,
+      "geometryCandidates": 15,
+      "pockets": 26,
+      "candidateTriangles": 688,
+      "candidateVertices": 440,
+      "pocketM2": 127.97190467664299
+    },
+    "04-tea-crown-retaining-plinth": {
+      "sourceFaces": 28,
+      "geometryCandidates": 14,
+      "pockets": 47,
+      "candidateTriangles": 1548,
+      "candidateVertices": 864,
+      "pocketM2": 144.72810559849265
+    },
+    "08-tea-phase66-long-house-belt": {
+      "sourceFaces": 32,
+      "geometryCandidates": 10,
+      "pockets": 26,
+      "candidateTriangles": 681,
+      "candidateVertices": 440,
+      "pocketM2": 47.26795095140239
+    },
+    "09-tea-phase70-low-housing": {
+      "sourceFaces": 16,
+      "geometryCandidates": 5,
+      "pockets": 6,
+      "candidateTriangles": 176,
+      "candidateVertices": 136,
+      "pocketM2": 22.991645732422022
+    },
+    "06-tea-slim-crown-wall-vertical": {
+      "sourceFaces": 24,
+      "geometryCandidates": 10,
+      "pockets": 26,
+      "candidateTriangles": 872,
+      "candidateVertices": 512,
+      "pocketM2": 94.06279520575174
+    },
+    "11-tea-phase68-upper-housing-bays": {
+      "sourceFaces": 96,
+      "geometryCandidates": 39,
+      "pockets": 59,
+      "candidateTriangles": 1600,
+      "candidateVertices": 1092,
+      "pocketM2": 182.3166375125294
+    },
+    "12-tea-phase72-occupied-crown-bays": {
+      "sourceFaces": 60,
+      "geometryCandidates": 13,
+      "pockets": 26,
+      "candidateTriangles": 744,
+      "candidateVertices": 552,
+      "pocketM2": 50.95647897213817
+    },
+    "05-tea-slim-mid-wall-coursing": {
+      "sourceFaces": 32,
+      "geometryCandidates": 4,
+      "pockets": 12,
+      "candidateTriangles": 348,
+      "candidateVertices": 272,
+      "pocketM2": 23.408771682193365
+    },
+    "07-tea-phase64-low-house-panel": {
+      "sourceFaces": 8,
+      "geometryCandidates": 0,
+      "pockets": 0,
+      "candidateTriangles": 16,
+      "candidateVertices": 32,
+      "pocketM2": 0
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Twelve architecturally coherent level-plane profiles share pocket edges; no diagonal folds; no gameplay integration."
+}

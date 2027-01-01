@@ -1,0 +1,86 @@
+{
+  "source": "inspection/residual-5054",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/residual-5054",
+    "eye": [
+      -5.26224,
+      255.17439,
+      118.58041
+    ],
+    "target": [
+      118.02589473684212,
+      294.7236842105263,
+      -105.81236842105264
+    ],
+    "hero": {
+      "x": -1.10273,
+      "y": 253.46042,
+      "z": 115.18183
+    },
+    "fov": 27.00471555132626,
+    "trace": {
+      "view": "wide",
+      "elapsed_ms": "1502.40496",
+      "simulation_s": "11.36667",
+      "x": "-1.10273",
+      "y": "253.46042",
+      "z": "115.18183",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "2.13525",
+      "yaw": "5.27709",
+      "hands_off": "13.5161",
+      "eye_x": "-5.26224",
+      "eye_y": "255.17439",
+      "eye_z": "118.58041",
+      "qx": "-0.00487",
+      "qy": "0.48064",
+      "qz": "-0.00267",
+      "qw": "-0.8769",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": ""
+    },
+    "scope": "Exact source camera eye/hero re-aimed and zoomed for isolated stock group; unrelated source city omitted. Not gameplay.",
+    "parentLens": "harbour/wide-1500ms"
+  },
+  "eye": [
+    -5.26224,
+    255.17439,
+    118.58041
+  ],
+  "at": [
+    118.02589473684212,
+    294.7236842105263,
+    -105.81236842105264
+  ],
+  "fov": 27.00471555132626,
+  "aspect": 1.6,
+  "W": 1408,
+  "H": 880,
+  "triangles": 7776,
+  "vertices": 15552,
+  "cells": 4,
+  "nearTarget": 0,
+  "farTarget": 68,
+  "nativeInfo": {
+    "source": "e6e76aec36c285e6da5d4933d765d9896be32165",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored source eye re-aimed (see author in camera receipt), unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

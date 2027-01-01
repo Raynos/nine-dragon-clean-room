@@ -1,0 +1,958 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "sourceDaySHA256": "13b44a2a4a5c95f08c672ba950749e8814e5d7f0fe8273b5e3e98f14e720b0c9",
+  "patchSHA256": "6d543af45cb24cc6159eeaed5b9a3d7c8c1a0cd0375c0026904748d2d0a3776c",
+  "sourceSceneBounds": [
+    [
+      -256,
+      0,
+      -256
+    ],
+    [
+      256,
+      512,
+      256
+    ]
+  ],
+  "analyticalGuardTests": [
+    {
+      "name": "zero-weight",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "inside-rise",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "emissive",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "roof",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "land-walk",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "shop",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "sign",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "room-wall",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "outside",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "horizon",
+      "weight": 0.0,
+      "passed": true
+    },
+    {
+      "name": "unbounded-max",
+      "weight": 0.48,
+      "passed": true
+    }
+  ],
+  "monotonicBoundTests": true,
+  "cameraNativeGeometryAudit": [
+    {
+      "view": "golden-tea-hill-context",
+      "sourceTriangles": 445818,
+      "untouchedNearBaseTriangles": 32108,
+      "allPotentialEligibleFarCentroidTriangles": 232653,
+      "potentialEligibleTriangleSurfaceAreaM2": 1173529.215,
+      "spatialCentroidDistanceMMinMedianMax": [
+        130.038,
+        449.429,
+        603.18
+      ],
+      "kindBreakdown": {
+        "27": {
+          "triangles": 1944,
+          "areaM2": 16158.883,
+          "medianPotentialWeight": 0.299
+        },
+        "80": {
+          "triangles": 10457,
+          "areaM2": 303156.297,
+          "medianPotentialWeight": 0.46
+        },
+        "4": {
+          "triangles": 18522,
+          "areaM2": 156509.67,
+          "medianPotentialWeight": 0.3772
+        },
+        "16": {
+          "triangles": 83337,
+          "areaM2": 166096.001,
+          "medianPotentialWeight": 0.4048
+        },
+        "19": {
+          "triangles": 92825,
+          "areaM2": 95931.085,
+          "medianPotentialWeight": 0.299
+        },
+        "64": {
+          "triangles": 2376,
+          "areaM2": 37813.737,
+          "medianPotentialWeight": 0.46
+        },
+        "66": {
+          "triangles": 2264,
+          "areaM2": 43315.532,
+          "medianPotentialWeight": 0.46
+        },
+        "68": {
+          "triangles": 4352,
+          "areaM2": 147441.277,
+          "medianPotentialWeight": 0.46
+        },
+        "72": {
+          "triangles": 3016,
+          "areaM2": 32209.031,
+          "medianPotentialWeight": 0.46
+        },
+        "74": {
+          "triangles": 1720,
+          "areaM2": 16184.91,
+          "medianPotentialWeight": 0.46
+        },
+        "21": {
+          "triangles": 3888,
+          "areaM2": 7581.596,
+          "medianPotentialWeight": 0.4048
+        },
+        "65": {
+          "triangles": 616,
+          "areaM2": 9185.916,
+          "medianPotentialWeight": 0.46
+        },
+        "69": {
+          "triangles": 832,
+          "areaM2": 16210.637,
+          "medianPotentialWeight": 0.46
+        },
+        "70": {
+          "triangles": 2200,
+          "areaM2": 32627.879,
+          "medianPotentialWeight": 0.46
+        },
+        "71": {
+          "triangles": 1368,
+          "areaM2": 36443.318,
+          "medianPotentialWeight": 0.46
+        },
+        "75": {
+          "triangles": 928,
+          "areaM2": 19024.249,
+          "medianPotentialWeight": 0.46
+        },
+        "73": {
+          "triangles": 1192,
+          "areaM2": 26901.156,
+          "medianPotentialWeight": 0.46
+        },
+        "67": {
+          "triangles": 792,
+          "areaM2": 8649.715,
+          "medianPotentialWeight": 0.46
+        },
+        "25": {
+          "triangles": 24,
+          "areaM2": 2088.324,
+          "medianPotentialWeight": 0.296231
+        }
+      },
+      "scope": "Conservative centroid-level eligibility of exact original geometry. Does not prove visibility, per-fragment emissive rejection, nor actual native image effect; excludes source replacement districts."
+    },
+    {
+      "view": "golden-train-bridge-context",
+      "sourceTriangles": 468430,
+      "untouchedNearBaseTriangles": 19920,
+      "allPotentialEligibleFarCentroidTriangles": 250240,
+      "potentialEligibleTriangleSurfaceAreaM2": 1454321.331,
+      "spatialCentroidDistanceMMinMedianMax": [
+        130.008,
+        284.985,
+        468.072
+      ],
+      "kindBreakdown": {
+        "4": {
+          "triangles": 18874,
+          "areaM2": 164198.704,
+          "medianPotentialWeight": 0.3772
+        },
+        "16": {
+          "triangles": 102985,
+          "areaM2": 244791.343,
+          "medianPotentialWeight": 0.400029
+        },
+        "19": {
+          "triangles": 87965,
+          "areaM2": 68742.579,
+          "medianPotentialWeight": 0.299
+        },
+        "27": {
+          "triangles": 1792,
+          "areaM2": 13275.635,
+          "medianPotentialWeight": 0.299
+        },
+        "80": {
+          "triangles": 14360,
+          "areaM2": 624739.283,
+          "medianPotentialWeight": 0.368098
+        },
+        "21": {
+          "triangles": 4104,
+          "areaM2": 7492.517,
+          "medianPotentialWeight": 0.4048
+        },
+        "68": {
+          "triangles": 3192,
+          "areaM2": 79595.68,
+          "medianPotentialWeight": 0.458576
+        },
+        "64": {
+          "triangles": 2328,
+          "areaM2": 38101.848,
+          "medianPotentialWeight": 0.41732
+        },
+        "71": {
+          "triangles": 1256,
+          "areaM2": 18833.631,
+          "medianPotentialWeight": 0.45605
+        },
+        "72": {
+          "triangles": 2768,
+          "areaM2": 30244.33,
+          "medianPotentialWeight": 0.441174
+        },
+        "73": {
+          "triangles": 1120,
+          "areaM2": 11902.324,
+          "medianPotentialWeight": 0.457097
+        },
+        "74": {
+          "triangles": 1904,
+          "areaM2": 18209.559,
+          "medianPotentialWeight": 0.449776
+        },
+        "70": {
+          "triangles": 1680,
+          "areaM2": 18611.427,
+          "medianPotentialWeight": 0.435305
+        },
+        "66": {
+          "triangles": 1872,
+          "areaM2": 22711.623,
+          "medianPotentialWeight": 0.426355
+        },
+        "65": {
+          "triangles": 1008,
+          "areaM2": 15540.072,
+          "medianPotentialWeight": 0.46
+        },
+        "69": {
+          "triangles": 992,
+          "areaM2": 13083.724,
+          "medianPotentialWeight": 0.46
+        },
+        "67": {
+          "triangles": 944,
+          "areaM2": 11875.839,
+          "medianPotentialWeight": 0.46
+        },
+        "75": {
+          "triangles": 904,
+          "areaM2": 13981.387,
+          "medianPotentialWeight": 0.46
+        },
+        "25": {
+          "triangles": 192,
+          "areaM2": 38389.827,
+          "medianPotentialWeight": 0.292878
+        }
+      },
+      "scope": "Conservative centroid-level eligibility of exact original geometry. Does not prove visibility, per-fragment emissive rejection, nor actual native image effect; excludes source replacement districts."
+    },
+    {
+      "view": "golden-whole-city",
+      "sourceTriangles": 1424395,
+      "untouchedNearBaseTriangles": 0,
+      "allPotentialEligibleFarCentroidTriangles": 400372,
+      "potentialEligibleTriangleSurfaceAreaM2": 2811862.529,
+      "spatialCentroidDistanceMMinMedianMax": [
+        412.307,
+        676.642,
+        819.999
+      ],
+      "kindBreakdown": {
+        "16": {
+          "triangles": 193326,
+          "areaM2": 595521.218,
+          "medianPotentialWeight": 0.217546
+        },
+        "19": {
+          "triangles": 109155,
+          "areaM2": 112831.639,
+          "medianPotentialWeight": 0.211317
+        },
+        "64": {
+          "triangles": 7624,
+          "areaM2": 175186.435,
+          "medianPotentialWeight": 0.439292
+        },
+        "68": {
+          "triangles": 11009,
+          "areaM2": 335666.553,
+          "medianPotentialWeight": 0.307566
+        },
+        "72": {
+          "triangles": 5139,
+          "areaM2": 92677.634,
+          "medianPotentialWeight": 0.266446
+        },
+        "80": {
+          "triangles": 20034,
+          "areaM2": 829454.344,
+          "medianPotentialWeight": 0.252623
+        },
+        "27": {
+          "triangles": 5521,
+          "areaM2": 5173.281,
+          "medianPotentialWeight": 0.163069
+        },
+        "4": {
+          "triangles": 29741,
+          "areaM2": 243634.83,
+          "medianPotentialWeight": 0.28596
+        },
+        "75": {
+          "triangles": 1006,
+          "areaM2": 51569.934,
+          "medianPotentialWeight": 0.45159
+        },
+        "70": {
+          "triangles": 3114,
+          "areaM2": 63985.29,
+          "medianPotentialWeight": 0.426049
+        },
+        "21": {
+          "triangles": 2056,
+          "areaM2": 3353.438,
+          "medianPotentialWeight": 0.380808
+        },
+        "65": {
+          "triangles": 804,
+          "areaM2": 26105.975,
+          "medianPotentialWeight": 0.446725
+        },
+        "66": {
+          "triangles": 3558,
+          "areaM2": 82531.475,
+          "medianPotentialWeight": 0.438667
+        },
+        "67": {
+          "triangles": 576,
+          "areaM2": 6753.152,
+          "medianPotentialWeight": 0.320115
+        },
+        "69": {
+          "triangles": 923,
+          "areaM2": 20598.724,
+          "medianPotentialWeight": 0.325891
+        },
+        "73": {
+          "triangles": 1189,
+          "areaM2": 66589.794,
+          "medianPotentialWeight": 0.458609
+        },
+        "71": {
+          "triangles": 1324,
+          "areaM2": 46762.122,
+          "medianPotentialWeight": 0.296087
+        },
+        "74": {
+          "triangles": 2689,
+          "areaM2": 19875.085,
+          "medianPotentialWeight": 0.457133
+        },
+        "17": {
+          "triangles": 1448,
+          "areaM2": 14095.737,
+          "medianPotentialWeight": 0.361346
+        },
+        "25": {
+          "triangles": 136,
+          "areaM2": 19495.867,
+          "medianPotentialWeight": 0.013357
+        }
+      },
+      "scope": "Conservative centroid-level eligibility of exact original geometry. Does not prove visibility, per-fragment emissive rejection, nor actual native image effect; excludes source replacement districts."
+    },
+    {
+      "view": "zone-golden-carp",
+      "sourceTriangles": 186910,
+      "untouchedNearBaseTriangles": 0,
+      "allPotentialEligibleFarCentroidTriangles": 98651,
+      "potentialEligibleTriangleSurfaceAreaM2": 682263.35,
+      "spatialCentroidDistanceMMinMedianMax": [
+        130.001,
+        308.086,
+        448.723
+      ],
+      "kindBreakdown": {
+        "4": {
+          "triangles": 5609,
+          "areaM2": 61467.309,
+          "medianPotentialWeight": 0.3772
+        },
+        "16": {
+          "triangles": 29515,
+          "areaM2": 99910.736,
+          "medianPotentialWeight": 0.4048
+        },
+        "19": {
+          "triangles": 43835,
+          "areaM2": 23247.674,
+          "medianPotentialWeight": 0.299
+        },
+        "64": {
+          "triangles": 1344,
+          "areaM2": 31470.988,
+          "medianPotentialWeight": 0.46
+        },
+        "66": {
+          "triangles": 920,
+          "areaM2": 13992.537,
+          "medianPotentialWeight": 0.46
+        },
+        "68": {
+          "triangles": 1154,
+          "areaM2": 25390.983,
+          "medianPotentialWeight": 0.46
+        },
+        "72": {
+          "triangles": 1200,
+          "areaM2": 29018.893,
+          "medianPotentialWeight": 0.46
+        },
+        "74": {
+          "triangles": 616,
+          "areaM2": 7788.367,
+          "medianPotentialWeight": 0.46
+        },
+        "80": {
+          "triangles": 8266,
+          "areaM2": 283162.965,
+          "medianPotentialWeight": 0.23737
+        },
+        "27": {
+          "triangles": 288,
+          "areaM2": 983.497,
+          "medianPotentialWeight": 0.279477
+        },
+        "65": {
+          "triangles": 544,
+          "areaM2": 6918.053,
+          "medianPotentialWeight": 0.456143
+        },
+        "69": {
+          "triangles": 472,
+          "areaM2": 7649.716,
+          "medianPotentialWeight": 0.46
+        },
+        "70": {
+          "triangles": 344,
+          "areaM2": 6893.784,
+          "medianPotentialWeight": 0.321855
+        },
+        "73": {
+          "triangles": 488,
+          "areaM2": 7651.79,
+          "medianPotentialWeight": 0.443709
+        },
+        "21": {
+          "triangles": 2424,
+          "areaM2": 4402.546,
+          "medianPotentialWeight": 0.4048
+        },
+        "71": {
+          "triangles": 576,
+          "areaM2": 10076.556,
+          "medianPotentialWeight": 0.46
+        },
+        "75": {
+          "triangles": 424,
+          "areaM2": 9472.007,
+          "medianPotentialWeight": 0.330809
+        },
+        "67": {
+          "triangles": 384,
+          "areaM2": 5703.922,
+          "medianPotentialWeight": 0.46
+        },
+        "25": {
+          "triangles": 248,
+          "areaM2": 47061.027,
+          "medianPotentialWeight": 0.299
+        }
+      },
+      "scope": "Conservative centroid-level eligibility of exact original geometry. Does not prove visibility, per-fragment emissive rejection, nor actual native image effect; excludes source replacement districts."
+    }
+  ],
+  "nonburningStockTransmissionSamples": [
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 130,
+      "sourceStockTransmission": 0.48554,
+      "moderateTransmission": 0.48554,
+      "strongTransmission": 0.48554
+    },
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 180,
+      "sourceStockTransmission": 0.31743,
+      "moderateTransmission": 0.3599,
+      "strongTransmission": 0.39883
+    },
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 240,
+      "sourceStockTransmission": 0.19061,
+      "moderateTransmission": 0.35079,
+      "strongTransmission": 0.49762
+    },
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 280,
+      "sourceStockTransmission": 0.13567,
+      "moderateTransmission": 0.34311,
+      "strongTransmission": 0.53326
+    },
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 350,
+      "sourceStockTransmission": 0.07483,
+      "moderateTransmission": 0.29687,
+      "strongTransmission": 0.50041
+    },
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 500,
+      "sourceStockTransmission": 0.02091,
+      "moderateTransmission": 0.25589,
+      "strongTransmission": 0.47129
+    },
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 590,
+      "sourceStockTransmission": 0.00973,
+      "moderateTransmission": 0.2474,
+      "strongTransmission": 0.46525
+    },
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 700,
+      "sourceStockTransmission": 0.00382,
+      "moderateTransmission": 0.13115,
+      "strongTransmission": 0.24787
+    },
+    {
+      "hour": "evening",
+      "height": 100,
+      "distance": 820,
+      "sourceStockTransmission": 0.00138,
+      "moderateTransmission": 0.00138,
+      "strongTransmission": 0.00138
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 130,
+      "sourceStockTransmission": 0.6968,
+      "moderateTransmission": 0.6968,
+      "strongTransmission": 0.6968
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 180,
+      "sourceStockTransmission": 0.56341,
+      "moderateTransmission": 0.59057,
+      "strongTransmission": 0.61548
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 240,
+      "sourceStockTransmission": 0.43659,
+      "moderateTransmission": 0.54809,
+      "strongTransmission": 0.6503
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 280,
+      "sourceStockTransmission": 0.36834,
+      "moderateTransmission": 0.51994,
+      "strongTransmission": 0.6589
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 350,
+      "sourceStockTransmission": 0.27356,
+      "moderateTransmission": 0.4479,
+      "strongTransmission": 0.60772
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 500,
+      "sourceStockTransmission": 0.1446,
+      "moderateTransmission": 0.3499,
+      "strongTransmission": 0.53809
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 590,
+      "sourceStockTransmission": 0.09864,
+      "moderateTransmission": 0.31497,
+      "strongTransmission": 0.51327
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 700,
+      "sourceStockTransmission": 0.06181,
+      "moderateTransmission": 0.18173,
+      "strongTransmission": 0.29165
+    },
+    {
+      "hour": "evening",
+      "height": 250,
+      "distance": 820,
+      "sourceStockTransmission": 0.03711,
+      "moderateTransmission": 0.03711,
+      "strongTransmission": 0.03711
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 130,
+      "sourceStockTransmission": 0.85014,
+      "moderateTransmission": 0.85014,
+      "strongTransmission": 0.85014
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 180,
+      "sourceStockTransmission": 0.77271,
+      "moderateTransmission": 0.78685,
+      "strongTransmission": 0.79981
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 240,
+      "sourceStockTransmission": 0.68904,
+      "moderateTransmission": 0.75058,
+      "strongTransmission": 0.80699
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 280,
+      "sourceStockTransmission": 0.63835,
+      "moderateTransmission": 0.72515,
+      "strongTransmission": 0.80471
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 350,
+      "sourceStockTransmission": 0.55846,
+      "moderateTransmission": 0.66443,
+      "strongTransmission": 0.76157
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 500,
+      "sourceStockTransmission": 0.41934,
+      "moderateTransmission": 0.5587,
+      "strongTransmission": 0.68644
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 590,
+      "sourceStockTransmission": 0.35311,
+      "moderateTransmission": 0.50836,
+      "strongTransmission": 0.65068
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 700,
+      "sourceStockTransmission": 0.28619,
+      "moderateTransmission": 0.37743,
+      "strongTransmission": 0.46107
+    },
+    {
+      "hour": "evening",
+      "height": 400,
+      "distance": 820,
+      "sourceStockTransmission": 0.22757,
+      "moderateTransmission": 0.22757,
+      "strongTransmission": 0.22757
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 130,
+      "sourceStockTransmission": 0.71177,
+      "moderateTransmission": 0.71177,
+      "strongTransmission": 0.71177
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 180,
+      "sourceStockTransmission": 0.58275,
+      "moderateTransmission": 0.60871,
+      "strongTransmission": 0.63251
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 240,
+      "sourceStockTransmission": 0.45841,
+      "moderateTransmission": 0.56559,
+      "strongTransmission": 0.66384
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 280,
+      "sourceStockTransmission": 0.39063,
+      "moderateTransmission": 0.53688,
+      "strongTransmission": 0.67094
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 350,
+      "sourceStockTransmission": 0.29523,
+      "moderateTransmission": 0.46437,
+      "strongTransmission": 0.61942
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 500,
+      "sourceStockTransmission": 0.16203,
+      "moderateTransmission": 0.36314,
+      "strongTransmission": 0.54749
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 590,
+      "sourceStockTransmission": 0.11304,
+      "moderateTransmission": 0.32591,
+      "strongTransmission": 0.52104
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 700,
+      "sourceStockTransmission": 0.0728,
+      "moderateTransmission": 0.19132,
+      "strongTransmission": 0.29996
+    },
+    {
+      "hour": "noon",
+      "height": 100,
+      "distance": 820,
+      "sourceStockTransmission": 0.04505,
+      "moderateTransmission": 0.04505,
+      "strongTransmission": 0.04505
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 130,
+      "sourceStockTransmission": 0.84366,
+      "moderateTransmission": 0.84366,
+      "strongTransmission": 0.84366
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 180,
+      "sourceStockTransmission": 0.76338,
+      "moderateTransmission": 0.7781,
+      "strongTransmission": 0.7916
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 240,
+      "sourceStockTransmission": 0.67706,
+      "moderateTransmission": 0.74097,
+      "strongTransmission": 0.79955
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 280,
+      "sourceStockTransmission": 0.625,
+      "moderateTransmission": 0.715,
+      "strongTransmission": 0.7975
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 350,
+      "sourceStockTransmission": 0.54335,
+      "moderateTransmission": 0.65295,
+      "strongTransmission": 0.75341
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 500,
+      "sourceStockTransmission": 0.40252,
+      "moderateTransmission": 0.54592,
+      "strongTransmission": 0.67736
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 590,
+      "sourceStockTransmission": 0.33622,
+      "moderateTransmission": 0.49552,
+      "strongTransmission": 0.64156
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 700,
+      "sourceStockTransmission": 0.26982,
+      "moderateTransmission": 0.36315,
+      "strongTransmission": 0.44871
+    },
+    {
+      "hour": "noon",
+      "height": 250,
+      "distance": 820,
+      "sourceStockTransmission": 0.21225,
+      "moderateTransmission": 0.21225,
+      "strongTransmission": 0.21225
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 130,
+      "sourceStockTransmission": 0.92644,
+      "moderateTransmission": 0.92644,
+      "strongTransmission": 0.92644
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 180,
+      "sourceStockTransmission": 0.88573,
+      "moderateTransmission": 0.89284,
+      "strongTransmission": 0.89936
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 240,
+      "sourceStockTransmission": 0.83923,
+      "moderateTransmission": 0.87104,
+      "strongTransmission": 0.90021
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 280,
+      "sourceStockTransmission": 0.80959,
+      "moderateTransmission": 0.85529,
+      "strongTransmission": 0.89718
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 350,
+      "sourceStockTransmission": 0.76022,
+      "moderateTransmission": 0.81777,
+      "strongTransmission": 0.87052
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 500,
+      "sourceStockTransmission": 0.66433,
+      "moderateTransmission": 0.74489,
+      "strongTransmission": 0.81874
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 590,
+      "sourceStockTransmission": 0.6127,
+      "moderateTransmission": 0.70565,
+      "strongTransmission": 0.79086
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 700,
+      "sourceStockTransmission": 0.55502,
+      "moderateTransmission": 0.6119,
+      "strongTransmission": 0.66404
+    },
+    {
+      "hour": "noon",
+      "height": 400,
+      "distance": 820,
+      "sourceStockTransmission": 0.49827,
+      "moderateTransmission": 0.49827,
+      "strongTransmission": 0.49827
+    }
+  ],
+  "notYetGPUValidated": true,
+  "scope": "CPU source-native geometry scan and analytical TSL-equivalent formula guard. No native capture yet; no visual or production proof."
+}

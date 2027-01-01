@@ -1,0 +1,578 @@
+[
+  {
+    "file": "01-1273-tall-partywall-tee.glb",
+    "faceId": 114,
+    "source": {
+      "piece": "10545",
+      "row": 245923,
+      "activePieceIndex": 10458,
+      "group": "1273",
+      "cell": "2,1,7",
+      "center": [
+        -65.181,
+        82.1,
+        234.655
+      ],
+      "half": [
+        3.25,
+        6.1,
+        0.45
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9998873545930577,
+        "z": 0,
+        "w": 0.015009267966723696
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "aa08505ec0c1bd7b65d26aec3cdb717ff2694b93be9c863fe7b43c3b89abc10f",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 213
+    },
+    "design": "01-1273-tall-partywall-tee",
+    "triangles": 272,
+    "vertices": 816,
+    "sha256": "1fb4d2db6926d94a1ab762d169e12e77fed3989424871dfdab6170c693fa195f",
+    "oldSingleFaceHash": "6e9be9a61ef5b44fa8cdf8cd96fed421443eb999cca27350c2f44d1da9414ca7",
+    "wholeOwner": true,
+    "weldedVertices": 138,
+    "weldedEdges": 408,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 112,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 113,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 132,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 114,
+        "recessPockets": 5
+      },
+      {
+        "face": 5,
+        "triangles": 132,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 115,
+        "recessPockets": 5
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "b50723943bc857b016e2e3f08225eb8b44d7a988324e54eee15af44b2c19e218"
+  },
+  {
+    "file": "04-1273-medium-house-octagonal.glb",
+    "faceId": 28,
+    "source": {
+      "piece": "10932",
+      "row": 246553,
+      "activePieceIndex": 10845,
+      "group": "1273",
+      "cell": "3,1,6",
+      "center": [
+        -62.442,
+        115.475,
+        190.498
+      ],
+      "half": [
+        1.7105,
+        3.475,
+        4.465
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6868592167369076,
+        "z": 0,
+        "w": 0.7267904900200344
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 3,
+        "pitch": 2.9
+      },
+      "meshHash": "b81e18f584c22b95adf4b4600ad3eb305fa3ba562b9a3bfd1f9fa497986034d5",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 50
+    },
+    "design": "04-1273-medium-house-octagonal",
+    "triangles": 216,
+    "vertices": 648,
+    "sha256": "cd34bd9e94b606e71238ca6aa9280282fd57acce9975c521a653f3005dad151b",
+    "oldSingleFaceHash": "28cb5f1e3cdf021b3adc3ec440c6ed7704784698b4aa5ef5bd1f27098a828d0c",
+    "wholeOwner": true,
+    "weldedVertices": 110,
+    "weldedEdges": 324,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 70,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 28,
+        "recessPockets": 2
+      },
+      {
+        "face": 1,
+        "triangles": 70,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 29,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 36,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 30,
+        "recessPockets": 1
+      },
+      {
+        "face": 5,
+        "triangles": 36,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 31,
+        "recessPockets": 1
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "f218c419c68468634e035b249eb8be7918b76b16081863f0bd3ff86cae4fab7b"
+  },
+  {
+    "file": "02-1273-low-partywall-reeded.glb",
+    "faceId": 99,
+    "source": {
+      "piece": "10517",
+      "row": 245877,
+      "activePieceIndex": 10430,
+      "group": "1273",
+      "cell": "2,1,7",
+      "center": [
+        -65.241,
+        124.6,
+        247.176
+      ],
+      "half": [
+        3.48,
+        4.6,
+        0.475
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9998330424674463,
+        "z": 0,
+        "w": 0.01827258028549045
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "c52a4198803963e04a3d8113573e17e842c09e5b24401ff4c5175bc465cb61c5",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 165
+    },
+    "design": "02-1273-low-partywall-reeded",
+    "triangles": 100,
+    "vertices": 300,
+    "sha256": "17beaf543638c4d391dd481bd9cf3965dc413467995f3e66e0f4ca3498d322fd",
+    "oldSingleFaceHash": "54a7fee86bc7cf20fcaf735d07ba6a0104de8c694e399a02bbdbba3e874c07cd",
+    "wholeOwner": true,
+    "weldedVertices": 52,
+    "weldedEdges": 150,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 96,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 97,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 46,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 98,
+        "recessPockets": 2
+      },
+      {
+        "face": 5,
+        "triangles": 46,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 99,
+        "recessPockets": 2
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "0368e57d54b05fca5fb35c2573e3fb018ad2e819fa34f584beef73586f0c8970"
+  },
+  {
+    "file": "03-1273-phase64-stepfold.glb",
+    "faceId": 136,
+    "source": {
+      "piece": "10568",
+      "row": 245964,
+      "activePieceIndex": 10481,
+      "group": "1273",
+      "cell": "2,1,7",
+      "center": [
+        -64.177,
+        101.988,
+        232.707
+      ],
+      "half": [
+        1.572,
+        2.9875,
+        4.075
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6964139736955128,
+        "z": 0,
+        "w": 0.7176402840153454
+      },
+      "face": 0,
+      "paint": {
+        "as": 64,
+        "tint": 32,
+        "pitch": 2.9
+      },
+      "meshHash": "b904319f4886890247e8aa9f5ec7fe401a509e1902bf18d3268745317f5bb247",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 182
+    },
+    "design": "03-1273-phase64-stepfold",
+    "triangles": 124,
+    "vertices": 372,
+    "sha256": "c490c738dcdf831195ec2052e36666412eb6bb7e4ea0bd9aa8a4de15dfd27b79",
+    "oldSingleFaceHash": "1c037f7c5faa310b2e9043920ce8036d2bfdb764cc3d6a837c2015ff8d9e4c40",
+    "wholeOwner": true,
+    "weldedVertices": 64,
+    "weldedEdges": 186,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 58,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 136,
+        "recessPockets": 2
+      },
+      {
+        "face": 1,
+        "triangles": 58,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 137,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 138,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 139,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "e483c997f7c4e57400724408b602dabaecf5f2c50af05aec384d0f9a8bbf6e04"
+  },
+  {
+    "file": "06-1273-tall-narrow-bay-rib.glb",
+    "faceId": 357,
+    "source": {
+      "piece": "10880",
+      "row": 246474,
+      "activePieceIndex": 10793,
+      "group": "1273",
+      "cell": "2,1,7",
+      "center": [
+        -66.045,
+        71.875,
+        194.433
+      ],
+      "half": [
+        1.5405,
+        3.075,
+        4.99
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6868592167369076,
+        "z": 0,
+        "w": 0.7267904900200344
+      },
+      "face": 1,
+      "paint": {
+        "as": 75,
+        "tint": 142,
+        "pitch": 2.9
+      },
+      "meshHash": "ceb4cbd8a5554a1e8a065b7c3cc1d41b7e1c01d58eb128db6b1d3f3c40412fc5",
+      "phase": 0.9166666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 122
+    },
+    "design": "06-1273-tall-narrow-bay-rib",
+    "triangles": 116,
+    "vertices": 348,
+    "sha256": "7c1063ec8f04cbf98249ec454a3e0f6e6a0b858252320487066a884331de8c57",
+    "oldSingleFaceHash": "e945125ad3e272b48cabe6e71264963bbd280e63d0d36c7618c6e4f9d3ee64c1",
+    "wholeOwner": true,
+    "weldedVertices": 60,
+    "weldedEdges": 174,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 356,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 54,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 357,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 28,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 358,
+        "recessPockets": 1
+      },
+      {
+        "face": 5,
+        "triangles": 28,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 359,
+        "recessPockets": 1
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "61637b7a729aa9c9937d3277ca7b8b514a2bdc17b3189b147468bb703bc7dc15"
+  },
+  {
+    "file": "05-1273-long-house-camber.glb",
+    "faceId": 153,
+    "source": {
+      "piece": "10578",
+      "row": 245974,
+      "activePieceIndex": 10491,
+      "group": "1273",
+      "cell": "2,1,7",
+      "center": [
+        -65.736,
+        117.075,
+        232.652
+      ],
+      "half": [
+        1.6145,
+        1.875,
+        6.415
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6964139736955128,
+        "z": 0,
+        "w": 0.7176402840153454
+      },
+      "face": 1,
+      "paint": {
+        "as": 69,
+        "tint": 32,
+        "pitch": 2.9
+      },
+      "meshHash": "c091d232e23814cf941fecf991be478da174594365a27386b1da38bd70c3c127",
+      "phase": 0.4166666666666667,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 229
+    },
+    "design": "05-1273-long-house-camber",
+    "triangles": 144,
+    "vertices": 432,
+    "sha256": "438f55a3e28aa058e889f7d29e091489cb05f8e0e0ac95a87aa7ff7e54fbc397",
+    "oldSingleFaceHash": "7413f7843189ca02a7877510de448dc15f398824fec35641b69ab172bf16c01d",
+    "wholeOwner": true,
+    "weldedVertices": 74,
+    "weldedEdges": 216,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 46,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 152,
+        "recessPockets": 2
+      },
+      {
+        "face": 1,
+        "triangles": 46,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 153,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 24,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 154,
+        "recessPockets": 1
+      },
+      {
+        "face": 5,
+        "triangles": 24,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 155,
+        "recessPockets": 1
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "5e2275ba8db2b0b61560e1c19da085a3122faea56ce9dd8c016f2bc8eb1fb1ba"
+  }
+]

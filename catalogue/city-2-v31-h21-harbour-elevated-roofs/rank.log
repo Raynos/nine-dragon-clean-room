@@ -1,0 +1,246 @@
+{
+  "desktop": [
+    {
+      "lens": "above",
+      "IoU": 0.999635,
+      "byClass": {
+        "held_small_aerial": {
+          "pixels": 65,
+          "visibleParts": 2,
+          "roofPixels": 0,
+          "wallPixels": 65
+        },
+        "ungraded_raised_tower_mass": {
+          "pixels": 822,
+          "visibleParts": 4,
+          "roofPixels": 199,
+          "wallPixels": 623
+        },
+        "H20_graded": {
+          "pixels": 164339,
+          "visibleParts": 206,
+          "roofPixels": 37652,
+          "wallPixels": 126687
+        },
+        "ungraded_hip_crown": {
+          "pixels": 1274,
+          "visibleParts": 6,
+          "roofPixels": 29,
+          "wallPixels": 1245
+        },
+        "ungraded_plant_room": {
+          "pixels": 3901,
+          "visibleParts": 44,
+          "roofPixels": 1791,
+          "wallPixels": 2110
+        }
+      }
+    },
+    {
+      "lens": "south",
+      "IoU": 0.999732,
+      "byClass": {
+        "held_small_aerial": {
+          "pixels": 301,
+          "visibleParts": 1,
+          "roofPixels": 0,
+          "wallPixels": 301
+        },
+        "ungraded_raised_tower_mass": {
+          "pixels": 8930,
+          "visibleParts": 4,
+          "roofPixels": 136,
+          "wallPixels": 8794
+        },
+        "H20_graded": {
+          "pixels": 171342,
+          "visibleParts": 114,
+          "roofPixels": 16935,
+          "wallPixels": 154407
+        },
+        "ungraded_hip_crown": {
+          "pixels": 466,
+          "visibleParts": 1,
+          "roofPixels": 0,
+          "wallPixels": 466
+        },
+        "ungraded_plant_room": {
+          "pixels": 10578,
+          "visibleParts": 44,
+          "roofPixels": 2835,
+          "wallPixels": 7743
+        }
+      }
+    },
+    {
+      "lens": "cross",
+      "IoU": 0.999405,
+      "byClass": {
+        "H20_graded": {
+          "pixels": 186509,
+          "visibleParts": 429,
+          "roofPixels": 20382,
+          "wallPixels": 166127
+        },
+        "held_small_aerial": {
+          "pixels": 8,
+          "visibleParts": 1,
+          "roofPixels": 0,
+          "wallPixels": 8
+        },
+        "ungraded_raised_tower_mass": {
+          "pixels": 752,
+          "visibleParts": 6,
+          "roofPixels": 15,
+          "wallPixels": 737
+        },
+        "ungraded_hip_crown": {
+          "pixels": 222,
+          "visibleParts": 3,
+          "roofPixels": 0,
+          "wallPixels": 222
+        },
+        "ungraded_plant_room": {
+          "pixels": 8736,
+          "visibleParts": 150,
+          "roofPixels": 2338,
+          "wallPixels": 6398
+        },
+        "held_retail_podium": {
+          "pixels": 3624,
+          "visibleParts": 39,
+          "roofPixels": 990,
+          "wallPixels": 2634
+        },
+        "held_terminal_ferry": {
+          "pixels": 40,
+          "visibleParts": 2,
+          "roofPixels": 15,
+          "wallPixels": 25
+        }
+      }
+    }
+  ],
+  "phone": [
+    {
+      "lens": "above",
+      "IoU": 0.999612,
+      "byClass": {
+        "held_small_aerial": {
+          "pixels": 65,
+          "visibleParts": 2,
+          "roofPixels": 0,
+          "wallPixels": 65
+        },
+        "ungraded_raised_tower_mass": {
+          "pixels": 822,
+          "visibleParts": 4,
+          "roofPixels": 199,
+          "wallPixels": 623
+        },
+        "H20_graded": {
+          "pixels": 159756,
+          "visibleParts": 134,
+          "roofPixels": 40579,
+          "wallPixels": 119177
+        },
+        "ungraded_hip_crown": {
+          "pixels": 1274,
+          "visibleParts": 6,
+          "roofPixels": 29,
+          "wallPixels": 1245
+        },
+        "ungraded_plant_room": {
+          "pixels": 1709,
+          "visibleParts": 12,
+          "roofPixels": 1166,
+          "wallPixels": 543
+        }
+      }
+    },
+    {
+      "lens": "south",
+      "IoU": 0.999875,
+      "byClass": {
+        "held_small_aerial": {
+          "pixels": 301,
+          "visibleParts": 1,
+          "roofPixels": 0,
+          "wallPixels": 301
+        },
+        "ungraded_raised_tower_mass": {
+          "pixels": 8930,
+          "visibleParts": 4,
+          "roofPixels": 136,
+          "wallPixels": 8794
+        },
+        "H20_graded": {
+          "pixels": 175849,
+          "visibleParts": 72,
+          "roofPixels": 14205,
+          "wallPixels": 161644
+        },
+        "ungraded_hip_crown": {
+          "pixels": 466,
+          "visibleParts": 1,
+          "roofPixels": 0,
+          "wallPixels": 466
+        },
+        "ungraded_plant_room": {
+          "pixels": 2003,
+          "visibleParts": 5,
+          "roofPixels": 703,
+          "wallPixels": 1300
+        }
+      }
+    },
+    {
+      "lens": "cross",
+      "IoU": 0.999554,
+      "byClass": {
+        "H20_graded": {
+          "pixels": 181528,
+          "visibleParts": 334,
+          "roofPixels": 20249,
+          "wallPixels": 161279
+        },
+        "held_small_aerial": {
+          "pixels": 8,
+          "visibleParts": 1,
+          "roofPixels": 0,
+          "wallPixels": 8
+        },
+        "ungraded_raised_tower_mass": {
+          "pixels": 752,
+          "visibleParts": 6,
+          "roofPixels": 15,
+          "wallPixels": 737
+        },
+        "ungraded_hip_crown": {
+          "pixels": 222,
+          "visibleParts": 3,
+          "roofPixels": 0,
+          "wallPixels": 222
+        },
+        "ungraded_plant_room": {
+          "pixels": 5131,
+          "visibleParts": 53,
+          "roofPixels": 1610,
+          "wallPixels": 3521
+        },
+        "held_retail_podium": {
+          "pixels": 3627,
+          "visibleParts": 39,
+          "roofPixels": 991,
+          "wallPixels": 2636
+        },
+        "held_terminal_ferry": {
+          "pixels": 40,
+          "visibleParts": 2,
+          "roofPixels": 15,
+          "wallPixels": 25
+        }
+      }
+    }
+  ]
+}

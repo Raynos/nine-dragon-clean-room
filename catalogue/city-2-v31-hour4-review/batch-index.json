@@ -1,0 +1,26 @@
+{
+  "pin": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "sourceDependencies": 3725,
+  "sparseFileHashMatches": 3400,
+  "newUniqueModelDesigns": 25,
+  "distinctGlbFiles": 30,
+  "newArchitecturePlacementRecords": 970,
+  "newIntegrationProofs": 1,
+  "integrationStrictSegments": 178,
+  "integrationConditionalHeld": 640,
+  "materialOnlyNewGeometry": 0,
+  "exactSourceReferencesMatched": 1443,
+  "nativeDistinctReferenceKeys": 644,
+  "photographs": 11,
+  "actualGameIntegration": false,
+  "actualLiveGpuProof": false,
+  "receipts": [
+    "glb-independent.json",
+    "source-independent.json",
+    "native-row-independent.json",
+    "fit-independent.json",
+    "capacity-rerun-independent.json",
+    "register-independent.json",
+    "deliverables-independent.json"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "Pinhole projection and rays against radio case only, not live pixels/HUD or room obstructions",
+  "rows": [
+    {
+      "w": 1440,
+      "h": 900,
+      "eye": [
+        0,
+        0.3,
+        0.6
+      ],
+      "target": [
+        0,
+        0.14,
+        0
+      ],
+      "fov": 41.87232559361428,
+      "ticks": 430,
+      "rays": 2580,
+      "occluded": 0,
+      "margins": {
+        "needle": 339.8,
+        "knob": 218.1,
+        "eye": 334.8
+      }
+    },
+    {
+      "w": 874,
+      "h": 402,
+      "eye": [
+        0,
+        0.3,
+        0.6
+      ],
+      "target": [
+        0,
+        0.14,
+        0
+      ],
+      "fov": 38,
+      "ticks": 430,
+      "rays": 2580,
+      "occluded": 0,
+      "margins": {
+        "needle": 146.3,
+        "knob": 85.9,
+        "eye": 143.8
+      }
+    },
+    {
+      "w": 402,
+      "h": 874,
+      "eye": [
+        0,
+        0.3269310092392722,
+        0.7009912846472707
+      ],
+      "target": [
+        0,
+        0.14,
+        0
+      ],
+      "fov": 80,
+      "ticks": 430,
+      "rays": 2580,
+      "occluded": 0,
+      "margins": {
+        "needle": 104.4,
+        "knob": 79.6,
+        "eye": 148.8
+      }
+    }
+  ]
+}

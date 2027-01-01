@@ -1,0 +1,5156 @@
+{
+  "source": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "sourceStablePiece": "21879",
+  "localFarBoxCount": 1619,
+  "scope": "One actual mount surface sample per facing module from three original source eyes; excludes source host, all nearby source far boxes tested with conservative OBB hulls. No terrain, distant foreground, near/district/story mask or live visibility claim.",
+  "eyes": {
+    "v3/market": {
+      "facingModuleSampleCount": 114,
+      "localClear": 114,
+      "samples": [
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "01-terraced-crown",
+          "bay": [
+            0,
+            18
+          ],
+          "point": [
+            -218.56506762149687,
+            304.7000129699707,
+            109.61441145697518
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "01-terraced-crown",
+          "bay": [
+            1,
+            18
+          ],
+          "point": [
+            -221.31338535137468,
+            304.7000129699707,
+            108.77038855702564
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -217.4012148089312,
+            302.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -219.25067918805337,
+            303.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            17
+          ],
+          "point": [
+            -220.6511263095389,
+            303.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            17
+          ],
+          "point": [
+            -225.2159965278012,
+            302.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            17
+          ],
+          "point": [
+            -225.64616799856466,
+            302.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            17
+          ],
+          "point": [
+            -227.49563237768683,
+            303.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -217.4012148089312,
+            296.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -219.25067918805337,
+            297.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -220.6511263095389,
+            297.89,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            15
+          ],
+          "point": [
+            -225.2159965278012,
+            296.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -226.8114886770433,
+            296.515,
+            107.08712244013506
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -225.64616799856466,
+            296.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -227.49563237768683,
+            297.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            14
+          ],
+          "point": [
+            -225.2159965278012,
+            293.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            13
+          ],
+          "point": [
+            -218.5635997555839,
+            289.1,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            13
+          ],
+          "point": [
+            -220.6511263095389,
+            291.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            13
+          ],
+          "point": [
+            -224.747314647809,
+            291.83,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            13
+          ],
+          "point": [
+            -226.80855294521737,
+            289.1,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            12
+          ],
+          "point": [
+            -217.4012148089312,
+            287.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            12
+          ],
+          "point": [
+            -225.2159965278012,
+            287.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            12
+          ],
+          "point": [
+            -225.64616799856466,
+            287.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -217.4012148089312,
+            284.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -219.25067918805337,
+            285.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            11
+          ],
+          "point": [
+            -220.6511263095389,
+            285.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            11
+          ],
+          "point": [
+            -225.2159965278012,
+            284.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            11
+          ],
+          "point": [
+            -225.64616799856466,
+            284.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            11
+          ],
+          "point": [
+            -227.49563237768683,
+            283.1,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            9
+          ],
+          "point": [
+            -217.4012148089312,
+            278.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            9
+          ],
+          "point": [
+            -219.25067918805337,
+            279.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            9
+          ],
+          "point": [
+            -220.6511263095389,
+            279.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -225.2159965278012,
+            278.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -225.64616799856466,
+            278.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -227.49563237768683,
+            277.1,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            0,
+            8
+          ],
+          "point": [
+            -218.56653548740982,
+            275.515,
+            109.61919113998366
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            8
+          ],
+          "point": [
+            -217.4012148089312,
+            275.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            8
+          ],
+          "point": [
+            -225.2159965278012,
+            275.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            8
+          ],
+          "point": [
+            -225.64616799856466,
+            275.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            7
+          ],
+          "point": [
+            -218.5635997555839,
+            273.83,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -221.31485321728763,
+            272.515,
+            108.77516824003412
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -220.6511263095389,
+            273.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            7
+          ],
+          "point": [
+            -224.747314647809,
+            271.1,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            7
+          ],
+          "point": [
+            -226.80855294521737,
+            271.1,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            6
+          ],
+          "point": [
+            -217.4012148089312,
+            269.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            1,
+            6
+          ],
+          "point": [
+            -221.31485321728763,
+            269.515,
+            108.77516824003412
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            6
+          ],
+          "point": [
+            -225.2159965278012,
+            269.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -226.8114886770433,
+            269.515,
+            107.08712244013506
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -225.64616799856466,
+            269.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -218.5635997555839,
+            267.89,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.6511263095389,
+            267.89,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -225.2159965278012,
+            266.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -224.0527680910875,
+            267.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -225.64616799856466,
+            266.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -227.49563237768683,
+            267.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -226.8010858209653,
+            267.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            4
+          ],
+          "point": [
+            -224.0527680910875,
+            264.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            4
+          ],
+          "point": [
+            -226.8010858209653,
+            264.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -225.2159965278012,
+            260.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -224.0527680910875,
+            261.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -225.64616799856466,
+            260.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -227.49563237768683,
+            261.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -226.8010858209653,
+            261.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            2
+          ],
+          "point": [
+            -225.2159965278012,
+            257.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            2
+          ],
+          "point": [
+            -224.0527680910875,
+            258.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            2
+          ],
+          "point": [
+            -225.64616799856466,
+            257.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            2
+          ],
+          "point": [
+            -226.8010858209653,
+            258.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.6511263095389,
+            253.23,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            1
+          ],
+          "point": [
+            -224.747314647809,
+            255.83,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            1
+          ],
+          "point": [
+            -224.0527680910875,
+            255.64793960571288,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            1
+          ],
+          "point": [
+            -226.80855294521737,
+            255.83,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            1
+          ],
+          "point": [
+            -226.8010858209653,
+            255.64793960571288,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "01-terraced-crown",
+          "bay": [
+            3,
+            18
+          ],
+          "point": [
+            -218.65166554415458,
+            304.7000129699707,
+            115.04843002031636
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -220.82960250170854,
+            301.1,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            17
+          ],
+          "point": [
+            -219.51806429168423,
+            303.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -221.04684665962571,
+            297.83,
+            122.86467970538104
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -219.88026932729716,
+            296.51,
+            119.04902474399938
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -220.38704092335294,
+            297.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            15
+          ],
+          "point": [
+            -219.6835752949611,
+            296.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            14
+          ],
+          "point": [
+            -221.4215285582985,
+            293.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            14
+          ],
+          "point": [
+            -219.6835752949611,
+            293.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            14
+          ],
+          "point": [
+            -218.0777299637897,
+            293.51,
+            113.17957393664987
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            13
+          ],
+          "point": [
+            -219.51806429168423,
+            291.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            12
+          ],
+          "point": [
+            -217.1882032093396,
+            287.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -221.4215285582985,
+            284.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -220.82960250170854,
+            283.1,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            11
+          ],
+          "point": [
+            -220.5525519266298,
+            284.51,
+            121.23811959835075
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -219.01129269562844,
+            278.51,
+            116.21945236651125
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -219.51806429168423,
+            277.1,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -218.80872719964057,
+            278.51,
+            115.55985611134058
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            8
+          ],
+          "point": [
+            -219.88026932729716,
+            275.51,
+            119.04902474399938
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            8
+          ],
+          "point": [
+            -219.6835752949611,
+            275.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            8
+          ],
+          "point": [
+            -218.0777299637897,
+            275.51,
+            113.17957393664987
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            8
+          ],
+          "point": [
+            -217.1882032093396,
+            275.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -220.38704092335294,
+            273.89,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            7
+          ],
+          "point": [
+            -219.51806429168423,
+            273.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -218.14231606395975,
+            269.51,
+            113.38987998902313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            6
+          ],
+          "point": [
+            -217.1882032093396,
+            269.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -221.04684665962571,
+            267.83,
+            122.86467970538104
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -221.04448566751398,
+            267.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.38704092335294,
+            267.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.17550903584527,
+            267.6479396057129,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -219.51806429168423,
+            267.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            4
+          ],
+          "point": [
+            -221.04448566751398,
+            264.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -221.4215285582985,
+            260.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -220.82960250170854,
+            261.83,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -221.04448566751398,
+            261.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            3
+          ],
+          "point": [
+            -220.5525519266298,
+            260.51,
+            121.23811959835075
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -219.51806429168423,
+            259.1,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            2
+          ],
+          "point": [
+            -220.17550903584527,
+            258.6479396057129,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            1
+          ],
+          "point": [
+            -220.82960250170854,
+            255.83,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            1
+          ],
+          "point": [
+            -221.04448566751398,
+            255.64793960571288,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.38704092335294,
+            255.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.17550903584527,
+            255.64793960571288,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        }
+      ]
+    },
+    "v3/terrace": {
+      "facingModuleSampleCount": 114,
+      "localClear": 114,
+      "samples": [
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "01-terraced-crown",
+          "bay": [
+            0,
+            18
+          ],
+          "point": [
+            -218.56506762149687,
+            304.7000129699707,
+            109.61441145697518
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "01-terraced-crown",
+          "bay": [
+            1,
+            18
+          ],
+          "point": [
+            -221.31338535137468,
+            304.7000129699707,
+            108.77038855702564
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -217.4012148089312,
+            302.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -219.25067918805337,
+            303.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            17
+          ],
+          "point": [
+            -220.6511263095389,
+            303.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            17
+          ],
+          "point": [
+            -225.2159965278012,
+            302.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            17
+          ],
+          "point": [
+            -225.64616799856466,
+            302.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            17
+          ],
+          "point": [
+            -227.49563237768683,
+            303.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -217.4012148089312,
+            296.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -219.25067918805337,
+            297.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -220.6511263095389,
+            297.89,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            15
+          ],
+          "point": [
+            -225.2159965278012,
+            296.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -226.8114886770433,
+            296.515,
+            107.08712244013506
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -225.64616799856466,
+            296.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -227.49563237768683,
+            297.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            14
+          ],
+          "point": [
+            -225.2159965278012,
+            293.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            13
+          ],
+          "point": [
+            -218.5635997555839,
+            289.1,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            13
+          ],
+          "point": [
+            -220.6511263095389,
+            291.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            13
+          ],
+          "point": [
+            -224.747314647809,
+            291.83,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            13
+          ],
+          "point": [
+            -226.80855294521737,
+            289.1,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            12
+          ],
+          "point": [
+            -217.4012148089312,
+            287.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            12
+          ],
+          "point": [
+            -225.2159965278012,
+            287.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            12
+          ],
+          "point": [
+            -225.64616799856466,
+            287.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -217.4012148089312,
+            284.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -219.25067918805337,
+            285.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            11
+          ],
+          "point": [
+            -220.6511263095389,
+            285.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            11
+          ],
+          "point": [
+            -225.2159965278012,
+            284.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            11
+          ],
+          "point": [
+            -225.64616799856466,
+            284.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            11
+          ],
+          "point": [
+            -227.49563237768683,
+            283.1,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            9
+          ],
+          "point": [
+            -217.4012148089312,
+            278.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            9
+          ],
+          "point": [
+            -219.25067918805337,
+            279.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            9
+          ],
+          "point": [
+            -220.6511263095389,
+            279.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -225.2159965278012,
+            278.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -225.64616799856466,
+            278.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -227.49563237768683,
+            277.1,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            0,
+            8
+          ],
+          "point": [
+            -218.56653548740982,
+            275.515,
+            109.61919113998366
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            8
+          ],
+          "point": [
+            -217.4012148089312,
+            275.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            8
+          ],
+          "point": [
+            -225.2159965278012,
+            275.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            8
+          ],
+          "point": [
+            -225.64616799856466,
+            275.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            7
+          ],
+          "point": [
+            -218.5635997555839,
+            273.83,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -221.31485321728763,
+            272.515,
+            108.77516824003412
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -220.6511263095389,
+            273.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            7
+          ],
+          "point": [
+            -224.747314647809,
+            271.1,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            7
+          ],
+          "point": [
+            -226.80855294521737,
+            271.1,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            6
+          ],
+          "point": [
+            -217.4012148089312,
+            269.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            1,
+            6
+          ],
+          "point": [
+            -221.31485321728763,
+            269.515,
+            108.77516824003412
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            6
+          ],
+          "point": [
+            -225.2159965278012,
+            269.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -226.8114886770433,
+            269.515,
+            107.08712244013506
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -225.64616799856466,
+            269.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -218.5635997555839,
+            267.89,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.6511263095389,
+            267.89,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -225.2159965278012,
+            266.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -224.0527680910875,
+            267.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -225.64616799856466,
+            266.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -227.49563237768683,
+            267.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -226.8010858209653,
+            267.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            4
+          ],
+          "point": [
+            -224.0527680910875,
+            264.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            4
+          ],
+          "point": [
+            -226.8010858209653,
+            264.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -225.2159965278012,
+            260.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -224.0527680910875,
+            261.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -225.64616799856466,
+            260.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -227.49563237768683,
+            261.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -226.8010858209653,
+            261.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            2
+          ],
+          "point": [
+            -225.2159965278012,
+            257.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            2
+          ],
+          "point": [
+            -224.0527680910875,
+            258.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            2
+          ],
+          "point": [
+            -225.64616799856466,
+            257.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            2
+          ],
+          "point": [
+            -226.8010858209653,
+            258.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.6511263095389,
+            253.23,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            1
+          ],
+          "point": [
+            -224.747314647809,
+            255.83,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            1
+          ],
+          "point": [
+            -224.0527680910875,
+            255.64793960571288,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            1
+          ],
+          "point": [
+            -226.80855294521737,
+            255.83,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            1
+          ],
+          "point": [
+            -226.8010858209653,
+            255.64793960571288,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "01-terraced-crown",
+          "bay": [
+            3,
+            18
+          ],
+          "point": [
+            -218.65166554415458,
+            304.7000129699707,
+            115.04843002031636
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -220.82960250170854,
+            301.1,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            17
+          ],
+          "point": [
+            -219.51806429168423,
+            303.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -221.04684665962571,
+            297.83,
+            122.86467970538104
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -219.88026932729716,
+            296.51,
+            119.04902474399938
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -220.38704092335294,
+            297.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            15
+          ],
+          "point": [
+            -219.6835752949611,
+            296.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            14
+          ],
+          "point": [
+            -221.4215285582985,
+            293.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            14
+          ],
+          "point": [
+            -219.6835752949611,
+            293.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            14
+          ],
+          "point": [
+            -218.0777299637897,
+            293.51,
+            113.17957393664987
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            13
+          ],
+          "point": [
+            -219.51806429168423,
+            291.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            12
+          ],
+          "point": [
+            -217.1882032093396,
+            287.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -221.4215285582985,
+            284.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -220.82960250170854,
+            283.1,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            11
+          ],
+          "point": [
+            -220.5525519266298,
+            284.51,
+            121.23811959835075
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -219.01129269562844,
+            278.51,
+            116.21945236651125
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -219.51806429168423,
+            277.1,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -218.80872719964057,
+            278.51,
+            115.55985611134058
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            8
+          ],
+          "point": [
+            -219.88026932729716,
+            275.51,
+            119.04902474399938
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            8
+          ],
+          "point": [
+            -219.6835752949611,
+            275.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            8
+          ],
+          "point": [
+            -218.0777299637897,
+            275.51,
+            113.17957393664987
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            8
+          ],
+          "point": [
+            -217.1882032093396,
+            275.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -220.38704092335294,
+            273.89,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            7
+          ],
+          "point": [
+            -219.51806429168423,
+            273.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -218.14231606395975,
+            269.51,
+            113.38987998902313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            6
+          ],
+          "point": [
+            -217.1882032093396,
+            269.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -221.04684665962571,
+            267.83,
+            122.86467970538104
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -221.04448566751398,
+            267.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.38704092335294,
+            267.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.17550903584527,
+            267.6479396057129,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -219.51806429168423,
+            267.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            4
+          ],
+          "point": [
+            -221.04448566751398,
+            264.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -221.4215285582985,
+            260.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -220.82960250170854,
+            261.83,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -221.04448566751398,
+            261.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            3
+          ],
+          "point": [
+            -220.5525519266298,
+            260.51,
+            121.23811959835075
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -219.51806429168423,
+            259.1,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            2
+          ],
+          "point": [
+            -220.17550903584527,
+            258.6479396057129,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            1
+          ],
+          "point": [
+            -220.82960250170854,
+            255.83,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            1
+          ],
+          "point": [
+            -221.04448566751398,
+            255.64793960571288,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.38704092335294,
+            255.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.17550903584527,
+            255.64793960571288,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        }
+      ]
+    },
+    "v3/flight": {
+      "facingModuleSampleCount": 114,
+      "localClear": 114,
+      "samples": [
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "01-terraced-crown",
+          "bay": [
+            0,
+            18
+          ],
+          "point": [
+            -218.56506762149687,
+            304.7000129699707,
+            109.61441145697518
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "01-terraced-crown",
+          "bay": [
+            1,
+            18
+          ],
+          "point": [
+            -221.31338535137468,
+            304.7000129699707,
+            108.77038855702564
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -217.4012148089312,
+            302.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -219.25067918805337,
+            303.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            17
+          ],
+          "point": [
+            -220.6511263095389,
+            303.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            17
+          ],
+          "point": [
+            -225.2159965278012,
+            302.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            17
+          ],
+          "point": [
+            -225.64616799856466,
+            302.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            17
+          ],
+          "point": [
+            -227.49563237768683,
+            303.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -217.4012148089312,
+            296.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -219.25067918805337,
+            297.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -220.6511263095389,
+            297.89,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            15
+          ],
+          "point": [
+            -225.2159965278012,
+            296.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -226.8114886770433,
+            296.515,
+            107.08712244013506
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -225.64616799856466,
+            296.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            15
+          ],
+          "point": [
+            -227.49563237768683,
+            297.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            14
+          ],
+          "point": [
+            -225.2159965278012,
+            293.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            13
+          ],
+          "point": [
+            -218.5635997555839,
+            289.1,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            13
+          ],
+          "point": [
+            -220.6511263095389,
+            291.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            13
+          ],
+          "point": [
+            -224.747314647809,
+            291.83,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            13
+          ],
+          "point": [
+            -226.80855294521737,
+            289.1,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            12
+          ],
+          "point": [
+            -217.4012148089312,
+            287.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            12
+          ],
+          "point": [
+            -225.2159965278012,
+            287.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            12
+          ],
+          "point": [
+            -225.64616799856466,
+            287.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -217.4012148089312,
+            284.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -219.25067918805337,
+            285.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            11
+          ],
+          "point": [
+            -220.6511263095389,
+            285.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            11
+          ],
+          "point": [
+            -225.2159965278012,
+            284.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            11
+          ],
+          "point": [
+            -225.64616799856466,
+            284.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            11
+          ],
+          "point": [
+            -227.49563237768683,
+            283.1,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            9
+          ],
+          "point": [
+            -217.4012148089312,
+            278.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            9
+          ],
+          "point": [
+            -219.25067918805337,
+            279.83,
+            109.39862604897931
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            9
+          ],
+          "point": [
+            -220.6511263095389,
+            279.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -225.2159965278012,
+            278.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -225.64616799856466,
+            278.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -227.49563237768683,
+            277.1,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            0,
+            8
+          ],
+          "point": [
+            -218.56653548740982,
+            275.515,
+            109.61919113998366
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            8
+          ],
+          "point": [
+            -217.4012148089312,
+            275.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            8
+          ],
+          "point": [
+            -225.2159965278012,
+            275.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            8
+          ],
+          "point": [
+            -225.64616799856466,
+            275.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            7
+          ],
+          "point": [
+            -218.5635997555839,
+            273.83,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -221.31485321728763,
+            272.515,
+            108.77516824003412
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -220.6511263095389,
+            273.83,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            7
+          ],
+          "point": [
+            -224.747314647809,
+            271.1,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            7
+          ],
+          "point": [
+            -226.80855294521737,
+            271.1,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            6
+          ],
+          "point": [
+            -217.4012148089312,
+            269.51,
+            109.97183680677989
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            1,
+            6
+          ],
+          "point": [
+            -221.31485321728763,
+            269.515,
+            108.77516824003412
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            6
+          ],
+          "point": [
+            -225.2159965278012,
+            269.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "03-blind-spandrel",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -226.8114886770433,
+            269.515,
+            107.08712244013506
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -225.64616799856466,
+            269.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -218.5635997555839,
+            267.89,
+            109.6096317739667
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.6511263095389,
+            267.89,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -225.2159965278012,
+            266.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -224.0527680910875,
+            267.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -225.64616799856466,
+            266.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -227.49563237768683,
+            267.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            5
+          ],
+          "point": [
+            -226.8010858209653,
+            267.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            4
+          ],
+          "point": [
+            -224.0527680910875,
+            264.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            4
+          ],
+          "point": [
+            -226.8010858209653,
+            264.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -225.2159965278012,
+            260.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -224.0527680910875,
+            261.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -225.64616799856466,
+            260.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -227.49563237768683,
+            261.83,
+            106.86655734913073
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            3
+          ],
+          "point": [
+            -226.8010858209653,
+            261.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            2
+          ],
+          "point": [
+            -225.2159965278012,
+            257.51,
+            107.57187603909732
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            2
+          ],
+          "point": [
+            -224.0527680910875,
+            258.6479396057129,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            2
+          ],
+          "point": [
+            -225.64616799856466,
+            257.51,
+            107.4397681069313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            2
+          ],
+          "point": [
+            -226.8010858209653,
+            258.6479396057129,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.6511263095389,
+            253.23,
+            108.9685413364833
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            1
+          ],
+          "point": [
+            -224.747314647809,
+            255.83,
+            107.71058024908025
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            2,
+            1
+          ],
+          "point": [
+            -224.0527680910875,
+            255.64793960571288,
+            107.92387916738986
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "04-belt-course",
+          "bay": [
+            3,
+            1
+          ],
+          "point": [
+            -226.80855294521737,
+            255.83,
+            107.0775630741181
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 x-",
+          "design": "05-lintel-hood",
+          "bay": [
+            3,
+            1
+          ],
+          "point": [
+            -226.8010858209653,
+            255.64793960571288,
+            107.07985626744033
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "01-terraced-crown",
+          "bay": [
+            3,
+            18
+          ],
+          "point": [
+            -218.65166554415458,
+            304.7000129699707,
+            115.04843002031636
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            17
+          ],
+          "point": [
+            -220.82960250170854,
+            301.1,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            17
+          ],
+          "point": [
+            -219.51806429168423,
+            303.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            15
+          ],
+          "point": [
+            -221.04684665962571,
+            297.83,
+            122.86467970538104
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -219.88026932729716,
+            296.51,
+            119.04902474399938
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            15
+          ],
+          "point": [
+            -220.38704092335294,
+            297.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            15
+          ],
+          "point": [
+            -219.6835752949611,
+            296.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            14
+          ],
+          "point": [
+            -221.4215285582985,
+            293.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            14
+          ],
+          "point": [
+            -219.6835752949611,
+            293.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            14
+          ],
+          "point": [
+            -218.0777299637897,
+            293.51,
+            113.17957393664987
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            13
+          ],
+          "point": [
+            -219.51806429168423,
+            291.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            12
+          ],
+          "point": [
+            -217.1882032093396,
+            287.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -221.4215285582985,
+            284.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            11
+          ],
+          "point": [
+            -220.82960250170854,
+            283.1,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            11
+          ],
+          "point": [
+            -220.5525519266298,
+            284.51,
+            121.23811959835075
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -219.01129269562844,
+            278.51,
+            116.21945236651125
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            9
+          ],
+          "point": [
+            -219.51806429168423,
+            277.1,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            9
+          ],
+          "point": [
+            -218.80872719964057,
+            278.51,
+            115.55985611134058
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            8
+          ],
+          "point": [
+            -219.88026932729716,
+            275.51,
+            119.04902474399938
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            2,
+            8
+          ],
+          "point": [
+            -219.6835752949611,
+            275.51,
+            118.40854722086263
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            8
+          ],
+          "point": [
+            -218.0777299637897,
+            275.51,
+            113.17957393664987
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            8
+          ],
+          "point": [
+            -217.1882032093396,
+            275.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            7
+          ],
+          "point": [
+            -220.38704092335294,
+            273.89,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            7
+          ],
+          "point": [
+            -219.51806429168423,
+            273.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            3,
+            6
+          ],
+          "point": [
+            -218.14231606395975,
+            269.51,
+            113.38987998902313
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            4,
+            6
+          ],
+          "point": [
+            -217.1882032093396,
+            269.51,
+            110.28308599704297
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -221.04684665962571,
+            267.83,
+            122.86467970538104
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            5
+          ],
+          "point": [
+            -221.04448566751398,
+            267.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.38704092335294,
+            267.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            5
+          ],
+          "point": [
+            -220.17550903584527,
+            267.6479396057129,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            5
+          ],
+          "point": [
+            -219.51806429168423,
+            267.83,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            4
+          ],
+          "point": [
+            -221.04448566751398,
+            264.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -221.4215285582985,
+            260.51,
+            124.06769197583888
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -220.82960250170854,
+            261.83,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            3
+          ],
+          "point": [
+            -221.04448566751398,
+            261.6479396057129,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "02-vertical-buttress",
+          "bay": [
+            1,
+            3
+          ],
+          "point": [
+            -220.5525519266298,
+            260.51,
+            121.23811959835075
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            2,
+            3
+          ],
+          "point": [
+            -219.51806429168423,
+            259.1,
+            117.88663978823016
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            2
+          ],
+          "point": [
+            -220.17550903584527,
+            258.6479396057129,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            0,
+            1
+          ],
+          "point": [
+            -220.82960250170854,
+            255.83,
+            122.157286611009
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            0,
+            1
+          ],
+          "point": [
+            -221.04448566751398,
+            255.64793960571288,
+            122.85699181387811
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "04-belt-course",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.38704092335294,
+            255.83,
+            120.71621216571829
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        },
+        {
+          "face": "-224.88 277.45 115.49 z-",
+          "design": "05-lintel-hood",
+          "bay": [
+            1,
+            1
+          ],
+          "point": [
+            -220.17550903584527,
+            255.64793960571288,
+            120.02741943638999
+          ],
+          "locallyClear": true,
+          "firstBlocker": null
+        }
+      ]
+    }
+  }
+}

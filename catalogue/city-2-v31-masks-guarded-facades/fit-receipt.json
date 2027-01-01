@@ -1,0 +1,114 @@
+{
+  "source": {
+    "source": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 3,
+  "GLBs": 3,
+  "sourceOwners": 24,
+  "sourceFaces": 96,
+  "sourceCameraFacingFaces": 96,
+  "workerMatchedFaces": 81,
+  "actualGuardHoleAddresses": 1209,
+  "actualGuardFixtures": 841,
+  "walkBays": 4,
+  "nominalProtectedTexels": 716344,
+  "actualProtectedTexels": 536289,
+  "unionProtectedTexels": 745317,
+  "changedOpaqueTexels": 275659,
+  "opaqueSurfaceM2": 3569.233034247011,
+  "nonPlanarTrianglesSafe": 13652,
+  "stockOutwardTriangles": 192,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Native paint16/18 opaque upright faces use palette proxy, stock phase64\u201380 use phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Three exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "03-mask-yard-angled-return": {
+      "sourceFaces": 20,
+      "changedFaces": 12,
+      "pockets": 70,
+      "candidateTriangles": 6044,
+      "surfaceM2": 3353.3001177154947,
+      "pocketAreaM2": 293.4375600130572,
+      "heldNoWorker": 5
+    },
+    "01-mask-yard-sill-trough": {
+      "sourceFaces": 60,
+      "changedFaces": 30,
+      "pockets": 184,
+      "candidateTriangles": 12886,
+      "surfaceM2": 6962.896635910438,
+      "pocketAreaM2": 412.22016561495394,
+      "heldNoWorker": 8
+    },
+    "02-mask-yard-diamond-keel": {
+      "sourceFaces": 16,
+      "changedFaces": 8,
+      "pockets": 64,
+      "candidateTriangles": 5012,
+      "surfaceM2": 2407.327810736024,
+      "pocketAreaM2": 275.9910250825016,
+      "heldNoWorker": 2
+    }
+  },
+  "initialStripAddedTriangles": 23750,
+  "designs": {
+    "03-mask-yard-angled-return": {
+      "sourceFaces": 20,
+      "sourceAreaM2": 3353.3001177154947,
+      "initialConstrainedTriangles": 2000,
+      "initialGeometryCandidates": 12,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 12,
+      "retainedPockets": 70,
+      "retainedPocketM2": 293.4375600130572,
+      "finalTriangles": 2000,
+      "finalAddedTriangles": 1960
+    },
+    "01-mask-yard-sill-trough": {
+      "sourceFaces": 60,
+      "sourceAreaM2": 6962.896635910438,
+      "initialConstrainedTriangles": 3800,
+      "initialGeometryCandidates": 30,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 30,
+      "retainedPockets": 184,
+      "retainedPocketM2": 412.22016561495394,
+      "finalTriangles": 3800,
+      "finalAddedTriangles": 3680
+    },
+    "02-mask-yard-diamond-keel": {
+      "sourceFaces": 16,
+      "sourceAreaM2": 2407.327810736024,
+      "initialConstrainedTriangles": 1696,
+      "initialGeometryCandidates": 8,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 8,
+      "retainedPockets": 64,
+      "retainedPocketM2": 275.9910250825016,
+      "finalTriangles": 1696,
+      "finalAddedTriangles": 1664
+    }
+  },
+  "screenGeometryHolds": 0,
+  "retainedGeometryFaces": 50,
+  "retainedPockets": 318,
+  "retainedPocketM2": 981.6487507105128,
+  "addedOutwardTriangles": 7304,
+  "finalOutwardTriangles": 7496,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus three distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane; exact conforming collinear interior edges",
+  "selectedMaterial": "Native stock paint80 opaque backwalls: three distinct source-fitted trapezoid sill trough, diamond keel and asymmetric angled-return pocket geometries; guard texels exactly stock, no lamp change.",
+  "materialReceipt": {
+    "unionProtectedTexels": 745317,
+    "changedOpaqueTexels": 275659,
+    "opaqueSurfaceM2": 3569.233034247011,
+    "technique": "Native stock paint80 opaque backwalls: three distinct source-fitted trapezoid sill trough, diamond keel and asymmetric angled-return pocket geometries; guard texels exactly stock, no lamp change."
+  }
+}

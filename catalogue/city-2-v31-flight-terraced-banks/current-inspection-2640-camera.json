@@ -1,0 +1,51 @@
+{
+  "source": "inspection/train-bridge-2640",
+  "author": {
+    "id": "inspection/train-bridge-2640",
+    "kind": "Re-aimed source Train Bridge inspection; same exact eye position, not authored gameplay screenshot",
+    "hero": {
+      "x": 70,
+      "y": 287,
+      "z": 60
+    },
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      -130.063720703125,
+      284.4809875488281,
+      -81.32937622070312
+    ],
+    "fov": 17
+  },
+  "eye": [
+    70,
+    290,
+    60
+  ],
+  "at": [
+    -130.063720703125,
+    284.4809875488281,
+    -81.32937622070312
+  ],
+  "fov": 17,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 169454,
+  "vertices": 354354,
+  "cells": 36,
+  "nearTarget": 0,
+  "farTarget": 134,
+  "nativeInfo": {
+    "source": "5d502e81f370f7e6b195d766661a28ebf1cf45f9",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored Train Bridge eye, re-aimed narrow inspection lens and current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

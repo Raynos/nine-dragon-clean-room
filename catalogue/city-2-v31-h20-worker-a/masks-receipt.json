@@ -1,0 +1,72 @@
+{
+  "source": "golden/masks",
+  "exactSourceCamera": [
+    130.1541809127216,
+    193.60000000000002,
+    -4.730993321392918
+  ],
+  "target": [
+    116.01204528899065,
+    193.60000000000002,
+    9.411142302338014
+  ],
+  "fov": 52,
+  "sourceTriangles": 633617,
+  "contextCells": 97,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 1181,
+  "trialTargetVisiblePixels": 1177,
+  "stockVisibleOwnerFaces": 8,
+  "trialVisibleOwnerFaces": 8,
+  "exactGuardScreenPixels": 832,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 832,
+  "fullFrameSignificantChangePixels": 64,
+  "fullFrameSignificantChangePercent": 0.00625,
+  "recessGeomPixels": 109,
+  "visibleGeomPixelsByDesign": {
+    "14-village-tall-broad-occupied-shaft": 0,
+    "13-village-tall-thin-occupied-spine": 0,
+    "01-bridge-thin-deep-backwall-ribs": 0,
+    "11-compact-narrow-multi-storey-house": 42,
+    "15-compact-6m-harbour-terrace": 0,
+    "16-broad-6m-harbour-terrace": 0,
+    "04-narrow-phase80-tall-backwall-spine": 0,
+    "09-short-courtyard-spandrel": 67,
+    "10-tall-courtyard-cassette": 0,
+    "06-square-9m-home-plinth": 0,
+    "07-square-tall-court-jambs": 0,
+    "05-high-square-occupied-piers": 0,
+    "08-bridge-mid-housing-cassette": 0,
+    "02-low-broad-backwall-recess": 0,
+    "03-wide-coffered-backwall-bank": 0,
+    "12-short-stair-side-house": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "29": 102,
+    "31": 206,
+    "44": 250,
+    "47": 26,
+    "48": 257,
+    "51": 50,
+    "52": 208,
+    "55": 82
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "29": 102,
+    "31": 205,
+    "44": 250,
+    "47": 26,
+    "48": 257,
+    "51": 50,
+    "52": 207,
+    "55": 80
+  },
+  "occlusionTransitionPixels": 4,
+  "offTargetNativePositionAndRGBBitExactPixels": 1022819,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

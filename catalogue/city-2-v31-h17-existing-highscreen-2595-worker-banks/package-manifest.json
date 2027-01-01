@@ -1,0 +1,559 @@
+{
+  "files": {
+    "01-carp-on-cables-existing-banks.jpg": {
+      "sha256": "ff7fc5631f95e181cab2b0e40cd1a53cd9f414f7a6b448b634a2053bf20dad03",
+      "bytes": 445932
+    },
+    "01-dive-9000ms-existing-banks.jpg": {
+      "sha256": "4589462d9c4c4aba2e32a18f8b29c49e792640ca3e6be5545d9fa348c2095f34",
+      "bytes": 398161
+    },
+    "01-low-bridge-existing-banks.jpg": {
+      "sha256": "ec5650bb93b609f4922cb24d9027eed059872fac81d96dbe51219d55b83c10fc",
+      "bytes": 354252
+    },
+    "01-own-window-existing-banks.jpg": {
+      "sha256": "b7f43290cff6a6e2568f3b52e705166b93cbd0909829f70b41f99892f77c61a8",
+      "bytes": 326282
+    },
+    "01-still-pool-existing-banks.jpg": {
+      "sha256": "52fe034e7b65baba41c13d2c413dc97f4bd7d550bf0303a2adae7a2e4c3c011b",
+      "bytes": 222824
+    },
+    "01-still-pool-lower-core-deep-bay.glb": {
+      "sha256": "20f18e52125aa17910d13f9bfea12e95f3e6a0ffe96830752a79fe54bf0d97ae",
+      "bytes": 62416
+    },
+    "01-tea-hill-existing-banks.jpg": {
+      "sha256": "7b4b5800c2b5f92142b9eeb391138b7e4ebdcb6dceaea0e3a8e599094e0e5b90",
+      "bytes": 283224
+    },
+    "01-wide-3000ms-existing-banks.jpg": {
+      "sha256": "65ede6bd62e2a8b67a30f53ea63f24458f445c95184c992ac38f2e501575d950",
+      "bytes": 374639
+    },
+    "01-wide-6000ms-existing-banks.jpg": {
+      "sha256": "da19a9c501072f05af2cace3ab7e328e35116be722478f4fe1bf029b837f1971",
+      "bytes": 355968
+    },
+    "02-still-pool-lower-core-slim-plinth.glb": {
+      "sha256": "58ddadbbf7b62e84b570a57d39cf5ac4977c215e35456db818d74420d1d7c7b3",
+      "bytes": 73576
+    },
+    "03-existing-residual-2595-matched.jpg": {
+      "sha256": "7314344a9c79e3c868958ee37f587d31d9989d394216254bcc9a4414b13dcb0c",
+      "bytes": 354499
+    },
+    "03-existing-residual-2647-matched.jpg": {
+      "sha256": "32ff5f4a640795f53e9748c774361ee6ff55b1b4c32a68366b690d83ebc5e2bb",
+      "bytes": 220588
+    },
+    "03-still-pool-phase71-jamb-rebates.glb": {
+      "sha256": "de2ac0fa1c68b321836169304ee8201ca78d47625658ad6216de0b3df21ec8e5",
+      "bytes": 58488
+    },
+    "04-existing-model-families-01.jpg": {
+      "sha256": "05e364d18dcfad598a499bd57629510508f169159816ac816a868d63ed04ed87",
+      "bytes": 212288
+    },
+    "04-existing-model-families-02.jpg": {
+      "sha256": "ce5084dbe974d1a7778609a1bf7f15ccade1c9f5b2990025628856787c119cba",
+      "bytes": 234879
+    },
+    "04-existing-model-families-03.jpg": {
+      "sha256": "4aac186f9b411162122ae815b8c8a8fc99f8775a59faf7eed78420522e8a78f2",
+      "bytes": 234642
+    },
+    "04-existing-model-families-04.jpg": {
+      "sha256": "96ea993b04606bf7a8c9940504f9313565844343717a7967e4b46c944f0c6856",
+      "bytes": 249898
+    },
+    "04-still-pool-phase72-spandrel-belt.glb": {
+      "sha256": "9a2afc44117f336398e951fb63cf22cca590e63d1d1ba7586b4afd96df9e3825",
+      "bytes": 42740
+    },
+    "05-existing-pocket-details-01.jpg": {
+      "sha256": "048a7a7a3123e3fce762f40ffc2f9b42aeed5d0c4bc0adc4aff0126f6e861176",
+      "bytes": 262800
+    },
+    "05-existing-pocket-details-02.jpg": {
+      "sha256": "5f043ef9d94b527883619c78469c61bad34771d4ad35f3993d1ce26174ab1437",
+      "bytes": 258701
+    },
+    "05-existing-pocket-details-03.jpg": {
+      "sha256": "4d1853b44e7e2c47c56146fc25cd727b8bf68e2865bf2772e5f65206b336b3a1",
+      "bytes": 283183
+    },
+    "05-existing-pocket-details-04.jpg": {
+      "sha256": "3280f7d7a33be03e0023992fce481540e232af4439736350eed265288748fd39",
+      "bytes": 286878
+    },
+    "05-harbour-phase68-tall-narrow-cassettes.glb": {
+      "sha256": "f19d3a482a40a53614d67d3ea435b646cfb59747e9124e81662416aa4e924b16",
+      "bytes": 155248
+    },
+    "06-harbour-phase68-tall-wide-cassettes.glb": {
+      "sha256": "516abe0fe45ab69c9ba28cf8c46810b82d525c1a6a20553de828c5a71e9133b2",
+      "bytes": 113252
+    },
+    "07-low-bridge-phase68-gallery-face.glb": {
+      "sha256": "e5f57dfec2fb687911cbfae2ff0b62eba0a1f6c63cff0a0c6ce485f619fdfa5c",
+      "bytes": 56996
+    },
+    "08-upper-city-phase64-pier-bay.glb": {
+      "sha256": "9f179f880e020b6ad4a56c87baf1d382efd65e461d49e44c9b4da4dcfed9154e",
+      "bytes": 81388
+    },
+    "09-upper-city-phase68-terrace-spandrel.glb": {
+      "sha256": "bbf8ba04894dc47ec83a744c808550c89ad6f5b00aabe87826454c06d8134de8",
+      "bytes": 160068
+    },
+    "10-upper-city-phase64-wide-panel.glb": {
+      "sha256": "c05b9742b6d0e38db6ce07557598c2d8684a8bb7424a04880180ead6f47ccef6",
+      "bytes": 105020
+    },
+    "11-sky-housing-phase71-short-collar.glb": {
+      "sha256": "4cf663aed0d69b43d0144f26f081f67810d13683be3cb9d0023f6bd8f69bcd40",
+      "bytes": 29460
+    },
+    "12-carp-cables-phase68-short-facade.glb": {
+      "sha256": "81d0aa2798519ef77d1c3e25078e5b732752809fb241504b9f94e5c3a86ba621",
+      "bytes": 66216
+    },
+    "README.md": {
+      "sha256": "177a611f0cf6bb25a3ce4cb1abf49a0dba81bfebc843ca4dbb8e29cb8f37fd30",
+      "bytes": 11275
+    },
+    "append-candidate.py": {
+      "sha256": "925ad8c3801bf59dafa68ba831cac6098c85ade86f730c68fcf0b8f994dda43b",
+      "bytes": 1704
+    },
+    "asset-index.json": {
+      "sha256": "cd6fbbc1488ba48dceda9c8541a818cde9e57e9ed4e4f1b51b7c4395f8783b31",
+      "bytes": 5387
+    },
+    "bank-review.py": {
+      "sha256": "7f9cabca2ea47112642e9585a5ed25f1c8ff50f2dc8d0d0dd4cbe57538407cbd",
+      "bytes": 2052
+    },
+    "build.py": {
+      "sha256": "a768b66c9f72650be9868d8a627f63c9f81946a7eb2b2d54b4c3cc9e00b2953b",
+      "bytes": 22321
+    },
+    "cached-preview.sh": {
+      "sha256": "095c3ec5f29da45ec446e4efb2af2c01e8217c055f3f83318a3fac635d738ae8",
+      "bytes": 2600
+    },
+    "cached-stock-reuse-receipt.json": {
+      "sha256": "baef3032ff1405ba669e96df39218e012452c53d492ebbdbc51d931e6cb11223",
+      "bytes": 4525
+    },
+    "carp-on-cables-receipt.json": {
+      "sha256": "044d8a8dc5a2099eca9f55f3045422dfb4ee22825b8603cf3365a3767fe407ef",
+      "bytes": 1902
+    },
+    "check-package.py": {
+      "sha256": "ec707509dad1dd402e48fa85af009da0162d0930312e55a3ac1642c455abee37",
+      "bytes": 2938
+    },
+    "compose-bank-review.py": {
+      "sha256": "ad584615c237754823602b127a1895727037cfbe22c2495b8b0fba1d3ec87786",
+      "bytes": 3114
+    },
+    "compose-model-pairs.py": {
+      "sha256": "a411e0536f3b2bbb6f691ecae8e0a0f3a95d1e13c94726f199add3f580d4a4fa",
+      "bytes": 1834
+    },
+    "compose-pocket-details.py": {
+      "sha256": "935d3358d558dc8bad78649418af63d25e478b68bf82b78017d5ecb9c915088c",
+      "bytes": 1715
+    },
+    "conforming-edge-receipt.json": {
+      "sha256": "e50f5e557bd7d45bb65eb55300dd1f0368ac6479f55f4bc76e787f012ba848c7",
+      "bytes": 2112
+    },
+    "constrained-topology-receipt.json": {
+      "sha256": "674210409ee7d4846512159ce0dbbe4373e52508a798a7e450f538a6ddac6442",
+      "bytes": 3266
+    },
+    "coverage-receipt.json": {
+      "sha256": "4876bf7dab65deed8e8b469805406744fd3b109fc37b9bcd6086d4b439f2d13b",
+      "bytes": 6403
+    },
+    "coverage.py": {
+      "sha256": "ad3a3d2fd1892b5f388b8bc1425a757fcdeca717a8d3ab0874b508dcfe22d043",
+      "bytes": 2895
+    },
+    "current-carp-on-cables-camera.json": {
+      "sha256": "e0413513764d26b99879f506f452230bb0267c86e68fb7110b036ba72391d8c6",
+      "bytes": 1071
+    },
+    "current-dive-9000ms-camera.json": {
+      "sha256": "d3e17a93524c39604d3d0f9dfe6c246b0d398892ae569d2795eb058b186b5a04",
+      "bytes": 2262
+    },
+    "current-low-bridge-camera.json": {
+      "sha256": "02f6bec4d29da9376a06365e0ad450e388afb58e214771f6bb48b1278924e89e",
+      "bytes": 1649
+    },
+    "current-normalized-geometry.json": {
+      "sha256": "a42836da0b00e4157ea86ae4e1e8d1cc3465d23cce024dce44fefe28ea9ede93",
+      "bytes": 5687
+    },
+    "current-own-window-camera.json": {
+      "sha256": "011e55c8c10cb53b8e4915a55faba73e8c826703017ffc41d37dd940090b7ee0",
+      "bytes": 1730
+    },
+    "current-rank-join-receipt.json": {
+      "sha256": "4c9447c0ba77157714278763a3f255952a1d83b94e3aa1d0880a3d1df3311aff",
+      "bytes": 7462
+    },
+    "current-register-guard-receipt.json": {
+      "sha256": "1d17cfbdd9125a354fe66167e341b156b3ad4ca4de603445ad9300c57a2f0769",
+      "bytes": 2739
+    },
+    "current-rejoin-receipt.json": {
+      "sha256": "15b1643b0a74c0f3960aed49e77d9f0ade101c33c71eb9a5d83737710655f59a",
+      "bytes": 368
+    },
+    "current-residual-2595-camera.json": {
+      "sha256": "f807f30ba50ac22e3e5ba9ec04bfe91907a2fce750dda6c63ca08bce9b8678b5",
+      "bytes": 1722
+    },
+    "current-residual-2647-camera.json": {
+      "sha256": "49fc6a68860d122225d381422feedc202cbca7242bf5c96f84a8cb1131794b15",
+      "bytes": 1694
+    },
+    "current-still-pool-camera.json": {
+      "sha256": "ece91bf9c525eb3e0a8964215b5d1a93474adb54dd57e3d2072429cf890027c4",
+      "bytes": 1632
+    },
+    "current-tea-hill-camera.json": {
+      "sha256": "6fd4f71385e9f46bc231e15bf46140bd81d92d646478527710e3cc44ac86c6b0",
+      "bytes": 1669
+    },
+    "current-wide-3000ms-camera.json": {
+      "sha256": "6673dce0ca19bf07543dd7ea015cd67efdb8f1ceb5da98e11e6fd69b82b7d437",
+      "bytes": 2254
+    },
+    "current-wide-6000ms-camera.json": {
+      "sha256": "6b948b413d5810556f20a31c84c05105e8b18e22ecfadd73420de783516e91e1",
+      "bytes": 2263
+    },
+    "dive-9000ms-receipt.json": {
+      "sha256": "739e173bb352a427a631501ef1f4c7d6a6d6ec101206e4bffff786799434cb5b",
+      "bytes": 2105
+    },
+    "earcut-faces.mjs": {
+      "sha256": "f119f5b1e27608015e03cc1ed274231cebf4780d23aab2d840b8507641232201",
+      "bytes": 647
+    },
+    "export-whole-owners.py": {
+      "sha256": "dcbb2cf66d8eee4f8bef8e75433959c5297768e2c4856429dd34d57c1bcdced3",
+      "bytes": 6460
+    },
+    "extract.mjs": {
+      "sha256": "cdb9acc68160b37b42784d9018696e16265f42b5277b4facbfc56c50aca37c2b",
+      "bytes": 10569
+    },
+    "final-hold-face-ids.json": {
+      "sha256": "33638479a1a33cea4b7ccfb28d68b218d07cfb6489659be32a154dfcc623e451",
+      "bytes": 43
+    },
+    "finalize.py": {
+      "sha256": "ded025abe3bc4f7aafa2f5695785ae02b56cbb5bf5c03db256c1b18e5b0fb1bc",
+      "bytes": 6443
+    },
+    "fit-receipt.json": {
+      "sha256": "9546c7a5b4432a41d1895d6a91274f8d673f7e942cd4ec1256a1d25414536771",
+      "bytes": 10261
+    },
+    "guarded-closed-addresses.json.gz": {
+      "sha256": "c35efefeca0fac5eefae9f55c52a1995495664bba6461d6dda4c03de3bfa5f4f",
+      "bytes": 20130
+    },
+    "held-owners.json.gz": {
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f",
+      "bytes": 22
+    },
+    "hooks.mjs": {
+      "sha256": "ceed40ca3d285edd7d2a14084e6e45a05c0ac2fbd31dacea9c455c7a517711e6",
+      "bytes": 4250
+    },
+    "independent-validation.json": {
+      "sha256": "0165b7dd739001ad9c52358fb2289a310ed173a7f02decb834d33b20d1eafdce",
+      "bytes": 4818
+    },
+    "initial-screen-hold-evidence.json": {
+      "sha256": "6fa2e5107bfe82e95b0022d786813c9ae739750e420ebd1ab235c7ecb4062c0f",
+      "bytes": 6200
+    },
+    "isolated-2595-receipt.json": {
+      "sha256": "60299233770669987e847c7edd4d2ebca3722cb07c0772e32eec17db9b8a8ca6",
+      "bytes": 606
+    },
+    "isolated-2647-receipt.json": {
+      "sha256": "d6031062dc9529b9796b8e12375960a4b642efdfc70ffdb912492102fd389853",
+      "bytes": 601
+    },
+    "lenses.json": {
+      "sha256": "449cfe1a5b0918c6134710b114040e2fff6c4408edfd2eee08558e7927c44100",
+      "bytes": 58330
+    },
+    "low-bridge-receipt.json": {
+      "sha256": "4330cee7fb39c20c2a9a986ad1ce7222284d21900c290d0539e52fa8370facb7",
+      "bytes": 1990
+    },
+    "material-receipt.json": {
+      "sha256": "06b0b1f254d735de2f76e1a23746007e102ade5ce039420f5028581ffd8655d3",
+      "bytes": 344
+    },
+    "model-cpu-review-receipt.json": {
+      "sha256": "d1370bd3921f99c293f561f81d55580c641db5b7d59735950e53b3b7336c864e",
+      "bytes": 18577
+    },
+    "native-coordinate-handoff.json": {
+      "sha256": "c1519b05952bd53a46c16fca80321c10ca80f197ae9cc99136ee87b6369a6a15",
+      "bytes": 1286
+    },
+    "native-faces.json.gz": {
+      "sha256": "f6fb4b109400d8a2835f725fb67a87590a26e91195d4c0956a87d2dcc6b3bd89",
+      "bytes": 73000
+    },
+    "native-owner-admission.json.gz": {
+      "sha256": "2a5b55802748ad955a039b6b93858088694cd17de63dd1127ea575a1fca101a1",
+      "bytes": 10476
+    },
+    "native.mjs": {
+      "sha256": "bac17910a36d17e26b0ebc64a2efde0160e56583f4d5ecbe8e623c0ad052d222",
+      "bytes": 2498
+    },
+    "own-window-receipt.json": {
+      "sha256": "e4231dc898960ef0c6233c63a8df97639746776858ad1037bda988e89abe08dc",
+      "bytes": 2076
+    },
+    "phone-corner-check.mjs": {
+      "sha256": "46bcae36f42f29ec1213a78b499071a081398edc459db67c855427269505aef5",
+      "bytes": 3267
+    },
+    "phone-corner-receipt.json": {
+      "sha256": "3c6cc26c6feee8cd2ca55f17f19af55200155dc440629862ddb50e458cfdafb9",
+      "bytes": 13927
+    },
+    "placements.json.gz": {
+      "sha256": "b38124d6c0810b68989db499c484b8b4d5dc2f9165a32838d58421c2c864959f",
+      "bytes": 392344
+    },
+    "preview.sh": {
+      "sha256": "fd73a3547017a2cef129f8d8d704c265a62bd516bbbfbc1bfe51dd742f2789e2",
+      "bytes": 1412
+    },
+    "prior-glb-nondup-receipt.json": {
+      "sha256": "f86c04b81e5b450b91854f0512b7233b16c43e04233db0fd3b4b1d872edc4b08",
+      "bytes": 1397
+    },
+    "prior-nonoverlap-receipt.json": {
+      "sha256": "930eebf6219fa076c0f9eda45568c5f5227bccc8e90e47f1190bf74e5797fa40",
+      "bytes": 14323
+    },
+    "prior-overlap.py": {
+      "sha256": "05074b8c7f73fbe7b2dbe49564396df8560c1537cba326684069284fcfa95fb8",
+      "bytes": 1510
+    },
+    "prior-residual-queue.json.gz": {
+      "sha256": "08f952e0e86c88bd036ca04dcf2547d5d3bb314cac407e165457e5b941e9758b",
+      "bytes": 7406
+    },
+    "raster-in-place.cpp": {
+      "sha256": "55328c33406158cdce522f319eb575dbf21a00f486fa42dee7214a5932b2e0d5",
+      "bytes": 5805
+    },
+    "register-reconcile.py": {
+      "sha256": "3ae3b4a7b60f213adbf72d44822791bcf302c5dda7f5cf83f027895ca71f2110",
+      "bytes": 2159
+    },
+    "rejoin.mjs": {
+      "sha256": "a43c0598d46c45911902cc762cc444c09382b793fc03e23a205fae7ff97654ed",
+      "bytes": 2229
+    },
+    "render-glb-cpu-review.py": {
+      "sha256": "81876cfd6825c812c7cf83971a7adce6d31066fef8b8e21d4a8566572f178358",
+      "bytes": 5320
+    },
+    "representatives-single-face-qa.json": {
+      "sha256": "716e69dd60be12de72c1d0de354a53bbae68efe970eba6f9579f52d4713ecc3d",
+      "bytes": 11403
+    },
+    "representatives.json": {
+      "sha256": "2231a32a9fb3c2348dc718160c67ac67ebb2e3217d98076ae899f1012065eccb",
+      "bytes": 27402
+    },
+    "retriangulate.py": {
+      "sha256": "709a78a7c16dcf109b39b094c1d825a0212f2d87cc1724149367a562ab5b8779",
+      "bytes": 7338
+    },
+    "screen-hold-receipt.json": {
+      "sha256": "8b75af9ef9a7b52a1eb845d421ac7e7e14a1565196244989737f6138e250a39e",
+      "bytes": 8501
+    },
+    "secondary-screen-stock-tie-receipt.json": {
+      "sha256": "91fb04fa083acb5cbdbded25591e632004c8f34f471b2013cf38dadabdfceba2",
+      "bytes": 2606
+    },
+    "shade.py": {
+      "sha256": "f4329a0465b7c18e5f1af44df1489cbe978bdc9a8df9a3968c85d1988d45899c",
+      "bytes": 16014
+    },
+    "source-owner-queue.json.gz": {
+      "sha256": "1dde14623602c6f539556cfd3283054bbac2c483f87f14d3e36048a91e5c4500",
+      "bytes": 8349
+    },
+    "source-receipt.json": {
+      "sha256": "accc181af24764d9c00334299f08c5fee2baa2f9c07afd7a6ad4820f559d6cd0",
+      "bytes": 55050
+    },
+    "still-pool-receipt.json": {
+      "sha256": "c9588f3ae4dd104b596234a8e1f4f06b5039e6f30c70fa3a9a4727bad151665d",
+      "bytes": 2155
+    },
+    "stitch-collinear.py": {
+      "sha256": "7c0847f7b325b18718389870eae11f42060aec3b690b650a9ee8ad8425dafaf1",
+      "bytes": 4510
+    },
+    "tea-hill-receipt.json": {
+      "sha256": "a2acdebd5e1be189ca3552c71787d9cdccfcad8d21001557f0f4327ee612cb07",
+      "bytes": 2333
+    },
+    "validate-whole-owners.py": {
+      "sha256": "410567760a71e7da68ad4f4749b717536f584e4051d99fc4179070969e9f8cec",
+      "bytes": 4742
+    },
+    "validate.py": {
+      "sha256": "224cc52a0f17173a1cfe80c6fe6106002a811ba673ac93213d81aa01a2ac0972",
+      "bytes": 8589
+    },
+    "verify-normalized.py": {
+      "sha256": "3f867ef0c9f31907228c0b06e9db19d1dc585bc0a8abfe37b580d5f95b02a76a",
+      "bytes": 4155
+    },
+    "verify-prior-models.py": {
+      "sha256": "9e525a1247aa32beb8e9040e21aed8d16765922f20dc489cd1446bda22c1bcdf",
+      "bytes": 1214
+    },
+    "whole-owner-independent-validation.json": {
+      "sha256": "91c356ce923ccbde56a25c64c8eb4db0e78c9a75adffd4163b6a0981ae74bc68",
+      "bytes": 9327
+    },
+    "whole-owner-source.json": {
+      "sha256": "ce2b0e70062f9935b7cbe4266bd36627176b361a146cc7ad69f74e2c9236c7ad",
+      "bytes": 120507
+    },
+    "whole-owner-source.mjs": {
+      "sha256": "09f76596df6c2fbf24d4290365831d614ca3dafe99beef0ae661db33e36f9333",
+      "bytes": 1831
+    },
+    "whole-source-gate.json": {
+      "sha256": "919fc4896e2dc56b8f347ad574ddd330de9abe2056ace55b86ae70258e9a7d9d",
+      "bytes": 545
+    },
+    "whole-source-gate.mjs": {
+      "sha256": "7477cf4e69ec032b68d5c1e67ed39be9e37a2273f1d1fb98cc3677c2208a3941",
+      "bytes": 1999
+    },
+    "wide-3000ms-receipt.json": {
+      "sha256": "4ba292c1a95c4e49956fbd574849556bdcecd14aaa889f689fe354b947f8bbb4",
+      "bytes": 2109
+    },
+    "wide-6000ms-receipt.json": {
+      "sha256": "45776d71794e54ad4ba0481bcef6db9f82d9009a533d57249dbdb3d18f0a80eb",
+      "bytes": 1960
+    },
+    "worker-guards.json.gz": {
+      "sha256": "537a0a102bcb73346e5d3e2ccb2be797e160bf2cdac99ccc536620d689782f0d",
+      "bytes": 69727
+    },
+    "worker-guards.mjs": {
+      "sha256": "de77778288d282c49d0a5c821e874d580d34d0cf1f88af84410adff10c9c5a95",
+      "bytes": 3589
+    },
+    "worker-receipt.json": {
+      "sha256": "05419fcab83438ef69eb232a281639963f8763dd9e279bd8582c71fe9f710559",
+      "bytes": 52856
+    }
+  },
+  "fileCountExcludingManifest": 120,
+  "bytesExcludingManifest": 7596393,
+  "cameraReceipts": [
+    {
+      "camera": "zone/still-pool",
+      "significantPixels": 97,
+      "inwardGeometryPixels": 67,
+      "protectedPixels": 782,
+      "offTargetPixels": 574908
+    },
+    {
+      "camera": "zone/low-bridge",
+      "significantPixels": 84,
+      "inwardGeometryPixels": 138,
+      "protectedPixels": 1712,
+      "offTargetPixels": 573767
+    },
+    {
+      "camera": "archive/dive-9000ms",
+      "significantPixels": 186,
+      "inwardGeometryPixels": 222,
+      "protectedPixels": 1681,
+      "offTargetPixels": 573467
+    },
+    {
+      "camera": "golden/tea-hill",
+      "significantPixels": 155,
+      "inwardGeometryPixels": 89,
+      "protectedPixels": 2339,
+      "offTargetPixels": 572842
+    },
+    {
+      "camera": "harbour/wide-3000ms",
+      "significantPixels": 125,
+      "inwardGeometryPixels": 138,
+      "protectedPixels": 1714,
+      "offTargetPixels": 573452
+    },
+    {
+      "camera": "golden/carp-on-cables",
+      "significantPixels": 75,
+      "inwardGeometryPixels": 0,
+      "protectedPixels": 954,
+      "offTargetPixels": 574657
+    },
+    {
+      "camera": "golden/own-window",
+      "significantPixels": 40,
+      "inwardGeometryPixels": 14,
+      "protectedPixels": 1031,
+      "offTargetPixels": 574686
+    },
+    {
+      "camera": "harbour/wide-6000ms",
+      "significantPixels": 28,
+      "inwardGeometryPixels": 62,
+      "protectedPixels": 825,
+      "offTargetPixels": 575025
+    },
+    {
+      "camera": "inspection/residual-2595",
+      "significantPixels": 12539,
+      "inwardGeometryPixels": 9385,
+      "protectedPixels": 154406,
+      "offTargetPixels": 819252
+    },
+    {
+      "camera": "inspection/residual-2647",
+      "significantPixels": 658,
+      "inwardGeometryPixels": 1656,
+      "protectedPixels": 24300,
+      "offTargetPixels": 990659
+    }
+  ],
+  "scope": "Exact published bytes/GLBs, source guards and ten final CPU lens receipts checked. No live gameplay claim."
+}

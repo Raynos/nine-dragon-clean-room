@@ -1,0 +1,35 @@
+{
+  "count": 5,
+  "designs": [
+    {
+      "design": "hh-01-deep-ledger-courses",
+      "representative": "hh-01-deep-ledger-courses-44804-1_5_1.glb",
+      "triangles": 950,
+      "normalisedTriangleHash": "8d21e55c970c7ec28bd1f10068d21d999b2358cf117e534871a9eec4cf1f2ffd"
+    },
+    {
+      "design": "hh-02-folded-channel-web",
+      "representative": "hh-02-folded-channel-web-44814-1_5_1.glb",
+      "triangles": 556,
+      "normalisedTriangleHash": "a5147c56a345561be032fd65e70e06620f6a7f91e9cf1c67a97bf7a4229054c0"
+    },
+    {
+      "design": "hh-03-faceted-stone-cassette",
+      "representative": "hh-03-faceted-stone-cassette-44826-1_5_1.glb",
+      "triangles": 1064,
+      "normalisedTriangleHash": "ede16ea432c41b8659ff34d43199e04b923d60e3166fedb5e2f700189a3beaa1"
+    },
+    {
+      "design": "hh-04-stepped-transfer-register",
+      "representative": "hh-04-stepped-transfer-register-44831-1_5_1.glb",
+      "triangles": 412,
+      "normalisedTriangleHash": "eeba47c7d1acd712c61491d40a9b9d02d213bd2f231fb67bd4c27edf5228db07"
+    },
+    {
+      "design": "hh-05-opaque-braced-shear-blade",
+      "representative": "hh-05-opaque-braced-shear-blade-44809-1_5_1.glb",
+      "triangles": 76,
+      "normalisedTriangleHash": "ba99ad129f9384e1fbc64ccd019a0c6259de75ae85fcc28d00e8619ae952b724"
+    }
+  ]
+}

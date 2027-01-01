@@ -1,0 +1,20 @@
+/* Actual Three.js GLTFLoader CPU-only scene loading, with decode-only PNG
+ * bitmap dimensions supplied by an independent Node PNG-header shim.
+ * No native WebGPU, actual PNG pixel decode or game/source placement claim.
+ * Usage: node verify-actual-Three-GLTFLoader-role-scenes.mjs /absolute/path/to/three/examples/jsm/loaders/GLTFLoader.js
+ */
+import {readFileSync,writeFileSync} from 'node:fs';import {dirname,join} from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import {createHash} from 'node:crypto';import {strict as assert} from 'node:assert';
+const D=dirname(fileURLToPath(import.meta.url));globalThis.self=globalThis;globalThis.ProgressEvent??=class {constructor(type,props={}){this.type=type;Object.assign(this,props);}};
+let pngCount=0;globalThis.createImageBitmap=async blob=>{const a=new DataView(await blob.arrayBuffer());assert.equal(a.getUint32(0),0x89504e47);pngCount++;return {width:a.getUint32(16),height:a.getUint32(20),close(){}};};
+const {GLTFLoader}=await import(pathToFileURL(process.argv[2]).href);const loader=new GLTFLoader();const M=JSON.parse(readFileSync(join(D,'generic-modular-role-variant-manifest.json'))).variants;const rows=[];const sha=b=>createHash('sha256').update(b).digest('hex');
+for(const row of M){
+ const data=readFileSync(join(D,'models',row.variant));assert.equal(sha(data),row.variantSHA256);let N=data.readUInt32LE(12),j=JSON.parse(data.subarray(20,20+N)),bin=data.subarray(28+N);const ab=data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength);const png0=pngCount;const g=await loader.parseAsync(ab,'');assert.equal(g.scenes.length,row.actualGenericModuleScenes+1);assert.equal(g.scene,g.scenes[0]);
+ function attr(idx){const a=j.accessors[idx],v=j.bufferViews[a.bufferView],ofs=(v.byteOffset??0)+(a.byteOffset??0),n={VEC3:3,VEC2:2,SCALAR:1}[a.type],x=[];for(let i=0;i<a.count*n;i++)x.push(a.componentType===5126?bin.readFloatLE(ofs+i*4):bin.readUInt32LE(ofs+i*4));return x;}
+ const original=new Map(j.nodes.slice(0,row.actualOriginalComponentCount).map((v,i)=>[v.name,{i,v}]));let max=0,sceneRows=[];
+ for(let i=0;i<g.scenes.length;i++){
+  const sc=g.scenes[i];sc.updateMatrixWorld(true);const found=new Set();let triangles=0;const roles=i===0?row.modules:row.modules.filter(x=>x.sceneIndex===i);const required=new Set(roles.flatMap(x=>j.nodes[x.groupNodeIndex].children));
+  sc.traverse(o=>{if(!o.isMesh)return;const src=original.get(o.name);assert(src,`${row.variant}/${i}: unexpected mesh ${o.name}`);assert(required.has(src.i)&&!found.has(src.i));found.add(src.i);const pr=j.meshes[src.v.mesh].primitives[0];for(const [oldkey,newkey]of [['POSITION','position'],['NORMAL','normal'],['TEXCOORD_0','uv']])assert.deepEqual(Array.from(o.geometry.attributes[newkey].array),attr(pr.attributes[oldkey]));assert.deepEqual(Array.from(o.geometry.index.array),attr(pr.indices));triangles+=o.geometry.index.count/3;for(let k=0;k<16;k++)max=Math.max(max,Math.abs(o.matrixWorld.elements[k]-src.v.matrix[k]));assert.equal(o.material.name,j.materials[pr.material].name);});
+  assert.equal(found.size,required.size);assert.equal(triangles,roles.reduce((a,x)=>a+x.actualOriginalTriangles,0));sceneRows.push({actualSceneIndex:i,actualLoadedMeshes:found.size,actualLoadedTriangles:triangles,allOriginalBufferAttributesAndIndicesExact:true,allOriginalMaterialNamesExact:true});}
+ assert(max<1e-5);rows.push({variant:row.variant,SHA256:row.variantSHA256,actualLoadedScenes:g.scenes.length,actualPNGDimensionsDecodedByShim:pngCount-png0,maxActualLoadedWorldMatrixElementDelta:max,defaultFullSceneAndRoleCloneMembershipExact:true,sceneQA:sceneRows});console.log(row.variant,g.scenes.length,max,'PASS');
+}
+const rec={scope:'Actual Three.js GLTFLoader CPU-only loading of all original generic modular scene variants; independent PNG-header dimension shim (not PNG pixel decode or native GPU). Actual loaded position/normal/UV/index values and matrices, scene clone membership and all material names exact; no source/game/runtime render claim.',rows,allPASS:true};writeFileSync(join(D,'independent-actual-Three-GLTFLoader-role-scenes-QA.json'),JSON.stringify(rec,null,2)+'\n');

@@ -1,0 +1,130 @@
+{
+  "scope": "Five distinct generic complete structural tier envelope GLBs with actual open through-holes, opaque closed manifold surrounds and authored mineral relief only. No original source addresses, scene or placement data, no original game integration. Exact source fit separate private.",
+  "models": [
+    {
+      "dimensionsM": [
+        9.0,
+        12.0,
+        0.23
+      ],
+      "realClearThroughApertures": 12,
+      "sourceApertureCoordinateFloat32DeviationM": 4.5776367230132564e-07,
+      "opaqueProjectedWallAreaM2": 73.54999545812592,
+      "nonzeroInwardReliefProjectedAreaM2": 73.54999545812592,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 4278,
+      "positiveVolumeM3": 15.496732644543,
+      "vertices": 1404,
+      "triangles": 2852,
+      "frontTriangles": 1090,
+      "maxFrontInwardDepthM": 0.09959580024447921,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "01-masonry-sash-matrix.glb",
+      "sha256": "f14a99a27fd5fee507fc11bb95f0e8786026041adc41d07d01b6c91502c19b1f",
+      "bytes": 103656,
+      "sourceNeutralGenericGeometry": true
+    },
+    {
+      "dimensionsM": [
+        9.0,
+        12.0,
+        0.23
+      ],
+      "realClearThroughApertures": 12,
+      "sourceApertureCoordinateFloat32DeviationM": 4.5776367230132564e-07,
+      "opaqueProjectedWallAreaM2": 71.76749554991707,
+      "nonzeroInwardReliefProjectedAreaM2": 70.44999573826775,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 5322,
+      "positiveVolumeM3": 13.006407892203312,
+      "vertices": 1752,
+      "triangles": 3548,
+      "frontTriangles": 1410,
+      "maxFrontInwardDepthM": 0.13377044220359371,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "02-concrete-transfer-belt.glb",
+      "sha256": "27ad1e2cb95c6fafa7effbf0e89c07a9d0c22e0dbc25052c44b859a147b30900",
+      "bytes": 121032,
+      "sourceNeutralGenericGeometry": true
+    },
+    {
+      "dimensionsM": [
+        9.0,
+        12.0,
+        0.23
+      ],
+      "realClearThroughApertures": 12,
+      "sourceApertureCoordinateFloat32DeviationM": 4.5776367230132564e-07,
+      "opaqueProjectedWallAreaM2": 76.34499609708774,
+      "nonzeroInwardReliefProjectedAreaM2": 76.34499609708774,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 4356,
+      "positiveVolumeM3": 12.544303899529677,
+      "vertices": 1430,
+      "triangles": 2904,
+      "frontTriangles": 1124,
+      "maxFrontInwardDepthM": 0.129,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "03-folded-spandrel-tessellation.glb",
+      "sha256": "2968c2830a957e120ca4449cfcc8df2910801cf3720a5661db2850ba06dd9a91",
+      "bytes": 103616,
+      "sourceNeutralGenericGeometry": true
+    },
+    {
+      "dimensionsM": [
+        9.0,
+        12.0,
+        0.23
+      ],
+      "realClearThroughApertures": 12,
+      "sourceApertureCoordinateFloat32DeviationM": 4.5776367230132564e-07,
+      "opaqueProjectedWallAreaM2": 75.6299959516524,
+      "nonzeroInwardReliefProjectedAreaM2": 75.6299959516524,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 4434,
+      "positiveVolumeM3": 13.441055139489228,
+      "vertices": 1456,
+      "triangles": 2956,
+      "frontTriangles": 1158,
+      "maxFrontInwardDepthM": 0.12419452118910254,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "04-radial-service-pier-tier.glb",
+      "sha256": "e87ce2267389743b72da4b4bcd01ea482a93ac18aebe5c904747b3ba48fdc0cc",
+      "bytes": 102764,
+      "sourceNeutralGenericGeometry": true
+    },
+    {
+      "dimensionsM": [
+        9.0,
+        12.0,
+        0.23
+      ],
+      "realClearThroughApertures": 10,
+      "sourceApertureCoordinateFloat32DeviationM": 4.5776367230132564e-07,
+      "opaqueProjectedWallAreaM2": 80.59349535727486,
+      "nonzeroInwardReliefProjectedAreaM2": 80.59349535727486,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 4326,
+      "positiveVolumeM3": 11.624503446947148,
+      "vertices": 1424,
+      "triangles": 2884,
+      "frontTriangles": 1150,
+      "maxFrontInwardDepthM": 0.132,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "05-deep-ceramic-return-array.glb",
+      "sha256": "2c0d8b9df007186c40ffe44dedade04b58c9c001e4818745f9a4d97f243da63f",
+      "bytes": 98104,
+      "sourceNeutralGenericGeometry": true
+    }
+  ]
+}

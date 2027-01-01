@@ -1,0 +1,56 @@
+{
+  "loader": "Three GLTFLoader native import (no renderer)",
+  "count": 10,
+  "models": [
+    {
+      "file": "01-corner-pier-near.glb",
+      "triangles": 40,
+      "meshes": 3
+    },
+    {
+      "file": "01-corner-pier-far.glb",
+      "triangles": 20,
+      "meshes": 2
+    },
+    {
+      "file": "02-storey-beam-near.glb",
+      "triangles": 30,
+      "meshes": 3
+    },
+    {
+      "file": "02-storey-beam-far.glb",
+      "triangles": 20,
+      "meshes": 2
+    },
+    {
+      "file": "03-blind-cassette-near.glb",
+      "triangles": 50,
+      "meshes": 4
+    },
+    {
+      "file": "03-blind-cassette-far.glb",
+      "triangles": 30,
+      "meshes": 3
+    },
+    {
+      "file": "04-sill-screen-near.glb",
+      "triangles": 100,
+      "meshes": 3
+    },
+    {
+      "file": "04-sill-screen-far.glb",
+      "triangles": 20,
+      "meshes": 2
+    },
+    {
+      "file": "05-eave-crown-near.glb",
+      "triangles": 40,
+      "meshes": 4
+    },
+    {
+      "file": "05-eave-crown-far.glb",
+      "triangles": 30,
+      "meshes": 3
+    }
+  ]
+}

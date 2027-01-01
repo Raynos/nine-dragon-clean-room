@@ -1,0 +1,39 @@
+{
+  "mounts": 272,
+  "rejects": 3808,
+  "worldPos": 12342,
+  "triangles": 6624,
+  "maxWorldDeviation": 0.000014678955096769641,
+  "cellBatches": [
+    {
+      "cell": "7,4,6",
+      "vertices": 12342,
+      "indexCount": 19872,
+      "triangles": 6624,
+      "attributeBytes": {
+        "position": 148104,
+        "normal": 49368,
+        "uv": 98736,
+        "aTint": 49368,
+        "aSurf": 49368,
+        "aRun": 98736
+      },
+      "indexBytes": 39744,
+      "totalUnpaddedNativeShapeBytes": 533424,
+      "bounds": [
+        [
+          223.75784301757812,
+          253.1669921875,
+          146.19210815429688
+        ],
+        [
+          236.91807556152344,
+          291.0379943847656,
+          158.81790161132812
+        ]
+      ],
+      "nativeHash": "59788fc17d5beeca5a34edf2dd2f764edba61561fdc2f4e54415f0d1632e48c6"
+    }
+  ],
+  "scope": "Headless actual Shape assemblies per cell; exact authored geometry/attributes only, no runtime GPU reservation or state change"
+}

@@ -1,0 +1,79 @@
+{
+  "1273-worker": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "c854040461fdbdb122ce5fd6fe461fba8495e7656420973d87cf71f7c8956c16",
+        "file": "01-1273-tall-partywall-tee.glb",
+        "bytes": 47828,
+        "sha256": "1fb4d2db6926d94a1ab762d169e12e77fed3989424871dfdab6170c693fa195f",
+        "triangles": 272,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04352963232130241
+      },
+      {
+        "normalized_geometry_sha256": "9a12844501f0d46c023302523d121b2b43597b435a5ba0ec9b8c123dd8a150d1",
+        "file": "02-1273-low-partywall-reeded.glb",
+        "bytes": 25956,
+        "sha256": "17beaf543638c4d391dd481bd9cf3965dc413467995f3e66e0f4ca3498d322fd",
+        "triangles": 100,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.07690413585333276
+      },
+      {
+        "normalized_geometry_sha256": "403c5a1fd0a57a02e878c3f026b7e54d36a1e224d2a9cacd32265e252806f142",
+        "file": "03-1273-phase64-stepfold.glb",
+        "bytes": 27784,
+        "sha256": "c490c738dcdf831195ec2052e36666412eb6bb7e4ea0bd9aa8a4de15dfd27b79",
+        "triangles": 124,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.1590599857213241
+      },
+      {
+        "normalized_geometry_sha256": "b80ea3c27b444085a521d204cf0690feb03440665d1dc3f10a9dc550bfdcfec6",
+        "file": "04-1273-medium-house-octagonal.glb",
+        "bytes": 38044,
+        "sha256": "cd34bd9e94b606e71238ca6aa9280282fd57acce9975c521a653f3005dad151b",
+        "triangles": 216,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.21600765084630527
+      },
+      {
+        "normalized_geometry_sha256": "1c25f4fba558d5b846e84659f8daa9157942489c1dfbb4fc7b83b1d848c4bdd1",
+        "file": "05-1273-long-house-camber.glb",
+        "bytes": 29416,
+        "sha256": "438f55a3e28aa058e889f7d29e091489cb05f8e0e0ac95a87aa7ff7e54fbc397",
+        "triangles": 144,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.21804757255319962
+      },
+      {
+        "normalized_geometry_sha256": "29a84275582bffe39af15267c4c7daac440e62526c9ad14dc19e0124d123824c",
+        "file": "06-1273-tall-narrow-bay-rib.glb",
+        "bytes": 26048,
+        "sha256": "7c1063ec8f04cbf98249ec454a3e0f6e6a0b858252320487066a884331de8c57",
+        "triangles": 116,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02429371669761494
+      }
+    ],
+    "glb_count": 6,
+    "triangles_sum_across_exports": 972,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 6
+  },
+  "_audit": {
+    "glb_count": 6,
+    "distinct_binary_sha256": 6,
+    "repeated_binary": {},
+    "repeated_normalized_geometry": {},
+    "triangles_across_exports": 972,
+    "zero_area_triangles": 0,
+    "repeated_index_triangles": 0
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "view": "actual authored Golden Masks source original FOV52",
+    "originalSelectedSidePixels": 7284,
+    "changedRGB": 195,
+    "significantRGB": 155,
+    "candidateMovedOwnerPixels": 458,
+    "offTargetRGB": 0,
+    "offTargetDepth": 0,
+    "offTargetOwner": 0
+  },
+  {
+    "view": "same source eye, narrowed and re-aimed inspection FOV24",
+    "originalSelectedSidePixels": 31897,
+    "changedRGB": 751,
+    "significantRGB": 568,
+    "candidateMovedOwnerPixels": 2025,
+    "offTargetRGB": 0,
+    "offTargetDepth": 0,
+    "offTargetOwner": 0
+  }
+]

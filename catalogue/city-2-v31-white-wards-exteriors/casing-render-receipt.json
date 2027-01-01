@@ -1,0 +1,13 @@
+{
+  "source": "6918843a7f12cf77fc128d400de2a045e9885719",
+  "exactPackedTargetFaces": 652,
+  "matchedOriginalFirstHitRows": 107,
+  "projectionFaces": 319,
+  "renderedFaces": 254,
+  "untouchedProceduralWindowTexels": 1600232,
+  "treatmentChangedOpaqueTexels": 4902168,
+  "newGeometryTriangles": 0,
+  "liveRendererTested": false,
+  "stockProjection": "current native packed vertices, actual owner/paint phase and CPU Thrown window proxy; no scene environment or whole shader",
+  "targetColorOverlaidOnlyOpaquePixels": true
+}

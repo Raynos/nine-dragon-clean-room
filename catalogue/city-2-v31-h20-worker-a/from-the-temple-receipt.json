@@ -1,0 +1,68 @@
+{
+  "source": "golden/from-the-temple",
+  "exactSourceCamera": [
+    14.1,
+    260.8,
+    142.1
+  ],
+  "target": [
+    3.552196569138051,
+    258.848342004817,
+    125.21998596405396
+  ],
+  "fov": 52,
+  "sourceTriangles": 609808,
+  "contextCells": 129,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 226,
+  "trialTargetVisiblePixels": 226,
+  "stockVisibleOwnerFaces": 6,
+  "trialVisibleOwnerFaces": 6,
+  "exactGuardScreenPixels": 171,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 171,
+  "fullFrameSignificantChangePixels": 8,
+  "fullFrameSignificantChangePercent": 0.00078125,
+  "recessGeomPixels": 19,
+  "visibleGeomPixelsByDesign": {
+    "14-village-tall-broad-occupied-shaft": 0,
+    "13-village-tall-thin-occupied-spine": 0,
+    "01-bridge-thin-deep-backwall-ribs": 0,
+    "11-compact-narrow-multi-storey-house": 0,
+    "15-compact-6m-harbour-terrace": 19,
+    "16-broad-6m-harbour-terrace": 0,
+    "04-narrow-phase80-tall-backwall-spine": 0,
+    "09-short-courtyard-spandrel": 0,
+    "10-tall-courtyard-cassette": 0,
+    "06-square-9m-home-plinth": 0,
+    "07-square-tall-court-jambs": 0,
+    "05-high-square-occupied-piers": 0,
+    "08-bridge-mid-housing-cassette": 0,
+    "02-low-broad-backwall-recess": 0,
+    "03-wide-coffered-backwall-bank": 0,
+    "12-short-stair-side-house": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "33": 1,
+    "34": 110,
+    "37": 10,
+    "38": 15,
+    "61": 10,
+    "62": 80
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "33": 1,
+    "34": 110,
+    "37": 11,
+    "38": 15,
+    "61": 10,
+    "62": 79
+  },
+  "occlusionTransitionPixels": 1,
+  "offTargetNativePositionAndRGBBitExactPixels": 1023774,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

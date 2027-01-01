@@ -1,0 +1,93 @@
+{
+  "holds": [
+    {
+      "faceId": 446,
+      "source": {
+        "piece": "42088",
+        "row": 290771,
+        "activePieceIndex": 41915,
+        "group": "627",
+        "cell": "5,2,5",
+        "center": [
+          115.719,
+          140.5,
+          96.53
+        ],
+        "half": [
+          4.516,
+          9.5,
+          2.08
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9987954562051724,
+          "z": 0,
+          "w": 0.049067674327418126
+        },
+        "face": 4,
+        "paint": {
+          "as": 80,
+          "tint": 0,
+          "pitch": 2.9
+        },
+        "meshHash": "0073f7944af165c52e451974d94fdf2bf72701e5d6256fc532d3ebd050b42fc2",
+        "phase": 0,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 151
+      },
+      "design": "01-market-low-return-cassette",
+      "rejectedPockets": 9,
+      "rejectedPocketM2": 15.435630302031075,
+      "rejectedTriangles": 236,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 474,
+      "source": {
+        "piece": "42212",
+        "row": 290895,
+        "activePieceIndex": 42039,
+        "group": "627",
+        "cell": "5,2,5",
+        "center": [
+          124.263,
+          190.75,
+          96.713
+        ],
+        "half": [
+          4.4795,
+          5.25,
+          1.8965
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9987954562051724,
+          "z": 0,
+          "w": -0.04906767432741801
+        },
+        "face": 4,
+        "paint": {
+          "as": 80,
+          "tint": 0,
+          "pitch": 2.9
+        },
+        "meshHash": "fd23555894596221e4479b8c9e0199b6d292129726dc1ae847b11d5a51f086e2",
+        "phase": 0,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 71
+      },
+      "design": "04-market-bridge-spandrel-trough",
+      "rejectedPockets": 8,
+      "rejectedPocketM2": 18.443173443904406,
+      "rejectedTriangles": 162,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    }
+  ],
+  "scope": "Source-camera exact aperture guard failures held, stock geometry retained. No shader mask or game state changed."
+}

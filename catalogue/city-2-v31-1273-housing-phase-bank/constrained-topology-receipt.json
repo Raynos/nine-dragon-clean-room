@@ -1,0 +1,59 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 2048,
+  "sourceFaces": 512,
+  "oldFullStripCandidateTriangles": 30272,
+  "newConstrainedCandidateTriangles": 13712,
+  "actualNonPlanarGuardRectangleChecks": 227224,
+  "designs": {
+    "01-1273-tall-partywall-tee": {
+      "sourceFaces": 144,
+      "geometryCandidates": 70,
+      "pockets": 263,
+      "candidateTriangles": 7122,
+      "candidateVertices": 3995,
+      "pocketM2": 697.6010758381041
+    },
+    "04-1273-medium-house-octagonal": {
+      "sourceFaces": 80,
+      "geometryCandidates": 33,
+      "pockets": 41,
+      "candidateTriangles": 1546,
+      "candidateVertices": 1017,
+      "pocketM2": 198.95370312811093
+    },
+    "02-1273-low-partywall-reeded": {
+      "sourceFaces": 64,
+      "geometryCandidates": 22,
+      "pockets": 36,
+      "candidateTriangles": 920,
+      "candidateVertices": 652,
+      "pocketM2": 125.1757429971812
+    },
+    "03-1273-phase64-stepfold": {
+      "sourceFaces": 120,
+      "geometryCandidates": 69,
+      "pockets": 102,
+      "candidateTriangles": 3080,
+      "candidateVertices": 1908,
+      "pocketM2": 347.4763985280391
+    },
+    "06-1273-tall-narrow-bay-rib": {
+      "sourceFaces": 56,
+      "geometryCandidates": 21,
+      "pockets": 22,
+      "candidateTriangles": 684,
+      "candidateVertices": 510,
+      "pocketM2": 97.8384041863884
+    },
+    "05-1273-long-house-camber": {
+      "sourceFaces": 48,
+      "geometryCandidates": 8,
+      "pockets": 12,
+      "candidateTriangles": 360,
+      "candidateVertices": 324,
+      "pocketM2": 59.882968726115735
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Six profile surfaces share pocket edges; no gameplay integration."
+}

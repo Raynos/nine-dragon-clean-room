@@ -1,0 +1,637 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide actual native scene geometry CPU depth raster, recorded source camera, current native desktop cell and conservative cover masking; no live shader or gameplay; actual GLBs isolated separately.",
+  "results": {
+    "golden-own-window": {
+      "sourceVisibleStockPixels": 2587,
+      "candidatePixels": 2583,
+      "stockPixelsRevealingExistingDepth": 4,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 197,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 109,
+        "2": 88,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "zone-hanging-village": {
+      "sourceVisibleStockPixels": 626,
+      "candidatePixels": 603,
+      "stockPixelsRevealingExistingDepth": 23,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 136,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 136,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "harbour-wide-3000ms": {
+      "sourceVisibleStockPixels": 989,
+      "candidatePixels": 972,
+      "stockPixelsRevealingExistingDepth": 17,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 310,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 145,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 165,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 1
+    },
+    "golden-whole-city": {
+      "sourceVisibleStockPixels": 1283,
+      "candidatePixels": 1274,
+      "stockPixelsRevealingExistingDepth": 9,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 311,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 12,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 6,
+        "6": 3,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 6,
+        "12": 11,
+        "13": 0,
+        "14": 34,
+        "15": 16,
+        "16": 185,
+        "17": 2,
+        "18": 34,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "archive-dive-9000ms": {
+      "sourceVisibleStockPixels": 536,
+      "candidatePixels": 536,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 205,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 205,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-golden-own-window-6829": {
+      "sourceVisibleStockPixels": 31240,
+      "candidatePixels": 31227,
+      "stockPixelsRevealingExistingDepth": 13,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 2034,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 1055,
+        "2": 979,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-golden-own-window-6845": {
+      "sourceVisibleStockPixels": 20731,
+      "candidatePixels": 20720,
+      "stockPixelsRevealingExistingDepth": 11,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1345,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 694,
+        "2": 651,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-zone-still-pool-4895": {
+      "sourceVisibleStockPixels": 18929,
+      "candidatePixels": 18929,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 3641,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 3641,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 6
+    },
+    "inspection-zone-low-bridge-282": {
+      "sourceVisibleStockPixels": 3344,
+      "candidatePixels": 3336,
+      "stockPixelsRevealingExistingDepth": 10,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 700,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 698,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-zone-hanging-village-5": {
+      "sourceVisibleStockPixels": 643,
+      "candidatePixels": 610,
+      "stockPixelsRevealingExistingDepth": 33,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 145,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 145,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 1
+    },
+    "inspection-harbour-wide-3000ms-2619": {
+      "sourceVisibleStockPixels": 26587,
+      "candidatePixels": 26291,
+      "stockPixelsRevealingExistingDepth": 296,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 6630,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 3550,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 3080,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 1
+    },
+    "inspection-archive-dive-9000ms-632": {
+      "sourceVisibleStockPixels": 28872,
+      "candidatePixels": 28872,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 11563,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 11563,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-zone-goodnight-bridge-2777": {
+      "sourceVisibleStockPixels": 41784,
+      "candidatePixels": 41262,
+      "stockPixelsRevealingExistingDepth": 522,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 9375,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 9375,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-golden-whole-city-2668": {
+      "sourceVisibleStockPixels": 16846,
+      "candidatePixels": 16714,
+      "stockPixelsRevealingExistingDepth": 132,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 6157,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 4,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 6153,
+        "17": 0,
+        "18": 0,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-golden-whole-city-2754": {
+      "sourceVisibleStockPixels": 37974,
+      "candidatePixels": 37607,
+      "stockPixelsRevealingExistingDepth": 367,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 8991,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 5081,
+        "15": 2517,
+        "16": 0,
+        "17": 0,
+        "18": 1393,
+        "19": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "matched-archive-dive-9000ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "bba505273c46e628a0939016e194853fd1f71e3d2d47e0ca3c9f03a61316adfa"
+    },
+    {
+      "file": "matched-golden-own-window.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "62492085ab20864fc8dc303b2b9419303799ea6219280818ef97387f1acfd1b0"
+    },
+    {
+      "file": "matched-golden-whole-city.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "18208a4df6bc843788e262706b45ae84e6ba92b8d2ea56bdd14abb83be86de81"
+    },
+    {
+      "file": "matched-harbour-wide-3000ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "a8c06eb9c7f2afe61395470b127a467eabba9d6ab3cc6b95f0ca08f3b6fb21cd"
+    },
+    {
+      "file": "matched-inspection-archive-dive-9000ms-632.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "e8f6db2b6904b68b381b59c590592a8f2b22b9359cf364b7779dbdb29e9fb843"
+    },
+    {
+      "file": "matched-inspection-golden-own-window-6829.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "eaf73e4bb8fc18bf057aadfa95933d406325d4f3a6956688ba1c8304b9886610"
+    },
+    {
+      "file": "matched-inspection-golden-own-window-6845.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "39f433653c366d68a9eff2f9c47f609542e6c5d544b46cef038ba4408d62ce41"
+    },
+    {
+      "file": "matched-inspection-golden-whole-city-2668.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "8119999dbce31cc360d46ab0ed546346e2ebaa1651b6716e19d5651460053758"
+    },
+    {
+      "file": "matched-inspection-golden-whole-city-2754.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "4196c632484af9b555308d5d11b551666a1e71381544619f8626890c42c8fc61"
+    },
+    {
+      "file": "matched-inspection-harbour-wide-3000ms-2619.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "a6c41aaabf35d8f6deced9659367b498b502d027123a603cb763531be90f59b3"
+    },
+    {
+      "file": "matched-inspection-zone-goodnight-bridge-2777.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "2d7c49b4a7e79eb8fb2c680b0c63a3d60afdffa456aaef1b2d48ea9874674665"
+    },
+    {
+      "file": "matched-inspection-zone-hanging-village-5.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "c8f16f6994d57aad45e60433a3b4f2bebd34b30c42c6b2f2e1030d690261e3bf"
+    },
+    {
+      "file": "matched-inspection-zone-low-bridge-282.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "42f2123c2f6e09baecfcdb4bd7754f46e6df9f6da643b3b6600158e33646a928"
+    },
+    {
+      "file": "matched-inspection-zone-still-pool-4895.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "706311eda84c587c8f78164e26dd049bef1ac37334a5697d3fa30d3d75640e0e"
+    },
+    {
+      "file": "matched-zone-hanging-village.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "b1de410284e3f0ac9b3455ad972b5d5c7710876ca2a2e4beac934425c5cacab9"
+    },
+    {
+      "file": "model-board-01.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "5f84d2af82b88d0c1f7998bafffeb053dcccc963c1d99f0eb458e95b2b2ddf72"
+    },
+    {
+      "file": "model-board-02.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "310d5692efb7edf086bdb7d9f209a7448417be423c7174faa286b951a754a958"
+    },
+    {
+      "file": "model-board-03.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "de519b028006f5458f6753e281453a8d6b672aad5db3334989a9ed020d500b3c"
+    },
+    {
+      "file": "model-board-04.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "e16408c69d8c2d5b15c26d6893518a6439b41a9850d7a5d482a2735b74baef46"
+    },
+    {
+      "file": "model-board-05.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "7f16226255662bebdbd28c0efa2b3cf6dba480cad729e597bc818dde2c9c07b1"
+    },
+    {
+      "file": "model-board-06.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "c9b0c9f478d8664c2e4d2ee5c536cfa5374bb10e60c4b9f548b69bab382df4bc"
+    },
+    {
+      "file": "model-board-07.jpg",
+      "dimensions": [
+        2040,
+        624
+      ],
+      "sha256": "630013e0437cd6caa88b60cb1741e1134836f57487a5eb883ce2f33ec0354543"
+    }
+  ]
+}

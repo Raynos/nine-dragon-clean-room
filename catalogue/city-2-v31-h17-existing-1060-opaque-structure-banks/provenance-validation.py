@@ -1,0 +1,46 @@
+"""Recheck current source register parity, current native queue and all manifold meshes independently."""
+import json,gzip,csv,hashlib,sys,pathlib,collections,struct,numpy as np
+P=pathlib.Path(sys.argv[1]);REG=pathlib.Path(sys.argv[2]);OLD=pathlib.Path(sys.argv[3]);ROOT=pathlib.Path(sys.argv[4]);fit=json.load(gzip.open(P/'placements.json.gz'));owner={r['piece'] for r in fit}
+assert len(owner)==len(fit) and len(owner)>0
+held=json.load(gzip.open(P/'held-native-rows.json.gz'));assert not ({r["piece"] for r in held}&owner)
+assert all(r['piece'] not in owner for r in held)
+queue=json.load(gzip.open(ROOT/'ranked-remaining-68-lens-owners.json.gz'));by={(r['piece'],r['group'],r['cell'],r['nativeMeshHash']):r for r in queue}
+for r in fit:
+ q=by[(r['piece'],r['group'],r['cell'],r['nativeHash'])]
+ assert q['status'] in ('ready-opaque-vertical',) and (q['shape']=='box' or (q['shape']=='homes' and q['paint']['as']==19)) and q['workerViewsOwnerOnly']==0
+ assert not any(v for k,v in q['priorCoverage'].items() if k!='previousPhysicalRankMatch')
+ assert r['center']==q['center'] and r['half']==q['half'] and r['rot']==q['rot']
+ # current rank may reorder nth; exact identity/hash/OBB are the key.
+ assert q['paint']==r['paint']
+rowmatches=[];hashes={}
+for f in sorted(REG.glob('view-addresses-*.json.gz')):
+ h=hashlib.sha256(f.read_bytes()).hexdigest();o=OLD/f.name;assert o.exists() and h==hashlib.sha256(o.read_bytes()).hexdigest();hashes[f.name]=h
+ for c in json.load(gzip.open(f)):
+  for row in c['rows']:
+   for a in row['o']:
+    if str(a[1]) in owner:rowmatches.append([c.get('id'),row.get('face'),str(a[1])])
+assert len(hashes)==22 and not rowmatches,rowmatches
+f=REG/'face-register.csv.gz'
+fronts=[r for r in csv.DictReader(gzip.open(f,'rt')) if r['source_piece'] in owner];assert not fronts,fronts
+compare={'face-register.csv.gz':hashlib.sha256(f.read_bytes()).hexdigest()};assert compare['face-register.csv.gz']==hashlib.sha256((OLD/'face-register.csv.gz').read_bytes()).hexdigest()
+# Independent welded edge incidence and direction; each closed manifold edge
+# occurs exactly twice, one forward and one reverse, with positive volume.
+checks=[]
+for m in json.load(open(P/'representatives.json')):
+ raw=(P/m['file']).read_bytes();jlen=struct.unpack('<I',raw[12:16])[0];g=json.loads(raw[20:20+jlen]);B=raw[28+jlen:]
+ def a(i):
+  k=g['accessors'][i];v=g['bufferViews'][k['bufferView']];n=1 if k['type']=='SCALAR' else 3
+  return np.frombuffer(B,{5126:'<f4',5125:'<u4'}[k['componentType']],k['count']*n,v['byteOffset']+k.get('byteOffset',0)).reshape(-1,n)
+ faces=[]
+ for prim in g['meshes'][0]['primitives']:
+  faces.append(a(prim['attributes']['POSITION'])[a(prim['indices']).reshape(-1,3)])
+ T=np.concatenate(faces).astype(float);directed=collections.Counter()
+ for t in T:
+  v=[tuple(v) for v in np.round(t,6)]
+  for i in range(3):directed[(v[i],v[(i+1)%3])]+=1
+ assert all(c==1 and directed[(b,a)]==1 for (a,b),c in directed.items()),m['file']
+ volume=np.einsum('ij,ij->i',T[:,0],np.cross(T[:,1],T[:,2])).sum()/6
+ assert volume>0
+ checks.append(dict(model=m['file'],uniqueUndirectedWeldedEdges=len(directed)//2,nonManifoldEdges=0,negativeOrDegenerateVolume=False,closedVolumeM3=float(volume),triangles=len(T)))
+receipt={'wholeSplitHeldNativeRows':len(held),'wholeSplitHeldOwners':sorted({r['piece'] for r in held}),'rootSourceCommit':json.load(open(P/'source-native-receipt.json'))['source'],'selectedStableOwners':len(owner),'exactResidualQueueRows':len(fit),'priorCoverageOverlap':0,'closedWorkerAddresses':len(rowmatches),'matchAnyWorkerFront':len(fronts),'currentRegisterIdenticalPriorShards':hashes,'currentRegisterIdenticalFaceData':compare,'manifoldChecks':checks}
+(P/'provenance-validation.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))

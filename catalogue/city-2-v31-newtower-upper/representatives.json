@@ -1,0 +1,222 @@
+[
+  {
+    "file": "01-drum-spoke-colonnade.glb",
+    "faceId": 128,
+    "source": {
+      "piece": "22797",
+      "row": 261494,
+      "activePieceIndex": 22645,
+      "group": "2700",
+      "cell": "5,6,6",
+      "center": [
+        89.574,
+        402.208,
+        156.263
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.5141027441932218,
+        "z": 0,
+        "w": 0.857728610000272
+      },
+      "face": 4,
+      "paint": {
+        "as": 66,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "84b6027a390cf91c8a9ba418ed294648eabce6a4d1d3d153f648bd832740860d",
+      "phase": 0.16666666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 38
+    },
+    "design": "01-drum-spoke-colonnade",
+    "triangles": 62,
+    "vertices": 186,
+    "sha256": "3e70d84ba78b521ac350e7848bf1639d8b65c7d38e502ea7467a97afb5366b08"
+  },
+  {
+    "file": "02-shadow-transfer-cornice.glb",
+    "faceId": 5,
+    "source": {
+      "piece": "22608",
+      "row": 261305,
+      "activePieceIndex": 22456,
+      "group": "2700",
+      "cell": "6,6,6",
+      "center": [
+        154.334,
+        413.625,
+        143.382
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6715589548470184,
+        "z": 0,
+        "w": 0.7409511253549591
+      },
+      "face": 4,
+      "paint": {
+        "as": 64,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "5ec7ce80906fb304d85170f533a86cf8a218b6fdbb6934f53e509af519dd6210",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 19
+    },
+    "design": "02-shadow-transfer-cornice",
+    "triangles": 178,
+    "vertices": 534,
+    "sha256": "6ccef29839f1c9d8b14ec7069cd00496268509cb81072e9f73977af974d7c38a"
+  },
+  {
+    "file": "03-diagonal-patina-pleat.glb",
+    "faceId": 179,
+    "source": {
+      "piece": "22850",
+      "row": 261547,
+      "activePieceIndex": 22698,
+      "group": "2700",
+      "cell": "5,6,6",
+      "center": [
+        85.666,
+        425.042,
+        136.618
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7409511253549591,
+        "z": 0,
+        "w": 0.6715589548470184
+      },
+      "face": 4,
+      "paint": {
+        "as": 73,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "abe1357498433ec84c052c335958aa667b81d93dcbbd4fb784df6fb41a726b99",
+      "phase": 0.75,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 110
+    },
+    "design": "03-diagonal-patina-pleat",
+    "triangles": 82,
+    "vertices": 246,
+    "sha256": "8db4abbe26b3de11552c210094590dd439fadc3cfcd00f58e3b3cc19b5573b47"
+  },
+  {
+    "file": "04-ashlar-shoulder-coffer.glb",
+    "faceId": 113,
+    "source": {
+      "piece": "22768",
+      "row": 261465,
+      "activePieceIndex": 22616,
+      "group": "2700",
+      "cell": "5,6,6",
+      "center": [
+        98.113,
+        436.458,
+        166.669
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.33688985339222005,
+        "z": 0,
+        "w": 0.9415440651830208
+      },
+      "face": 4,
+      "paint": {
+        "as": 71,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "f975782e646432d6b70197bdb1301ce6f7b304b6b07f9b7dfaddda157abee74b",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 219
+    },
+    "design": "04-ashlar-shoulder-coffer",
+    "triangles": 128,
+    "vertices": 384,
+    "sha256": "a3c6bf007eca8b241ddb0a33182dc6f3ea4e972a02b39187f46385c4efa31e3d"
+  },
+  {
+    "file": "05-stepped-copper-crown.glb",
+    "faceId": 356,
+    "source": {
+      "piece": "23619",
+      "row": 263376,
+      "activePieceIndex": 23467,
+      "group": "2700",
+      "cell": "5,6,5",
+      "center": [
+        123.382,
+        447.875,
+        105.666
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9987954562051724,
+        "z": 0,
+        "w": -0.04906767432741801
+      },
+      "face": 4,
+      "paint": {
+        "as": 69,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "68ec57ea87355ca3380de0b51cf58a20c803dc635098f870c1580aa26b253094",
+      "phase": 0.4166666666666667,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 28
+    },
+    "design": "05-stepped-copper-crown",
+    "triangles": 214,
+    "vertices": 642,
+    "sha256": "ed46e98d105173117062a113cb40953c796a73e303b3feb5ad38fdad7d0f17fc"
+  }
+]

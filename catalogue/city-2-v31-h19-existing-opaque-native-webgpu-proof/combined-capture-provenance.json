@@ -1,0 +1,258 @@
+{
+  "scope": "Two independent actual current native software-WebGPU source-cell subset proofs with exact source material and Whole/Joined/Indexed. Not gameplay, independent image-space owner mask, device performance or citywide integration. No additional models.",
+  "verifiedCompiledModulesLatest": 37,
+  "verifiedTrackedAssetsLatest": 3,
+  "totalActualGPUReadbackFrames": 22,
+  "totalRawPNGs": 20,
+  "proofs": [
+    {
+      "subset": "city",
+      "frozenSourcePin": "76438c94347052e73e1384f053cf29a1f3a42646",
+      "latestMainByteParity": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+      "sourceOwners": 5,
+      "nativeSourceCells": 4,
+      "changedNativeSourceCells": [
+        "7,3,7"
+      ],
+      "actualBackend": "WebGPU",
+      "actualGPUReadbackFrames": 11,
+      "retiredNativeCPUAttributeBytes": 2780392,
+      "nativeReservedBytes": 2780392,
+      "actualCandidateGPUChangedBytes": 686468,
+      "offTargetGPUBytes": 0,
+      "actualGPUExpectedMismatchBytes": 0,
+      "allModeRepeatGPUHashExact": true,
+      "stockRestoreGPUExact": true,
+      "sourceCamera": {
+        "eye": [
+          520,
+          330,
+          560
+        ],
+        "target": [
+          0,
+          235,
+          0
+        ],
+        "fov": 46,
+        "scope": "Exact original selected source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "sameEyeReaimCamera": {
+        "eye": [
+          520,
+          330,
+          560
+        ],
+        "target": [
+          235.23874999999998,
+          248.05,
+          229.12099999999998
+        ],
+        "fov": 8.169097645263626,
+        "scope": "Source eye/hero unchanged, re-aim toward actual exact existing source structural group and narrowed fov. Selected FAR subset only."
+      },
+      "rawPNGs": [
+        {
+          "name": "stock-native-shader.png",
+          "sha256": "802d6dc305d067334c5956b3ecbc8e3606f4c52fbf4f1373889dc8e08f4524b1",
+          "bytes": 60012
+        },
+        {
+          "name": "stock-repeat-native-shader.png",
+          "sha256": "802d6dc305d067334c5956b3ecbc8e3606f4c52fbf4f1373889dc8e08f4524b1",
+          "bytes": 60012
+        },
+        {
+          "name": "candidate-native-shader.png",
+          "sha256": "0fac02051b2bdeb5d6a7a9cfe21ab3496c382c7fa8af9ce57572611067d2d9ab",
+          "bytes": 60165
+        },
+        {
+          "name": "candidate-repeat-native-shader.png",
+          "sha256": "0fac02051b2bdeb5d6a7a9cfe21ab3496c382c7fa8af9ce57572611067d2d9ab",
+          "bytes": 60165
+        },
+        {
+          "name": "stock-restored-native-shader.png",
+          "sha256": "802d6dc305d067334c5956b3ecbc8e3606f4c52fbf4f1373889dc8e08f4524b1",
+          "bytes": 60012
+        },
+        {
+          "name": "inspection-stock-native-shader.png",
+          "sha256": "8132f7188a5fd11ba08ad940b6cd6288235d1d30e1f7d122bffec933e6848841",
+          "bytes": 565168
+        },
+        {
+          "name": "inspection-stock-repeat-native-shader.png",
+          "sha256": "8132f7188a5fd11ba08ad940b6cd6288235d1d30e1f7d122bffec933e6848841",
+          "bytes": 565168
+        },
+        {
+          "name": "inspection-candidate-native-shader.png",
+          "sha256": "f3a9b1104e8adb2f9ad0c3b1e21343931d822149ec4c440e826754a3df640847",
+          "bytes": 569336
+        },
+        {
+          "name": "inspection-candidate-repeat-native-shader.png",
+          "sha256": "f3a9b1104e8adb2f9ad0c3b1e21343931d822149ec4c440e826754a3df640847",
+          "bytes": 569336
+        },
+        {
+          "name": "inspection-stock-restored-native-shader.png",
+          "sha256": "8132f7188a5fd11ba08ad940b6cd6288235d1d30e1f7d122bffec933e6848841",
+          "bytes": 565168
+        }
+      ],
+      "sourcePixelComparisons": [
+        {
+          "camera": "source",
+          "anyRGBChangedPixels": 268,
+          "strongRGB8ChangedPixels": 129,
+          "stockAndRestoredRGBExact": true,
+          "candidateRepeatRGBExact": true,
+          "stockRepeatRGBExact": true
+        },
+        {
+          "camera": "inspection",
+          "anyRGBChangedPixels": 8137,
+          "strongRGB8ChangedPixels": 4763,
+          "stockAndRestoredRGBExact": true,
+          "candidateRepeatRGBExact": true,
+          "stockRepeatRGBExact": true
+        }
+      ],
+      "captureEvents": [],
+      "sourcePreviewDataSHA256": "2383de13b7c91af80d07259bb61dc8824cf00c13e6579f775d4f9ebb8c1c47de"
+    },
+    {
+      "subset": "archive",
+      "frozenSourcePin": "76438c94347052e73e1384f053cf29a1f3a42646",
+      "latestMainByteParity": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+      "sourceOwners": 1,
+      "nativeSourceCells": 5,
+      "changedNativeSourceCells": [
+        "0,4,6"
+      ],
+      "actualBackend": "WebGPU",
+      "actualGPUReadbackFrames": 11,
+      "retiredNativeCPUAttributeBytes": 1724368,
+      "nativeReservedBytes": 1724368,
+      "actualCandidateGPUChangedBytes": 412245,
+      "offTargetGPUBytes": 0,
+      "actualGPUExpectedMismatchBytes": 0,
+      "allModeRepeatGPUHashExact": true,
+      "stockRestoreGPUExact": true,
+      "sourceCamera": {
+        "eye": [
+          7.99467,
+          268.94534,
+          109.7749
+        ],
+        "target": [
+          -20.088576213978136,
+          271.18284207555234,
+          99.46350501450064
+        ],
+        "fov": 52,
+        "quat": [
+          -0.03060000822987332,
+          -0.5720201538448411,
+          0.02136000574477432,
+          -0.8193902203750294
+        ],
+        "up": [
+          0.07001200245945613,
+          0.9972147793018298,
+          0.025709987429402233
+        ],
+        "scope": "Exact original selected source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "sameEyeReaimCamera": {
+        "eye": [
+          7.99467,
+          268.94534,
+          109.7749
+        ],
+        "target": [
+          -241.4,
+          261.5,
+          178.8
+        ],
+        "fov": 5.5669430967550975,
+        "scope": "Source eye/hero unchanged, re-aim toward actual exact existing source structural group and narrowed fov. Selected FAR subset only."
+      },
+      "rawPNGs": [
+        {
+          "name": "stock-native-shader.png",
+          "sha256": "6ca5dfc8cffd458db824cf2add7c6ed4b787928bc56355aff409b5c4dab2aaf9",
+          "bytes": 234600
+        },
+        {
+          "name": "stock-repeat-native-shader.png",
+          "sha256": "6ca5dfc8cffd458db824cf2add7c6ed4b787928bc56355aff409b5c4dab2aaf9",
+          "bytes": 234600
+        },
+        {
+          "name": "candidate-native-shader.png",
+          "sha256": "34648334958844ebafa119f5d1a39a27f4170f3e19f69da25e2afc6045cc9ee6",
+          "bytes": 234748
+        },
+        {
+          "name": "candidate-repeat-native-shader.png",
+          "sha256": "34648334958844ebafa119f5d1a39a27f4170f3e19f69da25e2afc6045cc9ee6",
+          "bytes": 234748
+        },
+        {
+          "name": "stock-restored-native-shader.png",
+          "sha256": "6ca5dfc8cffd458db824cf2add7c6ed4b787928bc56355aff409b5c4dab2aaf9",
+          "bytes": 234600
+        },
+        {
+          "name": "inspection-stock-native-shader.png",
+          "sha256": "d5366a890d3aac213f3ef6bf6f799d708a81ee86d5afcc15e7d03c4ff8e11877",
+          "bytes": 586268
+        },
+        {
+          "name": "inspection-stock-repeat-native-shader.png",
+          "sha256": "d5366a890d3aac213f3ef6bf6f799d708a81ee86d5afcc15e7d03c4ff8e11877",
+          "bytes": 586268
+        },
+        {
+          "name": "inspection-candidate-native-shader.png",
+          "sha256": "9a978a1129c32aaee2e1a70804b3e1b6a8a2ceb9804f7abeabeec8daddf3074b",
+          "bytes": 589383
+        },
+        {
+          "name": "inspection-candidate-repeat-native-shader.png",
+          "sha256": "9a978a1129c32aaee2e1a70804b3e1b6a8a2ceb9804f7abeabeec8daddf3074b",
+          "bytes": 589383
+        },
+        {
+          "name": "inspection-stock-restored-native-shader.png",
+          "sha256": "d5366a890d3aac213f3ef6bf6f799d708a81ee86d5afcc15e7d03c4ff8e11877",
+          "bytes": 586268
+        }
+      ],
+      "sourcePixelComparisons": [
+        {
+          "camera": "source",
+          "anyRGBChangedPixels": 188,
+          "strongRGB8ChangedPixels": 106,
+          "stockAndRestoredRGBExact": true,
+          "candidateRepeatRGBExact": true,
+          "stockRepeatRGBExact": true
+        },
+        {
+          "camera": "inspection",
+          "anyRGBChangedPixels": 9228,
+          "strongRGB8ChangedPixels": 5407,
+          "stockAndRestoredRGBExact": true,
+          "candidateRepeatRGBExact": true,
+          "stockRepeatRGBExact": true
+        }
+      ],
+      "captureEvents": [],
+      "sourcePreviewDataSHA256": "9e103490d761f47554cb9c98e71454ce28077df2cd5539e6cc51bd42619e0c1a"
+    }
+  ]
+}

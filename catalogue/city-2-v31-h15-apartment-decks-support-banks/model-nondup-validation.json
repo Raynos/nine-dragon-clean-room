@@ -1,0 +1,153 @@
+{
+  "new": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "ceefcee7892fcaa6853e8a79939223b0e69bfa08b82553b6d16fe84d579cf8ed",
+        "file": "01-long-blade-pier-double-field.glb",
+        "bytes": 98744,
+        "sha256": "a8374c6d956fd2bc34eea548ec8aadf1bda0e2dd6b01252adb22a4c6335c6e2e",
+        "triangles": 1144,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0022574974584586016
+      },
+      {
+        "normalized_geometry_sha256": "56249112f363c39236b69dc6d366c1a4caa0b35187471d97b237bb48361dc88f",
+        "file": "02-short-blade-pier-recessed-web.glb",
+        "bytes": 51028,
+        "sha256": "275e74e47e1892536390699e62d8ed942c7d8527c9363352d89f13933f7c8c61",
+        "triangles": 576,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0022574974584586016
+      },
+      {
+        "normalized_geometry_sha256": "35dd9c7b25fc27bb30adbe74eb6aa2cb4a7601e932a5f1d67a9f9fc431beebf7",
+        "file": "03-upper-harbour-pier-lapped-course.glb",
+        "bytes": 103444,
+        "sha256": "780e68180622c878301d88551c45378fc4b87da68e0e326632d7458454196542",
+        "triangles": 1200,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.016125007532536983
+      },
+      {
+        "normalized_geometry_sha256": "d7f87eac6a171f46da542995b160312b0b259a1367906d601bb2b1252e8f1155",
+        "file": "04-hill-terrace-pier-twin-collars.glb",
+        "bytes": 89996,
+        "sha256": "91082199f4f020ebfe5a8a854ad38d555c9e968b0604a2d4885f2699d19e4bba",
+        "triangles": 1040,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.006019995956421553
+      },
+      {
+        "normalized_geometry_sha256": "2422752d14cd3930a9a780b17a6b12c5635047654a42d57bc16f9518e6cfd5a7",
+        "file": "05-square-column-paired-bearing.glb",
+        "bytes": 76708,
+        "sha256": "6d3472e7bc9b77883d9eb8099dbb0a2d0e17b57b76bb2fcb5c406bffb0260c7d",
+        "triangles": 880,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.029308846169669778
+      },
+      {
+        "normalized_geometry_sha256": "abe7d83f10c959cb3fe2983766e0aee3e8dc81f3ab6d6efd8aaca0a51da27826",
+        "file": "06-compact-gallery-ribbed-soffit.glb",
+        "bytes": 88164,
+        "sha256": "62d619a6250cfe6632a3698cca50ab564a4d4c5acb887b908c4bbf689e168525",
+        "triangles": 1008,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0006015700157138704
+      },
+      {
+        "normalized_geometry_sha256": "91b4ab399fc996a909dc6f32c24cf2c7c81855b652946b18bd22bc853915ccb2",
+        "file": "07-wide-gallery-edge-beam.glb",
+        "bytes": 118640,
+        "sha256": "9f29cdf57f0f791c9bcc65d7a5bb36c822168a9b806d0f00500ff9dfd5c440a4",
+        "triangles": 1370,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.004719490085040142
+      },
+      {
+        "normalized_geometry_sha256": "fe0f6b853b84981234aba4105dea7a7148104e754bfe1d1686359b22d7456b67",
+        "file": "08-long-cantilever-gallery-ribs.glb",
+        "bytes": 101160,
+        "sha256": "486538bc9fd9e5a10ddf84bf50cc600c5fd7dd7c4ac0882a9f16ef25dcb6a572",
+        "triangles": 1160,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0025629867350289715
+      },
+      {
+        "normalized_geometry_sha256": "93a95fef9f631912245d3f2102c0758b005246b2b5cc35cd37a252f85ee7be32",
+        "file": "09-apartment-deck-two-bay-coffers.glb",
+        "bytes": 77832,
+        "sha256": "ee51a963c4340edfda6d6668b4671d36edef0ba9197ee97f350621c9135f3f62",
+        "triangles": 884,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.004227598764801055
+      },
+      {
+        "normalized_geometry_sha256": "ae27594a35cca063bf931b9d44895c22d3018c4185204e8547e77e4beea69617",
+        "file": "10-deep-terrace-transfer-grid.glb",
+        "bytes": 145104,
+        "sha256": "ee351e4ee415bd27f532252b32cd72fa035ccc90b53d984783a517f2c7983ddc",
+        "triangles": 1684,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.011543981790303803
+      },
+      {
+        "normalized_geometry_sha256": "fb27020f2d3895fae46361f480646d66c2247629f4c06ef2d1c61db45deb82e4",
+        "file": "11-steel-deck-inset-channel.glb",
+        "bytes": 52792,
+        "sha256": "468ffb238651b9899531d9d4faf894578f6a9ace0c8f883b5a65365682288f3c",
+        "triangles": 586,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.009481201295453268
+      },
+      {
+        "normalized_geometry_sha256": "f9f10b6178eab4ec1aaddbe722537a98b6e66999d7feac73b9546cdffb539ca6",
+        "file": "12-concrete-small-platform-coffers.glb",
+        "bytes": 88348,
+        "sha256": "e6c30d19126a50d2b6482e6bd2fcbe10c0080a69d1d518386621d8ddb7da8c13",
+        "triangles": 1008,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0006053364920055593
+      },
+      {
+        "normalized_geometry_sha256": "642c42665984d6d55cbc988a098b040830376762a1cac8d815a8e0039ce11c21",
+        "file": "13-broad-bearing-transfer-platform.glb",
+        "bytes": 159148,
+        "sha256": "dfa9e47a2199c34d7750f6d2f535d584b68d27c2d5e122d91014b011d6935f03",
+        "triangles": 1852,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.001783626510814429
+      },
+      {
+        "normalized_geometry_sha256": "382435f22febf83c15480aa54a2b1c92a6cd81ebc2e9132ff641bc1b43aca97e",
+        "file": "14-long-transfer-deck-continuous-web.glb",
+        "bytes": 371964,
+        "sha256": "0989f1880be1f577216a9a70d567f6058dd3ae405067548560cc10dd29031e1f",
+        "triangles": 4384,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.010945417714664937
+      }
+    ],
+    "glb_count": 14,
+    "triangles_sum_across_exports": 18776,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 14
+  },
+  "priorRows": 208,
+  "binaryOverlap": [],
+  "geometryOverlap": []
+}

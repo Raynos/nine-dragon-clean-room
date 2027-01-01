@@ -1,0 +1,110 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "files": {
+    "README.md": {
+      "sha256": "d72378d7b453c8d36e5333f8d692b81f5df653b67b57f7f8e3afe80c5f07fad4",
+      "bytes": 1250
+    },
+    "audit-summary.json": {
+      "sha256": "fc744437226ac6860312f7a49358014ec3f47dbfc040ac4746851da28a748df1",
+      "bytes": 2887
+    },
+    "current-source-rejoin-receipt.json": {
+      "sha256": "5fe601a9ea36dd548aa1d61863b57abf1389d1a40045a2cf54512320b5db7af7",
+      "bytes": 56563
+    },
+    "current-stock-register-summary.json": {
+      "sha256": "daa09fbcb3d1dc507d4d0aa7994ccadcd20c9b94b2c97b3a34846969eb20983a",
+      "bytes": 12175
+    },
+    "current-window-register-shards-receipt.json": {
+      "sha256": "2bb1cb35708350b55b37259aa129d57dca72b9356fce9251a26a2208de6988ad",
+      "bytes": 3619
+    },
+    "expanded-native-source-receipt.json": {
+      "sha256": "45a619ffe5872c40dc47210c9dfd96e341c97fc5e1408370092fed1f3d891cfd",
+      "bytes": 54418
+    },
+    "fresh-twelve-camera-summary.json": {
+      "sha256": "bc226f2ca833a1e169d4b8660cdbb3372fc2726d6301e8f2a93eccca60748925",
+      "bytes": 91321
+    },
+    "public-source-media-index-summary.json": {
+      "sha256": "17554fa36c8a4369091c09376f2b386a87a17c9c9894dfd47d0ee41ea8a8383a",
+      "bytes": 716
+    },
+    "public-source-media-index.csv": {
+      "sha256": "4ec0c7201b73ca0b7df2c327d5f8e2c12507b2100c2cd9e43eb53de472187fad",
+      "bytes": 314977
+    },
+    "rank-held-joined.json": {
+      "sha256": "b89ac86de1df16785ed6efad37204651599abb7aec328d1ffe6d804123a97429",
+      "bytes": 441
+    },
+    "reproduce/current-native-ledger.mjs": {
+      "sha256": "fae059995eb4131d7686f0e3f8282945968aa9e4d87994a87f0ab137999d390f",
+      "bytes": 1919
+    },
+    "reproduce/fresh-camera-rank.mjs": {
+      "sha256": "6b064e0067c811e40a23483c25b9cc798855dc21402c313bc1fd4b1aad31c456",
+      "bytes": 4910
+    },
+    "reproduce/front-register.mjs": {
+      "sha256": "1af061d50c16200dcc418a3f54208984912d9a10d82a87a3cda61a1c302fea86",
+      "bytes": 15899
+    },
+    "reproduce/hooks.mjs": {
+      "sha256": "c21dc32af4f3489662202bbcd1be4a4f3813f039cf884ab9160dd14732aa3bf8",
+      "bytes": 4638
+    },
+    "reproduce/native.mjs": {
+      "sha256": "0f9205e115a474f4b7b9075480f61d8f05797060fddab48d1baf3fb16ce3b3b3",
+      "bytes": 2289
+    },
+    "reproduce/rank-frame.py": {
+      "sha256": "83c93fa46b52c0805ee737c3bf48b0f687112c935b460617215180491c0b08a2",
+      "bytes": 2539
+    },
+    "reproduce/ranked-unowned.mjs": {
+      "sha256": "2a5c4526b116bc8640990e52772bd3c410c56ebf044710f059febb512badd72a",
+      "bytes": 1568
+    },
+    "reproduce/raster-owners.cpp": {
+      "sha256": "2b9afe02b0d49aaeb0baa90589a01a9ac4d39741c455efcdf5836ac8f788023d",
+      "bytes": 4450
+    },
+    "reproduce/reconcile-and-rank.py": {
+      "sha256": "0684141334839eccee1bab8091fad1fc23817ff8553193a5f0ee1049e6def846",
+      "bytes": 19188
+    },
+    "reproduce/runbook.md": {
+      "sha256": "c9c2ef0c2e9dc7d113a546a10bdb9850f8abce070ef4ba63c74a568c21ed43c2",
+      "bytes": 2752
+    },
+    "source-window-guard-status-by-card.csv": {
+      "sha256": "2229ab9866acd55201243ab564a7154570a16b6dbce7edb2c5ccb7f44ebb859f",
+      "bytes": 671
+    },
+    "top100-existing-city-impact.csv": {
+      "sha256": "fd9c02128f2a1a9c379ce9ec7b2bd7304d1d3b9215e674153ea53739647b25cd",
+      "bytes": 87911
+    },
+    "top100-existing-city-impact.json": {
+      "sha256": "ea8ca1e39921fb82bd63b91f8a12348fd5e0b9f47df71dbebc47fe2f3a250f3d",
+      "bytes": 221680
+    },
+    "top100-never-selected-targets.csv": {
+      "sha256": "164120c1055300a27ce628979b949b16bc709066b847bf7594b5c4b079dc35ea",
+      "bytes": 71122
+    },
+    "top100-never-selected-targets.json": {
+      "sha256": "c3d044cc8bc2bf3a7178309de20d02892e7aeea07fbd7a24d15efd23f2dceb53",
+      "bytes": 184896
+    },
+    "v31-current-plan-source-receipt.json": {
+      "sha256": "2fd3ac6cf06d7a378bd47d735035ea3284c6e69326e87458997962fc43526cca",
+      "bytes": 3826
+    }
+  },
+  "scope": "Separate human-readable source audit results. Opaque compressed original inventory intentionally not published."
+}

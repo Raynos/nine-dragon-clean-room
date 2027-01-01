@@ -1,0 +1,962 @@
+[
+  {
+    "file": "01-tea-bank-podium-rectilinear-dado.glb",
+    "faceId": 168,
+    "source": {
+      "piece": "46910",
+      "row": 300595,
+      "activePieceIndex": 46734,
+      "group": "5052",
+      "cell": "0,1,7",
+      "center": [
+        -198.792,
+        87,
+        192.381
+      ],
+      "half": [
+        0.5,
+        7.6665,
+        3.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 35,
+        "pitch": 2.9
+      },
+      "meshHash": "52126209d45f9abbb413e21ae4c50264bd11f6de460c02104065d1d902290f19",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 156
+    },
+    "design": "01-tea-bank-podium-rectilinear-dado",
+    "triangles": 300,
+    "vertices": 900,
+    "sha256": "1121745cc9c620e3b2278670cc6828cd1124fe6311c80b17d823fbe7d1fd4d52",
+    "oldSingleFaceHash": "ca88a2cf4c266b855e7a9b2a81532ce06e25bc235d87af9bece09ac631317eb0",
+    "wholeOwner": true,
+    "weldedVertices": 152,
+    "weldedEdges": 450,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 146,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 168,
+        "recessPockets": 9
+      },
+      {
+        "face": 1,
+        "triangles": 146,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 169,
+        "recessPockets": 9
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 170,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 171,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "796c052e44b4d51a7cdd65a3cc757bbe04213c85524b39fcee57b1546d532a9b"
+  },
+  {
+    "file": "07-tea-bank-phase68-flush-spandrel.glb",
+    "faceId": 87,
+    "source": {
+      "piece": "47358",
+      "row": 301679,
+      "activePieceIndex": 47182,
+      "group": "5052",
+      "cell": "0,2,6",
+      "center": [
+        -202.657,
+        153.325,
+        182.473
+      ],
+      "half": [
+        2.658,
+        8.325,
+        4.275
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 189,
+        "pitch": 2.9
+      },
+      "meshHash": "1c4b31fd3fcb35c2d6fc8e239622acb7bb600f5281a71492308478883eb4d65c",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 106
+    },
+    "design": "07-tea-bank-phase68-flush-spandrel",
+    "triangles": 76,
+    "vertices": 228,
+    "sha256": "5ee9aec4a5c4a300398ea447013329124cc1b9feff0afe51dd6617206f8d253a",
+    "oldSingleFaceHash": "a6aaa0def481c4c40f84c5d6bc21c6c3a3d16d1da2ecb4a5a15ad4c9ee2c1f53",
+    "wholeOwner": true,
+    "weldedVertices": 40,
+    "weldedEdges": 114,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 84,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 85,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 34,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 86,
+        "recessPockets": 2
+      },
+      {
+        "face": 5,
+        "triangles": 34,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 87,
+        "recessPockets": 2
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "07aa80f2d9e7cd0733a45653110fc59448d5aa9fca1557415a773ba0377c67b6"
+  },
+  {
+    "file": "08-tea-bank-phase69-71-window-belt.glb",
+    "faceId": 35,
+    "source": {
+      "piece": "47084",
+      "row": 301021,
+      "activePieceIndex": 46908,
+      "group": "5052",
+      "cell": "0,1,6",
+      "center": [
+        -199.11,
+        101.908,
+        182.772
+      ],
+      "half": [
+        2.658,
+        7.2415,
+        4.275
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 5,
+      "paint": {
+        "as": 71,
+        "tint": 189,
+        "pitch": 2.9
+      },
+      "meshHash": "f151356ec76bde6013f9f23cd6ef1ff631d037a6e4f242543d3973c99ab787d1",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 145
+    },
+    "design": "08-tea-bank-phase69-71-window-belt",
+    "triangles": 108,
+    "vertices": 324,
+    "sha256": "9e0589d4d4910f1ac6a3cacf85c4b37746c92b4dfa0f20a41e99a546ea087f22",
+    "oldSingleFaceHash": "0a2b6dbf06e51020ec5550c096ec7aee2900c7ca199543063e8794adbfb50976",
+    "wholeOwner": true,
+    "weldedVertices": 56,
+    "weldedEdges": 162,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 32,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 33,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 50,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 34,
+        "recessPockets": 2
+      },
+      {
+        "face": 5,
+        "triangles": 50,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 35,
+        "recessPockets": 2
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "08a6ce6631463a144f536ff573dba22387624de1c46a623d351b369374279459"
+  },
+  {
+    "file": "10-tea-bank-phase73-74-cap-panel.glb",
+    "faceId": 155,
+    "source": {
+      "piece": "47680",
+      "row": 302385,
+      "activePieceIndex": 47504,
+      "group": "5052",
+      "cell": "0,3,6",
+      "center": [
+        -210.13,
+        205.825,
+        181.842
+      ],
+      "half": [
+        2.658,
+        8.325,
+        4.275
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 5,
+      "paint": {
+        "as": 74,
+        "tint": 200,
+        "pitch": 2.9
+      },
+      "meshHash": "ce59a0d7ce1782439d93a274bc92ac4e5ca687f751c075bf59862f08958c2d17",
+      "phase": 0.8333333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 243
+    },
+    "design": "10-tea-bank-phase73-74-cap-panel",
+    "triangles": 108,
+    "vertices": 324,
+    "sha256": "68360dc5ba4d487a16364e933e64ee5d524a7a439901bc3c29a26f24f78c3bff",
+    "oldSingleFaceHash": "ba76305a53db982e2299de3962f732c23d6bfd936fa41f138fbebc35dd1a0dcb",
+    "wholeOwner": true,
+    "weldedVertices": 56,
+    "weldedEdges": 162,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 152,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 153,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 26,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 154,
+        "recessPockets": 1
+      },
+      {
+        "face": 5,
+        "triangles": 74,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 155,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "e33974c71d5e40ab61adbf81f71adda5561cf4390e4e8eab16a4940b25cb83fc"
+  },
+  {
+    "file": "02-tea-bank-lower-service-cassette.glb",
+    "faceId": 41,
+    "source": {
+      "piece": "47107",
+      "row": 301044,
+      "activePieceIndex": 46931,
+      "group": "5052",
+      "cell": "0,1,6",
+      "center": [
+        -202.174,
+        118.75,
+        185.673
+      ],
+      "half": [
+        0.5,
+        8.75,
+        3.875
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 1,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "9a967172d343453b358c60bef17b22b3b692a2a0159f62ffd6913ed3b0ed82b4",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 22
+    },
+    "design": "02-tea-bank-lower-service-cassette",
+    "triangles": 204,
+    "vertices": 612,
+    "sha256": "410337b9ae2bfb8e6fe9582fbc9a702dc6e47f3bb44076bee97f33e9d860f29d",
+    "oldSingleFaceHash": "7b29bf27488c32c8d9dbb930a304f9e08f8b1dd006eb92b51c87b30435de57bb",
+    "wholeOwner": true,
+    "weldedVertices": 104,
+    "weldedEdges": 306,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 40,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 194,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 41,
+        "recessPockets": 8
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 42,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 43,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "6d67a31da8cf1de5f08a4431bfaf98d461cfe133f348070640e474a1acaa55e8"
+  },
+  {
+    "file": "09-tea-bank-phase72-pier-cassette.glb",
+    "faceId": 47,
+    "source": {
+      "piece": "47329",
+      "row": 301650,
+      "activePieceIndex": 47153,
+      "group": "5052",
+      "cell": "0,1,6",
+      "center": [
+        -201.621,
+        118.325,
+        182.56
+      ],
+      "half": [
+        2.658,
+        8.325,
+        3.235
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 5,
+      "paint": {
+        "as": 72,
+        "tint": 217,
+        "pitch": 2.9
+      },
+      "meshHash": "dd80ef25d38d09701927b07c9f7eeb59527f5d5efe13beeb7f5cea4929cea30b",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 50
+    },
+    "design": "09-tea-bank-phase72-pier-cassette",
+    "triangles": 156,
+    "vertices": 468,
+    "sha256": "4502e2b57800030a48d1d466a39cfdbfa03dc5bf16acc941f19c090ebdd45d91",
+    "oldSingleFaceHash": "cc990f02e4ab8980121811f197dcd462c754c8c05d8b5f8666c1f02715fe616a",
+    "wholeOwner": true,
+    "weldedVertices": 80,
+    "weldedEdges": 234,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 44,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 45,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 74,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 46,
+        "recessPockets": 3
+      },
+      {
+        "face": 5,
+        "triangles": 74,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 47,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "0d8d3bf30a45b836158da27bc86850dd5174e2bb5f0d060ad524689090f7bc79"
+  },
+  {
+    "file": "03-tea-bank-middle-vertical-bay.glb",
+    "faceId": 93,
+    "source": {
+      "piece": "47381",
+      "row": 301702,
+      "activePieceIndex": 47205,
+      "group": "5052",
+      "cell": "0,2,6",
+      "center": [
+        -208.869,
+        188.75,
+        178.789
+      ],
+      "half": [
+        0.5,
+        8.75,
+        3.625
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 1,
+      "paint": {
+        "as": 80,
+        "tint": 35,
+        "pitch": 2.9
+      },
+      "meshHash": "c875f690749b9ea1e5e6c5ed238aec8dcf2d65eddfe0281165a527acf86a8277",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 212
+    },
+    "design": "03-tea-bank-middle-vertical-bay",
+    "triangles": 60,
+    "vertices": 180,
+    "sha256": "a87a04957370f44c6c41ea290c0b4a07346b6475512df1eb4c4593be2372bbee",
+    "oldSingleFaceHash": "cc0dadb69c285be43d3529c5fb4d9f40aab1b33a680ecbeca0ea90138be6c230",
+    "wholeOwner": true,
+    "weldedVertices": 32,
+    "weldedEdges": 90,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 92,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 50,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 93,
+        "recessPockets": 3
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 94,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 95,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "cbb02949a90441097cca694d384ae020491f86c9e5ab70c24794b5ea6d02beaa"
+  },
+  {
+    "file": "06-tea-bank-phase64-66-corridor-panel.glb",
+    "faceId": 106,
+    "source": {
+      "piece": "47662",
+      "row": 302367,
+      "activePieceIndex": 47486,
+      "group": "5052",
+      "cell": "0,2,6",
+      "center": [
+        -207.848,
+        188.325,
+        182.035
+      ],
+      "half": [
+        2.658,
+        8.325,
+        1.985
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 4,
+      "paint": {
+        "as": 64,
+        "tint": 52,
+        "pitch": 2.9
+      },
+      "meshHash": "cfbbb0ea330b6a9784908c8eb3cc949d496854bdbaf294d7b7ac1e86cccd809d",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 221
+    },
+    "design": "06-tea-bank-phase64-66-corridor-panel",
+    "triangles": 108,
+    "vertices": 324,
+    "sha256": "abb68e623c532493f68d5ae8529e3a7e36237520a6ab61908e214294498e910b",
+    "oldSingleFaceHash": "d5a0722c892976db2227a04894015b10a2e8411b538b1d52d36edcb81358ea28",
+    "wholeOwner": true,
+    "weldedVertices": 56,
+    "weldedEdges": 162,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 104,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 105,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 106,
+        "recessPockets": 3
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 107,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "73a2cd3c1afc1919b777b2610ef7348a5080548422ef14c43d1f4bf0215a83e2"
+  },
+  {
+    "file": "05-tea-bank-upper-wide-spandrel.glb",
+    "faceId": 116,
+    "source": {
+      "piece": "47384",
+      "row": 301705,
+      "activePieceIndex": 47208,
+      "group": "5052",
+      "cell": "0,3,6",
+      "center": [
+        -208.869,
+        241.25,
+        178.789
+      ],
+      "half": [
+        0.5,
+        8.75,
+        3.625
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 35,
+        "pitch": 2.9
+      },
+      "meshHash": "ec651e6304dc7456f65610f14aa394a27490666aca3788589d1ed3c711a300c0",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 191
+    },
+    "design": "05-tea-bank-upper-wide-spandrel",
+    "triangles": 268,
+    "vertices": 804,
+    "sha256": "dbbadebf3d95cb524583ec8f388977d6da9db5b7ca6dadad33c77106d3895f81",
+    "oldSingleFaceHash": "121dd0c9cdebff3cf727d0543f84e0a2de17edca836d064e3dc35fc1dbecd782",
+    "wholeOwner": true,
+    "weldedVertices": 136,
+    "weldedEdges": 402,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 258,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 116,
+        "recessPockets": 8
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 117,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 118,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 119,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "5d01e0072e64e08a9961f7ab6a1060fe1d0f9ed20bc987f8ea25344b5ece9526"
+  },
+  {
+    "file": "04-tea-bank-upper-narrow-rainscreen.glb",
+    "faceId": 120,
+    "source": {
+      "piece": "47388",
+      "row": 301709,
+      "activePieceIndex": 47212,
+      "group": "5052",
+      "cell": "0,3,6",
+      "center": [
+        -214.967,
+        223.75,
+        178.274
+      ],
+      "half": [
+        0.5,
+        8.75,
+        2.505
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7362388355458653,
+        "z": 0,
+        "w": 0.6767217870248218
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 35,
+        "pitch": 2.9
+      },
+      "meshHash": "c7aa5c4b4f83f1044201f29dd90557d3f67e7047664a2cadd34c3598c104361d",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 68
+    },
+    "design": "04-tea-bank-upper-narrow-rainscreen",
+    "triangles": 108,
+    "vertices": 324,
+    "sha256": "d1a4befa78e62d1ec9e92155ca1c82fb5f291322799ea086015e4bb89d6505a2",
+    "oldSingleFaceHash": "c52d9e87616b12e54bbe2e8bd5ac7dc8eac6334f0a418cedfb36c40942ab14c9",
+    "wholeOwner": true,
+    "weldedVertices": 56,
+    "weldedEdges": 162,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 50,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 120,
+        "recessPockets": 2
+      },
+      {
+        "face": 1,
+        "triangles": 50,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 121,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 122,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 123,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "c5a485f439395e5d1e979a1ff789d474481dc8f55368a5b0935bb96698ef1a52"
+  }
+]

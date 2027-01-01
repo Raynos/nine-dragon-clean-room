@@ -1,0 +1,110 @@
+{
+  "source": {
+    "source": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "route": {
+    "id": "golden/carp-on-cables",
+    "kind": "authored fixed source lens",
+    "hero": {
+      "x": -166,
+      "y": 372.05,
+      "z": -90.4
+    },
+    "eye": [
+      -100,
+      392,
+      -80
+    ],
+    "target": [
+      -150,
+      378,
+      -122
+    ],
+    "fov": 50,
+    "eyes": [
+      -100,
+      392,
+      -80
+    ]
+  },
+  "scope": "Fixed current source camera perspective ray grid, native coarse frustum cell triangles stock vs exact overlay triangles. First hit candidate must precede stock by >5mm. Not game renderer or GPU visibility; excludes independent district dressing, near worker masks and lighting. Thumbnail is separate rays, not a count from scaled rounded area.",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "tracedRays": 29318,
+      "projectedCandidateFirstHitsIgnoringStock": {
+        "05-roof-cornice-field": 1589,
+        "04-chevron-pier": 1998,
+        "03-oxidized-folded-service": 2990,
+        "02-terracotta-rainscreen": 2367,
+        "01-charred-stone-plinth": 1972
+      },
+      "visibleCandidateFirstHits": {
+        "05-roof-cornice-field": 866,
+        "04-chevron-pier": 1007,
+        "03-oxidized-folded-service": 1520,
+        "02-terracotta-rainscreen": 263
+      },
+      "stockOccluded": {
+        "05-roof-cornice-field": 717,
+        "04-chevron-pier": 990,
+        "03-oxidized-folded-service": 1464,
+        "02-terracotta-rainscreen": 2104,
+        "01-charred-stone-plinth": 1972
+      },
+      "nearTiesHeld": {
+        "05-roof-cornice-field": 6,
+        "04-chevron-pier": 1,
+        "03-oxidized-folded-service": 6
+      },
+      "totalVisible": 3656,
+      "candidateCoveragePct": 0.2820987654320988,
+      "frameBounds": [
+        1042,
+        373,
+        1148,
+        646
+      ]
+    },
+    {
+      "width": 160,
+      "height": 100,
+      "tracedRays": 448,
+      "projectedCandidateFirstHitsIgnoringStock": {
+        "05-roof-cornice-field": 17,
+        "04-chevron-pier": 23,
+        "03-oxidized-folded-service": 41,
+        "02-terracotta-rainscreen": 30,
+        "01-charred-stone-plinth": 26
+      },
+      "visibleCandidateFirstHits": {
+        "05-roof-cornice-field": 10,
+        "04-chevron-pier": 12,
+        "03-oxidized-folded-service": 22,
+        "02-terracotta-rainscreen": 4
+      },
+      "stockOccluded": {
+        "05-roof-cornice-field": 7,
+        "04-chevron-pier": 11,
+        "03-oxidized-folded-service": 19,
+        "02-terracotta-rainscreen": 26,
+        "01-charred-stone-plinth": 26
+      },
+      "nearTiesHeld": {},
+      "totalVisible": 48,
+      "candidateCoveragePct": 0.3,
+      "frameBounds": [
+        115,
+        41,
+        128,
+        72
+      ]
+    }
+  ]
+}

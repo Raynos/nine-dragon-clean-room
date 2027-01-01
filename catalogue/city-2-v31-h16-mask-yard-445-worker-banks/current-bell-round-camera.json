@@ -1,0 +1,71 @@
+{
+  "source": "zone/bell-round",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "zone/bell-round",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "bell-round/view",
+    "feet": {
+      "x": 248.6,
+      "y": 395.05,
+      "z": -133.4
+    },
+    "headingDegrees": 300.00000000000006,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 8.377580409572783,
+    "eyes": [
+      253.46298290345578,
+      397.38948499891103,
+      -136.9235588221699
+    ],
+    "target": [
+      236.3110368217207,
+      394.60602297970973,
+      -127.02087813475417
+    ],
+    "arm": 6.031948653295327,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "7,5,2",
+      "7,6,1",
+      "7,6,2"
+    ],
+    "stockSolids": 3281,
+    "fov": 52
+  },
+  "eye": [
+    253.46298290345578,
+    397.38948499891103,
+    -136.9235588221699
+  ],
+  "at": [
+    236.3110368217207,
+    394.60602297970973,
+    -127.02087813475417
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 976829,
+  "vertices": 2067015,
+  "cells": 199,
+  "nearTarget": 0,
+  "farTarget": 104,
+  "nativeInfo": {
+    "source": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

@@ -1,0 +1,727 @@
+{
+  "scope": "Original generic model export inventory only. No game source placements, identities, or integration assertions. Local model metres, glTF Y up.",
+  "uniqueDesignFamilies": 24,
+  "glbFiles": 26,
+  "models": [
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/aged-timber-mortise-shopfront-frame.glb",
+      "designFamily": "aged-timber-mortise-shopfront-frame",
+      "bytes": 551544,
+      "sha256": "a7a38b48a0612e356edffbd9b705949690597c836727f528e6211496e6e6a15c",
+      "triangles": 1276,
+      "localModelAABB": [
+        [
+          -2.740000009536743,
+          0.0,
+          -0.20000000298023224
+        ],
+        [
+          2.740000009536743,
+          2.5999999046325684,
+          -0.029999999329447746
+        ]
+      ],
+      "materials": [
+        "old_timber",
+        "old_timber_edge",
+        "old_timber_recess"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/corrugated-thin-steel-shopfront-canopy.glb",
+      "designFamily": "corrugated-thin-steel-shopfront-canopy",
+      "bytes": 547860,
+      "sha256": "5696f40509248f7e77bf8b5b5cd1066c0dd1922827c2550311693dacbd8248b1",
+      "triangles": 2596,
+      "localModelAABB": [
+        [
+          -1.9728000164031982,
+          2.38100004196167,
+          0.1599999964237213
+        ],
+        [
+          1.9728000164031982,
+          2.4684998989105225,
+          0.8399999737739563
+        ]
+      ],
+      "materials": [
+        "hood_seam_edge",
+        "hood_under_dark",
+        "hood_metal_green"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/nested-corrugated-bare-steel-shopfront-shutter-set.glb",
+      "designFamily": "nested-corrugated-bare-steel-shopfront-shutter-set",
+      "bytes": 710900,
+      "sha256": "ef833083e75d1c1188224d826f4cf17c9a6b169d11f837e6c6318b753de2bfa5",
+      "triangles": 3360,
+      "localModelAABB": [
+        [
+          -1.7060000896453857,
+          0.02500000037252903,
+          -0.17900000512599945
+        ],
+        [
+          1.7060000896453857,
+          2.4149999618530273,
+          -0.1469999998807907
+        ]
+      ],
+      "materials": [
+        "steel_channel_shade",
+        "steel_edge",
+        "worn_steel"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/nested-folded-metal-shopfront-leaf-set.glb",
+      "designFamily": "nested-folded-metal-shopfront-leaf-set",
+      "bytes": 1230992,
+      "sha256": "1e20a737c4c7375b7ae09ffd226ad3621fa5deb7a9f6814ebeeb5c705226e556",
+      "triangles": 8256,
+      "localModelAABB": [
+        [
+          -3.0460000038146973,
+          0.025999998673796654,
+          -0.17900000512599945
+        ],
+        [
+          3.0460000038146973,
+          2.4140000343322754,
+          -0.1469999998807907
+        ]
+      ],
+      "materials": [
+        "dark_teal_metal",
+        "old_teal_metal",
+        "teal_edge",
+        "steel_edge"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/nested-mortise-timber-shopfront-shutter-set.glb",
+      "designFamily": "nested-mortise-timber-shopfront-shutter-set",
+      "bytes": 1121812,
+      "sha256": "1ab265abd3095d606a8b089b16d3894d8b31709472220d5c32eda0fc6e08f079",
+      "triangles": 6528,
+      "localModelAABB": [
+        [
+          -3.0199999809265137,
+          0.02500000037252903,
+          -0.17900000512599945
+        ],
+        [
+          3.0199999809265137,
+          2.4149999618530273,
+          -0.1469999998807907
+        ]
+      ],
+      "materials": [
+        "old_timber_recess",
+        "old_timber",
+        "old_timber_edge",
+        "worn_steel"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/painted-rolled-metal-shopfront-frame.glb",
+      "designFamily": "painted-rolled-metal-shopfront-frame",
+      "bytes": 543252,
+      "sha256": "8214cf38df66ed1fc84bdebbd7760bb13875d45dc7ab70bc680a4bc1b6604690",
+      "triangles": 1148,
+      "localModelAABB": [
+        [
+          -2.740000009536743,
+          0.0,
+          -0.20000000298023224
+        ],
+        [
+          2.740000009536743,
+          2.5999999046325684,
+          -0.029999999329447746
+        ]
+      ],
+      "materials": [
+        "old_teal_metal",
+        "teal_edge",
+        "dark_teal_metal"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/rolled-steel-channel-shopfront-frame.glb",
+      "designFamily": "rolled-steel-channel-shopfront-frame",
+      "bytes": 577764,
+      "sha256": "a2b29860af556ae70ec9393cedd7eebaf3bda379817d9f4e2e3166e8ded5cfec",
+      "triangles": 1628,
+      "localModelAABB": [
+        [
+          -2.740000009536743,
+          0.0,
+          -0.20000000298023224
+        ],
+        [
+          2.740000009536743,
+          2.5999999046325684,
+          -0.029999999329447746
+        ]
+      ],
+      "materials": [
+        "worn_steel",
+        "steel_channel_shade",
+        "steel_edge"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/scalloped-canvas-shopfront-awning-assembly.glb",
+      "designFamily": "scalloped-canvas-shopfront-awning-assembly",
+      "bytes": 1554852,
+      "sha256": "ea04c3de9726fe1d3703428728632a3b6a2d7f916e1616587d1548dadcead209",
+      "triangles": 6036,
+      "localModelAABB": [
+        [
+          -2.940000057220459,
+          1.99972403049469,
+          0.014837196096777916
+        ],
+        [
+          2.940000057220459,
+          2.9790000915527344,
+          1.184999942779541
+        ]
+      ],
+      "materials": [
+        "awning_red_canvas",
+        "awning_under_red",
+        "awning_cream_canvas",
+        "awning_under_cream",
+        "awning_valance",
+        "awning_support_steel"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-shopfront-structural-models/segmented-woven-shopfront-textile-header.glb",
+      "designFamily": "segmented-woven-shopfront-textile-header",
+      "bytes": 1351116,
+      "sha256": "673b28075850223a19acca5ae845e0bab091158950b77957f7783c1f42e0ee70",
+      "triangles": 10752,
+      "localModelAABB": [
+        [
+          -2.604098320007324,
+          2.1175172328948975,
+          -0.11802791059017181
+        ],
+        [
+          2.6040000915527344,
+          2.449187994003296,
+          -0.08980724215507507
+        ]
+      ],
+      "materials": [
+        "header_canvas_hem",
+        "header_canvas_red"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-clinic-fixtures-models/historic-clinic-lacquer-low-cupboard.glb",
+      "designFamily": "historic-clinic-lacquer-low-cupboard",
+      "bytes": 586416,
+      "sha256": "16054a0d3d431733dd86f8ee50b5fc05b3109847c30e9c9224e3ff6377e16134",
+      "triangles": 1464,
+      "localModelAABB": [
+        [
+          -0.5879999995231628,
+          0.0,
+          -0.1979999989271164
+        ],
+        [
+          0.5879999995231628,
+          0.699999988079071,
+          0.21374927461147308
+        ]
+      ],
+      "materials": [
+        "cabinet_dark",
+        "cabinet_lacquer",
+        "cabinet_inset",
+        "aged_brass"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-clinic-fixtures-models/historic-clinic-medicine-jar-wall-compact.glb",
+      "designFamily": "historic-clinic-medicine-jar-wall",
+      "bytes": 1729616,
+      "sha256": "db9a4a1e62d5a3b9a13f48c1cf34092be6dd098e968a19307a0e76d924aa7620",
+      "triangles": 6848,
+      "localModelAABB": [
+        [
+          -0.5490000247955322,
+          0.0,
+          -0.17900000512599945
+        ],
+        [
+          0.5490000247955322,
+          0.718999981880188,
+          0.18299999833106995
+        ]
+      ],
+      "materials": [
+        "shelf_aged_lacquer",
+        "shelf_warm_wood",
+        "medicine_amber_glass",
+        "medicine_cork",
+        "medicine_label",
+        "medicine_dark_label",
+        "medicine_green_glass",
+        "medicine_ceramic",
+        "medicine_blue_glaze",
+        "aged_brass"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-clinic-fixtures-models/historic-clinic-medicine-jar-wall-large.glb",
+      "designFamily": "historic-clinic-medicine-jar-wall",
+      "bytes": 2062780,
+      "sha256": "4d71eb0754e4e8c35acebe60476da89485ebcb8e5dd685654c3d20a4969a70ba",
+      "triangles": 12288,
+      "localModelAABB": [
+        [
+          -0.6740000247955322,
+          0.0,
+          -0.17900000512599945
+        ],
+        [
+          0.6740000247955322,
+          1.0190000534057617,
+          0.18299999833106995
+        ]
+      ],
+      "materials": [
+        "shelf_aged_lacquer",
+        "shelf_warm_wood",
+        "medicine_amber_glass",
+        "medicine_cork",
+        "medicine_label",
+        "medicine_dark_label",
+        "medicine_green_glass",
+        "medicine_ceramic",
+        "medicine_blue_glaze",
+        "aged_brass"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-clinic-fixtures-models/historic-clinic-pole-privacy-divider.glb",
+      "designFamily": "historic-clinic-pole-privacy-divider",
+      "bytes": 1198732,
+      "sha256": "ecaac4c78d0f66c1908c4e86930b6bd8e3066cd77db8e59d1cba87815de00c20",
+      "triangles": 6760,
+      "localModelAABB": [
+        [
+          -0.9490000009536743,
+          0.03742215037345886,
+          -0.019305899739265442
+        ],
+        [
+          0.9490000009536743,
+          1.4787743091583252,
+          0.019305899739265442
+        ]
+      ],
+      "materials": [
+        "privacy_pole",
+        "privacy_dark_hem",
+        "privacy_green_linen"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-clinic-fixtures-models/historic-clinic-slatted-waiting-bench.glb",
+      "designFamily": "historic-clinic-slatted-waiting-bench",
+      "bytes": 605216,
+      "sha256": "3c75f71522761976bf3b127642e1750cda9327816f64179d98b52fd25fc6f757",
+      "triangles": 1408,
+      "localModelAABB": [
+        [
+          -0.7979999780654907,
+          0.0,
+          -0.24699999392032623
+        ],
+        [
+          0.7979999780654907,
+          0.7960000038146973,
+          0.23000000417232513
+        ]
+      ],
+      "materials": [
+        "bench_oiled_wood",
+        "bench_worn_wood",
+        "bench_dark_metal",
+        "iron_exposed"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-clinic-fixtures-models/historic-outpatient-iron-patient-bed.glb",
+      "designFamily": "historic-outpatient-iron-patient-bed",
+      "bytes": 1806688,
+      "sha256": "8d978a0c27e1893c0946044599c90b603152dfaf206b8dbeac17becab78dafe1",
+      "triangles": 3640,
+      "localModelAABB": [
+        [
+          -0.9459999799728394,
+          0.0,
+          -0.6154735088348389
+        ],
+        [
+          0.9459999799728394,
+          0.8846239447593689,
+          0.6154735088348389
+        ]
+      ],
+      "materials": [
+        "old_cream_iron",
+        "old_iron_dark",
+        "iron_exposed",
+        "mattress_cotton",
+        "medical_linen",
+        "washed_towel",
+        "linen_fold_edge",
+        "underbed_cardboard"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-clinic-fixtures-models/historic-stone-trough-wash-sink.glb",
+      "designFamily": "historic-stone-trough-wash-sink",
+      "bytes": 1063952,
+      "sha256": "b5ffad5a7e8a876436faec82b43ae652bd00b2342d972ce07164c6effb938c17",
+      "triangles": 1624,
+      "localModelAABB": [
+        [
+          -0.39800000190734863,
+          0.0,
+          -0.24799999594688416
+        ],
+        [
+          0.39800000190734863,
+          0.8989999890327454,
+          0.24799999594688416
+        ]
+      ],
+      "materials": [
+        "aged_mineral_stone",
+        "trough_worn_edge",
+        "dark_wet_stone",
+        "still_water",
+        "enamel_bowl",
+        "aged_brass",
+        "aged_pipe"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-merchant-fixtures-models/angle-steel-workshop-shelving.glb",
+      "designFamily": "angle-steel-workshop-shelving",
+      "bytes": 3044308,
+      "sha256": "ddfda977da1242c18919df93a3a4b8ddbe2f068358ae7de04005e788c5f6f2c7",
+      "triangles": 10932,
+      "localModelAABB": [
+        [
+          -0.49900001287460327,
+          0.0,
+          -0.19900000095367432
+        ],
+        [
+          0.49900001287460327,
+          1.8990000486373901,
+          0.19900000095367432
+        ]
+      ],
+      "materials": [
+        "deeper-painted-steel",
+        "green-painted-angle-steel",
+        "galvanized-trim",
+        "kraft-pasteboard",
+        "paper-cream-label",
+        "paper-ink-faded",
+        "dark-pasteboard",
+        "red-tin",
+        "warm-dull-zinc",
+        "ochre-tin",
+        "book-navy-covers",
+        "book-faded-red",
+        "cloth-teal",
+        "amber-jar",
+        "dark-brass"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-merchant-fixtures-models/apothecary-multi-drawer-cabinet.glb",
+      "designFamily": "apothecary-multi-drawer-cabinet",
+      "bytes": 2671200,
+      "sha256": "6e6723dcd44827a35ecc1538ab0c791d902322a2e1e8a35696a6542c934fe525",
+      "triangles": 23052,
+      "localModelAABB": [
+        [
+          -0.4490000009536743,
+          0.0,
+          -0.2240000069141388
+        ],
+        [
+          0.4490000009536743,
+          1.5989999771118164,
+          0.27959999442100525
+        ]
+      ],
+      "materials": [
+        "lacquer-dark-red",
+        "lacquer-old-edge",
+        "lacquer-body-warm",
+        "drawer-cinnabar",
+        "dark-brass",
+        "brass-burnished",
+        "drawer-shadow",
+        "drawer-old-paper",
+        "drawer-amber"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-industrial-engine-row-models/cast-iron-count-house-strongbox.glb",
+      "designFamily": "cast-iron-count-house-strongbox",
+      "bytes": 1124396,
+      "sha256": "aadcdc822ffedefdd396f2e89110826904647778bef40bbfe5ddadefed9d36ac",
+      "triangles": 3984,
+      "localModelAABB": [
+        [
+          -0.5649999976158142,
+          0.0,
+          -0.45500001311302185
+        ],
+        [
+          0.5649999976158142,
+          1.4500000476837158,
+          0.5860000252723694
+        ]
+      ],
+      "materials": [
+        "dark_cast_iron",
+        "cast_green",
+        "oxidized_iron",
+        "steel_dark",
+        "brass_dark",
+        "brass_bright"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-industrial-engine-row-models/horizontal-eight-spoke-wheel-alignment-jig.glb",
+      "designFamily": "horizontal-eight-spoke-wheel-alignment-jig",
+      "bytes": 1891536,
+      "sha256": "05f4f50f40b5a004e9c738ee1773491a66550fb8218f01d757f5922d74de590f",
+      "triangles": 9792,
+      "localModelAABB": [
+        [
+          -1.6770000457763672,
+          0.0,
+          -1.6770000457763672
+        ],
+        [
+          1.6770000457763672,
+          0.8799999952316284,
+          1.6770000457763672
+        ]
+      ],
+      "materials": [
+        "oak_frame",
+        "dark_timber",
+        "worn_pine",
+        "steel_dark",
+        "riveted_red_iron",
+        "dark_cast_iron",
+        "brass_dark",
+        "steel_worn",
+        "brass_bright",
+        "oxidized_iron"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-industrial-engine-row-models/long-sail-pattern-cutting-table.glb",
+      "designFamily": "sail-pattern-cutting-table",
+      "bytes": 2415268,
+      "sha256": "1aebe09b1e4ef600ac84c8c8cd4d1ee86151d123b733b37b724be75b91dc8a18",
+      "triangles": 8692,
+      "localModelAABB": [
+        [
+          -0.7300000190734863,
+          0.0,
+          -3.0
+        ],
+        [
+          0.7300000190734863,
+          0.8709999918937683,
+          3.0
+        ]
+      ],
+      "materials": [
+        "oak_frame",
+        "dark_timber",
+        "steel_dark",
+        "worn_pine",
+        "pale_cutting_board",
+        "oat_canvas",
+        "linen_thread",
+        "paper_pattern",
+        "brass_dark",
+        "red_sail",
+        "khaki_canvas"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-industrial-engine-row-models/recessed-roller-winding-workbench.glb",
+      "designFamily": "recessed-roller-winding-workbench",
+      "bytes": 1777864,
+      "sha256": "c35cf3f9d110c0ab86e9554dd692aff872e853ee868d2d48c21c38c664d9d764",
+      "triangles": 7744,
+      "localModelAABB": [
+        [
+          -2.0899999141693115,
+          0.0,
+          -0.4699999988079071
+        ],
+        [
+          2.0899999141693115,
+          0.8500000238418579,
+          0.4699999988079071
+        ]
+      ],
+      "materials": [
+        "cast_green",
+        "oxidized_iron",
+        "dark_cast_iron",
+        "worn_pine",
+        "oak_frame",
+        "pale_cutting_board",
+        "steel_dark",
+        "steel_worn",
+        "hemp_rope"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-industrial-engine-row-models/short-sail-pattern-cutting-table.glb",
+      "designFamily": "sail-pattern-cutting-table",
+      "bytes": 2022376,
+      "sha256": "3088ffdf8079c6d12273a4b4304f6c45736c55704d387d2a062c4c9f0bf55aee",
+      "triangles": 6136,
+      "localModelAABB": [
+        [
+          -0.7300000190734863,
+          0.0,
+          -1.3250000476837158
+        ],
+        [
+          0.7300000190734863,
+          0.8709999918937683,
+          1.3250000476837158
+        ]
+      ],
+      "materials": [
+        "oak_frame",
+        "dark_timber",
+        "steel_dark",
+        "worn_pine",
+        "pale_cutting_board",
+        "oat_canvas",
+        "linen_thread",
+        "paper_pattern",
+        "brass_dark",
+        "red_sail"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-industrial-engine-row-models/steel-winding-stock-rack.glb",
+      "designFamily": "steel-winding-stock-rack",
+      "bytes": 3483872,
+      "sha256": "e985b6e56d032134814b3a94f8dd6dfed764256d5eda9029c0d94b64f3e64aba",
+      "triangles": 71864,
+      "localModelAABB": [
+        [
+          -1.7100000381469727,
+          0.0,
+          -0.2809999883174896
+        ],
+        [
+          1.7100000381469727,
+          2.380000114440918,
+          0.27399998903274536
+        ]
+      ],
+      "materials": [
+        "cast_green",
+        "steel_dark",
+        "worn_pine",
+        "oxidized_iron",
+        "dark_timber",
+        "hemp_rope",
+        "linen_thread",
+        "number_plate",
+        "steel_worn"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-industrial-engine-row-models/timber-sail-pattern-stock-rack.glb",
+      "designFamily": "timber-sail-pattern-stock-rack",
+      "bytes": 1782784,
+      "sha256": "d1f6442d921d21b7b5966c4f0f484f1e8867667febb40b0672527b2c06acef2b",
+      "triangles": 7048,
+      "localModelAABB": [
+        [
+          -0.6420000195503235,
+          0.0,
+          -0.25999999046325684
+        ],
+        [
+          0.6420000195503235,
+          1.899999976158142,
+          0.25999999046325684
+        ]
+      ],
+      "materials": [
+        "oak_frame",
+        "dark_timber",
+        "worn_pine",
+        "oat_canvas",
+        "linen_thread",
+        "red_sail",
+        "khaki_canvas",
+        "paper_pattern",
+        "brass_dark"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour7-industrial-engine-row-models/wound-hemp-industrial-rope-reel.glb",
+      "designFamily": "wound-hemp-industrial-rope-reel",
+      "bytes": 2377008,
+      "sha256": "c420d4fbb6a84d01e10f4e4fd71bdf725940f9702e6319a27fb03087c57e5536",
+      "triangles": 36930,
+      "localModelAABB": [
+        [
+          -0.7620000243186951,
+          0.019999999552965164,
+          -0.7099999785423279
+        ],
+        [
+          0.7620000243186951,
+          1.440000057220459,
+          0.7099999785423279
+        ]
+      ],
+      "materials": [
+        "worn_pine",
+        "oxidized_iron",
+        "dark_cast_iron",
+        "dark_timber",
+        "steel_dark",
+        "steel_worn",
+        "hemp_rope",
+        "raw_hemp",
+        "tarry_rope"
+      ]
+    }
+  ]
+}

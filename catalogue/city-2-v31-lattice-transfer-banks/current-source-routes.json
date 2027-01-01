@@ -1,0 +1,242 @@
+[
+  {
+    "id": "archive/wide-2000ms",
+    "eye": [
+      -2.85676,
+      256.35975,
+      119.03657
+    ],
+    "target": [
+      17.972792081499566,
+      259.282358813216,
+      97.64526060087695
+    ],
+    "hero": {
+      "x": 0.59213,
+      "y": 255.09753,
+      "z": 114.57376
+    },
+    "fov": 52.0,
+    "trace": {
+      "view": "wide",
+      "elapsed_ms": "2037.13742",
+      "simulation_s": "11.81667",
+      "x": "0.59213",
+      "y": "255.09753",
+      "z": "114.57376",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "2.22481",
+      "yaw": "5.50323",
+      "hands_off": "14.21596",
+      "eye_x": "-2.85676",
+      "eye_y": "256.35975",
+      "eye_z": "119.03657",
+      "qx": "-0.04518",
+      "qy": "0.37608",
+      "qz": "-0.01836",
+      "qw": "-0.9253",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": ""
+    },
+    "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+    "quat": [
+      -0.045180122474442,
+      0.37608101948180944,
+      -0.018360049770490376,
+      -0.9253025083134393
+    ],
+    "up": [
+      -0.06795997325179098,
+      0.9952433302112391,
+      0.06980082883217359
+    ]
+  },
+  {
+    "id": "archive/wide-4000ms",
+    "eye": [
+      7.29333,
+      262.50717,
+      114.73529
+    ],
+    "target": [
+      -5.540940756897808,
+      269.2507799959303,
+      88.47114679369255
+    ],
+    "hero": {
+      "x": 4.39693,
+      "y": 261.9218,
+      "z": 110.2431
+    },
+    "fov": 52.0,
+    "trace": {
+      "view": "wide",
+      "elapsed_ms": "3993.49383",
+      "simulation_s": "13.78333",
+      "x": "4.39693",
+      "y": "261.9218",
+      "z": "110.2431",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "3.38109",
+      "yaw": "6.7305",
+      "hands_off": "16.18256",
+      "eye_x": "7.29333",
+      "eye_y": "262.50717",
+      "eye_z": "114.73529",
+      "qx": "-0.11021",
+      "qy": "-0.22387",
+      "qz": "0.02549",
+      "qw": "-0.96803",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": ""
+    },
+    "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+    "quat": [
+      -0.11021022912730455,
+      -0.22387046542718148,
+      0.025490052993875262,
+      -0.9680320125406461
+    ],
+    "up": [
+      0.09869600517798954,
+      0.9744079251881529,
+      0.20196111975433595
+    ]
+  },
+  {
+    "id": "harbour/wide-6000ms",
+    "eye": [
+      5.72952,
+      264.76604,
+      108.59476
+    ],
+    "target": [
+      -23.236309228698264,
+      257.91468955522845,
+      104.84779667260824
+    ],
+    "hero": {
+      "x": -0.10735,
+      "y": 261.66345,
+      "z": 108.45469
+    },
+    "fov": 52.0,
+    "trace": {
+      "view": "wide",
+      "elapsed_ms": "5978.854",
+      "simulation_s": "15.83333",
+      "x": "-0.10735",
+      "y": "261.66345",
+      "z": "108.45469",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "4.46969",
+      "yaw": "7.72328",
+      "hands_off": "17.9826",
+      "eye_x": "5.72952",
+      "eye_y": "264.76604",
+      "eye_z": "108.59476",
+      "qx": "0.08634",
+      "qy": "-0.65582",
+      "qz": "-0.07589",
+      "qw": "-0.74612",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": ""
+    },
+    "quat": [
+      0.08633961948055056,
+      -0.6558171096564127,
+      -0.07588966553600861,
+      -0.7461167116843687
+    ],
+    "up": [
+      -0.22649109479424495,
+      0.973572457545573,
+      -0.029299383740581997
+    ],
+    "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+  },
+  {
+    "id": "harbour/dive-4500ms",
+    "eye": [
+      4.84413,
+      244.006,
+      118.14002
+    ],
+    "target": [
+      -3.1908436892077,
+      244.2385001729937,
+      89.2369900293672
+    ],
+    "hero": {
+      "x": 2.7285,
+      "y": 242.35432,
+      "z": 112.65702
+    },
+    "fov": 52.00192,
+    "trace": {
+      "view": "dive",
+      "elapsed_ms": "4511.56067",
+      "simulation_s": "14.35",
+      "x": "2.7285",
+      "y": "242.35432",
+      "z": "112.65702",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "3.34889",
+      "yaw": "6.55406",
+      "hands_off": "17.4161",
+      "eye_x": "4.84413",
+      "eye_y": "244.006",
+      "eye_z": "118.14002",
+      "qx": "-0.00384",
+      "qy": "-0.13516",
+      "qz": "0.00052",
+      "qw": "-0.99082",
+      "fov": "52.00192",
+      "hp": "100",
+      "pitch": "0.05698",
+      "vy": "-1.36293",
+      "opened": "1",
+      "spray_quads": "8",
+      "scarf_dx": "0.17821",
+      "scarf_dy": "0.89949",
+      "scarf_dz": "-0.0955"
+    },
+    "quat": [
+      -0.003839985573201302,
+      -0.13515949220674167,
+      0.0005199980463710096,
+      -0.990816277510238
+    ],
+    "up": [
+      0.0020684660575460436,
+      0.9999699682256588,
+      0.007468875078872657
+    ],
+    "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+  }
+]

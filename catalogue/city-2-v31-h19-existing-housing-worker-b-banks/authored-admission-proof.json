@@ -1,0 +1,1179 @@
+{
+  "source": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "all33HaveClearCurrentAuthoredAdmissionWithPriorWallObservation": true,
+  "heldWithoutAuthoredGate": [],
+  "owners": [
+    {
+      "piece": "8562",
+      "group": "1066",
+      "exactNativeMeshHash": "002ed75ee71c0e3725d92254a37bee8ef018ba5a801febe9b0aca39a595694f7",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/masks",
+          "priorAuthoredWallSamples": 275,
+          "currentActualSourceGate": {
+            "lens": "golden/masks",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 40,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mask-yard",
+          "priorAuthoredWallSamples": 230,
+          "currentActualSourceGate": {
+            "lens": "zone/mask-yard",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "3412",
+      "group": "476",
+      "exactNativeMeshHash": "089c01c520891d89459c33b4b5466b695d6ec10f752fd551f85c19a46b15097b",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/square-from-above",
+          "priorAuthoredWallSamples": 420,
+          "currentActualSourceGate": {
+            "lens": "golden/square-from-above",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "8522",
+      "group": "1061",
+      "exactNativeMeshHash": "72f6757100752aaddb83a88b2ad181c4a217621cb137dff7b310564cc5595158",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/masks",
+          "priorAuthoredWallSamples": 271,
+          "currentActualSourceGate": {
+            "lens": "golden/masks",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 39,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mask-yard",
+          "priorAuthoredWallSamples": 251,
+          "currentActualSourceGate": {
+            "lens": "zone/mask-yard",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "8978",
+      "group": "1118",
+      "exactNativeMeshHash": "576bbeb39a73bb683ce0ec369b9cff9a59e4957fcfafd6016650de9ef0ed7f77",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/masks",
+          "priorAuthoredWallSamples": 222,
+          "currentActualSourceGate": {
+            "lens": "golden/masks",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 48,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mask-yard",
+          "priorAuthoredWallSamples": 237,
+          "currentActualSourceGate": {
+            "lens": "zone/mask-yard",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "24787",
+      "group": "3030",
+      "exactNativeMeshHash": "60485a0462c6fa96562cfe6ee15b1ff0606c25f156087b8ff961b8a98cc2fc89",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/from-the-temple",
+          "priorAuthoredWallSamples": 88,
+          "currentActualSourceGate": {
+            "lens": "golden/from-the-temple",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 89,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/train-bridge",
+          "priorAuthoredWallSamples": 55,
+          "currentActualSourceGate": {
+            "lens": "golden/train-bridge",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "20674",
+      "group": "2544",
+      "exactNativeMeshHash": "34f310994cab5d47a09742982a242b4c3088aa6664674bb304eecdc93bd34994",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/from-the-temple",
+          "priorAuthoredWallSamples": 85,
+          "currentActualSourceGate": {
+            "lens": "golden/from-the-temple",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 117,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/train-bridge",
+          "priorAuthoredWallSamples": 4,
+          "currentActualSourceGate": {
+            "lens": "golden/train-bridge",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "12018",
+      "group": "1407",
+      "exactNativeMeshHash": "16242252dd98f56fa3087858834e5b3bcfaf481708f334d39ec714efbb7a6ad7",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/square-from-above",
+          "priorAuthoredWallSamples": 436,
+          "currentActualSourceGate": {
+            "lens": "golden/square-from-above",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "12034",
+      "group": "1409",
+      "exactNativeMeshHash": "4bbdead757743c57a3803b330e4812c39a8b76d8c14bf9832bb19efc83f2c32c",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/square-from-above",
+          "priorAuthoredWallSamples": 368,
+          "currentActualSourceGate": {
+            "lens": "golden/square-from-above",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "5320",
+      "group": "863",
+      "exactNativeMeshHash": "f1f326124dc57563e19f3322c92861cd4b90e4a59bdb0cdd183488cea5207299",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/train-bridge",
+          "priorAuthoredWallSamples": 168,
+          "currentActualSourceGate": {
+            "lens": "golden/train-bridge",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "5336",
+      "group": "865",
+      "exactNativeMeshHash": "75ca769a192e77a2eb20a23ea83ad77568d20c5e229b3e5843b04732e352dc1e",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 881,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "3416",
+      "group": "480",
+      "exactNativeMeshHash": "6318325b261209162478273a8cbdcb8abcde99d9460b6bdb135fda619e0f08eb",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/square-from-above",
+          "priorAuthoredWallSamples": 833,
+          "currentActualSourceGate": {
+            "lens": "golden/square-from-above",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 83,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "3417",
+      "group": "481",
+      "exactNativeMeshHash": "682c520997b9f2d80b3b6747260128e2041551ccbbf1bede09fe07b748a80a9f",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/masks",
+          "priorAuthoredWallSamples": 266,
+          "currentActualSourceGate": {
+            "lens": "golden/masks",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 220,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mask-yard",
+          "priorAuthoredWallSamples": 283,
+          "currentActualSourceGate": {
+            "lens": "zone/mask-yard",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "3428",
+      "group": "492",
+      "exactNativeMeshHash": "3241d0507777ccd895a9cf028aa6bd00577b3cbb86c2716b5c725dcf24d67e8c",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/square-from-above",
+          "priorAuthoredWallSamples": 526,
+          "currentActualSourceGate": {
+            "lens": "golden/square-from-above",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 78,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "3432",
+      "group": "496",
+      "exactNativeMeshHash": "82d8571e4befab63b6d9bff2eed9f76a86d2eaa951dac372dac49fe07ec4a6a6",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/square-from-above",
+          "priorAuthoredWallSamples": 664,
+          "currentActualSourceGate": {
+            "lens": "golden/square-from-above",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 29,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "3436",
+      "group": "500",
+      "exactNativeMeshHash": "970b65a63b15a318dec2d3494f90bd3e57b6ae69d241e62fdaaa58d3018d76e6",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/square-from-above",
+          "priorAuthoredWallSamples": 399,
+          "currentActualSourceGate": {
+            "lens": "golden/square-from-above",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 239,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "3437",
+      "group": "501",
+      "exactNativeMeshHash": "408ba88952c0cc02e28800f39581f563b866de5e9ea0d198a7819ea069ac01b9",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/masks",
+          "priorAuthoredWallSamples": 129,
+          "currentActualSourceGate": {
+            "lens": "golden/masks",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 366,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "20654",
+      "group": "2537",
+      "exactNativeMeshHash": "3eea1f086a48caea10c06cb0a7b290e4156c9784a38f259fe3d3f4131b8bcf36",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/carp-on-cables",
+          "priorAuthoredWallSamples": 593,
+          "currentActualSourceGate": {
+            "lens": "golden/carp-on-cables",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/train-bridge",
+          "priorAuthoredWallSamples": 16,
+          "currentActualSourceGate": {
+            "lens": "golden/train-bridge",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "20063",
+      "group": "2331",
+      "exactNativeMeshHash": "35697ad1a863ec89b6b3a903a81620b0aa4a7822493976fc9fea44a89cb907c8",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 84,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/still-pool",
+          "priorAuthoredWallSamples": 147,
+          "currentActualSourceGate": {
+            "lens": "zone/still-pool",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "20271",
+      "group": "2359",
+      "exactNativeMeshHash": "6ce00dc348127a8a129fe15512271ee6e2490c8371efb3c77ade37fa22cccff3",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 80,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/still-pool",
+          "priorAuthoredWallSamples": 159,
+          "currentActualSourceGate": {
+            "lens": "zone/still-pool",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25257",
+      "group": "3149",
+      "exactNativeMeshHash": "a6488c17b5574c5d5e2f0b20247710791d3dbc744ec484adbff411af7e6a206f",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 11,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 43,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 12,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25264",
+      "group": "3150",
+      "exactNativeMeshHash": "72bdf71565bbface109d1f9fcb229c87f7bad9079c3129e72028169d0915fab8",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 10,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 34,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 14,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25271",
+      "group": "3151",
+      "exactNativeMeshHash": "8e6b35034ef2e0689c6b854b60750b10a3e819b37d068e0985f69da26d6d4586",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 7,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 41,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 12,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 23,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25278",
+      "group": "3152",
+      "exactNativeMeshHash": "9d2d808724d152d1617038e6581b61eec54159334055e27be5f29851640f6ccb",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 9,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 38,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 12,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 29,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25285",
+      "group": "3153",
+      "exactNativeMeshHash": "e0759e18e6366183e84ecbc7198579dd0b9c548725124cc2d2a2b58a886f308e",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 5,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 39,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 21,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 40,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25292",
+      "group": "3154",
+      "exactNativeMeshHash": "2d445228abcae4a35a05f5939ea0ef33cc4dff782516e165ee4d144212dc8fb3",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 10,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 36,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 21,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 24,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25299",
+      "group": "3155",
+      "exactNativeMeshHash": "772dea8d5df13e7d85a0d41596e2a3669c9dfea46e49a1dbbcefef596b3a2170",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/masks",
+          "priorAuthoredWallSamples": 20,
+          "currentActualSourceGate": {
+            "lens": "golden/masks",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 3,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 74,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 35,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 77,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25306",
+      "group": "3156",
+      "exactNativeMeshHash": "f107c355ebf42ecffc961af3bc54b6a7ffecbe6e3227b330321764ab6ca6d8e2",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 29,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 66,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 35,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 52,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25596",
+      "group": "3200",
+      "exactNativeMeshHash": "9be2a2ccb5fdff0dcf983f06a956f736c253d1955d3ace1b4aceb5675bd329f6",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 57,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 58,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 25,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 43,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25604",
+      "group": "3202",
+      "exactNativeMeshHash": "1377202809ed83d28df5a9ba3c89d2dc30e419f570561444c643924fd52be1bb",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 22,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 44,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 25,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 36,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25611",
+      "group": "3203",
+      "exactNativeMeshHash": "72fbcf9c56f6bc93a878c59c99720ab08b94c8aa6e411d3dca4f2fb60fba7cfc",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 26,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 53,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 30,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 37,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25618",
+      "group": "3204",
+      "exactNativeMeshHash": "a061da43132de374d8db04a2d372654462df2b2af4628968a78a34355db12663",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 29,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 51,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 25,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 36,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25625",
+      "group": "3205",
+      "exactNativeMeshHash": "bf2c0b76208d8d9ea502c82c515608c7b94c5bd3340d9d777a492d138948866e",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 28,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 57,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 30,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 35,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    },
+    {
+      "piece": "25632",
+      "group": "3206",
+      "exactNativeMeshHash": "300546c2fb6148d315b63ed22bb5820dcabc5c29c1592451d57dabfc65b3d572",
+      "eligibleAuthoredWallObservationGates": [
+        {
+          "lens": "golden/own-window",
+          "priorAuthoredWallSamples": 38,
+          "currentActualSourceGate": {
+            "lens": "golden/own-window",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/tea-hill",
+          "priorAuthoredWallSamples": 49,
+          "currentActualSourceGate": {
+            "lens": "golden/tea-hill",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "golden/whole-city",
+          "priorAuthoredWallSamples": 30,
+          "currentActualSourceGate": {
+            "lens": "golden/whole-city",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "priorAuthoredWallSamples": 42,
+          "currentActualSourceGate": {
+            "lens": "zone/mill-roofs",
+            "near": false,
+            "possibleCover": [],
+            "skyline": false
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Current native source admission with prior source-rank nonzero authored wall observations. Screen rerender selected six current exact authored poses independently."
+}

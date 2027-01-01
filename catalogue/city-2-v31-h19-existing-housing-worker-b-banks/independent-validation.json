@@ -1,0 +1,198 @@
+{
+  "exactProtectedTexels": 407842,
+  "sourceFaces": 132,
+  "sourceCornerByteComparisons": 1056,
+  "verifiedCandidateTriangles": 5744,
+  "candidateRecessPockets": 166,
+  "nativeFractionalCoordCount": 2736,
+  "independentPocketRectangleChecks": 6156,
+  "inwardTriangles": 4484,
+  "retainedGeometryFaces": 64,
+  "retainedGeometryPockets": 166,
+  "retainedGeometryAddedTriangles": 5480,
+  "screenHeldFaces": 13,
+  "models": {
+    "08-compact-deep-phase66-spandrel": {
+      "hash": "43cfafd36be01323e5b59c4f29dd1bd750e19c15ff76cd24a68e7e442aa7ab98",
+      "triangles": 130,
+      "vertices": 390,
+      "texture": [
+        36,
+        75
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 24,
+      "screenHeld": false
+    },
+    "04-radio-lane-low-plinth-break": {
+      "hash": "07c69a6b3dca0455fd294bf698f96b0565e4386008c5cc7919ae300a7be16ae0",
+      "triangles": 258,
+      "vertices": 774,
+      "texture": [
+        79,
+        84
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 4,
+      "screenHeld": false
+    },
+    "07-compact-phase68-sill-water-table": {
+      "hash": "1011acdd108cec4a6796de2626a33b9c2ba924603aec4070b17d6a85f197cdb6",
+      "triangles": 42,
+      "vertices": 126,
+      "texture": [
+        29,
+        75
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 8,
+      "screenHeld": false
+    },
+    "05-compact-deep-phase74-eave-drainage": {
+      "hash": "ec93b06fa40dbfcaf2e8407a8ab504bc9a5f21f4bb7a8baf7a7bea5e97d01369",
+      "triangles": 130,
+      "vertices": 390,
+      "texture": [
+        36,
+        75
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 36,
+      "screenHeld": false
+    },
+    "14-west-market-narrow-wing-plinth": {
+      "hash": "187ebf969b7e0f8d6b9ee6556104ac351392d488651da9e26106b5ad52b8ca7a",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        36,
+        51
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 124,
+      "screenHeld": false
+    },
+    "09-compact-shallow-phase66-rebate": {
+      "hash": "f60f340ee5b14471c0aaf3a8f5128f9d40f6c779bd6c66cda95e38330e12134f",
+      "triangles": 34,
+      "vertices": 102,
+      "texture": [
+        31,
+        75
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 31,
+      "screenHeld": false
+    },
+    "06-compact-shallow-phase74-apron": {
+      "hash": "2a0ae7e5772e6e447efb31013d0e1c1ee13e3dc0c1973a5359a8cdd7a6d83673",
+      "triangles": 34,
+      "vertices": 102,
+      "texture": [
+        31,
+        75
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 35,
+      "screenHeld": false
+    },
+    "01-radio-lane-mid-rise-drainage-ribs": {
+      "hash": "163039833583337adc7fb58806f7f8d2ea712b0727ff81588111549c4bf7aa07",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        79,
+        110
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 45,
+      "screenHeld": false
+    },
+    "03-radio-lane-five-floor-cassettes": {
+      "hash": "5df1044763850e34f318e3cd28739724ab1932f21f124941e61af2d91ec74fb4",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        79,
+        136
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 56,
+      "screenHeld": false
+    },
+    "02-radio-lane-tall-bearing-gallery": {
+      "hash": "c4c048fbd9b5ae64f8d825914b8914ce883e4e094b8dacd3f4d3e3425efb891d",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        80,
+        162
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 54,
+      "screenHeld": false
+    },
+    "16-gold-street-compact-corner-bay": {
+      "hash": "92eb9ddabf7dd026c44a65a7b5a112040b49f1d3743fe3a1de58bfb64af7a975",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        52,
+        58
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 66,
+      "screenHeld": false
+    },
+    "18-wheel-makers-short-workshop-reveal": {
+      "hash": "c1352110efae6395d798ecb645636d7cceffe8fa858de833938e36737e20a1ea",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        35,
+        50
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 68,
+      "screenHeld": false
+    },
+    "10-west-market-single-floor-deep-sill": {
+      "hash": "c54277b6f92eef2d373ad3319abb87875df000be4508ae5fa64cb2c1d3f0ff82",
+      "triangles": 34,
+      "vertices": 102,
+      "texture": [
+        47,
+        27
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 92,
+      "screenHeld": false
+    },
+    "11-west-market-single-floor-shallow-weathercap": {
+      "hash": "5dfb52963e76e2da910ab8312fa56c068acd253dc077f44cf6355e82959eba3d",
+      "triangles": 50,
+      "vertices": 150,
+      "texture": [
+        36,
+        27
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 81,
+      "screenHeld": false
+    },
+    "13-west-market-two-floor-shallow-fascia": {
+      "hash": "6c4336d65e149e599103aa28fa33bfe084fc749089911e060f9db017aa0eb42c",
+      "triangles": 130,
+      "vertices": 390,
+      "texture": [
+        69,
+        51
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 106,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 33,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

@@ -1,0 +1,42 @@
+{
+  "pin": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "scope": "independent exact full-native desktop/phone/source cell local positions, normals and paint; same native current source signatures and all fragments",
+  "rows": [
+    {
+      "piece": "708",
+      "cell": "2,4,1",
+      "row": 235567,
+      "nativeMeshSHA256": "a1ac344498273d59e5a105e108a681046b179727d5f36176ced5c28696232f7a",
+      "tier": "full",
+      "actualNativeLocalCornerCount": 24,
+      "xyzBytesExact": true,
+      "normalBytesExact": true,
+      "paintBytesExact": true
+    },
+    {
+      "piece": "708",
+      "cell": "2,4,1",
+      "row": 235567,
+      "nativeMeshSHA256": "a1ac344498273d59e5a105e108a681046b179727d5f36176ced5c28696232f7a",
+      "tier": "desktop",
+      "actualNativeLocalCornerCount": 24,
+      "xyzBytesExact": true,
+      "normalBytesExact": true,
+      "paintBytesExact": true
+    },
+    {
+      "piece": "708",
+      "cell": "2,4,1",
+      "row": 235567,
+      "nativeMeshSHA256": "a1ac344498273d59e5a105e108a681046b179727d5f36176ced5c28696232f7a",
+      "tier": "phone",
+      "actualNativeLocalCornerCount": 24,
+      "xyzBytesExact": true,
+      "normalBytesExact": true,
+      "paintBytesExact": true
+    }
+  ],
+  "wholeStableOwners": 1,
+  "nativeRows": 1,
+  "tests": 3
+}

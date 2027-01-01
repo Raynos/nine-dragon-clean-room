@@ -1,0 +1,347 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "H22FrozenCPUManifestSHA256": "9e5712b8bd9ae730d3806f4a27edcc15b6505d735ff02c66ac0957debf61541d",
+  "H22FrozenGPUManifestSHA256": "cb729d162fcc6ec9e9949cb134c5dee77df4bb7c12d091477d849e549e612d07",
+  "H22EffectivePriorPlacementSHA256": "bff9fa27bd78c8c3211e1a3da05b82ad6f645a33f19503a6a82dc0952de09e2c",
+  "H22PriorRuntimeFullFaceHolds": [
+    {
+      "piece": "11690",
+      "cell": "3,3,7",
+      "face": 1,
+      "priorPhysicalPockets": 2,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    },
+    {
+      "piece": "19457",
+      "cell": "6,1,7",
+      "face": 4,
+      "priorPhysicalPockets": 6,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    },
+    {
+      "piece": "10103",
+      "cell": "0,3,5",
+      "face": 0,
+      "priorPhysicalPockets": 2,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    },
+    {
+      "piece": "10103",
+      "cell": "0,3,5",
+      "face": 5,
+      "priorPhysicalPockets": 3,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    }
+  ],
+  "H23AdditionalRuntimeFullFaceHolds": [
+    {
+      "piece": "27672",
+      "cell": "7,5,6",
+      "face": 5,
+      "group": "3763",
+      "nativeNth": 273613,
+      "nativeMeshSHA256": "445ac85c0bdfdc1c4d39caef77481743e89e4b50bdb970ea08b19e8fa4058888",
+      "pocketsHeld": 4,
+      "actualMismatchPixel": [
+        279,
+        512
+      ],
+      "actualPeakChannelDelta": 8,
+      "guardKinds": [
+        "actual-fixture-cage",
+        "actual-hole-window",
+        "nominal-aperture-bounce"
+      ],
+      "allOffsetSamplesSameExactSelectedOwnerFace": true,
+      "allOffsetSamplesGuarded": true,
+      "maxCpuWorldPositionDeltaM": 0.0,
+      "centreStoreyBoundaryDistanceM": 1.221588134765625,
+      "hypotheticalOffsetsCrossStoreyBoundary": false,
+      "verticalPhaseSamples": [
+        {
+          "offset": [
+            0,
+            0
+          ],
+          "stockVerticalPhase": 106.40719604492188,
+          "candidateVerticalPhase": 106.40719604492188,
+          "stockStorey": 106,
+          "candidateStorey": 106
+        },
+        {
+          "offset": [
+            -0.125,
+            -0.375
+          ],
+          "stockVerticalPhase": 106.41750081380208,
+          "candidateVerticalPhase": 106.41750081380208,
+          "stockStorey": 106,
+          "candidateStorey": 106
+        },
+        {
+          "offset": [
+            0.375,
+            -0.125
+          ],
+          "stockVerticalPhase": 106.41002400716145,
+          "candidateVerticalPhase": 106.41002400716145,
+          "stockStorey": 106,
+          "candidateStorey": 106
+        },
+        {
+          "offset": [
+            -0.375,
+            0.125
+          ],
+          "stockVerticalPhase": 106.40436808268228,
+          "candidateVerticalPhase": 106.40436808268228,
+          "stockStorey": 106,
+          "candidateStorey": 106
+        },
+        {
+          "offset": [
+            0.125,
+            0.375
+          ],
+          "stockVerticalPhase": 106.39688110351562,
+          "candidateVerticalPhase": 106.39688110351562,
+          "stockStorey": 106,
+          "candidateStorey": 106
+        }
+      ]
+    },
+    {
+      "piece": "27781",
+      "cell": "7,5,5",
+      "face": 5,
+      "group": "3782",
+      "nativeNth": 273722,
+      "nativeMeshSHA256": "d6456dc77edbbbcb36234b2659e2e06e6b70121426e0c8673d9ce6b3a30dcf9d",
+      "pocketsHeld": 1,
+      "actualMismatchPixel": [
+        224,
+        324
+      ],
+      "actualPeakChannelDelta": 11,
+      "guardKinds": [
+        "actual-bay-door"
+      ],
+      "allOffsetSamplesSameExactSelectedOwnerFace": true,
+      "allOffsetSamplesGuarded": true,
+      "maxCpuWorldPositionDeltaM": 1.7059844799040144e-05,
+      "centreStoreyBoundaryDistanceM": 0.0007019042968607891,
+      "hypotheticalOffsetsCrossStoreyBoundary": true,
+      "verticalPhaseSamples": [
+        {
+          "offset": [
+            0,
+            0
+          ],
+          "stockVerticalPhase": 107.99976603190105,
+          "candidateVerticalPhase": 107.99976603190105,
+          "stockStorey": 107,
+          "candidateStorey": 107
+        },
+        {
+          "offset": [
+            -0.125,
+            -0.375
+          ],
+          "stockVerticalPhase": 108.00962320963542,
+          "candidateVerticalPhase": 108.00962320963542,
+          "stockStorey": 108,
+          "candidateStorey": 108
+        },
+        {
+          "offset": [
+            0.375,
+            -0.125
+          ],
+          "stockVerticalPhase": 108.00254313151042,
+          "candidateVerticalPhase": 108.00254313151042,
+          "stockStorey": 108,
+          "candidateStorey": 108
+        },
+        {
+          "offset": [
+            -0.375,
+            0.125
+          ],
+          "stockVerticalPhase": 107.99698893229167,
+          "candidateVerticalPhase": 107.99698893229167,
+          "stockStorey": 107,
+          "candidateStorey": 107
+        },
+        {
+          "offset": [
+            0.125,
+            0.375
+          ],
+          "stockVerticalPhase": 107.98989868164062,
+          "candidateVerticalPhase": 107.98989868164062,
+          "stockStorey": 107,
+          "candidateStorey": 107
+        }
+      ]
+    },
+    {
+      "piece": "27788",
+      "cell": "7,5,5",
+      "face": 5,
+      "group": "3783",
+      "nativeNth": 273729,
+      "nativeMeshSHA256": "49544f8d0c623bad80e84d17e3aa85a91e9a5b5f442307b0325fda69cdc5adbd",
+      "pocketsHeld": 1,
+      "actualMismatchPixel": [
+        226,
+        276
+      ],
+      "actualPeakChannelDelta": 12,
+      "guardKinds": [
+        "actual-bay-window",
+        "actual-fixture-board"
+      ],
+      "allOffsetSamplesSameExactSelectedOwnerFace": true,
+      "allOffsetSamplesGuarded": true,
+      "maxCpuWorldPositionDeltaM": 1.7059844799040144e-05,
+      "centreStoreyBoundaryDistanceM": 0.0004882812500142109,
+      "hypotheticalOffsetsCrossStoreyBoundary": true,
+      "verticalPhaseSamples": [
+        {
+          "offset": [
+            0,
+            0
+          ],
+          "stockVerticalPhase": 108.00016276041667,
+          "candidateVerticalPhase": 108.00016276041667,
+          "stockStorey": 108,
+          "candidateStorey": 108
+        },
+        {
+          "offset": [
+            -0.125,
+            -0.375
+          ],
+          "stockVerticalPhase": 108.00992838541667,
+          "candidateVerticalPhase": 108.00992838541667,
+          "stockStorey": 108,
+          "candidateStorey": 108
+        },
+        {
+          "offset": [
+            0.375,
+            -0.125
+          ],
+          "stockVerticalPhase": 108.0028788248698,
+          "candidateVerticalPhase": 108.0028788248698,
+          "stockStorey": 108,
+          "candidateStorey": 108
+        },
+        {
+          "offset": [
+            -0.375,
+            0.125
+          ],
+          "stockVerticalPhase": 107.99744669596355,
+          "candidateVerticalPhase": 107.99744669596355,
+          "stockStorey": 107,
+          "candidateStorey": 107
+        },
+        {
+          "offset": [
+            0.125,
+            0.375
+          ],
+          "stockVerticalPhase": 107.99039713541667,
+          "candidateVerticalPhase": 107.99039713541667,
+          "stockStorey": 107,
+          "candidateStorey": 107
+        }
+      ]
+    },
+    {
+      "piece": "27869",
+      "cell": "7,5,5",
+      "face": 5,
+      "group": "3798",
+      "nativeNth": 273810,
+      "nativeMeshSHA256": "e8b76f5d0d8abef174e0045ea5adcc84250b06b2c622d1e98a7aefa7068aca2b",
+      "pocketsHeld": 2,
+      "actualMismatchPixel": [
+        234,
+        105
+      ],
+      "actualPeakChannelDelta": 51,
+      "guardKinds": [
+        "actual-bay-balcony",
+        "actual-bay-window",
+        "actual-fixture-board",
+        "actual-hole-balcony",
+        "nominal-aperture-bounce",
+        "nominal-balcony"
+      ],
+      "allOffsetSamplesSameExactSelectedOwnerFace": true,
+      "allOffsetSamplesGuarded": true,
+      "maxCpuWorldPositionDeltaM": 1.52587890625e-05,
+      "centreStoreyBoundaryDistanceM": 0.000274658203125,
+      "hypotheticalOffsetsCrossStoreyBoundary": true,
+      "verticalPhaseSamples": [
+        {
+          "offset": [
+            0,
+            0
+          ],
+          "stockVerticalPhase": 107.99990844726562,
+          "candidateVerticalPhase": 107.99990844726562,
+          "stockStorey": 107,
+          "candidateStorey": 107
+        },
+        {
+          "offset": [
+            -0.125,
+            -0.375
+          ],
+          "stockVerticalPhase": 108.00929768880208,
+          "candidateVerticalPhase": 108.00929768880208,
+          "stockStorey": 108,
+          "candidateStorey": 108
+        },
+        {
+          "offset": [
+            0.375,
+            -0.125
+          ],
+          "stockVerticalPhase": 108.00238037109375,
+          "candidateVerticalPhase": 108.00238037109375,
+          "stockStorey": 108,
+          "candidateStorey": 108
+        },
+        {
+          "offset": [
+            -0.375,
+            0.125
+          ],
+          "stockVerticalPhase": 107.99742635091145,
+          "candidateVerticalPhase": 107.99742635091145,
+          "stockStorey": 107,
+          "candidateStorey": 107
+        },
+        {
+          "offset": [
+            0.125,
+            0.375
+          ],
+          "stockVerticalPhase": 107.99050903320312,
+          "candidateVerticalPhase": 107.99050903320312,
+          "stockStorey": 107,
+          "candidateStorey": 107
+        }
+      ]
+    }
+  ],
+  "H23AdditionalPhysicalPocketsHeld": 8,
+  "H23TotalH22AndH23RuntimeFacesHeld": 8,
+  "H23TotalH22AndH23RuntimePocketsHeld": 21,
+  "effectiveRuntimeOnlyPlacementsSHA256": "e7016e352825a514c6b4b58bbb1fee7b0cdbef558520f6ba3d83bb8b0d0c0f56",
+  "scope": "Exact four H23 full-face fallback matched to immutable actual H22 protected color failures. No frozen H22 files modified."
+}

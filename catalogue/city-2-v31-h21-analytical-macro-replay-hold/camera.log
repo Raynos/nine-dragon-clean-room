@@ -1,0 +1,10 @@
+golden/whole-city true {
+  id: 'golden/whole-city',
+  kind: 'authored fixed current source lens; diagnostic hero fallback eye-3m matches native rank admission',
+  hero: { x: 520, y: 327, z: 560 },
+  eyes: [ 520, 330, 560 ],
+  target: [ 0, 235, 0 ],
+  fov: 46
+}
+(node:6) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

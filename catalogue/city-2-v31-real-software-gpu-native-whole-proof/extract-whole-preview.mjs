@@ -1,0 +1,30 @@
+import {cells,city,mod,nativeInfo,currentHashes,showsFar} from './native.mjs';
+import {FarArtPilot} from './v31-far-art-pilot.ts';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {gunzipSync,gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {join} from 'node:path';
+const [dataPath,out]=process.argv.slice(4),data=JSON.parse(gunzipSync(readFileSync(dataPath))),pilot=new FarArtPilot(cells,data);
+assert.equal(pilot.accepted,3);assert.equal(pilot.held.length,2);
+const {inOrder}=await mod('src/draw/whole.ts'),{toGeometry}=await mod('src/page/draw.ts');
+const ids=inOrder(['3,3,1','4,3,1','2,3,1','3,4,1']);const absent=b=>!showsFar(b);
+const b64=x=>Buffer.from(x.buffer,x.byteOffset,x.byteLength).toString('base64'),encode=m=>({pos:b64(m.pos),nrm:b64(m.nrm),paint:m.paint?b64(m.paint):null,idx:b64(m.idx),at:m.at});
+const hash=m=>createHash('sha256').update(Buffer.concat([Buffer.from(m.pos.buffer),Buffer.from(m.nrm.buffer),Buffer.from(m.paint?.buffer??new Uint8Array()),Buffer.from(m.idx.buffer)])).digest('hex');
+const rows=[];
+for(const id of ids){
+ assert(cells.has(id));const stock=cells.make(id,absent).mesh,candidate=pilot.make(id,absent),stockRoom=cells.most(id,absent),capacity=pilot.most(id,absent);
+ assert(stock.idx.length);const a=toGeometry(stock),b=toGeometry(candidate);assert.equal(a.attributes.position.count,stock.pos.length/3);assert.equal(b.attributes.position.count,candidate.pos.length/3);
+ assert(stockRoom.vertices>=a.attributes.position.count&&stockRoom.indices>=a.index.count);
+ assert(capacity.vertices>=b.attributes.position.count&&capacity.indices>=b.index.count);
+ assert(capacity.vertices>=stockRoom.vertices&&capacity.indices>=stockRoom.indices);
+ const stockHash=hash(stock),candidateHash=hash(candidate);
+ rows.push({id,stock:encode(stock),candidate:encode(candidate),stockHash,candidateHash,changed:stockHash!==candidateHash,stockTriangles:stock.idx.length/3,candidateTriangles:candidate.idx.length/3,stockRoom,capacity});
+ a.dispose();b.dispose();
+}
+assert.equal(rows.filter(r=>r.changed).length,2);
+const camera={eye:[3.5083,258.98181,118.24858],target:[-53.49,204.358,-162.256],fov:18,scope:'Same archived harbour eye reaimed at existing bridge, exact current four source FAR cells only'};
+const field={nativeInfo,sourceHashes:currentHashes(),camera,palette:city.palette,rows,accepted:pilot.accepted,held:pilot.held};
+const content=JSON.stringify(field);writeFileSync(join(out,'whole-preview-data.json.gz'),gzipSync(content,{level:9}));
+const receipt={nativeInfo,sourceHashes:currentHashes(),camera,accepted:pilot.accepted,held:pilot.held,rows:rows.map(({stock,candidate,...r})=>r),dataSHA256:createHash('sha256').update(content).digest('hex'),scope:'Current pinned exact FarArtPilot.most capacity and cell-local stock/candidate geometry from Cells.make, real renderer-adapter admitted 3 owners over 2 cells. Single source four-cell subset; no district dressing/gameplay.'};
+writeFileSync(join(out,'whole-preview-data-receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(receipt.rows);

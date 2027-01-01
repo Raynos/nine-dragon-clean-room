@@ -1,0 +1,656 @@
+[
+  {
+    "camera": "zone/hanging-village",
+    "rays": 1440,
+    "knownTerrain": 160,
+    "misses": 331,
+    "topGroups": [
+      {
+        "group": "ownerless",
+        "allHits": 416,
+        "near": 415,
+        "far": 1,
+        "possibleActiveDistrictCover": 313
+      },
+      {
+        "group": "2864",
+        "allHits": 97,
+        "near": 97,
+        "far": 0,
+        "possibleActiveDistrictCover": 97
+      },
+      {
+        "group": "2700",
+        "allHits": 93,
+        "near": 0,
+        "far": 93,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2362",
+        "allHits": 77,
+        "near": 77,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2839",
+        "allHits": 76,
+        "near": 76,
+        "far": 0,
+        "possibleActiveDistrictCover": 76
+      },
+      {
+        "group": "2865",
+        "allHits": 41,
+        "near": 41,
+        "far": 0,
+        "possibleActiveDistrictCover": 41
+      },
+      {
+        "group": "283",
+        "allHits": 30,
+        "near": 0,
+        "far": 30,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2832",
+        "allHits": 19,
+        "near": 19,
+        "far": 0,
+        "possibleActiveDistrictCover": 19
+      },
+      {
+        "group": "2866",
+        "allHits": 17,
+        "near": 17,
+        "far": 0,
+        "possibleActiveDistrictCover": 17
+      },
+      {
+        "group": "2160",
+        "allHits": 13,
+        "near": 13,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2122",
+        "allHits": 13,
+        "near": 2,
+        "far": 11,
+        "possibleActiveDistrictCover": 13
+      },
+      {
+        "group": "2079",
+        "allHits": 6,
+        "near": 6,
+        "far": 0,
+        "possibleActiveDistrictCover": 6
+      },
+      {
+        "group": "2081",
+        "allHits": 4,
+        "near": 0,
+        "far": 4,
+        "possibleActiveDistrictCover": 4
+      },
+      {
+        "group": "2360",
+        "allHits": 4,
+        "near": 4,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2125",
+        "allHits": 4,
+        "near": 0,
+        "far": 4,
+        "possibleActiveDistrictCover": 4
+      },
+      {
+        "group": "2104",
+        "allHits": 3,
+        "near": 3,
+        "far": 0,
+        "possibleActiveDistrictCover": 3
+      },
+      {
+        "group": "2105",
+        "allHits": 3,
+        "near": 3,
+        "far": 0,
+        "possibleActiveDistrictCover": 3
+      },
+      {
+        "group": "2080",
+        "allHits": 3,
+        "near": 1,
+        "far": 2,
+        "possibleActiveDistrictCover": 3
+      },
+      {
+        "group": "6",
+        "allHits": 3,
+        "near": 0,
+        "far": 3,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2681",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2087",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 2
+      },
+      {
+        "group": "2086",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 2
+      },
+      {
+        "group": "2083",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 2
+      },
+      {
+        "group": "2108",
+        "allHits": 2,
+        "near": 2,
+        "far": 0,
+        "possibleActiveDistrictCover": 2
+      },
+      {
+        "group": "2107",
+        "allHits": 2,
+        "near": 2,
+        "far": 0,
+        "possibleActiveDistrictCover": 2
+      },
+      {
+        "group": "5",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "6781",
+        "allHits": 1,
+        "near": 0,
+        "far": 1,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "4020",
+        "allHits": 1,
+        "near": 0,
+        "far": 1,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "6761",
+        "allHits": 1,
+        "near": 0,
+        "far": 1,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "4055",
+        "allHits": 1,
+        "near": 0,
+        "far": 1,
+        "possibleActiveDistrictCover": 0
+      }
+    ]
+  },
+  {
+    "camera": "golden/bridges",
+    "rays": 1440,
+    "knownTerrain": 125,
+    "misses": 14,
+    "topGroups": [
+      {
+        "group": "445",
+        "allHits": 443,
+        "near": 443,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "ownerless",
+        "allHits": 329,
+        "near": 324,
+        "far": 5,
+        "possibleActiveDistrictCover": 6
+      },
+      {
+        "group": "2",
+        "allHits": 115,
+        "near": 83,
+        "far": 32,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "0",
+        "allHits": 59,
+        "near": 0,
+        "far": 59,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "5048",
+        "allHits": 58,
+        "near": 44,
+        "far": 14,
+        "possibleActiveDistrictCover": 58
+      },
+      {
+        "group": "69",
+        "allHits": 51,
+        "near": 51,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "104",
+        "allHits": 24,
+        "near": 0,
+        "far": 24,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "124",
+        "allHits": 22,
+        "near": 0,
+        "far": 22,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "5047",
+        "allHits": 22,
+        "near": 0,
+        "far": 22,
+        "possibleActiveDistrictCover": 21
+      },
+      {
+        "group": "1426",
+        "allHits": 21,
+        "near": 15,
+        "far": 6,
+        "possibleActiveDistrictCover": 2
+      },
+      {
+        "group": "100",
+        "allHits": 17,
+        "near": 0,
+        "far": 17,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "5043",
+        "allHits": 16,
+        "near": 0,
+        "far": 16,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1669",
+        "allHits": 10,
+        "near": 0,
+        "far": 10,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "103",
+        "allHits": 7,
+        "near": 7,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "127",
+        "allHits": 5,
+        "near": 0,
+        "far": 5,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "107",
+        "allHits": 5,
+        "near": 5,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1665",
+        "allHits": 5,
+        "near": 0,
+        "far": 5,
+        "possibleActiveDistrictCover": 2
+      },
+      {
+        "group": "128",
+        "allHits": 4,
+        "near": 0,
+        "far": 4,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1794",
+        "allHits": 4,
+        "near": 0,
+        "far": 4,
+        "possibleActiveDistrictCover": 4
+      },
+      {
+        "group": "1881",
+        "allHits": 3,
+        "near": 0,
+        "far": 3,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "283",
+        "allHits": 2,
+        "near": 2,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "131",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1607",
+        "allHits": 2,
+        "near": 2,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "123",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1664",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1543",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1580",
+        "allHits": 2,
+        "near": 2,
+        "far": 0,
+        "possibleActiveDistrictCover": 2
+      },
+      {
+        "group": "1634",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1633",
+        "allHits": 2,
+        "near": 0,
+        "far": 2,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "1490",
+        "allHits": 1,
+        "near": 0,
+        "far": 1,
+        "possibleActiveDistrictCover": 0
+      }
+    ]
+  },
+  {
+    "camera": "golden/train-bridge",
+    "rays": 1440,
+    "knownTerrain": 143,
+    "misses": 187,
+    "topGroups": [
+      {
+        "group": "283",
+        "allHits": 297,
+        "near": 53,
+        "far": 244,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "4931",
+        "allHits": 155,
+        "near": 0,
+        "far": 155,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "ownerless",
+        "allHits": 82,
+        "near": 76,
+        "far": 6,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "9",
+        "allHits": 60,
+        "near": 17,
+        "far": 43,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "20",
+        "allHits": 58,
+        "near": 58,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "0",
+        "allHits": 47,
+        "near": 0,
+        "far": 47,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2634",
+        "allHits": 32,
+        "near": 0,
+        "far": 32,
+        "possibleActiveDistrictCover": 16
+      },
+      {
+        "group": "19",
+        "allHits": 28,
+        "near": 28,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2664",
+        "allHits": 28,
+        "near": 0,
+        "far": 28,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "10",
+        "allHits": 21,
+        "near": 18,
+        "far": 3,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "18",
+        "allHits": 20,
+        "near": 17,
+        "far": 3,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "445",
+        "allHits": 18,
+        "near": 0,
+        "far": 18,
+        "possibleActiveDistrictCover": 16
+      },
+      {
+        "group": "5053",
+        "allHits": 14,
+        "near": 0,
+        "far": 14,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "5054",
+        "allHits": 12,
+        "near": 0,
+        "far": 12,
+        "possibleActiveDistrictCover": 12
+      },
+      {
+        "group": "8",
+        "allHits": 11,
+        "near": 0,
+        "far": 11,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "201",
+        "allHits": 10,
+        "near": 0,
+        "far": 10,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "17",
+        "allHits": 9,
+        "near": 0,
+        "far": 9,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2640",
+        "allHits": 9,
+        "near": 0,
+        "far": 9,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "5043",
+        "allHits": 9,
+        "near": 0,
+        "far": 9,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "5044",
+        "allHits": 8,
+        "near": 0,
+        "far": 8,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "187",
+        "allHits": 7,
+        "near": 0,
+        "far": 7,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2665",
+        "allHits": 7,
+        "near": 0,
+        "far": 7,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "5",
+        "allHits": 6,
+        "near": 6,
+        "far": 0,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2122",
+        "allHits": 6,
+        "near": 0,
+        "far": 6,
+        "possibleActiveDistrictCover": 6
+      },
+      {
+        "group": "185",
+        "allHits": 6,
+        "near": 0,
+        "far": 6,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "198",
+        "allHits": 5,
+        "near": 0,
+        "far": 5,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2084",
+        "allHits": 4,
+        "near": 0,
+        "far": 4,
+        "possibleActiveDistrictCover": 4
+      },
+      {
+        "group": "2109",
+        "allHits": 4,
+        "near": 0,
+        "far": 4,
+        "possibleActiveDistrictCover": 4
+      },
+      {
+        "group": "2637",
+        "allHits": 4,
+        "near": 0,
+        "far": 4,
+        "possibleActiveDistrictCover": 0
+      },
+      {
+        "group": "2638",
+        "allHits": 4,
+        "near": 0,
+        "far": 4,
+        "possibleActiveDistrictCover": 0
+      }
+    ]
+  }
+]

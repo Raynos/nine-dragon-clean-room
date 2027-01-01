@@ -1,0 +1,17 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "files": {
+    "README.md": {
+      "sha256": "54194cc86370bc520a7b1da7e472b9a2882e044011a857fd250121a5d80ffa81",
+      "bytes": 4321
+    },
+    "current-glb-independent.json": {
+      "sha256": "ba5a9b17940827cc10c52748c74a9465b9c05e9f671176631dc76eb98786f805",
+      "bytes": 21538
+    },
+    "verify-current-glbs.py": {
+      "sha256": "edd30c69cc8d35a31ca478a41d874f099a6153f828849f8a2955180ab807bd9e",
+      "bytes": 4983
+    }
+  }
+}

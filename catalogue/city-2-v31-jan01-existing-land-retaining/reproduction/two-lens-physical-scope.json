@@ -1,0 +1,22 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "scope": "Unique original source physical steep LAND4 primitive identity by actual source cell and land-append ordinal, deduplicated across two exact authored camera frusta. Not actual pixel coverage, new models, windows, or installed game art. Whole City preflight not counted in these two camera totals.",
+  "uniqueOriginalSteepLandPrimitives": 29152,
+  "uniqueOriginalSourceSurfaceM2": 248713.8604441684,
+  "uniqueTargetCells": 94,
+  "perLens": [
+    {
+      "lens": "golden-tea-hill",
+      "originalLandTrianglesTagged": 18530,
+      "sourceAreaM2": 158265.56589230962,
+      "targetCells": 66
+    },
+    {
+      "lens": "golden-train-bridge",
+      "originalLandTrianglesTagged": 18541,
+      "sourceAreaM2": 164197.32270890079,
+      "targetCells": 62
+    }
+  ],
+  "identityHash": "45a8529e698639b6624ad820c22c6e038aff38676154a39a0c0c858ec017da60"
+}

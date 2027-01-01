@@ -1,0 +1,77 @@
+{
+  "sourcePin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "nativePreviewDataGzipSHA256": "fbe37030bbbba55eaee9eec416112f3f825915c3ba0df006b1622f8a63dbb05d",
+  "nativePreviewContentSHA256": "505e8b2e43e3009a8f89a400053111bc5efd144599b064258856f26ca95462be",
+  "sourceCells": 1,
+  "exactOwners": 5,
+  "frames": 10,
+  "resolution": [
+    960,
+    600
+  ],
+  "backend": "WebGPU",
+  "errors": [],
+  "actualCPUBytesRetired": 1474264,
+  "allStockInitialGpuComparedByteExact": true,
+  "results": [
+    {
+      "lens": "source",
+      "changedRGBPixels": 4321,
+      "changedAtLeast8": 2007,
+      "changedRGBBBox": [
+        0,
+        366,
+        37,
+        599
+      ],
+      "stockRepeatExact": true,
+      "candidateRepeatExact": true,
+      "restoredStockExact": true,
+      "actualCandidateGPUChangedBytes": 474959,
+      "offTargetGPUBytes": 0,
+      "actualGPUExpectedMismatchBytes": 0,
+      "restoredGPUBytesDiffer": 0,
+      "output": "matched-source-native-gpu.jpg",
+      "sha256": "1837f5f0f39083eac97ab122430b428e25ba2a88474ea20540d12b1938e2e730"
+    },
+    {
+      "lens": "inspection",
+      "changedRGBPixels": 24281,
+      "changedAtLeast8": 11634,
+      "changedRGBBBox": [
+        438,
+        0,
+        512,
+        599
+      ],
+      "stockRepeatExact": true,
+      "candidateRepeatExact": true,
+      "restoredStockExact": true,
+      "actualCandidateGPUChangedBytes": 474959,
+      "offTargetGPUBytes": 0,
+      "actualGPUExpectedMismatchBytes": 0,
+      "restoredGPUBytesDiffer": 0,
+      "output": "matched-inspection-native-gpu.jpg",
+      "sha256": "3e36670f568f10661ac0103cf33086b78b779c9cb4664f4d3ba332b6a5a4fab6"
+    }
+  ],
+  "crop": {
+    "scope": "Same exact source-eye inspection raw GPU pixels, identical source crop \u00d72 Lanczos for legibility. No synthetic render or independent GPU first-hit attribution.",
+    "sourceFiles": [
+      "inspection-stock-native-shader.png",
+      "inspection-candidate-native-shader.png"
+    ],
+    "actualCropBoxPixels": [
+      310,
+      0,
+      640,
+      600
+    ],
+    "upscale": 2,
+    "changedRGBPixelsUnscaled": 24281,
+    "changedAtLeast8Unscaled": 11634,
+    "output": "matched-inspection-detail-native-gpu.jpg",
+    "sha256": "6620c7788a0edbec4d1e71584f50576a24f977fb2866af4131553acce135ec8c"
+  },
+  "verifiedCompiledModules": 37
+}

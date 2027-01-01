@@ -1,0 +1,1632 @@
+{
+  "scope": "Known 43c4aa cityWalls FAR concrete only: original source high endpoint verified, tall>=0.8m saturates original stands. Candidate nonflat triangles constant-high checked in packed native bytes. Perspective analytical CPU gradient at projected vertices/centroids of nondegenerate overlapping-frustum source-lens triangles. No actual GPU fwidth, visibility, clipping or runtime proof; unknown material/near phase held.",
+  "concreteOwners": 15,
+  "sourceStandingUpperThresholdM": 0.7,
+  "candidateHeightDerivativeThresholdMPerPixel": 7e-07,
+  "testedProjectionTriangleInstances": 30146,
+  "testedProjectionSamples": 120584,
+  "minimumIdealSampledWorldYDerivativeMPerPixel": 0.04917300852800398,
+  "records": [
+    {
+      "piece": "202",
+      "stockHeightM": 17.4,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 360,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5379404188347805,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2047121010328518,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.9922652923312443,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.07829379849543133,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.05186120609298622,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "204",
+      "stockHeightM": 17.4,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 360,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5379404188347805,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.22046719997097988,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 1.0047379283695836,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.08122293023497944,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.04965752750796078,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "249",
+      "stockHeightM": 17.4,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 360,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 164,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3022988311870208,
+          "samples": 656,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.25381118196932745,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.723376873062333,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06658057016124802,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.30885280174861635,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "251",
+      "stockHeightM": 17.4,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 360,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 164,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.30229883118702067,
+          "samples": 656,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2669628278432832,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7344577939439111,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06908336096568103,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 360,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3149843522681913,
+          "samples": 1440,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "201",
+      "stockHeightM": 4,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 296,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5390757907083727,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.20385345431444296,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 1.011418641735366,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.07937584294198803,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.051378792502820805,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "203",
+      "stockHeightM": 4,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 296,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5390757907083727,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.21943681832649403,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 1.0241327327913126,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.08238145164892001,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.04917300852800398,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "248",
+      "stockHeightM": 4,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 296,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.30578599157875525,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.25395373082536454,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7358792502378076,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06655284302224686,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 296,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3098979087093865,
+          "samples": 1184,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21206",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 840,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.39416236859169207,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8101070219053474,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36943790796053827,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 464,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06119199505137303,
+          "samples": 1856,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21203",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 840,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.386245220284098,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.802765171754412,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3655111281287053,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 464,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06007261779183925,
+          "samples": 1856,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21209",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 840,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4021061826338317,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.817449121232342,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3733647245487144,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 500,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06231137053171231,
+          "samples": 2000,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21202",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 840,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3765589714706561,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.810323635815916,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 840,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36774377852410634,
+          "samples": 3360,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 464,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.057447332947341896,
+          "samples": 1856,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21210",
+      "stockHeightM": 18.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 376,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.39076339331547255,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8098912010569255,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3709178876432056,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06493494167420416,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21207",
+      "stockHeightM": 18.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 376,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3825064549710891,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.802548828087729,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36699023914055007,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06381720593865367,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21204",
+      "stockHeightM": 18.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 376,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.37425273845338286,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7952066968123868,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36306256539108195,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 376,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06269946842650861,
+          "samples": 1504,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21211",
+      "stockHeightM": 3.1,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 568,
+      "lenses": [
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/low-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 568,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4153897292709276,
+          "samples": 2272,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 142,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.22449762276235005,
+          "samples": 568,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/whole-city",
+          "triangles": 568,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7909741652756563,
+          "samples": 2272,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/kingpost-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/deep-k-native-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/rail-x-chevron-truss",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/west-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/east-portal-girder",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/lower-existing-deck",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-bank",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/tall-compression-bank",
+          "triangles": 568,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3620176812514197,
+          "samples": 2272,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/steel-lap-archive",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/portal-bearing-feet",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection/broad-bearing-base",
+          "triangles": 568,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.05654069091676197,
+          "samples": 2272,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    }
+  ]
+}

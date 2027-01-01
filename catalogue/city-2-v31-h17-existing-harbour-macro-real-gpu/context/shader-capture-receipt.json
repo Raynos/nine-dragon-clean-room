@@ -1,0 +1,2888 @@
+{
+  "status": "rendered",
+  "images": [
+    {
+      "name": "above-stock.png",
+      "sha256": "70100603a348c07d4fbc00631e717fb3ccae2b287fa02cd56647dad536044fa9",
+      "bytes": 650551
+    },
+    {
+      "name": "above-stock-repeat.png",
+      "sha256": "70100603a348c07d4fbc00631e717fb3ccae2b287fa02cd56647dad536044fa9",
+      "bytes": 650551
+    },
+    {
+      "name": "above-noop.png",
+      "sha256": "70100603a348c07d4fbc00631e717fb3ccae2b287fa02cd56647dad536044fa9",
+      "bytes": 650551
+    },
+    {
+      "name": "above-candidate.png",
+      "sha256": "e53520532b2977eef2533d7175a7069726da243089b2a81ba2fc01ef41c782d8",
+      "bytes": 656719
+    },
+    {
+      "name": "above-candidate-repeat.png",
+      "sha256": "e53520532b2977eef2533d7175a7069726da243089b2a81ba2fc01ef41c782d8",
+      "bytes": 656719
+    },
+    {
+      "name": "above-restored.png",
+      "sha256": "70100603a348c07d4fbc00631e717fb3ccae2b287fa02cd56647dad536044fa9",
+      "bytes": 650551
+    },
+    {
+      "name": "above-mask.png",
+      "sha256": "f1e7e73ef13275d1a771b186627bab0816b00d19630c0349d909330723d0ddc4",
+      "bytes": 4112
+    },
+    {
+      "name": "south-stock.png",
+      "sha256": "6389acdc8432f7d8dc31de54a9fe64d7e2c6f57fab0d9c0b8a790783420a4d16",
+      "bytes": 481870
+    },
+    {
+      "name": "south-stock-repeat.png",
+      "sha256": "6389acdc8432f7d8dc31de54a9fe64d7e2c6f57fab0d9c0b8a790783420a4d16",
+      "bytes": 481870
+    },
+    {
+      "name": "south-noop.png",
+      "sha256": "6389acdc8432f7d8dc31de54a9fe64d7e2c6f57fab0d9c0b8a790783420a4d16",
+      "bytes": 481870
+    },
+    {
+      "name": "south-candidate.png",
+      "sha256": "0b2421f312bb7805b4ddc9dc6f77000a470d07861675ec848ba261acc9dd54de",
+      "bytes": 496006
+    },
+    {
+      "name": "south-candidate-repeat.png",
+      "sha256": "0b2421f312bb7805b4ddc9dc6f77000a470d07861675ec848ba261acc9dd54de",
+      "bytes": 496006
+    },
+    {
+      "name": "south-restored.png",
+      "sha256": "6389acdc8432f7d8dc31de54a9fe64d7e2c6f57fab0d9c0b8a790783420a4d16",
+      "bytes": 481870
+    },
+    {
+      "name": "south-mask.png",
+      "sha256": "bbf9763e1c1bd0e455e4ed4f4359fa637cb9f21d536c30f1bc0f8950b913cb0e",
+      "bytes": 3728
+    },
+    {
+      "name": "above-yaw-stock.png",
+      "sha256": "e3fc3b7e746e4f53385431d07e612a9876d3cb38c5b3eb13e491438034227393",
+      "bytes": 649573
+    },
+    {
+      "name": "above-yaw-candidate.png",
+      "sha256": "64ee895ca92d5e000c3678a52f9c457a7182d0f73fd8639ac3ba8f195f0c4f63",
+      "bytes": 655485
+    },
+    {
+      "name": "above-yaw-mask.png",
+      "sha256": "15a169b376c1c034cf5a3fa992af7cca65eb3e4594224180c0152a0bcb819aff",
+      "bytes": 4104
+    },
+    {
+      "name": "above-yaw-restored.png",
+      "sha256": "e3fc3b7e746e4f53385431d07e612a9876d3cb38c5b3eb13e491438034227393",
+      "bytes": 649573
+    }
+  ],
+  "events": [],
+  "scope": "Actual source oppositeBank stock renderer and isolated variant, matched source recorded eyes and actual dry day lighting inputs; complete original desktop opposite-bank instanced lot draw only. Fixed display curve, constant skyline color, no playable city, terrain, dome or full gameplay.",
+  "state": {
+    "stage": "ready stock",
+    "errors": [],
+    "frames": [
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 3604.5,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "noop",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 5542.199999999255,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 7155.900000002235,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 9089.10000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 10608.10000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "noop",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 12084,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 13501.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 14833.5,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 16058.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "mask",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 16781.199999999255,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 18176.60000000149,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 19530.10000000149,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "noop",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 20904.199999999255,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 22920.800000000745,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 24355.800000000745,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 25644.5,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "mask",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 26860.10000000149,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 27785.60000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 29314,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "mask",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 29875.400000002235,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 30545.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    ],
+    "source": "actual original oppositeBank + isolated optional source twin",
+    "backend": "WebGPU",
+    "geometry": {
+      "attributes": [
+        {
+          "name": "position",
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "normal",
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iHarbour",
+          "sha256": "25a091da9e1cb44ea4857e468b1726312ed2ca82bc2516360809d236fa82326b",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iPlot",
+          "sha256": "6a0738de01ec440840c8087e6d872933f32e10c4da250ca2ad5405c6517f36d8",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iTurn",
+          "sha256": "c83e86d72ececbe6a56283862ced377f60a5446f429baae2fdf6d19f7bddcad8",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iEast",
+          "sha256": "c1c53f5c1407f1b25ef8fbdbbc23a160fa3a1ee17bfff6dee85763f175145c5a",
+          "bytes": 28416,
+          "count": 7104,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iWest",
+          "sha256": "e33010abadb240017e2a60380ff9907bfe28f5534743a7498563f03e28d9b283",
+          "bytes": 28416,
+          "count": 7104,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "index",
+          "sha256": "1dfa303b7cc7d3b94e73b6dbb5c250387fe6432cdaf7e10b5fa7c02fe9a31fc0",
+          "bytes": 48,
+          "count": 24,
+          "type": "Uint16Array",
+          "itemSize": 1,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        }
+      ],
+      "stockInstances": 7104,
+      "candidateInstances": 7104,
+      "stockIndicesPerInstance": 24,
+      "candidateIndicesPerInstance": 24,
+      "triangles": 56832,
+      "selectorIndices": [
+        2,
+        35,
+        75,
+        93,
+        113,
+        251,
+        444,
+        598,
+        1590,
+        1637,
+        2277,
+        2488,
+        2501,
+        2672,
+        2691,
+        2850,
+        3470,
+        3950,
+        4605,
+        5847
+      ],
+      "selectorBytes": 28416,
+      "selectorSHA256": "5587392b80f709a50bdd982f8d13ab3aa621b1b7eb95332b767981c6bf8fbe7f",
+      "nativeDrawContract": {
+        "material": "Y8",
+        "depthWrite": false,
+        "depthTest": true,
+        "renderOrder": 1000,
+        "frustumCulled": false
+      }
+    },
+    "light": {
+      "clock": 14,
+      "rain": 0,
+      "tide": 0,
+      "sun": [
+        -0.38247429175393266,
+        0.7862651155020277,
+        0.48528402435265744
+      ],
+      "under": [
+        1.762531340690581,
+        1.9405711408998478,
+        2.236600991056798
+      ],
+      "lamps": 0.008995024973841631,
+      "constantBackgroundSkyline": [
+        2.8129034805440942,
+        2.9869731309103114,
+        3.225062681381162
+      ],
+      "exposure": 0.48535809460644624,
+      "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+    },
+    "lens": "above",
+    "camera": {
+      "source": {
+        "id": "above",
+        "eye": [
+          21,
+          611,
+          -337
+        ],
+        "target": [
+          21.15643,
+          610.8949,
+          -337.98769
+        ],
+        "fov": 36,
+        "hour": 14,
+        "rain": 0,
+        "exactSource": "docs/night/silver/views.csv thirteenth"
+      },
+      "actualPosition": [
+        21,
+        611,
+        -337
+      ],
+      "quat": [
+        -0.052155656595312995,
+        -0.07436643290025323,
+        -0.004314598636835828,
+        0.9958568197192841
+      ],
+      "fov": 36,
+      "yawOffset": 0.008
+    },
+    "context": {
+      "terrainName": "harbour, hills",
+      "terrainTriangles": 122882,
+      "domeName": "harbour, sky",
+      "domeTriangles": 12,
+      "terrainRenderOrder": 999.5,
+      "domeRenderOrder": 999,
+      "terrainDepthWrite": false,
+      "domeDepthWrite": false
+    },
+    "gpuGeometry": [
+      {
+        "name": "position",
+        "available": true,
+        "bytes": 288,
+        "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+        "exact": true
+      },
+      {
+        "name": "normal",
+        "available": true,
+        "bytes": 288,
+        "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+        "exact": true
+      },
+      {
+        "name": "iHarbour",
+        "available": true,
+        "bytes": 113664,
+        "sha256": "25a091da9e1cb44ea4857e468b1726312ed2ca82bc2516360809d236fa82326b",
+        "exact": true
+      },
+      {
+        "name": "iPlot",
+        "available": true,
+        "bytes": 113664,
+        "sha256": "6a0738de01ec440840c8087e6d872933f32e10c4da250ca2ad5405c6517f36d8",
+        "exact": true
+      },
+      {
+        "name": "iTurn",
+        "available": true,
+        "bytes": 113664,
+        "sha256": "c83e86d72ececbe6a56283862ced377f60a5446f429baae2fdf6d19f7bddcad8",
+        "exact": true
+      },
+      {
+        "name": "iEast",
+        "available": true,
+        "bytes": 28416,
+        "sha256": "c1c53f5c1407f1b25ef8fbdbbc23a160fa3a1ee17bfff6dee85763f175145c5a",
+        "exact": true
+      },
+      {
+        "name": "iWest",
+        "available": true,
+        "bytes": 28416,
+        "sha256": "e33010abadb240017e2a60380ff9907bfe28f5534743a7498563f03e28d9b283",
+        "exact": true
+      },
+      {
+        "name": "index",
+        "available": true,
+        "bytes": 48,
+        "sha256": "1dfa303b7cc7d3b94e73b6dbb5c250387fe6432cdaf7e10b5fa7c02fe9a31fc0",
+        "exact": true
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "above",
+      "label": "stock",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 9089.10000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "stock-repeat",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 10608.10000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "noop",
+      "frame": {
+        "mode": "noop",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 12084,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "candidate",
+      "frame": {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 13501.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "candidate-repeat",
+      "frame": {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 14833.5,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "restored",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 16058.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "mask",
+      "frame": {
+        "mode": "mask",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 16781.199999999255,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "stock",
+      "frame": {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 18176.60000000149,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "stock-repeat",
+      "frame": {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 19530.10000000149,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "noop",
+      "frame": {
+        "mode": "noop",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 20904.199999999255,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "candidate",
+      "frame": {
+        "mode": "candidate",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 22920.800000000745,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "candidate-repeat",
+      "frame": {
+        "mode": "candidate",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 24355.800000000745,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "restored",
+      "frame": {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 25644.5,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "mask",
+      "frame": {
+        "mode": "mask",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 26860.10000000149,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above-yaw",
+      "label": "stock",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 27785.60000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above-yaw",
+      "label": "candidate",
+      "frame": {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 29314,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above-yaw",
+      "label": "mask",
+      "frame": {
+        "mode": "mask",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 29875.400000002235,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    },
+    {
+      "id": "above-yaw",
+      "label": "restored",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 30545.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 0.48535809460644624,
+          "curve": "Exact extracted stock darkGrade fixed eye -1.5 stops, no dynamic meter/grain/glow/temporal, actual stock terrain and harbour surface + daylight sky; no clouds/night/foreground"
+        }
+      }
+    }
+  ]
+}

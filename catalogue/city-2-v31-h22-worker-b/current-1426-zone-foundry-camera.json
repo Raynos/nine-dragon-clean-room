@@ -1,0 +1,78 @@
+{
+  "source": "reaim/1426-zone-foundry",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "reaim/1426-zone-foundry",
+    "kind": "same exact current source eye and hero, target only reaimed for source-base stock/candidate inspection",
+    "mark": "foundry/stop",
+    "feet": {
+      "x": -62.2859847857728,
+      "y": 65.08,
+      "z": 109.65240849123951
+    },
+    "headingDegrees": 0,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.141592653589793,
+    "eyes": [
+      -62.905984785772795,
+      67.419484998911,
+      103.67916234759244
+    ],
+    "target": [
+      -114.49732918000217,
+      145.17569698146266,
+      -22.385347621126343
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "2,0,5",
+      "2,1,5",
+      "3,0,5",
+      "3,1,5"
+    ],
+    "stockSolids": 4484,
+    "fov": 52,
+    "sourceOriginalTarget": [
+      -62.905984785772795,
+      64.6360229797097,
+      123.48452372242384
+    ],
+    "sourceAuthoredLensId": "zone/foundry"
+  },
+  "eye": [
+    -62.905984785772795,
+    67.419484998911,
+    103.67916234759244
+  ],
+  "at": [
+    -114.49732918000217,
+    145.17569698146266,
+    -22.385347621126343
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 638001,
+  "vertices": 1352571,
+  "cells": 120,
+  "nearTarget": 12,
+  "farTarget": 296,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Same current authored source eye/hero target-only reaim + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

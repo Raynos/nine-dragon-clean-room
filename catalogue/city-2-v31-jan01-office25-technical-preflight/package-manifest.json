@@ -1,0 +1,85 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "files": {
+    "look.ts.optional-office.diff": {
+      "sha256": "cf65ce58916f4e22a4493f169e98f2df581239d5dc8c5407cc072de998b8ad01",
+      "bytes": 6801
+    },
+    "zone-golden-carp-office-gpu-preflight-receipt.json": {
+      "sha256": "332294faddcddff6deaa85868a4118e35640632c999f17e7e5c5e573150bdfe0",
+      "bytes": 18947
+    },
+    "office-structural-glass.ts": {
+      "sha256": "8cb70c964b9b4e89bcd13a2be2902b26b53bbfc108fdb6102806962de91db875",
+      "bytes": 3576
+    },
+    "README.md": {
+      "sha256": "6dcbc4aa40cd2eb43e7b11ef13dce0698c0eab184ba48191b9189f198b683744",
+      "bytes": 5963
+    },
+    "PUBLICATION.md": {
+      "sha256": "eb6a5323f85f85434aec78f86b3fd6aa0e63acb5287f0a128f5afa749e1ecf00",
+      "bytes": 448
+    },
+    "office-native-source-receipt.json": {
+      "sha256": "fa3971dd7a158f11106dbf93d1026facd76a10aa02d16e601ebe9df390391d9b",
+      "bytes": 165782
+    },
+    "office-cpu-native-render-proof.json": {
+      "sha256": "b7f083d9462376af45b4529006ab869ced2a4b9edc3a193344baae3848ce4369",
+      "bytes": 4485
+    },
+    "zone-goodnight-bridge-office-gpu-preflight-receipt.json": {
+      "sha256": "371e176df1627e637273c128e25bf32f0bcffa0c381d3f7bf914dcea32da6421",
+      "bytes": 24957
+    },
+    "compiled-original-source-hashes.json": {
+      "sha256": "efb00000e92cd2798f4fb394fcf45f263777313e7fef00188cbeb4730292a5e4",
+      "bytes": 3434
+    },
+    "reproduce/shade-office.py": {
+      "sha256": "ba27870f44b522499491b6d36c907abe48d75e0d2583a9951a2dee96454992dd",
+      "bytes": 16003
+    },
+    "reproduce/capture-webgpu.mjs": {
+      "sha256": "cbf73f3a20de745282f639b48c4554a167a7f04de4ccc6b8b202179b5b688fc8",
+      "bytes": 6791
+    },
+    "reproduce/gpu-prep-office.mjs": {
+      "sha256": "91797a87c8ce8752227cae720b6c96e454e95e8c36179dc9e01a19ab3ee49f7a",
+      "bytes": 5880
+    },
+    "reproduce/extract-office.mjs": {
+      "sha256": "5872876a9e0e991c0ca2a72082ef33e38d60d7dc32ddaa362e541d9a4e832850",
+      "bytes": 9166
+    },
+    "reproduce/native-current.mjs": {
+      "sha256": "2cceea9c579bfd4d3df150f0c7ef781f064d7e97f732a45c7a3e1842227f4576",
+      "bytes": 2447
+    },
+    "reproduce/hooks-current.mjs": {
+      "sha256": "5142bb27ea5f03b9d1909d89f489a4c797c9866513b6d6a681e061839dd0fdd9",
+      "bytes": 2988
+    },
+    "reproduce/look.candidate.ts": {
+      "sha256": "a9f63260f9833d97765e4ce98d342096e9750ea1146915eb1301843e28080779",
+      "bytes": 30635
+    },
+    "reproduce/raster-current.cpp": {
+      "sha256": "21cae08e328403dd57eb6b8cb8cd039dda4ea9eb0061d0847143128f2b6a3516",
+      "bytes": 4802
+    },
+    "reproduce/gpu/index.html": {
+      "sha256": "15d3f250431fc59c9935f4966572c3f3262b2157233df963ae49d62fac61bbb2",
+      "bytes": 277
+    },
+    "reproduce/gpu/preview.mjs": {
+      "sha256": "4988253c43de7081c15bd7e72507e676db820e72d9562d567240b3ec914f4639",
+      "bytes": 5679
+    },
+    "reproduce/gpu/vite.config.mjs": {
+      "sha256": "57ad5be4bf7a22270ab2cc36920a9e6b7dfd285b6cac9540bddb039c384711aa",
+      "bytes": 1204
+    }
+  }
+}

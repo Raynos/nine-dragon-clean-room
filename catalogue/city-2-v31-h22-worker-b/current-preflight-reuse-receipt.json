@@ -1,0 +1,20 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "exactSamePhysicalSourceRowsAsPreflight": 120,
+  "preflightReceiptSHA256": {
+    "worker-source-admission.json.gz": "fd33da1ad9170e3f4342583aa45df508da3bd891bcede21dfb2b760f870f3a3b",
+    "worker-receipt.json": "15870b38e4b85adb3621019e001220cdfc85259a821405db3ee727f5f3bddd22",
+    "worker-guards.json.gz": "439e063b0079921c6d675ee3171638c49355a2b636f7e6539562c9840383c62b",
+    "worker-source-admission-receipt.json": "4322c23b4286f68a64a24a9edbbee5737cb21ebc74ec3ec5bf8c9b9bd60537ea",
+    "prior-overlap-receipt.json": "4f137d4bb03d85955f624fcecfc592a6d8b24ca6e7dd7880e16e08dfcd99a4db",
+    "whole-source-gate.json": "f595cd76046e75c6de2e52f971721e1be27d0418f64db9f1ba48cca51734f2a1",
+    "current-register-guard-receipt.json": "2f1d5b16d8459b2efe50467ed301a2ab7aacf02e27f384dbbe559d5d9a4ee0b1",
+    "exact-build-preflight-queue.json.gz": "30c8d15c1ff6cc00aa3be03c7b2214f154f6b6fe3ad88b20c535e877a64f8d42",
+    "guarded-closed-addresses.json.gz": "34abdb1901c9f4d0115bd711545b29dfb92b07b3e5dcdf9c1d75c0a61f736bfa",
+    "phone-corner-receipt.json": "f90aadb6e3e99f03b3f8db2b6743afebf7c341091b60ff601df20e9ace9829a7",
+    "selected-visible-queue.json.gz": "4712b21b024f60d56a7461047b82e8606462191bd45c0e760a0ba6a57f80916a",
+    "source-owner-queue.json.gz": "db0a99ff29acc6b286e4bfc05b940e6a3b5c019f124c7d75486cec4c2f5e9f0a",
+    "source-plane-proof.json": "a454ea248412aacecdd531e93e7209d9ad48ec05ff1c9dcda2c73c159facf2ce"
+  },
+  "scope": "Reuse exact actual current-pin preflight proof minutes later; 120 build rows byte-equivalent all physical source fields. Current live source fit independently re-extracted."
+}

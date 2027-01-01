@@ -1,0 +1,93 @@
+{
+  "scope": "Previous H19 source stock 76438c vs H20 latest actual current source stock 854c5ef, matched context. Combined upstream source differences; not authored candidate material effect. H20 material proof compares current source stock vs current candidate only.",
+  "tierResults": {
+    "desktop": [
+      {
+        "lens": "above",
+        "upstreamStockOnlyChangedRGB": 0,
+        "upstreamStockOnlyChangedAtLeast8": 0,
+        "upstreamStockOnlyMaxRGB": 0
+      },
+      {
+        "lens": "south",
+        "upstreamStockOnlyChangedRGB": 6422,
+        "upstreamStockOnlyChangedAtLeast8": 1601,
+        "upstreamStockOnlyMaxRGB": 42
+      },
+      {
+        "lens": "above-motion",
+        "upstreamStockOnlyChangedRGB": 0,
+        "upstreamStockOnlyChangedAtLeast8": 0,
+        "upstreamStockOnlyMaxRGB": 0
+      },
+      {
+        "lens": "south-night",
+        "upstreamStockOnlyChangedRGB": 5549,
+        "upstreamStockOnlyChangedAtLeast8": 1155,
+        "upstreamStockOnlyMaxRGB": 221
+      },
+      {
+        "lens": "above-wet",
+        "upstreamStockOnlyChangedRGB": 0,
+        "upstreamStockOnlyChangedAtLeast8": 0,
+        "upstreamStockOnlyMaxRGB": 0
+      },
+      {
+        "lens": "cross-day",
+        "upstreamStockOnlyChangedRGB": 83494,
+        "upstreamStockOnlyChangedAtLeast8": 40552,
+        "upstreamStockOnlyMaxRGB": 135
+      },
+      {
+        "lens": "cross",
+        "upstreamStockOnlyChangedRGB": 74500,
+        "upstreamStockOnlyChangedAtLeast8": 34548,
+        "upstreamStockOnlyMaxRGB": 197
+      }
+    ],
+    "phone": [
+      {
+        "lens": "above",
+        "upstreamStockOnlyChangedRGB": 0,
+        "upstreamStockOnlyChangedAtLeast8": 0,
+        "upstreamStockOnlyMaxRGB": 0
+      },
+      {
+        "lens": "south",
+        "upstreamStockOnlyChangedRGB": 6422,
+        "upstreamStockOnlyChangedAtLeast8": 1601,
+        "upstreamStockOnlyMaxRGB": 42
+      },
+      {
+        "lens": "above-motion",
+        "upstreamStockOnlyChangedRGB": 0,
+        "upstreamStockOnlyChangedAtLeast8": 0,
+        "upstreamStockOnlyMaxRGB": 0
+      },
+      {
+        "lens": "south-night",
+        "upstreamStockOnlyChangedRGB": 5549,
+        "upstreamStockOnlyChangedAtLeast8": 1155,
+        "upstreamStockOnlyMaxRGB": 221
+      },
+      {
+        "lens": "above-wet",
+        "upstreamStockOnlyChangedRGB": 0,
+        "upstreamStockOnlyChangedAtLeast8": 0,
+        "upstreamStockOnlyMaxRGB": 0
+      },
+      {
+        "lens": "cross-day",
+        "upstreamStockOnlyChangedRGB": 83548,
+        "upstreamStockOnlyChangedAtLeast8": 40675,
+        "upstreamStockOnlyMaxRGB": 135
+      },
+      {
+        "lens": "cross",
+        "upstreamStockOnlyChangedRGB": 74579,
+        "upstreamStockOnlyChangedAtLeast8": 34600,
+        "upstreamStockOnlyMaxRGB": 197
+      }
+    ]
+  }
+}

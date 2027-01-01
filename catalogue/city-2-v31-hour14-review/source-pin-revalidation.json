@@ -1,0 +1,12 @@
+{
+  "currentPin": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "priorPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+  "previousGeometryCameraDependencies": 644,
+  "changed": [
+    {
+      "path": "src/look/street/edges.ts",
+      "before": "f152d5c8a2fd132ef4ea87e8c37c1b28071b0778",
+      "after": "293782f605990a4871af1be6bdac0523cb482e16"
+    }
+  ]
+}

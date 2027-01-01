@@ -1,0 +1,81 @@
+{
+  "source": "inspection/residual-2660",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/residual-2660",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "tea-terraces/stop",
+    "feet": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "headingDegrees": -90,
+    "requestedPitch": -4,
+    "zoom": 1.7,
+    "actualPitch": -0.06981317007977318,
+    "actualYaw": 1.5707963267948966,
+    "eyes": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      -214,
+      425,
+      -110
+    ],
+    "arm": 7.452893596519277,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "7,6,3",
+      "7,6,4"
+    ],
+    "stockSolids": 1332,
+    "fov": 13,
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "scope": "Actual Tea Hill authored source eye and hero; re-aimed and narrowed for exact original terrace source bank isolated inspection. Not archived frame."
+  },
+  "eye": [
+    244.08955572888217,
+    424.0698875764834,
+    -15.463199626680547
+  ],
+  "at": [
+    -214,
+    425,
+    -110
+  ],
+  "fov": 13,
+  "aspect": 1.6,
+  "W": 1408,
+  "H": 880,
+  "triangles": 888,
+  "vertices": 1776,
+  "cells": 1,
+  "nearTarget": 0,
+  "farTarget": 188,
+  "nativeInfo": {
+    "source": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored source eye re-aimed (see author in camera receipt), unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

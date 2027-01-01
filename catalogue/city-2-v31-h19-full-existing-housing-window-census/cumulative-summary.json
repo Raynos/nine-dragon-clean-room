@@ -1,0 +1,33 @@
+{
+  "currentPin": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "stock": {
+    "housingBlocks": 8857,
+    "privateViews": 186708,
+    "faces": 44493,
+    "cuts": 289,
+    "cards": 181
+  },
+  "prior14LensRows": 2882,
+  "prior14LensExactMeshRejoins": 2875,
+  "rankRowNumberDrift": 2875,
+  "rankActiveIndexDrift": 2370,
+  "rankFlagsChanged": 0,
+  "rankUnjoined": 7,
+  "hour19ExactCandidateRows": 100,
+  "hour19ExactCandidateRowsNovelVsParsableEarlier": 100,
+  "hour19ExactCandidateRowsAlreadyReferenced": 0,
+  "hour19ClosedGuardMatches": 2395,
+  "hour19ClosedGuardMatchesNovelVsParsableEarlier": 2395,
+  "candidateNativeRowsMeshExact": 4565,
+  "candidateNativeRowsPhysicalOnly": 2244,
+  "heldOnlyNativeRows": 744,
+  "housingIDsExactCandidateAtLeastOneFragment": 1089,
+  "housingIDsPhysicalOnlyEvidence": 109,
+  "housingIDsHeldOnly": 445,
+  "distinctClosedAddressGuardMatches": 43207,
+  "installedByThisAudit": 0,
+  "liveTestedByThisAudit": 0,
+  "placementLedgerInputs": 141,
+  "caveat": "Historical selected geometry candidates, not installed; exact mesh match is source validation not a live visual result. Physical-only hits need renewed mesh check. Housing ID counts any fitted fragment, not all sides or all addresses. Guard matches are stock aperture identities protected, not individual model remasters. Scope limited to parsable public ledgers, excludes material-only/legacy unable to prove native identity, and no claim of total coverage beyond this evidence."
+}

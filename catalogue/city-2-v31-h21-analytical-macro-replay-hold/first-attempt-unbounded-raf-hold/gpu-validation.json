@@ -1,0 +1,77 @@
+{
+  "scope": "Actual current native original source Whole City authored eye viewport crop in same camera/frustum; exact conservative stock intersecting source context, not whole city/gameplay. Same actual rendered ACES intermediate pre-tone native texture readback, not separate rerender; projected source tagged union conservative (includes occluded source triangles).",
+  "lens": "replay-first-174k-tri",
+  "viewportCrop": {
+    "virtualWidth": 1920,
+    "virtualHeight": 1200,
+    "x": 384,
+    "y": 80,
+    "width": 560,
+    "height": 350
+  },
+  "completeControls": false,
+  "gpuBuffersIdenticalAllAvailableModes": true,
+  "gpuBytes": 10893048,
+  "oldGate": false,
+  "analyticGate": false,
+  "owners": 90,
+  "targetCells": 4,
+  "contextCells": 38,
+  "triangles": 174549,
+  "taggedTriangles": 720,
+  "projectedTriangles": 638,
+  "supportPixels": 32156,
+  "comparisons": {
+    "cold-stock__stock-a": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 6
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 6
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "7d49635eaecbd8ec5807effadf91984a3e8d23cb4de5fbdde59f2dd938306c2b",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "bc86e403b4e47c9386eadd820aa72802c94eb5c71bb18ee47ae8d2189bd6c81c",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      }
+    }
+  },
+  "availableFrames": [
+    "cold-stock",
+    "stock-a"
+  ],
+  "missingFrames": [
+    "stock-b",
+    "stock-c",
+    "noop",
+    "candidate-a",
+    "candidate-b",
+    "analytic-noop",
+    "analytic-a",
+    "analytic-b",
+    "restored-a",
+    "restored-b",
+    "h20-restored-a",
+    "h20-restored-b"
+  ],
+  "analyticArmComplete": false,
+  "oldArmComplete": false,
+  "strictCommonBaselineControls": false,
+  "strictAnalyticRestorationControls": false,
+  "strictH20RestorationControls": false,
+  "visualPromotionEligible": false
+}

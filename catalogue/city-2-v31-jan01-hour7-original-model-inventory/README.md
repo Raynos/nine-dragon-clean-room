@@ -1,0 +1,3 @@
+# Original reusable storefront and industrial fixture collection
+
+24 distinct original generic model design families: 9 major storefront frames, shutters, hoods and awnings; 6 medical and clinic furnishings; 2 merchant storage fixtures; 7 industrial wheelwright/winding and sail loft assemblies. The 26 actual GLB files include two explicitly listed same-family dimensional alternatives. High-detail candidate meshes only; no runtime, collision, performance or gameplay integration claim. All assets local meter scale, Y up. Preserve original gameplay anchors and collision separately: visual mesh recentering is not a source collision transform. Transparent and normal-map material properties require an appropriate rendering path.

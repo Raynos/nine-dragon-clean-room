@@ -1,0 +1,56 @@
+{
+  "source": "golden/carp-on-cables",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "golden/carp-on-cables",
+    "kind": "authored fixed source lens",
+    "hero": {
+      "x": -166,
+      "y": 372.05,
+      "z": -90.4
+    },
+    "eye": [
+      -100,
+      392,
+      -80
+    ],
+    "target": [
+      -150,
+      378,
+      -122
+    ],
+    "fov": 50
+  },
+  "eye": [
+    -100,
+    392,
+    -80
+  ],
+  "at": [
+    -150,
+    378,
+    -122
+  ],
+  "fov": 50,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 276515,
+  "vertices": 565065,
+  "cells": 19,
+  "nearTarget": 188,
+  "farTarget": 0,
+  "nativeInfo": {
+    "source": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

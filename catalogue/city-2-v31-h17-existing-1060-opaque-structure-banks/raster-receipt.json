@@ -1,0 +1,283 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide actual native scene geometry CPU depth raster, recorded source camera, current native desktop cell and conservative cover masking; no live shader or gameplay; actual GLBs isolated separately.",
+  "results": {
+    "golden-whole-city": {
+      "sourceVisibleStockPixels": 1956,
+      "candidatePixels": 1956,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 172,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 11,
+        "2": 8,
+        "3": 2,
+        "4": 0,
+        "5": 0,
+        "6": 65,
+        "7": 33,
+        "8": 46,
+        "9": 2,
+        "10": 0,
+        "11": 5
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "harbour-wide-3000ms": {
+      "sourceVisibleStockPixels": 916,
+      "candidatePixels": 916,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 157,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 99,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 58,
+        "11": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "archive-wide-2000ms": {
+      "sourceVisibleStockPixels": 1116,
+      "candidatePixels": 1105,
+      "stockPixelsRevealingExistingDepth": 11,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 139,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 57,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 1,
+        "10": 22,
+        "11": 59
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-mills": {
+      "sourceVisibleStockPixels": 472,
+      "candidatePixels": 464,
+      "stockPixelsRevealingExistingDepth": 8,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 123,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 123
+      },
+      "nearOrCoveredTargetsHeld": 2
+    },
+    "inspection-golden-whole-city-1060": {
+      "sourceVisibleStockPixels": 14259,
+      "candidatePixels": 14258,
+      "stockPixelsRevealingExistingDepth": 1,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 364,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 138,
+        "2": 90,
+        "3": 34,
+        "4": 6,
+        "5": 96,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-golden-whole-city-2586": {
+      "sourceVisibleStockPixels": 6441,
+      "candidatePixels": 6441,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 746,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 342,
+        "7": 229,
+        "8": 112,
+        "9": 8,
+        "10": 0,
+        "11": 55
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-harbour-wide-3000ms-2829": {
+      "sourceVisibleStockPixels": 52651,
+      "candidatePixels": 52651,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 8780,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 6107,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 2673,
+        "11": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-archive-wide-2000ms-6831": {
+      "sourceVisibleStockPixels": 41449,
+      "candidatePixels": 40441,
+      "stockPixelsRevealingExistingDepth": 1008,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 4241,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 4241
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "matched-archive-wide-2000ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "a00727839f70cf4bb1fa391a072afd79b9aa249c44e23981304175ac19ad881e"
+    },
+    {
+      "file": "matched-golden-mills.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "f3c952a3bca33008c27a1f1ca4909fc82ab9fc193ae282f3a938dd222c85488a"
+    },
+    {
+      "file": "matched-golden-whole-city.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "2d4cbaeba21511d92f9b40814bb95dab063ed5704500f751c4c41154b18e91e7"
+    },
+    {
+      "file": "matched-harbour-wide-3000ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "d8d94ac03e1153f26ff25c4e6cdb97ace670ade85b140636b0fbd2af9d80f0f7"
+    },
+    {
+      "file": "matched-inspection-archive-wide-2000ms-6831.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "ab9fd189a0474607e70a52a4ff8b52038e2ea4e79cdfdc92003a4d0cfb2e0dd6"
+    },
+    {
+      "file": "matched-inspection-golden-whole-city-1060.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "e3c996e785e79ee86dc0ca30415b78b03398199c59b5f9179642a24b0a6b3f3a"
+    },
+    {
+      "file": "matched-inspection-golden-whole-city-2586.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "53c55da2bfc4f2dc58800c116f8522ef910c6de78dd11cc614a40c82212e2d68"
+    },
+    {
+      "file": "matched-inspection-harbour-wide-3000ms-2829.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "296014d2fdc63145a50276f241a48d5ec6900d7a9f2653fd63d886f5bca3e29c"
+    },
+    {
+      "file": "model-board-01.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "8b28a49c38e72173ebb50a990133c6e00ae6a3bb49173f82b33027bd8f78a7be"
+    },
+    {
+      "file": "model-board-02.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "efd8bbbd5a9aae855be90bcefd88be624f28dc83ee8dea75a726f5f7d4c85507"
+    },
+    {
+      "file": "model-board-03.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "4152198a0f71c1927255eea82aca100f946af582ad2517aab1f44bbeaf05235e"
+    },
+    {
+      "file": "model-board-04.jpg",
+      "dimensions": [
+        2040,
+        1062
+      ],
+      "sha256": "eb8fb53313e3148df47d9695b0f4e4197a630b1b09d236f761ec1d47c6a62de4"
+    }
+  ]
+}

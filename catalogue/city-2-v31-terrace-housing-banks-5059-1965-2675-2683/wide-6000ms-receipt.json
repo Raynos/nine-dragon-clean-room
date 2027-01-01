@@ -1,0 +1,50 @@
+{
+  "source": "harbour/wide-6000ms",
+  "exactSourceCamera": [
+    5.72952,
+    264.76604,
+    108.59476
+  ],
+  "target": [
+    -23.236309228698264,
+    257.91468955522845,
+    104.84779667260824
+  ],
+  "fov": 52,
+  "sourceTriangles": 342151,
+  "contextCells": 56,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 1236,
+  "trialTargetVisiblePixels": 1234,
+  "stockVisibleOwnerFaces": 4,
+  "trialVisibleOwnerFaces": 4,
+  "exactGuardScreenPixels": 953,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 953,
+  "fullFrameSignificantChangePixels": 115,
+  "fullFrameSignificantChangePercent": 0.01996527777777778,
+  "recessGeomPixels": 63,
+  "visibleGeomPixelsByDesign": {
+    "01-finned-cantilever-edge": 0,
+    "04-banded-west-housing-pilaster": 63,
+    "03-faceted-tenement-pier": 0,
+    "02-deep-drip-transfer-edge": 0,
+    "05-bevelled-east-tower-spandrel": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "4": 78,
+    "6": 242,
+    "8": 220,
+    "10": 696
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "4": 78,
+    "6": 241,
+    "8": 220,
+    "10": 695
+  },
+  "occlusionTransitionPixels": 2,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

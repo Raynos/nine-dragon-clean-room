@@ -1,0 +1,48 @@
+{
+  "scope": "Actual source-neutral original model and default reassembled modular variant independently rendered same CPU front camera exact image JPEG bytes. All twenty actual role scenes independently rastered and visually inspected. No source or native game proof.",
+  "models": [
+    {
+      "sameCanonicalArtModel": "tiered-mineral-rock-opening-bank.glb",
+      "modularActualGLBSHA256": "87ff16a65e463762626d6f187fd918d287ccbd148aff968aecb3df5c3fccdcd1",
+      "actualCanonicalAndDefaultModularRenderedFrontJPEGBytesExact": true,
+      "actualSourceNeutralMatchedCPUImageSHA256": "56410448842664512a1ed4e60b42d31e7d7e449e2fab640aec34261a588ec1ce",
+      "actualIndependentRoleSceneCount": 4,
+      "actualAllRoleScenesVisualInspected": true
+    },
+    {
+      "sameCanonicalArtModel": "side-anchored-rock-opening-service-ledge.glb",
+      "modularActualGLBSHA256": "5db1005c25be9c3b03043d0e9011bc656459baa55f95cabecccc80c116f06400",
+      "actualCanonicalAndDefaultModularRenderedFrontJPEGBytesExact": true,
+      "actualSourceNeutralMatchedCPUImageSHA256": "f962f19492fd74c824d2f58c66b82efd908a1d86c55a0630e9fedc7c1bc317cc",
+      "actualIndependentRoleSceneCount": 4,
+      "actualAllRoleScenesVisualInspected": true
+    },
+    {
+      "sameCanonicalArtModel": "cut-face-terrace-bearing-rock-relief.glb",
+      "modularActualGLBSHA256": "4deaebafffa6fcf535d74e0f786129c00f875d9fa444f4744d5bca6d30b335a7",
+      "actualCanonicalAndDefaultModularRenderedFrontJPEGBytesExact": true,
+      "actualSourceNeutralMatchedCPUImageSHA256": "b33737130d909de7cbb5c6139510f287c09dcc13290c09b42d8a98c96547e2c2",
+      "actualIndependentRoleSceneCount": 4,
+      "actualAllRoleScenesVisualInspected": true
+    },
+    {
+      "sameCanonicalArtModel": "tall-paired-rock-home-retaining-frame.glb",
+      "modularActualGLBSHA256": "aa7e89195bea2d8955cabe9c60c66f4acd41cabe9ee8e7ddf4fb66614ac8bdcf",
+      "actualCanonicalAndDefaultModularRenderedFrontJPEGBytesExact": true,
+      "actualSourceNeutralMatchedCPUImageSHA256": "193990508a981fc7a1890c92500c3789ca4055486edfebee304f5df17538f3ad",
+      "actualIndependentRoleSceneCount": 4,
+      "actualAllRoleScenesVisualInspected": true
+    },
+    {
+      "sameCanonicalArtModel": "rock-home-entry-rain-canopy-drain-frame.glb",
+      "modularActualGLBSHA256": "be2a9ee8eb1a6aa795c6f3a569ed9de435b19d746eab880c2d542dcdf48814cc",
+      "actualCanonicalAndDefaultModularRenderedFrontJPEGBytesExact": true,
+      "actualSourceNeutralMatchedCPUImageSHA256": "99e098abe07be1a0237cad1fc8155bde5ff88f84d9a06dc6af03db9601cc32b8",
+      "actualIndependentRoleSceneCount": 4,
+      "actualAllRoleScenesVisualInspected": true
+    }
+  ],
+  "allPASS": true,
+  "actualSameModelDefaultPhysicalVisualExact": 5,
+  "actualIndividualRoleScenesInspected": 20
+}

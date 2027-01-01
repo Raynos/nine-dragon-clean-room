@@ -1,0 +1,26 @@
+[
+  {
+    "lens": "zone/mask-yard",
+    "sourceCameraSHA256": "e966bf539cca7305de87b919ee6620fbabdf9c13cb4300ddabc9161bb6fa9ec0",
+    "exactPriorMatch": true,
+    "sourceCurrent": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "originPackage": "nd2-v31-hour16-mask445-worker",
+    "sourceFile": "current-mask-yard-camera.json"
+  },
+  {
+    "lens": "zone/coffin-row",
+    "sourceCameraSHA256": "33643ed15a65bdbbd6e155b3c5fcc3f5d3bb73f54f8f4579611111cf5463e293",
+    "exactPriorMatch": true,
+    "sourceCurrent": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "originPackage": "nd2-v31-hour16-coffin4972-worker",
+    "sourceFile": "current-coffin-row-camera.json"
+  },
+  {
+    "lens": "zone/still-pool",
+    "sourceCameraSHA256": "783a56728dfb4cdc5e8c930213c1b4343bf533758b890217d7cae62a049ca6c9",
+    "exactPriorMatch": true,
+    "sourceCurrent": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "originPackage": "nd2-v31-hour16-stillpool-worker",
+    "sourceFile": "current-still-pool-camera.json"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "rawBytes": 3071608,
+  "compressedBytes": 124807,
+  "rawSHA256": "7e1d5b235cdd862b0577d18242d21c840e1917bc39519cf35b54de79f577ec72",
+  "compressedSHA256": "ffe55ff19ed5cf444248d269eec94f3b1bd5acf753b5e620fba8a340ff18fd90",
+  "requestedLenses": [
+    0,
+    1,
+    2
+  ],
+  "completedLenses": [
+    0,
+    1,
+    2
+  ],
+  "actualFrames": 21
+}

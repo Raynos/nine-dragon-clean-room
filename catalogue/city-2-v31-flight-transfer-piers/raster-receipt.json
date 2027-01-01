@@ -1,0 +1,111 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide native source geometry CPU raster matched within each recorded current-pinned camera pose; proxy stock palette and lighting, not live renderer",
+  "results": {
+    "archive-wide-4000ms": {
+      "stockTargetPixels": 10194,
+      "candidateTargetPixels": 8625,
+      "changedPixelsAtLeast8": 2510,
+      "framePercentChanged": 0.24511718749999997,
+      "changedOutsideTargetOwnerUnion": 0,
+      "admittedSourcePieces": 16,
+      "heldSourceRows": 0,
+      "sourceCameraTrace": {
+        "view": "wide",
+        "elapsed_ms": "3993.49383",
+        "simulation_s": "13.78333",
+        "x": "4.39693",
+        "y": "261.9218",
+        "z": "110.2431",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "3.38109",
+        "yaw": "6.7305",
+        "hands_off": "16.18256",
+        "eye_x": "7.29333",
+        "eye_y": "262.50717",
+        "eye_z": "114.73529",
+        "qx": "-0.11021",
+        "qy": "-0.22387",
+        "qz": "0.02549",
+        "qw": "-0.96803",
+        "fov": "52",
+        "hp": "100",
+        "pitch": "",
+        "vy": "",
+        "opened": "",
+        "spray_quads": "",
+        "scarf_dx": "",
+        "scarf_dy": "",
+        "scarf_dz": ""
+      }
+    },
+    "archive-dive-9000ms": {
+      "stockTargetPixels": 35534,
+      "candidateTargetPixels": 29714,
+      "changedPixelsAtLeast8": 8616,
+      "framePercentChanged": 0.8414062499999999,
+      "changedOutsideTargetOwnerUnion": 0,
+      "admittedSourcePieces": 21,
+      "heldSourceRows": 0,
+      "sourceCameraTrace": {
+        "view": "dive",
+        "elapsed_ms": "8982.61558",
+        "simulation_s": "19.01667",
+        "x": "2.45794",
+        "y": "267.63067",
+        "z": "108.39786",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "4.1085",
+        "yaw": "7.49274",
+        "hands_off": "21.2992",
+        "eye_x": "7.99467",
+        "eye_y": "268.94534",
+        "eye_z": "109.7749",
+        "qx": "-0.0306",
+        "qy": "-0.57202",
+        "qz": "0.02136",
+        "qw": "-0.81939",
+        "fov": "52.0",
+        "hp": "100",
+        "pitch": "-0.03865",
+        "vy": "-2.14373",
+        "opened": "1",
+        "spray_quads": "11",
+        "scarf_dx": "0.21437",
+        "scarf_dy": "-0.00638",
+        "scarf_dz": "0.06755"
+      }
+    }
+  },
+  "photos": [
+    {
+      "file": "01-archive-dive-9000ms-pier-bank.jpg",
+      "sha256": "d2a6a0b6584c360c00a908ac053887b9d0cec4aa46be343951481aad1c20b056",
+      "dimensions": [
+        1336,
+        2140
+      ]
+    },
+    {
+      "file": "02-archive-wide-4000ms-pier-bank.jpg",
+      "sha256": "03bc98eddec4d3758d1e0aeda2ea8cbac077ab8b1a11ac175a2b283c47d1357d",
+      "dimensions": [
+        1336,
+        2140
+      ]
+    },
+    {
+      "file": "03-flight-dive-pier-detail.jpg",
+      "sha256": "82ff034148cf7e9279391303cc74e94248f9e509c5116bbc53b5cd209a3f97a7",
+      "dimensions": [
+        1336,
+        894
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+/workspace/scratch/9d7164ac4279/nd2-v31-hour16-new-wall-native/publish/pack-housing-phase.py:36: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  area=np.cross(uv[ti][:,1]-uv[ti][:,0],uv[ti][:,2]-uv[ti][:,0]); assert (np.all(area>0) or np.all(area<0)) and abs(abs(area.sum())/2-1)<1e-6,(s["piece"],f,float(area.min()),float(area.max()),float(abs(area.sum())/2),float(abs(area).sum()/2))
+66 owners 55024 verts 18504 triangles
+max float error 1.1625921070290701e-07 max byte error 0.48068454290393836

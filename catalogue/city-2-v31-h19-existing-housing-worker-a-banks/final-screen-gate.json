@@ -1,0 +1,170 @@
+{
+  "allPassed": true,
+  "source": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "finalPlacementSHA256": "45c12ab36d989acdaaa4204fa9a788e05c885931be90499765db64d099a80f79",
+  "heldFaceIds": [
+    7,
+    62,
+    82,
+    83,
+    104,
+    106,
+    114,
+    118,
+    136,
+    140,
+    162,
+    165,
+    166
+  ],
+  "lensCount": 16,
+  "authoredAndArchiveContextLenses": 10,
+  "isolatedActualSourceEyeReaims": 6,
+  "lenses": [
+    {
+      "source": "golden/bridges",
+      "changedPixels": 25,
+      "geometryPixels": 8,
+      "protectedPixels": 263,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023645,
+      "receiptFile": "bridges-receipt.json"
+    },
+    {
+      "source": "golden/from-the-temple",
+      "changedPixels": 14,
+      "geometryPixels": 2,
+      "protectedPixels": 287,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023566,
+      "receiptFile": "from-the-temple-receipt.json"
+    },
+    {
+      "source": "zone/golden-carp",
+      "changedPixels": 12,
+      "geometryPixels": 62,
+      "protectedPixels": 363,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023503,
+      "receiptFile": "golden-carp-receipt.json"
+    },
+    {
+      "source": "zone/low-bridge",
+      "changedPixels": 5,
+      "geometryPixels": 86,
+      "protectedPixels": 996,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1022862,
+      "receiptFile": "low-bridge-receipt.json"
+    },
+    {
+      "source": "zone/mask-yard",
+      "changedPixels": 0,
+      "geometryPixels": 0,
+      "protectedPixels": 810,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023189,
+      "receiptFile": "mask-yard-receipt.json"
+    },
+    {
+      "source": "golden/own-window",
+      "changedPixels": 97,
+      "geometryPixels": 122,
+      "protectedPixels": 1306,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1021768,
+      "receiptFile": "own-window-receipt.json"
+    },
+    {
+      "source": "golden/square-from-above",
+      "changedPixels": 25,
+      "geometryPixels": 67,
+      "protectedPixels": 507,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023282,
+      "receiptFile": "square-from-above-receipt.json"
+    },
+    {
+      "source": "golden/tea-hill",
+      "changedPixels": 7,
+      "geometryPixels": 18,
+      "protectedPixels": 218,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023676,
+      "receiptFile": "tea-hill-receipt.json"
+    },
+    {
+      "source": "golden/train-bridge",
+      "changedPixels": 6,
+      "geometryPixels": 12,
+      "protectedPixels": 195,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023706,
+      "receiptFile": "train-bridge-receipt.json"
+    },
+    {
+      "source": "golden/whole-city",
+      "changedPixels": 108,
+      "geometryPixels": 191,
+      "protectedPixels": 5741,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1016776,
+      "receiptFile": "whole-city-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-1668",
+      "changedPixels": 8,
+      "geometryPixels": 62,
+      "protectedPixels": 636,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1295239,
+      "receiptFile": "isolated-1668-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-1891+1893+1899+1896",
+      "changedPixels": 98,
+      "geometryPixels": 103,
+      "protectedPixels": 4346,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1290492,
+      "receiptFile": "isolated-1891+1893+1899+1896-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-2614",
+      "changedPixels": 37,
+      "geometryPixels": 14,
+      "protectedPixels": 668,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1295050,
+      "receiptFile": "isolated-2614-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-2671",
+      "changedPixels": 30,
+      "geometryPixels": 262,
+      "protectedPixels": 2091,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1292758,
+      "receiptFile": "isolated-2671-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-5045",
+      "changedPixels": 9,
+      "geometryPixels": 22,
+      "protectedPixels": 204,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1295710,
+      "receiptFile": "isolated-5045-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-895",
+      "changedPixels": 16,
+      "geometryPixels": 33,
+      "protectedPixels": 374,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1295474,
+      "receiptFile": "isolated-895-receipt.json"
+    }
+  ],
+  "scope": "All final conformed candidate source projected camera guards and off-target source geometry exact, native source CPU render with source paint and proxy window light only; not native game runtime or gameplay."
+}

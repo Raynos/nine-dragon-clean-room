@@ -1,0 +1,428 @@
+{
+  "currentSourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "compiledTrackedModules": 37,
+  "matchedCurrentModules": 37,
+  "matchedTrackedAssets": 3,
+  "actualRows": [
+    {
+      "path": "pages/city/facade.ts",
+      "currentGit": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "mirrorBlob": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "pages/city/fronts.ts",
+      "currentGit": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "mirrorBlob": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "pages/city/letters.ts",
+      "currentGit": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "mirrorBlob": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "pages/city/look.ts",
+      "currentGit": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "mirrorBlob": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "pages/city/tenement.ts",
+      "currentGit": "dcb90911edbf422e97573268b0981baff6698209",
+      "mirrorBlob": "dcb90911edbf422e97573268b0981baff6698209",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/actors/camera.ts",
+      "currentGit": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "mirrorBlob": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/actors/steady.ts",
+      "currentGit": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "mirrorBlob": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/canvas-roof.ts",
+      "currentGit": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "mirrorBlob": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/ends.ts",
+      "currentGit": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "mirrorBlob": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/frees.ts",
+      "currentGit": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "mirrorBlob": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/hook.ts",
+      "currentGit": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "mirrorBlob": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/physics.ts",
+      "currentGit": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "mirrorBlob": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/place.ts",
+      "currentGit": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "mirrorBlob": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/rng.ts",
+      "currentGit": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "mirrorBlob": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/space.ts",
+      "currentGit": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "mirrorBlob": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/core/world-stamp.ts",
+      "currentGit": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "mirrorBlob": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/draw/bounds.ts",
+      "currentGit": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "mirrorBlob": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/draw/in-cube.ts",
+      "currentGit": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "mirrorBlob": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/draw/indexed.ts",
+      "currentGit": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "mirrorBlob": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/draw/one-build.ts",
+      "currentGit": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "mirrorBlob": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/draw/shared.ts",
+      "currentGit": "405ed347872805010078f630154c1599fb0cf1ec",
+      "mirrorBlob": "405ed347872805010078f630154c1599fb0cf1ec",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/draw/uploaded.ts",
+      "currentGit": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "mirrorBlob": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/draw/wall-tiles.ts",
+      "currentGit": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "mirrorBlob": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/draw/whole.ts",
+      "currentGit": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "mirrorBlob": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/look/common.ts",
+      "currentGit": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "mirrorBlob": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/look/letters/LICENSES.txt",
+      "currentGit": "781c7ba7485cee850c1baf4990e4113f447439f3",
+      "mirrorBlob": "781c7ba7485cee850c1baf4990e4113f447439f3",
+      "actualCompiledModule": false,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/look/letters/kai.woff2",
+      "currentGit": "3c040e294feb9825b2da795970e48cdf424e9c4c",
+      "mirrorBlob": "3c040e294feb9825b2da795970e48cdf424e9c4c",
+      "actualCompiledModule": false,
+      "actualBundledAsset": "kai-C4L5ZMfm.woff2"
+    },
+    {
+      "path": "src/look/letters/signs.css",
+      "currentGit": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "mirrorBlob": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/look/letters/song.woff2",
+      "currentGit": "6b590e2de3118d95eb1293df6b1540fa76aa05bb",
+      "mirrorBlob": "6b590e2de3118d95eb1293df6b1540fa76aa05bb",
+      "actualCompiledModule": false,
+      "actualBundledAsset": "song-B6EVntuw.woff2"
+    },
+    {
+      "path": "src/look/light/reflections.ts",
+      "currentGit": "37bf470b1366c038ba81c775366e505383b928e5",
+      "mirrorBlob": "37bf470b1366c038ba81c775366e505383b928e5",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/look/noise.ts",
+      "currentGit": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "mirrorBlob": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/look/price.ts",
+      "currentGit": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "mirrorBlob": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/look/signs.ts",
+      "currentGit": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "mirrorBlob": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/look/tsl.ts",
+      "currentGit": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "mirrorBlob": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/metrics.ts",
+      "currentGit": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "mirrorBlob": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/page/cells.ts",
+      "currentGit": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "mirrorBlob": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/page/draw.ts",
+      "currentGit": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "mirrorBlob": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/page/land.ts",
+      "currentGit": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "mirrorBlob": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/page/pieces.ts",
+      "currentGit": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "mirrorBlob": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    },
+    {
+      "path": "src/page/rock.ts",
+      "currentGit": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "mirrorBlob": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "actualCompiledModule": true,
+      "actualBundledAsset": null
+    }
+  ],
+  "threeVersion": "0.187.0",
+  "viteVersion": "8.4.0",
+  "sets": [
+    {
+      "mode": "service",
+      "maskPackedSHA256": "b8f0c5236f123b5cb68fadf81f906bc6742d303197d6fd08dd10bf46c9e80765",
+      "maskJSONSHA256": "ffff68a902f3f254a0e43a306e5dc63fe3c97e816a1fa5dfbe388364a01b15da",
+      "previewPackedSHA256": "6c7362ae53876417122a43901a4b4f15413877f14ebe5328fb54af18ad64db2a",
+      "previewJSONSHA256": "7ff77cbbc575b492c7a31cecb5c2f5af53852ded1ed3b20a7714552c5678f57f",
+      "previewOwners": 7,
+      "previewCells": 6,
+      "previewTargetCells": [
+        "7,6,0",
+        "7,6,1"
+      ],
+      "camera": {
+        "eye": [
+          520,
+          330,
+          560
+        ],
+        "target": [
+          0,
+          235,
+          0
+        ],
+        "fov": 46,
+        "scope": "Exact original selected source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "inspection": {
+        "eye": [
+          520,
+          330,
+          560
+        ],
+        "target": [
+          241,
+          393.9,
+          -146
+        ],
+        "fov": 2.2505859051628745,
+        "scope": "Source eye/hero unchanged, re-aim toward actual exact existing source structural group and narrowed fov. Selected FAR subset only."
+      },
+      "held": []
+    },
+    {
+      "mode": "tower",
+      "maskPackedSHA256": "4fa82188466ff8fc445f0918b3162a7709957935ef5667bdfbbce83631988943",
+      "maskJSONSHA256": "532d9ff31f3da9f83e2b1fe2f993bdc3cff48e7754e0a13ffb770f9cb90d817a",
+      "previewPackedSHA256": "8f1e1f4be50684a584fba91569c7e4b5ba529a89c14686629d68450b1b3c6b05",
+      "previewJSONSHA256": "d4c7aeeb64ad9bdef544e1320a5887ddf12309da8a89fad42023bedb1df5ee9e",
+      "previewOwners": 2,
+      "previewCells": 6,
+      "previewTargetCells": [
+        "7,5,4"
+      ],
+      "camera": {
+        "eye": [
+          520,
+          330,
+          560
+        ],
+        "target": [
+          0,
+          235,
+          0
+        ],
+        "fov": 46,
+        "scope": "Exact original selected source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "inspection": {
+        "eye": [
+          520,
+          330,
+          560
+        ],
+        "target": [
+          217.33,
+          322.3,
+          38.519
+        ],
+        "fov": 1.6235134370066244,
+        "scope": "Source eye/hero unchanged, re-aim toward actual exact existing source structural group and narrowed fov. Selected FAR subset only."
+      },
+      "held": []
+    }
+  ],
+  "distAssetHashes": {
+    "assets/index-qrMPPf4n.js": "8c4533261baf50a16668c70d744cbca0c20381b348f78226c6ad9bdb5c0b3ad0",
+    "assets/kai-C4L5ZMfm.woff2": "76c91029a856e3a1b2c190291e3449c8ba63360082fe7ad290ca765b1b1c0ce7",
+    "assets/signs-B8YP6-VA.css": "f9ed497b7ad9737d6a5680ff976307395e0856f1c77e9ba7d75e73c61a252fbf",
+    "assets/song-B6EVntuw.woff2": "f21a71915a754fd3c9a840a4d7ab541a85516abe973952a46a8c46391ad425c8",
+    "index.html": "6afed6b6d27a771ff2f78e13e48799b5fb9b80b20c7081af14a99866d18871d9",
+    "mask-service.json.gz": "b8f0c5236f123b5cb68fadf81f906bc6742d303197d6fd08dd10bf46c9e80765",
+    "mask-tower.json.gz": "4fa82188466ff8fc445f0918b3162a7709957935ef5667bdfbbce83631988943",
+    "source-modules.json": "a5e2e20ff4651885c8b30efff18fb727fed6c6ed0d13199eeea6c055456b75c3",
+    "whole-preview-city-service-decks.json.gz": "6c7362ae53876417122a43901a4b4f15413877f14ebe5328fb54af18ad64db2a",
+    "whole-preview-city-tower-edge-support.json.gz": "8f1e1f4be50684a584fba91569c7e4b5ba529a89c14686629d68450b1b3c6b05"
+  },
+  "scope": "Exact current source Vite compile and exact frozen native data copies. No GPU/Chrome or gameplay proof.",
+  "mode": "service",
+  "maskPackedSHA256": "b8f0c5236f123b5cb68fadf81f906bc6742d303197d6fd08dd10bf46c9e80765",
+  "maskJSONSHA256": "ffff68a902f3f254a0e43a306e5dc63fe3c97e816a1fa5dfbe388364a01b15da",
+  "previewPackedSHA256": "6c7362ae53876417122a43901a4b4f15413877f14ebe5328fb54af18ad64db2a",
+  "previewJSONSHA256": "7ff77cbbc575b492c7a31cecb5c2f5af53852ded1ed3b20a7714552c5678f57f",
+  "previewOwners": 7,
+  "previewCells": 6,
+  "previewTargetCells": [
+    "7,6,0",
+    "7,6,1"
+  ],
+  "camera": {
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "fov": 46,
+    "scope": "Exact original selected source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+  },
+  "inspection": {
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      241,
+      393.9,
+      -146
+    ],
+    "fov": 2.2505859051628745,
+    "scope": "Source eye/hero unchanged, re-aim toward actual exact existing source structural group and narrowed fov. Selected FAR subset only."
+  },
+  "held": []
+}

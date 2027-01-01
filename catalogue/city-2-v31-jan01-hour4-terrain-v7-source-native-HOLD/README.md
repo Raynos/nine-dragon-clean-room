@@ -1,0 +1,5 @@
+# Distant existing retaining terrain V7 — source-native HOLD
+
+The original Day source scene at the same authored camera tested the longer repeat regional retaining texture. Source geometry and original glyph texture mip identities were exact. A strict original stock repeat drifted a few native hardware samples, and the candidate's off-target changed sample indices all coincide with independently observed original stock drift indices across current or earlier runs. Native original marker identification puts those prior repeat-instability samples on signage, not target terrain, but this is not a causal proof. Candidate final display repeat exactly matches; 14,768 significant displayed pixels. Strict gate remains held, not production approved or full gameplay proof.
+
+The goal is a visible whole-existing-city material treatment. Treat source stock nondeterminism as a specifically measured limitation, not grounds for an unbounded retry loop or a falsely promoted strict gate. A separate visual diagnostic can report known unstable samples, stable off-mask differences and actual same-camera artwork without claiming strict acceptance.

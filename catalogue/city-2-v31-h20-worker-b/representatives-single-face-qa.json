@@ -1,0 +1,838 @@
+[
+  {
+    "file": "02-thin-lower-vaulted-wall-stringer.glb",
+    "faceId": 37,
+    "source": {
+      "piece": "43676",
+      "row": 293425,
+      "activePieceIndex": 43506,
+      "group": "5043",
+      "cell": "2,1,1",
+      "center": [
+        -78.144,
+        87,
+        -186.187
+      ],
+      "half": [
+        0.5,
+        7.6665,
+        4.125
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6982591288782461,
+        "z": 0,
+        "w": 0.7158450872487656
+      },
+      "face": 1,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "ce467e2301e939b630610d62f646a4dbdfb67d5244829ea0d4b34f25759a21cb",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 241
+    },
+    "design": "02-thin-lower-vaulted-wall-stringer",
+    "triangles": 322,
+    "vertices": 966,
+    "sha256": "c6df169765b8522315c359f50cc02d4f83337806eab30fbc35b9a3d6ecc93bcc"
+  },
+  {
+    "file": "03-thin-upper-bastion-drain-spine.glb",
+    "faceId": 57,
+    "source": {
+      "piece": "43881",
+      "row": 293882,
+      "activePieceIndex": 43711,
+      "group": "5043",
+      "cell": "2,2,1",
+      "center": [
+        -81.033,
+        153.75,
+        -179.308
+      ],
+      "half": [
+        0.5,
+        8.75,
+        3.625
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6982591288782461,
+        "z": 0,
+        "w": 0.7158450872487656
+      },
+      "face": 1,
+      "paint": {
+        "as": 80,
+        "tint": 11,
+        "pitch": 2.9
+      },
+      "meshHash": "7a9d44722288864745b28e4089a84a830255d0f6eb55244163586c3cf92f9f42",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 13
+    },
+    "design": "03-thin-upper-bastion-drain-spine",
+    "triangles": 402,
+    "vertices": 1206,
+    "sha256": "e62f92ade30d405af10087c531d7205e61f257745714056c3eb594fb469fdc57"
+  },
+  {
+    "file": "19-compact-deep-phase72-courtyard-bays.glb",
+    "faceId": 20,
+    "source": {
+      "piece": "19922",
+      "row": 257811,
+      "activePieceIndex": 19734,
+      "group": "2299",
+      "cell": "1,4,3",
+      "center": [
+        -191.344,
+        290.2,
+        -21.457
+      ],
+      "half": [
+        2.271,
+        3.2,
+        3.46
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7987300330769112,
+        "z": 0,
+        "w": 0.6016895663554059
+      },
+      "face": 0,
+      "paint": {
+        "as": 72,
+        "tint": 119,
+        "pitch": 2.9
+      },
+      "meshHash": "16024689a8b25be6baf5ee4e8aa935befd3c2f39152b72b84743aa5f35c74536",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 100
+    },
+    "design": "19-compact-deep-phase72-courtyard-bays",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "765dfe380db59c08d6b0d54a109d7065d1044098278a38da51104141861341ba"
+  },
+  {
+    "file": "04-tall-thin-utility-core-reveal.glb",
+    "faceId": 25,
+    "source": {
+      "piece": "49633",
+      "row": 306872,
+      "activePieceIndex": 49459,
+      "group": "5058",
+      "cell": "6,3,3",
+      "center": [
+        134.706,
+        201.417,
+        -37.828
+      ],
+      "half": [
+        0.5,
+        9.9165,
+        3.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9353452855596738,
+        "z": 0,
+        "w": 0.3537360552464116
+      },
+      "face": 1,
+      "paint": {
+        "as": 80,
+        "tint": 11,
+        "pitch": 2.9
+      },
+      "meshHash": "2012b4f9e5f29003ebddc05c30f990eae9e9f1e45e31c088e856af93b325097f",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 192
+    },
+    "design": "04-tall-thin-utility-core-reveal",
+    "triangles": 162,
+    "vertices": 486,
+    "sha256": "f0941f2c3c746511f81da6a63cef91851b2000d31b992ffad30c3260779370bb"
+  },
+  {
+    "file": "01-long-cloister-backwall-ribs.glb",
+    "faceId": 90,
+    "source": {
+      "piece": "18747",
+      "row": 256437,
+      "activePieceIndex": 18567,
+      "group": "1961",
+      "cell": "6,2,4",
+      "center": [
+        169.818,
+        179.417,
+        58.224
+      ],
+      "half": [
+        3.54,
+        11.1835,
+        1.1
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9345092190317259,
+        "z": 0,
+        "w": -0.35593892670613286
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 142,
+        "pitch": 2.9
+      },
+      "meshHash": "90afd8cd6df3e114076d26b23fc6c3421f59f97e1d511410c92093ba359aee26",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 13
+    },
+    "design": "01-long-cloister-backwall-ribs",
+    "triangles": 362,
+    "vertices": 1086,
+    "sha256": "913a394237718c42358cfd133af33d0d722dc10a9f636eb5d5c767a88fdeacfd"
+  },
+  {
+    "file": "21-upper-phase73-low-stair-home.glb",
+    "faceId": 76,
+    "source": {
+      "piece": "28012",
+      "row": 274133,
+      "activePieceIndex": 27847,
+      "group": "3829",
+      "cell": "6,5,3",
+      "center": [
+        178.334,
+        326.233,
+        -62.074
+      ],
+      "half": [
+        2.635,
+        2.9,
+        2.05
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.8300755539295678,
+        "z": 0,
+        "w": 0.5576509434839335
+      },
+      "face": 0,
+      "paint": {
+        "as": 73,
+        "tint": 94,
+        "pitch": 2.9
+      },
+      "meshHash": "47c49cb7c101bee7ad0e13d24e656ef7c2c5e7e053b27733a77397a399ea97fe",
+      "phase": 0.75,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 49
+    },
+    "design": "21-upper-phase73-low-stair-home",
+    "triangles": 66,
+    "vertices": 198,
+    "sha256": "d3ec501f7526eeb3ffc001683c6913579f441e9b296a1989b69580b85f3b24b0"
+  },
+  {
+    "file": "13-foundry-deep-phase66-gallery-shell.glb",
+    "faceId": 132,
+    "source": {
+      "piece": "9436",
+      "row": 244664,
+      "activePieceIndex": 9352,
+      "group": "1162",
+      "cell": "0,1,7",
+      "center": [
+        -197.016,
+        73.275,
+        202.281
+      ],
+      "half": [
+        1.5125,
+        3.675,
+        4.99
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7280539864602854,
+        "z": 0,
+        "w": 0.6855197975254154
+      },
+      "face": 0,
+      "paint": {
+        "as": 66,
+        "tint": 3,
+        "pitch": 2.9
+      },
+      "meshHash": "eb66719fb1f6d41172185bada98614f44bd1dd4f0c000281980dddf971efbc64",
+      "phase": 0.16666666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 179
+    },
+    "design": "13-foundry-deep-phase66-gallery-shell",
+    "triangles": 130,
+    "vertices": 390,
+    "sha256": "22ce2b334297bdfe85ca657d875f9e9c241e84b8f07dfb62113021a43884d5bd"
+  },
+  {
+    "file": "09-foundry-low-heavy-wall-plinth.glb",
+    "faceId": 186,
+    "source": {
+      "piece": "9489",
+      "row": 244762,
+      "activePieceIndex": 9405,
+      "group": "1162",
+      "cell": "0,1,7",
+      "center": [
+        -199.257,
+        82.1,
+        204.409
+      ],
+      "half": [
+        3.18,
+        4.1,
+        0.575
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.0242053524527718,
+        "z": 0,
+        "w": 0.999707007534026
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "05e6f8befe5a848ae8b2eea7a32d90cbd743bfc20141a03a4f2615cd91e94220",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 156
+    },
+    "design": "09-foundry-low-heavy-wall-plinth",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "ca4c0565af66f0d40e33f388f0d33bd327912f131ea8181c82c552c4db50be1b"
+  },
+  {
+    "file": "12-foundry-phase64-court-dado.glb",
+    "faceId": 188,
+    "source": {
+      "piece": "9493",
+      "row": 244766,
+      "activePieceIndex": 9409,
+      "group": "1162",
+      "cell": "0,1,7",
+      "center": [
+        -199.606,
+        81.975,
+        206.557
+      ],
+      "half": [
+        1.562,
+        3.975,
+        3.445
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7240153730873862,
+        "z": 0,
+        "w": 0.6897838353666553
+      },
+      "face": 0,
+      "paint": {
+        "as": 64,
+        "tint": 32,
+        "pitch": 2.9
+      },
+      "meshHash": "f2ece4a11c6e7c91fa3ccfb1484981381258ef1db415e3328d9e9df32931c968",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 233
+    },
+    "design": "12-foundry-phase64-court-dado",
+    "triangles": 162,
+    "vertices": 486,
+    "sha256": "7f692069be02844b293b194814b6dd4b9ff22faf6ee8131bddff8d336b2805e1"
+  },
+  {
+    "file": "07-foundry-tall-backwall-rainscreen.glb",
+    "faceId": 214,
+    "source": {
+      "piece": "9552",
+      "row": 244861,
+      "activePieceIndex": 9468,
+      "group": "1162",
+      "cell": "0,1,7",
+      "center": [
+        -199.736,
+        93.1,
+        212.744
+      ],
+      "half": [
+        3.255,
+        6.1,
+        0.525
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.018761188683828978,
+        "z": 0,
+        "w": 0.999823993410425
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "293e9ead600728f97885d6a6918fe6e04c6c8d410e842385c047bf4770885e2f",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 21
+    },
+    "design": "07-foundry-tall-backwall-rainscreen",
+    "triangles": 202,
+    "vertices": 606,
+    "sha256": "b1d5bb9e6838616b462d1806b902b63407c4bcde45d5a8f2b358c6432ff46b68"
+  },
+  {
+    "file": "08-foundry-ultrathin-wall-shallow-channel.glb",
+    "faceId": 198,
+    "source": {
+      "piece": "9501",
+      "row": 244783,
+      "activePieceIndex": 9417,
+      "group": "1162",
+      "cell": "0,1,7",
+      "center": [
+        -199.462,
+        93.1,
+        208.533
+      ],
+      "half": [
+        3.325,
+        6.1,
+        0.345
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.0242053524527718,
+        "z": 0,
+        "w": 0.999707007534026
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "d784f6fa0b2e1fa6aaf6ab59b1434581eb6adfb310e8b2ba96a6464632fefea3",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 194
+    },
+    "design": "08-foundry-ultrathin-wall-shallow-channel",
+    "triangles": 66,
+    "vertices": 198,
+    "sha256": "ce46b3710131119cec72d2e1414177042f6205eede9f3bceb35783e932ffc484"
+  },
+  {
+    "file": "06-foundry-medium-backwall-bracket-course.glb",
+    "faceId": 219,
+    "source": {
+      "piece": "9565",
+      "row": 244874,
+      "activePieceIndex": 9481,
+      "group": "1162",
+      "cell": "0,1,7",
+      "center": [
+        -199.81,
+        104.6,
+        212.741
+      ],
+      "half": [
+        3.33,
+        4.6,
+        0.475
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.018761188683828978,
+        "z": 0,
+        "w": 0.999823993410425
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "f6e80380ccbcb0a0f39a606f88718baff257f7b0955565a204e9cc0cb3eb7ee0",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 198
+    },
+    "design": "06-foundry-medium-backwall-bracket-course",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "90738c37e230e0f127769be448b799dac3cdc03c3a30a555f91bfbb6841917f8"
+  },
+  {
+    "file": "11-foundry-narrow-occupied-gallery.glb",
+    "faceId": 204,
+    "source": {
+      "piece": "9513",
+      "row": 244804,
+      "activePieceIndex": 9429,
+      "group": "1162",
+      "cell": "0,1,7",
+      "center": [
+        -200.265,
+        104.475,
+        206.51
+      ],
+      "half": [
+        1.647,
+        4.475,
+        4.105
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7240153730873862,
+        "z": 0,
+        "w": 0.6897838353666553
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 32,
+        "pitch": 2.9
+      },
+      "meshHash": "90a4d5c721a5ad018ae8c47b8830511cd7fff748719664d69d7331957159e376",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 180
+    },
+    "design": "11-foundry-narrow-occupied-gallery",
+    "triangles": 226,
+    "vertices": 678,
+    "sha256": "a21a53b682cc060d6526eca2c47fd3e186f7d1987168d3550dd54f336f3807ea"
+  },
+  {
+    "file": "14-foundry-low-phase68-pier-cassette.glb",
+    "faceId": 182,
+    "source": {
+      "piece": "9484",
+      "row": 244748,
+      "activePieceIndex": 9400,
+      "group": "1162",
+      "cell": "0,1,7",
+      "center": [
+        -199.202,
+        66.8,
+        206.584
+      ],
+      "half": [
+        1.5195,
+        2.8,
+        3.04
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7240153730873862,
+        "z": 0,
+        "w": 0.6897838353666553
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 32,
+        "pitch": 2.9
+      },
+      "meshHash": "ba561f642bfd907202cf0771e180bfebb206bb9d68a8a444a48389926aff1fa5",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 72
+    },
+    "design": "14-foundry-low-phase68-pier-cassette",
+    "triangles": 34,
+    "vertices": 102,
+    "sha256": "c0531ef85099db80fd8fa5e3716860ebe4ebbc6bb5c719206333f0749d0075b2"
+  },
+  {
+    "file": "17-mid-rise-broad-court-shaft.glb",
+    "faceId": 234,
+    "source": {
+      "piece": "17529",
+      "row": 254125,
+      "activePieceIndex": 17349,
+      "group": "1843",
+      "cell": "4,1,2",
+      "center": [
+        19.703,
+        73,
+        -78.413
+      ],
+      "half": [
+        5.748000000000001,
+        9,
+        3.170500000000004
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 28,
+        "pitch": 2.9
+      },
+      "meshHash": "eefbdf34086abb8ba871fdf17b130dc38681c72a345bc021cd267740a32cd746",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 109
+    },
+    "design": "17-mid-rise-broad-court-shaft",
+    "triangles": 82,
+    "vertices": 246,
+    "sha256": "bedb2f86deaad59de2fbac89c683d56fa35c87d62ac65c631f49b9f6d02b47dc"
+  },
+  {
+    "file": "18-lower-short-home-basement-fascia.glb",
+    "faceId": 238,
+    "source": {
+      "piece": "20494",
+      "row": 258509,
+      "activePieceIndex": 20306,
+      "group": "2388",
+      "cell": "0,6,2",
+      "center": [
+        -201.923,
+        398.825,
+        -76.943
+      ],
+      "half": [
+        2.95,
+        2.875,
+        1.98
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.763294489715478,
+        "z": 0,
+        "w": 0.6460507116086074
+      },
+      "face": 4,
+      "paint": {
+        "as": 64,
+        "tint": 168,
+        "pitch": 2.9
+      },
+      "meshHash": "99ac2bec9faf3a92e5cc84185b01790ef7b4f81450021b4ce4fd1ee8a801074a",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 16
+    },
+    "design": "18-lower-short-home-basement-fascia",
+    "triangles": 66,
+    "vertices": 198,
+    "sha256": "b93d4b7dd2571a1449c5705077af77d36cc4c17c9811813929120acb5789f3e0"
+  },
+  {
+    "file": "20-upper-phase72-mid-gallery-weathercap.glb",
+    "faceId": 242,
+    "source": {
+      "piece": "21456",
+      "row": 260044,
+      "activePieceIndex": 21311,
+      "group": "2612",
+      "cell": "6,6,2",
+      "center": [
+        186.309,
+        399.6,
+        -102.791
+      ],
+      "half": [
+        3.5,
+        4.6,
+        4
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7230153768389717,
+        "z": 0,
+        "w": 0.6908319367649414
+      },
+      "face": 4,
+      "paint": {
+        "as": 72,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "ff1d350740512b544529fa0ba029c188ffcd9ae8717de162721d221f2b6ec443",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 36
+    },
+    "design": "20-upper-phase72-mid-gallery-weathercap",
+    "triangles": 162,
+    "vertices": 486,
+    "sha256": "a9ba4d6bdb630349c93d3bfd2d083a35caec83659cadada5a1bf5c8473c5d1e5"
+  },
+  {
+    "file": "15-upper-deep-single-floor-weather-course.glb",
+    "faceId": 270,
+    "source": {
+      "piece": "25243",
+      "row": 268008,
+      "activePieceIndex": 25079,
+      "group": "3147",
+      "cell": "0,4,5",
+      "center": [
+        -224.411,
+        295.25,
+        84.388
+      ],
+      "half": [
+        3.6315,
+        1.5,
+        2.6465
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8509623991143992,
+        "z": 0,
+        "w": 0.5252266132760849
+      },
+      "face": 4,
+      "paint": {
+        "as": 75,
+        "tint": 100,
+        "pitch": 2.9
+      },
+      "meshHash": "1e2f80361fc829d103d83c16936070968039e52eca0f5e3909f898461dd5a828",
+      "phase": 0.9166666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 221
+    },
+    "design": "15-upper-deep-single-floor-weather-course",
+    "triangles": 66,
+    "vertices": 198,
+    "sha256": "68758de69f5a06472316513e215dfaa4a15319082bad065ae6bd7012adf60103"
+  },
+  {
+    "file": "16-upper-shallow-single-floor-pier-apron.glb",
+    "faceId": 274,
+    "source": {
+      "piece": "25250",
+      "row": 268015,
+      "activePieceIndex": 25086,
+      "group": "3148",
+      "cell": "0,4,5",
+      "center": [
+        -227.084,
+        295.25,
+        92.123
+      ],
+      "half": [
+        3.914,
+        1.5,
+        2.05
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.838523198220311,
+        "z": 0,
+        "w": 0.5448658973053654
+      },
+      "face": 4,
+      "paint": {
+        "as": 75,
+        "tint": 52,
+        "pitch": 2.9
+      },
+      "meshHash": "f580b02e83439a72eae88c1108e6f184410529fd34f4769fd88de3754f2b8365",
+      "phase": 0.9166666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 159
+    },
+    "design": "16-upper-shallow-single-floor-pier-apron",
+    "triangles": 66,
+    "vertices": 198,
+    "sha256": "5ff1d66c1b42f20566cb819bcb306cd3433cc5715a72751bd7cbbfbc2f0929f3"
+  }
+]

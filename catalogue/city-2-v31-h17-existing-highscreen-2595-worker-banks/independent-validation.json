@@ -1,0 +1,162 @@
+{
+  "independentPocketRectangleChecks": 74500,
+  "inwardTriangles": 8592,
+  "exactProtectedTexels": 1200640,
+  "sourceFaces": 100,
+  "sourceCornerByteComparisons": 800,
+  "verifiedCandidateTriangles": 11384,
+  "candidateRecessPockets": 432,
+  "nativeFractionalCoordCount": 5566,
+  "retainedGeometryFaces": 76,
+  "retainedGeometryPockets": 432,
+  "retainedGeometryAddedTriangles": 11184,
+  "screenHeldFaces": 7,
+  "models": {
+    "01-still-pool-lower-core-deep-bay": {
+      "hash": "35dbff859e077dd0e8e295740afc9332ef39a8e4db3980f80badfbcd25cc74c2",
+      "triangles": 194,
+      "vertices": 582,
+      "texture": [
+        53,
+        288
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 0,
+      "screenHeld": false
+    },
+    "11-sky-housing-phase71-short-collar": {
+      "hash": "98473f35e0c55eeb387045cd2df6180e211ba064c63f5ec17af8a72e3fdfdf5e",
+      "triangles": 50,
+      "vertices": 150,
+      "texture": [
+        63,
+        83
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 10,
+      "screenHeld": false
+    },
+    "09-upper-city-phase68-terrace-spandrel": {
+      "hash": "546db6c13576dbd4c95670885fed52c84e1bc8b38858c5d105a981f4d868d10e",
+      "triangles": 290,
+      "vertices": 870,
+      "texture": [
+        112,
+        241
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 18,
+      "screenHeld": false
+    },
+    "08-upper-city-phase64-pier-bay": {
+      "hash": "8a6434b44daf55f1319fdf8652e36197c3ce75f3da9344364329777736aa57c6",
+      "triangles": 218,
+      "vertices": 654,
+      "texture": [
+        100,
+        307
+      ],
+      "minimumNormalAlignment": 0.9999998211860657,
+      "faceId": 96,
+      "screenHeld": false
+    },
+    "07-low-bridge-phase68-gallery-face": {
+      "hash": "76b5801b3d7eb80deb57c0e4c6f65a714fffc50a41ca26e4a8f7113d11abc8f7",
+      "triangles": 82,
+      "vertices": 246,
+      "texture": [
+        75,
+        209
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 38,
+      "screenHeld": false
+    },
+    "12-carp-cables-phase68-short-facade": {
+      "hash": "9da64c6e556847c4ed277d8771536d210a752e126b0b46abd8040968fdd1c3b5",
+      "triangles": 226,
+      "vertices": 678,
+      "texture": [
+        94,
+        153
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 41,
+      "screenHeld": false
+    },
+    "10-upper-city-phase64-wide-panel": {
+      "hash": "b53fdee3d4d7ecf80e5b28c7b792b5429706a02b7b3585d096f7f5c415b39e60",
+      "triangles": 218,
+      "vertices": 654,
+      "texture": [
+        129,
+        187
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 46,
+      "screenHeld": false
+    },
+    "02-still-pool-lower-core-slim-plinth": {
+      "hash": "05e384bc6591b71d80bfdac9bda175ddaa648b954a0c79de6879577fb9a83ce0",
+      "triangles": 218,
+      "vertices": 654,
+      "texture": [
+        86,
+        288
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 56,
+      "screenHeld": false
+    },
+    "04-still-pool-phase72-spandrel-belt": {
+      "hash": "13058d013374be39fa13d15de7354ad16d29aaf8cfb7ae14f8011ce324c14e17",
+      "triangles": 74,
+      "vertices": 222,
+      "texture": [
+        87,
+        210
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 64,
+      "screenHeld": false
+    },
+    "03-still-pool-phase71-jamb-rebates": {
+      "hash": "4639a9a0d00cb991b0698a3d993687a58f49b44cf7df1241bd10de56eaadcd45",
+      "triangles": 146,
+      "vertices": 438,
+      "texture": [
+        87,
+        133
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 80,
+      "screenHeld": false
+    },
+    "05-harbour-phase68-tall-narrow-cassettes": {
+      "hash": "5a5c397e7ce1caf522a9ed7fc8507b9d4fed1fae65880a0f8a1cf32166f0a9ba",
+      "triangles": 290,
+      "vertices": 870,
+      "texture": [
+        68,
+        292
+      ],
+      "minimumNormalAlignment": 0.9999998211860657,
+      "faceId": 91,
+      "screenHeld": false
+    },
+    "06-harbour-phase68-tall-wide-cassettes": {
+      "hash": "24f338d794bfe1bf0f479d5777e4fd4288a19d6a7fd2acbcf45b14d70558d86b",
+      "triangles": 218,
+      "vertices": 654,
+      "texture": [
+        129,
+        358
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 94,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 25,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

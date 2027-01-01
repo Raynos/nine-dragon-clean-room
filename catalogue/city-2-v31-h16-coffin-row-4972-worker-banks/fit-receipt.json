@@ -1,0 +1,199 @@
+{
+  "source": {
+    "source": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 7,
+  "GLBs": 7,
+  "sourceOwners": 16,
+  "sourceFaces": 64,
+  "sourceCameraFacingFaces": 64,
+  "workerMatchedFaces": 34,
+  "actualGuardHoleAddresses": 500,
+  "actualGuardFixtures": 384,
+  "walkBays": 7,
+  "nominalProtectedTexels": 411754,
+  "actualProtectedTexels": 226647,
+  "unionProtectedTexels": 421647,
+  "changedOpaqueTexels": 136920,
+  "opaqueSurfaceM2": 2497.6979690712133,
+  "nonPlanarTrianglesSafe": 7712,
+  "stockOutwardTriangles": 128,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Stock phase64\u201380 use phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Distinct exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "05-coffin-high-banded-spandrel": {
+      "sourceFaces": 12,
+      "changedFaces": 6,
+      "pockets": 47,
+      "candidateTriangles": 3036,
+      "surfaceM2": 1596.407729586716,
+      "pocketAreaM2": 123.7778856255446,
+      "heldNoWorker": 6
+    },
+    "06-coffin-top-pilaster-web": {
+      "sourceFaces": 12,
+      "changedFaces": 6,
+      "pockets": 42,
+      "candidateTriangles": 3290,
+      "surfaceM2": 1710.864300869926,
+      "pocketAreaM2": 204.04876173381396,
+      "heldNoWorker": 6
+    },
+    "02-coffin-low-storey-rebate": {
+      "sourceFaces": 12,
+      "changedFaces": 6,
+      "pockets": 41,
+      "candidateTriangles": 2584,
+      "surfaceM2": 1367.9278127414862,
+      "pocketAreaM2": 103.00177641778578,
+      "heldNoWorker": 6
+    },
+    "03-coffin-transition-buttress": {
+      "sourceFaces": 8,
+      "changedFaces": 4,
+      "pockets": 24,
+      "candidateTriangles": 1872,
+      "surfaceM2": 999.2804904129036,
+      "pocketAreaM2": 77.56034857956004,
+      "heldNoWorker": 4
+    },
+    "01-coffin-core-bearing-foot": {
+      "sourceFaces": 4,
+      "changedFaces": 2,
+      "pockets": 18,
+      "candidateTriangles": 1096,
+      "surfaceM2": 461.95197321419926,
+      "pocketAreaM2": 42.26385238574048,
+      "heldNoWorker": 2
+    },
+    "04-coffin-middle-storey-coffer": {
+      "sourceFaces": 8,
+      "changedFaces": 4,
+      "pockets": 18,
+      "candidateTriangles": 1288,
+      "surfaceM2": 1082.135926927062,
+      "pocketAreaM2": 59.922064978159845,
+      "heldNoWorker": 4
+    },
+    "07-coffin-occupied-window-belt": {
+      "sourceFaces": 8,
+      "changedFaces": 6,
+      "pockets": 18,
+      "candidateTriangles": 1096,
+      "surfaceM2": 790.21431105672,
+      "pocketAreaM2": 39.562375582412315,
+      "heldNoWorker": 2
+    }
+  },
+  "initialStripAddedTriangles": 14134,
+  "designs": {
+    "05-coffin-high-banded-spandrel": {
+      "sourceFaces": 12,
+      "sourceAreaM2": 1596.407729586716,
+      "initialConstrainedTriangles": 1516,
+      "initialGeometryCandidates": 6,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 6,
+      "retainedPockets": 47,
+      "retainedPocketM2": 123.7778856255446,
+      "finalTriangles": 1528,
+      "finalAddedTriangles": 1504
+    },
+    "06-coffin-top-pilaster-web": {
+      "sourceFaces": 12,
+      "sourceAreaM2": 1710.864300869926,
+      "initialConstrainedTriangles": 1360,
+      "initialGeometryCandidates": 6,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 6,
+      "retainedPockets": 42,
+      "retainedPocketM2": 204.04876173381396,
+      "finalTriangles": 1368,
+      "finalAddedTriangles": 1344
+    },
+    "02-coffin-low-storey-rebate": {
+      "sourceFaces": 12,
+      "sourceAreaM2": 1367.9278127414862,
+      "initialConstrainedTriangles": 1008,
+      "initialGeometryCandidates": 6,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 6,
+      "retainedPockets": 41,
+      "retainedPocketM2": 103.00177641778576,
+      "finalTriangles": 1008,
+      "finalAddedTriangles": 984
+    },
+    "03-coffin-transition-buttress": {
+      "sourceFaces": 8,
+      "sourceAreaM2": 999.2804904129036,
+      "initialConstrainedTriangles": 588,
+      "initialGeometryCandidates": 4,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 4,
+      "retainedPockets": 24,
+      "retainedPocketM2": 77.56034857956004,
+      "finalTriangles": 592,
+      "finalAddedTriangles": 576
+    },
+    "01-coffin-core-bearing-foot": {
+      "sourceFaces": 4,
+      "sourceAreaM2": 461.95197321419926,
+      "initialConstrainedTriangles": 428,
+      "initialGeometryCandidates": 2,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 2,
+      "retainedPockets": 18,
+      "retainedPocketM2": 42.26385238574048,
+      "finalTriangles": 440,
+      "finalAddedTriangles": 432
+    },
+    "04-coffin-middle-storey-coffer": {
+      "sourceFaces": 8,
+      "sourceAreaM2": 1082.135926927062,
+      "initialConstrainedTriangles": 448,
+      "initialGeometryCandidates": 4,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 4,
+      "retainedPockets": 18,
+      "retainedPocketM2": 59.922064978159845,
+      "finalTriangles": 448,
+      "finalAddedTriangles": 432
+    },
+    "07-coffin-occupied-window-belt": {
+      "sourceFaces": 8,
+      "sourceAreaM2": 790.21431105672,
+      "initialConstrainedTriangles": 448,
+      "initialGeometryCandidates": 6,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 6,
+      "retainedPockets": 18,
+      "retainedPocketM2": 39.56237558241232,
+      "finalTriangles": 448,
+      "finalAddedTriangles": 432
+    }
+  },
+  "screenGeometryHolds": 0,
+  "retainedGeometryFaces": 34,
+  "retainedPockets": 208,
+  "retainedPocketM2": 650.137065303017,
+  "addedOutwardTriangles": 5704,
+  "finalOutwardTriangles": 5832,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus retained distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane; exact conforming collinear interior edges",
+  "selectedMaterial": "Optional GLB source tone proxy: restrained phase weather and retained physical-pocket-only contrast. Guards exact. Native renderer remains unchanged.",
+  "materialReceipt": {
+    "unionProtectedTexels": 421647,
+    "changedOpaqueTexels": 136920,
+    "opaqueSurfaceM2": 2497.6979690712133,
+    "technique": "Stock hue, existing source-phase opaque weather proxy and physical-pocket-only inset tone/lip variation. Every guard stock and source lamp byte remains exact; renderer shade/native paint unchanged.",
+    "physicalPocketContrastAdditionalTexels": 49956
+  }
+}

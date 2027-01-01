@@ -1,0 +1,52 @@
+{
+  "source": "archive/dive-9000ms",
+  "exactSourceCamera": [
+    7.99467,
+    268.94534,
+    109.7749
+  ],
+  "target": [
+    -20.088576213978136,
+    271.18284207555234,
+    99.46350501450064
+  ],
+  "fov": 52,
+  "sourceTriangles": 372136,
+  "contextCells": 73,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 6407,
+  "trialTargetVisiblePixels": 6378,
+  "stockVisibleOwnerFaces": 5,
+  "trialVisibleOwnerFaces": 5,
+  "exactGuardScreenPixels": 4429,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 4429,
+  "fullFrameSignificantChangePixels": 1608,
+  "fullFrameSignificantChangePercent": 0.2791666666666667,
+  "recessGeomPixels": 877,
+  "visibleGeomPixelsByDesign": {
+    "05-original-transfer-fascia": 0,
+    "01-south-cast-spandrel": 712,
+    "02-tall-east-ward-arcade": 0,
+    "03-high-west-ashlar-panel": 165,
+    "04-north-east-ward-reed-return": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "3": 1,
+    "5": 1350,
+    "7": 3346,
+    "20": 646,
+    "23": 1064
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "3": 1,
+    "5": 1338,
+    "7": 3342,
+    "20": 645,
+    "23": 1052
+  },
+  "occlusionTransitionPixels": 29,
+  "scope": "FrontSide current stock native source frustum and candidate outward face replacement triangles, software z-buffered same recorded flight camera pose incl quaternion roll, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

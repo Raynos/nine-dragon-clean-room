@@ -1,0 +1,46 @@
+{
+  "priorArt": "d1aac27845bc2ae3e56907731877351ca0425def",
+  "priorQueue": "nine-dragon-catalogue/city-2-v31-hour10-review/ranked-remaining-21-lens-owners.json.gz",
+  "priorExcerptSHA256": "d208fc4e1286575457eaa44040138f932dd3599df431b33040c396765a17ebfe",
+  "priorRows": 3,
+  "currentNativeRows": 3,
+  "priorMappedOverlap": 0,
+  "exactSourceMeshHashRejoins": 3,
+  "actualMappedOwners": 3,
+  "geometryOwners": 3,
+  "materialOwners": 3,
+  "fullyHeldOwners": 0,
+  "groups": {
+    "140": {
+      "faces": 8,
+      "stockHeldUnknownWorker": 0,
+      "geometryFaces": 8,
+      "pockets": 122,
+      "changedMaterialFaces": 8,
+      "changedTexels": 141169,
+      "changedM2": 1765.463197067711,
+      "changedGeometryM2": 511.84067741608965,
+      "exactOwners": 2,
+      "actualMappedOwners": 2,
+      "geometryOwners": 2,
+      "materialOwners": 2,
+      "fullyHeldOwners": 0
+    },
+    "2637": {
+      "faces": 4,
+      "stockHeldUnknownWorker": 0,
+      "geometryFaces": 4,
+      "pockets": 32,
+      "changedMaterialFaces": 4,
+      "changedTexels": 30244,
+      "changedM2": 398.94916442807767,
+      "changedGeometryM2": 116.46953099266752,
+      "exactOwners": 1,
+      "actualMappedOwners": 1,
+      "geometryOwners": 1,
+      "materialOwners": 1,
+      "fullyHeldOwners": 0
+    }
+  },
+  "scope": "Only rows marked exact residual uncovered in prior committed 21-lens nonduplication audit and independently joined to current native physical signature+hash; not a count of unique architectural designs, windows remastered, installations or game-ready live production."
+}

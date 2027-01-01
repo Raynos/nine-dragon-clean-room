@@ -1,0 +1,42 @@
+{
+  "sourceFaces": 616,
+  "facesWithStitchedAlignedEdges": 226,
+  "trianglesAddedByConforming": 1144,
+  "finalOutwardTriangles": 26942,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "01-spiral-arc-transfer-rim": {
+      "faces": 204,
+      "finalTriangles": 14688,
+      "trianglesAddedByConforming": 1020
+    },
+    "06-ward-phase-octagonal-spandrel": {
+      "faces": 100,
+      "finalTriangles": 2410,
+      "trianglesAddedByConforming": 4
+    },
+    "03-ward-segment-pilaster": {
+      "faces": 192,
+      "finalTriangles": 5972,
+      "trianglesAddedByConforming": 0
+    },
+    "05-ward-blindback-rhythm": {
+      "faces": 92,
+      "finalTriangles": 1688,
+      "trianglesAddedByConforming": 0
+    },
+    "04-ward-return-buttress": {
+      "faces": 8,
+      "finalTriangles": 224,
+      "trianglesAddedByConforming": 0
+    },
+    "02-wing-landing-drain-nose": {
+      "faces": 20,
+      "finalTriangles": 1960,
+      "trianglesAddedByConforming": 120
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

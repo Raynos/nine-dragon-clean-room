@@ -1,0 +1,93 @@
+{
+  "holds": [
+    {
+      "faceId": 30,
+      "source": {
+        "piece": "6040",
+        "row": 241058,
+        "activePieceIndex": 5953,
+        "group": "894",
+        "cell": "7,1,6",
+        "center": [
+          197.209,
+          98.213,
+          191.046
+        ],
+        "half": [
+          1.5605,
+          3.7375,
+          3.715
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.7225872042241488,
+          "z": 0,
+          "w": 0.6912797785929574
+        },
+        "face": 4,
+        "paint": {
+          "as": 70,
+          "tint": 121,
+          "pitch": 2.9
+        },
+        "meshHash": "915b6d2b3d8dc51942de2317b11d352f4c9aff26a4b57a56269f6fc71e4ed79d",
+        "phase": 0.5,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 104
+      },
+      "design": "07-outer-phase70-octagonal-pier",
+      "rejectedPockets": 3,
+      "rejectedPocketM2": 3.473364029751581,
+      "rejectedTriangles": 104,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 170,
+      "source": {
+        "piece": "5654",
+        "row": 240672,
+        "activePieceIndex": 5567,
+        "group": "894",
+        "cell": "7,1,7",
+        "center": [
+          198.156,
+          78.488,
+          232.89
+        ],
+        "half": [
+          1.5935,
+          2.4875,
+          3.385
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.7219776356683725,
+          "z": 0,
+          "w": 0.6919163920552156
+        },
+        "face": 4,
+        "paint": {
+          "as": 68,
+          "tint": 41,
+          "pitch": 2.9
+        },
+        "meshHash": "696bb7c299c1bad5a973954160ab0f1055ca9de2ffaef51309f46d746b0d01f6",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 24
+      },
+      "design": "05-outer-phase68-double-bay-cassette",
+      "rejectedPockets": 1,
+      "rejectedPocketM2": 1.2196370710711089,
+      "rejectedTriangles": 34,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    }
+  ],
+  "scope": "Source-camera exact aperture guard failures held, stock geometry retained. No shader mask or game state changed."
+}

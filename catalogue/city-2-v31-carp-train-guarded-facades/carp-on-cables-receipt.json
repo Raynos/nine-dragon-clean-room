@@ -1,0 +1,52 @@
+{
+  "source": "golden/carp-on-cables",
+  "exactSourceCamera": [
+    -100,
+    392,
+    -80
+  ],
+  "target": [
+    -150,
+    378,
+    -122
+  ],
+  "fov": 50,
+  "sourceTriangles": 276515,
+  "contextCells": 19,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 5836,
+  "trialTargetVisiblePixels": 5823,
+  "stockVisibleOwnerFaces": 5,
+  "trialVisibleOwnerFaces": 5,
+  "exactGuardScreenPixels": 3763,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 3763,
+  "fullFrameSignificantChangePixels": 581,
+  "fullFrameSignificantChangePercent": 0.10086805555555556,
+  "recessGeomPixels": 293,
+  "visibleGeomPixelsByDesign": {
+    "03-cruciform-service-web": 0,
+    "02-double-lip-deck-fascia": 0,
+    "01-buttressed-pedestal-reveal": 0,
+    "04-faceted-terrace-cassette": 248,
+    "05-deep-loggia-spandrel": 45
+  },
+  "visibleStockOwnerPixelCounts": {
+    "47": 1,
+    "48": 1710,
+    "51": 795,
+    "52": 2115,
+    "55": 1215
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "47": 1,
+    "48": 1705,
+    "51": 791,
+    "52": 2115,
+    "55": 1211
+  },
+  "occlusionTransitionPixels": 13,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

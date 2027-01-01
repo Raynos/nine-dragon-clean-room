@@ -1,0 +1,309 @@
+(node:7) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./tools/cut-pictures" without a file extension (vite.pages.config.ts:4:29). Add the file extension
+  - import "./tools/import-again" without a file extension (vite.pages.config.ts:5:30). Add the file extension
+  - import "./tools/join-code" without a file extension (vite.pages.config.ts:6:28). Add the file extension
+  - import "./tools/packed-heads" without a file extension (vite.pages.config.ts:7:29). Add the file extension
+  - import "./tools/physics-file" without a file extension (vite.pages.config.ts:8:29). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+`output.codeSplitting.groups[1].name` is a function. Set `output.codeSplitting.groups[1].debugName` so the bundler timing report can identify this group.
+`output.codeSplitting.groups[2].name` is a function. Set `output.codeSplitting.groups[2].debugName` so the bundler timing report can identify this group.
+`output.codeSplitting.groups[3].name` is a function. Set `output.codeSplitting.groups[3].debugName` so the bundler timing report can identify this group.
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.8s of the 25.5s build (19%).
+
+  total  %build  calls   avg   max  callback
+   4.8s     19%      1  4.8s  4.8s  plugin vite:asset-import-meta-url · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.6s of the 10.3s build (45%).
+
+  total  %build  calls   avg   max  callback
+   4.6s     45%      1  4.6s  4.6s  plugin vite:asset-import-meta-url · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 1.9s of the 10.7s build (17%).
+
+  total  %build  calls   avg   max  callback
+   1.8s     17%      1  1.8s  1.8s  plugin vite:asset-import-meta-url · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 2.0s of the 6.9s build (29%).
+
+  total  %build  calls   avg   max  callback
+   2.0s     29%      1  2.0s  2.0s  plugin vite:asset-import-meta-url · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 6.0s of the 11.2s build (54%).
+
+  total  %build  calls   avg   max  callback
+   5.7s     51%      1  5.7s  5.7s  plugin vite:worker-import-meta-url · transform
+      -       -      2     -     -  plugin vite:asset-import-meta-url · transform
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/crowd/cut.ts is dynamically imported by src/crowd/making.ts but also statically imported by src/crowd/view.ts, src/crowd/wardrobe.ts, src/districts/four-towers/evening.ts, dynamic import will not move module into another chunk.
+
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 10.3s of the 29.0s build (35%).
+
+  total  %build  calls    avg    max  callback
+   2.2s      8%    427  5.2ms  149ms  plugin nine-dragon-cut-pictures · load
+      -       -   3805      -      -  plugin vite:asset · load
+      -       -      6      -      -  plugin vite:worker-import-meta-url · transform
+      -       -      3      -      -  plugin vite:asset-import-meta-url · transform
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 4000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/zone/city/district.ts is dynamically imported by src/zone/city/ahead.ts, src/zone/open.ts, src/zone/open/city-chart.ts, src/zone/open/later.ts, src/zone/open/road.ts, ... but also statically imported by pages/one/missions.ts, pages/one/page.ts, pages/one/pause.ts, src/districts/black-streets/look.ts, src/districts/dragon-gate/south.ts, ..., dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/zone/city/now.ts is dynamically imported by pages/one/page.ts, src/zone/open/city-chart.ts, src/zone/open/whereabouts.ts but also statically imported by pages/one/game.ts, src/bow/replay.ts, src/districts/cloud-gardens/kitchen.ts, src/districts/kite-makers/sail-court-flight.ts, src/districts/mill-roofs/hoist.ts, ..., dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/zone/city/stream.ts is dynamically imported by src/zone/city/early.ts but also statically imported by src/zone/city/open.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/bell-round/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/bell-round/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/bell-school/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/bell-school/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/bird-market/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/bird-market/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/black-streets-west/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/black-streets-west/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/black-streets/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/black-streets/look.ts, src/districts/black-streets/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/boat-yards/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/boat-yards/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/carousel-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/carousel-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/casting-floor/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/casting-floor/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/chess-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/chess-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/cloud-gardens/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/cloud-gardens/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/coffin-river/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/coffin-river/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/coffin-wall/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/coffin-wall/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/coil-steps/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/coil-steps/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/dam-gardens/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/dam-gardens/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/dam-meadow/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/dam-meadow/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/dragon-gate/indoors.ts is dynamically imported by src/zone/open/rooms.ts but also statically imported by src/districts/dragon-gate/people.ts, src/districts/dragon-gate/rooms-open.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/dyers-hall/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/dyers-hall/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/east-bridge/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/east-bridge/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/east-stairs/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/east-stairs/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/engine-watch/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/engine-watch/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/floating-market/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/floating-market/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/foundry-homes/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/foundry-homes/shift.ts, src/districts/foundry-homes/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/foundry-stair/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/foundry-stair/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/foundry/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/foundry/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/gold-street/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/gold-street/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/golden-carp/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/golden-carp/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/goodnight-bridge-east/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/goodnight-bridge-east/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/goodnight-bridge-end/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/goodnight-bridge-end/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/goodnight-bridge-west/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/goodnight-bridge-west/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/goodnight-bridge/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/goodnight-bridge/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/gorge-lift/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/gorge-lift/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/gorge-stairs/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/gorge-stairs/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/hanging-galleries/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/hanging-galleries/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/hum-stair/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/hum-stair/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/ice-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/ice-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/kitchen-line-arm/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/kitchen-line-arm/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/kitchen-line/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/kitchen-line/zone.ts, src/zone/neighbourhood/kitchen-line/shift.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/kite-fall/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/kite-fall/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/kite-lift/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/kite-lift/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/kite-makers/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/kite-makers/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/kite-roofs/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/kite-roofs/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/lantern-hoist/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/lantern-hoist/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/lantern-terrace/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/lantern-terrace/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/lantern-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/lantern-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/last-roof/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/last-roof/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/letter-walk/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/letter-walk/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/linen-walk/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/linen-walk/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/low-bridge/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/low-bridge/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/low-road-east/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/low-road-east/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/low-road/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/low-road/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/lunch-line/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/lunch-line/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/market-bank/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/market-bank/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/mask-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/mask-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/meal-rail/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/meal-rail/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/mill-roofs/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/mill-roofs/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/noodle-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/noodle-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/north-dam/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/north-dam/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/north-road-east/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/north-road-east/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/north-road/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/north-road/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/painters-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/painters-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/west-market/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/porters-row/people.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/porters-row/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/porters-row/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/pot-line/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/pot-line/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/radio-lane/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/radio-lane/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/rain-garden/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/rain-garden/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/red-door/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/red-door/zone.ts, src/one/stories/city/the-burying.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/ring-above/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/ring-above/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/ring-below/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/ring-below/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/ring-foot/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/ring-foot/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/riverside-street/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/riverside-street/zone.ts, src/one/stories/city/goodnight.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/riverside/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/riverside/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/rope-street/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/rope-street/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/round-hall/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/round-hall/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/round-tower/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/round-tower/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/sail-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/sail-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/scrap-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/scrap-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/shadow-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/shadow-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/shutter-street/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/shutter-street/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/sign-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/sign-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/slag-heap/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/slag-heap/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/slag-road/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/slag-road/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/stair-below-red-door/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/stair-below-red-door/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/stair-to-red-door/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/stair-to-red-door/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/station-road-end/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/station-road-end/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/station-road-north/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/station-road-north/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/station-road-south/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/station-road-south/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/station-road/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/station-road/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/swallow-walk/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/swallow-walk/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/tea-terraces/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/tea-terraces/look.ts, src/districts/tea-terraces/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/temple-stair-low/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/temple-stair-low/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/temple-stair/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/temple-stair/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/temple-street/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/one/stories/city/the-burying.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/temple-yard/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/temple-yard/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/the-arches/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/the-arches/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/the-well/indoors.ts is dynamically imported by src/zone/open/rooms.ts but also statically imported by src/districts/the-well/people.ts, src/districts/the-well/rooms-open.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/tower-bridge/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/tower-bridge/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/tower-stair/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/tower-stair/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/under-market/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/under-market/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/village-wheel/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/village-wheel/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/wash-steps/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/wash-steps/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/wheel-makers/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/wheel-makers/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/districts/wire-bridge/people.ts is dynamically imported by src/zone/open/people.ts, src/zone/thief.ts but also statically imported by src/districts/wire-bridge/zone.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/zone/city/road.ts is dynamically imported by src/zone/open/later.ts, src/zone/open/road.ts but also statically imported by src/zone/open/road.ts, src/zone/wire/guide.ts, dynamic import will not move module into another chunk.
+
+<anonymous_script>:1
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at file://<private-stock-worktree>/tools/films.mjs:31:95
+    at Array.map (<anonymous>)
+    at file://<private-stock-worktree>/tools/films.mjs:31:76
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0
+file://<private-stock-worktree>/tools/site.mjs:25
+  if (done.status !== 0) throw new Error(`${command} ${args.join(' ')}: exit ${done.status}`);
+                               ^
+
+Error: node <private-stock-worktree>/tools/films.mjs <private-stock-worktree>/dist-site/next/films --playable: exit 1
+    at run (file://<private-stock-worktree>/tools/site.mjs:25:32)
+    at file://<private-stock-worktree>/tools/site.mjs:34:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0

@@ -1,0 +1,75 @@
+{
+  "source": "reaim/5053-zone-coffin-row",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "reaim/5053-zone-coffin-row",
+    "kind": "same current source authored eye/hero and original FOV, target-only reaim",
+    "mark": "coffin-row/stop",
+    "feet": {
+      "x": -85.00023196481773,
+      "y": 159.04000000000002,
+      "z": -106.99102158631226
+    },
+    "headingDegrees": 315,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 8.63937979737193,
+    "eyes": [
+      -80.41742746659294,
+      161.379484998911,
+      -110.85566279582595
+    ],
+    "target": [
+      68.16551914681763,
+      158.36663477039178,
+      -107.23976344264793
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "2,2,2"
+    ],
+    "stockSolids": 1708,
+    "fov": 52,
+    "sourceOriginalTarget": [
+      -94.42193279858637,
+      158.59602297970972,
+      -96.85115746383255
+    ],
+    "sourceAuthoredLensId": "zone/coffin-row"
+  },
+  "eye": [
+    -80.41742746659294,
+    161.379484998911,
+    -110.85566279582595
+  ],
+  "at": [
+    68.16551914681763,
+    158.36663477039178,
+    -107.23976344264793
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 531796,
+  "vertices": 1124652,
+  "cells": 80,
+  "nearTarget": 0,
+  "farTarget": 284,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Same current authored source eye/hero target-only reaim + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

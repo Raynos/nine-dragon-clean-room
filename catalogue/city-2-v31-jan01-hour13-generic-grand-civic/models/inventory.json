@@ -1,0 +1,46 @@
+{
+  "scope": "Five independent generic major civic architectural studies, source-neutral art, not integration.",
+  "modelDesigns": 5,
+  "models": [
+    {
+      "file": "monumental-circular-colonnade.glb",
+      "uniqueStoredIndexedTriangles": 5568,
+      "renderedNodeInstanceTriangles": 66816,
+      "nodeInstances": 12,
+      "bytes": 285648,
+      "SHA256": "27b7cea16278d3c4151e64ebcdef701546fbb8ecf2a879b256f741e43db98ea1"
+    },
+    {
+      "file": "tall-timber-nave-screen.glb",
+      "uniqueStoredIndexedTriangles": 15492,
+      "renderedNodeInstanceTriangles": 15492,
+      "nodeInstances": 1,
+      "bytes": 977360,
+      "SHA256": "a835de96a85ed4320c78199bdddd711bf0095bd1d9b4c7a092b30e03ef4d9199"
+    },
+    {
+      "file": "layered-jade-gold-eaves.glb",
+      "uniqueStoredIndexedTriangles": 16448,
+      "renderedNodeInstanceTriangles": 16448,
+      "nodeInstances": 1,
+      "bytes": 1338328,
+      "SHA256": "4204af886fb6d91585a54f904de23da59a8b7af2766588cf5d1c4cae508e6eb7"
+    },
+    {
+      "file": "radial-stone-bronze-cornice.glb",
+      "uniqueStoredIndexedTriangles": 1424,
+      "renderedNodeInstanceTriangles": 34176,
+      "nodeInstances": 24,
+      "bytes": 94764,
+      "SHA256": "37137f79f5b3d97a48b3b35ce3c8272e2a6b96c72ca09c3303799f912f7eaa60"
+    },
+    {
+      "file": "suspended-timber-deck-boom-bank.glb",
+      "uniqueStoredIndexedTriangles": 10200,
+      "renderedNodeInstanceTriangles": 10200,
+      "nodeInstances": 1,
+      "bytes": 638584,
+      "SHA256": "8e159fe84840c1a208428d321762b12e9033c82cc97dd555336462c1818125b5"
+    }
+  ]
+}

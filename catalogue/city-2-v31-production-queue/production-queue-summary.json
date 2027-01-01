@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "totalOwnerGroups": 2442,
+  "sourceHousingGroups": 2346,
+  "structuralFaceOnlyGroups": 96,
+  "housingGroupsWithoutMatchedFace": 82,
+  "housingBlocks": 8857,
+  "windowViews": 186708,
+  "unresolvedFaceAddresses": 1751,
+  "unresolvedWindowViews": 8547,
+  "catchAllGroup0WindowViews": 8185,
+  "currentRoutePositiveOwnerGroups": 46,
+  "earlierFixedPositiveOwnerGroups": 132,
+  "knownCandidateGroups": 11,
+  "newCandidateCommissions": 6,
+  "scope": "Commissioning envelopes only. Zero verified installed/live in these packages is evidence status, not a claim that the upstream game has no assets. No group stock count is a remaster completion count. Current raw route hits and older weighted fixed-camera score kept separate."
+}

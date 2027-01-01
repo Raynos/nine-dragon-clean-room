@@ -1,0 +1,501 @@
+[
+  {
+    "id": "zone/last-street",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "engine-row-last/street",
+    "feet": {
+      "x": -187.9,
+      "y": 400.13,
+      "z": -195.4
+    },
+    "headingDegrees": 0,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.141592653589793,
+    "eyes": [
+      -188.52,
+      402.469484998911,
+      -201.3732461436471
+    ],
+    "target": [
+      -188.52,
+      399.6860229797097,
+      -181.5678847688157
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "0,5,0",
+      "0,5,1",
+      "0,6,0",
+      "0,6,1",
+      "1,5,0",
+      "1,5,1",
+      "1,6,0",
+      "1,6,1"
+    ],
+    "stockSolids": 13520,
+    "fov": 52
+  },
+  {
+    "id": "zone/gold-street",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "gold-street/stop",
+    "feet": {
+      "x": -149.2,
+      "y": 325.18,
+      "z": -183.4
+    },
+    "headingDegrees": 0,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.141592653589793,
+    "eyes": [
+      -149.82,
+      327.519484998911,
+      -189.3732461436471
+    ],
+    "target": [
+      -149.82,
+      324.73602297970973,
+      -169.5678847688157
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "1,4,0",
+      "1,4,1",
+      "1,5,0",
+      "1,5,1"
+    ],
+    "stockSolids": 11589,
+    "fov": 52
+  },
+  {
+    "id": "zone/goodnight-bridge",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": [
+      -44,
+      337.85,
+      -63.6,
+      90
+    ],
+    "feet": {
+      "x": -44,
+      "y": 337.85,
+      "z": -63.6
+    },
+    "headingDegrees": 90,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      -49.97324614364708,
+      340.18948499891104,
+      -62.980000000000004
+    ],
+    "target": [
+      -30.167884768815675,
+      337.40602297970975,
+      -62.98
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,4,2",
+      "3,4,3",
+      "3,5,2",
+      "3,5,3"
+    ],
+    "stockSolids": 1268,
+    "fov": 52
+  },
+  {
+    "id": "zone/rope-walk",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "goodnight-bridge-west/yard",
+    "feet": {
+      "x": -144.6,
+      "y": 337.8,
+      "z": -53.6
+    },
+    "headingDegrees": 225,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 7.0685834705770345,
+    "eyes": [
+      -139.9378709417951,
+      340.13948499891103,
+      -49.81468335046641
+    ],
+    "target": [
+      -153.9423762737885,
+      337.35602297970973,
+      -63.819188682459824
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "1,4,2",
+      "1,4,3",
+      "1,5,2",
+      "1,5,3",
+      "2,4,2",
+      "2,4,3",
+      "2,5,2",
+      "2,5,3"
+    ],
+    "stockSolids": 8771,
+    "fov": 52
+  },
+  {
+    "id": "zone/dragon-gate",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "dragon-gate/start",
+    "feet": {
+      "x": -2.6,
+      "y": 250.05,
+      "z": 88.6
+    },
+    "headingDegrees": 0,
+    "requestedPitch": -6,
+    "zoom": 1.35,
+    "actualPitch": -0.10471975511965977,
+    "actualYaw": 3.141592653589793,
+    "eyes": [
+      -3.2199999999999993,
+      252.17457967474596,
+      82.65752134376726
+    ],
+    "target": [
+      -3.2200000000000015,
+      250.08401040939287,
+      102.54795925113272
+    ],
+    "arm": 5.975211489971495,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,3,5",
+      "3,4,5",
+      "4,3,5",
+      "4,4,5"
+    ],
+    "stockSolids": 2929,
+    "fov": 52
+  },
+  {
+    "id": "zone/red-door",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "red-door/south",
+    "feet": {
+      "x": 176.34545000000003,
+      "y": 192.05,
+      "z": 62.721450000000004
+    },
+    "headingDegrees": 90,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      170.37220385635294,
+      194.389484998911,
+      63.34144345136152
+    ],
+    "target": [
+      190.17756523118436,
+      191.6060229797097,
+      63.34144345136153
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,2,4",
+      "6,2,5",
+      "6,3,4",
+      "6,3,5",
+      "7,2,5",
+      "7,3,4",
+      "7,3,5"
+    ],
+    "stockSolids": 10949,
+    "fov": 52
+  },
+  {
+    "id": "zone/swallow-walk",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "swallow-walk/stop",
+    "feet": {
+      "x": 196.8,
+      "y": 192.10000000000002,
+      "z": 162.4
+    },
+    "headingDegrees": 5,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.2288591161895095,
+    "eyes": [
+      195.66175658291897,
+      194.439484998911,
+      156.50352042180538
+    ],
+    "target": [
+      197.38790756392817,
+      191.65602297970972,
+      176.23351641720348
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,2,6",
+      "6,3,6",
+      "7,2,6",
+      "7,3,6"
+    ],
+    "stockSolids": 11251,
+    "fov": 52
+  },
+  {
+    "id": "zone/low-bridge",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "low-bridge/stop",
+    "feet": {
+      "x": -91.6,
+      "y": 160.10000000000002,
+      "z": -2.6
+    },
+    "headingDegrees": 90,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      -97.57324614364707,
+      162.439484998911,
+      -1.980000000000001
+    ],
+    "target": [
+      -77.76788476881566,
+      159.65602297970972,
+      -1.9799999999999975
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "2,2,3",
+      "2,2,4"
+    ],
+    "stockSolids": 3371,
+    "fov": 52
+  },
+  {
+    "id": "zone/sparrow-town",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "sparrow-town/stop",
+    "feet": {
+      "x": 190.66473376050726,
+      "y": 103.05,
+      "z": 192.41154263825118
+    },
+    "headingDegrees": 340,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 9.075712110370514,
+    "eyes": [
+      192.12504354868219,
+      105.38946392350327,
+      186.58661574173084
+    ],
+    "target": [
+      185.35121101264568,
+      102.60600190430196,
+      205.19756767765816
+    ],
+    "arm": 6.031777903774087,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,1,6",
+      "6,1,7",
+      "7,1,6",
+      "7,1,7"
+    ],
+    "stockSolids": 6655,
+    "fov": 52
+  },
+  {
+    "id": "zone/scrap-yard",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "scrap-yard/top",
+    "feet": {
+      "x": -126,
+      "y": 74.28,
+      "z": 121.5
+    },
+    "headingDegrees": 45,
+    "requestedPitch": 0,
+    "zoom": 1.35,
+    "actualPitch": 0,
+    "actualYaw": 3.9269908169872414,
+    "eyes": [
+      -130.54316106912358,
+      75.78,
+      117.83365133954776
+    ],
+    "target": [
+      -116.40102544539263,
+      75.78,
+      131.97578696327872
+    ],
+    "arm": 5.805000000000001,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "1,0,5",
+      "1,0,6",
+      "1,1,5",
+      "1,1,6",
+      "2,0,5",
+      "2,0,6",
+      "2,1,5",
+      "2,1,6"
+    ],
+    "stockSolids": 12484,
+    "fov": 52
+  },
+  {
+    "id": "zone/riverside",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": [
+      -63,
+      64.05,
+      -90,
+      180
+    ],
+    "feet": {
+      "x": -63,
+      "y": 64.05,
+      "z": -90
+    },
+    "headingDegrees": 180,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 6.283185307179586,
+    "eyes": [
+      -62.38,
+      66.389484998911,
+      -84.02675385635293
+    ],
+    "target": [
+      -62.379999999999995,
+      63.60602297970969,
+      -103.83211523118433
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "2,0,2",
+      "2,1,2",
+      "3,0,2",
+      "3,1,2"
+    ],
+    "stockSolids": 2865,
+    "fov": 52
+  },
+  {
+    "id": "golden/red-front",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "red-door/south",
+    "feet": {
+      "x": 176.34545000000003,
+      "y": 192.05,
+      "z": 62.721450000000004
+    },
+    "headingDegrees": 90,
+    "requestedPitch": 2,
+    "zoom": 1.05,
+    "actualPitch": 0.03490658503988659,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      171.87730243867975,
+      193.39396884895604,
+      63.34145
+    ],
+    "target": [
+      191.86511897906166,
+      194.09195878300605,
+      63.34145000000001
+    ],
+    "arm": 4.470871095192576,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,2,4",
+      "6,2,5",
+      "6,3,4",
+      "6,3,5",
+      "7,2,5",
+      "7,3,4",
+      "7,3,5"
+    ],
+    "stockSolids": 10949,
+    "fov": 52
+  },
+  {
+    "id": "golden/river",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": [
+      -63,
+      64.05,
+      -90,
+      180
+    ],
+    "feet": {
+      "x": -63,
+      "y": 64.05,
+      "z": -90
+    },
+    "headingDegrees": 180,
+    "requestedPitch": -6,
+    "zoom": 0.9,
+    "actualPitch": -0.10471975511965977,
+    "actualYaw": 6.283185307179586,
+    "eyes": [
+      -62.38,
+      65.96638644983062,
+      -86.0383475625115
+    ],
+    "target": [
+      -62.379999999999995,
+      63.875817184477555,
+      -105.92878546987697
+    ],
+    "arm": 3.983474326647663,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "2,0,2",
+      "2,1,2",
+      "3,0,2",
+      "3,1,2"
+    ],
+    "stockSolids": 2865,
+    "fov": 52
+  }
+]

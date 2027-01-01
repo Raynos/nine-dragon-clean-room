@@ -1,0 +1,271 @@
+{
+  "scope": "Actual Three r187 CPU WGSLNodeBuilder with exact source Vite transform, stock vs phase80. Offline mesh/no lights, dummy texture canvas, no GPU or render; not byte-identical full BatchedMesh/PBR capture shader, but exact material graph and evidence of emitted derivative/texture sampling in conditional branches. Diagnostic suppression observed; static branch ancestry does not prove dynamic divergence or GPU cause.",
+  "cases": [
+    {
+      "file": "stock.wgsl",
+      "sha256": "a1523b6e69463b460b97dc699dd5a840c5852f68428a011639afd11d480a89bd",
+      "lines": 7735,
+      "derivativeDiagnosticDisabled": true,
+      "allDerivativeCalls": {
+        "lines": 136,
+        "operatorOccurrences": 153,
+        "fwidth": 64,
+        "dpdx": 5,
+        "dpdy": 5,
+        "textureSampleImplicit": 79
+      },
+      "insideEmittedIf": {
+        "lines": 127,
+        "operatorOccurrences": 143,
+        "fwidth": 62,
+        "dpdx": 4,
+        "dpdy": 4,
+        "textureSampleImplicit": 73
+      },
+      "insidePhase80ReliefTagPositive": {
+        "lines": 0,
+        "operatorOccurrences": 0,
+        "fwidth": 0,
+        "dpdx": 0,
+        "dpdy": 0,
+        "textureSampleImplicit": 0
+      },
+      "phase80ReliefTagPositiveRepresentativeCalls": []
+    },
+    {
+      "file": "phase80.wgsl",
+      "sha256": "d0d8b4f6f0faf31092b1a40a818d5baa159a836b7260e1c19207f6f0f37b683f",
+      "lines": 8106,
+      "derivativeDiagnosticDisabled": true,
+      "allDerivativeCalls": {
+        "lines": 146,
+        "operatorOccurrences": 163,
+        "fwidth": 69,
+        "dpdx": 5,
+        "dpdy": 5,
+        "textureSampleImplicit": 84
+      },
+      "insideEmittedIf": {
+        "lines": 137,
+        "operatorOccurrences": 153,
+        "fwidth": 67,
+        "dpdx": 4,
+        "dpdy": 4,
+        "textureSampleImplicit": 78
+      },
+      "insidePhase80ReliefTagPositive": {
+        "lines": 10,
+        "operatorOccurrences": 10,
+        "fwidth": 5,
+        "dpdx": 0,
+        "dpdy": 0,
+        "textureSampleImplicit": 5
+      },
+      "phase80ReliefTagPositiveRepresentativeCalls": [
+        {
+          "line": 1075,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "textureSample"
+          ]
+        },
+        {
+          "line": 1076,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "textureSample"
+          ]
+        },
+        {
+          "line": 1077,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "textureSample"
+          ]
+        },
+        {
+          "line": 1079,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "textureSample"
+          ]
+        },
+        {
+          "line": 1084,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "fwidth"
+          ]
+        },
+        {
+          "line": 1156,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "fwidth"
+          ]
+        },
+        {
+          "line": 1160,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "fwidth"
+          ]
+        },
+        {
+          "line": 1173,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "fwidth"
+          ]
+        },
+        {
+          "line": 1201,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "fwidth"
+          ]
+        },
+        {
+          "line": 1206,
+          "braceDepth": 3,
+          "ifAncestors": [
+            "ELSE ( nodeConst3 == 4.0 )",
+            "nodeConst78"
+          ],
+          "ops": [
+            "textureSample"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "phase80-uniform-tag.wgsl",
+      "sha256": "1ffbdf3d7148d976775b4ccf7608d3f16046781ff8da5344ffb0ec1111aa562b",
+      "lines": 3001,
+      "derivativeDiagnosticDisabled": true,
+      "allDerivativeCalls": {
+        "lines": 76,
+        "operatorOccurrences": 87,
+        "fwidth": 46,
+        "dpdx": 5,
+        "dpdy": 5,
+        "textureSampleImplicit": 31
+      },
+      "insideEmittedIf": {
+        "lines": 67,
+        "operatorOccurrences": 77,
+        "fwidth": 44,
+        "dpdx": 4,
+        "dpdy": 4,
+        "textureSampleImplicit": 25
+      },
+      "insidePhase80ReliefTagPositive": {
+        "lines": 0,
+        "operatorOccurrences": 0,
+        "fwidth": 0,
+        "dpdx": 0,
+        "dpdy": 0,
+        "textureSampleImplicit": 0
+      },
+      "phase80ReliefTagPositiveRepresentativeCalls": []
+    },
+    {
+      "file": "relief-basic.wgsl",
+      "sha256": "b8a209565ee4976b49541838d8ce2aa5a9888ca684ce9d9bec607f1313a826c5",
+      "lines": 53,
+      "derivativeDiagnosticDisabled": true,
+      "allDerivativeCalls": {
+        "lines": 0,
+        "operatorOccurrences": 0,
+        "fwidth": 0,
+        "dpdx": 0,
+        "dpdy": 0,
+        "textureSampleImplicit": 0
+      },
+      "insideEmittedIf": {
+        "lines": 0,
+        "operatorOccurrences": 0,
+        "fwidth": 0,
+        "dpdx": 0,
+        "dpdy": 0,
+        "textureSampleImplicit": 0
+      },
+      "insidePhase80ReliefTagPositive": {
+        "lines": 0,
+        "operatorOccurrences": 0,
+        "fwidth": 0,
+        "dpdx": 0,
+        "dpdy": 0,
+        "textureSampleImplicit": 0
+      },
+      "phase80ReliefTagPositiveRepresentativeCalls": []
+    },
+    {
+      "file": "relief-procedural.wgsl",
+      "sha256": "54dc879b03737530a147c66eb86533ba9b3aa65e742368b58d61f192c3691e39",
+      "lines": 119,
+      "derivativeDiagnosticDisabled": true,
+      "allDerivativeCalls": {
+        "lines": 1,
+        "operatorOccurrences": 2,
+        "fwidth": 0,
+        "dpdx": 1,
+        "dpdy": 1,
+        "textureSampleImplicit": 0
+      },
+      "insideEmittedIf": {
+        "lines": 0,
+        "operatorOccurrences": 0,
+        "fwidth": 0,
+        "dpdx": 0,
+        "dpdy": 0,
+        "textureSampleImplicit": 0
+      },
+      "insidePhase80ReliefTagPositive": {
+        "lines": 0,
+        "operatorOccurrences": 0,
+        "fwidth": 0,
+        "dpdx": 0,
+        "dpdy": 0,
+        "textureSampleImplicit": 0
+      },
+      "phase80ReliefTagPositiveRepresentativeCalls": []
+    }
+  ]
+}

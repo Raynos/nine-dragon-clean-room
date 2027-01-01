@@ -1,0 +1,11 @@
+{
+  "source": "c7cd286cee4e531283634407392ca300b0b25588",
+  "camera": "golden/train-bridge",
+  "fullGroupBroadVisiblePixels": 60287,
+  "matchedCurrentRows": 118,
+  "targetBroadVisiblePixels": 42023,
+  "opaqueGeometryCandidateRows": 72,
+  "geometryCandidateOwnerVisiblePixels": 26299,
+  "coverRiskGroup": 0,
+  "scope": "960x600 independent root current source broad pixel rank; matched exact target owner keys. Owner pixel coverage not changed pixels."
+}

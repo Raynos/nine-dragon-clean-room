@@ -1,0 +1,6683 @@
+{
+  "pin": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+  "cameraCount": 5,
+  "rasterSamples": 2880000,
+  "verifiedSourceDependencies": 650,
+  "criteria": "Closest visible stock triangle, broad source row at least 30 m2, >=90m range. Includes roof/undersides. Possible covers from open current post-story cards <=130m either camera/hero and skyline flagged, no live district state or retrace. Counts across lenses are samples, not unique pixels or installed artwork.",
+  "groupKeys": 309,
+  "ranked": [
+    {
+      "rank": 1,
+      "key": "group:283",
+      "clearPixels": 112627,
+      "totalPixels": 112627,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 23472,
+      "nonHorizontalPixels": 86956,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 100390,
+          "total": 100390,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 23061,
+          "wall": 78708
+        },
+        "zone/hanging-village": {
+          "clear": 12237,
+          "total": 12237,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 411,
+          "wall": 8248
+        }
+      },
+      "uniqueRowCount": 151
+    },
+    {
+      "rank": 2,
+      "key": "group:2700",
+      "clearPixels": 80424,
+      "totalPixels": 80424,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 80350,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 29104,
+          "total": 29104,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 29030
+        },
+        "zone/hanging-village": {
+          "clear": 37893,
+          "total": 37893,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 37893
+        },
+        "zone/mill-roofs": {
+          "clear": 13427,
+          "total": 13427,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 13427
+        }
+      },
+      "uniqueRowCount": 215
+    },
+    {
+      "rank": 3,
+      "key": "group:4931",
+      "clearPixels": 60287,
+      "totalPixels": 60287,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 59634,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 60287,
+          "total": 60287,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 59634
+        }
+      },
+      "uniqueRowCount": 242
+    },
+    {
+      "rank": 4,
+      "key": "group:9",
+      "clearPixels": 10753,
+      "totalPixels": 10753,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4990,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 10753,
+          "total": 10753,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4990
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 5,
+      "key": "group:2664",
+      "clearPixels": 9058,
+      "totalPixels": 9058,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 8597,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 9058,
+          "total": 9058,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 8597
+        }
+      },
+      "uniqueRowCount": 72
+    },
+    {
+      "rank": 6,
+      "key": "group:8",
+      "clearPixels": 4806,
+      "totalPixels": 4806,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4716,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4806,
+          "total": 4806,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4716
+        }
+      },
+      "uniqueRowCount": 5
+    },
+    {
+      "rank": 7,
+      "key": "group:5053",
+      "clearPixels": 4508,
+      "totalPixels": 4508,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3189,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4508,
+          "total": 4508,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3189
+        }
+      },
+      "uniqueRowCount": 17
+    },
+    {
+      "rank": 8,
+      "key": "group:17",
+      "clearPixels": 3811,
+      "totalPixels": 3811,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2857,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3811,
+          "total": 3811,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2857
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 9,
+      "key": "group:18",
+      "clearPixels": 3750,
+      "totalPixels": 3750,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 519,
+      "nonHorizontalPixels": 2734,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3750,
+          "total": 3750,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 519,
+          "wall": 2734
+        }
+      },
+      "uniqueRowCount": 4
+    },
+    {
+      "rank": 10,
+      "key": "group:201",
+      "clearPixels": 3428,
+      "totalPixels": 3428,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2949,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3428,
+          "total": 3428,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2949
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 11,
+      "key": "group:184",
+      "clearPixels": 3353,
+      "totalPixels": 3353,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3340,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3353,
+          "total": 3353,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3340
+        }
+      },
+      "uniqueRowCount": 9
+    },
+    {
+      "rank": 12,
+      "key": "group:2634",
+      "clearPixels": 3162,
+      "totalPixels": 9264,
+      "possibleCoverPixels": 6102,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 9180,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3162,
+          "total": 9264,
+          "coverRisk": 6102,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 9180
+        }
+      },
+      "uniqueRowCount": 38
+    },
+    {
+      "rank": 13,
+      "key": "group:2640",
+      "clearPixels": 2908,
+      "totalPixels": 2908,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2876,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2908,
+          "total": 2908,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2876
+        }
+      },
+      "uniqueRowCount": 24
+    },
+    {
+      "rank": 14,
+      "key": "group:1966",
+      "clearPixels": 2883,
+      "totalPixels": 11349,
+      "possibleCoverPixels": 8466,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 11349,
+      "nonHorizontalPixels": 11349,
+      "lensCounts": {
+        "zone/west-market": {
+          "clear": 2883,
+          "total": 11349,
+          "coverRisk": 8466,
+          "skyline": 0,
+          "nearCell": 11349,
+          "wall": 11349
+        }
+      },
+      "uniqueRowCount": 4
+    },
+    {
+      "rank": 15,
+      "key": "group:185",
+      "clearPixels": 2853,
+      "totalPixels": 2853,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2851,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2853,
+          "total": 2853,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2851
+        }
+      },
+      "uniqueRowCount": 9
+    },
+    {
+      "rank": 16,
+      "key": "group:6833",
+      "clearPixels": 2826,
+      "totalPixels": 2826,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2297,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 2070,
+          "total": 2070,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1615
+        },
+        "zone/hanging-village": {
+          "clear": 756,
+          "total": 756,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 682
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 17,
+      "key": "group:187",
+      "clearPixels": 2534,
+      "totalPixels": 2534,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2304,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2534,
+          "total": 2534,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2304
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 18,
+      "key": "group:2665",
+      "clearPixels": 2515,
+      "totalPixels": 2515,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2428,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2515,
+          "total": 2515,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2428
+        }
+      },
+      "uniqueRowCount": 59
+    },
+    {
+      "rank": 19,
+      "key": "group:2637",
+      "clearPixels": 2449,
+      "totalPixels": 2449,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2449,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2449,
+          "total": 2449,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2449
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 20,
+      "key": "group:2682",
+      "clearPixels": 1988,
+      "totalPixels": 1988,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1633,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 1190,
+          "total": 1190,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 835
+        },
+        "zone/hanging-village": {
+          "clear": 798,
+          "total": 798,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 798
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 21,
+      "key": "group:2681",
+      "clearPixels": 1788,
+      "totalPixels": 1788,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1521,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 674,
+          "total": 674,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 407
+        },
+        "zone/hanging-village": {
+          "clear": 1114,
+          "total": 1114,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1114
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 22,
+      "key": "group:128",
+      "clearPixels": 1698,
+      "totalPixels": 1698,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1568,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1698,
+          "total": 1698,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1568
+        }
+      },
+      "uniqueRowCount": 3
+    },
+    {
+      "rank": 23,
+      "key": "group:2653",
+      "clearPixels": 1577,
+      "totalPixels": 1577,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1525,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 1577,
+          "total": 1577,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1525
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 24,
+      "key": "group:5043",
+      "clearPixels": 1540,
+      "totalPixels": 1540,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1223,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1540,
+          "total": 1540,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1223
+        }
+      },
+      "uniqueRowCount": 33
+    },
+    {
+      "rank": 25,
+      "key": "group:2654",
+      "clearPixels": 1460,
+      "totalPixels": 1460,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1423,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 1460,
+          "total": 1460,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1423
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 26,
+      "key": "group:2655",
+      "clearPixels": 1328,
+      "totalPixels": 1328,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1285,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 1328,
+          "total": 1328,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1285
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 27,
+      "key": "group:2638",
+      "clearPixels": 1242,
+      "totalPixels": 1242,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1242,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1242,
+          "total": 1242,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1242
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 28,
+      "key": "piece:64",
+      "clearPixels": 1180,
+      "totalPixels": 1180,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1155,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1180,
+          "total": 1180,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1155
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 29,
+      "key": "group:2651",
+      "clearPixels": 1172,
+      "totalPixels": 1172,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1122,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 1172,
+          "total": 1172,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1122
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 30,
+      "key": "group:2581",
+      "clearPixels": 1166,
+      "totalPixels": 1166,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1166,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1166,
+          "total": 1166,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1166
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 31,
+      "key": "group:143",
+      "clearPixels": 1161,
+      "totalPixels": 1161,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 718,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1161,
+          "total": 1161,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 718
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 32,
+      "key": "piece:65",
+      "clearPixels": 1115,
+      "totalPixels": 1115,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1095,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1115,
+          "total": 1115,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1095
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 33,
+      "key": "piece:43",
+      "clearPixels": 1093,
+      "totalPixels": 1093,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1064,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1093,
+          "total": 1093,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1064
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 34,
+      "key": "piece:66",
+      "clearPixels": 1083,
+      "totalPixels": 1083,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1066,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1083,
+          "total": 1083,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1066
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 35,
+      "key": "piece:44",
+      "clearPixels": 1052,
+      "totalPixels": 1052,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1027,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1052,
+          "total": 1052,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1027
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 36,
+      "key": "group:5044",
+      "clearPixels": 1014,
+      "totalPixels": 1014,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1003,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1014,
+          "total": 1014,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1003
+        }
+      },
+      "uniqueRowCount": 20
+    },
+    {
+      "rank": 37,
+      "key": "piece:45",
+      "clearPixels": 1014,
+      "totalPixels": 1014,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 987,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1014,
+          "total": 1014,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 987
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 38,
+      "key": "piece:67",
+      "clearPixels": 991,
+      "totalPixels": 991,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 991,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 991,
+          "total": 991,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 991
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 39,
+      "key": "piece:46",
+      "clearPixels": 984,
+      "totalPixels": 984,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 961,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 984,
+          "total": 984,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 961
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 40,
+      "key": "group:198",
+      "clearPixels": 977,
+      "totalPixels": 977,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 977,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 977,
+          "total": 977,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 977
+        }
+      },
+      "uniqueRowCount": 5
+    },
+    {
+      "rank": 41,
+      "key": "group:2668",
+      "clearPixels": 966,
+      "totalPixels": 966,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 638,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 966,
+          "total": 966,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 638
+        }
+      },
+      "uniqueRowCount": 24
+    },
+    {
+      "rank": 42,
+      "key": "group:5062",
+      "clearPixels": 958,
+      "totalPixels": 958,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 685,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 924,
+          "total": 924,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 651
+        },
+        "zone/hanging-village": {
+          "clear": 34,
+          "total": 34,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 34
+        }
+      },
+      "uniqueRowCount": 14
+    },
+    {
+      "rank": 43,
+      "key": "piece:42",
+      "clearPixels": 947,
+      "totalPixels": 947,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 919,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 947,
+          "total": 947,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 919
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 44,
+      "key": "piece:68",
+      "clearPixels": 900,
+      "totalPixels": 900,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 900,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 900,
+          "total": 900,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 900
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 45,
+      "key": "group:2652",
+      "clearPixels": 824,
+      "totalPixels": 824,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 777,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 824,
+          "total": 824,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 777
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 46,
+      "key": "group:2636",
+      "clearPixels": 820,
+      "totalPixels": 820,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 751,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 820,
+          "total": 820,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 751
+        }
+      },
+      "uniqueRowCount": 23
+    },
+    {
+      "rank": 47,
+      "key": "piece:58",
+      "clearPixels": 816,
+      "totalPixels": 816,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 810,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 816,
+          "total": 816,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 810
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 48,
+      "key": "group:6",
+      "clearPixels": 781,
+      "totalPixels": 781,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 718,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 781,
+          "total": 781,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 718
+        }
+      },
+      "uniqueRowCount": 5
+    },
+    {
+      "rank": 49,
+      "key": "group:131",
+      "clearPixels": 739,
+      "totalPixels": 739,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 468,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 739,
+          "total": 739,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 468
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 50,
+      "key": "group:2082",
+      "clearPixels": 724,
+      "totalPixels": 724,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 724,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 724,
+          "total": 724,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 724
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 51,
+      "key": "group:2639",
+      "clearPixels": 723,
+      "totalPixels": 723,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 723,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 723,
+          "total": 723,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 723
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 52,
+      "key": "group:2593",
+      "clearPixels": 653,
+      "totalPixels": 653,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 653,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 653,
+          "total": 653,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 653
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 53,
+      "key": "group:445",
+      "clearPixels": 628,
+      "totalPixels": 6628,
+      "possibleCoverPixels": 6000,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3372,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 628,
+          "total": 6628,
+          "coverRisk": 6000,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3372
+        }
+      },
+      "uniqueRowCount": 21
+    },
+    {
+      "rank": 54,
+      "key": "group:798",
+      "clearPixels": 618,
+      "totalPixels": 618,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 32,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 618,
+          "total": 618,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 32
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 55,
+      "key": "group:2081",
+      "clearPixels": 616,
+      "totalPixels": 1648,
+      "possibleCoverPixels": 1032,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1550,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 616,
+          "total": 616,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 616
+        },
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 1032,
+          "coverRisk": 1032,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 934
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 56,
+      "key": "group:140",
+      "clearPixels": 572,
+      "totalPixels": 572,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 538,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 572,
+          "total": 572,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 538
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 57,
+      "key": "piece:63",
+      "clearPixels": 545,
+      "totalPixels": 545,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 536,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 545,
+          "total": 545,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 536
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 58,
+      "key": "group:2160",
+      "clearPixels": 531,
+      "totalPixels": 531,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 531,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 531,
+          "total": 531,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 531
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 59,
+      "key": "group:863",
+      "clearPixels": 519,
+      "totalPixels": 519,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 206,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 519,
+          "total": 519,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 206
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 60,
+      "key": "group:2158",
+      "clearPixels": 514,
+      "totalPixels": 514,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 514,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 514,
+          "total": 514,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 514
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 61,
+      "key": "group:502",
+      "clearPixels": 514,
+      "totalPixels": 514,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 480,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 514,
+          "total": 514,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 480
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 62,
+      "key": "piece:81",
+      "clearPixels": 511,
+      "totalPixels": 511,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 511,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 511,
+          "total": 511,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 511
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 63,
+      "key": "piece:41",
+      "clearPixels": 505,
+      "totalPixels": 505,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 489,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 505,
+          "total": 505,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 489
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 64,
+      "key": "piece:26",
+      "clearPixels": 493,
+      "totalPixels": 493,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 472,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 493,
+          "total": 493,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 472
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 65,
+      "key": "piece:25",
+      "clearPixels": 491,
+      "totalPixels": 491,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 459,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 491,
+          "total": 491,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 459
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 66,
+      "key": "group:2586",
+      "clearPixels": 477,
+      "totalPixels": 477,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 477,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 477,
+          "total": 477,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 477
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 67,
+      "key": "group:2553",
+      "clearPixels": 466,
+      "totalPixels": 466,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 459,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 466,
+          "total": 466,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 459
+        }
+      },
+      "uniqueRowCount": 3
+    },
+    {
+      "rank": 68,
+      "key": "piece:69",
+      "clearPixels": 452,
+      "totalPixels": 452,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 452,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 452,
+          "total": 452,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 452
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 69,
+      "key": "group:2159",
+      "clearPixels": 447,
+      "totalPixels": 447,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 447,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 447,
+          "total": 447,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 447
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 70,
+      "key": "piece:59",
+      "clearPixels": 447,
+      "totalPixels": 447,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 430,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 447,
+          "total": 447,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 430
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 71,
+      "key": "group:2549",
+      "clearPixels": 427,
+      "totalPixels": 427,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 424,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 427,
+          "total": 427,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 424
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 72,
+      "key": "piece:24",
+      "clearPixels": 407,
+      "totalPixels": 407,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 376,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 407,
+          "total": 407,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 376
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 73,
+      "key": "group:189",
+      "clearPixels": 399,
+      "totalPixels": 399,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 376,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 399,
+          "total": 399,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 376
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 74,
+      "key": "piece:102",
+      "clearPixels": 399,
+      "totalPixels": 399,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 399,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 399,
+          "total": 399,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 399
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 75,
+      "key": "piece:103",
+      "clearPixels": 384,
+      "totalPixels": 384,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 384,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 384,
+          "total": 384,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 384
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 76,
+      "key": "piece:47",
+      "clearPixels": 378,
+      "totalPixels": 378,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 363,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 378,
+          "total": 378,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 363
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 77,
+      "key": "piece:124",
+      "clearPixels": 373,
+      "totalPixels": 373,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 331,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 373,
+          "total": 373,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 331
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 78,
+      "key": "group:127",
+      "clearPixels": 371,
+      "totalPixels": 371,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 204,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 371,
+          "total": 371,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 204
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 79,
+      "key": "group:2656",
+      "clearPixels": 370,
+      "totalPixels": 370,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 355,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 370,
+          "total": 370,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 355
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 80,
+      "key": "piece:125",
+      "clearPixels": 360,
+      "totalPixels": 360,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 312,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 360,
+          "total": 360,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 312
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 81,
+      "key": "group:5",
+      "clearPixels": 355,
+      "totalPixels": 355,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 348,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 355,
+          "total": 355,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 348
+        }
+      },
+      "uniqueRowCount": 4
+    },
+    {
+      "rank": 82,
+      "key": "group:2617",
+      "clearPixels": 353,
+      "totalPixels": 3866,
+      "possibleCoverPixels": 3513,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 518,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 353,
+          "total": 3866,
+          "coverRisk": 3513,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 518
+        }
+      },
+      "uniqueRowCount": 7
+    },
+    {
+      "rank": 83,
+      "key": "group:1959",
+      "clearPixels": 346,
+      "totalPixels": 346,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 258,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 346,
+          "total": 346,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 258
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 84,
+      "key": "group:5045",
+      "clearPixels": 337,
+      "totalPixels": 337,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 327,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 337,
+          "total": 337,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 327
+        }
+      },
+      "uniqueRowCount": 7
+    },
+    {
+      "rank": 85,
+      "key": "group:862",
+      "clearPixels": 327,
+      "totalPixels": 327,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 91,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 327,
+          "total": 327,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 91
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 86,
+      "key": "group:861",
+      "clearPixels": 310,
+      "totalPixels": 310,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 93,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 310,
+          "total": 310,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 93
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 87,
+      "key": "piece:80",
+      "clearPixels": 308,
+      "totalPixels": 308,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 306,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 308,
+          "total": 308,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 306
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 88,
+      "key": "piece:86",
+      "clearPixels": 307,
+      "totalPixels": 307,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 307,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 307,
+          "total": 307,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 307
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 89,
+      "key": "piece:23",
+      "clearPixels": 304,
+      "totalPixels": 304,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 272,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 304,
+          "total": 304,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 272
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 90,
+      "key": "group:2551",
+      "clearPixels": 303,
+      "totalPixels": 303,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 299,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 303,
+          "total": 303,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 299
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 91,
+      "key": "group:2161",
+      "clearPixels": 294,
+      "totalPixels": 294,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 294,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 294,
+          "total": 294,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 294
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 92,
+      "key": "group:2680",
+      "clearPixels": 276,
+      "totalPixels": 276,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 248,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 251,
+          "total": 251,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 223
+        },
+        "zone/hanging-village": {
+          "clear": 25,
+          "total": 25,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 25
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 93,
+      "key": "group:6831",
+      "clearPixels": 267,
+      "totalPixels": 267,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 261,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 267,
+          "total": 267,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 261
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 94,
+      "key": "piece:38",
+      "clearPixels": 267,
+      "totalPixels": 267,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 253,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 267,
+          "total": 267,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 253
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 95,
+      "key": "group:2673",
+      "clearPixels": 263,
+      "totalPixels": 263,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 260,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 263,
+          "total": 263,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 260
+        }
+      },
+      "uniqueRowCount": 8
+    },
+    {
+      "rank": 96,
+      "key": "group:860",
+      "clearPixels": 260,
+      "totalPixels": 260,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 69,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 260,
+          "total": 260,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 69
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 97,
+      "key": "piece:90",
+      "clearPixels": 257,
+      "totalPixels": 257,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 257,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 257,
+          "total": 257,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 257
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 98,
+      "key": "group:2591",
+      "clearPixels": 253,
+      "totalPixels": 253,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 253,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 253,
+          "total": 253,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 253
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 99,
+      "key": "piece:87",
+      "clearPixels": 252,
+      "totalPixels": 252,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 252,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 252,
+          "total": 252,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 252
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 100,
+      "key": "group:2552",
+      "clearPixels": 248,
+      "totalPixels": 248,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 246,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 248,
+          "total": 248,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 246
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 101,
+      "key": "group:2683",
+      "clearPixels": 235,
+      "totalPixels": 235,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 235,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 235,
+          "total": 235,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 235
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 102,
+      "key": "piece:89",
+      "clearPixels": 225,
+      "totalPixels": 225,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 225,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 225,
+          "total": 225,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 225
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 103,
+      "key": "group:2157",
+      "clearPixels": 221,
+      "totalPixels": 221,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 221,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 221,
+          "total": 221,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 221
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 104,
+      "key": "piece:88",
+      "clearPixels": 216,
+      "totalPixels": 216,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 216,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 216,
+          "total": 216,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 216
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 105,
+      "key": "group:2155",
+      "clearPixels": 209,
+      "totalPixels": 209,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 209,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 209,
+          "total": 209,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 209
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 106,
+      "key": "group:2156",
+      "clearPixels": 198,
+      "totalPixels": 198,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 198,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 198,
+          "total": 198,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 198
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 107,
+      "key": "group:20",
+      "clearPixels": 197,
+      "totalPixels": 197,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 130,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 197,
+          "total": 197,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 130
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 108,
+      "key": "group:2550",
+      "clearPixels": 184,
+      "totalPixels": 184,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 182,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 184,
+          "total": 184,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 182
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 109,
+      "key": "group:2163",
+      "clearPixels": 180,
+      "totalPixels": 180,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 180,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 180,
+          "total": 180,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 180
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 110,
+      "key": "group:124",
+      "clearPixels": 177,
+      "totalPixels": 177,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 135,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 177,
+          "total": 177,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 135
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 111,
+      "key": "group:859",
+      "clearPixels": 175,
+      "totalPixels": 175,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 38,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 175,
+          "total": 175,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 38
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 112,
+      "key": "group:2316",
+      "clearPixels": 174,
+      "totalPixels": 174,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 174,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 174,
+          "total": 174,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 174
+        }
+      },
+      "uniqueRowCount": 3
+    },
+    {
+      "rank": 113,
+      "key": "group:2162",
+      "clearPixels": 159,
+      "totalPixels": 159,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 159,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 159,
+          "total": 159,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 159
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 114,
+      "key": "group:2576",
+      "clearPixels": 150,
+      "totalPixels": 150,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 150,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 150,
+          "total": 150,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 150
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 115,
+      "key": "group:1957",
+      "clearPixels": 142,
+      "totalPixels": 142,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 132,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 142,
+          "total": 142,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 132
+        }
+      },
+      "uniqueRowCount": 14
+    },
+    {
+      "rank": 116,
+      "key": "piece:112",
+      "clearPixels": 134,
+      "totalPixels": 134,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 114,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 134,
+          "total": 134,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 114
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 117,
+      "key": "piece:85",
+      "clearPixels": 134,
+      "totalPixels": 134,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 134,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 134,
+          "total": 134,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 134
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 118,
+      "key": "group:2148",
+      "clearPixels": 124,
+      "totalPixels": 124,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 124,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 124,
+          "total": 124,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 124
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 119,
+      "key": "piece:27",
+      "clearPixels": 122,
+      "totalPixels": 122,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 122,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 122,
+          "total": 122,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 122
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 120,
+      "key": "piece:91",
+      "clearPixels": 122,
+      "totalPixels": 122,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 122,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 122,
+          "total": 122,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 122
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 121,
+      "key": "group:2104",
+      "clearPixels": 119,
+      "totalPixels": 119,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 119,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 119,
+          "total": 119,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 119
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 122,
+      "key": "group:2153",
+      "clearPixels": 116,
+      "totalPixels": 116,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 116,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 116,
+          "total": 116,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 116
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 123,
+      "key": "piece:111",
+      "clearPixels": 113,
+      "totalPixels": 113,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 110,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 113,
+          "total": 113,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 110
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 124,
+      "key": "piece:126",
+      "clearPixels": 112,
+      "totalPixels": 112,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 61,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 112,
+          "total": 112,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 61
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 125,
+      "key": "group:3155",
+      "clearPixels": 104,
+      "totalPixels": 104,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 82,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 104,
+          "total": 104,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 82
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 126,
+      "key": "group:2546",
+      "clearPixels": 102,
+      "totalPixels": 102,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 99,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 102,
+          "total": 102,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 99
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 127,
+      "key": "group:21",
+      "clearPixels": 97,
+      "totalPixels": 97,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 90,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 97,
+          "total": 97,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 90
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 128,
+      "key": "group:3760",
+      "clearPixels": 97,
+      "totalPixels": 97,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 50,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 72,
+          "total": 72,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 25
+        },
+        "zone/hanging-village": {
+          "clear": 25,
+          "total": 25,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 25
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 129,
+      "key": "group:3761",
+      "clearPixels": 91,
+      "totalPixels": 91,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 39,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 91,
+          "total": 91,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 39
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 130,
+      "key": "piece:104",
+      "clearPixels": 91,
+      "totalPixels": 91,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 91,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 91,
+          "total": 91,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 91
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 131,
+      "key": "piece:110",
+      "clearPixels": 81,
+      "totalPixels": 81,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 81,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 81,
+          "total": 81,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 81
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 132,
+      "key": "group:1960",
+      "clearPixels": 80,
+      "totalPixels": 80,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 79,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 80,
+          "total": 80,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 79
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 133,
+      "key": "group:4035",
+      "clearPixels": 80,
+      "totalPixels": 80,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 14,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 71,
+          "total": 71,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 11
+        },
+        "zone/hanging-village": {
+          "clear": 9,
+          "total": 9,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 134,
+      "key": "piece:109",
+      "clearPixels": 77,
+      "totalPixels": 77,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 77,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 77,
+          "total": 77,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 77
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 135,
+      "key": "group:3156",
+      "clearPixels": 72,
+      "totalPixels": 72,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 56,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 72,
+          "total": 72,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 56
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 136,
+      "key": "group:330",
+      "clearPixels": 71,
+      "totalPixels": 71,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 6,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 71,
+          "total": 71,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 6
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 137,
+      "key": "group:3153",
+      "clearPixels": 70,
+      "totalPixels": 70,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 46,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 70,
+          "total": 70,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 46
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 138,
+      "key": "piece:82",
+      "clearPixels": 64,
+      "totalPixels": 64,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 64,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 64,
+          "total": 64,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 64
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 139,
+      "key": "group:2176",
+      "clearPixels": 62,
+      "totalPixels": 62,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 62,
+          "total": 62,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 140,
+      "key": "group:2666",
+      "clearPixels": 62,
+      "totalPixels": 62,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 62,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 62,
+          "total": 62,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 62
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 141,
+      "key": "group:3030",
+      "clearPixels": 60,
+      "totalPixels": 60,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 57,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 60,
+          "total": 60,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 57
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 142,
+      "key": "group:3206",
+      "clearPixels": 60,
+      "totalPixels": 60,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 45,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 60,
+          "total": 60,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 45
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 143,
+      "key": "group:1666",
+      "clearPixels": 59,
+      "totalPixels": 59,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 10,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 59,
+          "total": 59,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 10
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 144,
+      "key": "group:2543",
+      "clearPixels": 57,
+      "totalPixels": 57,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 56,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 57,
+          "total": 57,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 56
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 145,
+      "key": "group:3200",
+      "clearPixels": 55,
+      "totalPixels": 55,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 47,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 55,
+          "total": 55,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 47
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 146,
+      "key": "group:2329",
+      "clearPixels": 53,
+      "totalPixels": 53,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 14,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 53,
+          "total": 53,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 14
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 147,
+      "key": "group:3203",
+      "clearPixels": 52,
+      "totalPixels": 52,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 40,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 52,
+          "total": 52,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 40
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 148,
+      "key": "group:3202",
+      "clearPixels": 51,
+      "totalPixels": 51,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 38,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 51,
+          "total": 51,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 38
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 149,
+      "key": "piece:113",
+      "clearPixels": 51,
+      "totalPixels": 51,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 42,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 51,
+          "total": 51,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 42
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 150,
+      "key": "cell:4,4,4/row:1489/owner:None",
+      "clearPixels": 50,
+      "totalPixels": 50,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 50,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 50,
+          "total": 50,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 50,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 151,
+      "key": "group:3204",
+      "clearPixels": 49,
+      "totalPixels": 49,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 38,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 49,
+          "total": 49,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 38
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 152,
+      "key": "group:188",
+      "clearPixels": 47,
+      "totalPixels": 47,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 47,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 47,
+          "total": 47,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 47
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 153,
+      "key": "group:315",
+      "clearPixels": 46,
+      "totalPixels": 46,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 6,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 46,
+          "total": 46,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 6
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 154,
+      "key": "group:3154",
+      "clearPixels": 45,
+      "totalPixels": 45,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 28,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 45,
+          "total": 45,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 28
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 155,
+      "key": "group:4033",
+      "clearPixels": 45,
+      "totalPixels": 45,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 18,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 29,
+          "total": 29,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 8
+        },
+        "zone/hanging-village": {
+          "clear": 16,
+          "total": 16,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 10
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 156,
+      "key": "group:3205",
+      "clearPixels": 44,
+      "totalPixels": 44,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 37,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 44,
+          "total": 44,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 37
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 157,
+      "key": "group:2175",
+      "clearPixels": 42,
+      "totalPixels": 42,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 42,
+          "total": 42,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 158,
+      "key": "group:3152",
+      "clearPixels": 42,
+      "totalPixels": 42,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 29,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 42,
+          "total": 42,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 29
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 159,
+      "key": "group:4032",
+      "clearPixels": 42,
+      "totalPixels": 42,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 14,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 36,
+          "total": 36,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 8
+        },
+        "zone/hanging-village": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 6
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 160,
+      "key": "piece:108",
+      "clearPixels": 42,
+      "totalPixels": 42,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 42,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 42,
+          "total": 42,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 42
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 161,
+      "key": "piece:22",
+      "clearPixels": 41,
+      "totalPixels": 41,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 35,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 41,
+          "total": 41,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 35
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 162,
+      "key": "group:3762",
+      "clearPixels": 36,
+      "totalPixels": 36,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 18,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 36,
+          "total": 36,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 18
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 163,
+      "key": "group:3151",
+      "clearPixels": 35,
+      "totalPixels": 35,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 23,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 35,
+          "total": 35,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 23
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 164,
+      "key": "group:314",
+      "clearPixels": 34,
+      "totalPixels": 34,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 34,
+          "total": 34,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 165,
+      "key": "group:2539",
+      "clearPixels": 33,
+      "totalPixels": 33,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 33,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 33,
+          "total": 33,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 33
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 166,
+      "key": "group:4034",
+      "clearPixels": 33,
+      "totalPixels": 33,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 10,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 23,
+          "total": 23,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        },
+        "zone/hanging-village": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 10
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 167,
+      "key": "group:2150",
+      "clearPixels": 32,
+      "totalPixels": 32,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 32,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 32,
+          "total": 32,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 32
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 168,
+      "key": "group:2154",
+      "clearPixels": 32,
+      "totalPixels": 32,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 32,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 32,
+          "total": 32,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 32
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 169,
+      "key": "group:3060",
+      "clearPixels": 32,
+      "totalPixels": 32,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 19,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 32,
+          "total": 32,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 19
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 170,
+      "key": "group:3753",
+      "clearPixels": 31,
+      "totalPixels": 31,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 31,
+          "total": 31,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 171,
+      "key": "group:2332",
+      "clearPixels": 29,
+      "totalPixels": 29,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 6,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 29,
+          "total": 29,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 6
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 172,
+      "key": "group:2149",
+      "clearPixels": 27,
+      "totalPixels": 27,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 27,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 27,
+          "total": 27,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 27
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 173,
+      "key": "group:3759",
+      "clearPixels": 26,
+      "totalPixels": 26,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 26,
+          "total": 26,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 174,
+      "key": "group:3059",
+      "clearPixels": 25,
+      "totalPixels": 25,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 11,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 25,
+          "total": 25,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 11
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 175,
+      "key": "group:331",
+      "clearPixels": 25,
+      "totalPixels": 25,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 25,
+          "total": 25,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 176,
+      "key": "group:2537",
+      "clearPixels": 24,
+      "totalPixels": 24,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 23,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 24,
+          "total": 24,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 23
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 177,
+      "key": "group:2358",
+      "clearPixels": 23,
+      "totalPixels": 23,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 9,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 23,
+          "total": 23,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 9
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 178,
+      "key": "group:2152",
+      "clearPixels": 22,
+      "totalPixels": 22,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 22,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 22,
+          "total": 22,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 22
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 179,
+      "key": "group:316",
+      "clearPixels": 22,
+      "totalPixels": 22,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 22,
+          "total": 22,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 180,
+      "key": "piece:105",
+      "clearPixels": 22,
+      "totalPixels": 22,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 22,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 22,
+          "total": 22,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 22
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 181,
+      "key": "cell:4,4,3/row:1489/owner:None",
+      "clearPixels": 19,
+      "totalPixels": 19,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 19,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 19,
+          "total": 19,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 19,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 182,
+      "key": "group:400",
+      "clearPixels": 19,
+      "totalPixels": 19,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 19,
+          "total": 19,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 183,
+      "key": "group:6859",
+      "clearPixels": 19,
+      "totalPixels": 19,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 5,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        },
+        "zone/hanging-village": {
+          "clear": 16,
+          "total": 16,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 5
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 184,
+      "key": "group:833",
+      "clearPixels": 19,
+      "totalPixels": 19,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 19,
+          "total": 19,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 185,
+      "key": "group:313",
+      "clearPixels": 18,
+      "totalPixels": 18,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 18,
+          "total": 18,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 186,
+      "key": "piece:39",
+      "clearPixels": 17,
+      "totalPixels": 17,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 12,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 17,
+          "total": 17,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 12
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 187,
+      "key": "group:2548",
+      "clearPixels": 15,
+      "totalPixels": 15,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 15,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 15,
+          "total": 15,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 15
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 188,
+      "key": "group:3047",
+      "clearPixels": 15,
+      "totalPixels": 15,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 9,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 15,
+          "total": 15,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 9
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 189,
+      "key": "group:3297",
+      "clearPixels": 15,
+      "totalPixels": 15,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 5,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 15,
+          "total": 15,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 5
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 190,
+      "key": "group:3763",
+      "clearPixels": 15,
+      "totalPixels": 15,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 15,
+          "total": 15,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 191,
+      "key": "group:2536",
+      "clearPixels": 14,
+      "totalPixels": 14,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 13,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 14,
+          "total": 14,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 13
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 192,
+      "key": "group:2642",
+      "clearPixels": 14,
+      "totalPixels": 14,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 14,
+          "total": 14,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 193,
+      "key": "group:3236",
+      "clearPixels": 14,
+      "totalPixels": 14,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 14,
+          "total": 14,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 194,
+      "key": "group:3298",
+      "clearPixels": 14,
+      "totalPixels": 14,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 14,
+          "total": 14,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 195,
+      "key": "group:3452",
+      "clearPixels": 14,
+      "totalPixels": 14,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 14,
+          "total": 14,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 196,
+      "key": "group:10",
+      "clearPixels": 13,
+      "totalPixels": 13,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 13,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 13,
+          "total": 13,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 13
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 197,
+      "key": "group:317",
+      "clearPixels": 13,
+      "totalPixels": 13,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 13,
+          "total": 13,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 198,
+      "key": "group:3237",
+      "clearPixels": 13,
+      "totalPixels": 13,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 13,
+          "total": 13,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 199,
+      "key": "group:3248",
+      "clearPixels": 13,
+      "totalPixels": 13,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 13,
+          "total": 13,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 200,
+      "key": "group:3785",
+      "clearPixels": 13,
+      "totalPixels": 13,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 7,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 13,
+          "total": 13,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 7
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 201,
+      "key": "group:3053",
+      "clearPixels": 12,
+      "totalPixels": 12,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 5,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 12,
+          "total": 12,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 5
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 202,
+      "key": "group:3193",
+      "clearPixels": 12,
+      "totalPixels": 12,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 5,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 12,
+          "total": 12,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 5
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 203,
+      "key": "group:3238",
+      "clearPixels": 12,
+      "totalPixels": 12,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 12,
+          "total": 12,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 204,
+      "key": "group:3242",
+      "clearPixels": 12,
+      "totalPixels": 12,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 12,
+          "total": 12,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 205,
+      "key": "group:3249",
+      "clearPixels": 12,
+      "totalPixels": 12,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 12,
+          "total": 12,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 206,
+      "key": "group:3450",
+      "clearPixels": 12,
+      "totalPixels": 12,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 5,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 12,
+          "total": 12,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 5
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 207,
+      "key": "group:4031",
+      "clearPixels": 12,
+      "totalPixels": 12,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 8,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        },
+        "zone/hanging-village": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 8
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 208,
+      "key": "group:6781",
+      "clearPixels": 12,
+      "totalPixels": 12,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 12,
+          "total": 12,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 209,
+      "key": "group:3243",
+      "clearPixels": 11,
+      "totalPixels": 11,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 11,
+          "total": 11,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 210,
+      "key": "group:3244",
+      "clearPixels": 11,
+      "totalPixels": 11,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 11,
+          "total": 11,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 211,
+      "key": "group:3449",
+      "clearPixels": 11,
+      "totalPixels": 11,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 11,
+          "total": 11,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 212,
+      "key": "group:2542",
+      "clearPixels": 10,
+      "totalPixels": 10,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 9,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 9
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 213,
+      "key": "group:3239",
+      "clearPixels": 10,
+      "totalPixels": 10,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 214,
+      "key": "group:3240",
+      "clearPixels": 10,
+      "totalPixels": 10,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 215,
+      "key": "group:3245",
+      "clearPixels": 10,
+      "totalPixels": 10,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 216,
+      "key": "group:3246",
+      "clearPixels": 10,
+      "totalPixels": 10,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 217,
+      "key": "group:3250",
+      "clearPixels": 10,
+      "totalPixels": 10,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 218,
+      "key": "group:3251",
+      "clearPixels": 10,
+      "totalPixels": 10,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 219,
+      "key": "group:3419",
+      "clearPixels": 10,
+      "totalPixels": 10,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 7,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 10,
+          "total": 10,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 7
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 220,
+      "key": "group:3186",
+      "clearPixels": 9,
+      "totalPixels": 9,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 9,
+          "total": 9,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 221,
+      "key": "group:3252",
+      "clearPixels": 9,
+      "totalPixels": 9,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 9,
+          "total": 9,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 222,
+      "key": "group:429",
+      "clearPixels": 9,
+      "totalPixels": 9,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 9,
+          "total": 9,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 223,
+      "key": "group:3076",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 8,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 8
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 224,
+      "key": "group:3191",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 225,
+      "key": "group:3192",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 226,
+      "key": "group:3195",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 227,
+      "key": "group:3196",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 228,
+      "key": "group:3197",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 229,
+      "key": "group:3198",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 230,
+      "key": "group:3433",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 231,
+      "key": "group:3451",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 232,
+      "key": "group:401",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 233,
+      "key": "group:4030",
+      "clearPixels": 8,
+      "totalPixels": 8,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 8,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 8,
+          "total": 8,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 8
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 234,
+      "key": "group:1",
+      "clearPixels": 7,
+      "totalPixels": 7,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 7,
+          "total": 7,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 235,
+      "key": "group:2174",
+      "clearPixels": 7,
+      "totalPixels": 7,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 7,
+          "total": 7,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 236,
+      "key": "group:3189",
+      "clearPixels": 7,
+      "totalPixels": 7,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 7,
+          "total": 7,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 237,
+      "key": "group:3190",
+      "clearPixels": 7,
+      "totalPixels": 7,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 7,
+          "total": 7,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 238,
+      "key": "group:3199",
+      "clearPixels": 7,
+      "totalPixels": 7,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 7,
+          "total": 7,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 239,
+      "key": "group:3296",
+      "clearPixels": 7,
+      "totalPixels": 7,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 7,
+          "total": 7,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 240,
+      "key": "group:3426",
+      "clearPixels": 7,
+      "totalPixels": 7,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 7,
+          "total": 7,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 241,
+      "key": "group:2328",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 242,
+      "key": "group:2931",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 243,
+      "key": "group:2937",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 244,
+      "key": "group:2999",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 245,
+      "key": "group:3054",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 5,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 5
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 246,
+      "key": "group:3075",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 6,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 6
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 247,
+      "key": "group:3077",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 6,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 6
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 248,
+      "key": "group:3188",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 249,
+      "key": "group:3294",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 250,
+      "key": "group:3453",
+      "clearPixels": 6,
+      "totalPixels": 6,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 6,
+          "total": 6,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 251,
+      "key": "group:2671",
+      "clearPixels": 5,
+      "totalPixels": 5,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 5,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 5,
+          "total": 5,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 5
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 252,
+      "key": "group:286",
+      "clearPixels": 5,
+      "totalPixels": 5,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 5,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 5,
+          "total": 5,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 5
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 253,
+      "key": "group:3000",
+      "clearPixels": 5,
+      "totalPixels": 5,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 5,
+          "total": 5,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 254,
+      "key": "group:3052",
+      "clearPixels": 5,
+      "totalPixels": 5,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 5,
+          "total": 5,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 255,
+      "key": "group:318",
+      "clearPixels": 5,
+      "totalPixels": 5,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 5,
+          "total": 5,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 256,
+      "key": "group:2344",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 2
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 257,
+      "key": "group:2544",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 258,
+      "key": "group:2648",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 259,
+      "key": "group:2933",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 260,
+      "key": "group:2955",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 261,
+      "key": "group:2972",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 262,
+      "key": "group:2973",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 263,
+      "key": "group:2981",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 264,
+      "key": "group:2982",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 265,
+      "key": "group:2990",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 4,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 4
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 266,
+      "key": "group:2991",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 267,
+      "key": "group:3405",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 268,
+      "key": "group:3754",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/mills": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 269,
+      "key": "group:503",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 2
+    },
+    {
+      "rank": 270,
+      "key": "group:838",
+      "clearPixels": 4,
+      "totalPixels": 4,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 4,
+          "total": 4,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 271,
+      "key": "group:2103",
+      "clearPixels": 3,
+      "totalPixels": 3,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 272,
+      "key": "group:2541",
+      "clearPixels": 3,
+      "totalPixels": 3,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 273,
+      "key": "group:2936",
+      "clearPixels": 3,
+      "totalPixels": 3,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 274,
+      "key": "group:2954",
+      "clearPixels": 3,
+      "totalPixels": 3,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 275,
+      "key": "group:3038",
+      "clearPixels": 3,
+      "totalPixels": 3,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 276,
+      "key": "group:3042",
+      "clearPixels": 3,
+      "totalPixels": 3,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 3,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 3
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 277,
+      "key": "group:3300",
+      "clearPixels": 3,
+      "totalPixels": 3,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 278,
+      "key": "piece:106",
+      "clearPixels": 3,
+      "totalPixels": 3,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 3,
+          "total": 3,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 279,
+      "key": "group:2935",
+      "clearPixels": 2,
+      "totalPixels": 2,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2,
+          "total": 2,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 280,
+      "key": "group:3058",
+      "clearPixels": 2,
+      "totalPixels": 2,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2,
+          "total": 2,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 281,
+      "key": "group:3390",
+      "clearPixels": 2,
+      "totalPixels": 2,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 2,
+          "total": 2,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 282,
+      "key": "group:3397",
+      "clearPixels": 2,
+      "totalPixels": 2,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 2,
+          "total": 2,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 283,
+      "key": "group:3412",
+      "clearPixels": 2,
+      "totalPixels": 2,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 2,
+          "total": 2,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 284,
+      "key": "group:3974",
+      "clearPixels": 2,
+      "totalPixels": 2,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2,
+          "total": 2,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 285,
+      "key": "group:3989",
+      "clearPixels": 2,
+      "totalPixels": 2,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2,
+          "total": 2,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 286,
+      "key": "piece:114",
+      "clearPixels": 2,
+      "totalPixels": 2,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 2,
+          "total": 2,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 287,
+      "key": "group:2102",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 288,
+      "key": "group:2240",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 289,
+      "key": "group:2535",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 290,
+      "key": "group:3048",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 291,
+      "key": "group:3049",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 292,
+      "key": "group:3078",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 293,
+      "key": "group:3391",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 294,
+      "key": "group:3398",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 295,
+      "key": "group:3406",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "zone/mill-roofs": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 296,
+      "key": "group:430",
+      "clearPixels": 1,
+      "totalPixels": 1,
+      "possibleCoverPixels": 0,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 1,
+          "total": 1,
+          "coverRisk": 0,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 297,
+      "key": "group:2122",
+      "clearPixels": 0,
+      "totalPixels": 7865,
+      "possibleCoverPixels": 7865,
+      "possibleSkylinePixels": 6307,
+      "nearCellPixels": 944,
+      "nonHorizontalPixels": 7538,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 2804,
+          "coverRisk": 2804,
+          "skyline": 1623,
+          "nearCell": 0,
+          "wall": 2652
+        },
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 5061,
+          "coverRisk": 5061,
+          "skyline": 4684,
+          "nearCell": 944,
+          "wall": 4886
+        }
+      },
+      "uniqueRowCount": 12
+    },
+    {
+      "rank": 298,
+      "key": "group:2125",
+      "clearPixels": 0,
+      "totalPixels": 2443,
+      "possibleCoverPixels": 2443,
+      "possibleSkylinePixels": 1535,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2045,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 844,
+          "coverRisk": 844,
+          "skyline": 208,
+          "nearCell": 0,
+          "wall": 578
+        },
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 1599,
+          "coverRisk": 1599,
+          "skyline": 1327,
+          "nearCell": 0,
+          "wall": 1467
+        }
+      },
+      "uniqueRowCount": 19
+    },
+    {
+      "rank": 299,
+      "key": "group:2083",
+      "clearPixels": 0,
+      "totalPixels": 2274,
+      "possibleCoverPixels": 2274,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 2141,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 1411,
+          "coverRisk": 1411,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1411
+        },
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 863,
+          "coverRisk": 863,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 730
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 300,
+      "key": "group:2087",
+      "clearPixels": 0,
+      "totalPixels": 1651,
+      "possibleCoverPixels": 1651,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1560,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 895,
+          "coverRisk": 895,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 895
+        },
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 756,
+          "coverRisk": 756,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 665
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 301,
+      "key": "group:2109",
+      "clearPixels": 0,
+      "totalPixels": 1399,
+      "possibleCoverPixels": 1399,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1399,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 1080,
+          "coverRisk": 1080,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1080
+        },
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 319,
+          "coverRisk": 319,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 319
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 302,
+      "key": "group:2086",
+      "clearPixels": 0,
+      "totalPixels": 1331,
+      "possibleCoverPixels": 1331,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1235,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 895,
+          "coverRisk": 895,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 895
+        },
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 436,
+          "coverRisk": 436,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 340
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 303,
+      "key": "group:5054",
+      "clearPixels": 0,
+      "totalPixels": 1255,
+      "possibleCoverPixels": 1255,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1173,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 1255,
+          "coverRisk": 1255,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1173
+        }
+      },
+      "uniqueRowCount": 12
+    },
+    {
+      "rank": 304,
+      "key": "group:2084",
+      "clearPixels": 0,
+      "totalPixels": 1174,
+      "possibleCoverPixels": 1174,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 1136,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 1122,
+          "coverRisk": 1122,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 1122
+        },
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 52,
+          "coverRisk": 52,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 14
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 305,
+      "key": "group:2105",
+      "clearPixels": 0,
+      "totalPixels": 1117,
+      "possibleCoverPixels": 1117,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 1117,
+      "nonHorizontalPixels": 1107,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 1117,
+          "coverRisk": 1117,
+          "skyline": 0,
+          "nearCell": 1117,
+          "wall": 1107
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 306,
+      "key": "group:2108",
+      "clearPixels": 0,
+      "totalPixels": 545,
+      "possibleCoverPixels": 545,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 545,
+      "nonHorizontalPixels": 545,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 545,
+          "coverRisk": 545,
+          "skyline": 0,
+          "nearCell": 545,
+          "wall": 545
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 307,
+      "key": "group:2107",
+      "clearPixels": 0,
+      "totalPixels": 514,
+      "possibleCoverPixels": 514,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 514,
+      "nonHorizontalPixels": 514,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 514,
+          "coverRisk": 514,
+          "skyline": 0,
+          "nearCell": 514,
+          "wall": 514
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 308,
+      "key": "group:2085",
+      "clearPixels": 0,
+      "totalPixels": 382,
+      "possibleCoverPixels": 382,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 382,
+      "lensCounts": {
+        "golden/train-bridge": {
+          "clear": 0,
+          "total": 382,
+          "coverRisk": 382,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 382
+        }
+      },
+      "uniqueRowCount": 1
+    },
+    {
+      "rank": 309,
+      "key": "group:2080",
+      "clearPixels": 0,
+      "totalPixels": 116,
+      "possibleCoverPixels": 116,
+      "possibleSkylinePixels": 0,
+      "nearCellPixels": 0,
+      "nonHorizontalPixels": 0,
+      "lensCounts": {
+        "zone/hanging-village": {
+          "clear": 0,
+          "total": 116,
+          "coverRisk": 116,
+          "skyline": 0,
+          "nearCell": 0,
+          "wall": 0
+        }
+      },
+      "uniqueRowCount": 1
+    }
+  ]
+}

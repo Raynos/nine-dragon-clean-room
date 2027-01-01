@@ -1,0 +1,385 @@
+{
+  "models": [
+    {
+      "file": "14-back-broad-18m-residence.glb",
+      "orthographicSourceNormalDirection": [
+        0.6573293688889456,
+        0.18935332971898755,
+        0.7294267731036426
+      ],
+      "extentM": [
+        14.756859343861123,
+        20.34165283293823
+      ],
+      "stock": {
+        "binarySHA256": "62e0dc88b60cc7afa78a4a6bd3e1d04b78def846e100a9aa3c0148dd70cb7dd4",
+        "modelVisiblePixels": 84428
+      },
+      "candidate": {
+        "binarySHA256": "1a3af6dfadeb900e91d467f8352d1b3d11a6ba4848a4613f1eda072e919ef327",
+        "modelVisiblePixels": 84428
+      }
+    },
+    {
+      "file": "19-back-phase68-12m-compact-residence.glb",
+      "orthographicSourceNormalDirection": [
+        0.5351289752927909,
+        0.18935332971898755,
+        0.8232753466042937
+      ],
+      "extentM": [
+        11.52096988722542,
+        13.80107601560921
+      ],
+      "stock": {
+        "binarySHA256": "ce402f40d742697a36707edd00e23006f3e911e036f9d517df6b3aeb8323c617",
+        "modelVisiblePixels": 96052
+      },
+      "candidate": {
+        "binarySHA256": "fb4846a68aa89182e4f48dc758434bb35bb5d1c476bd69ef10b92bfdd2fdd5a9",
+        "modelVisiblePixels": 96052
+      }
+    },
+    {
+      "file": "13-ts68-18m-occupied-tower.glb",
+      "orthographicSourceNormalDirection": [
+        0.5912542653140862,
+        0.18935332971898755,
+        0.783941139545714
+      ],
+      "extentM": [
+        12.536031763697032,
+        19.973419987518838
+      ],
+      "stock": {
+        "binarySHA256": "92b5a202013c95777399f4e914e7ba32b10eb6166ef0d96f895943eeb26c90eb",
+        "modelVisiblePixels": 73838
+      },
+      "candidate": {
+        "binarySHA256": "ca4f24ca439fb233d3f342df4eea6ff818987f3dbf42c41fd4834c18e0523508",
+        "modelVisiblePixels": 73838
+      }
+    },
+    {
+      "file": "12-ts68-broad-21m-occupied-block.glb",
+      "orthographicSourceNormalDirection": [
+        0.5351289752927909,
+        0.18935332971898755,
+        0.8232753466042937
+      ],
+      "extentM": [
+        13.822413769609048,
+        23.03392404539175
+      ],
+      "stock": {
+        "binarySHA256": "ab2d66e98a0e06fc3452d2fbca80df8e32522e5ea4cfd01c0caaa5fd2a4c89f6",
+        "modelVisiblePixels": 70774
+      },
+      "candidate": {
+        "binarySHA256": "c09337c145ebc394ca96905bd12de1abffcf54aed550cebeb2912aa3188434c3",
+        "modelVisiblePixels": 70774
+      }
+    },
+    {
+      "file": "15-back-15m-compact-residence.glb",
+      "orthographicSourceNormalDirection": [
+        0.5774824124136444,
+        0.18935332971898755,
+        0.7941406549706731
+      ],
+      "extentM": [
+        12.52911438179606,
+        16.971371952066136
+      ],
+      "stock": {
+        "binarySHA256": "6af040cc4fa94fbc73e123358cf66bceace51d422e7648642b6982e6faed3476",
+        "modelVisiblePixels": 85682
+      },
+      "candidate": {
+        "binarySHA256": "a19d3e9895eafa03e59f1ff4e6189655efc63924d49858576939efc8107ec538",
+        "modelVisiblePixels": 85682
+      }
+    },
+    {
+      "file": "18-back-phase68-radio-stacked-housing.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8232753466042937,
+        0.18935332971898755,
+        0.5351289752927909
+      ],
+      "extentM": [
+        12.450887702064461,
+        11.783943601962587
+      ],
+      "stock": {
+        "binarySHA256": "4fc19603a97a3a1808e77f1be10cfb1b9a2da40a3b1b329881d2dac3536ba73c",
+        "modelVisiblePixels": 118492
+      },
+      "candidate": {
+        "binarySHA256": "45dbfb754c26483a0cb69cc7a90b3d1cf586b57f0701ee6cc8f8ded50e28f83c",
+        "modelVisiblePixels": 118492
+      }
+    },
+    {
+      "file": "17-back-phase71-mid-height-housing.glb",
+      "orthographicSourceNormalDirection": [
+        0.8232753466042937,
+        0.18935332971898755,
+        -0.5351289752927909
+      ],
+      "extentM": [
+        9.178861489451226,
+        14.059142413222812
+      ],
+      "stock": {
+        "binarySHA256": "14905183018179b574d6714b4b3dc72d838653cd944d5a8f5a6f4490e3ed87c4",
+        "modelVisiblePixels": 76064
+      },
+      "candidate": {
+        "binarySHA256": "04a7d0f018b27c577798b308e1e3d6cd455e6e0e9726be4854ae08c03a5bf7dc",
+        "modelVisiblePixels": 76064
+      }
+    },
+    {
+      "file": "16-back-high-courtyard-15-6m-housing.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351289752927909,
+        0.18935332971898755,
+        -0.8232753466042937
+      ],
+      "extentM": [
+        12.450887702064463,
+        17.675397700474765
+      ],
+      "stock": {
+        "binarySHA256": "7e837e568e59058c3f912dda98dd00e7f683067517bcd6bfab5bdb21d2d7a40e",
+        "modelVisiblePixels": 81780
+      },
+      "candidate": {
+        "binarySHA256": "11b060cef588a43faa5575df1ae20772d62d1db2afecae7964a8610e2970bf66",
+        "modelVisiblePixels": 81780
+      }
+    },
+    {
+      "file": "02-sw41-b-compact-41m-shaft.glb",
+      "orthographicSourceNormalDirection": [
+        -0.46582636854699133,
+        0.18935332971898755,
+        -0.8643790319591602
+      ],
+      "extentM": [
+        12.964141080246858,
+        42.71307295365802
+      ],
+      "stock": {
+        "binarySHA256": "fc09114fb547edc08202d3e8500e49983fcc57f86c083338ebf881f5f8f64762",
+        "modelVisiblePixels": 36316
+      },
+      "candidate": {
+        "binarySHA256": "a25c0503f8f409376c29121f03ed7a43b07dd0547b5dcb2a183da796c792db4b",
+        "modelVisiblePixels": 36316
+      }
+    },
+    {
+      "file": "04-sw29-a-29m-narrow-court-towers.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5773715665372965,
+        0.18935332971898755,
+        -0.794221247939515
+      ],
+      "extentM": [
+        12.572629557209092,
+        30.85603074612311
+      ],
+      "stock": {
+        "binarySHA256": "12f3e9c8b21c25a5e612087dd22bcbc1378d8ad107d933fb04aedde48c679443",
+        "modelVisiblePixels": 48836
+      },
+      "candidate": {
+        "binarySHA256": "8899865f06d0f040054bba2641e4a9f1cf1957fb70ddeb2f25982b6d4f68852a",
+        "modelVisiblePixels": 48836
+      }
+    },
+    {
+      "file": "01-sw41-a-broad-central-41m-occupied-towers.glb",
+      "orthographicSourceNormalDirection": [
+        0.49606396332942027,
+        0.18935332971898755,
+        0.8473876685497848
+      ],
+      "extentM": [
+        13.733329171573327,
+        42.858721279930876
+      ],
+      "stock": {
+        "binarySHA256": "9f736333bcaaa626beb10739a3249fb6370eced0fa3a6395dd0100dc6ff034d6",
+        "modelVisiblePixels": 38308
+      },
+      "candidate": {
+        "binarySHA256": "20226cd9435c97b9c2381a7e53d31f070d01f3becb3115d44287c264f9143294",
+        "modelVisiblePixels": 38308
+      }
+    },
+    {
+      "file": "03-sw35-mid-35m-occupied-shaft.glb",
+      "orthographicSourceNormalDirection": [
+        -0.4175626444061827,
+        0.18935332971898755,
+        -0.8886994736809785
+      ],
+      "extentM": [
+        12.968291126491529,
+        36.822404680220764
+      ],
+      "stock": {
+        "binarySHA256": "70a13e31220af1410180457d65bd00324bda05c4f9ab34331f7d31d0fb9ec510",
+        "modelVisiblePixels": 42280
+      },
+      "candidate": {
+        "binarySHA256": "0ba6619e57156e6bcfbb3a32cd4f24dee82bade76db442bb29a2592ff252cb0b",
+        "modelVisiblePixels": 42280
+      }
+    },
+    {
+      "file": "05-sw21-occupied-rectangular-tower.glb",
+      "orthographicSourceNormalDirection": [
+        0.7941406433355533,
+        0.18935332971898755,
+        -0.577482428413996
+      ],
+      "extentM": [
+        10.129237014075224,
+        22.633279953959445
+      ],
+      "stock": {
+        "binarySHA256": "d954ee1f11fbd7db10a8991ab0ac44d46693b6a6d01a4963b7fdca0e2c97228e",
+        "modelVisiblePixels": 53242
+      },
+      "candidate": {
+        "binarySHA256": "09cd10e3d6f1004e6d29455e8ea087c82c606928a9d1600342d3ca32582b8c68",
+        "modelVisiblePixels": 53242
+      }
+    },
+    {
+      "file": "11-cm68-deep-rectangular-court.glb",
+      "orthographicSourceNormalDirection": [
+        -0.591254212803261,
+        0.18935332971898755,
+        -0.7839411791497679
+      ],
+      "extentM": [
+        10.210985580254624,
+        16.668453973037764
+      ],
+      "stock": {
+        "binarySHA256": "d10278f611b0bd3ae1dbd7230764ed2862ed5f20df54509531ba12a9993d7e3f",
+        "modelVisiblePixels": 71834
+      },
+      "candidate": {
+        "binarySHA256": "196b499485adbdeacb31696eb05b8c55737be2984e3bdddd4226b33530e9d370",
+        "modelVisiblePixels": 71834
+      }
+    },
+    {
+      "file": "10-cm68-compact-tall-bridge-court.glb",
+      "orthographicSourceNormalDirection": [
+        0.8232753466042937,
+        0.18935332971898755,
+        -0.5351289752927909
+      ],
+      "extentM": [
+        9.903025240850093,
+        16.617531032652753
+      ],
+      "stock": {
+        "binarySHA256": "535a3450a961a2148dfa986e5d184868081b01528a2b6d94e54344148cbb8283",
+        "modelVisiblePixels": 69936
+      },
+      "candidate": {
+        "binarySHA256": "011b46056c85e10eeb08636355bf1f40bed060f56fe03f00001838ed2532bcbc",
+        "modelVisiblePixels": 69936
+      }
+    },
+    {
+      "file": "08-mg72-tall-thin-bridge-spine.glb",
+      "orthographicSourceNormalDirection": [
+        0.39327698265275,
+        0.18935332971898755,
+        0.8997102486022269
+      ],
+      "extentM": [
+        11.16387675288434,
+        25.505647544152303
+      ],
+      "stock": {
+        "binarySHA256": "655de46496dc9b463c824ace0faefdae1f3e4d6a6666d8ff6b5dc053a4a9846f",
+        "modelVisiblePixels": 52160
+      },
+      "candidate": {
+        "binarySHA256": "71af39b279d22d2d6158253ea3aeb1d50ee050939350a5670a780f9b5596a9fc",
+        "modelVisiblePixels": 52160
+      }
+    },
+    {
+      "file": "09-mg72-tall-wider-service-wall.glb",
+      "orthographicSourceNormalDirection": [
+        0.3932770038146811,
+        0.18935332971898755,
+        0.8997102393520258
+      ],
+      "extentM": [
+        12.186777891147779,
+        25.128760181289646
+      ],
+      "stock": {
+        "binarySHA256": "58b94dc6cae4cbeca1f103fa504bd0ef9933f714e36ea23e5012b5530a3076c3",
+        "modelVisiblePixels": 57182
+      },
+      "candidate": {
+        "binarySHA256": "f1fd0fd62cc8b7459cdb83cc5acd450fbbb2e04ab216498fc2f686a8a40398e5",
+        "modelVisiblePixels": 57182
+      }
+    },
+    {
+      "file": "07-mg75-tall-broad-raised-block.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8585986151348416,
+        0.18935332971898758,
+        0.47639661482095425
+      ],
+      "extentM": [
+        19.116514389949,
+        16.21789264504116
+      ],
+      "stock": {
+        "binarySHA256": "17f906b62aaf1943506122631d173158c96ccceef2feaa2fafeca88922404d79",
+        "modelVisiblePixels": 131382
+      },
+      "candidate": {
+        "binarySHA256": "92ec88abcfad396234a48843814e41a6bc9d75b30d694e1881c1c197a993a510",
+        "modelVisiblePixels": 131382
+      }
+    },
+    {
+      "file": "06-mg75-broad-low-raised-block.glb",
+      "orthographicSourceNormalDirection": [
+        -0.7839411585065781,
+        0.18935332971898755,
+        0.5912542401739681
+      ],
+      "extentM": [
+        18.823059298861754,
+        12.345823378866376
+      ],
+      "stock": {
+        "binarySHA256": "2c3c04ff1bf5b09e7985278f0c336478401171ba47640f27d974942f57242302",
+        "modelVisiblePixels": 163158
+      },
+      "candidate": {
+        "binarySHA256": "1541b30f88869a10d630252aa8184c0ad671a165506151c421a22e9edc66fb30",
+        "modelVisiblePixels": 163158
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

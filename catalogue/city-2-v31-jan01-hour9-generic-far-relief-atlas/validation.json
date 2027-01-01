@@ -1,0 +1,227 @@
+{
+  "scope": "Independent binary ray/triangle sample verification of source-free atlas color ratio, tangent normal xy and relative depth. AO compared approximately using quantized depth; no engine or source integration claim.",
+  "slices": 24,
+  "totalTexels": 98304,
+  "totalIndependentRaySamples": 1944,
+  "maxDecodedRGBNormalDepthByteError": 0,
+  "exactSixChannelRaySamples": 1944,
+  "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 19,
+  "results": [
+    {
+      "component": "Radial compression collar",
+      "face": "+X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 8,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 5.0
+    },
+    {
+      "component": "Radial compression collar",
+      "face": "-X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 9,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 5.0
+    },
+    {
+      "component": "Radial compression collar",
+      "face": "+Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 2,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Radial compression collar",
+      "face": "-Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 3,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Counterfort crosswall",
+      "face": "+X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 11,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 9.0
+    },
+    {
+      "component": "Counterfort crosswall",
+      "face": "-X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 12,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 9.0
+    },
+    {
+      "component": "Counterfort crosswall",
+      "face": "+Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 3,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 2.0
+    },
+    {
+      "component": "Counterfort crosswall",
+      "face": "-Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 2,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 2.0
+    },
+    {
+      "component": "Cross web diaphragm",
+      "face": "+X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 9,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 5.0
+    },
+    {
+      "component": "Cross web diaphragm",
+      "face": "-X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 9,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 5.0
+    },
+    {
+      "component": "Cross web diaphragm",
+      "face": "+Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 1,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Cross web diaphragm",
+      "face": "-Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 1,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Lower collector",
+      "face": "+X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 2,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 2.0
+    },
+    {
+      "component": "Lower collector",
+      "face": "-X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 2,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Lower collector",
+      "face": "+Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 10,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 6.0
+    },
+    {
+      "component": "Lower collector",
+      "face": "-Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 8,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 4.0
+    },
+    {
+      "component": "Middle corbel",
+      "face": "+X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 1,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Middle corbel",
+      "face": "-X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 2,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Middle corbel",
+      "face": "+Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 11,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 10.0
+    },
+    {
+      "component": "Middle corbel",
+      "face": "-Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 19,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 10.0
+    },
+    {
+      "component": "Upper bearing",
+      "face": "+X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 1,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Upper bearing",
+      "face": "-X",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 1,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 1.0
+    },
+    {
+      "component": "Upper bearing",
+      "face": "+Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 12,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 9.0
+    },
+    {
+      "component": "Upper bearing",
+      "face": "-Z",
+      "independentRaySamples": 81,
+      "maxDecodedRGBNormalDepthByteError": 0,
+      "exactSixChannelRaySamples": 81,
+      "approxAOCrossCheckMaxByteDifferenceUsingQuantizedHeight": 19,
+      "approxAOCrossCheckP95ByteDifferenceUsingQuantizedHeight": 13.0
+    }
+  ]
+}

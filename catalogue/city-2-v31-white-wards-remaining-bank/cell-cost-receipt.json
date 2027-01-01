@@ -1,0 +1,115 @@
+{
+  "cells": {
+    "3,3,1": {
+      "sourceFaces": 2,
+      "stockVertices": 8,
+      "stockTriangles": 4,
+      "candidateVertices": 43,
+      "candidateTriangles": 64,
+      "addedTriangleCount": 60,
+      "estimatedAddedBytes": 1420
+    },
+    "4,2,1": {
+      "sourceFaces": 24,
+      "stockVertices": 96,
+      "stockTriangles": 48,
+      "candidateVertices": 990,
+      "candidateTriangles": 1580,
+      "addedTriangleCount": 1532,
+      "estimatedAddedBytes": 36264
+    },
+    "4,3,1": {
+      "sourceFaces": 36,
+      "stockVertices": 144,
+      "stockTriangles": 72,
+      "candidateVertices": 1288,
+      "candidateTriangles": 2038,
+      "addedTriangleCount": 1966,
+      "estimatedAddedBytes": 46472
+    },
+    "3,4,1": {
+      "sourceFaces": 2,
+      "stockVertices": 8,
+      "stockTriangles": 4,
+      "candidateVertices": 78,
+      "candidateTriangles": 124,
+      "addedTriangleCount": 120,
+      "estimatedAddedBytes": 2840
+    },
+    "4,5,1": {
+      "sourceFaces": 30,
+      "stockVertices": 120,
+      "stockTriangles": 60,
+      "candidateVertices": 836,
+      "candidateTriangles": 1294,
+      "addedTriangleCount": 1234,
+      "estimatedAddedBytes": 29128
+    },
+    "3,5,2": {
+      "sourceFaces": 6,
+      "stockVertices": 24,
+      "stockTriangles": 12,
+      "candidateVertices": 120,
+      "candidateTriangles": 180,
+      "addedTriangleCount": 168,
+      "estimatedAddedBytes": 3936
+    },
+    "4,5,2": {
+      "sourceFaces": 2,
+      "stockVertices": 8,
+      "stockTriangles": 4,
+      "candidateVertices": 36,
+      "candidateTriangles": 52,
+      "addedTriangleCount": 48,
+      "estimatedAddedBytes": 1136
+    },
+    "4,4,1": {
+      "sourceFaces": 26,
+      "stockVertices": 104,
+      "stockTriangles": 52,
+      "candidateVertices": 1039,
+      "candidateTriangles": 1662,
+      "addedTriangleCount": 1610,
+      "estimatedAddedBytes": 38020
+    },
+    "4,2,2": {
+      "sourceFaces": 14,
+      "stockVertices": 56,
+      "stockTriangles": 28,
+      "candidateVertices": 476,
+      "candidateTriangles": 748,
+      "addedTriangleCount": 720,
+      "estimatedAddedBytes": 17040
+    },
+    "4,3,2": {
+      "sourceFaces": 30,
+      "stockVertices": 120,
+      "stockTriangles": 60,
+      "candidateVertices": 1281,
+      "candidateTriangles": 2048,
+      "addedTriangleCount": 1988,
+      "estimatedAddedBytes": 47076
+    },
+    "3,2,2": {
+      "sourceFaces": 24,
+      "stockVertices": 96,
+      "stockTriangles": 48,
+      "candidateVertices": 1300,
+      "candidateTriangles": 2132,
+      "addedTriangleCount": 2084,
+      "estimatedAddedBytes": 49088
+    },
+    "3,3,2": {
+      "sourceFaces": 32,
+      "stockVertices": 128,
+      "stockTriangles": 64,
+      "candidateVertices": 1184,
+      "candidateTriangles": 1872,
+      "addedTriangleCount": 1808,
+      "estimatedAddedBytes": 42816
+    }
+  },
+  "totalEstimatedAddedBytes": 315236,
+  "totalAddedTriangles": 13338,
+  "scope": "Conservative native geometry byte estimate, excludes textures/UV/reservation; no Whole capacity integration proof."
+}

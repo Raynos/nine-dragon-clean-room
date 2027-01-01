@@ -1,0 +1,4085 @@
+{
+  "lenses": [
+    {
+      "actualFirstHits": 549526,
+      "farClearOwnerTopPixels": 2018,
+      "farClearOwnerWallPixels": 144700,
+      "farClearOwnersRows": 1044,
+      "farFlatLandHits": 12,
+      "farHeldOwnerPixels": 69962,
+      "farHeldOwnersRows": 160,
+      "farLandHits": 21392,
+      "farSteepLandHits": 21377,
+      "groupsTopWallSamples": [
+        {
+          "group": "212",
+          "material": "16",
+          "pixels": 46167
+        },
+        {
+          "group": "627",
+          "material": "80",
+          "pixels": 33154
+        },
+        {
+          "group": "212",
+          "material": "80",
+          "pixels": 19529
+        },
+        {
+          "group": "303",
+          "material": "80",
+          "pixels": 10004
+        },
+        {
+          "group": "180",
+          "material": "80",
+          "pixels": 6208
+        },
+        {
+          "group": "212",
+          "material": "18",
+          "pixels": 5221
+        },
+        {
+          "group": "4972",
+          "material": "80",
+          "pixels": 3485
+        },
+        {
+          "group": "306",
+          "material": "38",
+          "pixels": 1721
+        },
+        {
+          "group": "212",
+          "material": "19",
+          "pixels": 1260
+        },
+        {
+          "group": "279",
+          "material": "27",
+          "pixels": 1043
+        },
+        {
+          "group": "279",
+          "material": "38",
+          "pixels": 828
+        },
+        {
+          "group": "627",
+          "material": "18",
+          "pixels": 635
+        },
+        {
+          "group": "2655",
+          "material": "64",
+          "pixels": 631
+        },
+        {
+          "group": "488",
+          "material": "64",
+          "pixels": 524
+        },
+        {
+          "group": "297",
+          "material": "16",
+          "pixels": 518
+        },
+        {
+          "group": "None",
+          "material": "64",
+          "pixels": 478
+        },
+        {
+          "group": "1066",
+          "material": "64",
+          "pixels": 461
+        },
+        {
+          "group": "489",
+          "material": "64",
+          "pixels": 443
+        },
+        {
+          "group": "299",
+          "material": "38",
+          "pixels": 410
+        },
+        {
+          "group": "2644",
+          "material": "64",
+          "pixels": 406
+        },
+        {
+          "group": "5052",
+          "material": "80",
+          "pixels": 385
+        },
+        {
+          "group": "300",
+          "material": "38",
+          "pixels": 383
+        },
+        {
+          "group": "1061",
+          "material": "64",
+          "pixels": 362
+        },
+        {
+          "group": "183",
+          "material": "38",
+          "pixels": 360
+        },
+        {
+          "group": "2654",
+          "material": "64",
+          "pixels": 360
+        },
+        {
+          "group": "None",
+          "material": "19",
+          "pixels": 337
+        },
+        {
+          "group": "1118",
+          "material": "64",
+          "pixels": 331
+        },
+        {
+          "group": "4972",
+          "material": "16",
+          "pixels": 325
+        },
+        {
+          "group": "5052",
+          "material": "16",
+          "pixels": 292
+        },
+        {
+          "group": "4972",
+          "material": "64",
+          "pixels": 269
+        },
+        {
+          "group": "481",
+          "material": "64",
+          "pixels": 266
+        },
+        {
+          "group": "1119",
+          "material": "64",
+          "pixels": 264
+        },
+        {
+          "group": "305",
+          "material": "16",
+          "pixels": 259
+        },
+        {
+          "group": "2646",
+          "material": "64",
+          "pixels": 251
+        },
+        {
+          "group": "1133",
+          "material": "64",
+          "pixels": 222
+        },
+        {
+          "group": "5052",
+          "material": "64",
+          "pixels": 222
+        },
+        {
+          "group": "1117",
+          "material": "64",
+          "pixels": 220
+        },
+        {
+          "group": "275",
+          "material": "16",
+          "pixels": 199
+        },
+        {
+          "group": "1062",
+          "material": "64",
+          "pixels": 186
+        },
+        {
+          "group": "1122",
+          "material": "64",
+          "pixels": 182
+        },
+        {
+          "group": "253",
+          "material": "64",
+          "pixels": 173
+        },
+        {
+          "group": "258",
+          "material": "64",
+          "pixels": 168
+        },
+        {
+          "group": "1134",
+          "material": "64",
+          "pixels": 163
+        },
+        {
+          "group": "251",
+          "material": "64",
+          "pixels": 160
+        },
+        {
+          "group": "None",
+          "material": "30",
+          "pixels": 160
+        },
+        {
+          "group": "2645",
+          "material": "64",
+          "pixels": 159
+        },
+        {
+          "group": "1138",
+          "material": "64",
+          "pixels": 155
+        },
+        {
+          "group": "1117",
+          "material": "19",
+          "pixels": 154
+        },
+        {
+          "group": "None",
+          "material": "16",
+          "pixels": 147
+        },
+        {
+          "group": "1061",
+          "material": "19",
+          "pixels": 145
+        }
+      ],
+      "lens": "golden/masks",
+      "materialsWallSamples": {
+        "16": 48127,
+        "18": 6315,
+        "19": 3369,
+        "20": 130,
+        "21": 18,
+        "25": 0,
+        "27": 1152,
+        "29": 3,
+        "30": 160,
+        "38": 3773,
+        "64": 8884,
+        "80": 72769
+      },
+      "nearStockHits": 302183,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          116.01204528899065,
+          193.60000000000002,
+          9.411142302338014
+        ],
+        "cells": 97,
+        "eye": [
+          130.1541809127216,
+          193.60000000000002,
+          -4.730993321392918
+        ],
+        "fov": 52,
+        "hero": {
+          "x": 127.4,
+          "y": 192.10000000000002,
+          "z": -1.1
+        },
+        "id": "golden/masks",
+        "nearWanted": 19,
+        "possibleCovers": [
+          "dragon-gate",
+          "drowned-market",
+          "hanging-galleries",
+          "hum-stair",
+          "hum-street",
+          "letter-walk",
+          "night-market",
+          "north-road-east",
+          "red-door",
+          "stair-below-red-door",
+          "stair-to-red-door",
+          "station-road-north",
+          "station-road-south",
+          "station-road",
+          "the-well"
+        ],
+        "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+        "seenGateSkipped": 0,
+        "source": {
+          "actualPitch": 0,
+          "actualYaw": 8.63937979737193,
+          "arm": 4.515,
+          "eye": [
+            130.1541809127216,
+            193.60000000000002,
+            -4.730993321392918
+          ],
+          "eyes": [
+            130.1541809127216,
+            193.60000000000002,
+            -4.730993321392918
+          ],
+          "feet": {
+            "x": 127.4,
+            "y": 192.10000000000002,
+            "z": -1.1
+          },
+          "fov": 52,
+          "headingDegrees": 315,
+          "hero": {
+            "x": 127.4,
+            "y": 192.10000000000002,
+            "z": -1.1
+          },
+          "heroShown": true,
+          "id": "golden/masks",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "localCells": [
+            "5,2,3",
+            "5,2,4",
+            "5,3,3",
+            "5,3,4",
+            "6,2,3",
+            "6,2,4",
+            "6,3,3",
+            "6,3,4"
+          ],
+          "mark": "mask-yard/gorge",
+          "near": 0.1,
+          "requestedPitch": 0,
+          "stockSolids": 10662,
+          "target": [
+            116.01204528899065,
+            193.60000000000002,
+            9.411142302338014
+          ],
+          "zoom": 1.05
+        },
+        "triangles": 631325,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 1339011
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 576000,
+      "farClearOwnerTopPixels": 0,
+      "farClearOwnerWallPixels": 27204,
+      "farClearOwnersRows": 12,
+      "farFlatLandHits": 93,
+      "farHeldOwnerPixels": 0,
+      "farHeldOwnersRows": 0,
+      "farLandHits": 1071,
+      "farSteepLandHits": 978,
+      "groupsTopWallSamples": [
+        {
+          "group": "0",
+          "material": "80",
+          "pixels": 27204
+        }
+      ],
+      "lens": "golden/river",
+      "materialsWallSamples": {
+        "80": 27204
+      },
+      "nearStockHits": 547725,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          -62.379999999999995,
+          63.875817184477555,
+          -105.92878546987697
+        ],
+        "cells": 19,
+        "eye": [
+          -62.38,
+          65.96638644983062,
+          -86.0383475625115
+        ],
+        "fov": 52,
+        "hero": {
+          "x": -63,
+          "y": 64.05,
+          "z": -90
+        },
+        "id": "golden/river",
+        "nearWanted": 16,
+        "possibleCovers": [
+          "boat-yards",
+          "coffin-row",
+          "first-station-wheels",
+          "first-station",
+          "riverside-street",
+          "riverside",
+          "temple-stair",
+          "temple-street",
+          "the-well",
+          "wash-steps"
+        ],
+        "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+        "seenGateSkipped": 0,
+        "source": {
+          "actualPitch": -0.10471975511965977,
+          "actualYaw": 6.283185307179586,
+          "arm": 3.983474326647663,
+          "eyes": [
+            -62.38,
+            65.96638644983062,
+            -86.0383475625115
+          ],
+          "feet": {
+            "x": -63,
+            "y": 64.05,
+            "z": -90
+          },
+          "fov": 52,
+          "headingDegrees": 180,
+          "heroShown": true,
+          "id": "golden/river",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "localCells": [
+            "2,0,2",
+            "2,1,2",
+            "3,0,2",
+            "3,1,2"
+          ],
+          "mark": [
+            -63,
+            64.05,
+            -90,
+            180
+          ],
+          "near": 0.1,
+          "requestedPitch": -6,
+          "stockSolids": 2865,
+          "target": [
+            -62.379999999999995,
+            63.875817184477555,
+            -105.92878546987697
+          ],
+          "zoom": 0.9
+        },
+        "triangles": 117404,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 253932
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 528703,
+      "farClearOwnerTopPixels": 18489,
+      "farClearOwnerWallPixels": 180688,
+      "farClearOwnersRows": 296,
+      "farFlatLandHits": 8304,
+      "farHeldOwnerPixels": 51199,
+      "farHeldOwnersRows": 33,
+      "farLandHits": 15833,
+      "farSteepLandHits": 7529,
+      "groupsTopWallSamples": [
+        {
+          "group": "627",
+          "material": "80",
+          "pixels": 43584
+        },
+        {
+          "group": "2700",
+          "material": "64",
+          "pixels": 41761
+        },
+        {
+          "group": "294",
+          "material": "80",
+          "pixels": 35084
+        },
+        {
+          "group": "2700",
+          "material": "16",
+          "pixels": 14506
+        },
+        {
+          "group": "627",
+          "material": "16",
+          "pixels": 9189
+        },
+        {
+          "group": "627",
+          "material": "18",
+          "pixels": 7957
+        },
+        {
+          "group": "471",
+          "material": "64",
+          "pixels": 5286
+        },
+        {
+          "group": "488",
+          "material": "64",
+          "pixels": 4755
+        },
+        {
+          "group": "482",
+          "material": "64",
+          "pixels": 3054
+        },
+        {
+          "group": "164",
+          "material": "80",
+          "pixels": 2880
+        },
+        {
+          "group": "473",
+          "material": "64",
+          "pixels": 2522
+        },
+        {
+          "group": "212",
+          "material": "16",
+          "pixels": 1515
+        },
+        {
+          "group": "480",
+          "material": "64",
+          "pixels": 833
+        },
+        {
+          "group": "294",
+          "material": "18",
+          "pixels": 760
+        },
+        {
+          "group": "496",
+          "material": "64",
+          "pixels": 664
+        },
+        {
+          "group": "492",
+          "material": "64",
+          "pixels": 526
+        },
+        {
+          "group": "1407",
+          "material": "64",
+          "pixels": 498
+        },
+        {
+          "group": "None",
+          "material": "64",
+          "pixels": 437
+        },
+        {
+          "group": "484",
+          "material": "64",
+          "pixels": 428
+        },
+        {
+          "group": "476",
+          "material": "64",
+          "pixels": 420
+        },
+        {
+          "group": "895",
+          "material": "64",
+          "pixels": 406
+        },
+        {
+          "group": "500",
+          "material": "64",
+          "pixels": 399
+        },
+        {
+          "group": "1409",
+          "material": "64",
+          "pixels": 368
+        },
+        {
+          "group": "895",
+          "material": "16",
+          "pixels": 311
+        },
+        {
+          "group": "None",
+          "material": "20",
+          "pixels": 296
+        },
+        {
+          "group": "486",
+          "material": "64",
+          "pixels": 253
+        },
+        {
+          "group": "1370",
+          "material": "64",
+          "pixels": 228
+        },
+        {
+          "group": "1366",
+          "material": "64",
+          "pixels": 166
+        },
+        {
+          "group": "895",
+          "material": "18",
+          "pixels": 159
+        },
+        {
+          "group": "895",
+          "material": "80",
+          "pixels": 151
+        },
+        {
+          "group": "490",
+          "material": "64",
+          "pixels": 139
+        },
+        {
+          "group": "None",
+          "material": "27",
+          "pixels": 133
+        },
+        {
+          "group": "983",
+          "material": "64",
+          "pixels": 113
+        },
+        {
+          "group": "1369",
+          "material": "64",
+          "pixels": 84
+        },
+        {
+          "group": "None",
+          "material": "30",
+          "pixels": 79
+        },
+        {
+          "group": "1365",
+          "material": "64",
+          "pixels": 67
+        },
+        {
+          "group": "1371",
+          "material": "64",
+          "pixels": 58
+        },
+        {
+          "group": "212",
+          "material": "18",
+          "pixels": 57
+        },
+        {
+          "group": "1367",
+          "material": "64",
+          "pixels": 54
+        },
+        {
+          "group": "None",
+          "material": "19",
+          "pixels": 51
+        },
+        {
+          "group": "None",
+          "material": "16",
+          "pixels": 48
+        },
+        {
+          "group": "164",
+          "material": "18",
+          "pixels": 42
+        },
+        {
+          "group": "None",
+          "material": "21",
+          "pixels": 39
+        },
+        {
+          "group": "983",
+          "material": "16",
+          "pixels": 35
+        },
+        {
+          "group": "1408",
+          "material": "64",
+          "pixels": 35
+        },
+        {
+          "group": "444",
+          "material": "18",
+          "pixels": 34
+        },
+        {
+          "group": "983",
+          "material": "19",
+          "pixels": 34
+        },
+        {
+          "group": "498",
+          "material": "64",
+          "pixels": 32
+        },
+        {
+          "group": "None",
+          "material": "38",
+          "pixels": 28
+        },
+        {
+          "group": "494",
+          "material": "64",
+          "pixels": 22
+        }
+      ],
+      "lens": "golden/square-from-above",
+      "materialsWallSamples": {
+        "16": 25635,
+        "18": 9059,
+        "19": 100,
+        "20": 296,
+        "21": 39,
+        "27": 133,
+        "30": 79,
+        "38": 28,
+        "64": 63620,
+        "80": 81699
+      },
+      "nearStockHits": 262491,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          6,
+          250,
+          112
+        ],
+        "cells": 70,
+        "eye": [
+          -26,
+          282,
+          60
+        ],
+        "fov": 54,
+        "hero": {
+          "x": -26,
+          "y": 279,
+          "z": 60
+        },
+        "id": "golden/square-from-above",
+        "nearWanted": 11,
+        "possibleCovers": [
+          "dragon-gate",
+          "goodnight-bridge",
+          "kitchen-line",
+          "lantern-terrace",
+          "letter-walk",
+          "new-tower",
+          "night-market",
+          "radio-lane",
+          "the-well-west",
+          "the-well"
+        ],
+        "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+        "seenGateSkipped": 0,
+        "source": {
+          "eye": [
+            -26,
+            282,
+            60
+          ],
+          "fov": 54,
+          "hero": {
+            "x": -26,
+            "y": 279,
+            "z": 60
+          },
+          "id": "golden/square-from-above",
+          "kind": "authored fixed source lens",
+          "target": [
+            6,
+            250,
+            112
+          ]
+        },
+        "triangles": 388841,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 827751
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 245766,
+      "farClearOwnerTopPixels": 24392,
+      "farClearOwnerWallPixels": 136069,
+      "farClearOwnersRows": 6341,
+      "farFlatLandHits": 3561,
+      "farHeldOwnerPixels": 10700,
+      "farHeldOwnersRows": 40,
+      "farLandHits": 55424,
+      "farSteepLandHits": 51863,
+      "groupsTopWallSamples": [
+        {
+          "group": "4931",
+          "material": "80",
+          "pixels": 30950
+        },
+        {
+          "group": "283",
+          "material": "19",
+          "pixels": 4595
+        },
+        {
+          "group": "2554",
+          "material": "19",
+          "pixels": 4369
+        },
+        {
+          "group": "2287",
+          "material": "16",
+          "pixels": 2635
+        },
+        {
+          "group": "1443",
+          "material": "16",
+          "pixels": 2454
+        },
+        {
+          "group": "2554",
+          "material": "27",
+          "pixels": 2326
+        },
+        {
+          "group": "1963",
+          "material": "64",
+          "pixels": 1847
+        },
+        {
+          "group": "2642",
+          "material": "64",
+          "pixels": 1738
+        },
+        {
+          "group": "295",
+          "material": "80",
+          "pixels": 1497
+        },
+        {
+          "group": "2663",
+          "material": "64",
+          "pixels": 1466
+        },
+        {
+          "group": "2649",
+          "material": "64",
+          "pixels": 1454
+        },
+        {
+          "group": "2655",
+          "material": "64",
+          "pixels": 1428
+        },
+        {
+          "group": "2300",
+          "material": "27",
+          "pixels": 1424
+        },
+        {
+          "group": "2700",
+          "material": "64",
+          "pixels": 1273
+        },
+        {
+          "group": "2651",
+          "material": "64",
+          "pixels": 1265
+        },
+        {
+          "group": "2650",
+          "material": "64",
+          "pixels": 1242
+        },
+        {
+          "group": "1443",
+          "material": "80",
+          "pixels": 1231
+        },
+        {
+          "group": "2653",
+          "material": "64",
+          "pixels": 1230
+        },
+        {
+          "group": "1966",
+          "material": "64",
+          "pixels": 1226
+        },
+        {
+          "group": "2654",
+          "material": "64",
+          "pixels": 1215
+        },
+        {
+          "group": "2637",
+          "material": "64",
+          "pixels": 1165
+        },
+        {
+          "group": "2316",
+          "material": "80",
+          "pixels": 1122
+        },
+        {
+          "group": "4931",
+          "material": "16",
+          "pixels": 1082
+        },
+        {
+          "group": "2648",
+          "material": "64",
+          "pixels": 1042
+        },
+        {
+          "group": "283",
+          "material": "38",
+          "pixels": 1004
+        },
+        {
+          "group": "2647",
+          "material": "64",
+          "pixels": 996
+        },
+        {
+          "group": "201",
+          "material": "38",
+          "pixels": 979
+        },
+        {
+          "group": "2660",
+          "material": "64",
+          "pixels": 926
+        },
+        {
+          "group": "2646",
+          "material": "64",
+          "pixels": 914
+        },
+        {
+          "group": "6486",
+          "material": "64",
+          "pixels": 912
+        },
+        {
+          "group": "2643",
+          "material": "64",
+          "pixels": 839
+        },
+        {
+          "group": "5051",
+          "material": "80",
+          "pixels": 808
+        },
+        {
+          "group": "2644",
+          "material": "64",
+          "pixels": 805
+        },
+        {
+          "group": "2692",
+          "material": "64",
+          "pixels": 794
+        },
+        {
+          "group": "5045",
+          "material": "64",
+          "pixels": 794
+        },
+        {
+          "group": "2641",
+          "material": "64",
+          "pixels": 793
+        },
+        {
+          "group": "2287",
+          "material": "80",
+          "pixels": 788
+        },
+        {
+          "group": "2115",
+          "material": "64",
+          "pixels": 720
+        },
+        {
+          "group": "5052",
+          "material": "64",
+          "pixels": 696
+        },
+        {
+          "group": "2092",
+          "material": "64",
+          "pixels": 684
+        },
+        {
+          "group": "5052",
+          "material": "80",
+          "pixels": 649
+        },
+        {
+          "group": "2157",
+          "material": "64",
+          "pixels": 639
+        },
+        {
+          "group": "286",
+          "material": "27",
+          "pixels": 631
+        },
+        {
+          "group": "2093",
+          "material": "64",
+          "pixels": 624
+        },
+        {
+          "group": "1444",
+          "material": "64",
+          "pixels": 618
+        },
+        {
+          "group": "1443",
+          "material": "64",
+          "pixels": 613
+        },
+        {
+          "group": "2693",
+          "material": "64",
+          "pixels": 605
+        },
+        {
+          "group": "2652",
+          "material": "64",
+          "pixels": 604
+        },
+        {
+          "group": "2657",
+          "material": "64",
+          "pixels": 596
+        },
+        {
+          "group": "2658",
+          "material": "64",
+          "pixels": 587
+        }
+      ],
+      "lens": "golden/tea-hill",
+      "materialsWallSamples": {
+        "16": 13004,
+        "18": 3490,
+        "19": 14821,
+        "20": 254,
+        "21": 51,
+        "25": 148,
+        "27": 5296,
+        "30": 99,
+        "38": 3442,
+        "64": 55691,
+        "80": 39773
+      },
+      "nearStockHits": 17615,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          224.1382747236857,
+          422.6747581016009,
+          -15.463199626680549
+        ],
+        "cells": 111,
+        "eye": [
+          244.08955572888217,
+          424.0698875764834,
+          -15.463199626680547
+        ],
+        "fov": 52,
+        "hero": {
+          "x": 236.6548170065829,
+          "y": 422.05,
+          "z": -14.843199626680548
+        },
+        "id": "golden/tea-hill",
+        "nearWanted": 11,
+        "possibleCovers": [
+          "cloud-gardens",
+          "four-towers",
+          "goodnight-bridge-end",
+          "kite-roofs",
+          "kite-stair",
+          "station-road"
+        ],
+        "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+        "seenGateSkipped": 0,
+        "source": {
+          "actualPitch": -0.06981317007977318,
+          "actualYaw": 1.5707963267948966,
+          "arm": 7.452893596519277,
+          "eye": [
+            244.08955572888217,
+            424.0698875764834,
+            -15.463199626680547
+          ],
+          "eyes": [
+            244.08955572888217,
+            424.0698875764834,
+            -15.463199626680547
+          ],
+          "feet": {
+            "x": 236.6548170065829,
+            "y": 422.05,
+            "z": -14.843199626680548
+          },
+          "fov": 52,
+          "headingDegrees": -90,
+          "hero": {
+            "x": 236.6548170065829,
+            "y": 422.05,
+            "z": -14.843199626680548
+          },
+          "heroShown": true,
+          "id": "golden/tea-hill",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "localCells": [
+            "7,6,3",
+            "7,6,4"
+          ],
+          "mark": "tea-terraces/stop",
+          "near": 0.1,
+          "requestedPitch": -4,
+          "stockSolids": 1332,
+          "target": [
+            224.1382747236857,
+            422.6747581016009,
+            -15.463199626680549
+          ],
+          "zoom": 1.7
+        },
+        "triangles": 456414,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 968622
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 502246,
+      "farClearOwnerTopPixels": 15627,
+      "farClearOwnerWallPixels": 254543,
+      "farClearOwnersRows": 2874,
+      "farFlatLandHits": 2615,
+      "farHeldOwnerPixels": 30456,
+      "farHeldOwnersRows": 263,
+      "farLandHits": 58723,
+      "farSteepLandHits": 56108,
+      "groupsTopWallSamples": [
+        {
+          "group": "4931",
+          "material": "80",
+          "pixels": 55706
+        },
+        {
+          "group": "283",
+          "material": "19",
+          "pixels": 43583
+        },
+        {
+          "group": "283",
+          "material": "38",
+          "pixels": 26626
+        },
+        {
+          "group": "0",
+          "material": "80",
+          "pixels": 19701
+        },
+        {
+          "group": "9",
+          "material": "19",
+          "pixels": 9228
+        },
+        {
+          "group": "2664",
+          "material": "64",
+          "pixels": 7658
+        },
+        {
+          "group": "4931",
+          "material": "16",
+          "pixels": 5064
+        },
+        {
+          "group": "8",
+          "material": "16",
+          "pixels": 4400
+        },
+        {
+          "group": "184",
+          "material": "16",
+          "pixels": 3192
+        },
+        {
+          "group": "5053",
+          "material": "80",
+          "pixels": 2952
+        },
+        {
+          "group": "201",
+          "material": "38",
+          "pixels": 2949
+        },
+        {
+          "group": "2664",
+          "material": "16",
+          "pixels": 2877
+        },
+        {
+          "group": "17",
+          "material": "38",
+          "pixels": 2857
+        },
+        {
+          "group": "185",
+          "material": "80",
+          "pixels": 2850
+        },
+        {
+          "group": "2634",
+          "material": "64",
+          "pixels": 2488
+        },
+        {
+          "group": "2640",
+          "material": "64",
+          "pixels": 2478
+        },
+        {
+          "group": "2637",
+          "material": "64",
+          "pixels": 2449
+        },
+        {
+          "group": "18",
+          "material": "38",
+          "pixels": 2427
+        },
+        {
+          "group": "187",
+          "material": "38",
+          "pixels": 2304
+        },
+        {
+          "group": "2665",
+          "material": "64",
+          "pixels": 2134
+        },
+        {
+          "group": "2634",
+          "material": "16",
+          "pixels": 1750
+        },
+        {
+          "group": "128",
+          "material": "80",
+          "pixels": 1524
+        },
+        {
+          "group": "283",
+          "material": "18",
+          "pixels": 1355
+        },
+        {
+          "group": "2638",
+          "material": "64",
+          "pixels": 1242
+        },
+        {
+          "group": "2581",
+          "material": "25",
+          "pixels": 1166
+        },
+        {
+          "group": "5043",
+          "material": "64",
+          "pixels": 984
+        },
+        {
+          "group": "198",
+          "material": "16",
+          "pixels": 944
+        },
+        {
+          "group": "2664",
+          "material": "18",
+          "pixels": 938
+        },
+        {
+          "group": "2665",
+          "material": "16",
+          "pixels": 878
+        },
+        {
+          "group": "5044",
+          "material": "80",
+          "pixels": 765
+        },
+        {
+          "group": "5043",
+          "material": "80",
+          "pixels": 757
+        },
+        {
+          "group": "None",
+          "material": "16",
+          "pixels": 734
+        },
+        {
+          "group": "2082",
+          "material": "64",
+          "pixels": 724
+        },
+        {
+          "group": "2639",
+          "material": "64",
+          "pixels": 723
+        },
+        {
+          "group": "143",
+          "material": "38",
+          "pixels": 718
+        },
+        {
+          "group": "2640",
+          "material": "16",
+          "pixels": 670
+        },
+        {
+          "group": "2593",
+          "material": "64",
+          "pixels": 653
+        },
+        {
+          "group": "2636",
+          "material": "64",
+          "pixels": 647
+        },
+        {
+          "group": "10",
+          "material": "16",
+          "pixels": 628
+        },
+        {
+          "group": "5053",
+          "material": "16",
+          "pixels": 619
+        },
+        {
+          "group": "2081",
+          "material": "64",
+          "pixels": 616
+        },
+        {
+          "group": "2634",
+          "material": "18",
+          "pixels": 590
+        },
+        {
+          "group": "862",
+          "material": "64",
+          "pixels": 548
+        },
+        {
+          "group": "5043",
+          "material": "16",
+          "pixels": 545
+        },
+        {
+          "group": "863",
+          "material": "64",
+          "pixels": 543
+        },
+        {
+          "group": "861",
+          "material": "64",
+          "pixels": 536
+        },
+        {
+          "group": "2160",
+          "material": "64",
+          "pixels": 531
+        },
+        {
+          "group": "140",
+          "material": "80",
+          "pixels": 526
+        },
+        {
+          "group": "2636",
+          "material": "16",
+          "pixels": 522
+        },
+        {
+          "group": "2158",
+          "material": "27",
+          "pixels": 514
+        }
+      ],
+      "lens": "golden/train-bridge",
+      "materialsWallSamples": {
+        "16": 23724,
+        "18": 5286,
+        "19": 58249,
+        "20": 322,
+        "21": 69,
+        "25": 1793,
+        "27": 957,
+        "30": 200,
+        "38": 39005,
+        "64": 39324,
+        "80": 85614
+      },
+      "nearStockHits": 112528,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          0,
+          270,
+          -120
+        ],
+        "cells": 113,
+        "eye": [
+          70,
+          290,
+          60
+        ],
+        "fov": 54,
+        "hero": {
+          "x": 70,
+          "y": 287,
+          "z": 60
+        },
+        "id": "golden/train-bridge",
+        "nearWanted": 13,
+        "possibleCovers": [
+          "dragon-gate",
+          "goodnight-bridge-east",
+          "goodnight-bridge-end",
+          "goodnight-bridge",
+          "hanging-galleries",
+          "lantern-terrace",
+          "letter-walk",
+          "new-tower",
+          "night-market",
+          "radio-lane",
+          "red-door",
+          "stair-below-red-door",
+          "stair-to-red-door",
+          "station-road-bridge",
+          "station-road-north",
+          "station-road-south",
+          "station-road",
+          "the-well"
+        ],
+        "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+        "seenGateSkipped": 0,
+        "source": {
+          "eye": [
+            70,
+            290,
+            60
+          ],
+          "fov": 54,
+          "hero": null,
+          "id": "golden/train-bridge",
+          "kind": "authored fixed source lens",
+          "target": [
+            0,
+            270,
+            -120
+          ]
+        },
+        "triangles": 497578,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 1053426
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 210407,
+      "farClearOwnerTopPixels": 11962,
+      "farClearOwnerWallPixels": 163831,
+      "farClearOwnersRows": 11349,
+      "farFlatLandHits": 3647,
+      "farHeldOwnerPixels": 374,
+      "farHeldOwnersRows": 11,
+      "farLandHits": 32286,
+      "farSteepLandHits": 28639,
+      "groupsTopWallSamples": [
+        {
+          "group": "2700",
+          "material": "64",
+          "pixels": 26715
+        },
+        {
+          "group": "627",
+          "material": "80",
+          "pixels": 6017
+        },
+        {
+          "group": "1",
+          "material": "80",
+          "pixels": 4242
+        },
+        {
+          "group": "2668",
+          "material": "64",
+          "pixels": 3619
+        },
+        {
+          "group": "307",
+          "material": "80",
+          "pixels": 3514
+        },
+        {
+          "group": "894",
+          "material": "64",
+          "pixels": 3317
+        },
+        {
+          "group": "1273",
+          "material": "64",
+          "pixels": 2830
+        },
+        {
+          "group": "1675",
+          "material": "16",
+          "pixels": 2339
+        },
+        {
+          "group": "627",
+          "material": "16",
+          "pixels": 1420
+        },
+        {
+          "group": "303",
+          "material": "80",
+          "pixels": 1375
+        },
+        {
+          "group": "5061",
+          "material": "16",
+          "pixels": 1314
+        },
+        {
+          "group": "1907",
+          "material": "64",
+          "pixels": 1168
+        },
+        {
+          "group": "5062",
+          "material": "16",
+          "pixels": 1114
+        },
+        {
+          "group": "140",
+          "material": "80",
+          "pixels": 1102
+        },
+        {
+          "group": "0",
+          "material": "80",
+          "pixels": 1069
+        },
+        {
+          "group": "1903",
+          "material": "64",
+          "pixels": 1066
+        },
+        {
+          "group": "180",
+          "material": "80",
+          "pixels": 1033
+        },
+        {
+          "group": "5062",
+          "material": "80",
+          "pixels": 1023
+        },
+        {
+          "group": "5052",
+          "material": "64",
+          "pixels": 1013
+        },
+        {
+          "group": "1739",
+          "material": "80",
+          "pixels": 939
+        },
+        {
+          "group": "1891",
+          "material": "64",
+          "pixels": 901
+        },
+        {
+          "group": "894",
+          "material": "80",
+          "pixels": 866
+        },
+        {
+          "group": "2571",
+          "material": "25",
+          "pixels": 859
+        },
+        {
+          "group": "2700",
+          "material": "16",
+          "pixels": 837
+        },
+        {
+          "group": "2674",
+          "material": "64",
+          "pixels": 787
+        },
+        {
+          "group": "2617",
+          "material": "64",
+          "pixels": 743
+        },
+        {
+          "group": "2673",
+          "material": "64",
+          "pixels": 735
+        },
+        {
+          "group": "2647",
+          "material": "64",
+          "pixels": 706
+        },
+        {
+          "group": "1273",
+          "material": "80",
+          "pixels": 706
+        },
+        {
+          "group": "2642",
+          "material": "64",
+          "pixels": 702
+        },
+        {
+          "group": "2571",
+          "material": "16",
+          "pixels": 693
+        },
+        {
+          "group": "1893",
+          "material": "64",
+          "pixels": 667
+        },
+        {
+          "group": "2586",
+          "material": "16",
+          "pixels": 664
+        },
+        {
+          "group": "1899",
+          "material": "64",
+          "pixels": 643
+        },
+        {
+          "group": "2669",
+          "material": "64",
+          "pixels": 636
+        },
+        {
+          "group": "2681",
+          "material": "64",
+          "pixels": 633
+        },
+        {
+          "group": "1060",
+          "material": "16",
+          "pixels": 617
+        },
+        {
+          "group": "1060",
+          "material": "80",
+          "pixels": 593
+        },
+        {
+          "group": "160",
+          "material": "80",
+          "pixels": 577
+        },
+        {
+          "group": "2668",
+          "material": "16",
+          "pixels": 566
+        },
+        {
+          "group": "2287",
+          "material": "16",
+          "pixels": 564
+        },
+        {
+          "group": "5052",
+          "material": "80",
+          "pixels": 548
+        },
+        {
+          "group": "2655",
+          "material": "64",
+          "pixels": 537
+        },
+        {
+          "group": "2581",
+          "material": "16",
+          "pixels": 529
+        },
+        {
+          "group": "2670",
+          "material": "64",
+          "pixels": 527
+        },
+        {
+          "group": "5061",
+          "material": "80",
+          "pixels": 524
+        },
+        {
+          "group": "2680",
+          "material": "64",
+          "pixels": 516
+        },
+        {
+          "group": "136",
+          "material": "80",
+          "pixels": 515
+        },
+        {
+          "group": "None",
+          "material": "64",
+          "pixels": 515
+        },
+        {
+          "group": "1896",
+          "material": "64",
+          "pixels": 512
+        }
+      ],
+      "lens": "golden/whole-city",
+      "materialsWallSamples": {
+        "16": 19589,
+        "17": 142,
+        "18": 5123,
+        "19": 9876,
+        "20": 449,
+        "21": 966,
+        "25": 2260,
+        "27": 671,
+        "29": 1,
+        "30": 174,
+        "38": 1195,
+        "64": 92538,
+        "80": 30847
+      },
+      "nearStockHits": 0,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          0,
+          235,
+          0
+        ],
+        "cells": 327,
+        "eye": [
+          520,
+          330,
+          560
+        ],
+        "fov": 46,
+        "hero": {
+          "x": 520,
+          "y": 327,
+          "z": 560
+        },
+        "id": "golden/whole-city",
+        "nearWanted": 0,
+        "possibleCovers": [],
+        "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+        "seenGateSkipped": 0,
+        "source": {
+          "eye": [
+            520,
+            330,
+            560
+          ],
+          "fov": 46,
+          "hero": {
+            "x": 520,
+            "y": 327,
+            "z": 560
+          },
+          "id": "golden/whole-city",
+          "kind": "authored fixed source lens",
+          "target": [
+            0,
+            235,
+            0
+          ]
+        },
+        "triangles": 1425187,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 3076821
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 448241,
+      "farClearOwnerTopPixels": 3773,
+      "farClearOwnerWallPixels": 229473,
+      "farClearOwnersRows": 2602,
+      "farFlatLandHits": 285,
+      "farHeldOwnerPixels": 17361,
+      "farHeldOwnersRows": 45,
+      "farLandHits": 22684,
+      "farSteepLandHits": 22399,
+      "groupsTopWallSamples": [
+        {
+          "group": "4931",
+          "material": "80",
+          "pixels": 42803
+        },
+        {
+          "group": "283",
+          "material": "19",
+          "pixels": 41137
+        },
+        {
+          "group": "0",
+          "material": "80",
+          "pixels": 20095
+        },
+        {
+          "group": "283",
+          "material": "38",
+          "pixels": 18415
+        },
+        {
+          "group": "4931",
+          "material": "16",
+          "pixels": 6674
+        },
+        {
+          "group": "2571",
+          "material": "25",
+          "pixels": 6302
+        },
+        {
+          "group": "8",
+          "material": "16",
+          "pixels": 4638
+        },
+        {
+          "group": "2634",
+          "material": "64",
+          "pixels": 3986
+        },
+        {
+          "group": "9",
+          "material": "19",
+          "pixels": 3241
+        },
+        {
+          "group": "2576",
+          "material": "25",
+          "pixels": 2512
+        },
+        {
+          "group": "10",
+          "material": "16",
+          "pixels": 2333
+        },
+        {
+          "group": "2581",
+          "material": "25",
+          "pixels": 2230
+        },
+        {
+          "group": "2698",
+          "material": "64",
+          "pixels": 2216
+        },
+        {
+          "group": "283",
+          "material": "18",
+          "pixels": 2052
+        },
+        {
+          "group": "2679",
+          "material": "64",
+          "pixels": 2004
+        },
+        {
+          "group": "2571",
+          "material": "16",
+          "pixels": 1930
+        },
+        {
+          "group": "2083",
+          "material": "64",
+          "pixels": 1762
+        },
+        {
+          "group": "187",
+          "material": "38",
+          "pixels": 1725
+        },
+        {
+          "group": "5053",
+          "material": "80",
+          "pixels": 1713
+        },
+        {
+          "group": "8",
+          "material": "19",
+          "pixels": 1419
+        },
+        {
+          "group": "2634",
+          "material": "16",
+          "pixels": 1373
+        },
+        {
+          "group": "2092",
+          "material": "64",
+          "pixels": 1200
+        },
+        {
+          "group": "5043",
+          "material": "80",
+          "pixels": 1189
+        },
+        {
+          "group": "2084",
+          "material": "64",
+          "pixels": 1170
+        },
+        {
+          "group": "198",
+          "material": "16",
+          "pixels": 1114
+        },
+        {
+          "group": "131",
+          "material": "38",
+          "pixels": 1096
+        },
+        {
+          "group": "2677",
+          "material": "64",
+          "pixels": 1004
+        },
+        {
+          "group": "2586",
+          "material": "25",
+          "pixels": 995
+        },
+        {
+          "group": "2639",
+          "material": "64",
+          "pixels": 991
+        },
+        {
+          "group": "2086",
+          "material": "64",
+          "pixels": 990
+        },
+        {
+          "group": "2087",
+          "material": "64",
+          "pixels": 953
+        },
+        {
+          "group": "2687",
+          "material": "64",
+          "pixels": 893
+        },
+        {
+          "group": "2699",
+          "material": "64",
+          "pixels": 862
+        },
+        {
+          "group": "2096",
+          "material": "64",
+          "pixels": 858
+        },
+        {
+          "group": "2089",
+          "material": "64",
+          "pixels": 847
+        },
+        {
+          "group": "2093",
+          "material": "64",
+          "pixels": 844
+        },
+        {
+          "group": "5043",
+          "material": "64",
+          "pixels": 814
+        },
+        {
+          "group": "2122",
+          "material": "19",
+          "pixels": 806
+        },
+        {
+          "group": "5053",
+          "material": "64",
+          "pixels": 763
+        },
+        {
+          "group": "2090",
+          "material": "64",
+          "pixels": 755
+        },
+        {
+          "group": "2125",
+          "material": "19",
+          "pixels": 753
+        },
+        {
+          "group": "2123",
+          "material": "19",
+          "pixels": 663
+        },
+        {
+          "group": "2109",
+          "material": "64",
+          "pixels": 662
+        },
+        {
+          "group": "2095",
+          "material": "64",
+          "pixels": 662
+        },
+        {
+          "group": "2097",
+          "material": "64",
+          "pixels": 660
+        },
+        {
+          "group": "2638",
+          "material": "64",
+          "pixels": 654
+        },
+        {
+          "group": "5053",
+          "material": "16",
+          "pixels": 628
+        },
+        {
+          "group": "140",
+          "material": "80",
+          "pixels": 588
+        },
+        {
+          "group": "2124",
+          "material": "64",
+          "pixels": 586
+        },
+        {
+          "group": "None",
+          "material": "20",
+          "pixels": 577
+        }
+      ],
+      "lens": "harbour/wide-3000ms",
+      "materialsWallSamples": {
+        "16": 22444,
+        "18": 4372,
+        "19": 53850,
+        "20": 577,
+        "21": 28,
+        "25": 12039,
+        "27": 439,
+        "30": 67,
+        "38": 23822,
+        "64": 43406,
+        "80": 68429
+      },
+      "nearStockHits": 142785,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          7.268604861008178,
+          265.152752695181,
+          89.13192542559756
+        ],
+        "cells": 112,
+        "eye": [
+          3.5083,
+          258.98181,
+          118.24858
+        ],
+        "fov": 52,
+        "hero": {
+          "x": 3.54886,
+          "y": 258.29795,
+          "z": 112.85049
+        },
+        "id": "harbour/wide-3000ms",
+        "nearWanted": 16,
+        "possibleCovers": [
+          "dragon-gate",
+          "hanging-galleries",
+          "lantern-terrace",
+          "letter-walk",
+          "new-tower",
+          "night-market",
+          "radio-lane",
+          "red-door",
+          "the-well-west",
+          "the-well"
+        ],
+        "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+        "seenGateSkipped": 0,
+        "source": {
+          "eye": [
+            3.5083,
+            258.98181,
+            118.24858
+          ],
+          "fov": 52,
+          "hero": {
+            "x": 3.54886,
+            "y": 258.29795,
+            "z": 112.85049
+          },
+          "id": "harbour/wide-3000ms",
+          "quat": [
+            -0.10318992556397406,
+            0.06382995395627933,
+            -0.006639995210241183,
+            -0.9925892839959783
+          ],
+          "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live.",
+          "target": [
+            7.268604861008178,
+            265.152752695181,
+            89.13192542559756
+          ],
+          "trace": {
+            "elapsed_ms": "2979.53875",
+            "eye_x": "3.5083",
+            "eye_y": "258.98181",
+            "eye_z": "118.24858",
+            "facing": "2.74486",
+            "fov": "52",
+            "grounded": "False",
+            "hands_off": "14.9661",
+            "hp": "100",
+            "opened": "",
+            "pitch": "",
+            "qw": "-0.99259",
+            "qx": "-0.10319",
+            "qy": "0.06383",
+            "qz": "-0.00664",
+            "scarf_dx": "",
+            "scarf_dy": "",
+            "scarf_dz": "",
+            "simulation_s": "12.81667",
+            "spray_quads": "",
+            "state": "glide",
+            "view": "wide",
+            "vy": "",
+            "x": "3.54886",
+            "y": "258.29795",
+            "yaw": "6.14542",
+            "z": "112.85049"
+          },
+          "up": [
+            -0.026354792577940753,
+            0.9786154994514189,
+            0.20400276748520743
+          ]
+        },
+        "triangles": 500664,
+        "up": [
+          -0.026354792577940753,
+          0.9786154994514189,
+          0.20400276748520743
+        ],
+        "vertices": 1055088
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 235215,
+      "farClearOwnerTopPixels": 7257,
+      "farClearOwnerWallPixels": 164702,
+      "farClearOwnersRows": 610,
+      "farFlatLandHits": 1742,
+      "farHeldOwnerPixels": 1716,
+      "farHeldOwnersRows": 20,
+      "farLandHits": 7449,
+      "farSteepLandHits": 5707,
+      "groupsTopWallSamples": [
+        {
+          "group": "4931",
+          "material": "80",
+          "pixels": 86689
+        },
+        {
+          "group": "2581",
+          "material": "25",
+          "pixels": 12967
+        },
+        {
+          "group": "2576",
+          "material": "25",
+          "pixels": 12955
+        },
+        {
+          "group": "2586",
+          "material": "25",
+          "pixels": 9437
+        },
+        {
+          "group": "0",
+          "material": "80",
+          "pixels": 8197
+        },
+        {
+          "group": "187",
+          "material": "38",
+          "pixels": 7367
+        },
+        {
+          "group": "2571",
+          "material": "25",
+          "pixels": 3627
+        },
+        {
+          "group": "4931",
+          "material": "16",
+          "pixels": 3211
+        },
+        {
+          "group": "6486",
+          "material": "64",
+          "pixels": 2401
+        },
+        {
+          "group": "189",
+          "material": "38",
+          "pixels": 2345
+        },
+        {
+          "group": "6486",
+          "material": "19",
+          "pixels": 1471
+        },
+        {
+          "group": "2571",
+          "material": "16",
+          "pixels": 1368
+        },
+        {
+          "group": "6486",
+          "material": "25",
+          "pixels": 1355
+        },
+        {
+          "group": "2664",
+          "material": "64",
+          "pixels": 1031
+        },
+        {
+          "group": "4931",
+          "material": "64",
+          "pixels": 978
+        },
+        {
+          "group": "None",
+          "material": "64",
+          "pixels": 542
+        },
+        {
+          "group": "2664",
+          "material": "16",
+          "pixels": 511
+        },
+        {
+          "group": "2576",
+          "material": "80",
+          "pixels": 510
+        },
+        {
+          "group": "2571",
+          "material": "80",
+          "pixels": 494
+        },
+        {
+          "group": "286",
+          "material": "38",
+          "pixels": 482
+        },
+        {
+          "group": "639",
+          "material": "27",
+          "pixels": 315
+        },
+        {
+          "group": "5053",
+          "material": "64",
+          "pixels": 296
+        },
+        {
+          "group": "2576",
+          "material": "16",
+          "pixels": 294
+        },
+        {
+          "group": "284",
+          "material": "19",
+          "pixels": 271
+        },
+        {
+          "group": "2585",
+          "material": "19",
+          "pixels": 260
+        },
+        {
+          "group": "2594",
+          "material": "64",
+          "pixels": 247
+        },
+        {
+          "group": "2595",
+          "material": "64",
+          "pixels": 234
+        },
+        {
+          "group": "2590",
+          "material": "19",
+          "pixels": 230
+        },
+        {
+          "group": "2580",
+          "material": "19",
+          "pixels": 226
+        },
+        {
+          "group": "None",
+          "material": "16",
+          "pixels": 225
+        },
+        {
+          "group": "286",
+          "material": "27",
+          "pixels": 220
+        },
+        {
+          "group": "186",
+          "material": "19",
+          "pixels": 199
+        },
+        {
+          "group": "2581",
+          "material": "18",
+          "pixels": 199
+        },
+        {
+          "group": "None",
+          "material": "20",
+          "pixels": 184
+        },
+        {
+          "group": "2539",
+          "material": "64",
+          "pixels": 180
+        },
+        {
+          "group": "5054",
+          "material": "64",
+          "pixels": 170
+        },
+        {
+          "group": "2777",
+          "material": "25",
+          "pixels": 147
+        },
+        {
+          "group": "None",
+          "material": "19",
+          "pixels": 140
+        },
+        {
+          "group": "2664",
+          "material": "18",
+          "pixels": 134
+        },
+        {
+          "group": "2571",
+          "material": "19",
+          "pixels": 117
+        },
+        {
+          "group": "6553",
+          "material": "19",
+          "pixels": 116
+        },
+        {
+          "group": "2599",
+          "material": "19",
+          "pixels": 115
+        },
+        {
+          "group": "2576",
+          "material": "18",
+          "pixels": 104
+        },
+        {
+          "group": "None",
+          "material": "30",
+          "pixels": 104
+        },
+        {
+          "group": "864",
+          "material": "64",
+          "pixels": 89
+        },
+        {
+          "group": "2592",
+          "material": "64",
+          "pixels": 86
+        },
+        {
+          "group": "2539",
+          "material": "18",
+          "pixels": 85
+        },
+        {
+          "group": "184",
+          "material": "19",
+          "pixels": 82
+        },
+        {
+          "group": "2595",
+          "material": "16",
+          "pixels": 73
+        },
+        {
+          "group": "2777",
+          "material": "19",
+          "pixels": 72
+        }
+      ],
+      "lens": "zone/golden-carp",
+      "materialsWallSamples": {
+        "16": 5760,
+        "18": 705,
+        "19": 3717,
+        "20": 184,
+        "21": 69,
+        "25": 40488,
+        "27": 556,
+        "30": 104,
+        "38": 10211,
+        "64": 6973,
+        "80": 95935
+      },
+      "nearStockHits": 53512,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          -155.78081131754018,
+          371.60602297970973,
+          -99.74237627378851
+        ],
+        "cells": 54,
+        "eye": [
+          -169.7853166495336,
+          374.38948499891103,
+          -85.7378709417951
+        ],
+        "fov": 52,
+        "hero": {
+          "x": -166,
+          "y": 372.05,
+          "z": -90.4
+        },
+        "id": "zone/golden-carp",
+        "nearWanted": 17,
+        "possibleCovers": [
+          "cliff-stair",
+          "coffin-stair",
+          "engine-row-last",
+          "engine-row",
+          "gold-street",
+          "goodnight-bridge-west",
+          "goodnight-bridge",
+          "hanging-village",
+          "kitchen-line",
+          "last-stair",
+          "north-road",
+          "steel-door"
+        ],
+        "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+        "seenGateSkipped": 0,
+        "source": {
+          "actualPitch": -0.13962634015954636,
+          "actualYaw": 5.497787143782138,
+          "arm": 6.031948653295326,
+          "eyes": [
+            -169.7853166495336,
+            374.38948499891103,
+            -85.7378709417951
+          ],
+          "feet": {
+            "x": -166,
+            "y": 372.05,
+            "z": -90.4
+          },
+          "fov": 52,
+          "headingDegrees": 135,
+          "heroShown": true,
+          "id": "zone/golden-carp",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "localCells": [
+            "1,5,2",
+            "1,6,2"
+          ],
+          "mark": "golden-carp/stop",
+          "near": 0.1,
+          "requestedPitch": -8,
+          "stockSolids": 4118,
+          "target": [
+            -155.78081131754018,
+            371.60602297970973,
+            -99.74237627378851
+          ],
+          "zoom": 1.35
+        },
+        "triangles": 325956,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 678540
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 444952,
+      "farClearOwnerTopPixels": 4077,
+      "farClearOwnerWallPixels": 53906,
+      "farClearOwnersRows": 473,
+      "farFlatLandHits": 21,
+      "farHeldOwnerPixels": 10134,
+      "farHeldOwnersRows": 27,
+      "farLandHits": 5987,
+      "farSteepLandHits": 5966,
+      "groupsTopWallSamples": [
+        {
+          "group": "2700",
+          "material": "64",
+          "pixels": 37893
+        },
+        {
+          "group": "283",
+          "material": "19",
+          "pixels": 6743
+        },
+        {
+          "group": "283",
+          "material": "38",
+          "pixels": 1858
+        },
+        {
+          "group": "2681",
+          "material": "64",
+          "pixels": 1114
+        },
+        {
+          "group": "2682",
+          "material": "64",
+          "pixels": 798
+        },
+        {
+          "group": "6833",
+          "material": "38",
+          "pixels": 682
+        },
+        {
+          "group": "6",
+          "material": "16",
+          "pixels": 574
+        },
+        {
+          "group": "5",
+          "material": "16",
+          "pixels": 348
+        },
+        {
+          "group": "1959",
+          "material": "64",
+          "pixels": 258
+        },
+        {
+          "group": "2683",
+          "material": "64",
+          "pixels": 235
+        },
+        {
+          "group": "2673",
+          "material": "64",
+          "pixels": 235
+        },
+        {
+          "group": "6577",
+          "material": "19",
+          "pixels": 225
+        },
+        {
+          "group": "None",
+          "material": "16",
+          "pixels": 205
+        },
+        {
+          "group": "6574",
+          "material": "19",
+          "pixels": 193
+        },
+        {
+          "group": "6576",
+          "material": "19",
+          "pixels": 186
+        },
+        {
+          "group": "6",
+          "material": "19",
+          "pixels": 144
+        },
+        {
+          "group": "1957",
+          "material": "17",
+          "pixels": 132
+        },
+        {
+          "group": "20",
+          "material": "38",
+          "pixels": 130
+        },
+        {
+          "group": "6575",
+          "material": "19",
+          "pixels": 91
+        },
+        {
+          "group": "21",
+          "material": "38",
+          "pixels": 90
+        },
+        {
+          "group": "283",
+          "material": "18",
+          "pixels": 85
+        },
+        {
+          "group": "1960",
+          "material": "80",
+          "pixels": 79
+        },
+        {
+          "group": "None",
+          "material": "20",
+          "pixels": 79
+        },
+        {
+          "group": "2666",
+          "material": "64",
+          "pixels": 62
+        },
+        {
+          "group": "6495",
+          "material": "19",
+          "pixels": 55
+        },
+        {
+          "group": "6859",
+          "material": "25",
+          "pixels": 54
+        },
+        {
+          "group": "5062",
+          "material": "64",
+          "pixels": 49
+        },
+        {
+          "group": "None",
+          "material": "64",
+          "pixels": 46
+        },
+        {
+          "group": "4020",
+          "material": "19",
+          "pixels": 46
+        },
+        {
+          "group": "2673",
+          "material": "16",
+          "pixels": 43
+        },
+        {
+          "group": "4032",
+          "material": "64",
+          "pixels": 42
+        },
+        {
+          "group": "4030",
+          "material": "64",
+          "pixels": 40
+        },
+        {
+          "group": "4031",
+          "material": "64",
+          "pixels": 40
+        },
+        {
+          "group": "4055",
+          "material": "64",
+          "pixels": 38
+        },
+        {
+          "group": "6761",
+          "material": "19",
+          "pixels": 36
+        },
+        {
+          "group": "None",
+          "material": "19",
+          "pixels": 36
+        },
+        {
+          "group": "5062",
+          "material": "80",
+          "pixels": 32
+        },
+        {
+          "group": "6757",
+          "material": "19",
+          "pixels": 30
+        },
+        {
+          "group": "3785",
+          "material": "64",
+          "pixels": 27
+        },
+        {
+          "group": "2680",
+          "material": "64",
+          "pixels": 25
+        },
+        {
+          "group": "3760",
+          "material": "64",
+          "pixels": 25
+        },
+        {
+          "group": "2673",
+          "material": "18",
+          "pixels": 25
+        },
+        {
+          "group": "6760",
+          "material": "19",
+          "pixels": 24
+        },
+        {
+          "group": "6765",
+          "material": "19",
+          "pixels": 22
+        },
+        {
+          "group": "6756",
+          "material": "19",
+          "pixels": 21
+        },
+        {
+          "group": "6817",
+          "material": "19",
+          "pixels": 21
+        },
+        {
+          "group": "6689",
+          "material": "19",
+          "pixels": 21
+        },
+        {
+          "group": "6696",
+          "material": "19",
+          "pixels": 21
+        },
+        {
+          "group": "6832",
+          "material": "38",
+          "pixels": 21
+        },
+        {
+          "group": "6677",
+          "material": "19",
+          "pixels": 20
+        }
+      ],
+      "lens": "zone/hanging-village",
+      "materialsWallSamples": {
+        "16": 1199,
+        "17": 132,
+        "18": 189,
+        "19": 8391,
+        "20": 79,
+        "21": 4,
+        "25": 54,
+        "27": 4,
+        "30": 5,
+        "38": 2785,
+        "64": 40935,
+        "80": 129
+      },
+      "nearStockHits": 370539,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          -167.49966411072242,
+          357.6858914703085,
+          -109.56921134962872
+        ],
+        "cells": 146,
+        "eye": [
+          -177.40234479813813,
+          360.4693534895098,
+          -126.72115743136382
+        ],
+        "fov": 52,
+        "hero": {
+          "x": -175,
+          "y": 358.445,
+          "z": -123.8
+        },
+        "id": "zone/hanging-village",
+        "nearWanted": 17,
+        "possibleCovers": [
+          "cliff-stair",
+          "engine-row-last",
+          "engine-row",
+          "gold-street",
+          "goodnight-bridge-west",
+          "goodnight-bridge",
+          "hanging-village",
+          "kitchen-line",
+          "last-stair",
+          "north-road",
+          "steel-door"
+        ],
+        "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+        "seenGateSkipped": 0,
+        "source": {
+          "actualPitch": -0.13962634015954636,
+          "actualYaw": 3.665191429188092,
+          "arm": 3.7678014928942054,
+          "eye": [
+            -177.40234479813813,
+            360.4693534895098,
+            -126.72115743136382
+          ],
+          "eyes": [
+            -177.40234479813813,
+            360.4693534895098,
+            -126.72115743136382
+          ],
+          "feet": {
+            "x": -175,
+            "y": 358.445,
+            "z": -123.8
+          },
+          "fov": 52,
+          "headingDegrees": 29.999999999999996,
+          "hero": {
+            "x": -175,
+            "y": 358.445,
+            "z": -123.8
+          },
+          "heroShown": true,
+          "id": "zone/hanging-village",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "localCells": [
+            "0,5,1",
+            "0,5,2",
+            "1,5,1",
+            "1,5,2"
+          ],
+          "mark": "hanging-village/view",
+          "near": 0.1,
+          "requestedPitch": -8,
+          "stockSolids": 8224,
+          "target": [
+            -167.49966411072242,
+            357.6858914703085,
+            -109.56921134962872
+          ],
+          "zoom": 1.35
+        },
+        "triangles": 793626,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 1670310
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 576000,
+      "farClearOwnerTopPixels": 6158,
+      "farClearOwnerWallPixels": 79214,
+      "farClearOwnersRows": 913,
+      "farFlatLandHits": 293,
+      "farHeldOwnerPixels": 0,
+      "farHeldOwnersRows": 0,
+      "farLandHits": 13500,
+      "farSteepLandHits": 13207,
+      "groupsTopWallSamples": [
+        {
+          "group": "5053",
+          "material": "64",
+          "pixels": 13413
+        },
+        {
+          "group": "212",
+          "material": "16",
+          "pixels": 12233
+        },
+        {
+          "group": "5053",
+          "material": "80",
+          "pixels": 9308
+        },
+        {
+          "group": "5053",
+          "material": "16",
+          "pixels": 4988
+        },
+        {
+          "group": "136",
+          "material": "80",
+          "pixels": 4611
+        },
+        {
+          "group": "1874",
+          "material": "64",
+          "pixels": 2976
+        },
+        {
+          "group": "5053",
+          "material": "19",
+          "pixels": 2530
+        },
+        {
+          "group": "1867",
+          "material": "64",
+          "pixels": 2233
+        },
+        {
+          "group": "1668",
+          "material": "16",
+          "pixels": 2000
+        },
+        {
+          "group": "212",
+          "material": "80",
+          "pixels": 1731
+        },
+        {
+          "group": "212",
+          "material": "19",
+          "pixels": 1260
+        },
+        {
+          "group": "5053",
+          "material": "18",
+          "pixels": 1145
+        },
+        {
+          "group": "627",
+          "material": "80",
+          "pixels": 1076
+        },
+        {
+          "group": "212",
+          "material": "18",
+          "pixels": 967
+        },
+        {
+          "group": "445",
+          "material": "64",
+          "pixels": 807
+        },
+        {
+          "group": "279",
+          "material": "27",
+          "pixels": 704
+        },
+        {
+          "group": "279",
+          "material": "38",
+          "pixels": 700
+        },
+        {
+          "group": "829",
+          "material": "64",
+          "pixels": 639
+        },
+        {
+          "group": "872",
+          "material": "64",
+          "pixels": 613
+        },
+        {
+          "group": "873",
+          "material": "64",
+          "pixels": 593
+        },
+        {
+          "group": "823",
+          "material": "64",
+          "pixels": 536
+        },
+        {
+          "group": "830",
+          "material": "64",
+          "pixels": 528
+        },
+        {
+          "group": "831",
+          "material": "64",
+          "pixels": 520
+        },
+        {
+          "group": "1668",
+          "material": "64",
+          "pixels": 463
+        },
+        {
+          "group": "826",
+          "material": "64",
+          "pixels": 438
+        },
+        {
+          "group": "822",
+          "material": "64",
+          "pixels": 434
+        },
+        {
+          "group": "824",
+          "material": "64",
+          "pixels": 425
+        },
+        {
+          "group": "1799",
+          "material": "18",
+          "pixels": 411
+        },
+        {
+          "group": "827",
+          "material": "64",
+          "pixels": 397
+        },
+        {
+          "group": "825",
+          "material": "64",
+          "pixels": 352
+        },
+        {
+          "group": "870",
+          "material": "64",
+          "pixels": 325
+        },
+        {
+          "group": "821",
+          "material": "64",
+          "pixels": 322
+        },
+        {
+          "group": "445",
+          "material": "80",
+          "pixels": 318
+        },
+        {
+          "group": "1668",
+          "material": "19",
+          "pixels": 289
+        },
+        {
+          "group": "445",
+          "material": "16",
+          "pixels": 285
+        },
+        {
+          "group": "828",
+          "material": "64",
+          "pixels": 281
+        },
+        {
+          "group": "871",
+          "material": "64",
+          "pixels": 279
+        },
+        {
+          "group": "282",
+          "material": "38",
+          "pixels": 272
+        },
+        {
+          "group": "818",
+          "material": "64",
+          "pixels": 264
+        },
+        {
+          "group": "None",
+          "material": "27",
+          "pixels": 263
+        },
+        {
+          "group": "None",
+          "material": "19",
+          "pixels": 262
+        },
+        {
+          "group": "815",
+          "material": "64",
+          "pixels": 239
+        },
+        {
+          "group": "1668",
+          "material": "80",
+          "pixels": 234
+        },
+        {
+          "group": "1986",
+          "material": "64",
+          "pixels": 234
+        },
+        {
+          "group": "820",
+          "material": "64",
+          "pixels": 232
+        },
+        {
+          "group": "819",
+          "material": "64",
+          "pixels": 221
+        },
+        {
+          "group": "873",
+          "material": "19",
+          "pixels": 220
+        },
+        {
+          "group": "871",
+          "material": "19",
+          "pixels": 201
+        },
+        {
+          "group": "1802",
+          "material": "16",
+          "pixels": 201
+        },
+        {
+          "group": "829",
+          "material": "19",
+          "pixels": 183
+        }
+      ],
+      "lens": "zone/low-bridge",
+      "materialsWallSamples": {
+        "16": 20537,
+        "18": 3631,
+        "19": 6982,
+        "21": 9,
+        "27": 967,
+        "30": 114,
+        "38": 1008,
+        "64": 28688,
+        "80": 17278
+      },
+      "nearStockHits": 472909,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          -77.76788476881566,
+          159.65602297970972,
+          -1.9799999999999975
+        ],
+        "cells": 99,
+        "eye": [
+          -97.57324614364707,
+          162.439484998911,
+          -1.980000000000001
+        ],
+        "fov": 52,
+        "hero": {
+          "x": -91.6,
+          "y": 160.10000000000002,
+          "z": -2.6
+        },
+        "id": "zone/low-bridge",
+        "nearWanted": 19,
+        "possibleCovers": [
+          "cliff-stair",
+          "coffin-row",
+          "coffin-stair",
+          "dragon-gate",
+          "first-station",
+          "foundry",
+          "kitchen-line",
+          "night-market",
+          "north-road",
+          "riverside-street",
+          "riverside",
+          "temple-stair",
+          "temple-street",
+          "the-well-west",
+          "the-well",
+          "west-market"
+        ],
+        "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+        "seenGateSkipped": 0,
+        "source": {
+          "actualPitch": -0.13962634015954636,
+          "actualYaw": 4.71238898038469,
+          "arm": 6.031948653295326,
+          "eyes": [
+            -97.57324614364707,
+            162.439484998911,
+            -1.980000000000001
+          ],
+          "feet": {
+            "x": -91.6,
+            "y": 160.10000000000002,
+            "z": -2.6
+          },
+          "fov": 52,
+          "headingDegrees": 90,
+          "heroShown": true,
+          "id": "zone/low-bridge",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "localCells": [
+            "2,2,3",
+            "2,2,4"
+          ],
+          "mark": "low-bridge/stop",
+          "near": 0.1,
+          "requestedPitch": -8,
+          "stockSolids": 3371,
+          "target": [
+            -77.76788476881566,
+            159.65602297970972,
+            -1.9799999999999975
+          ],
+          "zoom": 1.35
+        },
+        "triangles": 652056,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 1390452
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 343530,
+      "farClearOwnerTopPixels": 1086,
+      "farClearOwnerWallPixels": 21901,
+      "farClearOwnersRows": 441,
+      "farFlatLandHits": 635,
+      "farHeldOwnerPixels": 0,
+      "farHeldOwnersRows": 0,
+      "farLandHits": 8484,
+      "farSteepLandHits": 7849,
+      "groupsTopWallSamples": [
+        {
+          "group": "2700",
+          "material": "64",
+          "pixels": 13427
+        },
+        {
+          "group": "2653",
+          "material": "64",
+          "pixels": 1524
+        },
+        {
+          "group": "2654",
+          "material": "64",
+          "pixels": 1423
+        },
+        {
+          "group": "2655",
+          "material": "64",
+          "pixels": 1282
+        },
+        {
+          "group": "2651",
+          "material": "64",
+          "pixels": 1122
+        },
+        {
+          "group": "2652",
+          "material": "64",
+          "pixels": 777
+        },
+        {
+          "group": "None",
+          "material": "64",
+          "pixels": 416
+        },
+        {
+          "group": "2656",
+          "material": "64",
+          "pixels": 354
+        },
+        {
+          "group": "None",
+          "material": "19",
+          "pixels": 132
+        },
+        {
+          "group": "None",
+          "material": "20",
+          "pixels": 91
+        },
+        {
+          "group": "None",
+          "material": "30",
+          "pixels": 87
+        },
+        {
+          "group": "3155",
+          "material": "64",
+          "pixels": 77
+        },
+        {
+          "group": "3156",
+          "material": "64",
+          "pixels": 52
+        },
+        {
+          "group": "3433",
+          "material": "64",
+          "pixels": 48
+        },
+        {
+          "group": "3426",
+          "material": "64",
+          "pixels": 45
+        },
+        {
+          "group": "3200",
+          "material": "64",
+          "pixels": 43
+        },
+        {
+          "group": "3206",
+          "material": "64",
+          "pixels": 42
+        },
+        {
+          "group": "3153",
+          "material": "64",
+          "pixels": 40
+        },
+        {
+          "group": "3203",
+          "material": "64",
+          "pixels": 37
+        },
+        {
+          "group": "3202",
+          "material": "64",
+          "pixels": 36
+        },
+        {
+          "group": "3204",
+          "material": "64",
+          "pixels": 36
+        },
+        {
+          "group": "3205",
+          "material": "64",
+          "pixels": 35
+        },
+        {
+          "group": "None",
+          "material": "16",
+          "pixels": 30
+        },
+        {
+          "group": "3378",
+          "material": "19",
+          "pixels": 30
+        },
+        {
+          "group": "3152",
+          "material": "64",
+          "pixels": 29
+        },
+        {
+          "group": "3419",
+          "material": "64",
+          "pixels": 29
+        },
+        {
+          "group": "3154",
+          "material": "64",
+          "pixels": 24
+        },
+        {
+          "group": "3151",
+          "material": "64",
+          "pixels": 23
+        },
+        {
+          "group": "3192",
+          "material": "64",
+          "pixels": 22
+        },
+        {
+          "group": "3193",
+          "material": "64",
+          "pixels": 21
+        },
+        {
+          "group": "3186",
+          "material": "64",
+          "pixels": 20
+        },
+        {
+          "group": "3188",
+          "material": "64",
+          "pixels": 20
+        },
+        {
+          "group": "3190",
+          "material": "64",
+          "pixels": 20
+        },
+        {
+          "group": "3195",
+          "material": "64",
+          "pixels": 19
+        },
+        {
+          "group": "3197",
+          "material": "64",
+          "pixels": 19
+        },
+        {
+          "group": "3196",
+          "material": "64",
+          "pixels": 19
+        },
+        {
+          "group": "None",
+          "material": "27",
+          "pixels": 19
+        },
+        {
+          "group": "3198",
+          "material": "64",
+          "pixels": 18
+        },
+        {
+          "group": "3199",
+          "material": "64",
+          "pixels": 18
+        },
+        {
+          "group": "3191",
+          "material": "64",
+          "pixels": 18
+        },
+        {
+          "group": "3109",
+          "material": "19",
+          "pixels": 17
+        },
+        {
+          "group": "3185",
+          "material": "64",
+          "pixels": 16
+        },
+        {
+          "group": "3085",
+          "material": "19",
+          "pixels": 14
+        },
+        {
+          "group": "3434",
+          "material": "64",
+          "pixels": 13
+        },
+        {
+          "group": "3184",
+          "material": "64",
+          "pixels": 12
+        },
+        {
+          "group": "None",
+          "material": "38",
+          "pixels": 11
+        },
+        {
+          "group": "3189",
+          "material": "64",
+          "pixels": 9
+        },
+        {
+          "group": "3419",
+          "material": "18",
+          "pixels": 7
+        },
+        {
+          "group": "3379",
+          "material": "18",
+          "pixels": 7
+        },
+        {
+          "group": "3385",
+          "material": "18",
+          "pixels": 7
+        }
+      ],
+      "lens": "zone/mill-roofs",
+      "materialsWallSamples": {
+        "16": 56,
+        "18": 124,
+        "19": 301,
+        "20": 91,
+        "21": 15,
+        "25": 0,
+        "27": 19,
+        "30": 87,
+        "38": 11,
+        "64": 21197
+      },
+      "nearStockHits": 312020,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          136.38748904303344,
+          453.28601288794795,
+          -137.75084445082746
+        ],
+        "cells": 98,
+        "eye": [
+          150.39199437502688,
+          456.06947490714924,
+          -151.75534978282084
+        ],
+        "fov": 52,
+        "hero": {
+          "x": 146.2,
+          "y": 453.73,
+          "z": -147.5
+        },
+        "id": "zone/mill-roofs",
+        "nearWanted": 10,
+        "possibleCovers": [
+          "cloud-gardens",
+          "east-bridge",
+          "four-towers",
+          "goodnight-bridge-east",
+          "goodnight-bridge-end",
+          "goodnight-bridge",
+          "kite-makers",
+          "kite-roofs",
+          "kite-stair",
+          "station-road-north"
+        ],
+        "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+        "seenGateSkipped": 0,
+        "source": {
+          "actualPitch": -0.13962634015954636,
+          "actualYaw": 8.63937979737193,
+          "arm": 6.031866891485892,
+          "eye": [
+            150.39199437502688,
+            456.06947490714924,
+            -151.75534978282084
+          ],
+          "eyes": [
+            150.39199437502688,
+            456.06947490714924,
+            -151.75534978282084
+          ],
+          "feet": {
+            "x": 146.2,
+            "y": 453.73,
+            "z": -147.5
+          },
+          "fov": 52,
+          "headingDegrees": 315,
+          "hero": {
+            "x": 146.2,
+            "y": 453.73,
+            "z": -147.5
+          },
+          "heroShown": true,
+          "id": "zone/mill-roofs",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "localCells": [
+            "6,6,1",
+            "6,7,1"
+          ],
+          "mark": "mill-roofs/rise",
+          "near": 0.1,
+          "requestedPitch": -8,
+          "stockSolids": 1574,
+          "target": [
+            136.38748904303344,
+            453.28601288794795,
+            -137.75084445082746
+          ],
+          "zoom": 1.35
+        },
+        "triangles": 404689,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 860235
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    },
+    {
+      "actualFirstHits": 161469,
+      "farClearOwnerTopPixels": 3882,
+      "farClearOwnerWallPixels": 108977,
+      "farClearOwnersRows": 223,
+      "farFlatLandHits": 2263,
+      "farHeldOwnerPixels": 0,
+      "farHeldOwnersRows": 0,
+      "farLandHits": 2288,
+      "farSteepLandHits": 25,
+      "groupsTopWallSamples": [
+        {
+          "group": "2700",
+          "material": "64",
+          "pixels": 92209
+        },
+        {
+          "group": "6577",
+          "material": "19",
+          "pixels": 2515
+        },
+        {
+          "group": "6575",
+          "material": "19",
+          "pixels": 2048
+        },
+        {
+          "group": "6576",
+          "material": "19",
+          "pixels": 1221
+        },
+        {
+          "group": "6859",
+          "material": "25",
+          "pixels": 1157
+        },
+        {
+          "group": "6574",
+          "material": "19",
+          "pixels": 997
+        },
+        {
+          "group": "None",
+          "material": "20",
+          "pixels": 593
+        },
+        {
+          "group": "6686",
+          "material": "19",
+          "pixels": 533
+        },
+        {
+          "group": "6759",
+          "material": "19",
+          "pixels": 456
+        },
+        {
+          "group": "6692",
+          "material": "19",
+          "pixels": 437
+        },
+        {
+          "group": "6693",
+          "material": "19",
+          "pixels": 428
+        },
+        {
+          "group": "6680",
+          "material": "19",
+          "pixels": 391
+        },
+        {
+          "group": "6679",
+          "material": "19",
+          "pixels": 356
+        },
+        {
+          "group": "6674",
+          "material": "19",
+          "pixels": 347
+        },
+        {
+          "group": "6673",
+          "material": "19",
+          "pixels": 339
+        },
+        {
+          "group": "6817",
+          "material": "19",
+          "pixels": 241
+        },
+        {
+          "group": "6830",
+          "material": "19",
+          "pixels": 238
+        },
+        {
+          "group": "6763",
+          "material": "19",
+          "pixels": 235
+        },
+        {
+          "group": "6767",
+          "material": "19",
+          "pixels": 223
+        },
+        {
+          "group": "2668",
+          "material": "64",
+          "pixels": 220
+        },
+        {
+          "group": "6832",
+          "material": "38",
+          "pixels": 214
+        },
+        {
+          "group": "6754",
+          "material": "19",
+          "pixels": 198
+        },
+        {
+          "group": "6781",
+          "material": "19",
+          "pixels": 191
+        },
+        {
+          "group": "6798",
+          "material": "19",
+          "pixels": 186
+        },
+        {
+          "group": "6697",
+          "material": "19",
+          "pixels": 180
+        },
+        {
+          "group": "6755",
+          "material": "19",
+          "pixels": 174
+        },
+        {
+          "group": "6797",
+          "material": "19",
+          "pixels": 169
+        },
+        {
+          "group": "6684",
+          "material": "19",
+          "pixels": 163
+        },
+        {
+          "group": "6818",
+          "material": "19",
+          "pixels": 144
+        },
+        {
+          "group": "6816",
+          "material": "19",
+          "pixels": 142
+        },
+        {
+          "group": "None",
+          "material": "16",
+          "pixels": 137
+        },
+        {
+          "group": "6758",
+          "material": "19",
+          "pixels": 132
+        },
+        {
+          "group": "6678",
+          "material": "19",
+          "pixels": 123
+        },
+        {
+          "group": "6685",
+          "material": "19",
+          "pixels": 94
+        },
+        {
+          "group": "6760",
+          "material": "19",
+          "pixels": 92
+        },
+        {
+          "group": "5062",
+          "material": "64",
+          "pixels": 92
+        },
+        {
+          "group": "6859",
+          "material": "19",
+          "pixels": 90
+        },
+        {
+          "group": "2682",
+          "material": "64",
+          "pixels": 90
+        },
+        {
+          "group": "6761",
+          "material": "19",
+          "pixels": 89
+        },
+        {
+          "group": "6766",
+          "material": "19",
+          "pixels": 85
+        },
+        {
+          "group": "6762",
+          "material": "19",
+          "pixels": 80
+        },
+        {
+          "group": "6690",
+          "material": "19",
+          "pixels": 76
+        },
+        {
+          "group": "6691",
+          "material": "19",
+          "pixels": 67
+        },
+        {
+          "group": "None",
+          "material": "27",
+          "pixels": 67
+        },
+        {
+          "group": "2668",
+          "material": "18",
+          "pixels": 62
+        },
+        {
+          "group": "2668",
+          "material": "16",
+          "pixels": 59
+        },
+        {
+          "group": "6683",
+          "material": "19",
+          "pixels": 52
+        },
+        {
+          "group": "None",
+          "material": "30",
+          "pixels": 52
+        },
+        {
+          "group": "6765",
+          "material": "19",
+          "pixels": 51
+        },
+        {
+          "group": "6689",
+          "material": "19",
+          "pixels": 48
+        }
+      ],
+      "lens": "zone/tea-terraces",
+      "materialsWallSamples": {
+        "16": 236,
+        "18": 63,
+        "19": 13941,
+        "20": 593,
+        "21": 7,
+        "25": 1157,
+        "27": 67,
+        "29": 2,
+        "30": 52,
+        "38": 248,
+        "64": 92611
+      },
+      "nearStockHits": 45505,
+      "scope": "Current native source triangle CPU first-hit stock geometry, front-cull and original seen/static near gate. Source stock without live district dressing, potential cover and static skyline marked/held. Not gameplay or appearance render. Counts per exact camera only.",
+      "sourceCamera": {
+        "H": 600,
+        "W": 960,
+        "at": [
+          236.0348170065829,
+          421.60602297970973,
+          -1.0110843954962192
+        ],
+        "cells": 30,
+        "eye": [
+          236.0348170065829,
+          424.38948499891103,
+          -20.816445770327626
+        ],
+        "fov": 52,
+        "hero": {
+          "x": 236.6548170065829,
+          "y": 422.05,
+          "z": -14.843199626680548
+        },
+        "id": "zone/tea-terraces",
+        "nearWanted": 11,
+        "possibleCovers": [
+          "cloud-gardens",
+          "four-towers",
+          "goodnight-bridge-end",
+          "kite-roofs",
+          "kite-stair",
+          "station-road"
+        ],
+        "rankPin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+        "seenGateSkipped": 0,
+        "source": {
+          "actualPitch": -0.13962634015954636,
+          "actualYaw": 3.141592653589793,
+          "arm": 6.031948653295326,
+          "eyes": [
+            236.0348170065829,
+            424.38948499891103,
+            -20.816445770327626
+          ],
+          "feet": {
+            "x": 236.6548170065829,
+            "y": 422.05,
+            "z": -14.843199626680548
+          },
+          "fov": 52,
+          "headingDegrees": 0,
+          "heroShown": true,
+          "id": "zone/tea-terraces",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "localCells": [
+            "7,6,3",
+            "7,6,4"
+          ],
+          "mark": "tea-terraces/stop",
+          "near": 0.1,
+          "requestedPitch": -8,
+          "stockSolids": 1332,
+          "target": [
+            236.0348170065829,
+            421.60602297970973,
+            -1.0110843954962192
+          ],
+          "zoom": 1.35
+        },
+        "triangles": 117862,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "vertices": 246978
+      },
+      "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+    }
+  ],
+  "scope": "Actual fresh CPU raw source stock first hits, no gameplay; per-camera counts independent.",
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3"
+}

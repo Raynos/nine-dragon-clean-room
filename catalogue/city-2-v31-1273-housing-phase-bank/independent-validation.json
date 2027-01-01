@@ -1,0 +1,90 @@
+{
+  "exactProtectedTexels": 2411247,
+  "sourceFaces": 512,
+  "sourceCornerByteComparisons": 4096,
+  "verifiedCandidateTriangles": 13424,
+  "candidateRecessPockets": 464,
+  "nativeFractionalCoordCount": 6119,
+  "independentPocketRectangleChecks": 10874,
+  "inwardTriangles": 9616,
+  "retainedGeometryFaces": 219,
+  "retainedGeometryPockets": 464,
+  "retainedGeometryAddedTriangles": 12400,
+  "screenHeldFaces": 4,
+  "models": {
+    "01-1273-tall-partywall-tee": {
+      "hash": "6e9be9a61ef5b44fa8cdf8cd96fed421443eb999cca27350c2f44d1da9414ca7",
+      "triangles": 132,
+      "vertices": 396,
+      "texture": [
+        87,
+        163
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 114,
+      "screenHeld": false
+    },
+    "04-1273-medium-house-octagonal": {
+      "hash": "28cb5f1e3cdf021b3adc3ec440c6ed7704784698b4aa5ef5bd1f27098a828d0c",
+      "triangles": 70,
+      "vertices": 210,
+      "texture": [
+        120,
+        93
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 28,
+      "screenHeld": false
+    },
+    "02-1273-low-partywall-reeded": {
+      "hash": "54a7fee86bc7cf20fcaf735d07ba6a0104de8c694e399a02bbdbba3e874c07cd",
+      "triangles": 46,
+      "vertices": 138,
+      "texture": [
+        93,
+        123
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 99,
+      "screenHeld": false
+    },
+    "03-1273-phase64-stepfold": {
+      "hash": "1c037f7c5faa310b2e9043920ce8036d2bfdb764cc3d6a837c2015ff8d9e4c40",
+      "triangles": 58,
+      "vertices": 174,
+      "texture": [
+        109,
+        80
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 136,
+      "screenHeld": false
+    },
+    "06-1273-tall-narrow-bay-rib": {
+      "hash": "e945125ad3e272b48cabe6e71264963bbd280e63d0d36c7618c6e4f9d3ee64c1",
+      "triangles": 54,
+      "vertices": 162,
+      "texture": [
+        134,
+        82
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 357,
+      "screenHeld": false
+    },
+    "05-1273-long-house-camber": {
+      "hash": "7413f7843189ca02a7877510de448dc15f398824fec35641b69ab172bf16c01d",
+      "triangles": 46,
+      "vertices": 138,
+      "texture": [
+        172,
+        50
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 153,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 128,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

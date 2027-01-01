@@ -1,0 +1,65 @@
+{
+  "sourceStockTriangles": 3458,
+  "trialTriangles": 6048,
+  "unchangedStockTriangles": 3458,
+  "unchangedBarTriangles": 348,
+  "validModels": [
+    {
+      "design": "01-corner-pier",
+      "tier": "near",
+      "triangles": 40
+    },
+    {
+      "design": "01-corner-pier",
+      "tier": "far",
+      "triangles": 20
+    },
+    {
+      "design": "02-storey-beam",
+      "tier": "near",
+      "triangles": 30
+    },
+    {
+      "design": "02-storey-beam",
+      "tier": "far",
+      "triangles": 20
+    },
+    {
+      "design": "03-blind-cassette",
+      "tier": "near",
+      "triangles": 50
+    },
+    {
+      "design": "03-blind-cassette",
+      "tier": "far",
+      "triangles": 30
+    },
+    {
+      "design": "04-sill-screen",
+      "tier": "near",
+      "triangles": 100
+    },
+    {
+      "design": "04-sill-screen",
+      "tier": "far",
+      "triangles": 20
+    },
+    {
+      "design": "05-eave-crown",
+      "tier": "near",
+      "triangles": 40
+    },
+    {
+      "design": "05-eave-crown",
+      "tier": "far",
+      "triangles": 30
+    }
+  ],
+  "placementRecords": 949,
+  "heldRecords": 1342,
+  "nonzeroArea": true,
+  "allStockTrianglesRetained": true,
+  "uniqueFitKeys": true,
+  "stockHolesUnmodified": true,
+  "geometryScope": "CPU native Middle source cohort only, not live rendering or packed far shader testing"
+}

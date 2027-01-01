@@ -1,0 +1,36 @@
+{
+  "golden-carp": [],
+  "mask-yard": [],
+  "goodnight-bridge": [],
+  "still-pool": [],
+  "carp-on-cables": [],
+  "own-window": [],
+  "masks": [],
+  "tea-hill": [
+    11,
+    39,
+    67,
+    71,
+    75,
+    85,
+    89,
+    239,
+    251
+  ],
+  "whole-city": [
+    51,
+    91,
+    101,
+    112,
+    126,
+    130,
+    171,
+    175,
+    190,
+    192,
+    199,
+    200,
+    210,
+    243
+  ]
+}

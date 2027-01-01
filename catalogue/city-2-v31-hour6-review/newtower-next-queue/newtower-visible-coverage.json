@@ -1,0 +1,35 @@
+{
+  "pin": "c7cd286cee4e531283634407392ca300b0b25588",
+  "queueRows": 576,
+  "uniquePieces": 576,
+  "scope": "Proposed next source carriers, not actual patch or remaster installation. Exact current OBB and native row IDs match source depth-raster area. Reserved codes proposed only, not assigned",
+  "lenses": {
+    "golden/mills": {
+      "groupPixels": 29104,
+      "exactEligiblePixels": 29104,
+      "eligibleRows": 139,
+      "heldRows": 0,
+      "heldPixels": 0,
+      "heldPaints": {},
+      "nearPixels": 0
+    },
+    "zone/hanging-village": {
+      "groupPixels": 37893,
+      "exactEligiblePixels": 37893,
+      "eligibleRows": 181,
+      "heldRows": 0,
+      "heldPixels": 0,
+      "heldPaints": {},
+      "nearPixels": 0
+    },
+    "zone/mill-roofs": {
+      "groupPixels": 13427,
+      "exactEligiblePixels": 13427,
+      "eligibleRows": 46,
+      "heldRows": 0,
+      "heldPixels": 0,
+      "heldPaints": {},
+      "nearPixels": 0
+    }
+  }
+}

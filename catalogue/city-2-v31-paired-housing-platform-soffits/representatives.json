@@ -1,0 +1,243 @@
+[
+  {
+    "id": "01-long-tiled-platform-coffered-soffit",
+    "file": "01-long-tiled-platform-coffered-soffit.glb",
+    "description": "Existing broad deep platform; continuous folded outer cornice and orthotropic rectangular soffit coffered bays",
+    "group": "1273+894",
+    "piece": "5634",
+    "sourceOwners": [
+      "5634",
+      "5706",
+      "5922",
+      "6090",
+      "5850",
+      "5778",
+      "5994",
+      "10727",
+      "10525",
+      "10659",
+      "10592",
+      "10794",
+      "10863",
+      "10948"
+    ],
+    "sha256": "dda0dbc8844048b50ffed223b09f049c1e8e6845d61b8e9717bd43daf3ef7524",
+    "normalizedGeometrySHA256": "c968bbc7502b06957282b0ff285e352bfb9249465de247d2aeb9aa267660af7c",
+    "candidateTriangles": 904,
+    "half": [
+      4.2885,
+      0.4,
+      7.45
+    ],
+    "shellBands": 7
+  },
+  {
+    "id": "02-deep-platform-folded-beam",
+    "file": "02-deep-platform-folded-beam.glb",
+    "description": "Deep middle deck; coarse strip soffit ribs and multi-step formed fascia, preserving full walking surface",
+    "group": "1273+894",
+    "piece": "5620",
+    "sourceOwners": [
+      "5620",
+      "5980",
+      "5692",
+      "5764",
+      "5836",
+      "5908",
+      "6070",
+      "10503",
+      "10582",
+      "10515",
+      "10570",
+      "10705",
+      "10934",
+      "10637",
+      "10649",
+      "10773",
+      "10717",
+      "10785",
+      "10841",
+      "10853",
+      "10922"
+    ],
+    "sha256": "62d54242d4f09ed47035055c3a16ef0f87c4daa70655cc103f7e0421548dd826",
+    "normalizedGeometrySHA256": "80daf0f818dd98e0c10cf75fe4f1a1adeeb41558577e214c19d6f3577f9d4fb9",
+    "candidateTriangles": 816,
+    "half": [
+      4.2885,
+      0.4,
+      4.65
+    ],
+    "shellBands": 6
+  },
+  {
+    "id": "03-mid-platform-twin-bridge-rib",
+    "file": "03-mid-platform-twin-bridge-rib.glb",
+    "description": "Mid-depth deck with paired continuous support ribs and recessed stepped fascia compartments",
+    "group": "1273+894",
+    "piece": "5605",
+    "sourceOwners": [
+      "5605",
+      "5677",
+      "5749",
+      "5821",
+      "5965",
+      "5893",
+      "6050",
+      "10492",
+      "10560",
+      "10830",
+      "10626",
+      "10694",
+      "10762",
+      "10909"
+    ],
+    "sha256": "c729a00a34c8b352ac5af6e84dc1ac596a11bf1364442e9030062a6fdf424906",
+    "normalizedGeometrySHA256": "560cc25ecea6fb15a4b214d55feaf991febc0b4f4d7aba1b9d2ee4ef34808614",
+    "candidateTriangles": 640,
+    "half": [
+      4.2885,
+      0.4,
+      4.32
+    ],
+    "shellBands": 6
+  },
+  {
+    "id": "04-shallow-platform-sawtooth-bolster",
+    "file": "04-shallow-platform-sawtooth-bolster.glb",
+    "description": "Shallow middle-tier apron with tapered return profile and asymmetrical alternating soffit field",
+    "group": "1273+894",
+    "piece": "5590",
+    "sourceOwners": [
+      "5590",
+      "5734",
+      "5878",
+      "5662",
+      "5806",
+      "5950",
+      "6030",
+      "10899",
+      "10483",
+      "10618",
+      "10551",
+      "10821",
+      "10685",
+      "10753"
+    ],
+    "sha256": "8501bbbd15b1be0e66984248c8f1c14ab643b3fa61fa46e8de5da20b8a143bec",
+    "normalizedGeometrySHA256": "5f7a4a1896672da9db06721944213c24c9746ebe637777a2687d2b3853548fe9",
+    "candidateTriangles": 816,
+    "half": [
+      4.2885,
+      0.4,
+      3.84
+    ],
+    "shellBands": 6
+  },
+  {
+    "id": "05-upper-balcony-plank-cornice",
+    "file": "05-upper-balcony-plank-cornice.glb",
+    "description": "Shallowest typical platform; longitudinal broad plank recess soffit and sloped continuous drip lip",
+    "group": "1273+894",
+    "piece": "5575",
+    "sourceOwners": [
+      "5575",
+      "5647",
+      "5719",
+      "5863",
+      "5791",
+      "5935",
+      "6010",
+      "10472",
+      "10607",
+      "10675",
+      "10742",
+      "10810",
+      "10540",
+      "10885"
+    ],
+    "sha256": "2df3dfd436b3f92dcab53ddee8786565d463fee88b6f5a4917a8ef0a51ca97f8",
+    "normalizedGeometrySHA256": "ca3d48a707fd9c42447e88fad2e535a6c47937a88ab613be250cfe7bba4d0c9b",
+    "candidateTriangles": 720,
+    "half": [
+      4.2885,
+      0.4,
+      3.51
+    ],
+    "shellBands": 5
+  },
+  {
+    "id": "06-thick-lower-transfer-deck",
+    "file": "06-thick-lower-transfer-deck.glb",
+    "description": "Actual 1.31 m high lower transfer deck; broad downturned bearing shoulders and deep orthogonal underside pockets",
+    "group": "1273+894",
+    "piece": "5923",
+    "sourceOwners": [
+      "5923",
+      "5995",
+      "5779",
+      "5851",
+      "10458",
+      "10526",
+      "10593",
+      "10660",
+      "10864",
+      "10795"
+    ],
+    "sha256": "0d02588cbe6f7b83d969c8dc8f412fe3abb528845707f222ef78536e4bbcfa1c",
+    "normalizedGeometrySHA256": "b011bcabaecf304c0a9ecab862dce87b5a85b3be8d0d81ed35d6a6f2d2631400",
+    "candidateTriangles": 536,
+    "half": [
+      4.166,
+      0.655,
+      3.165
+    ],
+    "shellBands": 7
+  },
+  {
+    "id": "07-short-gallery-edge-hem",
+    "file": "07-short-gallery-edge-hem.glb",
+    "description": "Short gallery slab; small uninterrupted solid top with continuous lower fold and two substantial support bands beneath",
+    "group": "1273+894",
+    "piece": "5606",
+    "sourceOwners": [
+      "5606",
+      "5576",
+      "5621",
+      "5591",
+      "10484",
+      "10504",
+      "10516",
+      "10493",
+      "10473"
+    ],
+    "sha256": "fae11eee2be2cf1eeddc74082df9c0615ba4717f559bb046d593c4cd1fa8a2e9",
+    "normalizedGeometrySHA256": "887debc14cd923fa8d975e83faffa3f547cf3f16aed17e22f1c2f0a77f90e4af",
+    "candidateTriangles": 662,
+    "half": [
+      4.2885,
+      0.4,
+      2.5
+    ],
+    "shellBands": 7
+  },
+  {
+    "id": "08-tall-concrete-return-wall",
+    "file": "08-tall-concrete-return-wall.glb",
+    "description": "Narrow original bare concrete return wall; sealed double-collar facade and deep vertical inset field, full top and bottom",
+    "group": "1273",
+    "piece": "10907",
+    "sourceOwners": [
+      "10907"
+    ],
+    "sha256": "3ffb732325e64111262f1c820b54d62fc79933028da728f0992a5089d726228e",
+    "normalizedGeometrySHA256": "0c1e7caade29ef064a9504209affb6576e57485682e2f86db025aa73936fbcb5",
+    "candidateTriangles": 608,
+    "half": [
+      1.665,
+      4.6,
+      0.415
+    ],
+    "shellBands": 8
+  }
+]

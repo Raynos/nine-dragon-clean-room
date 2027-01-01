@@ -1,0 +1,111 @@
+{
+  "sourcePin": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "originalCount": 59506,
+  "activeCount": 59236,
+  "selectedRows": 644,
+  "uniqueRequestedRowKeys": 644,
+  "cutCount": 289,
+  "towerStrictSourceSegments": 178,
+  "towerConditionalHeld": 640,
+  "details": {
+    "stationMounts": {
+      "declared": 165,
+      "uniqueRowKeys": 124,
+      "matched": 165,
+      "checkedActiveIndices": 165,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "stationTargets": {
+      "declared": 72,
+      "uniqueRowKeys": 72,
+      "matched": 72,
+      "checkedActiveIndices": 72,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "kitchenTargets": {
+      "declared": 16,
+      "uniqueRowKeys": 16,
+      "matched": 16,
+      "checkedActiveIndices": 16,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "kitchenMounts": {
+      "declared": 132,
+      "uniqueRowKeys": 14,
+      "matched": 132,
+      "checkedActiveIndices": 132,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "westTargets": {
+      "declared": 1,
+      "uniqueRowKeys": 1,
+      "matched": 1,
+      "checkedActiveIndices": 1,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "westMounts": {
+      "declared": 268,
+      "uniqueRowKeys": 1,
+      "matched": 268,
+      "checkedActiveIndices": 268,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "blindbacks": {
+      "declared": 288,
+      "uniqueRowKeys": 288,
+      "matched": 288,
+      "checkedActiveIndices": 288,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "casingMaterial": {
+      "declared": 204,
+      "uniqueRowKeys": 51,
+      "matched": 204,
+      "checkedActiveIndices": 204,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "adjacentTargets": {
+      "declared": 2,
+      "uniqueRowKeys": 2,
+      "matched": 2,
+      "checkedActiveIndices": 0,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "adjacentMounts": {
+      "declared": 117,
+      "uniqueRowKeys": 2,
+      "matched": 117,
+      "checkedActiveIndices": 117,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    },
+    "towerStrict": {
+      "declared": 178,
+      "uniqueRowKeys": 136,
+      "matched": 178,
+      "checkedActiveIndices": 0,
+      "ambiguous": 0,
+      "mismatches": [],
+      "totalMismatches": 0
+    }
+  }
+}

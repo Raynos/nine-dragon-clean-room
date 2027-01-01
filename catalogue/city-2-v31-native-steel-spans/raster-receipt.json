@@ -1,0 +1,145 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide native geometry CPU depth raster, exact current source camera, stock desktop cell admission and conservative cover masks. No live game shader; GLB model profiles separate.",
+  "results": {
+    "archive-dive-9065ms": {
+      "sourceVisibleStockPixels": 6940,
+      "candidatePixels": 5634,
+      "stockPixelsRevealingExistingDepth": 1306,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 4232,
+      "framePercentChanged": 0.41328125000000004,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 4232,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 3
+    },
+    "archive-wide-4044ms": {
+      "sourceVisibleStockPixels": 6463,
+      "candidatePixels": 5375,
+      "stockPixelsRevealingExistingDepth": 1088,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 3707,
+      "framePercentChanged": 0.36201171875,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 3707,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 8
+    },
+    "inspection-lantern-terrace-bridge-bank": {
+      "sourceVisibleStockPixels": 7565,
+      "candidatePixels": 5297,
+      "stockPixelsRevealingExistingDepth": 2268,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 4236,
+      "framePercentChanged": 0.41367187499999997,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 2085,
+        "2": 2151,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-station-road-bridge-bank": {
+      "sourceVisibleStockPixels": 2737,
+      "candidatePixels": 2737,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 870,
+      "framePercentChanged": 0.0849609375,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 91,
+        "2": 131,
+        "3": 423,
+        "4": 0,
+        "5": 225
+      },
+      "nearOrCoveredTargetsHeld": 4
+    },
+    "inspection-spiral-bridge-bank": {
+      "sourceVisibleStockPixels": 0,
+      "candidatePixels": 0,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 0,
+      "framePercentChanged": 0.0,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-west-market-bridge-bank": {
+      "sourceVisibleStockPixels": 6681,
+      "candidatePixels": 5860,
+      "stockPixelsRevealingExistingDepth": 821,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 2846,
+      "framePercentChanged": 0.2779296875,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 2057,
+        "3": 303,
+        "4": 398,
+        "5": 88
+      },
+      "nearOrCoveredTargetsHeld": 4
+    }
+  },
+  "photos": [
+    {
+      "file": "01-recorded-flight-baltimore-span.jpg",
+      "dimensions": [
+        2100,
+        1240
+      ],
+      "sha256": "9a709f19b94987ccfaf1206b2f8f01028dcbf3db2c1f98899190a44869766657"
+    },
+    {
+      "file": "02-lantern-terrace-truss-bank.jpg",
+      "dimensions": [
+        2100,
+        1240
+      ],
+      "sha256": "a2e32fa88a358cbb3d55da9f02195acbb7f2ca20f52ec39acef5cf5f97b02ff1"
+    },
+    {
+      "file": "03-west-market-truss-bank.jpg",
+      "dimensions": [
+        2100,
+        1240
+      ],
+      "sha256": "8915fe5df56557eda1ccef46a07495141a26a7bb1b2db42563d3103b392743e0"
+    },
+    {
+      "file": "04-five-native-structural-models.jpg",
+      "dimensions": [
+        1720,
+        1600
+      ],
+      "sha256": "127a6ef57b2486cce4707c6f8107a31fca0f0317a719e76c61eaee7b442195ff"
+    }
+  ]
+}

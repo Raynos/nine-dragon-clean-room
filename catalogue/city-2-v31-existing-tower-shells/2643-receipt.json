@@ -1,0 +1,50 @@
+{
+  "source": "inspection/2643",
+  "exactSourceCamera": [
+    7.99467,
+    268.94534,
+    109.7749
+  ],
+  "target": [
+    -234.655,
+    268,
+    158.695
+  ],
+  "fov": 11.946078714242963,
+  "sourceTriangles": 24,
+  "contextCells": 2,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 66196,
+  "trialTargetVisiblePixels": 66194,
+  "stockVisibleOwnerFaces": 4,
+  "trialVisibleOwnerFaces": 4,
+  "exactGuardScreenPixels": 42017,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 42017,
+  "fullFrameSignificantChangePixels": 21122,
+  "fullFrameSignificantChangePercent": 3.667013888888889,
+  "recessGeomPixels": 11932,
+  "visibleGeomPixelsByDesign": {
+    "05-original-transfer-fascia": 2151,
+    "01-south-cast-spandrel": 9781,
+    "02-tall-east-ward-arcade": 0,
+    "03-high-west-ashlar-panel": 0,
+    "04-north-east-ward-reed-return": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "1": 1055,
+    "3": 2562,
+    "5": 18251,
+    "7": 44328
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "1": 1055,
+    "3": 2561,
+    "5": 18250,
+    "7": 44328
+  },
+  "occlusionTransitionPixels": 2,
+  "scope": "FrontSide single original source group only actual source geometry and candidates; original archive eye reaimed and zoomed, other native city geometry removed. Independent actual guard/lamp hold. NOT gameplay."
+}

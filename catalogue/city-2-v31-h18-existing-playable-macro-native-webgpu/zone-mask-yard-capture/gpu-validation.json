@@ -1,0 +1,42 @@
+{
+  "scope": "Actual current native cityWalls with optional material-only source face attribute; current source FAR-cell subset with simplified private lighting, not full gameplay. Containment union includes occluded triangles; not per-window rendered pixel proof.",
+  "lens": "zone-mask-yard",
+  "ownerOccurrences": 74,
+  "stockRepeat": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "candidateRepeat": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "restoredStock": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "originalVsNoop": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "macroChange": {
+    "pixels": 26909,
+    "atLeast8": 4109,
+    "max": 35
+  },
+  "offTargetUnion": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "gpuBuffersIdenticalAllModes": true,
+  "gpuBytes": 2309064,
+  "taggedTriangles": 592,
+  "projectedTriangles": 576,
+  "supportPixels": 157294,
+  "strictPass": true,
+  "boardSHA256": "fea5765db0a1eaa12132b920a1ae62d72a8b0b333638df9f154ac91f390fb558"
+}

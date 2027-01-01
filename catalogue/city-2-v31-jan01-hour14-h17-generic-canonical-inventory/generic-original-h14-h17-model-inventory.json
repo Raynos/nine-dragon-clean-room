@@ -1,0 +1,1407 @@
+{
+  "scope": "Source-independent canonical GLB inventory, measured directly from standard embedded GLB bytes. No source world IDs, placements, original physical or runtime data, source screenshots, collision/gameplay or hardware acceptance. No size or LOD variants counted.",
+  "canonicalDesigns": 35,
+  "standardGLBFiles": 35,
+  "canonicalUniqueMeshTriangles": 249872,
+  "canonicalSceneNodeInstanceTriangles": 783348,
+  "standardGLBBytes": 31738004,
+  "distinctFileSHAs": 35,
+  "distinctGeometrySHAs": 35,
+  "distinctNormalizedPerPrimitiveShapeSHAs": 35,
+  "olderH7H8H9H10H11H12H13ExactFileGeometryOrShapeOverlap": 0,
+  "models": [
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-circulation-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-circulation-architecture/01-stacked-external-stair-gallery.glb",
+      "canonicalDesignKey": "circulation-architecture/01-stacked-external-stair-gallery",
+      "role": "canonical-design",
+      "sha256": "42b5ba11bfeb51d38d09e7d33295b5428868b981220e1b45f1edfcb15164ef5f",
+      "geometrySHA256": "3b7467a88d16b06b5e323a896dab12012fc2911c4c986cf53f906ae43bcc78c7",
+      "normalizedPerPrimitiveShapeSHA256": "ba2f41c7aebd04d7139d7b85647454241ed3f5ba3e15525d1a6e33c064bf4aea",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1142532,
+      "indexedTriangles": 9024,
+      "sceneNodeInstanceTriangles": 9024,
+      "meshLocalBoundsM": [
+        [
+          -6.0,
+          -0.30705755949020386,
+          -3.240000009536743
+        ],
+        [
+          6.0,
+          13.6875,
+          3.240000009536743
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete and coping",
+        "Masonry structural body",
+        "Painted iron framing",
+        "Metal roof finish",
+        "Opaque optical clerestory"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-circulation-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-circulation-architecture/02-terraced-open-access-podium.glb",
+      "canonicalDesignKey": "circulation-architecture/02-terraced-open-access-podium",
+      "role": "canonical-design",
+      "sha256": "400a400e2fa4de8b950dc06da06743981de8ecad0d57d54c1b50bbedcbac251c",
+      "geometrySHA256": "c7d89241ebe36448a3d672c6dab8519f3c234e8df07a4de02b92933f4e1c6d7b",
+      "normalizedPerPrimitiveShapeSHA256": "23170f7ea9a7751d7f3f155637d9efbe412e4064ebb9a1537cfb91e80d1172eb",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 364608,
+      "indexedTriangles": 1848,
+      "sceneNodeInstanceTriangles": 1848,
+      "meshLocalBoundsM": [
+        [
+          -6.215000152587891,
+          -0.30000001192092896,
+          -4.614999771118164
+        ],
+        [
+          6.199999809265137,
+          9.317500114440918,
+          6.722499847412109
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete and coping",
+        "Masonry structural body",
+        "Painted iron framing",
+        "Metal roof finish",
+        "Opaque optical clerestory"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-circulation-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-circulation-architecture/03-elevated-masonry-arcade.glb",
+      "canonicalDesignKey": "circulation-architecture/03-elevated-masonry-arcade",
+      "role": "canonical-design",
+      "sha256": "d396c633c4bdec69cf542efb1a1a6b80afd188984c64dd70bafafe1df4761133",
+      "geometrySHA256": "2ace0ac7f699db714f413ad13078eb65b560aef7cc0bc0e31e3a9528435b0d0b",
+      "normalizedPerPrimitiveShapeSHA256": "8eea1a7d4132bc0e0eb6c65f7ace2235d4bc3e5d2fe3254bfbc4cd36d0966b7a",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 438624,
+      "indexedTriangles": 2568,
+      "sceneNodeInstanceTriangles": 2568,
+      "meshLocalBoundsM": [
+        [
+          -9.800000190734863,
+          0.0,
+          -3.299999952316284
+        ],
+        [
+          9.800000190734863,
+          8.3774995803833,
+          3.299999952316284
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete and coping",
+        "Masonry structural body",
+        "Painted iron framing",
+        "Metal roof finish",
+        "Opaque optical clerestory"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-circulation-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-circulation-architecture/04-braced-steel-covered-access-bridge.glb",
+      "canonicalDesignKey": "circulation-architecture/04-braced-steel-covered-access-bridge",
+      "role": "canonical-design",
+      "sha256": "0e7600381bc5893846b77fa8fdf4b55348d247efb48c4a0432cb8b786a6427ce",
+      "geometrySHA256": "282bc8778116bd71158a1fd9ffe8ae4066769cf7af8fed9dd3a0bf0f003708bf",
+      "normalizedPerPrimitiveShapeSHA256": "bb0c50e236055564feb7453980469e05aeb9f1acbd5b27b9f8161d0c88edcf9e",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 563504,
+      "indexedTriangles": 3684,
+      "sceneNodeInstanceTriangles": 3684,
+      "meshLocalBoundsM": [
+        [
+          -11.5600004196167,
+          0.0,
+          -2.190000057220459
+        ],
+        [
+          11.5600004196167,
+          10.367500305175781,
+          2.190000057220459
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete and coping",
+        "Masonry structural body",
+        "Painted iron framing",
+        "Metal roof finish",
+        "Opaque optical clerestory"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-circulation-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-circulation-architecture/05-clerestory-market-concourse.glb",
+      "canonicalDesignKey": "circulation-architecture/05-clerestory-market-concourse",
+      "role": "canonical-design",
+      "sha256": "651d322c523d38aa7100db8ea08c8bd8a8d739cad7c1608aecbaaa13393b981e",
+      "geometrySHA256": "071839feaeeb1cf4b41653e735e8c25d688b6487bf0e35e67beb4ba9a6815410",
+      "normalizedPerPrimitiveShapeSHA256": "06387e5c67b6618602ab663a97378ff6d2053eeea38fd42af5157a948a0f2022",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 480148,
+      "indexedTriangles": 2928,
+      "sceneNodeInstanceTriangles": 2928,
+      "meshLocalBoundsM": [
+        [
+          -9.420000076293945,
+          0.0,
+          -4.820000171661377
+        ],
+        [
+          9.420000076293945,
+          8.057499885559082,
+          4.820000171661377
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete and coping",
+        "Masonry structural body",
+        "Painted iron framing",
+        "Metal roof finish",
+        "Opaque optical clerestory"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-tower-crown-structures",
+      "path": "city-2-v31-jan01-hour14-generic-tower-crown-structures/models/deep-dual-truss-service-span.glb",
+      "canonicalDesignKey": "tower-crown-structures/deep-dual-truss-service-span",
+      "role": "canonical-design",
+      "sha256": "3ddf9ab1573635e49dfb9246a0297cc2fa167a9ed9d5f14ec9abbd59ff8c2891",
+      "geometrySHA256": "89732929c834777d9ae186736fcb041c8c24e2dbafec5705ff2f0ba5b041f4ff",
+      "normalizedPerPrimitiveShapeSHA256": "d5a34c629523f8ecce4a71e584e7257137877793478f16b7ef4f3b3aec0127fe",
+      "localNodeTransformSHA256": "6a115ca9903e507e481dec25ccbe474636fe6eec02c111cc20f42344c276e606",
+      "bytes": 484316,
+      "indexedTriangles": 7472,
+      "sceneNodeInstanceTriangles": 89664,
+      "meshLocalBoundsM": [
+        [
+          -0.13500000536441803,
+          -6.769999980926514,
+          -4.63678503036499
+        ],
+        [
+          9.9350004196167,
+          0.11999999731779099,
+          4.63678503036499
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-tower-crown-structures",
+      "path": "city-2-v31-jan01-hour14-generic-tower-crown-structures/models/elevated-house-over-open-hall.glb",
+      "canonicalDesignKey": "tower-crown-structures/elevated-house-over-open-hall",
+      "role": "canonical-design",
+      "sha256": "82a36698fa5d7771b41f290dc5dbbb38c77366d637ac2c99280e759079bdf7fb",
+      "geometrySHA256": "b58cf3f24c4587fde5f3b2d20186c26ae1994f9d704f9335590185897753eece",
+      "normalizedPerPrimitiveShapeSHA256": "1c846a572fdcc2f4cbdb1d01372deaeaac246436a4c0dd3af246f8dd42a7c726",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 456984,
+      "indexedTriangles": 6780,
+      "sceneNodeInstanceTriangles": 6780,
+      "meshLocalBoundsM": [
+        [
+          -6.925000190734863,
+          0.0,
+          -6.925000190734863
+        ],
+        [
+          6.925000190734863,
+          17.049999237060547,
+          6.925000190734863
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-tower-crown-structures",
+      "path": "city-2-v31-jan01-hour14-generic-tower-crown-structures/models/masonry-tower-aperture-envelope.glb",
+      "canonicalDesignKey": "tower-crown-structures/masonry-tower-aperture-envelope",
+      "role": "canonical-design",
+      "sha256": "c0e9d3c6360f12a01ab436342dda93e85ab83ae816eb7fa65c0c27372f6016e9",
+      "geometrySHA256": "51ca2028f11e4aee4c03fd5c1b4f9ae28641dd70a34337ebe8e4574cb67ea8f4",
+      "normalizedPerPrimitiveShapeSHA256": "75871180cf34cab05910cd2753b7fc98247086f26f0d0e895c998967142992e5",
+      "localNodeTransformSHA256": "a3dc8534d7c8ed8570a8db8e2ebbae3fd63d92f76f9e7aa6f153592d1d9d1751",
+      "bytes": 858188,
+      "indexedTriangles": 13712,
+      "sceneNodeInstanceTriangles": 68560,
+      "meshLocalBoundsM": [
+        [
+          -11.920000076293945,
+          0.0,
+          -0.38999998569488525
+        ],
+        [
+          11.920000076293945,
+          7.699999809265137,
+          0.4099999964237213
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-tower-crown-structures",
+      "path": "city-2-v31-jan01-hour14-generic-tower-crown-structures/models/stacked-corrugated-timber-terrace-enclosure.glb",
+      "canonicalDesignKey": "tower-crown-structures/stacked-corrugated-timber-terrace-enclosure",
+      "role": "canonical-design",
+      "sha256": "508666e03d7d8bfc6917ca34484be52494fa3d14385cb9a8c31b267b9b087394",
+      "geometrySHA256": "d2062a317a665690b465c1805bd10c7c25702460a479892e985bb5980c300340",
+      "normalizedPerPrimitiveShapeSHA256": "747c77d236024d782851dc011729535c7fa50d55b3582105f9407712c7018edb",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 856780,
+      "indexedTriangles": 13332,
+      "sceneNodeInstanceTriangles": 13332,
+      "meshLocalBoundsM": [
+        [
+          -5.659999847412109,
+          0.0,
+          -3.9600000381469727
+        ],
+        [
+          5.762535095214844,
+          8.359999656677246,
+          3.8399999141693115
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-tower-crown-structures",
+      "path": "city-2-v31-jan01-hour14-generic-tower-crown-structures/models/triple-curved-lattice-tower-crown.glb",
+      "canonicalDesignKey": "tower-crown-structures/triple-curved-lattice-tower-crown",
+      "role": "canonical-design",
+      "sha256": "459abe8eb08eb32cf1b0aa783d1bc2a75fe2997e7e02cab9f4d41e38c216fb93",
+      "geometrySHA256": "a97cc684e458e2a2bc551f8e48b697eeb7971dcd19d56fba26bd3ff01ab372be",
+      "normalizedPerPrimitiveShapeSHA256": "682012c4ae4c55fbd224d3861d24c6bb9f3bd16adaad17269e89ad1b6a69ec1a",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 813872,
+      "indexedTriangles": 12288,
+      "sceneNodeInstanceTriangles": 12288,
+      "meshLocalBoundsM": [
+        [
+          -17.011188507080078,
+          -0.38999998569488525,
+          -20.658397674560547
+        ],
+        [
+          20.039100646972656,
+          7.910225868225098,
+          14.700122833251953
+        ]
+      ],
+      "materialNames": [
+        "aged-red-oxide",
+        "hot-rolled-steel",
+        "old-black-iron",
+        "oxide-ochre",
+        "weathered-copper",
+        "glazed-jade",
+        "limestone",
+        "warm-stone",
+        "mineral-gray",
+        "aged-plaster",
+        "saddle-bronze",
+        "oiled-timber",
+        "smoke-tin",
+        "dark-steel-cladding",
+        "red-lacquer",
+        "glazed-tile-jade",
+        "honey-brass",
+        "old-limewash",
+        "dark-teak",
+        "old-hemp",
+        "roof-cherry",
+        "tarnish-blue",
+        "mineral-rose",
+        "washed-turquoise",
+        "tin-sage",
+        "dull-red-tin",
+        "aged-white-tin",
+        "ochre-plaster",
+        "blue-grey-plaster"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-hillside-civil-systems",
+      "path": "city-2-v31-jan01-hour14-generic-hillside-civil-systems/models/cliff-mounted-industrial-ventilation-manifold.glb",
+      "canonicalDesignKey": "hillside-civil-systems/cliff-mounted-industrial-ventilation-manifold",
+      "role": "canonical-design",
+      "sha256": "af0c0ec8593c8eb5e4d256952454ed2eb867fd880129fd3bc51ddc380f701de7",
+      "geometrySHA256": "9bc28c1bffe1ab7ee69c6110e49ccb25a47ce639a8ac97da44b3bacca7d80eac",
+      "normalizedPerPrimitiveShapeSHA256": "95c2c9712db5c295506741e0daab1dc072a1bbebfa49c501e8e6d6874efebe53",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 754756,
+      "indexedTriangles": 8068,
+      "sceneNodeInstanceTriangles": 8068,
+      "meshLocalBoundsM": [
+        [
+          -4.150000095367432,
+          -0.10000000149011612,
+          -0.5899999737739563
+        ],
+        [
+          4.150000095367432,
+          8.119999885559082,
+          1.4600000381469727
+        ]
+      ],
+      "materialNames": [
+        "concrete_dark",
+        "painted_industrial",
+        "continuous-weathered-teal-casing",
+        "rusted_metal",
+        "steel_brush",
+        "metal_dark"
+      ],
+      "embeddedImageCount": 12,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-hillside-civil-systems",
+      "path": "city-2-v31-jan01-hour14-generic-hillside-civil-systems/models/cliff-road-rockfall-protection-gallery.glb",
+      "canonicalDesignKey": "hillside-civil-systems/cliff-road-rockfall-protection-gallery",
+      "role": "canonical-design",
+      "sha256": "2bd0af0c2d30047c36319aba89f2900d7dddb2793b6af4ed75c629c8c71c3027",
+      "geometrySHA256": "8d186cfb47eb5f2208b7de7826daafb80ea35df388b22ebc2a1d20e441d4198d",
+      "normalizedPerPrimitiveShapeSHA256": "8135b55a0a312c4831b0df597265b92bc023328e4e10caf67cde178ed90a9722",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 367820,
+      "indexedTriangles": 2536,
+      "sceneNodeInstanceTriangles": 2536,
+      "meshLocalBoundsM": [
+        [
+          -9.420000076293945,
+          -0.44999998807907104,
+          -3.5615153312683105
+        ],
+        [
+          9.420000076293945,
+          6.124075889587402,
+          3.255000114440918
+        ]
+      ],
+      "materialNames": [
+        "concrete_dark",
+        "weathered_concrete",
+        "cast_sandstone",
+        "continuous-aged-gallery-roof",
+        "rusted_metal",
+        "steel_brush"
+      ],
+      "embeddedImageCount": 12,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-hillside-civil-systems",
+      "path": "city-2-v31-jan01-hour14-generic-hillside-civil-systems/models/hillside-cultivation-irrigated-terraces.glb",
+      "canonicalDesignKey": "hillside-civil-systems/hillside-cultivation-irrigated-terraces",
+      "role": "canonical-design",
+      "sha256": "61d964d206055676725e855057d6a2d57d16a3a88854a0d2b1a79ea73a006ede",
+      "geometrySHA256": "667eebccb14f1eca09d4d21738ef753fa376e03a558550febdd27af30a505213",
+      "normalizedPerPrimitiveShapeSHA256": "460ea5e31e7430481f8dd14ddf81405928c0872eb6aff6bfdc0d652dee2de513",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1900412,
+      "indexedTriangles": 19548,
+      "sceneNodeInstanceTriangles": 19548,
+      "meshLocalBoundsM": [
+        [
+          -6.960000038146973,
+          -0.5400000214576721,
+          -9.100000381469727
+        ],
+        [
+          6.960000038146973,
+          2.41424560546875,
+          0.12999999523162842
+        ]
+      ],
+      "materialNames": [
+        "rubble_mortar",
+        "cast_sandstone",
+        "aged_brick",
+        "garden_soil",
+        "oak_weathered",
+        "green_leaf_tip",
+        "green_leaf",
+        "green_leaf_shade",
+        "wet_mineral",
+        "weathered_concrete"
+      ],
+      "embeddedImageCount": 20,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-hillside-civil-systems",
+      "path": "city-2-v31-jan01-hour14-generic-hillside-civil-systems/models/open-stepped-stormwater-spillway.glb",
+      "canonicalDesignKey": "hillside-civil-systems/open-stepped-stormwater-spillway",
+      "role": "canonical-design",
+      "sha256": "4caffc127b0a8023ec32a22b7360ee1ca0c91b77c6415a5f97342afc93803897",
+      "geometrySHA256": "f56f20fef12b7f066bd46f924e628801ee947ebb6887f74d113339f94f07f7b4",
+      "normalizedPerPrimitiveShapeSHA256": "df4e6434430647c08fc70181aca42d9fa34daa5bb4b9ad3e61a3046c74d7d8bb",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 339632,
+      "indexedTriangles": 1596,
+      "sceneNodeInstanceTriangles": 1596,
+      "meshLocalBoundsM": [
+        [
+          -1.25,
+          -5.610000133514404,
+          -3.680000066757202
+        ],
+        [
+          17.799999237060547,
+          1.0399999618530273,
+          3.680000066757202
+        ]
+      ],
+      "materialNames": [
+        "concrete_dark",
+        "weathered_concrete",
+        "continuous-open-chute-weathering",
+        "cast_sandstone",
+        "wet_mineral",
+        "rusted_metal"
+      ],
+      "embeddedImageCount": 12,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-hillside-civil-systems",
+      "path": "city-2-v31-jan01-hour14-generic-hillside-civil-systems/models/tensioned-rockfall-stabilization-net.glb",
+      "canonicalDesignKey": "hillside-civil-systems/tensioned-rockfall-stabilization-net",
+      "role": "canonical-design",
+      "sha256": "2618c729ce791f7402a566b4d0e3f3d73fb15e5ff0b6b19fd0e6e4672102237d",
+      "geometrySHA256": "5d005f29b98176c184972d222b24b2d18afb1198b26007b5242badf822ca416d",
+      "normalizedPerPrimitiveShapeSHA256": "b20668ee57266016f4b0ebba1ba3c3c433e9cf769c5aad0924fa461654278aad",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 807772,
+      "indexedTriangles": 10020,
+      "sceneNodeInstanceTriangles": 10020,
+      "meshLocalBoundsM": [
+        [
+          -7.099999904632568,
+          -0.11999999731779099,
+          -6.199999809265137
+        ],
+        [
+          7.099999904632568,
+          9.119999885559082,
+          0.5134163498878479
+        ]
+      ],
+      "materialNames": [
+        "continuous-net-cliff-rock",
+        "rock_shade",
+        "net_wire",
+        "rusted_metal",
+        "steel_brush"
+      ],
+      "embeddedImageCount": 10,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-civic-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-civic-architecture/models/four-storey-hanging-garden-court-frame.glb",
+      "canonicalDesignKey": "civic-architecture/four-storey-hanging-garden-court-frame",
+      "role": "canonical-design",
+      "sha256": "e3620d6ea298b6be0b35bfff646b85fb50a3b0d01bb7f03e26013383fa67f471",
+      "geometrySHA256": "0b0f9bc6cc538502d8bffca79aad12d2b22ef28322d5d31f38e474458998b6dd",
+      "normalizedPerPrimitiveShapeSHA256": "5efb190fbcac6b3e67d5e5aa5ee94ffc8802043c9cdce0a3199fead8843d030d",
+      "localNodeTransformSHA256": "eb0ce09faeb9a1ae63984ff0292918445857ffda114d7e97d64c5ff8e0f42511",
+      "bytes": 1106524,
+      "indexedTriangles": 1520,
+      "sceneNodeInstanceTriangles": 132268,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "granite-rose-stone",
+        "weathered-cream-ornament",
+        "ochre-old-concrete",
+        "aged-yellow-brass",
+        "deep-oxide-iron",
+        "warm-weathered-concrete",
+        "dark-soil",
+        "foliage-copper-green",
+        "foliage-jade-green",
+        "old-green-lacquer",
+        "aged-umber-hardwood",
+        "deep-moss-glazed-roof"
+      ],
+      "embeddedImageCount": 26,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-civic-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-civic-architecture/models/long-ceremonial-double-eave-roof-arcade.glb",
+      "canonicalDesignKey": "civic-architecture/long-ceremonial-double-eave-roof-arcade",
+      "role": "canonical-design",
+      "sha256": "3a9fd3d7ce586f908953aa1269810c0800a03fc5235619e043d259f4199eecd1",
+      "geometrySHA256": "3e1c46b3907daf982fd93ce4d25a3f8f8cd9a44d631b6c1974f4536fbf58f2ab",
+      "normalizedPerPrimitiveShapeSHA256": "7ccb204598ba5a059b0179c41915d76317e8d2952df06bb4df01cba92df36eff",
+      "localNodeTransformSHA256": "4899faa5543e3bd211a772c719dc8990f50fa171e7ee6c9873c61b172d30cd9d",
+      "bytes": 832636,
+      "indexedTriangles": 2604,
+      "sceneNodeInstanceTriangles": 96168,
+      "meshLocalBoundsM": [
+        [
+          -0.5099999904632568,
+          -0.5,
+          -0.5099999904632568
+        ],
+        [
+          0.5099999904632568,
+          0.5,
+          0.5099999904632568
+        ]
+      ],
+      "materialNames": [
+        "warm-weathered-concrete",
+        "granite-rose-stone",
+        "weathered-cream-ornament",
+        "deep-painted-red-lacquer",
+        "aged-umber-hardwood",
+        "bronze-patina-ornament",
+        "deep-moss-glazed-roof",
+        "deep-indigo-glazed-roof",
+        "old-green-lacquer",
+        "dark-industrial-iron",
+        "granite-pale-stone",
+        "warm-sandstone-steps"
+      ],
+      "embeddedImageCount": 24,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-civic-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-civic-architecture/models/monumental-three-flight-stair-plaza.glb",
+      "canonicalDesignKey": "civic-architecture/monumental-three-flight-stair-plaza",
+      "role": "canonical-design",
+      "sha256": "6a305f945564302f4584bb68e0c21977a219ab47737d0e725289d8a39022caff",
+      "geometrySHA256": "db49871acbf49685060d00fe2f7a1f41ec6a7f56a241bb8455e625c663c0ee3f",
+      "normalizedPerPrimitiveShapeSHA256": "f6e354e152c5ab67093c92982be58cadecdcd2fafbe902fb86b2d5b80acb1937",
+      "localNodeTransformSHA256": "cc98065f2d9a8452c7731b86bf51b29129e84976de0f264e5f0ae98a0561088a",
+      "bytes": 846288,
+      "indexedTriangles": 972,
+      "sceneNodeInstanceTriangles": 45248,
+      "meshLocalBoundsM": [
+        [
+          -0.5099999904632568,
+          -0.5,
+          -0.5099999904632568
+        ],
+        [
+          0.5099999904632568,
+          0.5,
+          0.5099999904632568
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "warm-weathered-concrete",
+        "granite-rose-stone",
+        "granite-pale-stone",
+        "weathered-cream-ornament",
+        "dark-industrial-iron",
+        "ochre-old-concrete",
+        "dark-soil",
+        "foliage-copper-green",
+        "foliage-jade-green",
+        "warm-sandstone-steps",
+        "bronze-patina-ornament",
+        "deep-painted-red-lacquer"
+      ],
+      "embeddedImageCount": 26,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-civic-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-civic-architecture/models/stacked-balcony-theater-masonry-volume.glb",
+      "canonicalDesignKey": "civic-architecture/stacked-balcony-theater-masonry-volume",
+      "role": "canonical-design",
+      "sha256": "b16773aff8d9c7aa6c8d98e259694c4235b54ff977260a3cc2a053d1930850d1",
+      "geometrySHA256": "027fefaafa25701ec4cc5852f954de79a238923d598d7336051d482da3a5355f",
+      "normalizedPerPrimitiveShapeSHA256": "cfae905156373cbacbacdfac76ec35893c6f39b7f7b2aca90c1a1140721d76cc",
+      "localNodeTransformSHA256": "af0a3673f098d0533528a56ad10662b2c9a73e00bee7135a30114b853a0c7f4f",
+      "bytes": 1051976,
+      "indexedTriangles": 1488,
+      "sceneNodeInstanceTriangles": 50388,
+      "meshLocalBoundsM": [
+        [
+          -0.5099999904632568,
+          -0.5,
+          -0.5099999904632568
+        ],
+        [
+          0.5099999904632568,
+          1.0,
+          0.5099999904632568
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "faded-maroon-masonry",
+        "dark-window-return",
+        "warm-weathered-concrete",
+        "ochre-old-concrete",
+        "old-pine-green-steel",
+        "muted-mint-shutter",
+        "dark-industrial-iron",
+        "granite-rose-stone",
+        "old-cream-utility-brick",
+        "weathered-cream-ornament",
+        "aged-umber-hardwood",
+        "bronze-patina-ornament",
+        "granite-pale-stone",
+        "deep-indigo-glazed-roof"
+      ],
+      "embeddedImageCount": 30,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour14-generic-civic-architecture",
+      "path": "city-2-v31-jan01-hour14-generic-civic-architecture/models/three-tier-open-arcaded-public-terrace.glb",
+      "canonicalDesignKey": "civic-architecture/three-tier-open-arcaded-public-terrace",
+      "role": "canonical-design",
+      "sha256": "d8c3a992c71846cb43ebe429483b633e887628d3bfa1ed86accbddb77a38658c",
+      "geometrySHA256": "e26803e27627c78c65409557dbdda0d728ab7a07eb47077ab1b55319438724e1",
+      "normalizedPerPrimitiveShapeSHA256": "3b7a58b88aa6ed65a7e9616e9c0aaf7f41f00bb0d32e2c7ad273733d5e55b1ab",
+      "localNodeTransformSHA256": "7d16a9bad34630d183c779fc4c20db7bf038686e8b684500b0286ba4b68fc972",
+      "bytes": 1095692,
+      "indexedTriangles": 2148,
+      "sceneNodeInstanceTriangles": 81096,
+      "meshLocalBoundsM": [
+        [
+          -0.5099999904632568,
+          -0.5,
+          -0.5099999904632568
+        ],
+        [
+          0.5099999904632568,
+          1.0,
+          0.5099999904632568
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "granite-rose-stone",
+        "deep-painted-red-lacquer",
+        "weathered-cream-ornament",
+        "warm-weathered-concrete",
+        "warm-ochre-terracotta",
+        "dark-industrial-iron",
+        "granite-pale-stone",
+        "ochre-old-concrete",
+        "gray-paving",
+        "painted-tread-marker",
+        "aged-yellow-brass",
+        "old-pine-green-steel",
+        "deep-oxide-iron",
+        "old-green-lacquer",
+        "deep-moss-glazed-roof",
+        "aged-umber-hardwood"
+      ],
+      "embeddedImageCount": 34,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour15-generic-industrial-mixeduse",
+      "path": "city-2-v31-jan01-hour15-generic-industrial-mixeduse/01-brick-textile-loft-and-loading-court.glb",
+      "canonicalDesignKey": "industrial-mixeduse/01-brick-textile-loft-and-loading-court",
+      "role": "canonical-design",
+      "sha256": "3fbc19ca244be45a009a259b8d248872fdded0e3ae50dbe9ffbdc07c59c1fbb6",
+      "geometrySHA256": "ff86b330b8f40b21578096a884ac52d110ea3fb70ab6fb53704b32770f256098",
+      "normalizedPerPrimitiveShapeSHA256": "72f71b1f1130ed5444e944ae561b1f82b816e023e59d113718fede6f6efbc8d6",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1447988,
+      "indexedTriangles": 11756,
+      "sceneNodeInstanceTriangles": 11756,
+      "meshLocalBoundsM": [
+        [
+          -9.539999961853027,
+          0.0,
+          -10.520000457763672
+        ],
+        [
+          9.539999961853027,
+          19.34000015258789,
+          1.340000033378601
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete",
+        "Aged masonry",
+        "Stone coping and slab",
+        "Opaque glazing-like infill",
+        "Painted service ironwork",
+        "Weathered industrial sheet metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour15-generic-industrial-mixeduse",
+      "path": "city-2-v31-jan01-hour15-generic-industrial-mixeduse/02-sawtooth-workshop-apartment-stack.glb",
+      "canonicalDesignKey": "industrial-mixeduse/02-sawtooth-workshop-apartment-stack",
+      "role": "canonical-design",
+      "sha256": "de3d92337b7784c6198e000bb41d874ab4ec35da6de73ed55e2f7b22ae6cd0f8",
+      "geometrySHA256": "685e7114481a52bcd9125896647980d46bb28d6f92e76fbef617377d69641250",
+      "normalizedPerPrimitiveShapeSHA256": "5438d1e3393298ef2e36e43e2a28116feaf1ea90e178e0e635238c1f5d63a6cb",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1473116,
+      "indexedTriangles": 12036,
+      "sceneNodeInstanceTriangles": 12036,
+      "meshLocalBoundsM": [
+        [
+          -8.739999771118164,
+          0.0,
+          -10.84000015258789
+        ],
+        [
+          8.739999771118164,
+          18.350000381469727,
+          1.1549999713897705
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete",
+        "Aged masonry",
+        "Stone coping and slab",
+        "Opaque glazing-like infill",
+        "Painted service ironwork",
+        "Weathered industrial sheet metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour15-generic-industrial-mixeduse",
+      "path": "city-2-v31-jan01-hour15-generic-industrial-mixeduse/03-corrugated-loading-podium-maisonettes.glb",
+      "canonicalDesignKey": "industrial-mixeduse/03-corrugated-loading-podium-maisonettes",
+      "role": "canonical-design",
+      "sha256": "957285ca3ad973bd83bf0796ea6c7cb1a06df1bf4236a910fde7677ce3f02640",
+      "geometrySHA256": "e6741bf8bedc1e397edd36883828994ce85c004fda5dacbf122b9804c671d899",
+      "normalizedPerPrimitiveShapeSHA256": "ea590dbe984c897156c5fbcdbed83e49a775510905e93bad4a61dc88f6e75d25",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1864064,
+      "indexedTriangles": 15652,
+      "sceneNodeInstanceTriangles": 15652,
+      "meshLocalBoundsM": [
+        [
+          -11.050000190734863,
+          0.0,
+          -9.640000343322754
+        ],
+        [
+          11.050000190734863,
+          18.5,
+          1.565000057220459
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete",
+        "Aged masonry",
+        "Stone coping and slab",
+        "Opaque glazing-like infill",
+        "Painted service ironwork",
+        "Weathered industrial sheet metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour15-generic-industrial-mixeduse",
+      "path": "city-2-v31-jan01-hour15-generic-industrial-mixeduse/04-stepped-boiler-service-tenement.glb",
+      "canonicalDesignKey": "industrial-mixeduse/04-stepped-boiler-service-tenement",
+      "role": "canonical-design",
+      "sha256": "ff9249de40a21ab2c6f91ed7ab4a3851044dd33cba915663458895586ae8425e",
+      "geometrySHA256": "89e5e8695af9dc937cbab38f9c6cf6de51c0f27b15163a94ebed297f24245b97",
+      "normalizedPerPrimitiveShapeSHA256": "a2072ccc877c046e3dd234d8ef98b6eff86e0b7371baf26d8462f4b7bbc2e529",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 2379376,
+      "indexedTriangles": 20404,
+      "sceneNodeInstanceTriangles": 20404,
+      "meshLocalBoundsM": [
+        [
+          -9.4399995803833,
+          0.0,
+          -11.539999961853027
+        ],
+        [
+          9.4399995803833,
+          22.354999542236328,
+          0.9900000095367432
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete",
+        "Aged masonry",
+        "Stone coping and slab",
+        "Opaque glazing-like infill",
+        "Painted service ironwork",
+        "Weathered industrial sheet metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour15-generic-industrial-mixeduse",
+      "path": "city-2-v31-jan01-hour15-generic-industrial-mixeduse/05-corner-utility-retail-court.glb",
+      "canonicalDesignKey": "industrial-mixeduse/05-corner-utility-retail-court",
+      "role": "canonical-design",
+      "sha256": "ff509650fb786e06b8c6b74ea6df26e0d99356d2a9f9e63a9874e0fca6bc4383",
+      "geometrySHA256": "e0bbf13f96973b74435e318a11a15caa24dd593368aef8e2069709954a4165bc",
+      "normalizedPerPrimitiveShapeSHA256": "77aebab9ceb37cca5462264507149634a0a0c1ae19b6f87e535c3ad538f54b09",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1449920,
+      "indexedTriangles": 11820,
+      "sceneNodeInstanceTriangles": 11820,
+      "meshLocalBoundsM": [
+        [
+          -9.4399995803833,
+          -0.07999999821186066,
+          -10.770000457763672
+        ],
+        [
+          9.640000343322754,
+          15.875,
+          4.099999904632568
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete",
+        "Aged masonry",
+        "Stone coping and slab",
+        "Opaque glazing-like infill",
+        "Painted service ironwork",
+        "Weathered industrial sheet metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour16-generic-vertical-service-systems",
+      "path": "city-2-v31-jan01-hour16-generic-vertical-service-systems/01-multistorey-external-utility-spine.glb",
+      "canonicalDesignKey": "vertical-service-systems/01-multistorey-external-utility-spine",
+      "role": "canonical-design",
+      "sha256": "62ae90e24eabe82e89f11883fadcdf6cdc748a1dae0a65a9083b5d6fc6c6483b",
+      "geometrySHA256": "2c503aae2ae94e2cd593454cded62c28e852a902449a703de1bca01000703411",
+      "normalizedPerPrimitiveShapeSHA256": "f90f10f050603f8b5a4779d442af60a37162b8e822e00a7436c657ec00016865",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1370424,
+      "indexedTriangles": 11096,
+      "sceneNodeInstanceTriangles": 11096,
+      "meshLocalBoundsM": [
+        [
+          -3.6500000953674316,
+          -0.25999999046325684,
+          -3.2200000286102295
+        ],
+        [
+          3.6500000953674316,
+          19.06999969482422,
+          1.5951000452041626
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete slab",
+        "Mineral reinforced shaft",
+        "Stone and weather coping",
+        "Painted steel structural frame",
+        "Oxidized service metal",
+        "Dark opaque ventilation recess",
+        "Warm painted utility metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour16-generic-vertical-service-systems",
+      "path": "city-2-v31-jan01-hour16-generic-vertical-service-systems/02-roof-cistern-superstructure.glb",
+      "canonicalDesignKey": "vertical-service-systems/02-roof-cistern-superstructure",
+      "role": "canonical-design",
+      "sha256": "7967aa3b167c1b8932ef3336592d0932c3b135e4d0b2f94d6fbb85fe027b88cb",
+      "geometrySHA256": "f98ee3c72f911f88a48ec69b5e1c92681087fdb8393f27ef6fdbcbbacc8a6459",
+      "normalizedPerPrimitiveShapeSHA256": "febddda49a2350058cda02a5398c67f794001d7aa1836ab0cac19cdf5dd23e05",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 861628,
+      "indexedTriangles": 6312,
+      "sceneNodeInstanceTriangles": 6312,
+      "meshLocalBoundsM": [
+        [
+          -6.599999904632568,
+          0.0,
+          -3.3499999046325684
+        ],
+        [
+          6.599999904632568,
+          8.630000114440918,
+          3.5269999504089355
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete slab",
+        "Mineral reinforced shaft",
+        "Stone and weather coping",
+        "Painted steel structural frame",
+        "Oxidized service metal",
+        "Dark opaque ventilation recess",
+        "Warm painted utility metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour16-generic-vertical-service-systems",
+      "path": "city-2-v31-jan01-hour16-generic-vertical-service-systems/03-deep-vertical-ventilation-bank.glb",
+      "canonicalDesignKey": "vertical-service-systems/03-deep-vertical-ventilation-bank",
+      "role": "canonical-design",
+      "sha256": "58ea6e7192e1007111ba4c394d650c58f52da6efefac30eeaac4641c64b74447",
+      "geometrySHA256": "833c2106508e09defc3044a642653a0e4d4933a29b82cf8ed34c2a8c053e44b3",
+      "normalizedPerPrimitiveShapeSHA256": "1156b0315a4dcb1a7ec3e96d9da8e2aad6d58cdc7bcc7be0d263629e7563a8e1",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 704960,
+      "indexedTriangles": 4860,
+      "sceneNodeInstanceTriangles": 4860,
+      "meshLocalBoundsM": [
+        [
+          -4.400000095367432,
+          -0.23999999463558197,
+          -4.329999923706055
+        ],
+        [
+          4.400000095367432,
+          20.270000457763672,
+          0.40700000524520874
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete slab",
+        "Mineral reinforced shaft",
+        "Stone and weather coping",
+        "Painted steel structural frame",
+        "Oxidized service metal",
+        "Dark opaque ventilation recess",
+        "Warm painted utility metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour16-generic-vertical-service-systems",
+      "path": "city-2-v31-jan01-hour16-generic-vertical-service-systems/04-rooftop-mechanical-plant.glb",
+      "canonicalDesignKey": "vertical-service-systems/04-rooftop-mechanical-plant",
+      "role": "canonical-design",
+      "sha256": "32728504e253d1e157a972e0370e04e4b02163bd6c7f5a60158e596c64b2196a",
+      "geometrySHA256": "3af0d55b4169a0fbeab2d327e9096e06567743847a9bd31547a42ca8aa02bd77",
+      "normalizedPerPrimitiveShapeSHA256": "2fe7d036c96525f0620b7fc898c5234960bbf518322e316c29976d2572aa3201",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1146180,
+      "indexedTriangles": 9008,
+      "sceneNodeInstanceTriangles": 9008,
+      "meshLocalBoundsM": [
+        [
+          -7.300000190734863,
+          -0.03999999910593033,
+          -5.099999904632568
+        ],
+        [
+          7.300000190734863,
+          4.340000152587891,
+          4.5
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete slab",
+        "Mineral reinforced shaft",
+        "Stone and weather coping",
+        "Painted steel structural frame",
+        "Oxidized service metal",
+        "Dark opaque ventilation recess",
+        "Warm painted utility metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour16-generic-vertical-service-systems",
+      "path": "city-2-v31-jan01-hour16-generic-vertical-service-systems/05-service-elevator-core-shell.glb",
+      "canonicalDesignKey": "vertical-service-systems/05-service-elevator-core-shell",
+      "role": "canonical-design",
+      "sha256": "eb13324016e49b7a21b05423dea2bc1a4d13f80b9e025f242dc8ce9ee039a12c",
+      "geometrySHA256": "921f3a7038cc006e890ec44515db2a47fdc378b5209600c01af83f918896ba1f",
+      "normalizedPerPrimitiveShapeSHA256": "09a5f3af692b1094d2aee733e9849d5ed10072ba4d2cfbe2fd13e6b6a4e4f543",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 593604,
+      "indexedTriangles": 3860,
+      "sceneNodeInstanceTriangles": 3860,
+      "meshLocalBoundsM": [
+        [
+          -4.03000020980835,
+          -0.14000000059604645,
+          -5.699999809265137
+        ],
+        [
+          4.4070000648498535,
+          21.329999923706055,
+          1.850000023841858
+        ]
+      ],
+      "materialNames": [
+        "Weathered concrete slab",
+        "Mineral reinforced shaft",
+        "Stone and weather coping",
+        "Painted steel structural frame",
+        "Oxidized service metal",
+        "Dark opaque ventilation recess",
+        "Warm painted utility metal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits",
+      "path": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits/01-covered-rooftop-amphitheater.glb",
+      "canonicalDesignKey": "roof-crown-retrofits/01-covered-rooftop-amphitheater",
+      "role": "canonical-design",
+      "sha256": "9d826e5f56647e2bbaa788ae2348ff06bdeb47ec3a453f1fbd91fe610dc42d29",
+      "geometrySHA256": "873c2cea3b77b57cea2f15f87cb57cd8384a78217e7ae1f9d6cbb43fac8936d1",
+      "normalizedPerPrimitiveShapeSHA256": "84bf13be91a8a08869301e0e54550dafc114a73858e46179a65ff07667e7cfaf",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 468244,
+      "indexedTriangles": 2796,
+      "sceneNodeInstanceTriangles": 2796,
+      "meshLocalBoundsM": [
+        [
+          -9.100000381469727,
+          0.0,
+          -6.0
+        ],
+        [
+          9.100000381469727,
+          4.92747688293457,
+          6.900000095367432
+        ]
+      ],
+      "materialNames": [
+        "Roof concrete floor",
+        "Weathered mineral planters",
+        "Stone floor and coping",
+        "Painted architectural metal",
+        "Roof panel finish",
+        "Alpha-blended greenhouse pane",
+        "Leaf or recreation surface",
+        "Soil and tree trunk"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits",
+      "path": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits/02-suspended-sky-courtyard-canopy.glb",
+      "canonicalDesignKey": "roof-crown-retrofits/02-suspended-sky-courtyard-canopy",
+      "role": "canonical-design",
+      "sha256": "0c3ba3f902427dc60a5b6c0d060ff75786a52c745e43c803e9a9dcc3f040e52e",
+      "geometrySHA256": "91fb888a707595b44320c18c8a50e5146193eb1ddb731a0d6c5bf7a78cff7f09",
+      "normalizedPerPrimitiveShapeSHA256": "bfa0729e911245f4879607da1528ff46e9ef90702e4c2904d99313717bbd14fa",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 736860,
+      "indexedTriangles": 5280,
+      "sceneNodeInstanceTriangles": 5280,
+      "meshLocalBoundsM": [
+        [
+          -9.5,
+          0.0,
+          -6.099999904632568
+        ],
+        [
+          9.5,
+          6.773972034454346,
+          6.099999904632568
+        ]
+      ],
+      "materialNames": [
+        "Roof concrete floor",
+        "Weathered mineral planters",
+        "Stone floor and coping",
+        "Painted architectural metal",
+        "Roof panel finish",
+        "Alpha-blended greenhouse pane",
+        "Leaf or recreation surface",
+        "Soil and tree trunk"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits",
+      "path": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits/03-covered-roof-drying-court.glb",
+      "canonicalDesignKey": "roof-crown-retrofits/03-covered-roof-drying-court",
+      "role": "canonical-design",
+      "sha256": "a671683d3f19c2b9f36241fc2deae46df1e4ab0fdde4b0fe44481f6e675d891b",
+      "geometrySHA256": "43ff0a2a1152cc4f02b3eef84e8db9aecb87584106a98f8e8128b7bb9cd51885",
+      "normalizedPerPrimitiveShapeSHA256": "83a8e345b71c7e834e8a6d293d960ebd97fe53bfde075481656a03fee44bb035",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 350324,
+      "indexedTriangles": 1676,
+      "sceneNodeInstanceTriangles": 1676,
+      "meshLocalBoundsM": [
+        [
+          -8.899999618530273,
+          0.0,
+          -5.0
+        ],
+        [
+          8.899999618530273,
+          3.5799999237060547,
+          5.0
+        ]
+      ],
+      "materialNames": [
+        "Roof concrete floor",
+        "Weathered mineral planters",
+        "Stone floor and coping",
+        "Painted architectural metal",
+        "Roof panel finish",
+        "Alpha-blended greenhouse pane",
+        "Leaf or recreation surface",
+        "Soil and tree trunk"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits",
+      "path": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits/04-recreation-roof-court-and-shade.glb",
+      "canonicalDesignKey": "roof-crown-retrofits/04-recreation-roof-court-and-shade",
+      "role": "canonical-design",
+      "sha256": "63b168d80d644dbc5ce7169a29ac127e63b6c2b78e7b23666a1a9f52b74d4eb5",
+      "geometrySHA256": "4237ea382547d7e9949320d26daa8d4b23cb5dc01bc35c986ddafb1ce59f3b6f",
+      "normalizedPerPrimitiveShapeSHA256": "5e61cb800cd8e56c25e61fbfead20a4c058cd19d0092b28dab3ecaf9e2e52f94",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1079696,
+      "indexedTriangles": 8416,
+      "sceneNodeInstanceTriangles": 8416,
+      "meshLocalBoundsM": [
+        [
+          -9.300000190734863,
+          0.0,
+          -6.0
+        ],
+        [
+          9.300000190734863,
+          3.9149999618530273,
+          6.0
+        ]
+      ],
+      "materialNames": [
+        "Roof concrete floor",
+        "Weathered mineral planters",
+        "Stone floor and coping",
+        "Painted architectural metal",
+        "Roof panel finish",
+        "Alpha-blended greenhouse pane",
+        "Leaf or recreation surface",
+        "Soil and tree trunk"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits",
+      "path": "city-2-v31-jan01-hour17-generic-roof-crown-retrofits/05-layered-communal-roof-hall.glb",
+      "canonicalDesignKey": "roof-crown-retrofits/05-layered-communal-roof-hall",
+      "role": "canonical-design",
+      "sha256": "be966e3a84d71de3f50deac907b3227832c5dd77abf820b37e746e5fad0cfa2b",
+      "geometrySHA256": "84ee70b7834f05c6d4b3dc937529def6530b4f150fd707dfc21434f2377b5347",
+      "normalizedPerPrimitiveShapeSHA256": "4fd8dcff780dfc604135a8a314edf62ff9c5c63ae2ac9fc632bddf56d8cb51e3",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 248556,
+      "indexedTriangles": 764,
+      "sceneNodeInstanceTriangles": 764,
+      "meshLocalBoundsM": [
+        [
+          -8.199999809265137,
+          0.0,
+          -5.800000190734863
+        ],
+        [
+          8.199999809265137,
+          6.514999866485596,
+          5.800000190734863
+        ]
+      ],
+      "materialNames": [
+        "Roof concrete floor",
+        "Weathered mineral planters",
+        "Stone floor and coping",
+        "Painted architectural metal",
+        "Roof panel finish",
+        "Alpha-blended greenhouse pane",
+        "Leaf or recreation surface",
+        "Soil and tree trunk"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    }
+  ]
+}

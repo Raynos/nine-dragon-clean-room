@@ -1,0 +1,44 @@
+{
+  "scope": "Independent conservative actual source owner projection mask for original and replacement native stock/world Float32 triangles with exact authored or same-eye reaim lens and 2-pixel dilation. Hidden triangles enlarge support; not full first-hit or window pixel guarantee. Candidate-vs-stock spatial containment; source phase and exact apertures are independently validated.",
+  "rows": [
+    {
+      "lens": 0,
+      "camera": "inspection/recorded-dive-3138-3148 exact prior recorded source eye, re-aimed inspection; current H21 selected source FAR cells only",
+      "admittedExactPhysicalOwners": 43,
+      "stockAndCandidateNativeTriangles": 16144,
+      "projectedTriangles": 1376,
+      "possibleOwnerScreenUnion": 32800,
+      "dilatedPossibleOwnerScreenUnion": 36851,
+      "candidateVsStockSignificantChangedPixels": 705,
+      "significantChangedOutsideOwnerScreenUnion": 0,
+      "allChangedOutsideOwnerScreenUnion": 0,
+      "maxOutsideChannelDelta": 0
+    },
+    {
+      "lens": 1,
+      "camera": "inspection/square-from-above-486 current exact authored source eye, re-aimed inspection; current H21 selected source FAR cells only",
+      "admittedExactPhysicalOwners": 43,
+      "stockAndCandidateNativeTriangles": 16144,
+      "projectedTriangles": 1464,
+      "possibleOwnerScreenUnion": 52680,
+      "dilatedPossibleOwnerScreenUnion": 54702,
+      "candidateVsStockSignificantChangedPixels": 3,
+      "significantChangedOutsideOwnerScreenUnion": 0,
+      "allChangedOutsideOwnerScreenUnion": 0,
+      "maxOutsideChannelDelta": 0
+    },
+    {
+      "lens": 2,
+      "camera": "golden/square-from-above verified current authored route eye/aim; current H21 selected source FAR cells only",
+      "admittedExactPhysicalOwners": 43,
+      "stockAndCandidateNativeTriangles": 16144,
+      "projectedTriangles": 6243,
+      "possibleOwnerScreenUnion": 17095,
+      "dilatedPossibleOwnerScreenUnion": 19639,
+      "candidateVsStockSignificantChangedPixels": 34,
+      "significantChangedOutsideOwnerScreenUnion": 0,
+      "allChangedOutsideOwnerScreenUnion": 0,
+      "maxOutsideChannelDelta": 0
+    }
+  ]
+}

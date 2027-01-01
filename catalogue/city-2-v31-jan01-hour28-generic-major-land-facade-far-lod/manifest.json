@@ -1,0 +1,104 @@
+{
+  "scope": "Five lower-detail variants of existing independently authored standalone generic land-facing art families. No new distinct designs, source game data, source geometry, source identity, placement, exact source fit, or game integration. Original major relief silhouettes, standardized glTF embedded PBR.",
+  "distinctDesignFamiliesAdded": 0,
+  "variantCount": 5,
+  "triangles": 27876,
+  "bytes": 3919724,
+  "models": [
+    {
+      "file": "cyclopean-polygonal-gravity-masonry-wall-far-lod.glb",
+      "sha256": "6b9c717669bf27837c5b4acced46b676472304054b39956f57a1bef3836f2439",
+      "triangles": 3282,
+      "bytes": 577364,
+      "localBounds": [
+        [
+          -10.902000427246094,
+          -0.20000000298023224,
+          -2.7200000286102295
+        ],
+        [
+          10.902000427246094,
+          16.201519012451172,
+          1.0899178981781006
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "columnar-basalt-fractured-cliff-cut-far-lod.glb",
+      "sha256": "e0052858d5f8017d674e0fb65e6f213a0b5467e9d234dd70a1f83b199556b89f",
+      "triangles": 7284,
+      "bytes": 951796,
+      "localBounds": [
+        [
+          -11.379806518554688,
+          -0.20000000298023224,
+          -4.0
+        ],
+        [
+          11.256246566772461,
+          19.171987533569336,
+          1.6872628927230835
+        ]
+      ],
+      "materials": 4
+    },
+    {
+      "file": "sparse-anchor-folded-shotcrete-stabilization-face-far-lod.glb",
+      "sha256": "289bf3c814514771687474752270dd25bed903737c58ad3c3e4c9f8f08b2f614",
+      "triangles": 4242,
+      "bytes": 611144,
+      "localBounds": [
+        [
+          -12.022778511047363,
+          -0.2199999988079071,
+          -3.1500000953674316
+        ],
+        [
+          11.894205093383789,
+          16.753047943115234,
+          2.014918804168701
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "gravity-retaining-rain-collection-shelves-far-lod.glb",
+      "sha256": "2a38d209ff43fe53ab132dba3e8ad58ee86efb75118ec950620cb7708a012c39",
+      "triangles": 2346,
+      "bytes": 458676,
+      "localBounds": [
+        [
+          -11.220000267028809,
+          -0.2199999988079071,
+          -2.990000009536743
+        ],
+        [
+          11.220000267028809,
+          16.889999389648438,
+          1.649999976158142
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "layered-calcareous-tufa-seep-face-far-lod.glb",
+      "sha256": "b13993aa130c0529f281238df6675699276df5392a165bf09aa0d888db56ea93",
+      "triangles": 10722,
+      "bytes": 1320744,
+      "localBounds": [
+        [
+          -11.020000457763672,
+          -0.18000000715255737,
+          -3.1500000953674316
+        ],
+        [
+          11.020000457763672,
+          17.600000381469727,
+          2.8929502964019775
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

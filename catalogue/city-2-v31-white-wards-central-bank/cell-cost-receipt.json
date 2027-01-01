@@ -1,0 +1,88 @@
+{
+  "cells": {
+    "4,3,1": {
+      "sourceFaces": 4,
+      "stockVertices": 16,
+      "stockTriangles": 8,
+      "candidateVertices": 186,
+      "candidateTriangles": 298,
+      "addedTriangleCount": 290,
+      "estimatedAddedBytes": 6880
+    },
+    "4,5,1": {
+      "sourceFaces": 5,
+      "stockVertices": 20,
+      "stockTriangles": 10,
+      "candidateVertices": 144,
+      "candidateTriangles": 234,
+      "addedTriangleCount": 224,
+      "estimatedAddedBytes": 5168
+    },
+    "3,4,2": {
+      "sourceFaces": 28,
+      "stockVertices": 112,
+      "stockTriangles": 56,
+      "candidateVertices": 953,
+      "candidateTriangles": 1492,
+      "addedTriangleCount": 1436,
+      "estimatedAddedBytes": 34052
+    },
+    "3,5,2": {
+      "sourceFaces": 18,
+      "stockVertices": 72,
+      "stockTriangles": 36,
+      "candidateVertices": 484,
+      "candidateTriangles": 748,
+      "addedTriangleCount": 712,
+      "estimatedAddedBytes": 16784
+    },
+    "4,5,2": {
+      "sourceFaces": 20,
+      "stockVertices": 80,
+      "stockTriangles": 40,
+      "candidateVertices": 498,
+      "candidateTriangles": 758,
+      "addedTriangleCount": 718,
+      "estimatedAddedBytes": 16976
+    },
+    "4,4,2": {
+      "sourceFaces": 28,
+      "stockVertices": 112,
+      "stockTriangles": 56,
+      "candidateVertices": 1188,
+      "candidateTriangles": 1872,
+      "addedTriangleCount": 1816,
+      "estimatedAddedBytes": 43312
+    },
+    "4,4,1": {
+      "sourceFaces": 7,
+      "stockVertices": 28,
+      "stockTriangles": 14,
+      "candidateVertices": 178,
+      "candidateTriangles": 264,
+      "addedTriangleCount": 250,
+      "estimatedAddedBytes": 6000
+    },
+    "4,3,2": {
+      "sourceFaces": 16,
+      "stockVertices": 64,
+      "stockTriangles": 32,
+      "candidateVertices": 658,
+      "candidateTriangles": 1050,
+      "addedTriangleCount": 1018,
+      "estimatedAddedBytes": 24096
+    },
+    "3,3,2": {
+      "sourceFaces": 16,
+      "stockVertices": 64,
+      "stockTriangles": 32,
+      "candidateVertices": 556,
+      "candidateTriangles": 864,
+      "addedTriangleCount": 832,
+      "estimatedAddedBytes": 19824
+    }
+  },
+  "totalEstimatedAddedBytes": 173092,
+  "totalAddedTriangles": 7296,
+  "scope": "Conservative native geometry byte estimate, excludes textures/UV/reservation; no Whole capacity integration proof."
+}

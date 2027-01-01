@@ -1,0 +1,56 @@
+{
+  "erosionPixels": 2,
+  "sameH22H23StockRawAndMaskBytesExact": true,
+  "scope": "All four exact original native stock raw rasters and protected pixel-center/2px eroded masks match H22 immutable bytes. Candidate raw changes expected, independently rechecked actual first-hit geometry. Guard color test unchanged for H23.",
+  "rows": [
+    {
+      "lens": 0,
+      "rawMaskFile": "0-source-guard-pixel-centres.png",
+      "rawMaskHash": "9ec063c0a36d03394567e367cc7a7a831a17fb517e03de577fa2d5a43e2169ca",
+      "exactPriorGuardCount": 10959,
+      "interiorMaskFile": "0-source-guard-interior-2px.png",
+      "interiorMaskHash": "8988d3c065d9e4f6b0b64ede93fcd4d7d77248c66114c92f52b5c2919fd6e7a0",
+      "interiorGuardCount": 5173,
+      "H22H23SameStockRawByteHash": "7f0a2c46b4544a2bdea9fdc4fdf1d4c65f56a67d78b8d008523098f8a52e819c",
+      "H23CandidateRawHash": "c95cf2f67670854fd20e039834070c237514b79854e8637b6f71c29bc3c12e32",
+      "H22H23CPUGuardAndInteriorMaskPNGByteExact": true
+    },
+    {
+      "lens": 1,
+      "rawMaskFile": "1-source-guard-pixel-centres.png",
+      "rawMaskHash": "01fec5df8c8bbf6d0e116ea1df85c0a3aba52b7858df46d777fe7038dde4b4f7",
+      "exactPriorGuardCount": 23063,
+      "interiorMaskFile": "1-source-guard-interior-2px.png",
+      "interiorMaskHash": "65e3868dc764fb4537777bb02c648b3bcee41376207e5c64fbe1701b7b55adf9",
+      "interiorGuardCount": 17091,
+      "H22H23SameStockRawByteHash": "977484c6ffff98c296ea175a763a692fecf71fad9cf02103e39eaaa1ae22ad26",
+      "H23CandidateRawHash": "0f9de962e39ad47a20ccee47fbf4bcb84d0099d812d6224469571a9612442ca9",
+      "H22H23CPUGuardAndInteriorMaskPNGByteExact": true
+    },
+    {
+      "lens": 2,
+      "rawMaskFile": "2-source-guard-pixel-centres.png",
+      "rawMaskHash": "330d0359ff46b1c3c613ed0dabe3dc2c81bea157514540abc9217c4fdcc87acb",
+      "exactPriorGuardCount": 3250,
+      "interiorMaskFile": "2-source-guard-interior-2px.png",
+      "interiorMaskHash": "7717d6b353306bc6c9b978f3f5294afc0be2fc41c639fa3c8b5445ed42b6c5fd",
+      "interiorGuardCount": 2293,
+      "H22H23SameStockRawByteHash": "cd70cecd130d22e0bf528703e215e72e762c022b2ca2b55e47a1c6bc729a6e55",
+      "H23CandidateRawHash": "14e258cf7624d92473113c03ae4e1037eac8f17191a8c60bbdbd5c59d67c0fa2",
+      "H22H23CPUGuardAndInteriorMaskPNGByteExact": true
+    },
+    {
+      "lens": 3,
+      "rawMaskFile": "3-source-guard-pixel-centres.png",
+      "rawMaskHash": "4b656f77c22dc38943e2a04d1683fe01316c77677d7bd65cedfa0f7f48fbc0c9",
+      "exactPriorGuardCount": 1897,
+      "interiorMaskFile": "3-source-guard-interior-2px.png",
+      "interiorMaskHash": "08c86b7bf66340cd95a4e1a38ae6442f446f08b8aa737104b8f2771ea3a7c682",
+      "interiorGuardCount": 334,
+      "H22H23SameStockRawByteHash": "078b7a7f3c2755d10feaa0219f818de27e006b2132177b2b57c03c517cee6aa6",
+      "H23CandidateRawHash": "e548af8bf550a6801fdea514a2fee623e1ac04cdf6609958500df1d4989538fb",
+      "H22H23CPUGuardAndInteriorMaskPNGByteExact": true
+    }
+  ],
+  "allPriorNativeStockRawRastersByteExact": true
+}

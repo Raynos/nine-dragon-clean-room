@@ -1,0 +1,36 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-inclined-box-beam-splice-web.glb",
+      "triangles": 1104,
+      "meshes": 5,
+      "sha256": "d1a86a5aabf01554ad1ed5bf09cb645fb348226301d44a4b56e4adcc11cdb708"
+    },
+    {
+      "file": "02-longitudinal-fluted-concrete-pier.glb",
+      "triangles": 252,
+      "meshes": 5,
+      "sha256": "5d56958879dc0b8aeed5af5b86b7516091815cd665465ff7e5a049b5bed525b7"
+    },
+    {
+      "file": "03-transverse-transfer-head.glb",
+      "triangles": 64,
+      "meshes": 5,
+      "sha256": "bb34b4263beaff7d9e1b71a804dbf1620de1279abbb5ca23886b003bad3eea17"
+    },
+    {
+      "file": "04-segmental-concrete-viaduct-column.glb",
+      "triangles": 700,
+      "meshes": 5,
+      "sha256": "734b447e6e43f93c80123f39c4c69cf0a2cf359741eca8073f47fffa9f646056"
+    },
+    {
+      "file": "05-stepped-foundation-plinth.glb",
+      "triangles": 252,
+      "meshes": 5,
+      "sha256": "b84c72b2bbc3899b9867743282a01c4e56e9ccd9bb521e2a8a45f55a0287e1bd"
+    }
+  ],
+  "validGLBs": 5
+}

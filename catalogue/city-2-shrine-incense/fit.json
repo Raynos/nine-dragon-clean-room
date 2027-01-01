@@ -1,0 +1,95 @@
+{
+  "scope": "Pinhole projection and rays against other incense parts only, not live pixels/HUD or room obstructions",
+  "rows": [
+    {
+      "w": 1440,
+      "h": 900,
+      "eye": [
+        0,
+        0.32,
+        0.62
+      ],
+      "target": [
+        0.01,
+        0.15,
+        0
+      ],
+      "fov": 41.87232559361428,
+      "ticks": 460,
+      "rays": 3549,
+      "hitDigest": "b2bc9f6a45b2e7e836ca7de882faf1ac3ce4d09d954a51f1b5c0cedffc769132",
+      "occluded": {
+        "flame": 13,
+        "tip 0": 1162,
+        "tip 1": 680,
+        "tip 2": 239
+      },
+      "margins": {
+        "flame": 317.4,
+        "tip 0": 355.9,
+        "tip 1": 345.5,
+        "tip 2": 355.9
+      }
+    },
+    {
+      "w": 874,
+      "h": 402,
+      "eye": [
+        0,
+        0.32,
+        0.62
+      ],
+      "target": [
+        0.01,
+        0.15,
+        0
+      ],
+      "fov": 38,
+      "ticks": 460,
+      "rays": 3549,
+      "hitDigest": "b2bc9f6a45b2e7e836ca7de882faf1ac3ce4d09d954a51f1b5c0cedffc769132",
+      "occluded": {
+        "flame": 13,
+        "tip 0": 1162,
+        "tip 1": 680,
+        "tip 2": 239
+      },
+      "margins": {
+        "flame": 135.2,
+        "tip 0": 154.3,
+        "tip 1": 149.1,
+        "tip 2": 154.3
+      }
+    },
+    {
+      "w": 402,
+      "h": 874,
+      "eye": [
+        -0.0008805381831323029,
+        0.33496914911324915,
+        0.6745933673542027
+      ],
+      "target": [
+        0.01,
+        0.15,
+        0
+      ],
+      "fov": 80,
+      "ticks": 460,
+      "rays": 3549,
+      "hitDigest": "8f049d506f2f1c6900c3fca9c2ad9aa031350d43a3c68eb71f4c59282d224db1",
+      "occluded": {
+        "flame": 12,
+        "tip 0": 808,
+        "tip 1": 669,
+        "tip 2": 215
+      },
+      "margins": {
+        "flame": 109.4,
+        "tip 0": 80.6,
+        "tip 1": 100.4,
+        "tip 2": 102.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "sourceGeometryBytesOnRetainedFaces": 7600,
+  "candidateGeometryBytesOnRetainedFaces": 247600,
+  "geometryDeltaBytesUnpaddedLowerBound": 240000,
+  "analyticFloat2SourceCoordinateAdditionalBytesIfPerVertex": 47168,
+  "actualGPUBufferCost": null,
+  "instructions": [
+    "Preserve exact original cell-relative origin and original source piece/row/cell identity before selecting a far face. Current H17 high-screen residual source groups phase remains the stock paint.as, never new art alias.",
+    "Reconstruct continuous no/across from original source face stock coordinate endpoints and source plane UV; do not pass rounded uint8 source coordinate at new vertices. Use original source-plane normal and reconstructed position for shader lot, along, gap and household identity. Physical relief normal affects lighting only.",
+    "Near, worker fronts, roof tops, collision and walk/egress remain stock. Held face record is already exact source plane; never reintroduce the rejected pocket geometry.",
+    "Renderer admission, near/far switch, native light state and real GPU capacity/timing still need integration testing. The geometry estimate is unpadded pos3f,nrm4b,paint3b,indexU32, excludes actual storage/metadata."
+  ]
+}

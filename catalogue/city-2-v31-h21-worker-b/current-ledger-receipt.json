@@ -1,0 +1,338 @@
+{
+  "currentLedgerSHA256": "b7864eda53848f80add4ac6e23045d2707e2aa26a3cca36641ed6464a7e71368",
+  "exactAllNativeLedgerRows": 66,
+  "exactAllNativeLedgerFields": [
+    "cell",
+    "row",
+    "piece",
+    "pieceIndex",
+    "group",
+    "center",
+    "half",
+    "rot",
+    "paint",
+    "was",
+    "near",
+    "inside",
+    "hull",
+    "since",
+    "far",
+    "phone",
+    "staticSkyline",
+    "nativeMeshHash"
+  ],
+  "pieceShapesHomes": 66,
+  "AExactStableIDOverlap": 0,
+  "BSourceRankOrdinalRangeInclusive": [
+    45,
+    110
+  ],
+  "sameRowNonFARHistoricalFragmentsUnchanged": [
+    {
+      "cell": "0,6,0",
+      "row": 260601,
+      "piece": "21913",
+      "pieceIndex": 21770,
+      "group": "2659",
+      "center": [
+        -215.605,
+        403.405,
+        -199.492
+      ],
+      "half": [
+        2.154,
+        0.495,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6887153053965261,
+        "z": 0,
+        "w": 0.7250318807559911
+      },
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "was": {
+        "x": -215.605,
+        "y": 402,
+        "z": -199.492,
+        "hx": 2.154,
+        "hy": 1.9,
+        "hz": 6.265,
+        "rot": {
+          "x": 0,
+          "y": -0.6887153053965261,
+          "z": 0,
+          "w": 0.7250318807559911
+        }
+      },
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": true,
+      "far": false,
+      "phone": false,
+      "staticSkyline": false,
+      "nativeMeshHash": "3e27e1c6c9c0fb07b1794df6a4df3bf550140fc980866ed39db6013d946f2b22"
+    },
+    {
+      "cell": "0,6,0",
+      "row": 260601,
+      "piece": "21913",
+      "pieceIndex": 21770,
+      "group": "2659",
+      "center": [
+        -212.58922978292193,
+        401.505,
+        -199.64704153364897
+      ],
+      "half": [
+        2.154,
+        1.4049999999999998,
+        3.245247049944119
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6887153053965261,
+        "z": 0,
+        "w": 0.7250318807559911
+      },
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "was": {
+        "x": -215.605,
+        "y": 402,
+        "z": -199.492,
+        "hx": 2.154,
+        "hy": 1.9,
+        "hz": 6.265,
+        "rot": {
+          "x": 0,
+          "y": -0.6887153053965261,
+          "z": 0,
+          "w": 0.7250318807559911
+        }
+      },
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": true,
+      "far": false,
+      "phone": false,
+      "staticSkyline": false,
+      "nativeMeshHash": "804b095f9d3670452114000019e31f4556e93a4ab5df7ab90100ca4de6344944"
+    },
+    {
+      "cell": "0,6,0",
+      "row": 260601,
+      "piece": "21913",
+      "pieceIndex": 21770,
+      "group": "2659",
+      "center": [
+        -221.16290708097242,
+        401.505,
+        -199.20626654695616
+      ],
+      "half": [
+        2.154,
+        1.4049999999999998,
+        0.6997529500558808
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6887153053965261,
+        "z": 0,
+        "w": 0.7250318807559911
+      },
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "was": {
+        "x": -215.605,
+        "y": 402,
+        "z": -199.492,
+        "hx": 2.154,
+        "hy": 1.9,
+        "hz": 6.265,
+        "rot": {
+          "x": 0,
+          "y": -0.6887153053965261,
+          "z": 0,
+          "w": 0.7250318807559911
+        }
+      },
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": true,
+      "far": false,
+      "phone": false,
+      "staticSkyline": false,
+      "nativeMeshHash": "42479b6cae5ab6a7fa7a7bd88ab07313e20240220728539e65e55a33b795d3d5"
+    },
+    {
+      "cell": "4,2,5",
+      "row": 236713,
+      "piece": "1855",
+      "pieceIndex": 1842,
+      "group": "250",
+      "center": [
+        6,
+        178.02,
+        99
+      ],
+      "half": [
+        2.9000000000000004,
+        0.01999999999998181,
+        2.9000000000000057
+      ],
+      "rot": null,
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "was": {
+        "x": 6,
+        "y": 181.3,
+        "z": 99,
+        "hx": 2.9000000000000004,
+        "hy": 3.3000000000000114,
+        "hz": 2.9000000000000057
+      },
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": true,
+      "far": false,
+      "phone": false,
+      "staticSkyline": false,
+      "nativeMeshHash": "a7e55b558dc77e835eb2916cdf8e83be0573f718d4bbec7df6c644164d16ec95"
+    },
+    {
+      "cell": "4,2,5",
+      "row": 236713,
+      "piece": "1855",
+      "pieceIndex": 1842,
+      "group": "250",
+      "center": [
+        6,
+        182.66,
+        99
+      ],
+      "half": [
+        2.9000000000000004,
+        1.9399999999999977,
+        2.9000000000000057
+      ],
+      "rot": null,
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "was": {
+        "x": 6,
+        "y": 181.3,
+        "z": 99,
+        "hx": 2.9000000000000004,
+        "hy": 3.3000000000000114,
+        "hz": 2.9000000000000057
+      },
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": true,
+      "far": false,
+      "phone": false,
+      "staticSkyline": false,
+      "nativeMeshHash": "2efe775e881390fd88fffb329a2fc4228c6666ed182ae0ac97e8b8899452058a"
+    },
+    {
+      "cell": "4,2,5",
+      "row": 236713,
+      "piece": "1855",
+      "pieceIndex": 1842,
+      "group": "250",
+      "center": [
+        6,
+        179.38,
+        96.94
+      ],
+      "half": [
+        2.9000000000000004,
+        1.3400000000000034,
+        0.8400000000000034
+      ],
+      "rot": null,
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "was": {
+        "x": 6,
+        "y": 181.3,
+        "z": 99,
+        "hx": 2.9000000000000004,
+        "hy": 3.3000000000000114,
+        "hz": 2.9000000000000057
+      },
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": true,
+      "far": false,
+      "phone": false,
+      "staticSkyline": false,
+      "nativeMeshHash": "a55cae499be6751791642f24cc6dda659a33777cfea5b6356cb3f6c8aafccacd"
+    },
+    {
+      "cell": "4,2,5",
+      "row": 236713,
+      "piece": "1855",
+      "pieceIndex": 1842,
+      "group": "250",
+      "center": [
+        6,
+        179.38,
+        101.56
+      ],
+      "half": [
+        2.9000000000000004,
+        1.3400000000000034,
+        0.3400000000000034
+      ],
+      "rot": null,
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "was": {
+        "x": 6,
+        "y": 181.3,
+        "z": 99,
+        "hx": 2.9000000000000004,
+        "hy": 3.3000000000000114,
+        "hz": 2.9000000000000057
+      },
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": true,
+      "far": false,
+      "phone": false,
+      "staticSkyline": false,
+      "nativeMeshHash": "b1326888ec894967d01c7f2f9e964c2f26f62774cdf24f8235a1bfa926d48868"
+    }
+  ]
+}

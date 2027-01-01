@@ -1,0 +1,120 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-long-truss-diagonal-compression-web.glb",
+      "triangles": 3858,
+      "meshes": 4,
+      "sha256": "9a0f3b6dfeae5ad29b867970d549331fb86b323109cb10d28f30924367dedc59"
+    },
+    {
+      "file": "02-long-box-girder-flanged-web-rhythm.glb",
+      "triangles": 3678,
+      "meshes": 4,
+      "sha256": "ce451fc3c63a9cf52280f28740c91158cecc861b8d55818df7de1035f1a198af"
+    },
+    {
+      "file": "03-short-truss-triangular-bearing.glb",
+      "triangles": 1708,
+      "meshes": 4,
+      "sha256": "81353e165d70c0e1811b15b050def0cb765b7507727598b4b7100866e7d45fc4"
+    },
+    {
+      "file": "04-wide-transfer-span-twin-girder.glb",
+      "triangles": 3520,
+      "meshes": 4,
+      "sha256": "dba16ff1751f87b5fd036a8efc37b66102b223d777e0df7bcbe65de1dfad27d9"
+    },
+    {
+      "file": "05-narrow-coupled-span-staggered-web.glb",
+      "triangles": 4016,
+      "meshes": 4,
+      "sha256": "47dda035e25307ec4a1d74f24ef0f859ebbc0637f35b62e7a2fddea794e0ab5c"
+    },
+    {
+      "file": "06-tall-square-pier-outer-compression-collars.glb",
+      "triangles": 2304,
+      "meshes": 3,
+      "sha256": "b9e619f9f2dc3eb6290592832bbb7e8ebd289bb020920bf2a9926172c37cfc2d"
+    },
+    {
+      "file": "07-medium-square-pier-interlocking-flanges.glb",
+      "triangles": 2304,
+      "meshes": 3,
+      "sha256": "a31c94e45c0d3e9e7e33c68fed86a8cdfdaa9c73db9f4428e30cd3e29b538108"
+    },
+    {
+      "file": "08-broad-square-pier-capital-plinth.glb",
+      "triangles": 2448,
+      "meshes": 3,
+      "sha256": "42e4f35bd8c91a7e9ed2d58022fa1033156ce6795009e03a465b5a46f5be5faf"
+    },
+    {
+      "file": "09-tin-transfer-crossed-underframe.glb",
+      "triangles": 3520,
+      "meshes": 4,
+      "sha256": "738526fa1fafd96e64f151824ab76a9d085e4823a620ce04c2b531b37e8ff47f"
+    },
+    {
+      "file": "10-tall-rectangular-core-stacked-compression-bays.glb",
+      "triangles": 3456,
+      "meshes": 3,
+      "sha256": "2ef203a959ad504a51ab229bf516648dc999bfac1646d54f3fc496068be17acc"
+    },
+    {
+      "file": "11-square-podium-buttress-bearing.glb",
+      "triangles": 1728,
+      "meshes": 3,
+      "sha256": "8b42236031f984b77d775a8bb172b0cf98e353170f19856e3aeac91995c58bde"
+    },
+    {
+      "file": "12-long-transfer-closed-fascia-cassette.glb",
+      "triangles": 2528,
+      "meshes": 4,
+      "sha256": "4d7894004c5dc8b1041fc63bd68ca65e7cd47d033c0af049281000ca54c5de02"
+    },
+    {
+      "file": "13-tin-service-base-folded-rim.glb",
+      "triangles": 1872,
+      "meshes": 3,
+      "sha256": "cba83159a3b2cda1ee812d691a1d82b85351ab86e4017f0d553d0cdb43e50c4a"
+    },
+    {
+      "file": "14-service-shell-structural-paneled-band.glb",
+      "triangles": 4256,
+      "meshes": 3,
+      "sha256": "de18710b1ff715db27adf9ed55f024aa9016f2b9a7a13bee5eeec292a2127fa6"
+    },
+    {
+      "file": "15-service-base-transfer-rib-coffers.glb",
+      "triangles": 2960,
+      "meshes": 4,
+      "sha256": "62ca851602126f561e6b004d9968458038d62cc50a83488eaa327f34e1564159"
+    },
+    {
+      "file": "16-opaque-housing-level-rectilinear-bay.glb",
+      "triangles": 2744,
+      "meshes": 3,
+      "sha256": "a6cef0efed0c68e141f04fc1944d3a8e851ad346e40dd22cfbf3d6f61a8d6e3b"
+    },
+    {
+      "file": "17-shallow-service-podium-closed-crossframe.glb",
+      "triangles": 3414,
+      "meshes": 4,
+      "sha256": "bc5f5cdb678e238510e074862702756c4a382c2d6849dd349ca200ba1e4ccb10"
+    },
+    {
+      "file": "18-six-bay-slender-column-pier.glb",
+      "triangles": 1224,
+      "meshes": 3,
+      "sha256": "540182eaadc7441ce3de365a676d4b01ceb1f664c42f57c0fc1ebca84c355706"
+    },
+    {
+      "file": "19-large-rectangular-tower-core-chamfered-web.glb",
+      "triangles": 3332,
+      "meshes": 3,
+      "sha256": "86267a79980991358e9381079f176c32e4f50d40a25fb3614f487d9ea5591584"
+    }
+  ],
+  "validGLBs": 19
+}

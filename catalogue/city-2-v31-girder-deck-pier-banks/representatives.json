@@ -1,0 +1,151 @@
+[
+  {
+    "id": "01-long-girder-raked-shear-web",
+    "file": "01-long-girder-raked-shear-web.glb",
+    "description": "Existing wide opaque girder with closed zig-zag recessed shear web bays and full upper/lower flanges",
+    "group": "306",
+    "piece": "2958",
+    "sourceOwners": [
+      "2958"
+    ],
+    "sha256": "36149738e7c6de3e38c1c10d1f3c74302e270dd83203228b4f37f411e48ffdec",
+    "normalizedGeometrySHA256": "1929a26ba62fb25754408849915b9f7e8e1e5e71d6245409da2666bfd794ff75",
+    "candidateTriangles": 812,
+    "half": [
+      12.3705,
+      2.5,
+      4.0
+    ],
+    "shellBands": 7
+  },
+  {
+    "id": "02-tile-roof-hat-cornice",
+    "file": "02-tile-roof-hat-cornice.glb",
+    "description": "Existing long-depth tiled platform, broad folded inset soffit edge and wide upper hat cornice",
+    "group": "895",
+    "piece": "6161",
+    "sourceOwners": [
+      "6161",
+      "6232",
+      "6303"
+    ],
+    "sha256": "cc167c68a5d566b0e6616d04a184003b933a3ebd1df7d530ecf4f742ca90922c",
+    "normalizedGeometrySHA256": "f6ca2e1a13d6ea9468143ca726f41004c23db6e28c662eb35ca2fd211571c39e",
+    "candidateTriangles": 672,
+    "half": [
+      3.764,
+      0.4,
+      7.45
+    ],
+    "shellBands": 7
+  },
+  {
+    "id": "03-short-deck-bolster-shelf",
+    "file": "03-short-deck-bolster-shelf.glb",
+    "description": "Existing shorter tiled/concrete deck lips with continuous three-stage folded bolster fascia",
+    "group": "5061+895",
+    "piece": "51101",
+    "sourceOwners": [
+      "51101",
+      "51102",
+      "50567",
+      "51058",
+      "50576",
+      "50596",
+      "51063",
+      "6219",
+      "6148",
+      "6133"
+    ],
+    "sha256": "5d6e1dbbd64abcf7bbca016a6bfd5d6fe209d12a015cfc38abbe7c5993d0fe69",
+    "normalizedGeometrySHA256": "49735c7b6c3998d0a399eb78c426438f4f54cd730031813bb55f01aa06d620c8",
+    "candidateTriangles": 336,
+    "half": [
+      3.666,
+      0.25,
+      2.5
+    ],
+    "shellBands": 7
+  },
+  {
+    "id": "04-tall-pier-banded-rustication",
+    "file": "04-tall-pier-banded-rustication.glb",
+    "description": "Tall concrete structural piers articulated with broad stacked jack ribs and central inset face",
+    "group": "5061",
+    "piece": "51052",
+    "sourceOwners": [
+      "51052",
+      "50550",
+      "50549",
+      "50556",
+      "50557",
+      "51051",
+      "50548",
+      "50563",
+      "50564",
+      "50562",
+      "50555",
+      "51050",
+      "51036",
+      "51037",
+      "51038",
+      "51045"
+    ],
+    "sha256": "3e1866b69c02fdf0165af133bd57ab0dcf93ab053bb4de0df90558da7055d257",
+    "normalizedGeometrySHA256": "920e52de82eef6991e0c2641c0333797947082acd63fa28dc17c57a44a598d0f",
+    "candidateTriangles": 624,
+    "half": [
+      0.5,
+      9.6715,
+      2.48
+    ],
+    "shellBands": 13
+  },
+  {
+    "id": "05-slim-pier-necked-collar",
+    "file": "05-slim-pier-necked-collar.glb",
+    "description": "Distinct slim concrete pier with long tapered central fields, double upper/lower collar and slit-like relief",
+    "group": "5061",
+    "piece": "50773",
+    "sourceOwners": [
+      "50773",
+      "50772",
+      "50779",
+      "50771",
+      "50781",
+      "50780",
+      "50782",
+      "50790"
+    ],
+    "sha256": "40667ee843cd05ee8b8246af7cf0becb9efbb8901221cb49d01e7bc7c5441ca5",
+    "normalizedGeometrySHA256": "b1766ce6ecb98981c8994323c155879ebeb8746f35f467f3ec03d1d9b933bec6",
+    "candidateTriangles": 640,
+    "half": [
+      0.5,
+      8.5,
+      2.005
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "06-ground-return-haunched-plinth",
+    "file": "06-ground-return-haunched-plinth.glb",
+    "description": "Existing larger solid concrete base and return blocks, angular buttressed shoulder tier and closed base cap",
+    "group": "5061",
+    "piece": "50544",
+    "sourceOwners": [
+      "50544",
+      "50558",
+      "50551"
+    ],
+    "sha256": "e0cb5d28bab0e5ccb659430b8b24c6b638f496c128256ee70a20eeae5ed3b0a2",
+    "normalizedGeometrySHA256": "024d7ea81c08e0a7ec3e0ba7e69ef9889cef70a3feb1a267520134ebb748d258",
+    "candidateTriangles": 480,
+    "half": [
+      1.55,
+      1.65,
+      5.55
+    ],
+    "shellBands": 6
+  }
+]

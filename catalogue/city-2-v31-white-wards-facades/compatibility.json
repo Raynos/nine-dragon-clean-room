@@ -1,0 +1,183 @@
+{
+  "pin": "049726043ac62e634b1e81867733ae8253763554",
+  "checkedMain": "04354e3fa60338ec7eea738f8dc48cedbb977d62",
+  "localDataMargin": {
+    "absX": 60,
+    "yMin": 255,
+    "yMax": 395,
+    "absZplus140": 60
+  },
+  "treeChecks": [
+    {
+      "path": "src/districts/white-wards/tower.ts",
+      "pinTree": "100644 blob 7f944d9f25c76b20082b5f18bab6f551344bc607\tsrc/districts/white-wards/tower.ts",
+      "mainTree": "100644 blob 7f944d9f25c76b20082b5f18bab6f551344bc607\tsrc/districts/white-wards/tower.ts",
+      "same": true
+    },
+    {
+      "path": "src/districts/white-wards/tower.json",
+      "pinTree": "100644 blob 7a334eaf52ce3a2a1035ccfbcadd444c37f2e402\tsrc/districts/white-wards/tower.json",
+      "mainTree": "100644 blob 7a334eaf52ce3a2a1035ccfbcadd444c37f2e402\tsrc/districts/white-wards/tower.json",
+      "same": true
+    },
+    {
+      "path": "src/districts/white-wards/where.ts",
+      "pinTree": "100644 blob ec4d7408ddeeacb6dd55145961a4ef9c092a1665\tsrc/districts/white-wards/where.ts",
+      "mainTree": "100644 blob ec4d7408ddeeacb6dd55145961a4ef9c092a1665\tsrc/districts/white-wards/where.ts",
+      "same": true
+    },
+    {
+      "path": "src/districts/white-wards/paint.ts",
+      "pinTree": "100644 blob b439929dbddfef1ddcd3f00936ef1442c3d99339\tsrc/districts/white-wards/paint.ts",
+      "mainTree": "100644 blob b439929dbddfef1ddcd3f00936ef1442c3d99339\tsrc/districts/white-wards/paint.ts",
+      "same": true
+    },
+    {
+      "path": "src/districts/white-wards/card.ts",
+      "pinTree": "100644 blob 5f2ea7afe49e337830f91840e697c9544d4fd09b\tsrc/districts/white-wards/card.ts",
+      "mainTree": "100644 blob 5f2ea7afe49e337830f91840e697c9544d4fd09b\tsrc/districts/white-wards/card.ts",
+      "same": true
+    },
+    {
+      "path": "src/districts/ring-below/card.ts",
+      "pinTree": "100644 blob a9f920607fe24289f5ac1752b35e8ed730a956ea\tsrc/districts/ring-below/card.ts",
+      "mainTree": "100644 blob a9f920607fe24289f5ac1752b35e8ed730a956ea\tsrc/districts/ring-below/card.ts",
+      "same": true
+    },
+    {
+      "path": "src/look/parts/shape.ts",
+      "pinTree": "100644 blob 96cfbbf999ea0d0b88b26bca938be96cbab08241\tsrc/look/parts/shape.ts",
+      "mainTree": "100644 blob 96cfbbf999ea0d0b88b26bca938be96cbab08241\tsrc/look/parts/shape.ts",
+      "same": true
+    },
+    {
+      "path": "src/page/cells.ts",
+      "pinTree": "100644 blob 4ecfe6d804b3c3c944c2d81d7e3314e538f367f8\tsrc/page/cells.ts",
+      "mainTree": "100644 blob 4ecfe6d804b3c3c944c2d81d7e3314e538f367f8\tsrc/page/cells.ts",
+      "same": true
+    },
+    {
+      "path": "src/page/city-pack.ts",
+      "pinTree": "100644 blob 50f87bfa2d7b6b35204357bfbfb828248009ff4a\tsrc/page/city-pack.ts",
+      "mainTree": "100644 blob 50f87bfa2d7b6b35204357bfbfb828248009ff4a\tsrc/page/city-pack.ts",
+      "same": true
+    },
+    {
+      "path": "src/page/city-file.ts",
+      "pinTree": "100644 blob 5af9bfb01664a67c8d5653f9c1aad79d632672cf\tsrc/page/city-file.ts",
+      "mainTree": "100644 blob 5af9bfb01664a67c8d5653f9c1aad79d632672cf\tsrc/page/city-file.ts",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/undress.ts",
+      "pinTree": "100644 blob 7880093cc0b8ccf6ca7a0852bb796c51c647f296\tsrc/zone/city/undress.ts",
+      "mainTree": "100644 blob 7880093cc0b8ccf6ca7a0852bb796c51c647f296\tsrc/zone/city/undress.ts",
+      "same": true
+    },
+    {
+      "path": "src/far/far.ts",
+      "pinTree": "100644 blob f8fcd59dcdc1c8f1c0542219e6cf599fec82bef7\tsrc/far/far.ts",
+      "mainTree": "100644 blob f8fcd59dcdc1c8f1c0542219e6cf599fec82bef7\tsrc/far/far.ts",
+      "same": true
+    },
+    {
+      "path": "pages/city/look.ts",
+      "pinTree": "100644 blob 9ba00692bdd78336f35e1d2603798000d5c97523\tpages/city/look.ts",
+      "mainTree": "100644 blob 9ba00692bdd78336f35e1d2603798000d5c97523\tpages/city/look.ts",
+      "same": true
+    },
+    {
+      "path": "pages/city/facade.ts",
+      "pinTree": "100644 blob 0f1a604345de028eefb595a295d1a0eb7c42bcf6\tpages/city/facade.ts",
+      "mainTree": "100644 blob 0f1a604345de028eefb595a295d1a0eb7c42bcf6\tpages/city/facade.ts",
+      "same": true
+    },
+    {
+      "path": "pages/city/places.json",
+      "pinTree": "100644 blob b01aa17eae73fa8112b6d2a32ada1086dbe17ebe\tpages/city/places.json",
+      "mainTree": "100644 blob b01aa17eae73fa8112b6d2a32ada1086dbe17ebe\tpages/city/places.json",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/land/878defec.land",
+      "pinTree": "100644 blob d20e5b81a7fe15724e58e249cc5ae9dfadb7cdf0\tsrc/zone/city/land/878defec.land",
+      "mainTree": "100644 blob d20e5b81a7fe15724e58e249cc5ae9dfadb7cdf0\tsrc/zone/city/land/878defec.land",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/land/878defec.raised.json",
+      "pinTree": "100644 blob 1bbc5ac05fa18375469c7f829421b3e56bcc161e\tsrc/zone/city/land/878defec.raised.json",
+      "mainTree": "100644 blob 1bbc5ac05fa18375469c7f829421b3e56bcc161e\tsrc/zone/city/land/878defec.raised.json",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/covers/878defec.json",
+      "pinTree": "100644 blob 0033961ba8b2964184937f3414e966ec5cca1053\tsrc/zone/city/covers/878defec.json",
+      "mainTree": "100644 blob 0033961ba8b2964184937f3414e966ec5cca1053\tsrc/zone/city/covers/878defec.json",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/bodies/878defec/city.json",
+      "pinTree": "100644 blob c57dcc9306f75e9a1d4ced485fa796d6a9e010a5\tsrc/zone/city/bodies/878defec/city.json",
+      "mainTree": "100644 blob c57dcc9306f75e9a1d4ced485fa796d6a9e010a5\tsrc/zone/city/bodies/878defec/city.json",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/cut.ts",
+      "pinTree": "100644 blob ab51e912e1337449e38ab0290f79c5802b483fb8\tsrc/zone/city/cut.ts",
+      "mainTree": "100644 blob ab51e912e1337449e38ab0290f79c5802b483fb8\tsrc/zone/city/cut.ts",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/cuts.ts",
+      "pinTree": "100644 blob 8b7c5768634812fa552d8612d2dfe14866afbfe9\tsrc/zone/city/cuts.ts",
+      "mainTree": "100644 blob 8b7c5768634812fa552d8612d2dfe14866afbfe9\tsrc/zone/city/cuts.ts",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/roofs.ts",
+      "pinTree": "100644 blob cbbf8791c27a1558daba42b204521a03bae09e4a\tsrc/zone/city/roofs.ts",
+      "mainTree": "100644 blob 0a659cc46645459386fffd3ea40e09a41dd7efa1\tsrc/zone/city/roofs.ts",
+      "same": false
+    },
+    {
+      "path": "src/zone/city/stream.ts",
+      "pinTree": "100644 blob 193b3f65cb367828a9394f5135f592bdd3ad9889\tsrc/zone/city/stream.ts",
+      "mainTree": "100644 blob 233f55bf30e2293c3eeae32a7a7e181a9893bf46\tsrc/zone/city/stream.ts",
+      "same": false
+    },
+    {
+      "path": "src/zone/city/cuts/878defec.json",
+      "pinTree": "100644 blob 8491f58152e4103f1b6b967eafdf281e6fec4916\tsrc/zone/city/cuts/878defec.json",
+      "mainTree": "100644 blob 953aff2e5f49911502e6531cf8982d096f8c654a\tsrc/zone/city/cuts/878defec.json",
+      "same": false
+    },
+    {
+      "path": "src/zone/city/roofs/878defec.json",
+      "pinTree": "100644 blob e6c4cf4f0b94c48c5b13e549cf68bf568e7a9b88\tsrc/zone/city/roofs/878defec.json",
+      "mainTree": "100644 blob d454d18964a485f42951b1a635cad6bcd0667d18\tsrc/zone/city/roofs/878defec.json",
+      "same": false
+    }
+  ],
+  "dataChanges": [
+    {
+      "file": "src/zone/city/cuts/878defec.json",
+      "original": 53,
+      "current": 289,
+      "added": 236,
+      "removed": 0,
+      "nearbyAdded": [],
+      "nearbyRemoved": []
+    },
+    {
+      "file": "src/zone/city/roofs/878defec.json",
+      "original": 4334,
+      "current": 4283,
+      "added": 0,
+      "removed": 51,
+      "nearbyAdded": [],
+      "nearbyRemoved": []
+    }
+  ],
+  "note": "No changed cut/roof centers within the expanded White Wards context. Two code paths changed: roofs.ts added lower Well wash exclusion outside this region; stream.ts changes promotion from cut to full cover, not the far.make filter. Source pin remains the isolated extraction; actual current live masks/painters, runtime GPU and art integration not certified."
+}

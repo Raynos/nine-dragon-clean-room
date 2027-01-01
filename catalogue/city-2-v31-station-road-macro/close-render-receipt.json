@@ -1,0 +1,25 @@
+{
+  "scope": "offline Cycles native local source boxes + exact candidate Shape mesh, nominal CPU aperture proxy only; fixed identical eye/light/exposure each arm and re-aimed zoom inspection lens; no terrain, game renderer, actual live masks or gameplay",
+  "cameras": [
+    {
+      "eye": [
+        181.3378709417951,
+        252.509484998911,
+        27.214683350466416
+      ],
+      "label": "Station Road native eye",
+      "source": "zone/station-road exact source eye, re-aimed detail crop",
+      "piece": "22427",
+      "center": [
+        230.3,
+        270.55,
+        152.505
+      ],
+      "rangeToCenter": 135.72182473558635,
+      "renderLensMM": 77.13247680664062,
+      "localContextRows": 612,
+      "sourceNominalProxyApertures": 216,
+      "candidatePlacements": 272
+    }
+  ]
+}

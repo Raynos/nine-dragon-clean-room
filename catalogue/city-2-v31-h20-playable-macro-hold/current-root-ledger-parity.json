@@ -1,0 +1,38 @@
+{
+  "pin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "scope": "Independent current root native ledger exact whole owner/source native hash/OBB/paint rejoin. Source physical scope and ranked projected observations separated; no rendered macro pixel or new GLB claim.",
+  "currentLedgerSHA256": "b7864eda53848f80add4ac6e23045d2707e2aa26a3cca36641ed6464a7e71368",
+  "lens": [
+    {
+      "lens": "golden-square-from-above",
+      "owners": 111,
+      "sourceM2": 38251.913498,
+      "stockFarContextCells": 54,
+      "stockFarContextTriangles": 285458,
+      "targetTriangles": 59106,
+      "sourceRankedWallSamples": 130021
+    },
+    {
+      "lens": "zone-golden-carp",
+      "owners": 163,
+      "sourceM2": 40926.572392,
+      "stockFarContextCells": 39,
+      "stockFarContextTriangles": 143176,
+      "targetTriangles": 43734,
+      "sourceRankedWallSamples": 75738
+    },
+    {
+      "lens": "golden-whole-city",
+      "owners": 742,
+      "sourceM2": 293169.87161600054,
+      "stockFarContextCells": 302,
+      "stockFarContextTriangles": 1277112,
+      "targetTriangles": 147283,
+      "sourceRankedWallSamples": 60921
+    }
+  ],
+  "uniqueOwnersIncludingCPUQueue": 1016,
+  "uniqueUprightAreaM2": 372348.357506,
+  "housingOwners": 778,
+  "renderReadyFullContextUniqueOwners": 274
+}

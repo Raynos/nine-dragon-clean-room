@@ -1,0 +1,70 @@
+{
+  "sourcePin": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+  "release": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "housingRows": 576,
+  "allGroupWorkerFaces": 1106,
+  "allGroupClosedViews": 11629,
+  "directlyMatchedHousingWorkers": 1070,
+  "directlyMatchedHousingClosedViews": 11405,
+  "directlyMatchedHousingOwners": 540,
+  "nonHousingSiblingWorkerFaces": 36,
+  "nonHousingSiblingClosedViews": 224,
+  "housingOwnersWithoutDirectWorkerFace": 36,
+  "viewKinds": {
+    "window.wide": 8452,
+    "balcony.wall": 377,
+    "window.shutters": 897,
+    "window.barred": 1508,
+    "balcony.bars": 395
+  },
+  "observedLenses": [
+    "golden/mills",
+    "golden/train-bridge",
+    "zone/hanging-village",
+    "zone/mill-roofs",
+    "zone/west-market"
+  ],
+  "sectorTotals": {
+    "lower": {
+      "owners": 210,
+      "workerFaces": 390,
+      "closedViews": 4053,
+      "sourceFacadeAreaM2": 39547.84864799995,
+      "positiveAuthoredLensOwners": 3,
+      "authoredFirstHitPixels": 75,
+      "farNoCoverPixels": 75,
+      "coverageByLens": {
+        "zone/hanging-village": 75
+      }
+    },
+    "middle": {
+      "owners": 210,
+      "workerFaces": 390,
+      "closedViews": 4169,
+      "sourceFacadeAreaM2": 39547.84864799994,
+      "positiveAuthoredLensOwners": 110,
+      "authoredFirstHitPixels": 27407,
+      "farNoCoverPixels": 27407,
+      "coverageByLens": {
+        "golden/mills": 10497,
+        "zone/hanging-village": 16910
+      }
+    },
+    "upper": {
+      "owners": 156,
+      "workerFaces": 290,
+      "closedViews": 3183,
+      "sourceFacadeAreaM2": 30514.07889600004,
+      "positiveAuthoredLensOwners": 102,
+      "authoredFirstHitPixels": 52942,
+      "farNoCoverPixels": 52942,
+      "coverageByLens": {
+        "golden/mills": 18607,
+        "zone/hanging-village": 20908,
+        "zone/mill-roofs": 13427
+      }
+    }
+  },
+  "uniqueVisibleOwners": 215,
+  "scope": "Matched source worker address register and authored stock CPU visibility; coverage counts are sample sums across cameras, not unique windows, installed remasters or gameplay."
+}

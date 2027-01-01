@@ -1,0 +1,438 @@
+{
+  "independentPocketRectangleChecks": 15497,
+  "inwardTriangles": 27942,
+  "exactProtectedTexels": 1441904,
+  "sourceFaces": 1004,
+  "sourceCornerByteComparisons": 8032,
+  "verifiedCandidateTriangles": 35920,
+  "candidateRecessPockets": 995,
+  "nativeFractionalCoordCount": 16932,
+  "retainedGeometryFaces": 509,
+  "retainedGeometryPockets": 995,
+  "retainedGeometryAddedTriangles": 33912,
+  "screenHeldFaces": 3,
+  "models": {
+    "01-1427-compact-stacked-court-paired-pier-cassettes": {
+      "hash": "83be22738a486394204f2598721e70108fb02ceac16554fbecf56ff1507d7718",
+      "triangles": 130,
+      "vertices": 390,
+      "texture": [
+        27,
+        70
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 942,
+      "screenHeld": false
+    },
+    "04-1427-mid-height-narrow-entry-rebate-panels": {
+      "hash": "aa0348a363a6b935095c330827800eaf45083d2bdf16d9f199920095508bde13",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        70,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 25,
+      "screenHeld": false
+    },
+    "11-1427-long-compact-return-recessed-window-belt": {
+      "hash": "37991383fd5cba29405e9e310affc2d3392bbe6ba48e6cf8a66fd5bde2da4cb4",
+      "triangles": 202,
+      "vertices": 606,
+      "texture": [
+        70,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 21,
+      "screenHeld": false
+    },
+    "07-1427-long-lower-west-courtyard-rain-spine-channels": {
+      "hash": "c0c14ad2c7da2b202ed3663887b9dd8c8daba72d30a778c65ecbbdd69443c07d",
+      "triangles": 82,
+      "vertices": 246,
+      "texture": [
+        76,
+        52
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 32,
+      "screenHeld": false
+    },
+    "02-1427-long-raised-gallery-load-bearing-side-courses": {
+      "hash": "d3fc7fd9335391a186dca0ab033a881305f33b1ccff306006a1d5412d00d5c02",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        79,
+        52
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 161,
+      "screenHeld": false
+    },
+    "05-1427-deep-upper-terrace-paired-horizontal-stringers": {
+      "hash": "a08e499a7fbc5da9a6f3e02b1ff23be5645a2de80d8a3bce8cbea72a75c3f3fb",
+      "triangles": 202,
+      "vertices": 606,
+      "texture": [
+        86,
+        52
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 180,
+      "screenHeld": false
+    },
+    "06-1443-short-upper-terrace-shoulder-casing": {
+      "hash": "8461bdeea6cad5608e81df567825df65b1a0a09c8ec0af1a492d4afb15b932b4",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        50,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 244,
+      "screenHeld": false
+    },
+    "15-1443-upper-compact-court-wall-rebates": {
+      "hash": "f573c7bf915db40e594e94222b0e675ac1ab12847b1534cd4a8ba442bf32ff6c",
+      "triangles": 130,
+      "vertices": 390,
+      "texture": [
+        50,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 232,
+      "screenHeld": false
+    },
+    "29-1668-north-narrow-mid-height-court-panel-recess": {
+      "hash": "9ddfb609238b1ba384cdbbf816c274742bb19aa6370d61331aa4deff8acf1cc3",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        25,
+        52
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 651,
+      "screenHeld": false
+    },
+    "18-1668-northern-long-gallery-horizontal-spandrel": {
+      "hash": "7679f240efc15a889e9d54febd7c998661e742738920209b3df7a89cbce06d82",
+      "triangles": 82,
+      "vertices": 246,
+      "texture": [
+        25,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 666,
+      "screenHeld": false
+    },
+    "13-1668-northern-broad-balcony-return-casing": {
+      "hash": "9a36ff92e36360e76a885202a6ef411049073eacd5e5dc609826ba96ecc2f093",
+      "triangles": 130,
+      "vertices": 390,
+      "texture": [
+        78,
+        48
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 672,
+      "screenHeld": false
+    },
+    "24-1668-north-broad-horizontal-bearing-strip": {
+      "hash": "31169b2f236f16eeeb3b4c87fb9bff9e69344d0f92e1bf71b8a3e7f2d257b8d4",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        78,
+        48
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 676,
+      "screenHeld": false
+    },
+    "14-1425-western-tall-deep-court-double-belt-reveal": {
+      "hash": "d1cbe9c2ed6e527f36cc5b5d47743a6863ce52ee975a03504dd622df7980e5cb",
+      "triangles": 42,
+      "vertices": 126,
+      "texture": [
+        87,
+        64
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 897,
+      "screenHeld": false
+    },
+    "12-1425-long-low-west-retaining-wall-ribs": {
+      "hash": "a7b340cbda89202777651c29df6706221439246423da85af7cacd95fef5f3ba4",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        95,
+        49
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 396,
+      "screenHeld": false
+    },
+    "20-1425-lower-compact-west-band-casing": {
+      "hash": "12d90cb94b9b8e7187f9fbf695611513d07b09fcae15d44672defef9cc24a454",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        53,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 376,
+      "screenHeld": false
+    },
+    "09-1425-long-lower-west-block-foundation-apron": {
+      "hash": "35b4dfe6d25363c06d432ffaf41727da47e3c8f44b178dde24626f50c3fa8c1e",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        72,
+        78
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 908,
+      "screenHeld": false
+    },
+    "21-1425-deep-low-west-gallery-longitudinal-rebated-panels": {
+      "hash": "329c6f1ca0b0fec2a047653244b9f9d14e7d4a0355f5db808096921de2fe770b",
+      "triangles": 242,
+      "vertices": 726,
+      "texture": [
+        102,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 440,
+      "screenHeld": false
+    },
+    "35-1425-western-lower-short-block-corner-plinth": {
+      "hash": "c6f2b1ef2a29bc3e7954620023d2b56a90ddea905da18f3d2c4e50508c443c3b",
+      "triangles": 34,
+      "vertices": 102,
+      "texture": [
+        27,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 894,
+      "screenHeld": false
+    },
+    "10-1427-short-narrow-gallery-lateral-drain-casing": {
+      "hash": "4c245ca0a88473d77adee324bbaf77129a06220bf89a0b2f925e263705e1adde",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        58,
+        48
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 924,
+      "screenHeld": false
+    },
+    "08-1059-compact-east-aperture-side-service-piers": {
+      "hash": "5239c853b48b0f3d349d55cf3a73df5e5167899ab5f74864100c4434543b2a3e",
+      "triangles": 34,
+      "vertices": 102,
+      "texture": [
+        35,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 817,
+      "screenHeld": false
+    },
+    "16-1059-east-long-return-masonry-weather-course": {
+      "hash": "42e6bcc33b84f70538eed9929aa6a08afce290bc2c0f1a7022d7fc81d6058cbc",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        71,
+        52
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 508,
+      "screenHeld": false
+    },
+    "27-1059-east-compact-short-shaft-casing": {
+      "hash": "071be18bea08218a1242a18c706ebf1904c30a94d689612cf0a393ab626806ef",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        29,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 808,
+      "screenHeld": false
+    },
+    "03-1059-compact-east-dwelling-vertical-rainscreen-bays": {
+      "hash": "8879870e400d460b9d76b3f9ef260a3aa3014dac9d6519d28d9b4055b1f4dcaa",
+      "triangles": 202,
+      "vertices": 606,
+      "texture": [
+        52,
+        78
+      ],
+      "minimumNormalAlignment": 0.9999998211860657,
+      "faceId": 796,
+      "screenHeld": false
+    },
+    "23-1059-east-tall-deep-court-vertical-casing": {
+      "hash": "a089f7e7f810ab3e591929a3b0a6ad43626596bb65e7f20b235eeb330251f3aa",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        78,
+        61
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 761,
+      "screenHeld": false
+    },
+    "19-5053-short-stair-front-weather-pan-recess": {
+      "hash": "ef0cfd47616b561988877b7152cc005389149d3e20f3e552892e8429f5f7be28",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        38,
+        25
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 605,
+      "screenHeld": false
+    },
+    "22-5053-short-low-stair-return-base-fascia": {
+      "hash": "19d110caf35c6505dfc419067f074f97a48fe823b95ba7d9866083bb5dd0f63c",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        38,
+        25
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 560,
+      "screenHeld": false
+    },
+    "28-5053-short-broad-stair-floor-weather-lip": {
+      "hash": "f57fd2b3221a4d9fca35738aff979a0090b39fe0df780235b551a2bea4fa8d38",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        38,
+        26
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 987,
+      "screenHeld": false
+    },
+    "26-5053-short-uneven-stair-court-corner-dado": {
+      "hash": "0ed980f478b57c6cb8561d71164fa38166acc79309aacd176131a4f0ff5bf53d",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        34,
+        25
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 580,
+      "screenHeld": false
+    },
+    "17-5053-short-stepwell-compact-lateral-pier-frame": {
+      "hash": "172f4774be463d9c679608cf268d332b1e34be18dd483b1d20a616d3a907bd56",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        38,
+        52
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 599,
+      "screenHeld": false
+    },
+    "30-5053-stair-side-compact-shoulder-rain-rebate": {
+      "hash": "a95f6fb3d52264196363b3d667f1967f1bb2759901e83b65ae569fbcd17427c8",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        31,
+        52
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 621,
+      "screenHeld": false
+    },
+    "31-1668-north-narrow-short-gallery-jamb-casings": {
+      "hash": "484e488fda1f96f3aa22a48aef9cf5b8fa3635bbbe97d1b6cf4adf9214021af6",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        24,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 750,
+      "screenHeld": false
+    },
+    "25-1668-north-very-deep-long-wall-rain-channels": {
+      "hash": "17ac6a96aa24a3cc9bcefd5c9f0cbbc4e94ea832adf901184ed6bc0ce2553297",
+      "triangles": 82,
+      "vertices": 246,
+      "texture": [
+        101,
+        54
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 724,
+      "screenHeld": false
+    },
+    "34-1425-compact-western-upper-wall-weather-frame": {
+      "hash": "b82528ba99412ed72c7b3a8ea7f93ea4677cb92c9564c8ba8ce9ccff04612d30",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        66,
+        39
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 880,
+      "screenHeld": false
+    },
+    "32-5053-wide-thin-one-floor-stair-front-apron": {
+      "hash": "1560d8d5fcbfdedfc955baa088199ee4e33666ff825f7279a160eb6179b0e5f3",
+      "triangles": 82,
+      "vertices": 246,
+      "texture": [
+        49,
+        26
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 983,
+      "screenHeld": false
+    },
+    "33-5053-wide-thin-short-stair-floor-corner-reveal": {
+      "hash": "4553a4d133aa831f450e90668181077b958c7cb2eec909bb8a171b834383647a",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        48,
+        26
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 991,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 251,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

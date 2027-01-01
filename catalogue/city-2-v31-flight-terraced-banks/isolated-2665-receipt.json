@@ -1,0 +1,10 @@
+{
+  "source": "isolated/train-bridge-2665",
+  "sourceOwnerVisiblePixels": 233326,
+  "candidateOwnerVisiblePixels": 233324,
+  "protectedPixelCount": 124930,
+  "guardChanged": 0,
+  "changedPixels": 99468,
+  "geometryPixels": 51051,
+  "scope": "Only exact current source-group geometry, all original positions and owner coordinates, native Train Bridge eye re-aimed; no foreground occluders intentionally; isolated model QA, not full scene or gameplay."
+}

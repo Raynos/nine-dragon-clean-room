@@ -1,0 +1,101 @@
+--- a/pages/city/day.ts
++++ b/pages/city/day.ts
+@@ -7,7 +7,7 @@
+ import { common } from '../../src/look/common';
+ import * as THREE from 'three/webgpu';
+ import { bytesOf } from '../../src/core/base64';
+-import { If, normalWorld as faces } from 'three/tsl';
++import { If, attribute, emissive, floor, normalWorld as faces, normalWorldGeometry, select, step, varying } from 'three/tsl';
+ import { Fn, cameraPosition, dot, exp, float, length, max, min, mix, normalize, output, positionWorld, pow, smoothstep, sqrt, texture3D, vec3, vec4 } from '../../src/look/tsl';
+ import { dome } from './dome';
+ import { Clouds } from './clouds';
+@@ -87,12 +87,23 @@
+   /** TSL: 1 in the city, 0 from 8 m outside it on */
+   private within(p: N): N { const { low, n, cell } = this.file, half = n.map((v) => (v * cell) / 2), off: N = p.sub(vec3(...low).add(vec3(...half))).abs().sub(vec3(...half)); return smoothstep(0, 8, max(off.x, max(off.y, off.z))).oneMinus(); }
+   /** TSL: the haze before what stands there: thicker far down, dark where little sky gets in, the last sun in it, and the glow of the lamps that burn in it. Each row of houses farther back is lighter and cooler than the one before it, and what burns shines through */
+-  private veil(): N {
++  private veil(clarity?: N, audit = false): N {
+     // (nothing of it nearer than CLEAR: there no sum is made and no picture read)
+     const seen: N = (output as N).toVar(), to: N = positionWorld.sub(cameraPosition), long: N = length(to).toVar();
+-    If(long.greaterThan(CLEAR), () => { seen.assign(this.hazed(to, long)); }); return seen;
++    if (audit && clarity) {
++      const weight: N = this.farClarityWeight(long,this.within(positionWorld),clarity);
++      // Diagnostic scene-pass fixed high-HDR IDs (never a gameplay image). At MSAA4 an eligible
++      // source sample contributes red >=256 to the resolve; no protected far/near marker has red.
++      // Codes: eligible magenta, <=130m green, emissive blue, other protected cyan.
++      const glow: N = max(emissive.r,max(emissive.g,emissive.b));
++      const id: N = select(weight.greaterThan(0),vec3(1024,0,1024),
++        select(long.lessThanEqual(130),vec3(0,1024,0),
++        select(glow.greaterThan(0),vec3(0,0,1024),vec3(0,1024,1024))));
++      return vec4(id,output.a);
++    }
++    If(long.greaterThan(CLEAR), () => { seen.assign(this.hazed(to, long, clarity)); }); return seen;
+   }
+-  private hazed(to: N, long: N): N {
++  private hazed(to: N, long: N, clarity?: N): N {
+     const d: N = to.div(max(long, 1e-3)), height: N = positionWorld.y.add(cameraPosition.y).mul(0.5), thick: N = max(this.haze.x, this.haze.y.mul(exp(max(height.sub(120), 0).mul(-Math.LN2 / 130))));
+     // (it has the colour of the streets nearest to what one sees: warm over shops, green by their signs. Asked some metres before the wall, on the eye's side, in blocks of 16 m)
+     const round: N = (texture3D(this.streets, this.where(positionWorld.sub(d.mul(min(long.mul(0.3), 12))))) as N).level(0).toVar(), lamps: N = round.rgb.mul(round.rgb).mul(SUNS.most), open: N = round.a, sunward: N = max(dot(d, this.horizon.way), 0), own: N = this.within(positionWorld).toVar(), sun: N = this.glow.mul(pow(sunward, 5)).mul(mix(0.45, this.walls.x, own));
+@@ -104,7 +115,18 @@
+     const from: N = this.horizon.lightning.city;
+     const scatter = from.w.mul(open).mul(max(0, dot(d, from.xyz)).mul(.62).add(.16));
+     const air: N = mix(near, far, open).mul(cool).add(lamps.mul(this.rows.y).mul(this.thrown)).add(vec3(.39, .58, .98).mul(scatter));
+-    return vec4(mix(air, output.rgb, mix(pass, sqrt(pass), burns)), output.a);
++    // The unmodified source branch is still used by every material except the explicit optional far city variant.
++    if (!clarity) return vec4(mix(air, output.rgb, mix(pass, sqrt(pass), burns)), output.a);
++    const transmission: N = mix(pass, sqrt(pass), burns);
++    const seen: N = vec4(mix(air, output.rgb, transmission), output.a).toVar();
++    const strength: N = this.farClarityWeight(long, own, clarity);
++    // The original source air/scatter/cool/height, lighting, film and stock burns term stay unchanged.
++    // Retain a bounded fraction of original source wall signal, never more than 48% of the remaining veil.
++    // Explicit branch avoids arithmetic changes for weight zero and all protected source fragments.
++    If(strength.greaterThan(0), () => {
++      seen.assign(vec4(mix(air,output.rgb,mix(transmission,1,strength)),output.a));
++    });
++    return seen;
+   }
+ 
+   /** TSL: what falls on a face that looks along `n`, but for the sun, in this `air`. The walls ask it at every dot, and everybody who stands before them with the air at their corners (src/look/light/light.ts, `plain`) */
+@@ -145,6 +167,42 @@
+     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => { const e = camera.matrixWorld.elements; this.outside.value = outsideOf([e[12]!, e[13]!, e[14]!], this.file); this.dark!.render(); } };
+   };
+ 
++  /** Shared exact shader weight for the candidate and independent raw scene-pass audit marker. */
++  private farClarityWeight(long: N, own: N, clarity: N): N {
++    // +128 denotes upper corner, varying mixes the already decoded kind, exactly as native cityWalls.
++    const byte: N = floor(attribute('tone', 'vec4').x.mul(255).add(.5)), hi: N = step(127.5, byte);
++    const kind: N = floor(varying(byte.sub(hi.mul(128))).add(.5));
++    const upright: N = smoothstep(.66,.48,normalWorldGeometry.y.abs());
++    const housing: N = kind.greaterThanEqual(64).and(kind.lessThanEqual(80));
++    const masonry: N = kind.equal(1).or(kind.equal(16)).or(kind.equal(17)).or(kind.equal(21));
++    const material: N = kind.equal(19).or(kind.equal(25)).or(kind.equal(27));
++    const family: N = select(housing, float(1), select(masonry, float(.88), select(kind.equal(4), float(.82), select(material, float(.65), float(0)))));
++    const glow: N = max(emissive.r,max(emissive.g,emissive.b));
++    const distance: N = smoothstep(130,280,long).mul(smoothstep(590,820,long).oneMinus());
++    // Exact stock for any source emissive signal, including lit procedural windows.
++    const strength: N = min(max(clarity,0),.48).mul(distance).mul(own).mul(upright).mul(family);
++    return select(glow.lessThanEqual(0),strength,float(0));
++  }
++
++  /**
++   * Diagnostic opt-in material only for existing far city Cells/Whole retained source geometry.
++   * Near, horizon, sky, water, actors, district dressing and stock material keep original fogNode.
++   * The clone uses the same original cityWalls material nodes, no extra vertex data or lighting.
++   * Called after Day.look mounts original source fog. Explicit cache salt prevents reuse of stock pipeline.
++   */
++  farClarity(material: THREE.MeshStandardNodeMaterial, amount: N, audit = false): THREE.MeshStandardNodeMaterial {
++    const far = material.clone(), cache = far.customProgramCacheKey.bind(far), stockFog = far.setupFog.bind(far);
++    const veil: N = Fn(() => this.veil(amount,audit))();
++    far.customProgramCacheKey = () => cache() + ':city-far-clarity-v2:' + Number(audit);
++    far.setupFog = (builder: N, node: N): N => {
++      if (!builder.fogNode) return stockFog(builder,node);
++      output.assign(node);
++      return vec4(veil.toVar());
++    };
++    far.name = 'Existing city FAR source veil retention (opt-in)';
++    return far;
++  }
++
+   /** the city is left: its pictures and passes go */
+   dispose(): void {
+     this.clouds?.dispose(); this.clouds = undefined;

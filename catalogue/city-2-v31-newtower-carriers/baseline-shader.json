@@ -1,0 +1,31 @@
+{
+  "pin": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+  "sourceHashes": {
+    "pages/city/facade.ts": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+    "pages/city/fronts.ts": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+    "pages/city/letters.ts": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+    "pages/city/look.ts": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+    "pages/city/tenement.ts": "dcb90911edbf422e97573268b0981baff6698209",
+    "src/look/common.ts": "79229b967aa38b69b78de6c27369239f6a0310c9",
+    "src/look/light/reflections.ts": "34750435267f5bcd2378e2a9d3fbd99d92fb9557",
+    "src/look/noise.ts": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+    "src/look/signs.ts": "396463765864ad13ac0b7e8bb6740210d56ce2da",
+    "src/look/tsl.ts": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+    "src/metrics.ts": "7ee6f74d4392fa45b000729e5bca4a634e1bd8d6",
+    "src/page/pieces.ts": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+    "src/page/rock.ts": "6ba5d18aa33769c8477d86c7e7144c0a84d93313"
+  },
+  "engine": "Three 187",
+  "scope": "offline WGSL codegen, no GPU shader compilation or validation",
+  "results": [
+    {
+      "search": "",
+      "vertexHash": "2c5ce2b7457418331649aefbd4491c8b59fa9dca110d61e744aab7131c680366",
+      "fragmentHash": "09641bb0ef58ec54e6ddedeab8af02119f6e7361477239ab8c1c2544247e698a",
+      "fragmentBytes": 280594,
+      "vertexBytes": 2491,
+      "textureSamples": 79,
+      "derivativeCalls": 74
+    }
+  ]
+}

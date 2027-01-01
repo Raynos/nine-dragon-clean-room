@@ -1,0 +1,115 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 896,
+  "sourceFaces": 224,
+  "oldFullStripCandidateTriangles": 26362,
+  "newConstrainedCandidateTriangles": 9870,
+  "actualNonPlanarGuardRectangleChecks": 1280914,
+  "designs": {
+    "10-harbour-support-edge": {
+      "sourceFaces": 52,
+      "geometryCandidates": 18,
+      "pockets": 62,
+      "candidateTriangles": 1572,
+      "candidateVertices": 952,
+      "pocketM2": 228.84992907697026
+    },
+    "04-long-partywall-three-ledge": {
+      "sourceFaces": 32,
+      "geometryCandidates": 9,
+      "pockets": 13,
+      "candidateTriangles": 476,
+      "candidateVertices": 336,
+      "pocketM2": 30.301875175050952
+    },
+    "11-harbour-upper-home-course": {
+      "sourceFaces": 12,
+      "geometryCandidates": 4,
+      "pockets": 10,
+      "candidateTriangles": 184,
+      "candidateVertices": 128,
+      "pocketM2": 15.227574704554526
+    },
+    "01-tall-partywall-recess-bay": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 36,
+      "candidateTriangles": 868,
+      "candidateVertices": 448,
+      "pocketM2": 208.52607551758405
+    },
+    "05-harbour-backwall-flutes": {
+      "sourceFaces": 52,
+      "geometryCandidates": 26,
+      "pockets": 55,
+      "candidateTriangles": 976,
+      "candidateVertices": 648,
+      "pocketM2": 264.98378521594464
+    },
+    "06-harbour-housing-sill": {
+      "sourceFaces": 16,
+      "geometryCandidates": 8,
+      "pockets": 14,
+      "candidateTriangles": 368,
+      "candidateVertices": 232,
+      "pocketM2": 31.076805028421354
+    },
+    "08-medium-home-spine": {
+      "sourceFaces": 12,
+      "geometryCandidates": 1,
+      "pockets": 1,
+      "candidateTriangles": 48,
+      "candidateVertices": 60,
+      "pocketM2": 1.7375804347376664
+    },
+    "07-small-home-jamb-pocket": {
+      "sourceFaces": 8,
+      "geometryCandidates": 4,
+      "pockets": 20,
+      "candidateTriangles": 334,
+      "candidateVertices": 192,
+      "pocketM2": 53.90165061485477
+    },
+    "13-paired-low-housing-well": {
+      "sourceFaces": 8,
+      "geometryCandidates": 7,
+      "pockets": 18,
+      "candidateTriangles": 442,
+      "candidateVertices": 248,
+      "pocketM2": 48.121686880929126
+    },
+    "03-mid-house-straight-apron": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 20,
+      "candidateTriangles": 320,
+      "candidateVertices": 176,
+      "pocketM2": 83.5961096124174
+    },
+    "02-tall-home-floor-collar": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 36,
+      "candidateTriangles": 872,
+      "candidateVertices": 448,
+      "pocketM2": 147.93800521353873
+    },
+    "12-wide-terrace-transfer-band": {
+      "sourceFaces": 16,
+      "geometryCandidates": 16,
+      "pockets": 82,
+      "candidateTriangles": 2642,
+      "candidateVertices": 1376,
+      "pocketM2": 312.4917530979051
+    },
+    "09-tall-home-step-cladding": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 24,
+      "candidateTriangles": 768,
+      "candidateVertices": 400,
+      "pocketM2": 110.78125024263511
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Uniform depth rectilinear profiles share pocket edges; no gameplay integration."
+}

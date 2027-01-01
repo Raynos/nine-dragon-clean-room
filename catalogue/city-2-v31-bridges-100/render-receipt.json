@@ -1,0 +1,31 @@
+{
+  "currentPin": "c7cd286cee4e531283634407392ca300b0b25588",
+  "images": [
+    {
+      "photo": "01-bridges100-authored-wide.jpg",
+      "sha256": "0c0fbf38ac4274a5ff36875ec88c956bd2ea1d8e76b556ad58fe0bb414e46228",
+      "dimensions": [
+        1860,
+        1085
+      ],
+      "sourceArms": [
+        "bdf088f311d67837a18ddbdb94125ab76d28bb6f99d07ead9cd464f79f0213ce",
+        "a38080da44929c0cdbc9f021e609f09722513c5b263b1d96eefe9423e375e84f"
+      ],
+      "scope": "Same fixed actual 54\u00b0 source lens, enlarged crop marked, native stock triangles/nominal material proxy; not gameplay"
+    },
+    {
+      "photo": "02-bridges100-inspection-raster.jpg",
+      "sha256": "dd996a8a70bf72f33c859c4654771652ddc8ff742ec6779a9139a26c86c2a8b5",
+      "dimensions": [
+        1430,
+        1265
+      ],
+      "sourceArms": [
+        "6d0a28d69d5865a5cb91da136f7a320205af845b8ff66c61764cbd56a1fb541f",
+        "8de40e5c910106e451da15ee32bb85a6e34501f431295df5b603e9795d64fe56"
+      ],
+      "scope": "Same actual camera eye, re-aim 18 degree crop for architecture comparison, raster offline reconstruction; not gameplay"
+    }
+  ]
+}

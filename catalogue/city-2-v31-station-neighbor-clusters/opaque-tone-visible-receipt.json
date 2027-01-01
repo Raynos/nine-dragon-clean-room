@@ -1,0 +1,56 @@
+{
+  "wide": {
+    "frameResolution": [
+      1280,
+      800
+    ],
+    "supersampledToneNearestDepthSamples": 7558,
+    "geometryNearestDepthSamples": 7258,
+    "toneEquivalentPixels": 1889.5,
+    "allEquivalentPixels": 3704.0,
+    "changedEquivalentPixelsDelta12": 3362.5,
+    "changedFullFrameFractionDelta12": 0.00328369140625,
+    "maxDelta": 122,
+    "boundsSupersampled": [
+      2137,
+      0,
+      2334,
+      592
+    ],
+    "scope": "Source-stock depth raster, not live. Palette-plane proxy and geometric relief are separate. Geometry/texture mask identity still needs current runtime validation.",
+    "photoSha256": "a5ead124c820db38481f521e01c268b0e7468b3bdef816019fe4c25a0d8868ca",
+    "matchedCropSupersampled": [
+      2062,
+      0,
+      2409,
+      900
+    ]
+  },
+  "inspection": {
+    "frameResolution": [
+      1280,
+      800
+    ],
+    "supersampledToneNearestDepthSamples": 23486,
+    "geometryNearestDepthSamples": 26584,
+    "toneEquivalentPixels": 5871.5,
+    "allEquivalentPixels": 12517.5,
+    "changedEquivalentPixelsDelta12": 11243.75,
+    "changedFullFrameFractionDelta12": 0.010980224609375,
+    "maxDelta": 119,
+    "boundsSupersampled": [
+      1163,
+      0,
+      1430,
+      1363
+    ],
+    "scope": "Source-stock depth raster, not live. Palette-plane proxy and geometric relief are separate. Geometry/texture mask identity still needs current runtime validation.",
+    "photoSha256": "dce78107dd1efa21c7edac6356151b32e3ad2c1a32ad0fa16b1243fb3848cb9c",
+    "matchedCropSupersampled": [
+      1037,
+      0,
+      1557,
+      1463
+    ]
+  }
+}

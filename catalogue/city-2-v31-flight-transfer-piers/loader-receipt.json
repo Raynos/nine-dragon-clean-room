@@ -1,0 +1,12 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-collared-octagonal-transfer-pier.glb",
+      "triangles": 188,
+      "meshes": 5,
+      "sha256": "ad60fc1cbaf11c8a7aa70ea23db61d016e64bda371cc2fc234988715ec748796"
+    }
+  ],
+  "validGLBs": 1
+}

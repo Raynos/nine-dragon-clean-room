@@ -1,0 +1,91 @@
+{
+  "sourcePin": "a18eb080dd12e9f20c35d474931601001882d350",
+  "scope": "CPU only draft; independent reproduction exact; Vite compiled; GPU not run.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8698,
+      "sha256": "3a416c563bfed943adc1be026c9968b756434df4ce995e1bf2c20784a2735c1d"
+    },
+    {
+      "path": "a18eb080-native-stock-register.json.gz",
+      "bytes": 683472,
+      "sha256": "fcc076bd4a28d6e57234fdd3f25e64c1dc22313f3af350f7b4850e4d63bda0d3"
+    },
+    {
+      "path": "build-draft.log",
+      "bytes": 714,
+      "sha256": "d6dbdb2258ac6c6d605d0547e15b18ba0d967842416991d90dffa7fcc0a3a6e3"
+    },
+    {
+      "path": "candidate-config-draft.json",
+      "bytes": 2136739,
+      "sha256": "e20b8905f7cc6c5fcd713a4e68c3a2ec2c30bb3aabf47ad626e3056b8a1ad587"
+    },
+    {
+      "path": "capture-h19-draft.mjs",
+      "bytes": 6557,
+      "sha256": "fd1b3df39c7c5c289cdc69c613c8743bfa164f4f4429f91d3817dd676f8b0def"
+    },
+    {
+      "path": "combined-only-rebase-draft.diff",
+      "bytes": 8221,
+      "sha256": "50e250d7991208bf142ce86755fd64458cabd2da66304b4bc870d33d25207b05"
+    },
+    {
+      "path": "compiled-module-draft.json",
+      "bytes": 633,
+      "sha256": "08cea17e9d1804d1bfdd3fdf3ae303f0f9c34a8d478594db3bb70221613d5ba1"
+    },
+    {
+      "path": "cpu-parity-receipt.json",
+      "bytes": 109199,
+      "sha256": "77380377ceb963452725c3a4794ea405d97fa8d3784b78455c3b2697c21cf3ae"
+    },
+    {
+      "path": "cpu-parity.log",
+      "bytes": 935,
+      "sha256": "56f24b54d1508881b01792ba5e6b85017abeb7229551fb8fd9d8eda3384a126a"
+    },
+    {
+      "path": "harbour-combined-rebase-draft.ts",
+      "bytes": 39389,
+      "sha256": "263df54ac374b6ac26513e69b64460a5d823e276e2ea3adbf6904a9a95f53e1b"
+    },
+    {
+      "path": "hooks.mjs",
+      "bytes": 4277,
+      "sha256": "65d091905daf76183aa3aa91f92914e248bbc5c8cf453a465929cfdd690b939f"
+    },
+    {
+      "path": "motion-reproject.py",
+      "bytes": 2473,
+      "sha256": "d506218dbdb53776b028dd100fc9213b6b28659ee3847109071d96750ddcd470"
+    },
+    {
+      "path": "preview-h19-draft.mjs",
+      "bytes": 13593,
+      "sha256": "df6a6f5488e02324e6bb3238b98db8a90c5db825f586a026a32ed84c2c2d6579"
+    },
+    {
+      "path": "rebuild-mirror.py",
+      "bytes": 1751,
+      "sha256": "26c4d9d4531c8845b7321185bc7b0a68bc0acd5495910acec17260c0df89b85e"
+    },
+    {
+      "path": "source-delta.json",
+      "bytes": 5474,
+      "sha256": "26acd55c59713133f86e856532c5f931583e40bba5576cc61654c61f2237c10c"
+    },
+    {
+      "path": "verify-cpu.mjs",
+      "bytes": 5786,
+      "sha256": "c6817fac2baa233fe8ccd287d888ffd7e3341c417d068955a4295a53a5ebccc5"
+    },
+    {
+      "path": "verify-h19-draft.py",
+      "bytes": 6852,
+      "sha256": "2873e5a8f989aafc151295c0dabb25a00ddd9f769103bd99e3f026035219bed4"
+    }
+  ]
+}

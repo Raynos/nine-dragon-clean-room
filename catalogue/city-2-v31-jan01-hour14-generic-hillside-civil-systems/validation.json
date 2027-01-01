@@ -1,0 +1,338 @@
+{
+  "format": "glTF 2.0",
+  "designCount": 5,
+  "triangleTotal": 41768,
+  "byteTotal": 4170392,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "cliff-road-rockfall-protection-gallery.glb",
+      "sha256": "2bd0af0c2d30047c36319aba89f2900d7dddb2793b6af4ed75c629c8c71c3027",
+      "triangles": 2536,
+      "vertices": 4918,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999753401538,
+      "bytes": 367820,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "open-stepped-stormwater-spillway.glb",
+      "sha256": "4caffc127b0a8023ec32a22b7360ee1ca0c91b77c6415a5f97342afc93803897",
+      "triangles": 1596,
+      "vertices": 2964,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999825729944,
+      "bytes": 339632,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "hillside-cultivation-irrigated-terraces.glb",
+      "sha256": "61d964d206055676725e855057d6a2d57d16a3a88854a0d2b1a79ea73a006ede",
+      "triangles": 19548,
+      "vertices": 52380,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999574199512,
+      "bytes": 1900412,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "cliff-mounted-industrial-ventilation-manifold.glb",
+      "sha256": "af0c0ec8593c8eb5e4d256952454ed2eb867fd880129fd3bc51ddc380f701de7",
+      "triangles": 8068,
+      "vertices": 15970,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999637788106,
+      "bytes": 754756,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "tensioned-rockfall-stabilization-net.glb",
+      "sha256": "2618c729ce791f7402a566b4d0e3f3d73fb15e5ff0b6b19fd0e6e4672102237d",
+      "triangles": 10020,
+      "vertices": 18798,
+      "textureDimensions": [
+        [
+          384,
+          288
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999593702542,
+      "bytes": 807772,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    }
+  ]
+}

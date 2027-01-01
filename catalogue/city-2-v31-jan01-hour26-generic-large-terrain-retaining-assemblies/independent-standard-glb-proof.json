@@ -1,0 +1,499 @@
+{
+  "scope": "Independent actual binary GLB triangle/winding/normal/closed shell/physical repeat UV and embedded PBR texture validity/seam checks, standalone generic assets, no source binding or installed scene.",
+  "modelDesigns": 5,
+  "uniqueStoredIndexedTriangles": 86706,
+  "renderedNodeInstanceTriangles": 86706,
+  "bytes": 8697696,
+  "models": [
+    {
+      "file": "alternating-armored-basket-and-rock-terrace.glb",
+      "triangles": 34048,
+      "bytes": 2840536,
+      "sha256": "7864552084182e9ce90fba7aa6705b8bda9dabca597559fbd37b9dad14f595b4",
+      "geometrysha256": "a027935cff476f89a48a7d04e17b55f654673cca0fc986cdc8642bbade9a98b5",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 34048,
+      "closedPositiveVolumeShells": 580,
+      "renderedClosedPositiveVolumeShells": 580,
+      "smallestClosedShellVolume": 0.006253591604010045,
+      "minActualNormalDot": 0.999979300518134,
+      "minimumDoubledTriangleArea": 0.0016765716427471489,
+      "genericRoleCount": 7,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 6,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "fractured-rock base",
+          "bytes": 58125,
+          "sha256": "fad4ae200609a74eff8e6a9d9048edd65a10979b832e21a7af912e5605ced423",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock normal",
+          "bytes": 34566,
+          "sha256": "9f20b2d87480126566e63abf14fdb04bf5addc392765b6c4191c6d0cfd53ac6e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock mr",
+          "bytes": 37711,
+          "sha256": "c4d32118e202bea92adf4840f808ba8ff35575f68bbaf32559b140b00d7b64a0",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron base",
+          "bytes": 42947,
+          "sha256": "93d0526dd26bc75447b902cfb12c002ce86a6d30a438c9f960a3541ecc94bab0",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron normal",
+          "bytes": 22180,
+          "sha256": "5248e302d4cd759864394105a29c8502da3624d7991ddfb0f110f9c9571edb2e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "painted-iron mr",
+          "bytes": 64727,
+          "sha256": "9ad273142f3bac9a6b0a5b97c35f1b6d398db2041ad9cf3cb03d15e0c71f5fab",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    },
+    {
+      "file": "battered-fullheight-buttress-revetment.glb",
+      "triangles": 9808,
+      "bytes": 1285752,
+      "sha256": "7d7d1eef211aa58d9bd6524f075d8c6a99d32ebc43084f070503ab159dae5372",
+      "geometrysha256": "46279bc9c056923d8836bd5ff0a27239cff11777f013cf3fe2b171f4d88fdbc5",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 9808,
+      "closedPositiveVolumeShells": 265,
+      "renderedClosedPositiveVolumeShells": 265,
+      "smallestClosedShellVolume": 0.009330960840457021,
+      "minActualNormalDot": 0.9999792936079418,
+      "minimumDoubledTriangleArea": 0.02169990556240009,
+      "genericRoleCount": 8,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 12,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "fractured-rock base",
+          "bytes": 58125,
+          "sha256": "fad4ae200609a74eff8e6a9d9048edd65a10979b832e21a7af912e5605ced423",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock normal",
+          "bytes": 34566,
+          "sha256": "9f20b2d87480126566e63abf14fdb04bf5addc392765b6c4191c6d0cfd53ac6e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock mr",
+          "bytes": 37711,
+          "sha256": "c4d32118e202bea92adf4840f808ba8ff35575f68bbaf32559b140b00d7b64a0",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster base",
+          "bytes": 37647,
+          "sha256": "e5617e9ad3d7b8c5dfc32d445e059b77eb95df3c8df3af7cbe40a1a75f0f429f",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster normal",
+          "bytes": 20395,
+          "sha256": "7888a416eaeedc551e81578aeae11dcfe517bafcc61e19500eae7f2d1a58828c",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "lime-plaster mr",
+          "bytes": 42428,
+          "sha256": "bf3e3b2dedda0538cd0ffb3f15351498ec362bf57d1bc91fbc13ff7f7e5344a9",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "packed-earth base",
+          "bytes": 61518,
+          "sha256": "44f48097ceb55ac326d2385cf41557182081acb561f9f52e07efd3194ed567b2",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "packed-earth normal",
+          "bytes": 28432,
+          "sha256": "97ca732f55794543568468c093cbf06c0f10ece506159bb7c1b5f7abed0968a3",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "packed-earth mr",
+          "bytes": 36478,
+          "sha256": "eece5f6fd13d9a072db13081991a495d1614ccb0cbfcaa148f08fdf209bc4f26",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "wet-stone base",
+          "bytes": 32735,
+          "sha256": "7047536ddeeb97256836595ec42d81cbe70cee44d8b267bdfd663213f7af7836",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "wet-stone normal",
+          "bytes": 34060,
+          "sha256": "feb7d9c80cf7f2ff0bb9378f5f666e52c432acde0e4864de72e77dd9ca07e31f",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "wet-stone mr",
+          "bytes": 42662,
+          "sha256": "3fc23b1e2619091173883c0941ccba751b0d565ca79a19727b777647ac3d233d",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    },
+    {
+      "file": "diagonal-mineral-runnel-retaining-cliff.glb",
+      "triangles": 14760,
+      "bytes": 1341232,
+      "sha256": "7bcf927f06d483c370c19d711a712bd5a6c596991c72b786facb0586d8a81293",
+      "geometrysha256": "4595eb09fe245500d80e3b6f5996655ea56cd4fa386067df86df60710e1b0516",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 14760,
+      "closedPositiveVolumeShells": 54,
+      "renderedClosedPositiveVolumeShells": 54,
+      "smallestClosedShellVolume": 0.07688540396585955,
+      "minActualNormalDot": 0.9999792286015761,
+      "minimumDoubledTriangleArea": 0.0032519974183492406,
+      "genericRoleCount": 4,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 6,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "fractured-rock base",
+          "bytes": 58125,
+          "sha256": "fad4ae200609a74eff8e6a9d9048edd65a10979b832e21a7af912e5605ced423",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock normal",
+          "bytes": 34566,
+          "sha256": "9f20b2d87480126566e63abf14fdb04bf5addc392765b6c4191c6d0cfd53ac6e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock mr",
+          "bytes": 37711,
+          "sha256": "c4d32118e202bea92adf4840f808ba8ff35575f68bbaf32559b140b00d7b64a0",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "wet-stone base",
+          "bytes": 32735,
+          "sha256": "7047536ddeeb97256836595ec42d81cbe70cee44d8b267bdfd663213f7af7836",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "wet-stone normal",
+          "bytes": 34060,
+          "sha256": "feb7d9c80cf7f2ff0bb9378f5f666e52c432acde0e4864de72e77dd9ca07e31f",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "wet-stone mr",
+          "bytes": 42662,
+          "sha256": "3fc23b1e2619091173883c0941ccba751b0d565ca79a19727b777647ac3d233d",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    },
+    {
+      "file": "fractured-multibench-stratified-rock-cut.glb",
+      "triangles": 16302,
+      "bytes": 1402676,
+      "sha256": "b71ce85b6459323da970de32d686e746dcd888256790c7c5b94403cd10d0ac7d",
+      "geometrysha256": "05b114abe95bce769401083b322126a44931bc431e7fa31852f82e2d8876aa0c",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 16302,
+      "closedPositiveVolumeShells": 41,
+      "renderedClosedPositiveVolumeShells": 41,
+      "smallestClosedShellVolume": 0.6833385312397914,
+      "minActualNormalDot": 0.9999800179205198,
+      "minimumDoubledTriangleArea": 0.006680905736497974,
+      "genericRoleCount": 3,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 3,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "fractured-rock base",
+          "bytes": 58125,
+          "sha256": "fad4ae200609a74eff8e6a9d9048edd65a10979b832e21a7af912e5605ced423",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock normal",
+          "bytes": 34566,
+          "sha256": "9f20b2d87480126566e63abf14fdb04bf5addc392765b6c4191c6d0cfd53ac6e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock mr",
+          "bytes": 37711,
+          "sha256": "c4d32118e202bea92adf4840f808ba8ff35575f68bbaf32559b140b00d7b64a0",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    },
+    {
+      "file": "root-bound-stone-faced-earthwork-ledge.glb",
+      "triangles": 11788,
+      "bytes": 1827500,
+      "sha256": "4b816350fdb75a9477fb2cf8ee69fdd42474a8058b24ba904658478d8775861c",
+      "geometrysha256": "7d2b418f4000a28a29810a9832a33022f9b5b0a1447a5e797fd704a1786072dc",
+      "standardSharedMeshNodeInstances": 1,
+      "renderedNodeInstanceTriangles": 11788,
+      "closedPositiveVolumeShells": 154,
+      "renderedClosedPositiveVolumeShells": 154,
+      "smallestClosedShellVolume": 0.061107047600080656,
+      "minActualNormalDot": 0.9999791876388223,
+      "minimumDoubledTriangleArea": 0.0039417530311118415,
+      "genericRoleCount": 6,
+      "floatPhysicalRepeatUVNormalizedVertexColor": true,
+      "embeddedProceduralPBRImages": 12,
+      "embeddedProceduralTextureProof": [
+        {
+          "genericTexture": "fractured-rock base",
+          "bytes": 58125,
+          "sha256": "fad4ae200609a74eff8e6a9d9048edd65a10979b832e21a7af912e5605ced423",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock normal",
+          "bytes": 34566,
+          "sha256": "9f20b2d87480126566e63abf14fdb04bf5addc392765b6c4191c6d0cfd53ac6e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "fractured-rock mr",
+          "bytes": 37711,
+          "sha256": "c4d32118e202bea92adf4840f808ba8ff35575f68bbaf32559b140b00d7b64a0",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "moss-soil base",
+          "bytes": 64095,
+          "sha256": "a5708001c6a5403499958f5d169466431dde663c46a4f68df51bac82de20b1f4",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "moss-soil normal",
+          "bytes": 34886,
+          "sha256": "5501c74f57801204fe9e23e803e8562f7bca499d2806af910f1b474538749ba0",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "moss-soil mr",
+          "bytes": 38091,
+          "sha256": "3e6c4d45c2f0eaf22d84ec8a5e4ef0f1f557e6ad70f64612b0e5782bce4cf170",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber base",
+          "bytes": 85198,
+          "sha256": "2314b394aed55c64deb356e00b6372def88342a904a6158b094419e845a72e04",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber normal",
+          "bytes": 65241,
+          "sha256": "324d602b992254f5dc6c268b5eaa6d5a476fbb79ae3ea0dfc04d4d27c499fd54",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "old-timber mr",
+          "bytes": 42456,
+          "sha256": "b658aba976b7e7e06d296eeb78d34f47364f0ed01377ddf912ec14fd6d40ac7a",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "packed-earth base",
+          "bytes": 61518,
+          "sha256": "44f48097ceb55ac326d2385cf41557182081acb561f9f52e07efd3194ed567b2",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "packed-earth normal",
+          "bytes": 28432,
+          "sha256": "97ca732f55794543568468c093cbf06c0f10ece506159bb7c1b5f7abed0968a3",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        },
+        {
+          "genericTexture": "packed-earth mr",
+          "bytes": 36478,
+          "sha256": "eece5f6fd13d9a072db13081991a495d1614ccb0cbfcaa148f08fdf209bc4f26",
+          "dimensions": [
+            256,
+            256
+          ],
+          "periodicSeamAudit": true
+        }
+      ],
+      "sourceFreeResources": true
+    }
+  ]
+}

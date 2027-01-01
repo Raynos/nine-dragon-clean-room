@@ -1,0 +1,26 @@
+{
+  "scope": "Original generic standalone material-only painted steel ageing variants, no source photos, source owner/camera/placement records or raw source imagery. Two generic palettes with shared physically authored normal and metallic-roughness maps, CPU texture verification and model-only appearance comparison; actual source-room material assignment/native scene untested.",
+  "genericMaterialPalettes": 2,
+  "newCompleteGeometryModels": 0,
+  "textureResolution": [
+    768,
+    768
+  ],
+  "worldRepeatM": [
+    0.6,
+    0.6
+  ],
+  "textureFiles": 4,
+  "normalOutwardMinimum": 0.9929126260045098,
+  "roughnessRange": [
+    0.54,
+    0.94
+  ],
+  "metallicRange": [
+    0.04,
+    0.5648
+  ],
+  "sameOriginalGenericGLBModelGeometryUnmodifiedInCpuMaterialOnlyComparison": true,
+  "visualReview": "Muted oxide-teal and petrol-blue darken the existing generic cabinet materials; layered corrosion/scratches introduce coherent wear without geometry or procedural source changes.",
+  "nativeOrGameIntegrated": false
+}

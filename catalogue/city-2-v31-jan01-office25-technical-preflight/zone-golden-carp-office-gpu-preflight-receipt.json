@@ -1,0 +1,622 @@
+{
+  "nativeInfo": {
+    "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "lens": "zone/golden-carp",
+  "sourceCells": 54,
+  "sourceTriangles": 327852,
+  "nearSourceCells": 5,
+  "taggedOutwardOwners": 26,
+  "allOriginalOwners": 26,
+  "allSourceFaces": 104,
+  "area": 46366.27137324148,
+  "originalProceduralPaneIdentities": 9377,
+  "originalPairedDeskIdentities": 5024,
+  "litPaneOccurrences": 1183,
+  "litDeskPairs": 631,
+  "minSeed": 12477,
+  "geometryBytes": 16898532,
+  "optionalTagBytes": 2729328,
+  "rows": [
+    {
+      "id": "5,2,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 1800,
+        "indices": 2316
+      },
+      "stockSHA256": "a89cf85c78e50e3554c4b5b824b1dc910b838b3f519a423b514f0e0b253f543d",
+      "tagsSHA256": "76e6ce05c5196a1f2b5a98dbea3c1a8af6df6cfb0eab62c227739dc83829ba35",
+      "tagCount": 0
+    },
+    {
+      "id": "4,2,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 336,
+        "indices": 504
+      },
+      "stockSHA256": "e3ae8c8322126cd7085fd906b32782eebf017e356a5eeaae29be42ef6a0616f3",
+      "tagsSHA256": "1440c5090c3bf4f98f04db612ac14c8cda19d794355c399490c774b8b1d75f0f",
+      "tagCount": 0
+    },
+    {
+      "id": "5,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 8763,
+        "indices": 10503
+      },
+      "stockSHA256": "e01d752eb0508814c1db344dba5f030adc03816ceb3df3e959db463feec0a500",
+      "tagsSHA256": "e1a407e14016dbbf1ffef345c1c2160455844db62805cc3df892215aac4ffaf7",
+      "tagCount": 0
+    },
+    {
+      "id": "4,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 384,
+        "indices": 576
+      },
+      "stockSHA256": "bc139ae954a9de24c351b8476fe9c4a10851a754d6de1b19cafc4fd164a62e6d",
+      "tagsSHA256": "a941d55991390c1370a3d6fdf1474eee5ca5f08728e9ad00838106ad536f80ad",
+      "tagCount": 0
+    },
+    {
+      "id": "3,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 384,
+        "indices": 576
+      },
+      "stockSHA256": "8607ab93b96dd24c29ffe39bc834e396adc743a2fbff91874952625872dbd1ec",
+      "tagsSHA256": "a941d55991390c1370a3d6fdf1474eee5ca5f08728e9ad00838106ad536f80ad",
+      "tagCount": 0
+    },
+    {
+      "id": "2,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 5559,
+        "indices": 6567
+      },
+      "stockSHA256": "8d963d788ee95f4d719d0a6de78062eaa86362760ac84e4301d40490f24829e2",
+      "tagsSHA256": "44d0b9ed0641e3f878ef46ff881b720c3ccdc37203c8ce5afff3c8f3ffab3762",
+      "tagCount": 0
+    },
+    {
+      "id": "3,3,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 10224,
+        "indices": 15336
+      },
+      "stockSHA256": "6aaf3526b2365885817cd253d48dcb50397f20cf94050a15e8607348b94016c7",
+      "tagsSHA256": "f098f4cd8c45c0c2bd59cd3487f86c70c4d6568e5f781135d54ce5fc87f38bf4",
+      "tagCount": 0
+    },
+    {
+      "id": "5,2,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 6039,
+        "indices": 8751
+      },
+      "stockSHA256": "041895d9163a95e081cc89bec5d942088d39635cbb413febbcf0943f2a1d09f7",
+      "tagsSHA256": "7370e9fe91c4e6d11084428ea6406ef63c125060c59ac94e1059260cbd2dfe13",
+      "tagCount": 0
+    },
+    {
+      "id": "5,3,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 12408,
+        "indices": 15840
+      },
+      "stockSHA256": "f3ab959e1f35a07fc9a71664de947aa28d449b95a130b7b99953bf37e4fbfee6",
+      "tagsSHA256": "214a656dee9cb8f070ba62ce6a593f920cbcb86e16230b8166f28e6c91b5a3c3",
+      "tagCount": 0
+    },
+    {
+      "id": "4,3,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 9048,
+        "indices": 13572
+      },
+      "stockSHA256": "e3b007a2b1fb58de7e2d5fe2079ecf7a2adb9a847bff3afb56ea14b4834f2781",
+      "tagsSHA256": "1fd3443638b8220ecc3f7a77e6c2a7aba3c8874fec667d8ba46d587b22b964fc",
+      "tagCount": 0
+    },
+    {
+      "id": "2,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 6552,
+        "indices": 9828
+      },
+      "stockSHA256": "233e9b3f974056cf94f358d2c71ae95dc5571e74609c98609f547615b15076b5",
+      "tagsSHA256": "10d83cd626cb74b37f545421fcc9fab8741d1ecff998026d101b067d2a2d964d",
+      "tagCount": 0
+    },
+    {
+      "id": "1,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 26169,
+        "indices": 38829
+      },
+      "stockSHA256": "91d67c1c7d9608f17cfd0ca34b01289b059ec7162e71a8771c91440a02a19a91",
+      "tagsSHA256": "1d745eaee3f7c6ed64267033333aaccf1c3f57c41ea524b459cf61f14f76dd48",
+      "tagCount": 0
+    },
+    {
+      "id": "1,5,1",
+      "near": true,
+      "stockRoom": {
+        "vertices": 105420,
+        "indices": 155472
+      },
+      "stockSHA256": "ef91156ee291ebdfc86466d3d8634b4822f0477f5fbd00b794aaa4a92915d134",
+      "tagsSHA256": "5f218f51713526e958889a5e0d16cd2f31b186c6fc5a210d22e178581fb54beb",
+      "tagCount": 0
+    },
+    {
+      "id": "3,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 7440,
+        "indices": 11160
+      },
+      "stockSHA256": "a89365917b27b43ceb01b59741a30d11b4f1323bbd20bfcf0680b86c48b88bd3",
+      "tagsSHA256": "ff5c7d3093e2cf3306367a3db449af1ccdba5f76b0e9a63da0eb087f0c65df0c",
+      "tagCount": 0
+    },
+    {
+      "id": "5,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 22428,
+        "indices": 33192
+      },
+      "stockSHA256": "563184313b680575b2136af6d2d6625614e62b11ce20d2b57f93c051de9aa462",
+      "tagsSHA256": "ac5d71aa87dca47a813fc30891f0c3a7aa6df92c80d0d8f7620e7d84d4c11e74",
+      "tagCount": 0
+    },
+    {
+      "id": "5,5,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 3273,
+        "indices": 4581
+      },
+      "stockSHA256": "39658e77e5ab6ead075ac4c69a25cdeb4870d9670c29795e7e072175cbd51ce1",
+      "tagsSHA256": "caf88388ea0b80d42be75388842902c4ca272bc34d958699f9397bcb9695a3c0",
+      "tagCount": 0
+    },
+    {
+      "id": "6,5,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 12129,
+        "indices": 16077
+      },
+      "stockSHA256": "c91d9655607af8891655f388bb3b143674e84f8d8d45c88f31a454adeef1dabf",
+      "tagsSHA256": "0b04e6c513eaaec8120ec39d72821fa8813374ea8cb656accfc62c7064035491",
+      "tagCount": 3
+    },
+    {
+      "id": "4,5,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 6672,
+        "indices": 10008
+      },
+      "stockSHA256": "589bfa5f12582a7ce5fb29aa22530e44b95a8a31ee9819bec851d4fd3fade47b",
+      "tagsSHA256": "9a05c291aa60fd547e80c4218c6b653dc491b0a90e3c19396efd88b174bb3f24",
+      "tagCount": 0
+    },
+    {
+      "id": "2,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 840,
+        "indices": 1260
+      },
+      "stockSHA256": "d8554145b827426d503aff9b9fbdc8707fee89a53b3f75debbdd688dd4419242",
+      "tagsSHA256": "804964f25a867591b034526ddb23789ead1eb66961dea1c6cdcad7deae63e407",
+      "tagCount": 0
+    },
+    {
+      "id": "3,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 4200,
+        "indices": 6300
+      },
+      "stockSHA256": "03f8f1f09f73bbe740d5cef8f1037696de3909f1411dab7d7d5612624b4080bc",
+      "tagsSHA256": "dbbb463f16ba42190e91e6df2de6a703a3b7f9aa704984e570795fa1638099b1",
+      "tagCount": 0
+    },
+    {
+      "id": "3,5,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 8208,
+        "indices": 12312
+      },
+      "stockSHA256": "d9f6a75ee7c2c1a0627991b0cdbc5471589d3564a8b80dc8200d9a773a20936f",
+      "tagsSHA256": "76dcc59dca72f374a97b321421cf2c2b22849a5084001805a4931d5da1b74e7d",
+      "tagCount": 2
+    },
+    {
+      "id": "4,5,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 3792,
+        "indices": 5688
+      },
+      "stockSHA256": "b3366d95a799fbcd621fe58bb69513c105d434fe6838f57271fc96f6c5903f5a",
+      "tagsSHA256": "4863f1a3946fd9fea6281695e0df705dca5e4e597ca8f01cb3e5041d2a6ef4bb",
+      "tagCount": 0
+    },
+    {
+      "id": "4,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 4296,
+        "indices": 6444
+      },
+      "stockSHA256": "2fe70fd28aaf205d483ad84c34dce085744004c5c4b55ee4fdc734b6902ab09b",
+      "tagsSHA256": "229ff3ad7d5a9fcdd66173f97b4f00877bedd92ef238578ce9c434b101058767",
+      "tagCount": 0
+    },
+    {
+      "id": "5,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 18225,
+        "indices": 27081
+      },
+      "stockSHA256": "1f9cc390cdba1a39471eaa89819d6b5ddb697ae9ea7ef570d2d8a8e78787a363",
+      "tagsSHA256": "f23fd81a126ff3e73bd1f5c8d3712218742e14c13ac21caf5b949619e1efc518",
+      "tagCount": 0
+    },
+    {
+      "id": "5,3,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 22092,
+        "indices": 30072
+      },
+      "stockSHA256": "563d8f758b6f627cc785293eb321fc958cd0634ab43bcd294b53d75af8e937d8",
+      "tagsSHA256": "b5da35aec65df4a0efd4c6d6b94098f79af9116c01c74016a90882007e01d094",
+      "tagCount": 0
+    },
+    {
+      "id": "1,4,2",
+      "near": true,
+      "stockRoom": {
+        "vertices": 41511,
+        "indices": 61779
+      },
+      "stockSHA256": "b8138db4091248544b6eca1c3b0e2b5fe242f4e25d09f3a53cdc4b5dca7a988d",
+      "tagsSHA256": "66f8dc3ea0fefe8b37c7628153afd936dfac863acab7d70c350b72e2fde7cf11",
+      "tagCount": 0
+    },
+    {
+      "id": "1,5,2",
+      "near": true,
+      "stockRoom": {
+        "vertices": 87873,
+        "indices": 129345
+      },
+      "stockSHA256": "f64baad1076648adc56ff5036bd57e9f24dd00493065159164be041364670dba",
+      "tagsSHA256": "6db855bfb866c7e16b0085fa377cb3c8af6c344606825cdd4b866441c50f6ee0",
+      "tagCount": 0
+    },
+    {
+      "id": "5,5,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 5022,
+        "indices": 7362
+      },
+      "stockSHA256": "cec79b33396f361df03e6febaedcb2cd0df4c11c72473b083b9a2bec55c7b13a",
+      "tagsSHA256": "904a778da2659a70bbfe9288be728775997608630716d513ec0f44eac8930704",
+      "tagCount": 0
+    },
+    {
+      "id": "6,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 6126,
+        "indices": 8766
+      },
+      "stockSHA256": "7f8c02347481f7c849bfe919fc4a982553efeba28a12736e86615022255ec90f",
+      "tagsSHA256": "3b2043a384d294a67126204ae85a5bdb62067591f195f6d2ab7560f8cb68d316",
+      "tagCount": 0
+    },
+    {
+      "id": "6,5,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 25737,
+        "indices": 35853
+      },
+      "stockSHA256": "2de0f79bcf87d554d4be466611495e92f14712f0ec81a44af34a72bb2a553be4",
+      "tagsSHA256": "210713a124a21a47f8215434078f394940c736d6b2ad0750d030d45a10defd75",
+      "tagCount": 1
+    },
+    {
+      "id": "3,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 216,
+        "indices": 324
+      },
+      "stockSHA256": "53415683435a5da814481e32c853d5165a35274ffac435926b00397e34c97143",
+      "tagsSHA256": "edb2fb68164b5c07b712c7f82deabae2111cb8a12be8b7dc8c1b00052bb9e586",
+      "tagCount": 0
+    },
+    {
+      "id": "4,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 120,
+        "indices": 180
+      },
+      "stockSHA256": "7f1c6c6ae56c295be00ccf78bfecf8a5609caad696a0266e8be3b0ecea00eeaf",
+      "tagsSHA256": "af5a4773444ebb0fa031a323732642a19a7755f044a6106f8768792c8b908516",
+      "tagCount": 0
+    },
+    {
+      "id": "1,5,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 20709,
+        "indices": 28389
+      },
+      "stockSHA256": "3c6c22b3e84afb2e34ddc67e474c20419f66ec0bbaa9367ff8948ccb7b63e678",
+      "tagsSHA256": "a97df316c9c3dd5e79626225db2b80f414f4367a69ff8ac2c40ef811ba397a02",
+      "tagCount": 0
+    },
+    {
+      "id": "6,5,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 32511,
+        "indices": 46443
+      },
+      "stockSHA256": "6bbaa68366bbebd47b7bf360372c3ee14094a54f5acd26526e05e6a8947fd623",
+      "tagsSHA256": "007e5b3313d382281c049c74abaca6183566cfd5c3b579aa1682eb1b2dd0537f",
+      "tagCount": 2
+    },
+    {
+      "id": "1,6,1",
+      "near": true,
+      "stockRoom": {
+        "vertices": 31374,
+        "indices": 46098
+      },
+      "stockSHA256": "0206defcc8c8429f70d4a2409598b74e6568363e476b80b6163186e2efdfc1d0",
+      "tagsSHA256": "eb13b6bec977712b04790dd453b7de4d6066092662cdeb5f6bb1d40be5b27f81",
+      "tagCount": 0
+    },
+    {
+      "id": "6,6,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 7224,
+        "indices": 10044
+      },
+      "stockSHA256": "d7e5e4ded961307556b5ec4a727a3a8100746348cae7cb2149c31f169578da41",
+      "tagsSHA256": "95c7976ab83b1f6128d80e292fe50413e6f2e5ecc810844d4204780cc8f60105",
+      "tagCount": 2
+    },
+    {
+      "id": "6,6,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 10365,
+        "indices": 13989
+      },
+      "stockSHA256": "9a21000293c4bf69a2bc173ae6118db40f9836ef829544f1906c5a2cf33ffa90",
+      "tagsSHA256": "b4bc7344bfe3e5ba9c303cfb7ff66d7cb3fa86296479ca2925ae2edf2734a3fe",
+      "tagCount": 6
+    },
+    {
+      "id": "6,6,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 5286,
+        "indices": 6822
+      },
+      "stockSHA256": "58ecd64a103fede6d03cee106a6b51599804685ddaaa863e48d52c83d2483fb6",
+      "tagsSHA256": "24449231b399a07e023608d5135904d4b2e788b69df465025d2705cf710eca6d",
+      "tagCount": 5
+    },
+    {
+      "id": "1,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 26385,
+        "indices": 39129
+      },
+      "stockSHA256": "b79590b755dd60ec8d34b1bc1230350dd986cdda58ba42561c3052d3ff2bb013",
+      "tagsSHA256": "e97dc14406b9a146ff2f0dde3dc843ed4e6bd6a84b261ce031c2f8a351bc5a2d",
+      "tagCount": 0
+    },
+    {
+      "id": "6,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 432,
+        "indices": 648
+      },
+      "stockSHA256": "9e54606c1aca8068b40a809b21fb4f43dd19e8f6c510a16ad3a5a1f7a607a238",
+      "tagsSHA256": "65dcaa58a92a61025b4f06b744330d7f5b5da91a1fd59f95ef0e2969d088076a",
+      "tagCount": 0
+    },
+    {
+      "id": "6,7,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 360,
+        "indices": 540
+      },
+      "stockSHA256": "42f817837b666a668a3204f01e4d1aaaef92853fa2aa4d59e9a726fab32e9d78",
+      "tagsSHA256": "4b9cbee0cc904ceaa6c10e36e89d5e41881ce816d354d6b27abb55e9423ab228",
+      "tagCount": 1
+    },
+    {
+      "id": "6,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 1752,
+        "indices": 2544
+      },
+      "stockSHA256": "1a41e12ae0f1a06a98294556c441d923a756a1887954eaf5094bf99a361d204e",
+      "tagsSHA256": "3703899e4afd7300524c84f2ec03be01a846d0c2222171864696250e938e57a4",
+      "tagCount": 0
+    },
+    {
+      "id": "6,7,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 144,
+        "indices": 216
+      },
+      "stockSHA256": "ddb838cd68b98804cc5d8641db477b79ad8d84d9a034a76c4b76f5bb21d9af69",
+      "tagsSHA256": "50dd3b6723888cfbe576dcc37114d92fa6f7e84c88ba3bcb4d01f223d6124555",
+      "tagCount": 0
+    },
+    {
+      "id": "7,6,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 17016,
+        "indices": 23064
+      },
+      "stockSHA256": "12854ba236e8eb74b928990101ccb3db90ccacc8b447c7a2f0adc542c4707852",
+      "tagsSHA256": "0959984ee6eff5a422744a6c1e7396a0206ce100d6cdb336fcc494d2e743009f",
+      "tagCount": 1
+    },
+    {
+      "id": "7,6,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 9072,
+        "indices": 10824
+      },
+      "stockSHA256": "334f79141143a679a3e467611b3fe9c008438718518f5dc67516a42804eefbf6",
+      "tagsSHA256": "a8f994e0391d866db556518af31df704d698c5b13e44411c8f0d6965252c3b6f",
+      "tagCount": 3
+    },
+    {
+      "id": "2,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 672,
+        "indices": 1008
+      },
+      "stockSHA256": "54f20afb01ef49ecbba098377968609ba447163c7c3f5803d51f950bda5c3259",
+      "tagsSHA256": "0451f8feb149479c5b733dba3c48bf3e2d61b293cb62c6de49de100d1f4d19fe",
+      "tagCount": 0
+    },
+    {
+      "id": "5,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 21381,
+        "indices": 31737
+      },
+      "stockSHA256": "4832278c2ff7b7cd43e7abc71b92400865566ef4fcd08843a15acfc7229b696a",
+      "tagsSHA256": "f7b1058190ea74163ed64fdec98a4424e17f124b47092d023eb7a3b8092a3a40",
+      "tagCount": 0
+    },
+    {
+      "id": "5,5,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 1698,
+        "indices": 2298
+      },
+      "stockSHA256": "8446e4047cf94803b75fd1179df121f1abd92bcc81077bd05a7e00bd47e48ac5",
+      "tagsSHA256": "3b869bd79cb8cafe69dfa13be36049e4efc667bb266da76717bcd6e84c5810e9",
+      "tagCount": 0
+    },
+    {
+      "id": "6,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 69,
+        "indices": 81
+      },
+      "stockSHA256": "b6bd863bd8b21d72b39e3fbf74ef3449914e1fc4f2857809d71aa2db7419d923",
+      "tagsSHA256": "b89de4ffd78bb737cb55282bb6cd9d0e9cddcd373f0e9b28f1a480ab8b1a3101",
+      "tagCount": 0
+    },
+    {
+      "id": "4,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 8016,
+        "indices": 12024
+      },
+      "stockSHA256": "76e6f0b565e403a260d81d7cced41d8329f1085a5054d3e35176293fdd222139",
+      "tagsSHA256": "8ca5ea2a1ff1a8f7c1b78fe6018a56e349392f8632590d8174db78b3c9c2e2c5",
+      "tagCount": 0
+    },
+    {
+      "id": "4,3,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 4800,
+        "indices": 7200
+      },
+      "stockSHA256": "b4b6d8fc9a00defb567cddf8bb4b6f621b95aea65d87a501d04b412634498e01",
+      "tagsSHA256": "37e3fe3ba1a0b49fa498cab1b8cce7fc4812bc986913ac4281d3736df29fc3f4",
+      "tagCount": 0
+    },
+    {
+      "id": "3,5,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 5928,
+        "indices": 8892
+      },
+      "stockSHA256": "0ca8854242eadf02a2576106e98a47e8048461ec5d2f68b416357e0a12febb03",
+      "tagsSHA256": "efe5b6732c1f8ae1d4d3e2cbf1850c8454c0834d63f8865e581dc47c0d5282d8",
+      "tagCount": 0
+    },
+    {
+      "id": "2,5,1",
+      "near": true,
+      "stockRoom": {
+        "vertices": 2376,
+        "indices": 3564
+      },
+      "stockSHA256": "0cce6d731df91803c36837d9fdadb46328296557f51817554bf8abf141f8b330",
+      "tagsSHA256": "3c8dfa216b923abdac4588d549ee8162430e924b95adace7d12df7a86f382c93",
+      "tagCount": 0
+    },
+    {
+      "id": "7,7,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 1476,
+        "indices": 1548
+      },
+      "stockSHA256": "79449bcde14e0587a718df55c2bfe56d34ed3d0d10ec2d894a314784a67bbccd",
+      "tagsSHA256": "790c5abd5a8ad2eaa899dafadeca794993c9c4a676dd35ebfee8f4896907c9ea",
+      "tagCount": 0
+    }
+  ],
+  "scope": "Independent native re-extraction of original pos/nrm/paint/index bytes, owner phase, exact procedural pane and paired desk source seeds, lit desk IDs, all original current source camera banks. Only new tag attribute on exact upright FAR original faces; no geometry changes."
+}

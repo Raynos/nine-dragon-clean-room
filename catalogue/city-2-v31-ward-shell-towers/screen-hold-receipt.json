@@ -1,0 +1,225 @@
+{
+  "holds": [
+    {
+      "faceId": 9,
+      "source": {
+        "piece": "21897",
+        "row": 260600,
+        "activePieceIndex": 21751,
+        "group": "2651",
+        "cell": "0,5,4",
+        "center": [
+          -227.096,
+          348.45,
+          22.085
+        ],
+        "half": [
+          5.4,
+          23.45,
+          5.75
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9044886452952546,
+          "z": 0,
+          "w": 0.42649770284487465
+        },
+        "face": 1,
+        "paint": {
+          "as": 68,
+          "tint": 100,
+          "pitch": 2.9
+        },
+        "meshHash": "a6877643226c1d8bd9629df32850df796c6af183027e6dd253fb9f5c7ba87f8f",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          4
+        ],
+        "own": 38
+      },
+      "design": "01-deep-fluted-terracotta-pilaster",
+      "rejectedPockets": 9,
+      "rejectedPocketM2": 53.989140821824336,
+      "rejectedTriangles": 182,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 11,
+      "source": {
+        "piece": "21897",
+        "row": 260600,
+        "activePieceIndex": 21751,
+        "group": "2651",
+        "cell": "0,5,4",
+        "center": [
+          -227.096,
+          348.45,
+          22.085
+        ],
+        "half": [
+          5.4,
+          23.45,
+          5.75
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9044886452952546,
+          "z": 0,
+          "w": 0.42649770284487465
+        },
+        "face": 5,
+        "paint": {
+          "as": 68,
+          "tint": 100,
+          "pitch": 2.9
+        },
+        "meshHash": "a6877643226c1d8bd9629df32850df796c6af183027e6dd253fb9f5c7ba87f8f",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          4
+        ],
+        "own": 38
+      },
+      "design": "01-deep-fluted-terracotta-pilaster",
+      "rejectedPockets": 9,
+      "rejectedPocketM2": 59.74189224736165,
+      "rejectedTriangles": 180,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 17,
+      "source": {
+        "piece": "21901",
+        "row": 260604,
+        "activePieceIndex": 21755,
+        "group": "2653",
+        "cell": "0,5,4",
+        "center": [
+          -230.117,
+          348.45,
+          54.325
+        ],
+        "half": [
+          5.4,
+          23.45,
+          5.75
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8818266311954841,
+          "z": 0,
+          "w": 0.4715737402723179
+        },
+        "face": 1,
+        "paint": {
+          "as": 68,
+          "tint": 135,
+          "pitch": 2.9
+        },
+        "meshHash": "e49cc275f3f48309473ca9e775c017e28615a559a296df5b3ca78d55d9187071",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          4
+        ],
+        "own": 110
+      },
+      "design": "02-stepped-copper-sill-spandrel",
+      "rejectedPockets": 9,
+      "rejectedPocketM2": 23.909434824062135,
+      "rejectedTriangles": 218,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 19,
+      "source": {
+        "piece": "21901",
+        "row": 260604,
+        "activePieceIndex": 21755,
+        "group": "2653",
+        "cell": "0,5,4",
+        "center": [
+          -230.117,
+          348.45,
+          54.325
+        ],
+        "half": [
+          5.4,
+          23.45,
+          5.75
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8818266311954841,
+          "z": 0,
+          "w": 0.4715737402723179
+        },
+        "face": 5,
+        "paint": {
+          "as": 68,
+          "tint": 135,
+          "pitch": 2.9
+        },
+        "meshHash": "e49cc275f3f48309473ca9e775c017e28615a559a296df5b3ca78d55d9187071",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          4
+        ],
+        "own": 110
+      },
+      "design": "02-stepped-copper-sill-spandrel",
+      "rejectedPockets": 9,
+      "rejectedPocketM2": 23.440560047419027,
+      "rejectedTriangles": 218,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 31,
+      "source": {
+        "piece": "21903",
+        "row": 260606,
+        "activePieceIndex": 21757,
+        "group": "2654",
+        "cell": "0,5,5",
+        "center": [
+          -233.171,
+          348.45,
+          74.932
+        ],
+        "half": [
+          5.4,
+          23.45,
+          5.75
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8581366012447488,
+          "z": 0,
+          "w": 0.5134214385902784
+        },
+        "face": 5,
+        "paint": {
+          "as": 68,
+          "tint": 111,
+          "pitch": 2.9
+        },
+        "meshHash": "d7da813e3cb6590eb2e8190d5aac3ad0838482aee2d626209547d56ddb8302dc",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          4
+        ],
+        "own": 226
+      },
+      "design": "03-octagonal-limestone-ashlar",
+      "rejectedPockets": 9,
+      "rejectedPocketM2": 49.50177619635266,
+      "rejectedTriangles": 308,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    }
+  ],
+  "scope": "Source-camera exact aperture guard failures held, stock geometry retained. No shader mask or game state changed."
+}

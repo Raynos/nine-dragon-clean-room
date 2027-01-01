@@ -1,0 +1,44 @@
+{
+  "scope": "Standalone canonical generic public architecture assemblies: actual model geometry, not any source placement or gameplay. Independently authored local models, no original source inputs.",
+  "models": [
+    {
+      "file": "lacquered-public-gate-frame.glb",
+      "parts": 19,
+      "triangles": 10112,
+      "bytes": 317008,
+      "sha256": "a1240fabf9774206145faa0c27b37609746005372082c5eaddab968585f268f5"
+    },
+    {
+      "file": "colonnaded-ceremonial-hall-support.glb",
+      "parts": 34,
+      "triangles": 10432,
+      "bytes": 353104,
+      "sha256": "a1d2c3b0361264b3d048fcc6512792ce7392646150843159c41d5f03ac29af0a"
+    },
+    {
+      "file": "three-sided-ceramic-utility-house.glb",
+      "parts": 12,
+      "triangles": 9216,
+      "bytes": 279768,
+      "sha256": "4fdd86decba74de6641417a94ca7f2eda8a88a73bc6f946911589449c1d43b87"
+    },
+    {
+      "file": "three-pier-mineral-arcade.glb",
+      "parts": 9,
+      "triangles": 6912,
+      "bytes": 209896,
+      "sha256": "fad94f0543f62eeb03f6a80fc47d1fb64f205ddd5ac79e637c2db05e36080663"
+    },
+    {
+      "file": "carved-over-street-passage-frame.glb",
+      "parts": 7,
+      "triangles": 5376,
+      "bytes": 163568,
+      "sha256": "1bcb87cf7db73712356cce743512a05a218e6de6d30281d37e520707a147d333"
+    }
+  ],
+  "canonicalDesigns": 5,
+  "standardGLBs": 5,
+  "triangles": 42048,
+  "bytes": 1323344
+}

@@ -1,0 +1,220 @@
+[
+  {
+    "file": "03-double-web-backwall.glb",
+    "faceId": 28,
+    "source": {
+      "piece": "43874",
+      "row": 293872,
+      "activePieceIndex": 43701,
+      "group": "5043",
+      "cell": "2,2,1",
+      "center": [
+        -81.203,
+        171.25,
+        -186.111
+      ],
+      "half": [
+        0.5,
+        8.75,
+        3.625
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6982591288782461,
+        "z": 0,
+        "w": 0.7158450872487656
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 11,
+        "pitch": 2.9
+      },
+      "meshHash": "a4a9c77e51fe89df5826f84355c1a368600277f62d98aafd4013314971818c09",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 171
+    },
+    "design": "03-double-web-backwall",
+    "triangles": 170,
+    "vertices": 510,
+    "sha256": "57087eea88fe312c91d1f54d247f39f63fd1d1b556f12e5e2f688d2e2abad5bb"
+  },
+  {
+    "file": "02-folded-transfer-sill.glb",
+    "faceId": 140,
+    "source": {
+      "piece": "44223",
+      "row": 294605,
+      "activePieceIndex": 44050,
+      "group": "5043",
+      "cell": "2,3,1",
+      "center": [
+        -89.559,
+        249.7,
+        -182.5
+      ],
+      "half": [
+        2.9125,
+        0.3,
+        6.175
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6982591288782461,
+        "z": 0,
+        "w": 0.7158450872487656
+      },
+      "face": 0,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "c409cc3c77d8a5749ce4c67b09b4e4cb1166a22b20444029c8a1e0d26a14b822",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 66
+    },
+    "design": "02-folded-transfer-sill",
+    "triangles": 28,
+    "vertices": 84,
+    "sha256": "c369ef1d507f85971da4be35841e0aaac698a571afa4c9e1f93d8e18ebbac4ed"
+  },
+  {
+    "file": "04-stepped-cassette-housebank.glb",
+    "faceId": 190,
+    "source": {
+      "piece": "19466.0",
+      "row": 257150,
+      "activePieceIndex": 19280,
+      "group": "2083",
+      "cell": "2,5,3",
+      "center": [
+        -95.011,
+        345.5,
+        -54.6
+      ],
+      "half": [
+        4.188500000000005,
+        7.75,
+        3.1499999999999986
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 4,
+      "paint": {
+        "as": 71,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "a6c9a7ae978fa246e446a40bce186bd2ea8569eb4eb1a57c766b1a4993282263",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 94
+    },
+    "design": "04-stepped-cassette-housebank",
+    "triangles": 140,
+    "vertices": 420,
+    "sha256": "c132df32cbc8e8bffd53f306fdb1c90be013f305c071c8d737f3556080d8dedc"
+  },
+  {
+    "file": "01-channelled-support-face.glb",
+    "faceId": 105,
+    "source": {
+      "piece": "44155",
+      "row": 294537,
+      "activePieceIndex": 43982,
+      "group": "5043",
+      "cell": "2,3,1",
+      "center": [
+        -92.793,
+        223.75,
+        -179.016
+      ],
+      "half": [
+        0.5,
+        8.75,
+        2.255
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6982591288782461,
+        "z": 0,
+        "w": 0.7158450872487656
+      },
+      "face": 1,
+      "paint": {
+        "as": 16,
+        "tint": 11
+      },
+      "meshHash": "fadfbde9734c7ac7b541b4f4986ac8b51235c37e44303b0443dfb7b8064bf5f8",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 132
+    },
+    "design": "01-channelled-support-face",
+    "triangles": 82,
+    "vertices": 246,
+    "sha256": "618ce58cbcf975b4276b74c698893f595780363780419b92546e1ef6f03b7e8e"
+  },
+  {
+    "file": "05-tiered-crown-housebank.glb",
+    "faceId": 230,
+    "source": {
+      "piece": "22490",
+      "row": 261171,
+      "activePieceIndex": 22340,
+      "group": "2679",
+      "cell": "6,5,2",
+      "center": [
+        188.557,
+        349.75,
+        -87.698
+      ],
+      "half": [
+        6.4,
+        19.75,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.8193672187542994,
+        "z": 0,
+        "w": 0.573269012620466
+      },
+      "face": 4,
+      "paint": {
+        "as": 64,
+        "tint": 119,
+        "pitch": 2.9
+      },
+      "meshHash": "99850e7e8ec709f738c2b04e2bc6e42815a4e9cd9236263bee6f6699e4cbea9e",
+      "phase": 0,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 191
+    },
+    "design": "05-tiered-crown-housebank",
+    "triangles": 288,
+    "vertices": 864,
+    "sha256": "d4ee46d969f455a928f0db51308d9f0bd758ea86965ae223dff0fb6d544b3d12"
+  }
+]

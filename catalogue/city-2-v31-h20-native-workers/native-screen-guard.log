@@ -1,0 +1,12 @@
+115205 triangles, 9008 raster candidates
+126069 triangles, 9307 raster candidates
+115205 triangles, 26205 raster candidates
+126069 triangles, 26536 raster candidates
+115205 triangles, 23805 raster candidates
+126069 triangles, 25412 raster candidates
+115205 triangles, 3355 raster candidates
+126069 triangles, 4325 raster candidates
+{'lens': 0, 'camera': 'inspection/whole-city-1891-1893-1896-1899 current exact authored source eye, re-aimed inspection; current H20 selected source FAR cells only', 'stockSelectedOwnerPixels': 47205, 'guardedStockSelectedFaceFirstHitPixels': 33516, 'protectedChangedFirstHitSamples': 0, 'offTargetStockFirstHitCount': 193304, 'offTargetMoveSamples': 0, 'failedFaces': [], 'maxGuardedWorldPositionDeltaM': 1.8688123647942946e-05}
+{'lens': 1, 'camera': 'golden/whole-city verified current authored route eye/aim; current H20 selected source FAR cells only', 'stockSelectedOwnerPixels': 5043, 'guardedStockSelectedFaceFirstHitPixels': 3453, 'protectedChangedFirstHitSamples': 0, 'offTargetStockFirstHitCount': 53127, 'offTargetMoveSamples': 0, 'failedFaces': [], 'maxGuardedWorldPositionDeltaM': 3.145679951185349e-05}
+{'lens': 2, 'camera': 'golden/square-from-above verified current authored route eye/aim; current H20 selected source FAR cells only', 'stockSelectedOwnerPixels': 11130, 'guardedStockSelectedFaceFirstHitPixels': 6470, 'protectedChangedFirstHitSamples': 0, 'offTargetStockFirstHitCount': 390846, 'offTargetMoveSamples': 0, 'failedFaces': [], 'maxGuardedWorldPositionDeltaM': 4.9591064453125e-05}
+{'lens': 3, 'camera': 'inspection/square-from-above-476-481 current exact authored source eye, re-aimed inspection; current H20 selected source FAR cells only', 'stockSelectedOwnerPixels': 60737, 'guardedStockSelectedFaceFirstHitPixels': 36913, 'protectedChangedFirstHitSamples': 0, 'offTargetStockFirstHitCount': 262997, 'offTargetMoveSamples': 0, 'failedFaces': [], 'maxGuardedWorldPositionDeltaM': 3.0517578125e-05}

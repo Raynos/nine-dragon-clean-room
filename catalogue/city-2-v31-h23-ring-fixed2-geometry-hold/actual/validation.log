@@ -1,0 +1,316 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "scope": "Actual frozen H22 current source native group0 ring geometry with fixed single-sample authored viewport. Raw CDP native raster and same-render raw RGBA16F archive independently verified; deterministic linear RGBA box-mean/CPU ACES RGB diagnostic is derived, not native screenshot. Prior H22 hardware-MSAA strict holds unchanged. No gameplay or full game renderer claim.",
+  "lens": "desktop-river",
+  "fixedScale": 2,
+  "rawSize": [
+    1120,
+    700
+  ],
+  "derivedSize": [
+    560,
+    350
+  ],
+  "viewOffset": {
+    "virtualWidth": 960,
+    "virtualHeight": 600,
+    "x": 233,
+    "y": 0,
+    "width": 560,
+    "height": 350,
+    "selectionScore": 62470.0
+  },
+  "sourceOwnerCount": 12,
+  "heldPriorHardwareMSAAUnchanged": true,
+  "actualComplete": true,
+  "strictThisFixedSourcePolicyPass": false,
+  "presentation": "HOLD",
+  "errors": [],
+  "availableFrames": [
+    "cold-stock",
+    "stock-a",
+    "stock-b",
+    "stock-c",
+    "optional-stock-no-depth",
+    "optional-stock-depth",
+    "candidate-no-depth-a",
+    "candidate-no-depth-b",
+    "candidate-depth-a",
+    "candidate-depth-b",
+    "restored-stock-depth",
+    "restored-original-a",
+    "restored-original-b"
+  ],
+  "missingFrames": [],
+  "actualGPUExactStockCandidateAndContextRestored": true,
+  "initialActualGPUBytes": 5400036,
+  "initialContextGPUBytes": 2943840,
+  "actualGPUIntendedChangedBytes": 436134,
+  "allStrictRawPreToneDerivedControlsExact": false,
+  "candidateVsOptionalStockDepth": {
+    "nativeRaw": {
+      "pixelsChanged": 46733,
+      "atLeast8": 9742,
+      "max": 169
+    },
+    "derivedDisplay": {
+      "pixelsChanged": 11430,
+      "atLeast8": 2567,
+      "max": 153
+    },
+    "nativeOffTarget": {
+      "pixelsChanged": 0,
+      "atLeast8": 0,
+      "max": 0
+    },
+    "derivedOffTarget": {
+      "pixelsChanged": 0,
+      "atLeast8": 0,
+      "max": 0
+    },
+    "nativePreToneExact": false,
+    "derivedLinearExact": false,
+    "derivedRGBExact": false,
+    "rawFixturePreToneExact": false,
+    "derivedFixtureLinearExact": false,
+    "derivedFixtureRGBExact": false,
+    "actualHoleInterior": {
+      "rawPixels": 18445,
+      "rawDifference": {
+        "pixelsChanged": 3626,
+        "atLeast8": 43,
+        "max": 125
+      },
+      "derivedPixels": 3748,
+      "derivedDifference": {
+        "pixelsChanged": 651,
+        "atLeast8": 14,
+        "max": 81
+      }
+    },
+    "actualFixtureInterior": {
+      "rawPixels": 1808,
+      "rawDifference": {
+        "pixelsChanged": 534,
+        "atLeast8": 1,
+        "max": 49
+      },
+      "derivedPixels": 307,
+      "derivedDifference": {
+        "pixelsChanged": 81,
+        "atLeast8": 0,
+        "max": 2
+      }
+    },
+    "nominalInterior": {
+      "rawPixels": 47163,
+      "rawDifference": {
+        "pixelsChanged": 15380,
+        "atLeast8": 175,
+        "max": 125
+      },
+      "derivedPixels": 10287,
+      "derivedDifference": {
+        "pixelsChanged": 3076,
+        "atLeast8": 62,
+        "max": 120
+      }
+    },
+    "fixtureInteriorUnion": {
+      "rawPixels": 47199,
+      "rawDifference": {
+        "pixelsChanged": 15382,
+        "atLeast8": 175,
+        "max": 125
+      },
+      "derivedPixels": 10291,
+      "derivedDifference": {
+        "pixelsChanged": 3076,
+        "atLeast8": 62,
+        "max": 120
+      }
+    }
+  },
+  "candidateGeometryNoDepthVsOptionalStock": {
+    "nativeRaw": {
+      "pixelsChanged": 46580,
+      "atLeast8": 6575,
+      "max": 169
+    },
+    "derivedDisplay": {
+      "pixelsChanged": 11373,
+      "atLeast8": 1662,
+      "max": 153
+    },
+    "nativeOffTarget": {
+      "pixelsChanged": 0,
+      "atLeast8": 0,
+      "max": 0
+    },
+    "derivedOffTarget": {
+      "pixelsChanged": 0,
+      "atLeast8": 0,
+      "max": 0
+    },
+    "nativePreToneExact": false,
+    "derivedLinearExact": false,
+    "derivedRGBExact": false,
+    "rawFixturePreToneExact": false,
+    "derivedFixtureLinearExact": false,
+    "derivedFixtureRGBExact": false,
+    "actualHoleInterior": {
+      "rawPixels": 18445,
+      "rawDifference": {
+        "pixelsChanged": 3626,
+        "atLeast8": 43,
+        "max": 125
+      },
+      "derivedPixels": 3748,
+      "derivedDifference": {
+        "pixelsChanged": 651,
+        "atLeast8": 14,
+        "max": 81
+      }
+    },
+    "actualFixtureInterior": {
+      "rawPixels": 1808,
+      "rawDifference": {
+        "pixelsChanged": 534,
+        "atLeast8": 1,
+        "max": 49
+      },
+      "derivedPixels": 307,
+      "derivedDifference": {
+        "pixelsChanged": 81,
+        "atLeast8": 0,
+        "max": 2
+      }
+    },
+    "nominalInterior": {
+      "rawPixels": 47163,
+      "rawDifference": {
+        "pixelsChanged": 15380,
+        "atLeast8": 175,
+        "max": 125
+      },
+      "derivedPixels": 10287,
+      "derivedDifference": {
+        "pixelsChanged": 3076,
+        "atLeast8": 62,
+        "max": 120
+      }
+    },
+    "fixtureInteriorUnion": {
+      "rawPixels": 47199,
+      "rawDifference": {
+        "pixelsChanged": 15382,
+        "atLeast8": 175,
+        "max": 125
+      },
+      "derivedPixels": 10291,
+      "derivedDifference": {
+        "pixelsChanged": 3076,
+        "atLeast8": 62,
+        "max": 120
+      }
+    }
+  },
+  "physicalDepthOnly": {
+    "nativeRaw": {
+      "pixelsChanged": 9401,
+      "atLeast8": 7666,
+      "max": 23
+    },
+    "derivedDisplay": {
+      "pixelsChanged": 2621,
+      "atLeast8": 2067,
+      "max": 23
+    },
+    "nativeOffTarget": {
+      "pixelsChanged": 6,
+      "atLeast8": 2,
+      "max": 9
+    },
+    "derivedOffTarget": {
+      "pixelsChanged": 4,
+      "atLeast8": 0,
+      "max": 5
+    },
+    "nativePreToneExact": false,
+    "derivedLinearExact": false,
+    "derivedRGBExact": false,
+    "rawFixturePreToneExact": true,
+    "derivedFixtureLinearExact": true,
+    "derivedFixtureRGBExact": true,
+    "actualHoleInterior": {
+      "rawPixels": 18445,
+      "rawDifference": {
+        "pixelsChanged": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedPixels": 3748,
+      "derivedDifference": {
+        "pixelsChanged": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "actualFixtureInterior": {
+      "rawPixels": 1808,
+      "rawDifference": {
+        "pixelsChanged": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedPixels": 307,
+      "derivedDifference": {
+        "pixelsChanged": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "nominalInterior": {
+      "rawPixels": 47163,
+      "rawDifference": {
+        "pixelsChanged": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedPixels": 10287,
+      "derivedDifference": {
+        "pixelsChanged": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "fixtureInteriorUnion": {
+      "rawPixels": 47199,
+      "rawDifference": {
+        "pixelsChanged": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedPixels": 10291,
+      "derivedDifference": {
+        "pixelsChanged": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    }
+  },
+  "actualFixtureRGBAndPreToneInteriorsExact": false,
+  "actualOffTargetRawAndDerivedZero": false,
+  "meaningfulImpactThresholdSameH22AtLeast8RGBPixels": 100,
+  "meaningfulImpactRawAndDerived": true,
+  "boards": [
+    {
+      "file": "native-raw-HOLD.jpg",
+      "sha256": "7773aac8d62ed1c91b8e771bdcb2a29fbed25608290f2d9c377959b27c4445a2"
+    },
+    {
+      "file": "derived-display-HOLD.jpg",
+      "sha256": "ac61457dfbc076413e39881ce2db2010b73bbce06163a301a9e84ef025ad81cb"
+    }
+  ]
+}

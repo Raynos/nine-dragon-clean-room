@@ -1,0 +1,91 @@
+{
+  "scope": "Actual GLB position buffers and node matrices loaded into Three.js CPU objects; generic opaque static instance helper executed, per-mesh ordering and all original matrix instances checked, original transparent objects preserved exactly. Textures not decoded and no GPU/render/gameplay/performance claim.",
+  "threeRevision": "187",
+  "models": [
+    {
+      "model": "broad-industrial-casting-mould-gallery.glb",
+      "originalActualGLBNodes": 495,
+      "actualSceneMeshObjectsAfterCPUHelper": 22,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 495,
+      "maxLocalMatrixElementDifferenceFromOriginal": 7.629394538355427e-7,
+      "stats": {
+        "sourceMeshes": 495,
+        "eligibleOpaque": 495,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 493,
+        "newInstancedMeshes": 20,
+        "estimatedOpaqueDrawObjectsSaved": 473
+      }
+    },
+    {
+      "model": "long-masonry-ice-distribution-cold-store-hall.glb",
+      "originalActualGLBNodes": 702,
+      "actualSceneMeshObjectsAfterCPUHelper": 16,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 702,
+      "maxLocalMatrixElementDifferenceFromOriginal": 9.155273446026513e-7,
+      "stats": {
+        "sourceMeshes": 702,
+        "eligibleOpaque": 702,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 700,
+        "newInstancedMeshes": 14,
+        "estimatedOpaqueDrawObjectsSaved": 686
+      }
+    },
+    {
+      "model": "stacked-communal-cooking-terrace-arcade.glb",
+      "originalActualGLBNodes": 747,
+      "actualSceneMeshObjectsAfterCPUHelper": 24,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 747,
+      "maxLocalMatrixElementDifferenceFromOriginal": 8.392333974427402e-7,
+      "stats": {
+        "sourceMeshes": 747,
+        "eligibleOpaque": 747,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 746,
+        "newInstancedMeshes": 23,
+        "estimatedOpaqueDrawObjectsSaved": 723
+      }
+    },
+    {
+      "model": "three-level-silk-paper-drying-hall.glb",
+      "originalActualGLBNodes": 1119,
+      "actualSceneMeshObjectsAfterCPUHelper": 18,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 1119,
+      "maxLocalMatrixElementDifferenceFromOriginal": 7.629394538355427e-7,
+      "stats": {
+        "sourceMeshes": 1119,
+        "eligibleOpaque": 1119,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 1117,
+        "newInstancedMeshes": 16,
+        "estimatedOpaqueDrawObjectsSaved": 1101
+      }
+    },
+    {
+      "model": "twin-parcel-sorting-wing-bridge-hall.glb",
+      "originalActualGLBNodes": 2330,
+      "actualSceneMeshObjectsAfterCPUHelper": 22,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 2330,
+      "maxLocalMatrixElementDifferenceFromOriginal": 4.699707023547717e-7,
+      "stats": {
+        "sourceMeshes": 2330,
+        "eligibleOpaque": 2330,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 2328,
+        "newInstancedMeshes": 20,
+        "estimatedOpaqueDrawObjectsSaved": 2308
+      }
+    }
+  ]
+}

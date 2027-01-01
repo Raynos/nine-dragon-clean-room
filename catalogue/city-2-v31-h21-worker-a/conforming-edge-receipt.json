@@ -1,0 +1,127 @@
+{
+  "sourceFaces": 180,
+  "facesWithStitchedAlignedEdges": 0,
+  "trianglesAddedByConforming": 0,
+  "finalOutwardTriangles": 18936,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "17-village-forty-one-metre-broad-stack": {
+      "faces": 4,
+      "finalTriangles": 3088,
+      "trianglesAddedByConforming": 0
+    },
+    "20-bridge-thin-phase65-service-spine": {
+      "faces": 4,
+      "finalTriangles": 48,
+      "trianglesAddedByConforming": 0
+    },
+    "02-radio-mid-coffered-court": {
+      "faces": 12,
+      "finalTriangles": 1304,
+      "trianglesAddedByConforming": 0
+    },
+    "01-radio-low-recessed-facade": {
+      "faces": 12,
+      "finalTriangles": 864,
+      "trianglesAddedByConforming": 0
+    },
+    "13-forty-four-metre-pool-service-rhythm": {
+      "faces": 4,
+      "finalTriangles": 2120,
+      "trianglesAddedByConforming": 0
+    },
+    "12-low-square-masks-plinth": {
+      "faces": 8,
+      "finalTriangles": 16,
+      "trianglesAddedByConforming": 0
+    },
+    "11-slim-phase68-occupied-cottages": {
+      "faces": 20,
+      "finalTriangles": 552,
+      "trianglesAddedByConforming": 0
+    },
+    "05-dragon-slim-phase66-shaft": {
+      "faces": 16,
+      "finalTriangles": 544,
+      "trianglesAddedByConforming": 0
+    },
+    "22-phase70-compact-cottages": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "10-tall-radio-housing-courts": {
+      "faces": 12,
+      "finalTriangles": 1384,
+      "trianglesAddedByConforming": 0
+    },
+    "08-wide-fourteen-metre-73-terrace": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "16-bridge-phase67-shallow-ribbon": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "15-bridge-phase69-shallow-rim": {
+      "faces": 4,
+      "finalTriangles": 40,
+      "trianglesAddedByConforming": 0
+    },
+    "04-fifty-three-metre-crown-bearing-ribs": {
+      "faces": 12,
+      "finalTriangles": 3704,
+      "trianglesAddedByConforming": 0
+    },
+    "09-square-nine-metre-stepped-spandrel": {
+      "faces": 4,
+      "finalTriangles": 608,
+      "trianglesAddedByConforming": 0
+    },
+    "18-forty-seven-metre-ribbed-shaft": {
+      "faces": 4,
+      "finalTriangles": 1528,
+      "trianglesAddedByConforming": 0
+    },
+    "19-eighteen-metre-courtyard-cassette": {
+      "faces": 12,
+      "finalTriangles": 784,
+      "trianglesAddedByConforming": 0
+    },
+    "23-twelve-metre-residential-courtyard": {
+      "faces": 4,
+      "finalTriangles": 248,
+      "trianglesAddedByConforming": 0
+    },
+    "06-cross-district-21m-jamb-grid": {
+      "faces": 4,
+      "finalTriangles": 88,
+      "trianglesAddedByConforming": 0
+    },
+    "21-phase64-compact-cottages": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "14-still-pool-compact-deep-terraces": {
+      "faces": 12,
+      "finalTriangles": 152,
+      "trianglesAddedByConforming": 0
+    },
+    "07-still-pool-low-gallery-belt": {
+      "faces": 4,
+      "finalTriangles": 608,
+      "trianglesAddedByConforming": 0
+    },
+    "03-bridge-mid-terrace-cassette": {
+      "faces": 12,
+      "finalTriangles": 1224,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

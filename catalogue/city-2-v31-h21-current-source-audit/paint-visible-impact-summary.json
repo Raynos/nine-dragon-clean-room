@@ -1,0 +1,5069 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "scope": "68 historical native source camera rankings exact-current-stock rejoin; wall samples pooled across different camera rays, NOT unique screen pixels or city %; original far not possibly covered by district cards; source candidate status only reflects exact geometry ledgers, not shader/admission/installation. No new models. Next candidate selection by shader family and current source camera coverage.",
+  "references": 15412,
+  "skipped": {
+    "near/cover/skyline": 1251
+  },
+  "rows": 6357,
+  "families": [
+    {
+      "toneFamily": 64,
+      "category": "housing facade",
+      "sourceWallSamples": 941114,
+      "selectedStockSamples": 956009,
+      "exactOriginalRows": 1621,
+      "stableOwners": 1606,
+      "priorCandidateStatusByRow": {
+        "legacy-physical-only": 91,
+        "exact-candidate-row": 1021,
+        "no-exact-geometry-candidate": 135,
+        "held-only": 374
+      },
+      "wallSamplesByCandidateStatus": {
+        "exact-candidate-row": 708268,
+        "held-only": 150389,
+        "legacy-physical-only": 59366,
+        "no-exact-geometry-candidate": 23091
+      },
+      "topFullLens": [
+        [
+          "archive/dive-9000ms",
+          96723
+        ],
+        [
+          "zone/tea-terraces",
+          92612
+        ],
+        [
+          "golden/whole-city",
+          67773
+        ],
+        [
+          "zone/rain-garden",
+          66228
+        ],
+        [
+          "golden/square-from-above",
+          62812
+        ],
+        [
+          "archive/wide-4000ms",
+          50324
+        ],
+        [
+          "golden/tea-hill",
+          41895
+        ],
+        [
+          "zone/hanging-village",
+          40652
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "golden/square-from-above",
+          4777
+        ],
+        [
+          "golden/whole-city",
+          2172
+        ],
+        [
+          "golden/bridges",
+          1857
+        ],
+        [
+          "harbour/wide-3000ms",
+          1687
+        ],
+        [
+          "golden/tea-hill",
+          1511
+        ],
+        [
+          "golden/train-bridge",
+          1454
+        ],
+        [
+          "golden/carp-on-cables",
+          1438
+        ],
+        [
+          "archive/dive-9000ms",
+          1354
+        ]
+      ],
+      "toneSamples": {
+        "68": 376888,
+        "73": 74640,
+        "75": 21544,
+        "66": 80561,
+        "64": 125343,
+        "72": 39053,
+        "67": 9752,
+        "70": 35110,
+        "71": 130113,
+        "74": 5606,
+        "65": 6536,
+        "69": 35968
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "22427",
+          "cell": "7,4,6",
+          "row": 261111,
+          "group": "2670",
+          "nativeHash": "66dba3ce779cca93f689ccaf81097643c32e3e72609e88649fa9ea2e1a634ab9",
+          "paint": 68,
+          "center": [
+            230.3,
+            272.07,
+            152.505
+          ],
+          "half": [
+            5.4,
+            19.030000000000005,
+            5.75
+          ],
+          "status": "legacy-physical-only",
+          "wallSamples": 14818,
+          "lenses": {
+            "golden/own-window": 479,
+            "golden/whole-city": 528,
+            "zone/station-road": 13811
+          }
+        },
+        {
+          "sourceId": "18788",
+          "cell": "1,3,3",
+          "row": 256478,
+          "group": "1963",
+          "nativeHash": "e1b3df6e968850555c6cfb0006c4071f7c9a7ca8c66ba98f92420fdf9f2988f0",
+          "paint": 68,
+          "center": [
+            -156.4,
+            220.65,
+            -12
+          ],
+          "half": [
+            4.599999999999994,
+            28.650000000000006,
+            6.300000000000001
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 14194,
+          "lenses": {
+            "archive/dive-9000ms": 3685,
+            "archive/wide-4000ms": 107,
+            "golden/tea-hill": 844,
+            "golden/whole-city": 2,
+            "harbour/dive-4500ms": 7234,
+            "harbour/wide-6000ms": 2322
+          }
+        },
+        {
+          "sourceId": "21893",
+          "cell": "0,5,3",
+          "row": 260581,
+          "group": "2649",
+          "nativeHash": "b53e57df57980bed65296af5644b2225de22b32b6a2e0a2dd3755695be0abf63",
+          "paint": 68,
+          "center": [
+            -219.624,
+            353.75,
+            -18.853
+          ],
+          "half": [
+            6.4,
+            28.75,
+            5.75
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 13632,
+          "lenses": {
+            "archive/dive-9000ms": 4446,
+            "archive/wide-4000ms": 6239,
+            "golden/from-the-temple": 1012,
+            "golden/tea-hill": 1454,
+            "golden/whole-city": 481
+          }
+        },
+        {
+          "sourceId": "21891",
+          "cell": "1,5,0",
+          "row": 260579,
+          "group": "2648",
+          "nativeHash": "7a4059ada5f538321ae2b8bb1d6813d6a7ddcb1be92d52e9af31acaadf15a114",
+          "paint": 68,
+          "center": [
+            -177.598,
+            349.25,
+            -224.796
+          ],
+          "half": [
+            5.4,
+            24.25,
+            5.75
+          ],
+          "status": "legacy-physical-only",
+          "wallSamples": 13315,
+          "lenses": {
+            "archive/wide-4000ms": 173,
+            "golden/carp-on-cables": 7737,
+            "golden/from-the-temple": 337,
+            "golden/hanging-houses": 3289,
+            "golden/tea-hill": 1047,
+            "golden/train-bridge": 4,
+            "harbour/wide-3000ms": 488,
+            "zone/still-pool": 240
+          }
+        },
+        {
+          "sourceId": "18824",
+          "cell": "1,4,4",
+          "row": 256514,
+          "group": "1966",
+          "nativeHash": "f4c29c15f793937500d652ae73382b74eab8dcbc5e9162ac01d86c21564f4d74",
+          "paint": 68,
+          "center": [
+            -189.6,
+            272,
+            10.600000000000001
+          ],
+          "half": [
+            2.4000000000000057,
+            16,
+            6.000000000000001
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 11797,
+          "lenses": {
+            "archive/dive-9000ms": 2846,
+            "archive/wide-4000ms": 4218,
+            "golden/own-window": 221,
+            "golden/tea-hill": 514,
+            "golden/whole-city": 252,
+            "harbour/wide-6000ms": 3746
+          }
+        },
+        {
+          "sourceId": "21895",
+          "cell": "0,5,4",
+          "row": 260583,
+          "group": "2650",
+          "nativeHash": "d8da8b69195cd94a61782b238be66b5c5558d2fc387d0ded85a6d256612c34ca",
+          "paint": 68,
+          "center": [
+            -224.622,
+            349.25,
+            2.991
+          ],
+          "half": [
+            5.4,
+            24.25,
+            5.75
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 11013,
+          "lenses": {
+            "archive/dive-9000ms": 3421,
+            "archive/wide-4000ms": 5745,
+            "golden/from-the-temple": 253,
+            "golden/tea-hill": 1243,
+            "golden/whole-city": 351
+          }
+        },
+        {
+          "sourceId": "21879",
+          "cell": "0,4,5",
+          "row": 260567,
+          "group": "2642",
+          "nativeHash": "a90ba25c9b3b77b619095762df5c62bccd63f12bd571b64a359c2572ad4315cf",
+          "paint": 68,
+          "center": [
+            -224.882,
+            277.45,
+            115.494
+          ],
+          "half": [
+            7.4,
+            27.45,
+            5.75
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 10035,
+          "lenses": {
+            "archive/dive-9000ms": 5900,
+            "golden/own-window": 902,
+            "golden/tea-hill": 1738,
+            "golden/whole-city": 704,
+            "harbour/wide-6000ms": 791
+          }
+        },
+        {
+          "sourceId": "21905",
+          "cell": "0,5,5",
+          "row": 260593,
+          "group": "2655",
+          "nativeHash": "8177c4934895506e40c4109e120891210ebe809f9aff2443f6220424c0698f09",
+          "paint": 68,
+          "center": [
+            -237.856,
+            351.35,
+            92.576
+          ],
+          "half": [
+            6.4,
+            26.35,
+            5.3275
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 9387,
+          "lenses": {
+            "archive/dive-9000ms": 5334,
+            "golden/masks": 633,
+            "golden/own-window": 170,
+            "golden/tea-hill": 1430,
+            "golden/whole-city": 537,
+            "zone/mill-roofs": 1283
+          }
+        },
+        {
+          "sourceId": "22480",
+          "cell": "7,5,3",
+          "row": 261164,
+          "group": "2674",
+          "nativeHash": "cb9c1a27e7a9ed508e6887b1661c56f0417ea85c5b1127123fd3387f9e6e92d0",
+          "paint": 64,
+          "center": [
+            218.892,
+            357.8,
+            -12.641
+          ],
+          "half": [
+            7.4,
+            27.8,
+            5.75
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 9198,
+          "lenses": {
+            "archive/wide-2000ms": 4110,
+            "golden/whole-city": 789,
+            "harbour/wide-1500ms": 4299
+          }
+        },
+        {
+          "sourceId": "21903",
+          "cell": "0,5,5",
+          "row": 260591,
+          "group": "2654",
+          "nativeHash": "d7da813e3cb6590eb2e8190d5aac3ad0838482aee2d626209547d56ddb8302dc",
+          "paint": 68,
+          "center": [
+            -233.171,
+            348.45,
+            74.932
+          ],
+          "half": [
+            5.4,
+            23.45,
+            5.75
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 8768,
+          "lenses": {
+            "archive/dive-9000ms": 4115,
+            "golden/masks": 360,
+            "golden/own-window": 1272,
+            "golden/tea-hill": 1215,
+            "golden/whole-city": 383,
+            "zone/mill-roofs": 1423
+          }
+        },
+        {
+          "sourceId": "18786",
+          "cell": "1,3,4",
+          "row": 256476,
+          "group": "1963",
+          "nativeHash": "6efb24c9c52abcc4e8d71e9d068967f0fde05cfb986f2c1c25933f08efd82b85",
+          "paint": 68,
+          "center": [
+            -162.6,
+            220.65,
+            10.6
+          ],
+          "half": [
+            10.400000000000006,
+            28.650000000000006,
+            6.299999999999999
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 8338,
+          "lenses": {
+            "archive/dive-9000ms": 5768,
+            "golden/tea-hill": 396,
+            "golden/whole-city": 11,
+            "harbour/wide-6000ms": 2163
+          }
+        },
+        {
+          "sourceId": "18813",
+          "cell": "1,4,4",
+          "row": 256503,
+          "group": "1963",
+          "nativeHash": "888d245148923d106dccc27c386511a271bcae384c0a9f62ff4e28c1ae70a407",
+          "paint": 73,
+          "center": [
+            -157,
+            262.5,
+            10.600000000000001
+          ],
+          "half": [
+            4.5,
+            6.5,
+            6.000000000000001
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 7221,
+          "lenses": {
+            "archive/dive-9000ms": 2050,
+            "archive/wide-4000ms": 1526,
+            "golden/own-window": 526,
+            "golden/tea-hill": 218,
+            "golden/whole-city": 119,
+            "harbour/wide-6000ms": 2782
+          }
+        }
+      ],
+      "shaderContract": "cityWalls facade: original 3m storey and native phase",
+      "proposedTest": "one whole source owner at a time; use exact fronts/bays, original closed windows and worker aperture margins; geometry + broad material"
+    },
+    {
+      "toneFamily": 80,
+      "category": "barred-window back wall",
+      "sourceWallSamples": 926976,
+      "selectedStockSamples": 931333,
+      "exactOriginalRows": 1456,
+      "stableOwners": 1442,
+      "priorCandidateStatusByRow": {
+        "exact-candidate-row": 992,
+        "legacy-physical-only": 5,
+        "no-exact-geometry-candidate": 277,
+        "held-only": 182
+      },
+      "wallSamplesByCandidateStatus": {
+        "exact-candidate-row": 574702,
+        "held-only": 125921,
+        "no-exact-geometry-candidate": 207104,
+        "legacy-physical-only": 19249
+      },
+      "topFullLens": [
+        [
+          "zone/golden-carp",
+          95943
+        ],
+        [
+          "zone/mask-yard",
+          92908
+        ],
+        [
+          "golden/train-bridge",
+          85640
+        ],
+        [
+          "golden/square-from-above",
+          81230
+        ],
+        [
+          "archive/wide-4000ms",
+          80832
+        ],
+        [
+          "golden/masks",
+          72794
+        ],
+        [
+          "harbour/wide-3000ms",
+          68455
+        ],
+        [
+          "golden/bridges",
+          47986
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "golden/river",
+          27204
+        ],
+        [
+          "golden/bridges",
+          25308
+        ],
+        [
+          "zone/riverside",
+          25217
+        ],
+        [
+          "harbour/wide-3000ms",
+          21593
+        ],
+        [
+          "zone/golden-carp",
+          20427
+        ],
+        [
+          "golden/train-bridge",
+          20007
+        ],
+        [
+          "archive/wide-4000ms",
+          19670
+        ],
+        [
+          "harbour/dive-4500ms",
+          12005
+        ]
+      ],
+      "toneSamples": {
+        "80": 926976
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "2921",
+          "cell": "3,3,6",
+          "row": 237714,
+          "group": "294",
+          "nativeHash": "0412c38d8b1925ffc06970225451c43f351106381235fb0d0751de3fa92c11e8",
+          "paint": 80,
+          "center": [
+            -40.225,
+            218.167,
+            144.828
+          ],
+          "half": [
+            8.55,
+            30.9335,
+            2.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 34662,
+          "lenses": {
+            "golden/masks": 4,
+            "golden/square-from-above": 34612,
+            "golden/whole-city": 10,
+            "zone/mask-yard": 36
+          }
+        },
+        {
+          "sourceId": "2954",
+          "cell": "4,3,6",
+          "row": 237747,
+          "group": "303",
+          "nativeHash": "5bb72ac58d2f769ee27e599cc3c680d7176c636a39e44f7dd630cf21c68b6cda",
+          "paint": 80,
+          "center": [
+            41.945,
+            218.167,
+            148.022
+          ],
+          "half": [
+            8.55,
+            30.9335,
+            2.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 17826,
+          "lenses": {
+            "golden/masks": 8683,
+            "golden/whole-city": 815,
+            "zone/mask-yard": 8328
+          }
+        },
+        {
+          "sourceId": "686",
+          "cell": "4,2,6",
+          "row": 235545,
+          "group": "180",
+          "nativeHash": "af1f1f4d6707e1a65c25710c76acdeb29b83bf29a50af826af6304abb93adec6",
+          "paint": 80,
+          "center": [
+            47.993,
+            181.7,
+            161.868
+          ],
+          "half": [
+            7.71,
+            39.4,
+            1.3
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 12780,
+          "lenses": {
+            "golden/masks": 6220,
+            "golden/whole-city": 939,
+            "zone/mask-yard": 5621
+          }
+        },
+        {
+          "sourceId": "383",
+          "cell": "2,1,2",
+          "row": 235227,
+          "group": "104",
+          "nativeHash": "fc02117124bd9c08b0513bab5c9d9de563090bb59f105a247581ff97a2633702",
+          "paint": 80,
+          "center": [
+            -88.75,
+            120.2,
+            -65.297
+          ],
+          "half": [
+            7.65,
+            18.9,
+            1.3
+          ],
+          "status": "legacy-physical-only",
+          "wallSamples": 10859,
+          "lenses": {
+            "golden/bridges": 10859
+          }
+        },
+        {
+          "sourceId": "14",
+          "cell": "3,1,0",
+          "row": 234858,
+          "group": "0",
+          "nativeHash": "7ae1310baeeb16f1724ed9dde3d03f7349a322ec943931462f096dfa9cea9997",
+          "paint": 80,
+          "center": [
+            -46.656,
+            79.5,
+            -232.747
+          ],
+          "half": [
+            4.678,
+            15.5,
+            13
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 10429,
+          "lenses": {
+            "golden/bridges": 1047,
+            "golden/river": 4657,
+            "zone/riverside": 4725
+          }
+        },
+        {
+          "sourceId": "42117",
+          "cell": "5,2,5",
+          "row": 290803,
+          "group": "627",
+          "nativeHash": "00a9a428ba9ddf87073ce33b224b3e58262edce988f969b9e2515889370dedd5",
+          "paint": 80,
+          "center": [
+            115.737,
+            190.75,
+            96.713
+          ],
+          "half": [
+            4.4795,
+            5.25,
+            1.8965
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 9545,
+          "lenses": {
+            "golden/masks": 4755,
+            "golden/square-from-above": 649,
+            "zone/mask-yard": 4141
+          }
+        },
+        {
+          "sourceId": "42022",
+          "cell": "5,2,5",
+          "row": 290708,
+          "group": "627",
+          "nativeHash": "829c5c27c8cd8f3f7b2e1775da1089714e8bc616e94cf3b0c757cf9f55a7c3b0",
+          "paint": 80,
+          "center": [
+            107.374,
+            190.75,
+            98.377
+          ],
+          "half": [
+            4.4795,
+            5.25,
+            1.8965
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 9337,
+          "lenses": {
+            "golden/masks": 4693,
+            "golden/square-from-above": 1049,
+            "zone/mask-yard": 3595
+          }
+        },
+        {
+          "sourceId": "30718",
+          "cell": "4,2,4",
+          "row": 279081,
+          "group": "445",
+          "nativeHash": "21d07c5bb555ddee30d038c8a24928b7163b19c3cfe5acecbb309155d8c1a6fb",
+          "paint": 80,
+          "center": [
+            50.289,
+            152.76,
+            8.756
+          ],
+          "half": [
+            4.9785,
+            7.24,
+            1.9225
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 8432,
+          "lenses": {
+            "zone/mask-yard": 8432
+          }
+        },
+        {
+          "sourceId": "41863",
+          "cell": "5,3,5",
+          "row": 290549,
+          "group": "627",
+          "nativeHash": "d7b475753b1f1a222bfe2b0c7840fa008bf4efff16219bdbbfa01655e9584795",
+          "paint": 80,
+          "center": [
+            92.51,
+            235.75,
+            106.504
+          ],
+          "half": [
+            4.4475,
+            8.75,
+            1.732
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 7984,
+          "lenses": {
+            "golden/masks": 2999,
+            "golden/square-from-above": 4318,
+            "zone/mask-yard": 667
+          }
+        },
+        {
+          "sourceId": "13",
+          "cell": "3,1,0",
+          "row": 234857,
+          "group": "0",
+          "nativeHash": "1673c5a914a1ad75487d20648b1f4c71e306c8eba8e02ab1a344fecae78b5675",
+          "paint": 80,
+          "center": [
+            -37.768,
+            79.5,
+            -234.68
+          ],
+          "half": [
+            4.6935,
+            15.5,
+            13
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 7893,
+          "lenses": {
+            "golden/bridges": 999,
+            "golden/river": 3916,
+            "zone/riverside": 2978
+          }
+        },
+        {
+          "sourceId": "41958",
+          "cell": "5,3,5",
+          "row": 290644,
+          "group": "627",
+          "nativeHash": "80c2f701aa3f0f565a148673674d326e7880f08e626b809c35930164fdf2841f",
+          "paint": 80,
+          "center": [
+            99.573,
+            235.75,
+            101.785
+          ],
+          "half": [
+            4.4475,
+            8.75,
+            1.732
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 7755,
+          "lenses": {
+            "golden/masks": 3969,
+            "golden/square-from-above": 3396,
+            "zone/mask-yard": 390
+          }
+        },
+        {
+          "sourceId": "41927",
+          "cell": "5,2,5",
+          "row": 290613,
+          "group": "627",
+          "nativeHash": "76b8488698c6ae5ef5107fd4637eef81728d3d782fbe9be46ff2cadf4beb04df",
+          "paint": 80,
+          "center": [
+            99.496,
+            190.75,
+            101.64
+          ],
+          "half": [
+            4.4795,
+            5.25,
+            1.8965
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 6874,
+          "lenses": {
+            "golden/masks": 3092,
+            "golden/square-from-above": 1381,
+            "zone/mask-yard": 2401
+          }
+        }
+      ],
+      "shaderContract": "src/page/pieces.ts backOf and cityWalls facade, 3.2m storeys",
+      "proposedTest": "largest cross-district original rank; assess gentle broad vertical sections, slab relief and back-wall aperture identity separately"
+    },
+    {
+      "toneFamily": 19,
+      "category": "tin / metal and roof",
+      "sourceWallSamples": 274406,
+      "selectedStockSamples": 347365,
+      "exactOriginalRows": 435,
+      "stableOwners": 430,
+      "priorCandidateStatusByRow": {
+        "exact-candidate-row": 247,
+        "no-exact-geometry-candidate": 185,
+        "legacy-physical-only": 3
+      },
+      "wallSamplesByCandidateStatus": {
+        "exact-candidate-row": 270059,
+        "no-exact-geometry-candidate": 4314,
+        "legacy-physical-only": 33
+      },
+      "topFullLens": [
+        [
+          "golden/own-window",
+          42121
+        ],
+        [
+          "harbour/wide-3000ms",
+          41466
+        ],
+        [
+          "golden/train-bridge",
+          37564
+        ],
+        [
+          "archive/wide-4000ms",
+          34647
+        ],
+        [
+          "archive/dive-9000ms",
+          22820
+        ],
+        [
+          "archive/wide-2000ms",
+          22800
+        ],
+        [
+          "harbour/wide-1500ms",
+          20790
+        ],
+        [
+          "golden/from-the-temple",
+          16087
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "harbour/wide-3000ms",
+          815
+        ],
+        [
+          "archive/wide-4000ms",
+          804
+        ],
+        [
+          "archive/dive-9000ms",
+          688
+        ],
+        [
+          "golden/whole-city",
+          520
+        ],
+        [
+          "golden/tea-hill",
+          516
+        ],
+        [
+          "harbour/wide-6000ms",
+          264
+        ],
+        [
+          "zone/still-pool",
+          144
+        ],
+        [
+          "zone/mask-yard",
+          96
+        ]
+      ],
+      "toneSamples": {
+        "19": 274406
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "2524",
+          "cell": "2,4,3",
+          "row": 237317,
+          "group": "283",
+          "nativeHash": "da0dcb6f14e365a884b64714b614cb0d92741790b1a14cb997084aa16ef4b1df",
+          "paint": 19,
+          "center": [
+            -103.5,
+            281.593,
+            -51.120999999999995
+          ],
+          "half": [
+            53.7053767326885,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 18009,
+          "lenses": {
+            "archive/dive-9000ms": 5215,
+            "archive/wide-4000ms": 2846,
+            "golden/from-the-temple": 1291,
+            "golden/own-window": 2630,
+            "golden/tea-hill": 547,
+            "golden/train-bridge": 3976,
+            "harbour/dive-4500ms": 429,
+            "harbour/wide-3000ms": 1075
+          }
+        },
+        {
+          "sourceId": "2523",
+          "cell": "2,4,2",
+          "row": 237316,
+          "group": "283",
+          "nativeHash": "d80270a89cdad78b545c3ea649148736d900c2a7b2552dc5fbe7219a7d579c56",
+          "paint": 19,
+          "center": [
+            -103.5,
+            281.593,
+            -70.87899999999999
+          ],
+          "half": [
+            53.7053767326885,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 12016,
+          "lenses": {
+            "archive/dive-9000ms": 2005,
+            "archive/wide-4000ms": 1636,
+            "golden/from-the-temple": 1001,
+            "golden/own-window": 4348,
+            "golden/tea-hill": 8,
+            "golden/train-bridge": 409,
+            "harbour/dive-4500ms": 168,
+            "harbour/wide-3000ms": 2441
+          }
+        },
+        {
+          "sourceId": "2537",
+          "cell": "2,4,3",
+          "row": 237330,
+          "group": "283",
+          "nativeHash": "4b62ccee8a4f016892b11b3298168c932b656f28df2a175580ab336f307e6270",
+          "paint": 19,
+          "center": [
+            -80.5,
+            303.27549999999997,
+            -52.0445
+          ],
+          "half": [
+            32.00321906465036,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 10776,
+          "lenses": {
+            "archive/wide-4000ms": 1525,
+            "golden/from-the-temple": 1444,
+            "golden/own-window": 1198,
+            "golden/tea-hill": 359,
+            "golden/train-bridge": 3166,
+            "harbour/dive-4500ms": 666,
+            "harbour/wide-3000ms": 2418
+          }
+        },
+        {
+          "sourceId": "2572",
+          "cell": "5,4,2",
+          "row": 237365,
+          "group": "283",
+          "nativeHash": "358386117b9cc86ac34b265a531536d33a15ee871f49c08debdc82ced8d12ca1",
+          "paint": 19,
+          "center": [
+            80.5,
+            294.438,
+            -70.332
+          ],
+          "half": [
+            40.848735206857995,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 9124,
+          "lenses": {
+            "archive/wide-2000ms": 1166,
+            "golden/own-window": 3076,
+            "golden/train-bridge": 2132,
+            "golden/whole-city": 3,
+            "harbour/wide-1500ms": 1697,
+            "harbour/wide-3000ms": 1050
+          }
+        },
+        {
+          "sourceId": "2514",
+          "cell": "1,4,3",
+          "row": 237307,
+          "group": "283",
+          "nativeHash": "52f272a7c2e285271ebc5c9e46acbd525e0a0b645c3d205dcb3385d2cb511401",
+          "paint": 19,
+          "center": [
+            -137,
+            293.275,
+            -51.6185
+          ],
+          "half": [
+            42.01278813944629,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 8962,
+          "lenses": {
+            "archive/dive-9000ms": 2450,
+            "archive/wide-4000ms": 1896,
+            "golden/from-the-temple": 472,
+            "golden/own-window": 3361,
+            "golden/tea-hill": 524,
+            "harbour/dive-4500ms": 259
+          }
+        },
+        {
+          "sourceId": "2573",
+          "cell": "5,4,3",
+          "row": 237366,
+          "group": "283",
+          "nativeHash": "8a74a9b108e702783f6aae27dccdc6a68debe001c779f244faf0065cdcf87e97",
+          "paint": 19,
+          "center": [
+            80.5,
+            294.438,
+            -51.668
+          ],
+          "half": [
+            40.848735206857995,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 8819,
+          "lenses": {
+            "archive/wide-2000ms": 2220,
+            "golden/own-window": 1582,
+            "golden/tea-hill": 79,
+            "golden/whole-city": 5,
+            "harbour/wide-1500ms": 2781,
+            "harbour/wide-3000ms": 1578,
+            "zone/four-towers": 574
+          }
+        },
+        {
+          "sourceId": "2585",
+          "cell": "5,4,2",
+          "row": 237378,
+          "group": "283",
+          "nativeHash": "2cd796983e254d2b08fb1caf45d6ad5cb4228d2ff66e25c2a956ef0ba5e76a2b",
+          "paint": 19,
+          "center": [
+            117.5,
+            293.275,
+            -70.38149999999999
+          ],
+          "half": [
+            42.01278813944629,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 8617,
+          "lenses": {
+            "archive/wide-2000ms": 1652,
+            "golden/own-window": 3859,
+            "golden/whole-city": 28,
+            "harbour/wide-1500ms": 2127,
+            "harbour/wide-3000ms": 951
+          }
+        },
+        {
+          "sourceId": "2588",
+          "cell": "5,4,3",
+          "row": 237381,
+          "group": "283",
+          "nativeHash": "c87f2e5a0064b7f2361b1badf3a3585d29c85ed579614c5431c4d5cb890b68af",
+          "paint": 19,
+          "center": [
+            117.5,
+            264.275,
+            -50.3835
+          ],
+          "half": [
+            71.03907303202935,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 7710,
+          "lenses": {
+            "archive/wide-2000ms": 879,
+            "golden/own-window": 2523,
+            "golden/whole-city": 27,
+            "harbour/wide-1500ms": 2811,
+            "harbour/wide-3000ms": 1427,
+            "zone/bell-round": 5,
+            "zone/four-towers": 38
+          }
+        },
+        {
+          "sourceId": "2536",
+          "cell": "2,4,2",
+          "row": 237329,
+          "group": "283",
+          "nativeHash": "743ccf5f09362dcdd329f6a158f1574c18f3c21673f38524716060df922cd38c",
+          "paint": 19,
+          "center": [
+            -80.5,
+            303.27549999999997,
+            -69.9555
+          ],
+          "half": [
+            32.00321906465036,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 7194,
+          "lenses": {
+            "archive/wide-4000ms": 952,
+            "golden/from-the-temple": 888,
+            "golden/own-window": 2486,
+            "golden/train-bridge": 1087,
+            "harbour/dive-4500ms": 315,
+            "harbour/wide-3000ms": 1466
+          }
+        },
+        {
+          "sourceId": "2512",
+          "cell": "1,4,2",
+          "row": 237305,
+          "group": "283",
+          "nativeHash": "1e6d70c63ecb2929e2ee8178c25034886e36ceb217d8211ceb63acf01fb6d2f7",
+          "paint": 19,
+          "center": [
+            -137,
+            293.275,
+            -70.38149999999999
+          ],
+          "half": [
+            42.01278813944629,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 6778,
+          "lenses": {
+            "archive/dive-9000ms": 2346,
+            "archive/wide-4000ms": 1555,
+            "golden/from-the-temple": 402,
+            "golden/own-window": 731,
+            "golden/tea-hill": 54,
+            "golden/train-bridge": 1688,
+            "harbour/dive-4500ms": 2
+          }
+        },
+        {
+          "sourceId": "263",
+          "cell": "3,3,3",
+          "row": 235107,
+          "group": "9",
+          "nativeHash": "8257a95f0b147cc4a649d25bb0276a9db753ad37fcaaa48ed129795dd660255f",
+          "paint": 19,
+          "center": [
+            -30.55,
+            242.9,
+            -5.699999999999999
+          ],
+          "half": [
+            31.980814561233434,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 6731,
+          "lenses": {
+            "archive/wide-4000ms": 1522,
+            "golden/from-the-temple": 925,
+            "golden/train-bridge": 2370,
+            "harbour/dive-4500ms": 210,
+            "harbour/wide-3000ms": 1704
+          }
+        },
+        {
+          "sourceId": "2545",
+          "cell": "3,4,2",
+          "row": 237338,
+          "group": "283",
+          "nativeHash": "f92036147b9bdeef74783d64315aa9f1d8e083eb31490ffa1a9b77b9abefe6fb",
+          "paint": 19,
+          "center": [
+            -57.5,
+            318.524,
+            -69.306
+          ],
+          "half": [
+            16.7408934050725,
+            1.2,
+            1.2
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 6336,
+          "lenses": {
+            "archive/wide-4000ms": 413,
+            "golden/from-the-temple": 446,
+            "golden/own-window": 1088,
+            "golden/train-bridge": 634,
+            "harbour/dive-4500ms": 207,
+            "harbour/wide-3000ms": 521,
+            "zone/hanging-village": 3027
+          }
+        }
+      ],
+      "shaderContract": "cityWalls tinRoof, metal wear",
+      "proposedTest": "roof-specific antialias filtering, large seam rhythm and actual plant/edge relief"
+    },
+    {
+      "toneFamily": 16,
+      "category": "structural concrete",
+      "sourceWallSamples": 236891,
+      "selectedStockSamples": 242312,
+      "exactOriginalRows": 994,
+      "stableOwners": 983,
+      "priorCandidateStatusByRow": {
+        "exact-candidate-row": 691,
+        "no-exact-geometry-candidate": 272,
+        "legacy-physical-only": 21,
+        "held-only": 10
+      },
+      "wallSamplesByCandidateStatus": {
+        "exact-candidate-row": 220514,
+        "legacy-physical-only": 2203,
+        "no-exact-geometry-candidate": 14122,
+        "held-only": 52
+      },
+      "topFullLens": [
+        [
+          "harbour/dive-4500ms",
+          29411
+        ],
+        [
+          "archive/dive-9000ms",
+          27235
+        ],
+        [
+          "golden/square-from-above",
+          24259
+        ],
+        [
+          "archive/wide-4000ms",
+          18183
+        ],
+        [
+          "harbour/wide-6000ms",
+          15967
+        ],
+        [
+          "harbour/wide-3000ms",
+          15803
+        ],
+        [
+          "golden/whole-city",
+          14362
+        ],
+        [
+          "golden/masks",
+          13202
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "golden/masks",
+          5403
+        ],
+        [
+          "zone/mask-yard",
+          3570
+        ],
+        [
+          "zone/low-bridge",
+          2265
+        ],
+        [
+          "golden/whole-city",
+          1791
+        ],
+        [
+          "golden/tea-hill",
+          263
+        ],
+        [
+          "golden/own-window",
+          203
+        ],
+        [
+          "zone/golden-carp",
+          120
+        ],
+        [
+          "zone/station-road",
+          95
+        ]
+      ],
+      "toneSamples": {
+        "16": 236891
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "167",
+          "cell": "2,3,4",
+          "row": 235011,
+          "group": "2",
+          "nativeHash": "c2b86441e1809bff042164809407ff83810986113e3d6eb4dc5d1b60d49ac084",
+          "paint": 16,
+          "center": [
+            -95,
+            237,
+            6.9
+          ],
+          "half": [
+            1.818,
+            10.8,
+            1.818
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 8084,
+          "lenses": {
+            "archive/dive-9000ms": 2853,
+            "golden/own-window": 711,
+            "harbour/dive-4500ms": 2611,
+            "harbour/wide-6000ms": 1909
+          }
+        },
+        {
+          "sourceId": "168",
+          "cell": "2,4,4",
+          "row": 235012,
+          "group": "2",
+          "nativeHash": "d30b82275a222b05353652cff6273d239650011d43524ce01294507d909ceea9",
+          "paint": 16,
+          "center": [
+            -95,
+            258.6,
+            6.9
+          ],
+          "half": [
+            1.6725,
+            10.8,
+            1.6725
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 7436,
+          "lenses": {
+            "archive/dive-9000ms": 2522,
+            "archive/wide-4000ms": 2070,
+            "golden/from-the-temple": 168,
+            "golden/own-window": 647,
+            "golden/tea-hill": 169,
+            "golden/whole-city": 20,
+            "harbour/dive-4500ms": 566,
+            "harbour/wide-6000ms": 1274
+          }
+        },
+        {
+          "sourceId": "260",
+          "cell": "3,4,3",
+          "row": 235104,
+          "group": "8",
+          "nativeHash": "dcb796c8729f0a89ec6317a36ffcdceece08d0097dcee2476008f2a9815c9aa1",
+          "paint": 16,
+          "center": [
+            -46.1,
+            260.5,
+            -7.3
+          ],
+          "half": [
+            1.2595,
+            8.9,
+            1.2595
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 6555,
+          "lenses": {
+            "archive/wide-4000ms": 1374,
+            "golden/from-the-temple": 907,
+            "golden/tea-hill": 115,
+            "golden/train-bridge": 2239,
+            "harbour/wide-3000ms": 1920
+          }
+        },
+        {
+          "sourceId": "179",
+          "cell": "2,3,3",
+          "row": 235023,
+          "group": "2",
+          "nativeHash": "3dac5c5b405545cb186aa2d18a60450c63a735c8375d9d35bf0cf3dd4c84016e",
+          "paint": 16,
+          "center": [
+            -95,
+            237,
+            -8.3
+          ],
+          "half": [
+            1.818,
+            10.8,
+            1.818
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 5803,
+          "lenses": {
+            "archive/dive-9000ms": 2718,
+            "archive/wide-4000ms": 31,
+            "golden/own-window": 834,
+            "golden/tea-hill": 147,
+            "harbour/dive-4500ms": 2073
+          }
+        },
+        {
+          "sourceId": "180",
+          "cell": "2,4,3",
+          "row": 235024,
+          "group": "2",
+          "nativeHash": "44bb575536841ea58020cb46872b13880784f3fa48bd27f0dd75f8e6779992e6",
+          "paint": 16,
+          "center": [
+            -95,
+            258.6,
+            -8.3
+          ],
+          "half": [
+            1.6725,
+            10.8,
+            1.6725
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 5785,
+          "lenses": {
+            "archive/dive-9000ms": 2407,
+            "archive/wide-4000ms": 1817,
+            "golden/from-the-temple": 145,
+            "golden/own-window": 584,
+            "golden/tea-hill": 222,
+            "harbour/dive-4500ms": 610
+          }
+        },
+        {
+          "sourceId": "197",
+          "cell": "1,4,3",
+          "row": 235041,
+          "group": "3",
+          "nativeHash": "71c774b8395884dae02ebec3578012ad90bf0c3457447b604443eb0dd095f9f2",
+          "paint": 16,
+          "center": [
+            -146,
+            259.05,
+            -8.3
+          ],
+          "half": [
+            1.6705,
+            10.35,
+            1.6705
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 5600,
+          "lenses": {
+            "archive/dive-9000ms": 1140,
+            "archive/wide-4000ms": 1201,
+            "golden/own-window": 731,
+            "golden/tea-hill": 174,
+            "golden/whole-city": 64,
+            "harbour/dive-4500ms": 670,
+            "harbour/wide-6000ms": 1620
+          }
+        },
+        {
+          "sourceId": "259",
+          "cell": "3,3,3",
+          "row": 235103,
+          "group": "8",
+          "nativeHash": "1d6d96536b121ca6b199e78e8b6d260dec53667e3bb60274c5f3da54184eb8b9",
+          "paint": 16,
+          "center": [
+            -46.1,
+            242.7,
+            -7.3
+          ],
+          "half": [
+            1.378,
+            8.9,
+            1.378
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 5591,
+          "lenses": {
+            "archive/wide-4000ms": 1487,
+            "golden/from-the-temple": 832,
+            "golden/train-bridge": 803,
+            "harbour/dive-4500ms": 400,
+            "harbour/wide-3000ms": 2069
+          }
+        },
+        {
+          "sourceId": "273",
+          "cell": "4,4,3",
+          "row": 235117,
+          "group": "10",
+          "nativeHash": "1b77426fc9e0314b737df447fae26dac84135417c5486a3f6c556a500f56616a",
+          "paint": 16,
+          "center": [
+            50.1,
+            260.5,
+            -7.3
+          ],
+          "half": [
+            1.2595,
+            8.9,
+            1.2595
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 4966,
+          "lenses": {
+            "archive/wide-2000ms": 1493,
+            "harbour/wide-1500ms": 2055,
+            "harbour/wide-3000ms": 1405,
+            "zone/hanging-village": 13
+          }
+        },
+        {
+          "sourceId": "196",
+          "cell": "1,3,3",
+          "row": 235040,
+          "group": "3",
+          "nativeHash": "fc68482131ea87cca0d025c5d84ea21da0f7d16bb88f5ed971934cb76b607bda",
+          "paint": 16,
+          "center": [
+            -146,
+            239.7,
+            -8.3
+          ],
+          "half": [
+            1.8025,
+            9,
+            1.8025
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 4275,
+          "lenses": {
+            "archive/dive-9000ms": 1071,
+            "archive/wide-4000ms": 203,
+            "golden/tea-hill": 52,
+            "harbour/dive-4500ms": 1569,
+            "harbour/wide-6000ms": 1380
+          }
+        },
+        {
+          "sourceId": "166",
+          "cell": "2,3,4",
+          "row": 235010,
+          "group": "2",
+          "nativeHash": "cc939a06b0defb67f4ffd1bed5bea5e70b5415c9cdb934bbc49263255effa209",
+          "paint": 16,
+          "center": [
+            -95,
+            215.4,
+            6.9
+          ],
+          "half": [
+            1.9635,
+            10.8,
+            1.9635
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 4069,
+          "lenses": {
+            "archive/dive-9000ms": 1217,
+            "golden/own-window": 78,
+            "harbour/dive-4500ms": 2774
+          }
+        },
+        {
+          "sourceId": "50248",
+          "cell": "7,5,3",
+          "row": 308243,
+          "group": "5060",
+          "nativeHash": "89783631857b57662bed2ab49e121d60dd5bd7cb919c19747b27f8e1967ec23c",
+          "paint": 16,
+          "center": [
+            218.117,
+            354.375,
+            -45.276
+          ],
+          "half": [
+            0.5,
+            8.125,
+            1.755
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 3628,
+          "lenses": {
+            "golden/whole-city": 24,
+            "zone/bell-round": 3604
+          }
+        },
+        {
+          "sourceId": "272",
+          "cell": "4,3,3",
+          "row": 235116,
+          "group": "10",
+          "nativeHash": "dbf01f57c05888ba7970dc3714b367babadc7133071a672cee882ac7f82918e3",
+          "paint": 16,
+          "center": [
+            50.1,
+            242.7,
+            -7.3
+          ],
+          "half": [
+            1.378,
+            8.9,
+            1.378
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 3582,
+          "lenses": {
+            "archive/wide-2000ms": 712,
+            "harbour/dive-4500ms": 506,
+            "harbour/wide-1500ms": 1436,
+            "harbour/wide-3000ms": 928
+          }
+        }
+      ],
+      "shaderContract": "cityWalls concrete and exact owner height",
+      "proposedTest": "retain top/collision; coarse grouped formwork/underside contrast, protected silhouettes"
+    },
+    {
+      "toneFamily": 38,
+      "category": "metal / structural skin",
+      "sourceWallSamples": 231328,
+      "selectedStockSamples": 302746,
+      "exactOriginalRows": 115,
+      "stableOwners": 98,
+      "priorCandidateStatusByRow": {
+        "exact-candidate-row": 101,
+        "no-exact-geometry-candidate": 14
+      },
+      "wallSamplesByCandidateStatus": {
+        "exact-candidate-row": 227957,
+        "no-exact-geometry-candidate": 3371
+      },
+      "topFullLens": [
+        [
+          "golden/train-bridge",
+          35904
+        ],
+        [
+          "archive/wide-4000ms",
+          33891
+        ],
+        [
+          "golden/from-the-temple",
+          25819
+        ],
+        [
+          "golden/own-window",
+          23618
+        ],
+        [
+          "harbour/wide-3000ms",
+          23509
+        ],
+        [
+          "archive/dive-9000ms",
+          15476
+        ],
+        [
+          "archive/wide-2000ms",
+          15186
+        ],
+        [
+          "harbour/dive-4500ms",
+          12975
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "golden/own-window",
+          1199
+        ],
+        [
+          "harbour/wide-3000ms",
+          508
+        ],
+        [
+          "archive/wide-4000ms",
+          439
+        ],
+        [
+          "harbour/wide-6000ms",
+          347
+        ],
+        [
+          "archive/dive-9000ms",
+          251
+        ],
+        [
+          "archive/wide-2000ms",
+          237
+        ],
+        [
+          "harbour/wide-1500ms",
+          162
+        ],
+        [
+          "golden/whole-city",
+          138
+        ]
+      ],
+      "toneSamples": {
+        "38": 231328
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "706",
+          "cell": "2,4,1",
+          "row": 235565,
+          "group": "187",
+          "nativeHash": "a59a9b4a0be8f893180cba3aa008fb917147ae967ee62b935ef0d78f021dd23f",
+          "paint": 38,
+          "center": [
+            -66.122,
+            317,
+            -148.705
+          ],
+          "half": [
+            36.692,
+            3.5,
+            3
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 14637,
+          "lenses": {
+            "archive/wide-4000ms": 1640,
+            "golden/from-the-temple": 1601,
+            "golden/train-bridge": 2304,
+            "harbour/wide-3000ms": 1725,
+            "zone/golden-carp": 7367
+          }
+        },
+        {
+          "sourceId": "2461",
+          "cell": "5,3,3",
+          "row": 237254,
+          "group": "283",
+          "nativeHash": "d2eb49c57948d0be3b504f86d0236dc7b7dcf0fe716f49fcacf7269b49fdcf05",
+          "paint": 38,
+          "center": [
+            84.75,
+            242.9885,
+            -49.4825
+          ],
+          "half": [
+            10.240502160538805,
+            3.39828659788365,
+            2.3
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 8368,
+          "lenses": {
+            "archive/wide-2000ms": 716,
+            "golden/own-window": 986,
+            "golden/train-bridge": 5362,
+            "harbour/wide-1500ms": 1304
+          }
+        },
+        {
+          "sourceId": "284",
+          "cell": "2,4,4",
+          "row": 235128,
+          "group": "16",
+          "nativeHash": "2659b454beb21277708101e2f94c322af20cbcf64c2a9b3fedfb39c361b1dbe3",
+          "paint": 38,
+          "center": [
+            -79.5,
+            275,
+            1.65
+          ],
+          "half": [
+            15.5,
+            3,
+            1.65
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 7890,
+          "lenses": {
+            "archive/dive-9000ms": 4586,
+            "archive/wide-4000ms": 3034,
+            "harbour/wide-3000ms": 270
+          }
+        },
+        {
+          "sourceId": "283",
+          "cell": "2,4,4",
+          "row": 235127,
+          "group": "15",
+          "nativeHash": "18e12c218329f9955efad4373c4f90c0a64dd017d184cb5a3fa5dc8e0b0ab7e9",
+          "paint": 38,
+          "center": [
+            -111.5,
+            275,
+            1.65
+          ],
+          "half": [
+            16.5,
+            3,
+            1.65
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 7856,
+          "lenses": {
+            "archive/dive-9000ms": 2462,
+            "archive/wide-4000ms": 2424,
+            "golden/whole-city": 80,
+            "harbour/wide-6000ms": 2890
+          }
+        },
+        {
+          "sourceId": "734",
+          "cell": "4,5,1",
+          "row": 235593,
+          "group": "201",
+          "nativeHash": "a7492189ce20347c3b99ff69a164548198a6e705de80e241cac998449f03d5bd",
+          "paint": 38,
+          "center": [
+            60.372,
+            328.042,
+            -147.948
+          ],
+          "half": [
+            30.8925,
+            3,
+            3
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 6567,
+          "lenses": {
+            "archive/wide-2000ms": 1057,
+            "archive/wide-4000ms": 608,
+            "golden/from-the-temple": 356,
+            "golden/tea-hill": 979,
+            "golden/train-bridge": 2949,
+            "golden/whole-city": 26,
+            "harbour/wide-1500ms": 31,
+            "harbour/wide-3000ms": 561
+          }
+        },
+        {
+          "sourceId": "285",
+          "cell": "3,4,4",
+          "row": 235129,
+          "group": "17",
+          "nativeHash": "bb044b80fe075df4d7e2b4cf035aadedfa0bfe67d278762b4a55158ef30c1f81",
+          "paint": 38,
+          "center": [
+            -30.55,
+            275,
+            1.65
+          ],
+          "half": [
+            15.55,
+            3,
+            1.65
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 6499,
+          "lenses": {
+            "golden/from-the-temple": 3642,
+            "golden/train-bridge": 2857
+          }
+        },
+        {
+          "sourceId": "2437",
+          "cell": "2,3,3",
+          "row": 237230,
+          "group": "283",
+          "nativeHash": "ee2d226056441ae698ae1e0e670a9510b654122b0477751a268713366e8a85a5",
+          "paint": 38,
+          "center": [
+            -99.66499999999999,
+            234.267,
+            -49.1115
+          ],
+          "half": [
+            8.627223090311276,
+            3.4057263134290987,
+            2.3
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 5186,
+          "lenses": {
+            "archive/dive-9000ms": 2098,
+            "archive/wide-4000ms": 1277,
+            "golden/own-window": 529,
+            "golden/tea-hill": 60,
+            "golden/train-bridge": 58,
+            "harbour/dive-4500ms": 1164
+          }
+        },
+        {
+          "sourceId": "286",
+          "cell": "3,4,4",
+          "row": 235130,
+          "group": "18",
+          "nativeHash": "f6cfd5c19748e5a0726401c7a6b81c60fb9359d0e00de5e96679504937dcd363",
+          "paint": 38,
+          "center": [
+            -7.5,
+            275,
+            1.65
+          ],
+          "half": [
+            7.5,
+            3,
+            1.65
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 4732,
+          "lenses": {
+            "golden/from-the-temple": 2305,
+            "golden/train-bridge": 2427
+          }
+        },
+        {
+          "sourceId": "2438",
+          "cell": "2,3,3",
+          "row": 237231,
+          "group": "283",
+          "nativeHash": "5868e947d92820f01975afd0458bc9bc1a4c5a443c7d0e4998e742d5f153f90b",
+          "paint": 38,
+          "center": [
+            -92,
+            249.222,
+            -49.7485
+          ],
+          "half": [
+            8.191143281007854,
+            3.271054272304063,
+            2.3
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 4558,
+          "lenses": {
+            "archive/dive-9000ms": 1237,
+            "archive/wide-4000ms": 1152,
+            "golden/from-the-temple": 26,
+            "golden/own-window": 984,
+            "golden/tea-hill": 56,
+            "harbour/dive-4500ms": 1103
+          }
+        },
+        {
+          "sourceId": "282",
+          "cell": "1,4,4",
+          "row": 235126,
+          "group": "14",
+          "nativeHash": "32aa4f1a60294678332ac00cb38d1b2e8bcfef1b76ce70686cdd05d8eef0b419",
+          "paint": 38,
+          "center": [
+            -162.5,
+            275,
+            1.65
+          ],
+          "half": [
+            16.5,
+            3,
+            1.65
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 4307,
+          "lenses": {
+            "archive/dive-9000ms": 1063,
+            "archive/wide-4000ms": 1618,
+            "golden/whole-city": 83,
+            "harbour/wide-6000ms": 1543
+          }
+        },
+        {
+          "sourceId": "497",
+          "cell": "3,3,1",
+          "row": 235350,
+          "group": "131",
+          "nativeHash": "8a19c5c11859b45b9f642383e190040d427cb000cb602cba0016136d1ce1bd91",
+          "paint": 38,
+          "center": [
+            -53.49,
+            204.358,
+            -162.256
+          ],
+          "half": [
+            26.921,
+            2.1,
+            2.5
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 4072,
+          "lenses": {
+            "archive/wide-4000ms": 1026,
+            "golden/bridges": 1326,
+            "golden/train-bridge": 468,
+            "harbour/dive-4500ms": 156,
+            "harbour/wide-3000ms": 1096
+          }
+        },
+        {
+          "sourceId": "2402",
+          "cell": "2,3,2",
+          "row": 237195,
+          "group": "283",
+          "nativeHash": "776ee361333494fa19c2ab7811da6c66e434e24a99f6047969e8af58091a0b24",
+          "paint": 38,
+          "center": [
+            -92,
+            249.222,
+            -72.2515
+          ],
+          "half": [
+            8.191143281007854,
+            3.271054272304063,
+            2.3
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 4030,
+          "lenses": {
+            "archive/wide-4000ms": 613,
+            "golden/from-the-temple": 64,
+            "golden/own-window": 1684,
+            "golden/tea-hill": 12,
+            "golden/train-bridge": 322,
+            "harbour/dive-4500ms": 614,
+            "harbour/wide-3000ms": 721
+          }
+        }
+      ],
+      "shaderContract": "cityWalls is(22), original half-meter lines / rust",
+      "proposedTest": "hold thin truss, test real material-preserving long-span relief or filtered seams"
+    },
+    {
+      "toneFamily": 25,
+      "category": "office glazing",
+      "sourceWallSamples": 103685,
+      "selectedStockSamples": 103893,
+      "exactOriginalRows": 26,
+      "stableOwners": 26,
+      "priorCandidateStatusByRow": {
+        "no-exact-geometry-candidate": 26
+      },
+      "wallSamplesByCandidateStatus": {
+        "no-exact-geometry-candidate": 103685
+      },
+      "topFullLens": [
+        [
+          "zone/golden-carp",
+          40341
+        ],
+        [
+          "zone/goodnight-bridge",
+          31153
+        ],
+        [
+          "harbour/wide-3000ms",
+          12042
+        ],
+        [
+          "archive/wide-2000ms",
+          9664
+        ],
+        [
+          "harbour/wide-1500ms",
+          6254
+        ],
+        [
+          "golden/whole-city",
+          2290
+        ],
+        [
+          "golden/train-bridge",
+          1793
+        ],
+        [
+          "golden/tea-hill",
+          148
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "zone/golden-carp",
+          40341
+        ],
+        [
+          "zone/goodnight-bridge",
+          31153
+        ],
+        [
+          "harbour/wide-3000ms",
+          12042
+        ],
+        [
+          "archive/wide-2000ms",
+          9664
+        ],
+        [
+          "harbour/wide-1500ms",
+          6254
+        ],
+        [
+          "golden/whole-city",
+          2290
+        ],
+        [
+          "golden/train-bridge",
+          1793
+        ],
+        [
+          "golden/tea-hill",
+          148
+        ]
+      ],
+      "toneSamples": {
+        "25": 103685
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "21278",
+          "cell": "6,6,1",
+          "row": 259875,
+          "group": "2581",
+          "nativeHash": "b2ef2c04da9e578210dbd9a81adf64aead0203fdd7adbaa1cc58ccdfda318a5f",
+          "paint": 25,
+          "center": [
+            141.277,
+            397,
+            -184.72
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 30916,
+          "lenses": {
+            "archive/wide-2000ms": 1801,
+            "golden/train-bridge": 1093,
+            "harbour/wide-1500ms": 519,
+            "harbour/wide-3000ms": 1865,
+            "zone/golden-carp": 9450,
+            "zone/goodnight-bridge": 16188
+          }
+        },
+        {
+          "sourceId": "21228.1",
+          "cell": "6,5,1",
+          "row": 259826,
+          "group": "2576",
+          "nativeHash": "7c9df9ae784c68216a3884baf7cf63cfc81396f0dbc95cd50e76f9a0123d24b6",
+          "paint": 25,
+          "center": [
+            149.2,
+            363.5,
+            -153.524
+          ],
+          "half": [
+            12,
+            18.5,
+            13
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 13925,
+          "lenses": {
+            "archive/wide-2000ms": 1027,
+            "golden/train-bridge": 150,
+            "harbour/wide-1500ms": 1302,
+            "harbour/wide-3000ms": 1081,
+            "zone/golden-carp": 1879,
+            "zone/goodnight-bridge": 8486
+          }
+        },
+        {
+          "sourceId": "21229",
+          "cell": "6,6,1",
+          "row": 259830,
+          "group": "2576",
+          "nativeHash": "f39d2f95764152ce3308e7882d562cf7c1ddd0cf0581c2930b0eac1a014363dc",
+          "paint": 25,
+          "center": [
+            151.8,
+            399,
+            -153.524
+          ],
+          "half": [
+            12,
+            17,
+            10.4
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 11346,
+          "lenses": {
+            "archive/wide-2000ms": 597,
+            "golden/whole-city": 2,
+            "harbour/wide-3000ms": 637,
+            "zone/golden-carp": 6090,
+            "zone/goodnight-bridge": 4020
+          }
+        },
+        {
+          "sourceId": "21096",
+          "cell": "6,6,2",
+          "row": 259693,
+          "group": "2571",
+          "nativeHash": "1fca877187feaba09cf955849960c1eda3ec9f9ace151a4b0f1bd364cab43790",
+          "paint": 25,
+          "center": [
+            149.2,
+            386.6,
+            -123.769
+          ],
+          "half": [
+            12,
+            13.4,
+            12
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 7987,
+          "lenses": {
+            "archive/wide-2000ms": 2519,
+            "golden/whole-city": 302,
+            "harbour/wide-1500ms": 83,
+            "harbour/wide-3000ms": 2832,
+            "zone/golden-carp": 2047,
+            "zone/goodnight-bridge": 204
+          }
+        },
+        {
+          "sourceId": "21327",
+          "cell": "6,6,0",
+          "row": 259920,
+          "group": "2586",
+          "nativeHash": "7129e82d9c136e06161e80613bd5a0fe21ba56f1152cc849400137ae4da3a291",
+          "paint": 25,
+          "center": [
+            150.645,
+            389.5,
+            -222.188
+          ],
+          "half": [
+            11.7,
+            15.5,
+            11.7
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 6794,
+          "lenses": {
+            "archive/wide-2000ms": 571,
+            "golden/train-bridge": 68,
+            "golden/whole-city": 1,
+            "harbour/wide-1500ms": 1069,
+            "harbour/wide-3000ms": 269,
+            "zone/golden-carp": 3824,
+            "zone/goodnight-bridge": 992
+          }
+        },
+        {
+          "sourceId": "21239",
+          "cell": "6,6,1",
+          "row": 259840,
+          "group": "2576",
+          "nativeHash": "019a1d729b451a810e942f34afb3c75cfaf8dd68d0b7a625ae4d00db4ac647ef",
+          "paint": 25,
+          "center": [
+            153.2,
+            437.3,
+            -153.524
+          ],
+          "half": [
+            10,
+            15.7,
+            8.5
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 6634,
+          "lenses": {
+            "archive/wide-2000ms": 415,
+            "golden/whole-city": 453,
+            "harbour/wide-3000ms": 780,
+            "zone/golden-carp": 4986
+          }
+        },
+        {
+          "sourceId": "21082",
+          "cell": "6,5,2",
+          "row": 259679,
+          "group": "2571",
+          "nativeHash": "13806821774253329753d1ceaec2e072ca21f8b8267296dd8782f9fbea8b7df3",
+          "paint": 25,
+          "center": [
+            149.2,
+            354,
+            -123.769
+          ],
+          "half": [
+            13,
+            14,
+            13
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 6050,
+          "lenses": {
+            "archive/wide-2000ms": 1369,
+            "golden/whole-city": 11,
+            "harbour/wide-1500ms": 1926,
+            "harbour/wide-3000ms": 1426,
+            "zone/golden-carp": 1103,
+            "zone/goodnight-bridge": 215
+          }
+        },
+        {
+          "sourceId": "21328",
+          "cell": "6,6,0",
+          "row": 259921,
+          "group": "2586",
+          "nativeHash": "163ea01297733d244bda779abcedf701d53c6560a4a1861930d6629ad4ea159c",
+          "paint": 25,
+          "center": [
+            150.645,
+            419,
+            -222.188
+          ],
+          "half": [
+            10.3,
+            14,
+            10.3
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 3464,
+          "lenses": {
+            "zone/golden-carp": 3442,
+            "zone/goodnight-bridge": 22
+          }
+        },
+        {
+          "sourceId": "21190",
+          "cell": "6,6,2",
+          "row": 259787,
+          "group": "2571",
+          "nativeHash": "400d7aa60d987467ac29ca374ac454b0e8ce6cadc30a21a2feac33553f0decd1",
+          "paint": 25,
+          "center": [
+            149.2,
+            434.45,
+            -123.769
+          ],
+          "half": [
+            9.5,
+            11.55,
+            9.5
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 3081,
+          "lenses": {
+            "golden/whole-city": 559,
+            "harbour/wide-3000ms": 2045,
+            "zone/golden-carp": 477
+          }
+        },
+        {
+          "sourceId": "21326",
+          "cell": "6,5,0",
+          "row": 259919,
+          "group": "2586",
+          "nativeHash": "27c9e7dc86a3176206e74cc2798a14536adfa5748761a8306f4ce7bd128273e6",
+          "paint": 25,
+          "center": [
+            150.645,
+            357,
+            -222.188
+          ],
+          "half": [
+            13,
+            17,
+            13
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 2970,
+          "lenses": {
+            "archive/wide-2000ms": 740,
+            "golden/train-bridge": 409,
+            "golden/whole-city": 99,
+            "harbour/wide-1500ms": 1173,
+            "harbour/wide-3000ms": 516,
+            "zone/golden-carp": 33
+          }
+        },
+        {
+          "sourceId": "21280",
+          "cell": "6,7,1",
+          "row": 259877,
+          "group": "2581",
+          "nativeHash": "d81b108ef1e03455c534b476e2479d63bd1dbe40809b5e0ecb0ed325e0d201f1",
+          "paint": 25,
+          "center": [
+            157.072,
+            448.5,
+            -184.318
+          ],
+          "half": [
+            13,
+            8.5,
+            5.1
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 2639,
+          "lenses": {
+            "archive/wide-2000ms": 194,
+            "golden/whole-city": 157,
+            "harbour/wide-3000ms": 189,
+            "zone/golden-carp": 2099
+          }
+        },
+        {
+          "sourceId": "21329",
+          "cell": "6,6,0",
+          "row": 259922,
+          "group": "2586",
+          "nativeHash": "0fc29a26cf94339c692a281b489eb2622b407b3f22ac7426dd1b17a1a5299394",
+          "paint": 25,
+          "center": [
+            150.645,
+            443,
+            -222.188
+          ],
+          "half": [
+            8.8,
+            10,
+            8.8
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 2536,
+          "lenses": {
+            "archive/wide-2000ms": 172,
+            "golden/whole-city": 16,
+            "harbour/wide-3000ms": 210,
+            "zone/golden-carp": 2138
+          }
+        }
+      ],
+      "shaderContract": "cityWalls officePane and original 3.8m/1.6m grid",
+      "proposedTest": "original owner phase, lamp/desk/officeRoom identity; bounded FAR reflection"
+    },
+    {
+      "toneFamily": 18,
+      "category": "paving and stone slabs",
+      "sourceWallSamples": 63855,
+      "selectedStockSamples": 143712,
+      "exactOriginalRows": 1649,
+      "stableOwners": 1630,
+      "priorCandidateStatusByRow": {
+        "exact-candidate-row": 845,
+        "legacy-physical-only": 34,
+        "no-exact-geometry-candidate": 769,
+        "held-only": 1
+      },
+      "wallSamplesByCandidateStatus": {
+        "exact-candidate-row": 51580,
+        "legacy-physical-only": 1188,
+        "no-exact-geometry-candidate": 10957,
+        "held-only": 130
+      },
+      "topFullLens": [
+        [
+          "golden/square-from-above",
+          8525
+        ],
+        [
+          "golden/masks",
+          5923
+        ],
+        [
+          "archive/dive-9000ms",
+          4958
+        ],
+        [
+          "golden/train-bridge",
+          4463
+        ],
+        [
+          "golden/whole-city",
+          4284
+        ],
+        [
+          "archive/wide-4000ms",
+          4170
+        ],
+        [
+          "zone/mask-yard",
+          3951
+        ],
+        [
+          "harbour/wide-3000ms",
+          3810
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "golden/whole-city",
+          1876
+        ],
+        [
+          "archive/dive-9000ms",
+          1140
+        ],
+        [
+          "golden/tea-hill",
+          1092
+        ],
+        [
+          "golden/masks",
+          927
+        ],
+        [
+          "golden/edge-of-the-city",
+          867
+        ],
+        [
+          "harbour/wide-3000ms",
+          666
+        ],
+        [
+          "zone/mask-yard",
+          617
+        ],
+        [
+          "archive/wide-4000ms",
+          505
+        ]
+      ],
+      "toneSamples": {
+        "18": 63855
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "55830",
+          "cell": "5,3,5",
+          "row": 319470,
+          "group": "627",
+          "nativeHash": "c94400a8db70501cadeb76c04b4c2c667e7260e768b092c7d67cadaf72dd09b3",
+          "paint": 18,
+          "center": [
+            92.867,
+            247.25,
+            117.733
+          ],
+          "half": [
+            4.5595,
+            2.75,
+            11.1
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 2141,
+          "lenses": {
+            "golden/masks": 406,
+            "golden/square-from-above": 1733,
+            "golden/whole-city": 2
+          }
+        },
+        {
+          "sourceId": "55831",
+          "cell": "5,3,5",
+          "row": 319471,
+          "group": "627",
+          "nativeHash": "21594463cfd9d87edd1a162f6241bb71f889f3d4b96dc94e2729a77e8bf40c46",
+          "paint": 18,
+          "center": [
+            97.733,
+            247.25,
+            112.867
+          ],
+          "half": [
+            4.5595,
+            2.75,
+            11.1
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 1804,
+          "lenses": {
+            "golden/masks": 112,
+            "golden/square-from-above": 1691,
+            "golden/whole-city": 1
+          }
+        },
+        {
+          "sourceId": "55829",
+          "cell": "5,3,5",
+          "row": 319469,
+          "group": "627",
+          "nativeHash": "a63fd3f2bd3085db35484be75547ff15d7bddf673f9fd3edf894b00fb1d1f8e3",
+          "paint": 18,
+          "center": [
+            89.045,
+            247.25,
+            123.454
+          ],
+          "half": [
+            4.5595,
+            2.75,
+            11.1
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 1723,
+          "lenses": {
+            "golden/masks": 110,
+            "golden/square-from-above": 1613
+          }
+        },
+        {
+          "sourceId": "55828",
+          "cell": "5,3,6",
+          "row": 319468,
+          "group": "627",
+          "nativeHash": "2e8d079a29b2161420cb2135987d2813ce5e6ae96e24258809960db9082df791",
+          "paint": 18,
+          "center": [
+            86.411,
+            247.25,
+            129.811
+          ],
+          "half": [
+            4.5595,
+            2.75,
+            11.1
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 1385,
+          "lenses": {
+            "golden/square-from-above": 1385
+          }
+        },
+        {
+          "sourceId": "55827",
+          "cell": "5,3,6",
+          "row": 319467,
+          "group": "627",
+          "nativeHash": "b1770f0daead68d6ab6d99b50c80a32488219fe61070d351a58e7c31b3c8dbf5",
+          "paint": 18,
+          "center": [
+            85.069,
+            247.25,
+            136.56
+          ],
+          "half": [
+            4.5595,
+            2.75,
+            11.1
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 941,
+          "lenses": {
+            "golden/square-from-above": 941
+          }
+        },
+        {
+          "sourceId": "2716",
+          "cell": "4,5,3",
+          "row": 237509,
+          "group": "283",
+          "nativeHash": "987fe19a0ce1b8fb5c883aaa7e672da4f9c833b0e4b94b75d72abe22ea2e4c59",
+          "paint": 18,
+          "center": [
+            23,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            6.5
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 872,
+          "lenses": {
+            "archive/wide-2000ms": 324,
+            "archive/wide-4000ms": 271,
+            "golden/tea-hill": 19,
+            "golden/train-bridge": 80,
+            "golden/whole-city": 9,
+            "harbour/wide-3000ms": 169
+          }
+        },
+        {
+          "sourceId": "2676",
+          "cell": "2,5,3",
+          "row": 237469,
+          "group": "283",
+          "nativeHash": "65d508ea686e0a52760533e9a99d6c5e2b621038919b2a9a37b6341f0603c955",
+          "paint": 18,
+          "center": [
+            -92,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.525000000000006,
+            0.35000000000002274,
+            6.5
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 811,
+          "lenses": {
+            "archive/dive-9000ms": 165,
+            "archive/wide-4000ms": 118,
+            "golden/from-the-temple": 126,
+            "golden/tea-hill": 5,
+            "golden/train-bridge": 159,
+            "harbour/dive-4500ms": 21,
+            "harbour/wide-3000ms": 217
+          }
+        },
+        {
+          "sourceId": "1846",
+          "cell": "4,3,5",
+          "row": 236704,
+          "group": "212",
+          "nativeHash": "48af569882def43fa9cdc72497d4681e02a6ac6b1d235300321e67ed30288719",
+          "paint": 18,
+          "center": [
+            26.6,
+            195.5,
+            88.4
+          ],
+          "half": [
+            5.600000000000001,
+            0.5,
+            5.599999999999994
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 683,
+          "lenses": {
+            "golden/masks": 338,
+            "zone/low-bridge": 51,
+            "zone/mask-yard": 294
+          }
+        },
+        {
+          "sourceId": "2724",
+          "cell": "4,5,3",
+          "row": 237517,
+          "group": "283",
+          "nativeHash": "30fe9de428485c9d9e2a3cdb0af33adca22832e498ef548e18d379e8c295868d",
+          "paint": 18,
+          "center": [
+            46,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            6.5
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 672,
+          "lenses": {
+            "archive/wide-2000ms": 240,
+            "archive/wide-4000ms": 226,
+            "golden/tea-hill": 27,
+            "golden/whole-city": 17,
+            "harbour/wide-3000ms": 162
+          }
+        },
+        {
+          "sourceId": "2700",
+          "cell": "3,5,3",
+          "row": 237493,
+          "group": "283",
+          "nativeHash": "ecd75daf0de6d78590d88a228133c87e2fa8b3227a06425c7470507e13868a5d",
+          "paint": 18,
+          "center": [
+            -23,
+            337.4,
+            -57.5
+          ],
+          "half": [
+            11.524999999999999,
+            0.35000000000002274,
+            6.5
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 659,
+          "lenses": {
+            "archive/wide-4000ms": 188,
+            "golden/tea-hill": 12,
+            "golden/train-bridge": 275,
+            "harbour/wide-3000ms": 184
+          }
+        },
+        {
+          "sourceId": "2162",
+          "cell": "4,3,5",
+          "row": 237000,
+          "group": "212",
+          "nativeHash": "40e7398451cc5f78331807fc2a14c0d068aaa3c9a34f82ab83181f98e2ff3e20",
+          "paint": 18,
+          "center": [
+            26.6,
+            225.5,
+            88.4
+          ],
+          "half": [
+            5.600000000000001,
+            0.5,
+            5.599999999999994
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 655,
+          "lenses": {
+            "golden/masks": 321,
+            "zone/mask-yard": 334
+          }
+        },
+        {
+          "sourceId": "2004",
+          "cell": "4,3,5",
+          "row": 236862,
+          "group": "212",
+          "nativeHash": "8b182b85e365c3c0971c364c455a4cb57abf6536c0f80ead0a9bebd9afdf8301",
+          "paint": 18,
+          "center": [
+            26.6,
+            210.5,
+            88.4
+          ],
+          "half": [
+            5.600000000000001,
+            0.5,
+            5.599999999999994
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 640,
+          "lenses": {
+            "golden/masks": 316,
+            "zone/mask-yard": 324
+          }
+        }
+      ],
+      "shaderContract": "cityWalls streetSlabs only top",
+      "proposedTest": "preserve walkable plane and pavement; underside-only architectural treatment"
+    },
+    {
+      "toneFamily": 27,
+      "category": "timber / panel",
+      "sourceWallSamples": 29426,
+      "selectedStockSamples": 30165,
+      "exactOriginalRows": 25,
+      "stableOwners": 23,
+      "priorCandidateStatusByRow": {
+        "exact-candidate-row": 16,
+        "no-exact-geometry-candidate": 9
+      },
+      "wallSamplesByCandidateStatus": {
+        "exact-candidate-row": 24504,
+        "no-exact-geometry-candidate": 4922
+      },
+      "topFullLens": [
+        [
+          "archive/wide-4000ms",
+          7577
+        ],
+        [
+          "archive/dive-9000ms",
+          7364
+        ],
+        [
+          "golden/tea-hill",
+          4599
+        ],
+        [
+          "zone/still-pool",
+          3526
+        ],
+        [
+          "golden/from-the-temple",
+          3009
+        ],
+        [
+          "golden/carp-on-cables",
+          1428
+        ],
+        [
+          "golden/train-bridge",
+          723
+        ],
+        [
+          "golden/whole-city",
+          528
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "golden/carp-on-cables",
+          1428
+        ],
+        [
+          "golden/tea-hill",
+          847
+        ],
+        [
+          "golden/train-bridge",
+          723
+        ],
+        [
+          "archive/wide-4000ms",
+          481
+        ],
+        [
+          "golden/from-the-temple",
+          461
+        ],
+        [
+          "harbour/wide-3000ms",
+          370
+        ],
+        [
+          "archive/dive-9000ms",
+          332
+        ],
+        [
+          "zone/golden-carp",
+          274
+        ]
+      ],
+      "toneSamples": {
+        "27": 29426
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "19944",
+          "cell": "0,5,3",
+          "row": 257851,
+          "group": "2300",
+          "nativeHash": "d01eecd52ed655ae55c753ea4dc2fa0370812fc038419e8f43dfa4d45c5a091d",
+          "paint": 27,
+          "center": [
+            -196.46702285116126,
+            326.52,
+            -60.51834285888775
+          ],
+          "half": [
+            3.009780250726874,
+            1.519999999999992,
+            0.040093806389172926
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 5263,
+          "lenses": {
+            "archive/dive-9000ms": 2014,
+            "archive/wide-4000ms": 2206,
+            "golden/from-the-temple": 243,
+            "golden/tea-hill": 602,
+            "golden/whole-city": 198
+          }
+        },
+        {
+          "sourceId": "19946",
+          "cell": "0,5,3",
+          "row": 257853,
+          "group": "2300",
+          "nativeHash": "d0df44e3fc94c76fba5e920d5f4fd82d1434af14b4b89ab8f1f393f3d4ae4610",
+          "paint": 27,
+          "center": [
+            -192.695,
+            337.8,
+            -40.265
+          ],
+          "half": [
+            16.75,
+            3.7,
+            12.3
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 5140,
+          "lenses": {
+            "archive/dive-9000ms": 1521,
+            "archive/wide-4000ms": 1628,
+            "golden/from-the-temple": 1369,
+            "golden/tea-hill": 460,
+            "golden/whole-city": 162
+          }
+        },
+        {
+          "sourceId": "19948",
+          "cell": "0,5,3",
+          "row": 257855,
+          "group": "2300",
+          "nativeHash": "2adc578249d2f90f69578581e4bcef26112d1b0c7db8604ae9e3c1f59f1accf0",
+          "paint": 27,
+          "center": [
+            -192.257,
+            345.5,
+            -39.932
+          ],
+          "half": [
+            12.75,
+            3.3,
+            9.35
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 3388,
+          "lenses": {
+            "archive/dive-9000ms": 964,
+            "archive/wide-4000ms": 1002,
+            "golden/from-the-temple": 936,
+            "golden/tea-hill": 364,
+            "golden/whole-city": 122
+          }
+        },
+        {
+          "sourceId": "20800.1",
+          "cell": "1,6,1",
+          "row": 258938,
+          "group": "2554",
+          "nativeHash": "ece98f825ab5c6c155ce9a7108712a7b78105192a9b4f3460bceffbc51bb8ad0",
+          "paint": 27,
+          "center": [
+            -184.434,
+            424.8,
+            -144.172
+          ],
+          "half": [
+            12.3,
+            5.8,
+            1.5155
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 2629,
+          "lenses": {
+            "archive/dive-9000ms": 513,
+            "archive/wide-4000ms": 580,
+            "golden/tea-hill": 589,
+            "zone/still-pool": 947
+          }
+        },
+        {
+          "sourceId": "20745.1",
+          "cell": "1,6,1",
+          "row": 258757,
+          "group": "2554",
+          "nativeHash": "22aa368975d48c02ffbc77098b68d32708e0b00320c3397271882561875f1c91",
+          "paint": 27,
+          "center": [
+            -184.434,
+            405.4,
+            -144.172
+          ],
+          "half": [
+            12.3,
+            5.2,
+            1.5155
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 2545,
+          "lenses": {
+            "archive/dive-9000ms": 771,
+            "archive/wide-4000ms": 405,
+            "golden/tea-hill": 550,
+            "zone/still-pool": 819
+          }
+        },
+        {
+          "sourceId": "20773.1",
+          "cell": "1,6,1",
+          "row": 258858,
+          "group": "2554",
+          "nativeHash": "eed29bea6e04823c7ac6c654e6e6a4407feab04edd1fdf9d30d783ecfd775398",
+          "paint": 27,
+          "center": [
+            -184.434,
+            414.8,
+            -144.172
+          ],
+          "half": [
+            12.3,
+            3.8,
+            1.5155
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 2125,
+          "lenses": {
+            "archive/dive-9000ms": 724,
+            "archive/wide-4000ms": 389,
+            "golden/tea-hill": 395,
+            "zone/still-pool": 617
+          }
+        },
+        {
+          "sourceId": "20724",
+          "cell": "1,5,2",
+          "row": 258735,
+          "group": "2158",
+          "nativeHash": "54360787a74c8d6eed9d4f3586da2cbdeb393366d9a20151873e969aafb82f4a",
+          "paint": 27,
+          "center": [
+            -163.0445432384163,
+            326.66,
+            -124.00334678796115
+          ],
+          "half": [
+            3.32,
+            1.5099999999999998,
+            2.5925437299264242
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 1745,
+          "lenses": {
+            "archive/dive-9000ms": 279,
+            "archive/wide-4000ms": 186,
+            "golden/from-the-temple": 283,
+            "golden/tea-hill": 483,
+            "golden/train-bridge": 514
+          }
+        },
+        {
+          "sourceId": "20827.1",
+          "cell": "1,6,1",
+          "row": 259042,
+          "group": "2554",
+          "nativeHash": "88bee4789c788bc179973df043415ca7f36824df7f7c033a37aa9028207f1030",
+          "paint": 27,
+          "center": [
+            -184.434,
+            435.3,
+            -144.172
+          ],
+          "half": [
+            12.3,
+            4.3,
+            1.5155
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 1602,
+          "lenses": {
+            "archive/wide-4000ms": 423,
+            "golden/tea-hill": 479,
+            "zone/still-pool": 700
+          }
+        },
+        {
+          "sourceId": "20710",
+          "cell": "1,5,0",
+          "row": 258721,
+          "group": "2151",
+          "nativeHash": "ff0f6725f4944e2b360d958fd790a8da342ca72c5f004fba46429ca0f495a0d1",
+          "paint": 27,
+          "center": [
+            -164.9942597126803,
+            326.43,
+            -201.7112693117861
+          ],
+          "half": [
+            2.209864056852044,
+            1.4100000000000001,
+            0.023688582480438036
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 1479,
+          "lenses": {
+            "archive/wide-4000ms": 34,
+            "golden/carp-on-cables": 1428,
+            "golden/tea-hill": 17
+          }
+        },
+        {
+          "sourceId": "20718",
+          "cell": "1,5,1",
+          "row": 258729,
+          "group": "2155",
+          "nativeHash": "99bf9269aa1ad3223ab31ba58a5c2420d038f5d59257be53aaf8f0613b287ce3",
+          "paint": 27,
+          "center": [
+            -159.019,
+            337.15,
+            -164.369
+          ],
+          "half": [
+            6.4,
+            12.15,
+            5.619
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 1418,
+          "lenses": {
+            "archive/dive-9000ms": 53,
+            "archive/wide-4000ms": 261,
+            "golden/from-the-temple": 178,
+            "golden/tea-hill": 347,
+            "golden/train-bridge": 209,
+            "harbour/wide-3000ms": 370
+          }
+        },
+        {
+          "sourceId": "20800.3",
+          "cell": "0,6,1",
+          "row": 258940,
+          "group": "2554",
+          "nativeHash": "883f75da50198183d909068da00ead120b13772b19b46d2b59d54e7da7aac576",
+          "paint": 27,
+          "center": [
+            -199.5,
+            424.8,
+            -133.411
+          ],
+          "half": [
+            1.539,
+            5.8,
+            13.55
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 762,
+          "lenses": {
+            "archive/dive-9000ms": 305,
+            "archive/wide-4000ms": 263,
+            "golden/tea-hill": 87,
+            "zone/still-pool": 107
+          }
+        },
+        {
+          "sourceId": "20773.3",
+          "cell": "0,6,1",
+          "row": 258860,
+          "group": "2554",
+          "nativeHash": "7eefd0feb2b61c8003bf301cd07d622232e00f6701d997719e1ebbadf6a39b3a",
+          "paint": 27,
+          "center": [
+            -199.5,
+            414.8,
+            -133.411
+          ],
+          "half": [
+            1.539,
+            3.8,
+            13.55
+          ],
+          "status": "exact-candidate-row",
+          "wallSamples": 368,
+          "lenses": {
+            "archive/dive-9000ms": 112,
+            "archive/wide-4000ms": 64,
+            "golden/tea-hill": 85,
+            "zone/still-pool": 107
+          }
+        }
+      ],
+      "shaderContract": "cityWalls is(11), original 1.5m line",
+      "proposedTest": "large panel junction/shadow rhythm without near or original hardware changes"
+    },
+    {
+      "toneFamily": 17,
+      "category": "other source tone",
+      "sourceWallSamples": 268,
+      "selectedStockSamples": 273,
+      "exactOriginalRows": 32,
+      "stableOwners": 32,
+      "priorCandidateStatusByRow": {
+        "no-exact-geometry-candidate": 32
+      },
+      "wallSamplesByCandidateStatus": {
+        "no-exact-geometry-candidate": 268
+      },
+      "topFullLens": [
+        [
+          "golden/whole-city",
+          136
+        ],
+        [
+          "zone/hanging-village",
+          132
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "golden/whole-city",
+          136
+        ],
+        [
+          "zone/hanging-village",
+          132
+        ]
+      ],
+      "toneSamples": {
+        "17": 268
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "18292",
+          "cell": "6,3,4",
+          "row": 255390,
+          "group": "1957",
+          "nativeHash": "133440e73a5aa3d31fcd7d4f38339a85566be4013ad286a52637caba7e5c8a1b",
+          "paint": 17,
+          "center": [
+            167.751,
+            202.286,
+            43.418
+          ],
+          "half": [
+            12,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 21,
+          "lenses": {
+            "zone/hanging-village": 21
+          }
+        },
+        {
+          "sourceId": "18324",
+          "cell": "6,3,4",
+          "row": 255422,
+          "group": "1957",
+          "nativeHash": "9c3a2e14b2ee8e8c052e7c7a5f18959876b9c78fe8f720f7cd63f43ab75b3624",
+          "paint": 17,
+          "center": [
+            167.751,
+            207.764,
+            43.418
+          ],
+          "half": [
+            12,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 21,
+          "lenses": {
+            "zone/hanging-village": 21
+          }
+        },
+        {
+          "sourceId": "18308",
+          "cell": "6,3,4",
+          "row": 255406,
+          "group": "1957",
+          "nativeHash": "45a58a5e8918ad919f9a83e4aa37883a0fdb1a4747ba51d6e1f928270d14ab80",
+          "paint": 17,
+          "center": [
+            167.751,
+            205.025,
+            43.418
+          ],
+          "half": [
+            12,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 20,
+          "lenses": {
+            "zone/hanging-village": 20
+          }
+        },
+        {
+          "sourceId": "18276",
+          "cell": "6,3,4",
+          "row": 255374,
+          "group": "1957",
+          "nativeHash": "de56f7efd0a60b4b8adb9aa90c1dcd4ce6505eb98035c94f5c8f0c720f1e4b2b",
+          "paint": 17,
+          "center": [
+            167.751,
+            199.547,
+            43.418
+          ],
+          "half": [
+            12,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 16,
+          "lenses": {
+            "zone/hanging-village": 16
+          }
+        },
+        {
+          "sourceId": "18471",
+          "cell": "6,3,4",
+          "row": 255569,
+          "group": "1957",
+          "nativeHash": "e6aa420730d3024678c9a1e5edd2449d58342eb2253cb21a6694ac938782a5f6",
+          "paint": 17,
+          "center": [
+            164.647,
+            232.414,
+            30.209
+          ],
+          "half": [
+            6.5,
+            1.3695,
+            0.11
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 13,
+          "lenses": {
+            "zone/hanging-village": 13
+          }
+        },
+        {
+          "sourceId": "18374",
+          "cell": "6,3,4",
+          "row": 255472,
+          "group": "1957",
+          "nativeHash": "670f78e47a2ad2441a7d9890c624fcd48ce77d56de6b26065e70fc1f2c1d9cb3",
+          "paint": 17,
+          "center": [
+            180.685,
+            215.981,
+            47.521
+          ],
+          "half": [
+            6.5,
+            1.3695,
+            0.11
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 12,
+          "lenses": {
+            "golden/whole-city": 12
+          }
+        },
+        {
+          "sourceId": "18340",
+          "cell": "6,3,4",
+          "row": 255438,
+          "group": "1957",
+          "nativeHash": "9dd4622439f95d8185240ff88217a29be728acf9f1ced47825de28d544091072",
+          "paint": 17,
+          "center": [
+            167.898,
+            210.503,
+            43.282
+          ],
+          "half": [
+            12,
+            1.3695,
+            0.11
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 12,
+          "lenses": {
+            "zone/hanging-village": 12
+          }
+        },
+        {
+          "sourceId": "18245",
+          "cell": "6,3,4",
+          "row": 255343,
+          "group": "1957",
+          "nativeHash": "030314ee6d208cc1d2790d7ee45faf49cb0e690aa0a876b5e92cf9b069065ef6",
+          "paint": 17,
+          "center": [
+            180.685,
+            194.069,
+            47.521
+          ],
+          "half": [
+            6.5,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 9,
+          "lenses": {
+            "golden/whole-city": 9
+          }
+        },
+        {
+          "sourceId": "18258",
+          "cell": "6,3,4",
+          "row": 255356,
+          "group": "1957",
+          "nativeHash": "db8a9124f91f63cb75d37f46ad4dd2251c9b5d64cbbf94d7a293c43035b040c2",
+          "paint": 17,
+          "center": [
+            180.685,
+            196.808,
+            47.521
+          ],
+          "half": [
+            6.5,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 9,
+          "lenses": {
+            "golden/whole-city": 9
+          }
+        },
+        {
+          "sourceId": "18278",
+          "cell": "6,3,4",
+          "row": 255376,
+          "group": "1957",
+          "nativeHash": "dba3bb6cafcb63fa51f5057cd468cf0b9a2742c70d5afe51a8a3e55bfa26239c",
+          "paint": 17,
+          "center": [
+            180.685,
+            199.547,
+            47.521
+          ],
+          "half": [
+            6.5,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 9,
+          "lenses": {
+            "golden/whole-city": 9
+          }
+        },
+        {
+          "sourceId": "18294",
+          "cell": "6,3,4",
+          "row": 255392,
+          "group": "1957",
+          "nativeHash": "e161fabacaf236e129ca41f018e323e9af6fb137b7674964d9621394ce688bb7",
+          "paint": 17,
+          "center": [
+            180.685,
+            202.286,
+            47.521
+          ],
+          "half": [
+            6.5,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 9,
+          "lenses": {
+            "golden/whole-city": 9
+          }
+        },
+        {
+          "sourceId": "18310",
+          "cell": "6,3,4",
+          "row": 255408,
+          "group": "1957",
+          "nativeHash": "47c9b65130356543fe7829ac702ddbc2052197844075a04ac8749eda8e4d3fd5",
+          "paint": 17,
+          "center": [
+            180.685,
+            205.025,
+            47.521
+          ],
+          "half": [
+            6.5,
+            1.3695,
+            0.31
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 9,
+          "lenses": {
+            "golden/whole-city": 9
+          }
+        }
+      ],
+      "shaderContract": "cityWalls original paint branch",
+      "proposedTest": "hold until source paint/material/near semantics verified"
+    },
+    {
+      "toneFamily": 21,
+      "category": "other source tone",
+      "sourceWallSamples": 58,
+      "selectedStockSamples": 58,
+      "exactOriginalRows": 4,
+      "stableOwners": 4,
+      "priorCandidateStatusByRow": {
+        "no-exact-geometry-candidate": 4
+      },
+      "wallSamplesByCandidateStatus": {
+        "no-exact-geometry-candidate": 58
+      },
+      "topFullLens": [
+        [
+          "zone/golden-carp",
+          52
+        ],
+        [
+          "golden/whole-city",
+          5
+        ],
+        [
+          "harbour/wide-3000ms",
+          1
+        ]
+      ],
+      "topUnresolvedLens": [
+        [
+          "zone/golden-carp",
+          52
+        ],
+        [
+          "golden/whole-city",
+          5
+        ],
+        [
+          "harbour/wide-3000ms",
+          1
+        ]
+      ],
+      "toneSamples": {
+        "21": 58
+      },
+      "topSourceRows": [
+        {
+          "sourceId": "21290",
+          "cell": "6,7,1",
+          "row": 259887,
+          "group": "2585",
+          "nativeHash": "cea003192e1b8e08ec39637146c6f531582f70cc02ba0fb6186466d537f9cc2a",
+          "paint": 21,
+          "center": [
+            157.072,
+            458.15,
+            -184.318
+          ],
+          "half": [
+            4.5,
+            0.55,
+            4.5
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 43,
+          "lenses": {
+            "golden/whole-city": 4,
+            "harbour/wide-3000ms": 1,
+            "zone/golden-carp": 38
+          }
+        },
+        {
+          "sourceId": "21421",
+          "cell": "6,6,1",
+          "row": 260009,
+          "group": "2599",
+          "nativeHash": "3d4dbb56e477b948422780aa3b86dfae1060d64a2a60982c80669180c8b7ee80",
+          "paint": 21,
+          "center": [
+            179.849,
+            420.25,
+            -174.202
+          ],
+          "half": [
+            4.5,
+            0.55,
+            4.5
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 9,
+          "lenses": {
+            "zone/golden-carp": 9
+          }
+        },
+        {
+          "sourceId": "21241",
+          "cell": "6,7,1",
+          "row": 259842,
+          "group": "2580",
+          "nativeHash": "a4989243fc111fba8ed30de70c6977bda2fd8994c2d176eeb34ab14ec0436ce0",
+          "paint": 21,
+          "center": [
+            153.2,
+            454.15,
+            -153.524
+          ],
+          "half": [
+            4.5,
+            0.55,
+            4.5
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 5,
+          "lenses": {
+            "zone/golden-carp": 5
+          }
+        },
+        {
+          "sourceId": "21192",
+          "cell": "6,6,2",
+          "row": 259789,
+          "group": "2575",
+          "nativeHash": "01028bdecb9b377b008f9994db44938abcff5f4fab6318caeea24ac9af4808e2",
+          "paint": 21,
+          "center": [
+            149.2,
+            447.15,
+            -123.769
+          ],
+          "half": [
+            4.5,
+            0.55,
+            4.5
+          ],
+          "status": "no-exact-geometry-candidate",
+          "wallSamples": 1,
+          "lenses": {
+            "golden/whole-city": 1
+          }
+        }
+      ],
+      "shaderContract": "cityWalls original paint branch",
+      "proposedTest": "hold until source paint/material/near semantics verified"
+    }
+  ],
+  "lenses": [
+    {
+      "lens": "archive/dive-9000ms",
+      "eligibleWallSamples": 180106,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 96723,
+          "shareOfEligibleObservedWallSamples": 0.537034
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 27235,
+          "shareOfEligibleObservedWallSamples": 0.151217
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 22820,
+          "shareOfEligibleObservedWallSamples": 0.126703
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 15476,
+          "shareOfEligibleObservedWallSamples": 0.085927
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 7364,
+          "shareOfEligibleObservedWallSamples": 0.040887
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 5530,
+          "shareOfEligibleObservedWallSamples": 0.030704
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 4958,
+          "shareOfEligibleObservedWallSamples": 0.027528
+        }
+      ]
+    },
+    {
+      "lens": "archive/wide-2000ms",
+      "eligibleWallSamples": 114966,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 33423,
+          "shareOfEligibleObservedWallSamples": 0.290721
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 22972,
+          "shareOfEligibleObservedWallSamples": 0.199816
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 22800,
+          "shareOfEligibleObservedWallSamples": 0.19832
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 15186,
+          "shareOfEligibleObservedWallSamples": 0.132091
+        },
+        {
+          "toneFamily": 25,
+          "wallSamples": 9664,
+          "shareOfEligibleObservedWallSamples": 0.08406
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 8048,
+          "shareOfEligibleObservedWallSamples": 0.070003
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 2860,
+          "shareOfEligibleObservedWallSamples": 0.024877
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 13,
+          "shareOfEligibleObservedWallSamples": 0.000113
+        }
+      ]
+    },
+    {
+      "lens": "archive/wide-4000ms",
+      "eligibleWallSamples": 229624,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 80832,
+          "shareOfEligibleObservedWallSamples": 0.352019
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 50324,
+          "shareOfEligibleObservedWallSamples": 0.219158
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 34647,
+          "shareOfEligibleObservedWallSamples": 0.150886
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 33891,
+          "shareOfEligibleObservedWallSamples": 0.147593
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 18183,
+          "shareOfEligibleObservedWallSamples": 0.079186
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 7577,
+          "shareOfEligibleObservedWallSamples": 0.032997
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 4170,
+          "shareOfEligibleObservedWallSamples": 0.01816
+        }
+      ]
+    },
+    {
+      "lens": "golden/bridges",
+      "eligibleWallSamples": 54994,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 47986,
+          "shareOfEligibleObservedWallSamples": 0.872568
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 3710,
+          "shareOfEligibleObservedWallSamples": 0.067462
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 2394,
+          "shareOfEligibleObservedWallSamples": 0.043532
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 826,
+          "shareOfEligibleObservedWallSamples": 0.01502
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 77,
+          "shareOfEligibleObservedWallSamples": 0.0014
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 1,
+          "shareOfEligibleObservedWallSamples": 1.8e-05
+        }
+      ]
+    },
+    {
+      "lens": "golden/carp-on-cables",
+      "eligibleWallSamples": 25484,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 21041,
+          "shareOfEligibleObservedWallSamples": 0.825655
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 2416,
+          "shareOfEligibleObservedWallSamples": 0.094805
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 1428,
+          "shareOfEligibleObservedWallSamples": 0.056035
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 596,
+          "shareOfEligibleObservedWallSamples": 0.023387
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 3,
+          "shareOfEligibleObservedWallSamples": 0.000118
+        }
+      ]
+    },
+    {
+      "lens": "golden/edge-of-the-city",
+      "eligibleWallSamples": 28351,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 19042,
+          "shareOfEligibleObservedWallSamples": 0.671652
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 6994,
+          "shareOfEligibleObservedWallSamples": 0.246693
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 2160,
+          "shareOfEligibleObservedWallSamples": 0.076188
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 155,
+          "shareOfEligibleObservedWallSamples": 0.005467
+        }
+      ]
+    },
+    {
+      "lens": "golden/from-the-temple",
+      "eligibleWallSamples": 109176,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 46029,
+          "shareOfEligibleObservedWallSamples": 0.421604
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 25819,
+          "shareOfEligibleObservedWallSamples": 0.23649
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 16087,
+          "shareOfEligibleObservedWallSamples": 0.147349
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 11863,
+          "shareOfEligibleObservedWallSamples": 0.108659
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 5280,
+          "shareOfEligibleObservedWallSamples": 0.048362
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 3009,
+          "shareOfEligibleObservedWallSamples": 0.027561
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 1089,
+          "shareOfEligibleObservedWallSamples": 0.009975
+        }
+      ]
+    },
+    {
+      "lens": "golden/hanging-houses",
+      "eligibleWallSamples": 3522,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 3519,
+          "shareOfEligibleObservedWallSamples": 0.999148
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 3,
+          "shareOfEligibleObservedWallSamples": 0.000852
+        }
+      ]
+    },
+    {
+      "lens": "golden/kites",
+      "eligibleWallSamples": 8410,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 8410,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "golden/masks",
+      "eligibleWallSamples": 101697,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 72794,
+          "shareOfEligibleObservedWallSamples": 0.715793
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 13202,
+          "shareOfEligibleObservedWallSamples": 0.129817
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 5923,
+          "shareOfEligibleObservedWallSamples": 0.058242
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 5845,
+          "shareOfEligibleObservedWallSamples": 0.057475
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 3713,
+          "shareOfEligibleObservedWallSamples": 0.03651
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 220,
+          "shareOfEligibleObservedWallSamples": 0.002163
+        }
+      ]
+    },
+    {
+      "lens": "golden/mills",
+      "eligibleWallSamples": 34102,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 31611,
+          "shareOfEligibleObservedWallSamples": 0.926954
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 1615,
+          "shareOfEligibleObservedWallSamples": 0.047358
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 464,
+          "shareOfEligibleObservedWallSamples": 0.013606
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 269,
+          "shareOfEligibleObservedWallSamples": 0.007888
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 122,
+          "shareOfEligibleObservedWallSamples": 0.003578
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 21,
+          "shareOfEligibleObservedWallSamples": 0.000616
+        }
+      ]
+    },
+    {
+      "lens": "golden/own-window",
+      "eligibleWallSamples": 111973,
+      "priority": [
+        {
+          "toneFamily": 19,
+          "wallSamples": 42121,
+          "shareOfEligibleObservedWallSamples": 0.376171
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 35639,
+          "shareOfEligibleObservedWallSamples": 0.318282
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 23618,
+          "shareOfEligibleObservedWallSamples": 0.210926
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 5496,
+          "shareOfEligibleObservedWallSamples": 0.049083
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 2897,
+          "shareOfEligibleObservedWallSamples": 0.025872
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 2202,
+          "shareOfEligibleObservedWallSamples": 0.019665
+        }
+      ]
+    },
+    {
+      "lens": "golden/river",
+      "eligibleWallSamples": 27204,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 27204,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "golden/spiral-down",
+      "eligibleWallSamples": 5597,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 2885,
+          "shareOfEligibleObservedWallSamples": 0.515455
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 1731,
+          "shareOfEligibleObservedWallSamples": 0.309273
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 914,
+          "shareOfEligibleObservedWallSamples": 0.163302
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 67,
+          "shareOfEligibleObservedWallSamples": 0.011971
+        }
+      ]
+    },
+    {
+      "lens": "golden/square-from-above",
+      "eligibleWallSamples": 176826,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 81230,
+          "shareOfEligibleObservedWallSamples": 0.459378
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 62812,
+          "shareOfEligibleObservedWallSamples": 0.355219
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 24259,
+          "shareOfEligibleObservedWallSamples": 0.137191
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 8525,
+          "shareOfEligibleObservedWallSamples": 0.048211
+        }
+      ]
+    },
+    {
+      "lens": "golden/tea-hill",
+      "eligibleWallSamples": 106790,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 41895,
+          "shareOfEligibleObservedWallSamples": 0.392312
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 39889,
+          "shareOfEligibleObservedWallSamples": 0.373527
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 8715,
+          "shareOfEligibleObservedWallSamples": 0.081609
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 5446,
+          "shareOfEligibleObservedWallSamples": 0.050997
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 4599,
+          "shareOfEligibleObservedWallSamples": 0.043066
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 3177,
+          "shareOfEligibleObservedWallSamples": 0.02975
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 2921,
+          "shareOfEligibleObservedWallSamples": 0.027353
+        },
+        {
+          "toneFamily": 25,
+          "wallSamples": 148,
+          "shareOfEligibleObservedWallSamples": 0.001386
+        }
+      ]
+    },
+    {
+      "lens": "golden/train-bridge",
+      "eligibleWallSamples": 206435,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 85640,
+          "shareOfEligibleObservedWallSamples": 0.414852
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 37564,
+          "shareOfEligibleObservedWallSamples": 0.181965
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 35904,
+          "shareOfEligibleObservedWallSamples": 0.173924
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 27994,
+          "shareOfEligibleObservedWallSamples": 0.135607
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 12354,
+          "shareOfEligibleObservedWallSamples": 0.059845
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 4463,
+          "shareOfEligibleObservedWallSamples": 0.021619
+        },
+        {
+          "toneFamily": 25,
+          "wallSamples": 1793,
+          "shareOfEligibleObservedWallSamples": 0.008686
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 723,
+          "shareOfEligibleObservedWallSamples": 0.003502
+        }
+      ]
+    },
+    {
+      "lens": "golden/whole-city",
+      "eligibleWallSamples": 122761,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 67773,
+          "shareOfEligibleObservedWallSamples": 0.552073
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 31203,
+          "shareOfEligibleObservedWallSamples": 0.254177
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 14362,
+          "shareOfEligibleObservedWallSamples": 0.116992
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 4284,
+          "shareOfEligibleObservedWallSamples": 0.034897
+        },
+        {
+          "toneFamily": 25,
+          "wallSamples": 2290,
+          "shareOfEligibleObservedWallSamples": 0.018654
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 1112,
+          "shareOfEligibleObservedWallSamples": 0.009058
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 1068,
+          "shareOfEligibleObservedWallSamples": 0.0087
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 528,
+          "shareOfEligibleObservedWallSamples": 0.004301
+        },
+        {
+          "toneFamily": 17,
+          "wallSamples": 136,
+          "shareOfEligibleObservedWallSamples": 0.001108
+        },
+        {
+          "toneFamily": 21,
+          "wallSamples": 5,
+          "shareOfEligibleObservedWallSamples": 4.1e-05
+        }
+      ]
+    },
+    {
+      "lens": "harbour/dive-4500ms",
+      "eligibleWallSamples": 94372,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 31588,
+          "shareOfEligibleObservedWallSamples": 0.334718
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 29411,
+          "shareOfEligibleObservedWallSamples": 0.31165
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 12975,
+          "shareOfEligibleObservedWallSamples": 0.137488
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 10147,
+          "shareOfEligibleObservedWallSamples": 0.107521
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 9379,
+          "shareOfEligibleObservedWallSamples": 0.099383
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 872,
+          "shareOfEligibleObservedWallSamples": 0.00924
+        }
+      ]
+    },
+    {
+      "lens": "harbour/wide-1500ms",
+      "eligibleWallSamples": 82540,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 33028,
+          "shareOfEligibleObservedWallSamples": 0.400145
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 20790,
+          "shareOfEligibleObservedWallSamples": 0.251878
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 8202,
+          "shareOfEligibleObservedWallSamples": 0.09937
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 6419,
+          "shareOfEligibleObservedWallSamples": 0.077768
+        },
+        {
+          "toneFamily": 25,
+          "wallSamples": 6254,
+          "shareOfEligibleObservedWallSamples": 0.075769
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 6077,
+          "shareOfEligibleObservedWallSamples": 0.073625
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 1770,
+          "shareOfEligibleObservedWallSamples": 0.021444
+        }
+      ]
+    },
+    {
+      "lens": "harbour/wide-3000ms",
+      "eligibleWallSamples": 199154,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 68455,
+          "shareOfEligibleObservedWallSamples": 0.343729
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 41466,
+          "shareOfEligibleObservedWallSamples": 0.208211
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 33683,
+          "shareOfEligibleObservedWallSamples": 0.16913
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 23509,
+          "shareOfEligibleObservedWallSamples": 0.118044
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 15803,
+          "shareOfEligibleObservedWallSamples": 0.079351
+        },
+        {
+          "toneFamily": 25,
+          "wallSamples": 12042,
+          "shareOfEligibleObservedWallSamples": 0.060466
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 3810,
+          "shareOfEligibleObservedWallSamples": 0.019131
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 385,
+          "shareOfEligibleObservedWallSamples": 0.001933
+        },
+        {
+          "toneFamily": 21,
+          "wallSamples": 1,
+          "shareOfEligibleObservedWallSamples": 5e-06
+        }
+      ]
+    },
+    {
+      "lens": "harbour/wide-6000ms",
+      "eligibleWallSamples": 61404,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 31783,
+          "shareOfEligibleObservedWallSamples": 0.517605
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 15967,
+          "shareOfEligibleObservedWallSamples": 0.260032
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 6328,
+          "shareOfEligibleObservedWallSamples": 0.103055
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 4054,
+          "shareOfEligibleObservedWallSamples": 0.066022
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 2239,
+          "shareOfEligibleObservedWallSamples": 0.036463
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 1033,
+          "shareOfEligibleObservedWallSamples": 0.016823
+        }
+      ]
+    },
+    {
+      "lens": "zone/bell-round",
+      "eligibleWallSamples": 8707,
+      "priority": [
+        {
+          "toneFamily": 16,
+          "wallSamples": 5374,
+          "shareOfEligibleObservedWallSamples": 0.617205
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 2173,
+          "shareOfEligibleObservedWallSamples": 0.249569
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 1147,
+          "shareOfEligibleObservedWallSamples": 0.131733
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 13,
+          "shareOfEligibleObservedWallSamples": 0.001493
+        }
+      ]
+    },
+    {
+      "lens": "zone/coffin-row",
+      "eligibleWallSamples": 15000,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 12818,
+          "shareOfEligibleObservedWallSamples": 0.854533
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 2182,
+          "shareOfEligibleObservedWallSamples": 0.145467
+        }
+      ]
+    },
+    {
+      "lens": "zone/dragon-gate",
+      "eligibleWallSamples": 1054,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 1054,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "zone/floating-market",
+      "eligibleWallSamples": 755,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 749,
+          "shareOfEligibleObservedWallSamples": 0.992053
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 6,
+          "shareOfEligibleObservedWallSamples": 0.007947
+        }
+      ]
+    },
+    {
+      "lens": "zone/foundry",
+      "eligibleWallSamples": 82,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 82,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "zone/four-towers",
+      "eligibleWallSamples": 22105,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 20843,
+          "shareOfEligibleObservedWallSamples": 0.942909
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 1262,
+          "shareOfEligibleObservedWallSamples": 0.057091
+        }
+      ]
+    },
+    {
+      "lens": "zone/gold-street",
+      "eligibleWallSamples": 27,
+      "priority": [
+        {
+          "toneFamily": 19,
+          "wallSamples": 27,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "zone/golden-carp",
+      "eligibleWallSamples": 155609,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 95943,
+          "shareOfEligibleObservedWallSamples": 0.616565
+        },
+        {
+          "toneFamily": 25,
+          "wallSamples": 40341,
+          "shareOfEligibleObservedWallSamples": 0.259246
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 10194,
+          "shareOfEligibleObservedWallSamples": 0.06551
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 5637,
+          "shareOfEligibleObservedWallSamples": 0.036225
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 2160,
+          "shareOfEligibleObservedWallSamples": 0.013881
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 647,
+          "shareOfEligibleObservedWallSamples": 0.004158
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 361,
+          "shareOfEligibleObservedWallSamples": 0.00232
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 274,
+          "shareOfEligibleObservedWallSamples": 0.001761
+        },
+        {
+          "toneFamily": 21,
+          "wallSamples": 52,
+          "shareOfEligibleObservedWallSamples": 0.000334
+        }
+      ]
+    },
+    {
+      "lens": "zone/goodnight-bridge",
+      "eligibleWallSamples": 38816,
+      "priority": [
+        {
+          "toneFamily": 25,
+          "wallSamples": 31153,
+          "shareOfEligibleObservedWallSamples": 0.802581
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 4849,
+          "shareOfEligibleObservedWallSamples": 0.124923
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 1934,
+          "shareOfEligibleObservedWallSamples": 0.049825
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 445,
+          "shareOfEligibleObservedWallSamples": 0.011464
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 434,
+          "shareOfEligibleObservedWallSamples": 0.011181
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 1,
+          "shareOfEligibleObservedWallSamples": 2.6e-05
+        }
+      ]
+    },
+    {
+      "lens": "zone/hanging-village",
+      "eligibleWallSamples": 51062,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 40652,
+          "shareOfEligibleObservedWallSamples": 0.79613
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 6357,
+          "shareOfEligibleObservedWallSamples": 0.124496
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 2730,
+          "shareOfEligibleObservedWallSamples": 0.053464
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 935,
+          "shareOfEligibleObservedWallSamples": 0.018311
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 141,
+          "shareOfEligibleObservedWallSamples": 0.002761
+        },
+        {
+          "toneFamily": 17,
+          "wallSamples": 132,
+          "shareOfEligibleObservedWallSamples": 0.002585
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 115,
+          "shareOfEligibleObservedWallSamples": 0.002252
+        }
+      ]
+    },
+    {
+      "lens": "zone/kite-fall",
+      "eligibleWallSamples": 991,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 991,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "zone/kite-roofs",
+      "eligibleWallSamples": 11503,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 11503,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "zone/lantern-terrace",
+      "eligibleWallSamples": 230,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 147,
+          "shareOfEligibleObservedWallSamples": 0.63913
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 49,
+          "shareOfEligibleObservedWallSamples": 0.213043
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 34,
+          "shareOfEligibleObservedWallSamples": 0.147826
+        }
+      ]
+    },
+    {
+      "lens": "zone/last-street",
+      "eligibleWallSamples": 366,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 366,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "zone/low-bridge",
+      "eligibleWallSamples": 42772,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 17317,
+          "shareOfEligibleObservedWallSamples": 0.404868
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 12104,
+          "shareOfEligibleObservedWallSamples": 0.282989
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 9515,
+          "shareOfEligibleObservedWallSamples": 0.222459
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 2501,
+          "shareOfEligibleObservedWallSamples": 0.058473
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 972,
+          "shareOfEligibleObservedWallSamples": 0.022725
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 363,
+          "shareOfEligibleObservedWallSamples": 0.008487
+        }
+      ]
+    },
+    {
+      "lens": "zone/mask-yard",
+      "eligibleWallSamples": 115783,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 92908,
+          "shareOfEligibleObservedWallSamples": 0.802432
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 11086,
+          "shareOfEligibleObservedWallSamples": 0.095748
+        },
+        {
+          "toneFamily": 64,
+          "wallSamples": 4660,
+          "shareOfEligibleObservedWallSamples": 0.040248
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 3951,
+          "shareOfEligibleObservedWallSamples": 0.034124
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 2788,
+          "shareOfEligibleObservedWallSamples": 0.02408
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 390,
+          "shareOfEligibleObservedWallSamples": 0.003368
+        }
+      ]
+    },
+    {
+      "lens": "zone/mill-roofs",
+      "eligibleWallSamples": 20524,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 20384,
+          "shareOfEligibleObservedWallSamples": 0.993179
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 90,
+          "shareOfEligibleObservedWallSamples": 0.004385
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 46,
+          "shareOfEligibleObservedWallSamples": 0.002241
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 4,
+          "shareOfEligibleObservedWallSamples": 0.000195
+        }
+      ]
+    },
+    {
+      "lens": "zone/rain-garden",
+      "eligibleWallSamples": 66366,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 66228,
+          "shareOfEligibleObservedWallSamples": 0.997921
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 138,
+          "shareOfEligibleObservedWallSamples": 0.002079
+        }
+      ]
+    },
+    {
+      "lens": "zone/riverside",
+      "eligibleWallSamples": 25217,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 25217,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "zone/sail-yard",
+      "eligibleWallSamples": 38,
+      "priority": [
+        {
+          "toneFamily": 80,
+          "wallSamples": 38,
+          "shareOfEligibleObservedWallSamples": 1.0
+        }
+      ]
+    },
+    {
+      "lens": "zone/station-road",
+      "eligibleWallSamples": 26122,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 22415,
+          "shareOfEligibleObservedWallSamples": 0.858089
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 2165,
+          "shareOfEligibleObservedWallSamples": 0.08288
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 1327,
+          "shareOfEligibleObservedWallSamples": 0.0508
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 215,
+          "shareOfEligibleObservedWallSamples": 0.008231
+        }
+      ]
+    },
+    {
+      "lens": "zone/still-pool",
+      "eligibleWallSamples": 26429,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 14704,
+          "shareOfEligibleObservedWallSamples": 0.556359
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 4741,
+          "shareOfEligibleObservedWallSamples": 0.179386
+        },
+        {
+          "toneFamily": 27,
+          "wallSamples": 3526,
+          "shareOfEligibleObservedWallSamples": 0.133414
+        },
+        {
+          "toneFamily": 80,
+          "wallSamples": 1765,
+          "shareOfEligibleObservedWallSamples": 0.066783
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 1156,
+          "shareOfEligibleObservedWallSamples": 0.04374
+        },
+        {
+          "toneFamily": 38,
+          "wallSamples": 409,
+          "shareOfEligibleObservedWallSamples": 0.015475
+        },
+        {
+          "toneFamily": 16,
+          "wallSamples": 128,
+          "shareOfEligibleObservedWallSamples": 0.004843
+        }
+      ]
+    },
+    {
+      "lens": "zone/tea-terraces",
+      "eligibleWallSamples": 92961,
+      "priority": [
+        {
+          "toneFamily": 64,
+          "wallSamples": 92612,
+          "shareOfEligibleObservedWallSamples": 0.996246
+        },
+        {
+          "toneFamily": 19,
+          "wallSamples": 287,
+          "shareOfEligibleObservedWallSamples": 0.003087
+        },
+        {
+          "toneFamily": 18,
+          "wallSamples": 62,
+          "shareOfEligibleObservedWallSamples": 0.000667
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "area/collected/current-ranked-refs.json.gz": "cf6d7fa0e2f55de62bcf6c11dc9c60158943987fadaca180aaa6031d678d8536",
+    "current-native-ledger.json.gz": "b7864eda53848f80add4ac6e23045d2707e2aa26a3cca36641ed6464a7e71368",
+    "publish/candidate-native-coverage.json.gz": "388eccd22a7af94ede126739ef14e5e96f90084c3fb1a5c7ef73bc768964d861"
+  }
+}

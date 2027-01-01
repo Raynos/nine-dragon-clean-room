@@ -1,0 +1,18 @@
+{
+  "scope": "Same exact source-eye inspection raw GPU pixels, identical source crop \u00d72 Lanczos for legibility. No synthetic render or independent GPU first-hit attribution.",
+  "sourceFiles": [
+    "inspection-stock-native-shader.png",
+    "inspection-candidate-native-shader.png"
+  ],
+  "actualCropBoxPixels": [
+    311,
+    235,
+    646,
+    380
+  ],
+  "upscale": 2,
+  "changedRGBPixelsUnscaled": 8137,
+  "changedAtLeast8Unscaled": 4763,
+  "output": "matched-inspection-detail-native-gpu.jpg",
+  "sha256": "d1b53bc991c8e13016f8cce7fdc30d2d87caf05dc6074311804e6f08602eb44b"
+}

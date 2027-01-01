@@ -1,0 +1,156 @@
+{
+  "source": {
+    "source": "c4c9b91e473a8082a45cc3c315e0d6e098f93ec0",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 5,
+  "GLBs": 5,
+  "sourceOwners": 26,
+  "sourceFaces": 104,
+  "sourceCameraFacingFaces": 104,
+  "workerMatchedFaces": 48,
+  "actualGuardHoleAddresses": 315,
+  "actualGuardFixtures": 321,
+  "walkBays": 25,
+  "nominalProtectedTexels": 318712,
+  "actualProtectedTexels": 141725,
+  "unionProtectedTexels": 331594,
+  "changedOpaqueTexels": 180349,
+  "opaqueSurfaceM2": 1893.5002903327072,
+  "nonPlanarTrianglesSafe": 8320,
+  "stockOutwardTriangles": 208,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Native paint16/18 opaque upright faces use palette proxy, stock phase64\u201380 use phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Five exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "05-gabled-spandrel-cassettes": {
+      "sourceFaces": 8,
+      "changedFaces": 8,
+      "pockets": 53,
+      "candidateTriangles": 2980,
+      "surfaceM2": 533.8999710083008,
+      "pocketAreaM2": 77.78578009577151,
+      "heldNoWorker": 0
+    },
+    "03-dogleg-buttress-web": {
+      "sourceFaces": 40,
+      "changedFaces": 18,
+      "pockets": 128,
+      "candidateTriangles": 8816,
+      "surfaceM2": 3263.0263590812187,
+      "pocketAreaM2": 367.71919516826586,
+      "heldNoWorker": 10
+    },
+    "02-vee-drainage-fascia": {
+      "sourceFaces": 36,
+      "changedFaces": 36,
+      "pockets": 36,
+      "candidateTriangles": 2232,
+      "surfaceM2": 127.78697343613058,
+      "pocketAreaM2": 97.833901391806,
+      "heldNoWorker": 0
+    },
+    "04-canted-apse-cassettes": {
+      "sourceFaces": 16,
+      "changedFaces": 8,
+      "pockets": 23,
+      "candidateTriangles": 1392,
+      "surfaceM2": 1608.5893955019812,
+      "pocketAreaM2": 71.47424746417714,
+      "heldNoWorker": 6
+    },
+    "01-faceted-raked-stanchion": {
+      "sourceFaces": 4,
+      "changedFaces": 2,
+      "pockets": 12,
+      "candidateTriangles": 584,
+      "surfaceM2": 206.62481373804752,
+      "pocketAreaM2": 139.67731318018562,
+      "heldNoWorker": 0
+    }
+  },
+  "initialStripAddedTriangles": 15796,
+  "designs": {
+    "05-gabled-spandrel-cassettes": {
+      "sourceFaces": 8,
+      "sourceAreaM2": 533.8999710083008,
+      "initialConstrainedTriangles": 966,
+      "initialGeometryCandidates": 8,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 8,
+      "retainedPockets": 53,
+      "retainedPocketM2": 77.78578009577151,
+      "finalTriangles": 966,
+      "finalAddedTriangles": 950
+    },
+    "03-dogleg-buttress-web": {
+      "sourceFaces": 40,
+      "sourceAreaM2": 3263.0263590812187,
+      "initialConstrainedTriangles": 3624,
+      "initialGeometryCandidates": 18,
+      "screenHolds": 4,
+      "retainedGeometryFaces": 14,
+      "retainedPockets": 100,
+      "retainedPocketM2": 273.7831573524554,
+      "finalTriangles": 2846,
+      "finalAddedTriangles": 2766
+    },
+    "02-vee-drainage-fascia": {
+      "sourceFaces": 36,
+      "sourceAreaM2": 127.78697343613058,
+      "initialConstrainedTriangles": 792,
+      "initialGeometryCandidates": 36,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 36,
+      "retainedPockets": 36,
+      "retainedPocketM2": 97.833901391806,
+      "finalTriangles": 792,
+      "finalAddedTriangles": 720
+    },
+    "04-canted-apse-cassettes": {
+      "sourceFaces": 16,
+      "sourceAreaM2": 1608.5893955019812,
+      "initialConstrainedTriangles": 626,
+      "initialGeometryCandidates": 8,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 8,
+      "retainedPockets": 23,
+      "retainedPocketM2": 71.47424746417711,
+      "finalTriangles": 626,
+      "finalAddedTriangles": 594
+    },
+    "01-faceted-raked-stanchion": {
+      "sourceFaces": 4,
+      "sourceAreaM2": 206.62481373804752,
+      "initialConstrainedTriangles": 392,
+      "initialGeometryCandidates": 2,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 2,
+      "retainedPockets": 12,
+      "retainedPocketM2": 139.6773131801856,
+      "finalTriangles": 392,
+      "finalAddedTriangles": 384
+    }
+  },
+  "screenGeometryHolds": 4,
+  "retainedGeometryFaces": 68,
+  "retainedPockets": 224,
+  "retainedPocketM2": 660.5543994843956,
+  "addedOutwardTriangles": 5414,
+  "finalOutwardTriangles": 5622,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus five distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane",
+  "selectedMaterial": "raked stanchions, V-drainage fascias, dogleg webs, canted apse and gabled phase-bound cassettes; opaque-only; transition around original aperture union. Candidate visual proof, not live game.",
+  "materialReceipt": {
+    "unionProtectedTexels": 331594,
+    "changedOpaqueTexels": 180349,
+    "opaqueSurfaceM2": 1893.5002903327072,
+    "technique": "Native stock tint-informed opaque proxy: source hue-preserving raked stanchions, V-drainage fascias, dogleg webs and two phase-accurate housing treatments. Guard texels exactly stock; no change to lamp texture."
+  }
+}

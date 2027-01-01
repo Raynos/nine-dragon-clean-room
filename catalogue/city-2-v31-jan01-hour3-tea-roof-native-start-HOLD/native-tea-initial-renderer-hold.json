@@ -1,0 +1,30 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "scope": "Combined previously qualified original roof-bank owner alternative actual native Day diagnostic, CPU predeclared original Tea Hill fixed-projection crop. Original actual renderer never initialized/ready during available diagnostic initial budget. Terminal HOLD, no screenshot or native candidate claim.",
+  "status": "HOLD_NO_FRAME",
+  "sourceInputSHA256": "58ddc0b82e315eed18e2388a90c3d1a8bd2bf3f8738e51877b7b5401dae8592f",
+  "predeclaredNativeCropDimensions": [
+    768,
+    480
+  ],
+  "currentSourceContextCells": 111,
+  "currentSourceTriangles": 445818,
+  "currentSourcePreviouslyAdmittedInputRows": 636,
+  "currentSourcePreviouslyAdmittedInputOwners": 636,
+  "initialSourceRendererStageObserved": "renderer init",
+  "consecutiveCDP30SecondEvalTimeouts": 5,
+  "lastElapsedDiagnosticMsBeforeCooperativeStop": 156364,
+  "cooperativeStopAfterInitialReadinessBudgetMs": 160000,
+  "actualCapturedStockFrames": 0,
+  "actualCapturedCandidateFrames": 0,
+  "actualCapturedAuditFrames": 0,
+  "actualCapturedImages": 0,
+  "stockRepeatRawEquality": "not measured because no frames",
+  "candidateMaskAndOriginalRestoration": "not measured",
+  "actualGPUAttributeReadback": "not measured",
+  "priorSquareDifferentLensStrictPassUnchanged": true,
+  "combinedTeaCPUPreflightRetainedSeparate": true,
+  "newModelCount": 0,
+  "newOwnerCount": 0,
+  "validatorNote": "Original generic validator cannot dispatch a lens when initial renderer init never completed (state.lens absent). This terminal HOLD records actual observed query/failed status and zero outputs, without fabricating state."
+}

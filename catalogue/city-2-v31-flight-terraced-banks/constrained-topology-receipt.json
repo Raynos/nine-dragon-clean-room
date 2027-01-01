@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 1360,
+  "sourceFaces": 340,
+  "oldFullStripCandidateTriangles": 20228,
+  "newConstrainedCandidateTriangles": 7876,
+  "actualNonPlanarGuardRectangleChecks": 28702,
+  "designs": {
+    "04-canted-foundation-block": {
+      "sourceFaces": 22,
+      "geometryCandidates": 22,
+      "pockets": 22,
+      "candidateTriangles": 572,
+      "candidateVertices": 352,
+      "pocketM2": 672.3549814152984
+    },
+    "02-braised-courtyard-spandrel": {
+      "sourceFaces": 76,
+      "geometryCandidates": 30,
+      "pockets": 36,
+      "candidateTriangles": 722,
+      "candidateVertices": 592,
+      "pocketM2": 135.46399673884105
+    },
+    "05-terrace-edge-groove": {
+      "sourceFaces": 126,
+      "geometryCandidates": 126,
+      "pockets": 126,
+      "candidateTriangles": 2772,
+      "candidateVertices": 1764,
+      "pocketM2": 450.33671861060736
+    },
+    "03-ashlar-service-tower": {
+      "sourceFaces": 66,
+      "geometryCandidates": 66,
+      "pockets": 105,
+      "candidateTriangles": 2862,
+      "candidateVertices": 1629,
+      "pocketM2": 559.2540055752816
+    },
+    "01-ribbed-ceramic-tenement": {
+      "sourceFaces": 50,
+      "geometryCandidates": 29,
+      "pockets": 43,
+      "candidateTriangles": 948,
+      "candidateVertices": 630,
+      "pocketM2": 163.23036316507574
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

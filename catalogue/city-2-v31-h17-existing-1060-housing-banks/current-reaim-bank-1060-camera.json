@@ -1,0 +1,52 @@
+{
+  "source": "context/reaim-bank-1060",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "context/reaim-bank-1060",
+    "kind": "Same exact authored Whole City eye, full-context reaimed inspection; not gameplay camera",
+    "hero": null,
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      64.6,
+      99,
+      226
+    ],
+    "fov": 8
+  },
+  "eye": [
+    520,
+    330,
+    560
+  ],
+  "at": [
+    64.6,
+    99,
+    226
+  ],
+  "fov": 8,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 289740,
+  "vertices": 639888,
+  "cells": 49,
+  "nearTarget": 0,
+  "farTarget": 144,
+  "nativeInfo": {
+    "source": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Same recorded authored source eye reaimed in full source context for inspection + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

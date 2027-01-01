@@ -1,0 +1,3 @@
+(node:177) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FarView actual native lifecycle 165 { wanted: 330, shown: 330, made: 330, missing: 0 } 32 candidate cells, all restore exact

@@ -1,0 +1,507 @@
+{
+  "scope": "Actual generic independent binary GLB decode and mesh topology/UV/embedded map/transform checks; no source or game integration claim.",
+  "models": [
+    {
+      "model": "three-storey-perforated-switchback-access-tower.glb",
+      "sha256": "28e0b0421098a9d1a69124ec2d7c3efb25f31f6292067742668b4ac4317318bb",
+      "actualBinaryBytes": 859328,
+      "actualUniqueReusableMeshes": 14,
+      "actualClosedComponentNodes": 507,
+      "actualInstancedTriangles": 40812,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 20,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -2.34,
+          -0.28,
+          -2.83
+        ],
+        [
+          2.34,
+          11.29,
+          2.845
+        ]
+      ]
+    },
+    {
+      "model": "five-level-external-access-utility-wall.glb",
+      "sha256": "7571b572ecb85e69f876f466d41d5e41fea2b1d0148a2b4d56db64ac18ba7714",
+      "actualBinaryBytes": 717788,
+      "actualUniqueReusableMeshes": 12,
+      "actualClosedComponentNodes": 306,
+      "actualInstancedTriangles": 19788,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 18,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -4.85,
+          -2.48387195373612,
+          -0.8500000000000001
+        ],
+        [
+          4.85,
+          17.2,
+          2.5249999999999995
+        ]
+      ]
+    },
+    {
+      "model": "cliffside-cantilever-terrace-platform.glb",
+      "sha256": "98fc263429b79ce1274ce5c3b867a7b335c40ad0f58f889aad400eb8b22f0174",
+      "actualBinaryBytes": 718220,
+      "actualUniqueReusableMeshes": 12,
+      "actualClosedComponentNodes": 141,
+      "actualInstancedTriangles": 13420,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 18,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -8.0,
+          -5.200000000000001,
+          -0.009999999999999995
+        ],
+        [
+          8.0,
+          1.09,
+          6.495000000000001
+        ]
+      ]
+    },
+    {
+      "model": "vented-rail-service-portal-wall.glb",
+      "sha256": "6abdcfe73175ac7d1ecba5cf9264c1a978cd0fc8f09af0dcd056068ce4c9ee92",
+      "actualBinaryBytes": 604624,
+      "actualUniqueReusableMeshes": 10,
+      "actualClosedComponentNodes": 127,
+      "actualInstancedTriangles": 6748,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 16,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -7.0,
+          0.0,
+          -0.68
+        ],
+        [
+          7.0,
+          8.03,
+          0.28
+        ]
+      ]
+    },
+    {
+      "model": "three-tier-pedestrian-undercroft-gallery.glb",
+      "sha256": "319a06d58dd66f5195f033a70274c3b3a8063ae5c2a0b17c581297297815bd90",
+      "actualBinaryBytes": 803424,
+      "actualUniqueReusableMeshes": 13,
+      "actualClosedComponentNodes": 440,
+      "actualInstancedTriangles": 28220,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 20,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          160,
+          160
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -7.02,
+          -0.39,
+          0.0
+        ],
+        [
+          7.02,
+          12.190000000000001,
+          5.855
+        ]
+      ]
+    }
+  ],
+  "uniqueDesigns": 5,
+  "actualTotalTriangles": 108988,
+  "actualTotalClosedComponents": 1521,
+  "actualTotalGLBBytes": 3703384
+}

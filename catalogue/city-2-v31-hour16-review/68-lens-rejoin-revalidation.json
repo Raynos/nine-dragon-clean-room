@@ -1,0 +1,12 @@
+{
+  "priorPin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "currentPin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "sameRankRowsByteExact": true,
+  "priorLenses": 68,
+  "currentLenses": 68,
+  "matchedRefs": 15417,
+  "unmatchedRefs": 0,
+  "currentNativeRows": 7223,
+  "top100BeforeNewSelection": 496,
+  "source": "Current Cells.make and cover flags independently rejoined, exact old 68 source observations; no GPU/full gameplay."
+}

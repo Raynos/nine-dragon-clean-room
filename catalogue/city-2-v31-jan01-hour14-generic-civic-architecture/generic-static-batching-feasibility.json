@@ -1,0 +1,91 @@
+{
+  "scope": "Actual GLB position buffers and node matrices loaded into Three.js CPU objects; generic opaque static instance helper executed, per-mesh ordering and all original matrix instances checked, original transparent objects preserved exactly. Textures not decoded and no GPU/render/gameplay/performance claim.",
+  "threeRevision": "187",
+  "models": [
+    {
+      "model": "four-storey-hanging-garden-court-frame.glb",
+      "originalActualGLBNodes": 2193,
+      "actualSceneMeshObjectsAfterCPUHelper": 16,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 2193,
+      "maxLocalMatrixElementDifferenceFromOriginal": 8.392333974427402e-7,
+      "stats": {
+        "sourceMeshes": 2193,
+        "eligibleOpaque": 2193,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 2192,
+        "newInstancedMeshes": 15,
+        "estimatedOpaqueDrawObjectsSaved": 2177
+      }
+    },
+    {
+      "model": "long-ceremonial-double-eave-roof-arcade.glb",
+      "originalActualGLBNodes": 459,
+      "actualSceneMeshObjectsAfterCPUHelper": 18,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 459,
+      "maxLocalMatrixElementDifferenceFromOriginal": 9.155273446026513e-7,
+      "stats": {
+        "sourceMeshes": 459,
+        "eligibleOpaque": 459,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 457,
+        "newInstancedMeshes": 16,
+        "estimatedOpaqueDrawObjectsSaved": 441
+      }
+    },
+    {
+      "model": "monumental-three-flight-stair-plaza.glb",
+      "originalActualGLBNodes": 699,
+      "actualSceneMeshObjectsAfterCPUHelper": 16,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 699,
+      "maxLocalMatrixElementDifferenceFromOriginal": 4.618896483066237e-7,
+      "stats": {
+        "sourceMeshes": 699,
+        "eligibleOpaque": 699,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 697,
+        "newInstancedMeshes": 14,
+        "estimatedOpaqueDrawObjectsSaved": 683
+      }
+    },
+    {
+      "model": "stacked-balcony-theater-masonry-volume.glb",
+      "originalActualGLBNodes": 1479,
+      "actualSceneMeshObjectsAfterCPUHelper": 21,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 1479,
+      "maxLocalMatrixElementDifferenceFromOriginal": 9.155273446026513e-7,
+      "stats": {
+        "sourceMeshes": 1479,
+        "eligibleOpaque": 1479,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 1477,
+        "newInstancedMeshes": 19,
+        "estimatedOpaqueDrawObjectsSaved": 1458
+      }
+    },
+    {
+      "model": "three-tier-open-arcaded-public-terrace.glb",
+      "originalActualGLBNodes": 922,
+      "actualSceneMeshObjectsAfterCPUHelper": 21,
+      "originalTransparentObjectsPreservedExact": 0,
+      "actualTransformCountPreserved": 922,
+      "maxLocalMatrixElementDifferenceFromOriginal": 9.155273446026513e-7,
+      "stats": {
+        "sourceMeshes": 922,
+        "eligibleOpaque": 922,
+        "transparentSkipped": 0,
+        "shearOrDynamicSkipped": 0,
+        "removedMeshObjects": 922,
+        "newInstancedMeshes": 21,
+        "estimatedOpaqueDrawObjectsSaved": 901
+      }
+    }
+  ]
+}

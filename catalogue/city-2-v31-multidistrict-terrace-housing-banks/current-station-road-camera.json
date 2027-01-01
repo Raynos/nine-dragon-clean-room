@@ -1,0 +1,82 @@
+{
+  "source": "zone/station-road",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "zone/station-road",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "station-road/road",
+    "feet": {
+      "x": 186,
+      "y": 250.17000000000002,
+      "z": 31
+    },
+    "headingDegrees": 45,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.9269908169872414,
+    "eyes": [
+      181.3378709417951,
+      252.509484998911,
+      27.214683350466416
+    ],
+    "target": [
+      195.34237627378852,
+      249.7260229797097,
+      41.21918868245983
+    ],
+    "arm": 6.031948653295327,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,3,4",
+      "6,4,4",
+      "7,3,4",
+      "7,4,4"
+    ],
+    "stockSolids": 3900,
+    "fov": 52,
+    "eye": [
+      181.3378709417951,
+      252.509484998911,
+      27.214683350466416
+    ],
+    "hero": {
+      "x": 186,
+      "y": 250.17000000000002,
+      "z": 31
+    }
+  },
+  "eye": [
+    181.3378709417951,
+    252.509484998911,
+    27.214683350466416
+  ],
+  "at": [
+    195.34237627378852,
+    249.7260229797097,
+    41.21918868245983
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 213782,
+  "vertices": 441930,
+  "cells": 18,
+  "nearTarget": 144,
+  "farTarget": 56,
+  "nativeInfo": {
+    "source": "e6e76aec36c285e6da5d4933d765d9896be32165",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

@@ -1,0 +1,204 @@
+{
+  "currentPin": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "exactRankAndCameraMatches": 33,
+  "rows": [
+    {
+      "id": "archive/dive-9000ms",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "bb2d92ead7d8cd15ae58c8f824294829436e86ce5beb70571be63a8f90548e24",
+      "currentRankSHA256": "abd309bea1bc5bf95d0e5a9718f7b7d3071bc223a6c4aa984783051036e4cf59"
+    },
+    {
+      "id": "archive/wide-2000ms",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "54c986300e1f5be59c44d7e049ad99fb3905c3588087ad578f9725087199c347",
+      "currentRankSHA256": "0f53494ebdd6df17fdb2b354942bb17ddfe336b70c26afb9fe1aaea879428ecb"
+    },
+    {
+      "id": "archive/wide-4000ms",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "093d86d825e979920726ebc6c7b43e6242080022ec19bd47d8ad69b7d71ee631",
+      "currentRankSHA256": "0dd07cb2ca3e14e530815483ac0f01e7c8737c531000c379a48f67dfb9b9e5e8"
+    },
+    {
+      "id": "golden/bridges",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "b58fde7c528ff3ee943397f67a8c1e84c92133e24cc2241e0ff5f302c60edaf1",
+      "currentRankSHA256": "2902574bfd1e4a31202e60fb5445d218f374caa8375ba59225788da01f391c43"
+    },
+    {
+      "id": "golden/carp-on-cables",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "103ed319077252c9f67849de6daf3bdffb59d86f87fc828e9e8fc5fd4c7f6771",
+      "currentRankSHA256": "0e1f614ee4a46525702ab4b6cc1e53261b35c234aacf104c1b86f9c3d078236a"
+    },
+    {
+      "id": "golden/edge-of-the-city",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "322c0f5b66b450cbf6902aceefbedb372fadb8cec68a7857eecf7217b90d60ee",
+      "currentRankSHA256": "23a242c67235448b5aee0f3bda69f6e4392c1cd6856b6a204d019243c88becb7"
+    },
+    {
+      "id": "golden/from-the-temple",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "0cf70d81e25e24d43c86b0b14e9023bb48f28c0a3594cc246048a84ccfbf9b2e",
+      "currentRankSHA256": "e52008aa3e315462666853b024d97416043bb64d9ec0300e84ce83c2b531fef8"
+    },
+    {
+      "id": "golden/hanging-houses",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "6c0859075f2cb944552781b01997f6eca2f360471f3ae8856bb43cef93362e38",
+      "currentRankSHA256": "8e5e92b118b884bd8cc01f50ccbc48412d659493af423a3344bccba91597742e"
+    },
+    {
+      "id": "golden/masks",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "119e43d361f249c599af966e9bfd321567868f2c247fa2f84e41e4073ba9f6c9",
+      "currentRankSHA256": "21ddb78220994b2178e56d9ccf57f4b43885f81d50eb9820d632d3ce60d38bd2"
+    },
+    {
+      "id": "golden/mills",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "5f00b6f6a3ea83437f41c91e2c7e1882619d7e99f4f58ede7dfdb6cf9520c886",
+      "currentRankSHA256": "05c17e0bf770a938b744b16612177f47d849b00a113e3a40299dd32f326debb4"
+    },
+    {
+      "id": "golden/own-window",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "e459e824690c7e4728938f02427033361325c33a37d6c667c0e1eb207790b1c5",
+      "currentRankSHA256": "18c473ba9e538cbe9383f0474db6d90ee53e0888b5a6fdef2675739a6aed6717"
+    },
+    {
+      "id": "golden/spiral-down",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "0f44a22ebc05a65d6782679b393bb9cd8a8a2445cdb0c38867e4799bd7db3964",
+      "currentRankSHA256": "c1de1a4124daa66b265b011eb42976d5e683c04453e89589ede49f6e087b8c85"
+    },
+    {
+      "id": "golden/square-from-above",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "c4fef6920629fe4a8c5af2d169069839b8af35b16668faa3d4f3aba665c98d53",
+      "currentRankSHA256": "54fdec48569ab6f8847343b3473910bc78cc3677f5fe1acaea02ad395dbc5d7a"
+    },
+    {
+      "id": "golden/swallows",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "7c590adb3b3749f33f178b7ee74ee871ffdc8e72a60b3fddb7ff5d4dc8953833",
+      "currentRankSHA256": "e69e6b5030f47b53d7140a4fbab74b6f747c39ae719404ff3c91ecbc1264f011"
+    },
+    {
+      "id": "golden/tea-hill",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "c1732deda8d50e5365d78aa072c40d5ab3d9f127d4f8cf08ddee503647012cbf",
+      "currentRankSHA256": "e86fb1d092eef76f793b625bc6c48f5609c0b32383b567141e57c070031c682b"
+    },
+    {
+      "id": "golden/train-bridge",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "6076ceb3bb27d3468711cd313619686ef58f130609b6d345b6d193e696b34bd0",
+      "currentRankSHA256": "c73f748f340299132ef1a43e26198a6a5f69229b82ce4efc46edf141e37f01bd"
+    },
+    {
+      "id": "golden/whole-city",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "0e22f6502c8216f5a630d9a75b1251953a6c38a753eadce09a4e553e87a72d57",
+      "currentRankSHA256": "080068082ee897bbb8b56f1c656f41a6d13991078fde91e367204f2bfa15a463"
+    },
+    {
+      "id": "harbour/dive-4500ms",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "a94ddaace1f3f32139fc11d13e52181349a0ce522450b822737d2eec964b9bb3",
+      "currentRankSHA256": "6ae2d32f2dd9d303ce7a47de35de1e423de1e33364d45d6ec4ea101cd6df7ba4"
+    },
+    {
+      "id": "harbour/wide-1500ms",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "2c6e200ae8316a9428ca60f7f798b80c2c42bcddc3c17b84e298ab8dbc1fcabc",
+      "currentRankSHA256": "5b05d45469aa104dedb3c6e450dcbfe06f141ba175ccca66b674278d544a5c9c"
+    },
+    {
+      "id": "harbour/wide-3000ms",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "4fda564eb847e263172cc38eb80401e590a5370eebd9d577ea7a8ca1739c8013",
+      "currentRankSHA256": "ced323a39ccfc727194396af123ca8b34c4856dcc29bca9323da92fd921af793"
+    },
+    {
+      "id": "harbour/wide-6000ms",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "bacb8a8d3556ea3ac63161692abbdf099cb14e7765cdbe49d1cb654219d11990",
+      "currentRankSHA256": "bb457ebf558de4fcba19f514ca82e2a7e5a8aaf88211962d906ce35a7cb272bc"
+    },
+    {
+      "id": "zone/engine-row",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "920a70d7b3a1a58ef1af1a640556dea06dba919d61522e652f4401668e23499d",
+      "currentRankSHA256": "d4d50af17e3935ac92db48e1b775178be3f5c6b6aec07f506a550426fae008d0"
+    },
+    {
+      "id": "zone/four-towers",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "07c24591b6919024762b8d281de294d156db88e6faf9c99d2cdd55570c1e0408",
+      "currentRankSHA256": "2874a7356ff80287c50f718e6b1fc2815336da84e85f293ed4cd831f412e93a1"
+    },
+    {
+      "id": "zone/golden-carp",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "8d2c181f689d740b59ebab3f9237850abaa4abe3c46e1995c467679c79c252bc",
+      "currentRankSHA256": "5d625f2b23d84178a450c17233477bd791c4429cae60f6670ee9d94ae59dd56c"
+    },
+    {
+      "id": "zone/hanging-village",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "df005ce05cab1531f68413d5abf782b267bb574f284f9c72ef8d1a719938881c",
+      "currentRankSHA256": "e451b4c2328e2a7ed8e804e9674a177012abb464bd76a59de002f9d1d9ec00f2"
+    },
+    {
+      "id": "zone/kitchen-line",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "e9bf08b14a93cc7ab352d96d736aa0b00ce0d3f6f6dbbeca10e24ed2df02204f",
+      "currentRankSHA256": "5447cf595c548b29c15a1aae00a6d734cfe3290bac7a2fd3e077a9bd58d1b682"
+    },
+    {
+      "id": "zone/kite-roofs",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "fba653400f9b815acae8eb0574df42bcead069af6733de76e31bafe9c246b124",
+      "currentRankSHA256": "eb1d875af0a8c4f52cceb59da107a30f2c330f71a8239ddd39ce3f4d5497258e"
+    },
+    {
+      "id": "zone/lantern-terrace",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "15e93b6a536069796556b38826cbf259504a6b9ae339fc56394d21e5fcdbbb08",
+      "currentRankSHA256": "3ce2a7c97a651f20ea64dd4719fb925a1037cacc6d389282592e114283fce79f"
+    },
+    {
+      "id": "zone/mill-roofs",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "649459f0fe5a3d749d299b7b5ae3b42eebd109eb942adfbd6ef59a62d492675e",
+      "currentRankSHA256": "f9573952b9cf2377cba7c6e76d0a132bac76a30a66b34a2d8a84a8302019018e"
+    },
+    {
+      "id": "zone/spiral",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "248a095148dda7365a24fc7e55a05314dca2dc8d819564981b5c4bce0908d242",
+      "currentRankSHA256": "95a8b795fe4f0f8a37bfff1156d314f11c72b7f868948221275b9218889516a6"
+    },
+    {
+      "id": "zone/station-road",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "cddb1f42504686f3665d30b2a097e74139dbd0b87b74dc705e532dda16700d30",
+      "currentRankSHA256": "0cb330c8eb915b721614f2a0ad600fd4ffb0dd98b07ed5ba378eb460e1be7b69"
+    },
+    {
+      "id": "zone/west-market",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "21821b5c56edcdc233ece06a643ae4adb0080a88f15798bf990a903a21aa3a9c",
+      "currentRankSHA256": "acca57fab786dfed418efb2cdb94eb9c2b88f711cdece1f0fb62693af0973632"
+    },
+    {
+      "id": "zone/white-wards",
+      "sameRankAndSource": true,
+      "priorRankSHA256": "c1c1383ec660920e59a0eb2db2b54a6e4184155f2fe00e4095c01a1c90352c3f",
+      "currentRankSHA256": "28c63db0efaf7bb3d97166460336068870e273de2f9177e1c079d88e7f1e9d92"
+    }
+  ]
+}

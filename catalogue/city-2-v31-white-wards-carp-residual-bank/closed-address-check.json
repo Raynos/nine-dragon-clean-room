@@ -1,0 +1,8 @@
+{
+  "source": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "uniqueClosedAddresses": 1540,
+  "rawClosedClippedRows": 1540,
+  "priorWardUniqueClosedAddresses": 386,
+  "priorWardClosedAddressIdentityOverlap": 0,
+  "scope": "Native stock closed window or balcony fill + existing hole, unique source piece, exact full front ID, row/col/seed; no window remaster, as opening geometry and address retained."
+}

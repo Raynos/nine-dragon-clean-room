@@ -1,0 +1,272 @@
+{
+  "scope": "Five validated optional source-neutral far visuals of existing five design families only. Actual local geometry/route and blind core checks, no source data, no native device FPS or collision/installation. Same fixed original base-camera bounds on actual GLB CPU raster.",
+  "allFivePass": true,
+  "newDesignCount": 0,
+  "baseTriangles": 64780,
+  "lod1Triangles": 38796,
+  "triangleReductionPercent": 40.11114541525163,
+  "baseBinaryBytes": 8124020,
+  "lod1BinaryBytes": 6097096,
+  "minimumObjectSilhouetteWeightedIoU": 0.996311604976654,
+  "maximumWeightedUnionMeanMaxRGB": 1.8524729013442993,
+  "maximumUnionP95MaxRGB": 9.0,
+  "all51LocalRouteAnd437OpaqueCoreTestsPass": true,
+  "allBroadCoplanarPass": true,
+  "models": [
+    {
+      "file": "linked-floating-market-pontoon-shelter-arcade.glb",
+      "baseSHA256": "4c49c1be30bc38630d532f44331f634cbaef096ca0661a988e1f2010f612df36",
+      "lod1SHA256": "83c0814fc09849c98d9adcbd4cda784c0966d6ba77a06cacf66bf90e25338d64",
+      "baseTriangles": 10628,
+      "lod1Triangles": 7108,
+      "triangleReductionPercent": 33.1200602182913,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.8954829573631287,
+              "unionP95MaxRGB": 5.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.6288941502571106,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.996311604976654,
+              "weightedUnionMeanMaxRGB": 1.4799962043762207,
+              "unionP95MaxRGB": 9.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9963520765304565,
+              "weightedUnionMeanMaxRGB": 1.1540113687515259,
+              "unionP95MaxRGB": 6.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "open-riveted-railway-signal-and-maintenance-gantry.glb",
+      "baseSHA256": "cc4f610d733aa2ecdd71367917be4af859bf641dd4b47bd85fdcadcb8bc8ef3d",
+      "lod1SHA256": "efce6d7d47c319d32910b1eda29f48aabf61b8347bdf21943da99c8b79321323",
+      "baseTriangles": 10584,
+      "lod1Triangles": 6520,
+      "triangleReductionPercent": 38.39758125472411,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.4204403758049011,
+              "unionP95MaxRGB": 2.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.3550672233104706,
+              "unionP95MaxRGB": 1.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9971784949302673,
+              "weightedUnionMeanMaxRGB": 0.7475170493125916,
+              "unionP95MaxRGB": 4.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.996846616268158,
+              "weightedUnionMeanMaxRGB": 0.6663028597831726,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "monumental-blind-industrial-tower-relief-and-crown-module.glb",
+      "baseSHA256": "93479d2b3f9bd54f351ce1b13b9b41998f19a9ab9249f39436e8dccfa462a772",
+      "lod1SHA256": "77aa48566a70f2863c7abac6f40dcc60507a0ea9f8dd76e37e9104fd4567cfb6",
+      "baseTriangles": 8440,
+      "lod1Triangles": 6312,
+      "triangleReductionPercent": 25.2132701421801,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.14773140847682953,
+              "unionP95MaxRGB": 1.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.14970286190509796,
+              "unionP95MaxRGB": 1.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.27080464363098145,
+              "unionP95MaxRGB": 1.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.2564583718776703,
+              "unionP95MaxRGB": 1.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "three-stepped-occupied-roof-islands-and-open-roof-links.glb",
+      "baseSHA256": "69e0ce136e397d3ef201703dfe4177ae9d1fc09d6232d5a87ad15716f15c8df3",
+      "lod1SHA256": "8820ae6914c87f2a73c37fd52b0bc9109f6e19b6835963148328dfbac370ef07",
+      "baseTriangles": 25700,
+      "lod1Triangles": 12628,
+      "triangleReductionPercent": 50.86381322957199,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.999969482421875,
+              "weightedUnionMeanMaxRGB": 1.5982810258865356,
+              "unionP95MaxRGB": 7.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9999650120735168,
+              "weightedUnionMeanMaxRGB": 1.1503280401229858,
+              "unionP95MaxRGB": 4.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9983576536178589,
+              "weightedUnionMeanMaxRGB": 1.8524729013442993,
+              "unionP95MaxRGB": 8.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9983823299407959,
+              "weightedUnionMeanMaxRGB": 1.6534392833709717,
+              "unionP95MaxRGB": 6.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "rectangular-sunken-civic-court-and-open-stair-surround.glb",
+      "baseSHA256": "ad469028e39fca91208e45d910854cfb987fc7d22d1fa1089e3ff03117d82e1e",
+      "lod1SHA256": "20683ac8dfd0321cc513ff385bd0be192dd3e282f0077e79a8bfe1d031e71dad",
+      "baseTriangles": 9428,
+      "lod1Triangles": 6228,
+      "triangleReductionPercent": 33.94145099703012,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9999904036521912,
+              "weightedUnionMeanMaxRGB": 0.3551277816295624,
+              "unionP95MaxRGB": 2.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9999915361404419,
+              "weightedUnionMeanMaxRGB": 0.3608699142932892,
+              "unionP95MaxRGB": 2.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9989944100379944,
+              "weightedUnionMeanMaxRGB": 0.8745551705360413,
+              "unionP95MaxRGB": 5.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.998898983001709,
+              "weightedUnionMeanMaxRGB": 0.8307994604110718,
+              "unionP95MaxRGB": 4.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

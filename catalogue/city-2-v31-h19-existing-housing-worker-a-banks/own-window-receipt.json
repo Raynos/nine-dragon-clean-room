@@ -1,0 +1,73 @@
+{
+  "source": "golden/own-window",
+  "exactSourceCamera": [
+    -12.768281661312445,
+    250.92835267769757,
+    -240.74162568167876
+  ],
+  "target": [
+    -11.677046413549323,
+    253.01892194305066,
+    -220.88114417239
+  ],
+  "fov": 52,
+  "sourceTriangles": 942918,
+  "contextCells": 192,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 2232,
+  "trialTargetVisiblePixels": 2208,
+  "stockVisibleOwnerFaces": 6,
+  "trialVisibleOwnerFaces": 6,
+  "exactGuardScreenPixels": 1306,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 1306,
+  "fullFrameSignificantChangePixels": 97,
+  "fullFrameSignificantChangePercent": 0.009472656250000001,
+  "recessGeomPixels": 122,
+  "visibleGeomPixelsByDesign": {
+    "08-upper-court-phase72-cassette": 69,
+    "03-broad-high-cassette-courses": 0,
+    "14-narrow-depth-cottage": 0,
+    "19-mid-compact-market-housing": 0,
+    "20-low-market-housing-belt": 0,
+    "09-gate-adjacent-wide-terrace": 0,
+    "16-tall-thin-service-bank": 0,
+    "10-small-bridge-dwelling-jambs": 21,
+    "05-mid-tower-plinth-and-reveal": 0,
+    "11-deep-short-housing-bank": 0,
+    "02-wide-occupied-service-spine": 32,
+    "18-low-bridge-short-spandrel": 0,
+    "17-deep-low-bridge-long-cassette": 0,
+    "01-tall-square-shaft-paired-piers": 0,
+    "07-court-gallery-low-base": 0,
+    "04-tall-phase64-deep-jamb-rebates": 0,
+    "15-narrow-stair-bank": 0,
+    "13-compact-deep-bank-spandrels": 0,
+    "12-high-deep-gallery-bank": 0,
+    "06-mid-phase72-terrace-spandrel": 0,
+    "21-bell-round-wide-housing-courts": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "0": 356,
+    "3": 338,
+    "69": 31,
+    "70": 824,
+    "80": 342,
+    "83": 341
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "0": 352,
+    "3": 327,
+    "69": 31,
+    "70": 820,
+    "80": 337,
+    "83": 341
+  },
+  "occlusionTransitionPixels": 24,
+  "offTargetNativePositionAndRGBBitExactPixels": 1021768,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

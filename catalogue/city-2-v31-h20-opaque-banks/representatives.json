@@ -1,0 +1,368 @@
+[
+  {
+    "id": "01-forty-metre-rectangular-tower-stepped-service-bays",
+    "file": "01-forty-metre-rectangular-tower-stepped-service-bays.glb",
+    "description": "Existing 41.6m rectangular tower: seven stepped vertical service bay bands, interrupted deep recessed core and original bearing cap",
+    "group": "6575",
+    "piece": "59153",
+    "sourceOwners": [
+      "59153"
+    ],
+    "sha256": "4fb03e6fc485ffa1b705d192109d0b8d2ca1cf162436f95e2034e2a959e82999",
+    "normalizedGeometrySHA256": "317a0604d1babd79a3da5f816abbbe4094529983714e70a144680d7e690e926d",
+    "candidateTriangles": 3360,
+    "half": [
+      2.6,
+      20.781,
+      2.25
+    ],
+    "shellBands": 30
+  },
+  {
+    "id": "02-forty-six-metre-square-shaft-compression-spine",
+    "file": "02-forty-six-metre-square-shaft-compression-spine.glb",
+    "description": "Existing 45.9m slender square pier: long compression spine, alternating continuous restraint collars and deep base capital",
+    "group": "6846",
+    "piece": "59488",
+    "sourceOwners": [
+      "59488"
+    ],
+    "sha256": "03f930a6fe19b3abfbfc8902c0738f09bb6db559886445ec37afb83bdd5bbdb2",
+    "normalizedGeometrySHA256": "0bf7fa016ca13b9a0006053962293858ab0e56c706a8cac09c91226e551a6d9b",
+    "candidateTriangles": 3168,
+    "half": [
+      1.7,
+      22.934,
+      1.7
+    ],
+    "shellBands": 22
+  },
+  {
+    "id": "03-compact-transfer-podium-lapped-bearing",
+    "file": "03-compact-transfer-podium-lapped-bearing.glb",
+    "description": "Existing small 1.6m opaque support platform: diagonally staggered closed fascia bearing panels and restrained lower pockets",
+    "group": "188",
+    "piece": "707",
+    "sourceOwners": [
+      "707"
+    ],
+    "sha256": "894bfa7206d956493c1b93b17bd6efdff304ae9d077929390785264b6088509e",
+    "normalizedGeometrySHA256": "dc59179dd77178c2b02b35ff1e522e068187bf4c5a6f75e32fc81732064a6405",
+    "candidateTriangles": 2304,
+    "half": [
+      2.700000000000003,
+      0.8000000000000114,
+      3.3000000000000114
+    ],
+    "shellBands": 12
+  },
+  {
+    "id": "04-long-original-bar-closed-splice-collar",
+    "file": "04-long-original-bar-closed-splice-collar.glb",
+    "description": "Existing 45m slender original structural bar: staggered longitudinal box splices, uninterrupted original upper and lower edge",
+    "group": "6842",
+    "piece": "59484",
+    "sourceOwners": [
+      "59484"
+    ],
+    "sha256": "580664511f29c671be91b3f98565947d4bdd8ed711cf0dc967ba8b845479b2e6",
+    "normalizedGeometrySHA256": "6767489f34d380a129898401a5b78090c7c69519e07ef205a0117322332e1371",
+    "candidateTriangles": 4560,
+    "half": [
+      22.574990171647915,
+      1.2,
+      1.2
+    ],
+    "shellBands": 13
+  },
+  {
+    "id": "05-deep-original-transfer-deck-cross-coffer",
+    "file": "05-deep-original-transfer-deck-cross-coffer.glb",
+    "description": "Existing 12m by 7m, 2.6m deep slab transfer: stepped bearing edge and thick two-axis closed lower coffer grid",
+    "group": "631",
+    "piece": "3876",
+    "sourceOwners": [
+      "3876"
+    ],
+    "sha256": "7d00e5a634f8a1576fa56b0d13b0e6d764f8ae22b20de3692df0fa9fe6f0ecd0",
+    "normalizedGeometrySHA256": "c0c2119c1cfb267d5ac3694abe86c39c156810b147441d04ed7c5dc8e475fe46",
+    "candidateTriangles": 2960,
+    "half": [
+      3.490000000000009,
+      1.3000000000000114,
+      6.0
+    ],
+    "shellBands": 12
+  },
+  {
+    "id": "06-wide-long-truss-raked-load-web",
+    "file": "06-wide-long-truss-raked-load-web.glb",
+    "description": "Existing 48.5m by 8m large span: repeated closed diagonally raked load web and broad transverse lower diaphragms",
+    "group": "63",
+    "piece": "339",
+    "sourceOwners": [
+      "339"
+    ],
+    "sha256": "d58737e59545f7a74c5422acad3073c587318afc10e89f39ae4a0338e965658d",
+    "normalizedGeometrySHA256": "4fc7dd656a50adc10daa771c775571ab2377e15cda69eda28f19dd414045d6da",
+    "candidateTriangles": 4816,
+    "half": [
+      24.2605,
+      2.3,
+      4.0
+    ],
+    "shellBands": 12
+  },
+  {
+    "id": "07-low-bridge-deck-closed-parapet-rib",
+    "file": "07-low-bridge-deck-closed-parapet-rib.glb",
+    "description": "Existing 19.5m long walking deck: continuous existing top, closed stepped edge bearing and restrained longitudinal lower ribs",
+    "group": "1793",
+    "piece": "17375",
+    "sourceOwners": [
+      "17375"
+    ],
+    "sha256": "9734fa33a3a84f3daab90183cd7fdda9587fb8c2519297f74cf46d80e214425d",
+    "normalizedGeometrySHA256": "aaf498c4e949287dd0fb0ba05b4d02a1d6e5afd5104716c7c5afaa874811b4ba",
+    "candidateTriangles": 4016,
+    "half": [
+      9.75,
+      0.29999999999999716,
+      2.0
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "08-low-bridge-tall-rectangular-support",
+    "file": "08-low-bridge-tall-rectangular-support.glb",
+    "description": "Existing 8.2m rectangular pier at Low Bridge: long framed compression web and staggered lower and upper bearing collars",
+    "group": "1802",
+    "piece": "17425",
+    "sourceOwners": [
+      "17425"
+    ],
+    "sha256": "f11ceaa199f280ecd25091a1b3232b5e40ecb9bee93cc6f8081040656e3ee529",
+    "normalizedGeometrySHA256": "b41bcc424af27dff8b19407b9df0b51c2da273772e05fb7191ab148a3886fcbf",
+    "candidateTriangles": 1680,
+    "half": [
+      1.2,
+      4.1,
+      2.112
+    ],
+    "shellBands": 15
+  },
+  {
+    "id": "09-low-bridge-compact-transfer-cap",
+    "file": "09-low-bridge-compact-transfer-cap.glb",
+    "description": "Existing compact 2m transfer support: broad stepped base collar, inset paired side bays and uninterrupted original upper surface",
+    "group": "1802",
+    "piece": "17426",
+    "sourceOwners": [
+      "17426"
+    ],
+    "sha256": "5d65e9c6549fcb2986bc24367c8d5846372d9b50ff50d0851a4e2604c98de7cf",
+    "normalizedGeometrySHA256": "8efc93478570342409df5a4ef19032fe21b0c4ab3f1c49f2831f8f75406b4baf",
+    "candidateTriangles": 1728,
+    "half": [
+      2.7,
+      1.0,
+      3.04
+    ],
+    "shellBands": 12
+  },
+  {
+    "id": "10-slender-nine-storey-blade-pier",
+    "file": "10-slender-nine-storey-blade-pier.glb",
+    "description": "Existing 19m slender blade piers: vertical spine panels interrupted with restrained collar bands, no cross-footprint extension",
+    "group": "5058",
+    "piece": "49637",
+    "sourceOwners": [
+      "49637",
+      "49638"
+    ],
+    "sha256": "2a6a9833f043b8c3658fbf01ab14abb15a2092e16d9a7d0567c88d4e124eb752",
+    "normalizedGeometrySHA256": "05bf0df8bbaeeac321d746888022b690fae2736dd8d2fc52906bdb4d9ecda049",
+    "candidateTriangles": 1520,
+    "half": [
+      0.5,
+      9.9165,
+      1.005
+    ],
+    "shellBands": 19
+  },
+  {
+    "id": "11-thin-housing-terrace-folded-drip-band",
+    "file": "11-thin-housing-terrace-folded-drip-band.glb",
+    "description": "Existing shallow 0.5m housing deck: folded drip rim profile, lengthwise repeated inward bearing seams",
+    "group": "859+860+863",
+    "piece": "5295",
+    "sourceOwners": [
+      "5295",
+      "5287",
+      "5319"
+    ],
+    "sha256": "94251d278ca16d1cb85e0ab612e462b27cd49039ee8aa00fcb4f7e5bfc258ac8",
+    "normalizedGeometrySHA256": "416de0171cfb37a6569df23ac29651c38b9c89242fdc9116474fc557edcd0f1f",
+    "candidateTriangles": 2784,
+    "half": [
+      3.894,
+      0.25,
+      3.4395
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "12-broad-housing-terrace-double-bearing-rim",
+    "file": "12-broad-housing-terrace-double-bearing-rim.glb",
+    "description": "Existing 0.6m broad housing decks: heavier paired closed underframe channels and repeating inset edge bearings",
+    "group": "861+862+870",
+    "piece": "5303",
+    "sourceOwners": [
+      "5303",
+      "5311",
+      "5375"
+    ],
+    "sha256": "7cde2256e401dfc288fdf24c73f8c4506a809dd2991f3ddfe9c9e625928aab27",
+    "normalizedGeometrySHA256": "18d94d724a7492ba6c04f2525a46daa786d9800f8cdfeaa50e1484e56aadd429",
+    "candidateTriangles": 3536,
+    "half": [
+      3.9035,
+      0.3,
+      3.8895
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "13-tin-roof-cluster-corrugated-lap-seam",
+    "file": "13-tin-roof-cluster-corrugated-lap-seam.glb",
+    "description": "Existing tin cluster roof/terrace slabs: repeated shallow inset lap channels, uninterrupted original thin roof upper plane",
+    "group": "3242+3243+3244+3248+3249+3250+3251+3252",
+    "piece": "25686",
+    "sourceOwners": [
+      "25686",
+      "25687",
+      "25680",
+      "25689",
+      "25681",
+      "25682",
+      "25690",
+      "25688"
+    ],
+    "sha256": "b1a61cdd14c6a63b29e10fb13ac118b52338ab3732d326ce77e74c970c1d0865",
+    "normalizedGeometrySHA256": "41d3ff5df41f577598bc999ecb2806bef6819b34077a3fe7e89ee1c97e19ca0c",
+    "candidateTriangles": 2608,
+    "half": [
+      3.453,
+      0.15,
+      2.8
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "14-square-terrace-closed-radial-bearings",
+    "file": "14-square-terrace-closed-radial-bearings.glb",
+    "description": "Existing almost-square 0.35m terrace decks: broad corner inward ribbed bearing pattern, original perimeter intact",
+    "group": "3138+3141+3143+3145+3147+3153",
+    "piece": "25238",
+    "sourceOwners": [
+      "25238",
+      "25280",
+      "25224",
+      "25210",
+      "25175",
+      "25196"
+    ],
+    "sha256": "947268300586d84854f669261a9ebd25e687a8af7dc8e9ca8e3c506ec1b55553",
+    "normalizedGeometrySHA256": "d7c40318d4d61e574ab3a689ae2acc8f1c0053ad2d10716630f2e7c931e752bc",
+    "candidateTriangles": 3536,
+    "half": [
+      3.8065,
+      0.175,
+      3.7465
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "15-rectangular-terrace-closed-transverse-bays",
+    "file": "15-rectangular-terrace-closed-transverse-bays.glb",
+    "description": "Existing broader rectangular 0.35m terraces: transverse closed underside channels and inset longitudinal fascia seam",
+    "group": "3139+3142+3146+3148",
+    "piece": "25245",
+    "sourceOwners": [
+      "25245",
+      "25231",
+      "25182",
+      "25203"
+    ],
+    "sha256": "5edc2ec7d075ec492115fa1261f71eebbc65627c3f49708933d3565794e1ed36",
+    "normalizedGeometrySHA256": "52fe5762988e8d1d0580b7fac9ebf1c788a6f3749799bcc80399c881f1da7c05",
+    "candidateTriangles": 2784,
+    "half": [
+      4.089,
+      0.175,
+      3.15
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "16-long-thin-tin-awning-folded-soffit",
+    "file": "16-long-thin-tin-awning-folded-soffit.glb",
+    "description": "Existing long 9\u201318m tin awnings: shallow folded lower drip edge and lengthwise seam pockets",
+    "group": "6780+6859",
+    "piece": "59505",
+    "sourceOwners": [
+      "59505",
+      "59422"
+    ],
+    "sha256": "3d54e4659d1faeb74d64c26334fc1888cbac34d2c5930e522f1425c691a43806",
+    "normalizedGeometrySHA256": "2e0f5b23ec876160a5acd39243a788b12e76f9381ebed7b2b4104cb8d458749b",
+    "candidateTriangles": 2608,
+    "half": [
+      4.55,
+      0.1,
+      3.0
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "17-square-platform-stepped-compression-edge",
+    "file": "17-square-platform-stepped-compression-edge.glb",
+    "description": "Existing broad 7\u201310m square platform slabs: deep stepped closed edge and repeating matched lower diagonal cross-bearing fields",
+    "group": "1117+1122+2598",
+    "piece": "21420",
+    "sourceOwners": [
+      "21420",
+      "8969",
+      "9009"
+    ],
+    "sha256": "5b6098642efe237d797133276ab4537def265f7ee6350693932cd3261bea3ec8",
+    "normalizedGeometrySHA256": "01015ca60661e44c4af465adf5e29257da953247d5dc0334394d8c111b4c010c",
+    "candidateTriangles": 3744,
+    "half": [
+      5.2,
+      0.3,
+      5.6
+    ],
+    "shellBands": 12
+  },
+  {
+    "id": "18-deep-narrow-terrace-transfer-channels",
+    "file": "18-deep-narrow-terrace-transfer-channels.glb",
+    "description": "Existing 0.9m thick narrow terrace platform: twin continuous lower channels, broad staggered closed fascia cassette",
+    "group": "334+335",
+    "piece": "2989",
+    "sourceOwners": [
+      "2989",
+      "2990"
+    ],
+    "sha256": "9175e5e731c9fc4c7a80346278ea8e42d359957d433b670bf4125589835d034e",
+    "normalizedGeometrySHA256": "88835f8ca283b5960f1fb685d05ad812b5430a0167711abdf987b02c8f12d0a8",
+    "candidateTriangles": 2960,
+    "half": [
+      2.6945,
+      0.45,
+      4.0
+    ],
+    "shellBands": 12
+  }
+]

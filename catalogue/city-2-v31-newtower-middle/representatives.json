@@ -1,0 +1,232 @@
+[
+  {
+    "file": "01-terraced-concrete-sill.glb",
+    "source": {
+      "piece": "22878",
+      "row": 261575,
+      "activePieceIndex": 22726,
+      "group": "2700",
+      "cell": "5,5,5",
+      "center": [
+        89.574,
+        333.708,
+        123.737
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8577286100002721,
+        "z": 0,
+        "w": 0.5141027441932217
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "fbd59c7e70d5d69ed2c9e214b45357fdfc4795daa505c98280ce2c1fb4841cc4",
+      "sourceId": 482,
+      "sourcePixels": 195,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 212,
+      "phase": 0.3333333333333333,
+      "tall": 3
+    },
+    "design": "01-terraced-concrete-sill",
+    "triangles": 52,
+    "vertices": 34,
+    "sha256": "ceb7c57223b637228ebbd5c8db991831e41b9c72576ad8e4a1a3b96ad07e4691"
+  },
+  {
+    "file": "02-paired-cast-coffers.glb",
+    "source": {
+      "piece": "23158",
+      "row": 262275,
+      "activePieceIndex": 23006,
+      "group": "2700",
+      "cell": "5,5,5",
+      "center": [
+        100.968,
+        345.125,
+        116.81
+      ],
+      "half": [
+        4.44,
+        5.7085,
+        6
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9415440651830208,
+        "z": 0,
+        "w": 0.33688985339222005
+      },
+      "face": 4,
+      "paint": {
+        "as": 66,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "297ab8848ebae9ac51e82113c5b25a12ebefdff2091b3e7ceb8af91db4a7b995",
+      "sourceId": 538,
+      "sourcePixels": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 114,
+      "phase": 0.16666666666666666,
+      "tall": 3
+    },
+    "design": "02-paired-cast-coffers",
+    "triangles": 342,
+    "vertices": 194,
+    "sha256": "0a2bbd92ef0cce18e7a74b3328a597d2e5c7d056310f010ada592148fa61636c"
+  },
+  {
+    "file": "03-folded-celadon-panel.glb",
+    "source": {
+      "piece": "23648",
+      "row": 263405,
+      "activePieceIndex": 23496,
+      "group": "2700",
+      "cell": "6,5,5",
+      "center": [
+        136.263,
+        367.958,
+        109.574
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.970031253194544,
+        "z": 0,
+        "w": -0.24298017990326387
+      },
+      "face": 4,
+      "paint": {
+        "as": 73,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "b6a69733379582c16410d47cbbc7379faf8134032ba0454a0cda7e225aac7bc7",
+      "sourceId": 754,
+      "sourcePixels": 81,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 194,
+      "phase": 0.75,
+      "tall": 3
+    },
+    "design": "03-folded-celadon-panel",
+    "triangles": 102,
+    "vertices": 64,
+    "sha256": "abfb756a730529b19ef3fbb7b6652787ba7ff273d6511205f323ca28156a31a7"
+  },
+  {
+    "file": "04-grooved-ochre-pilaster.glb",
+    "source": {
+      "piece": "23667",
+      "row": 263424,
+      "activePieceIndex": 23515,
+      "group": "2700",
+      "cell": "6,5,5",
+      "center": [
+        141.887,
+        379.375,
+        113.331
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9415440651830208,
+        "z": 0,
+        "w": -0.33688985339221994
+      },
+      "face": 4,
+      "paint": {
+        "as": 71,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "663df37b932aa3349629a15dc297537d9b483a07176a7465489415625a08a09a",
+      "sourceId": 778,
+      "sourcePixels": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 142,
+      "phase": 0.5833333333333334,
+      "tall": 3
+    },
+    "design": "04-grooved-ochre-pilaster",
+    "triangles": 96,
+    "vertices": 58,
+    "sha256": "ec6706f5237069a176cebf1b3c69fe6ee3edcae5f20b12c4cea20332a51ac389"
+  },
+  {
+    "file": "05-recessed-copper-cap.glb",
+    "source": {
+      "piece": "22734",
+      "row": 261431,
+      "activePieceIndex": 22582,
+      "group": "2700",
+      "cell": "5,6,6",
+      "center": [
+        109.985,
+        390.792,
+        173.014
+      ],
+      "half": [
+        4.441,
+        5.7085,
+        10.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.14673047445536175,
+        "z": 0,
+        "w": 0.989176509964781
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 115,
+        "pitch": 2.9
+      },
+      "meshHash": "2005774d8c4623abfe1919b8a270baafb7b94104ecd94fb99c139bffb0f32090",
+      "sourceId": 446,
+      "sourcePixels": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 114,
+      "phase": 0.3333333333333333,
+      "tall": 3
+    },
+    "design": "05-recessed-copper-cap",
+    "triangles": 234,
+    "vertices": 136,
+    "sha256": "bb34f5a376e40f9485b365909bd30ef7a96213dcec1e564a5623efe4fe7df15d"
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "scope": "Five complete local model-level final industrial assembly art candidates. Visible local geometry and PBR material output only, no source owner/camera/placement registers or original scan textures. Original authored art components are preserved where needed within local model. No game integration, hardware validation or production acceptance.",
+  "models": [
+    {
+      "bank": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies",
+      "path": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies/models/cooling-casting-bank.glb",
+      "canonicalDesignKey": "foundry-industrial-assemblies/cooling-casting-bank",
+      "role": "canonical-design",
+      "sha256": "266e655794c2e39ab8a0a1ad8d3c89d66168dc02ea47684797b278b9c6754cb5",
+      "geometrySHA256": "69731af5d4df3fd30eeb76477b43693e16277a8e2c12006ae00f321ab1052975",
+      "bytes": 219916,
+      "indexedTriangles": 1606,
+      "localBoundsM": [
+        [
+          -1.0499999523162842,
+          0.0,
+          -1.25
+        ],
+        [
+          1.0499999523162842,
+          0.2750000059604645,
+          1.25
+        ]
+      ],
+      "materialNames": [
+        "hammered_iron",
+        "steel_recess",
+        "hot_metal_2aad8fc7",
+        "hot_metal_e96f2923",
+        "hot_metal_ab367237",
+        "hot_metal_023dda1e"
+      ],
+      "embeddedImageCount": 4,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies",
+      "path": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies/models/forge-hearth.glb",
+      "canonicalDesignKey": "foundry-industrial-assemblies/forge-hearth",
+      "role": "canonical-design",
+      "sha256": "11fea831eefd74bdfbbb6bf9ad105f34679233be2771000b4d535708831e63c5",
+      "geometrySHA256": "3c3453dec306bcd5c4b7fac7f74c5885f447bd4d20491614000b404408f98d6c",
+      "bytes": 383168,
+      "indexedTriangles": 1544,
+      "localBoundsM": [
+        [
+          -1.5499999523162842,
+          0.0,
+          -2.5999999046325684
+        ],
+        [
+          1.649999976158142,
+          3.299999952316284,
+          -0.9300000071525574
+        ]
+      ],
+      "materialNames": [
+        "forge_firebrick",
+        "mortar_recess",
+        "hot_metal_ed5be3ed",
+        "hot_metal_c5e426cd",
+        "coal",
+        "hammered_iron",
+        "steel_recess",
+        "oxidized_iron",
+        "deep_water"
+      ],
+      "embeddedImageCount": 12,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies",
+      "path": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies/models/furnace-shell-hoops.glb",
+      "canonicalDesignKey": "foundry-industrial-assemblies/furnace-shell-hoops",
+      "role": "canonical-design",
+      "sha256": "0823d7f46e71d6e3508f0b5d5902b023fd28d38ad15854028a08d0b0dc532467",
+      "geometrySHA256": "605d94a665f358a8c2a559fce877a54cf5dad44c5edbe76f339d246b1467f0a8",
+      "bytes": 1515292,
+      "indexedTriangles": 11800,
+      "localBoundsM": [
+        [
+          -1.7999999523162842,
+          0.0,
+          -1.7999999523162842
+        ],
+        [
+          1.7999999523162842,
+          8.399999618530273,
+          1.7999999523162842
+        ]
+      ],
+      "materialNames": [
+        "sooted_masonry",
+        "upper_shell_joint",
+        "firebrick_scorched",
+        "mortar_recess",
+        "forge_firebrick",
+        "firebrick_warm",
+        "oxidized_iron",
+        "stack_plate_joint",
+        "hammered_iron"
+      ],
+      "embeddedImageCount": 18,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies",
+      "path": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies/models/iron-bar-stock-rack.glb",
+      "canonicalDesignKey": "foundry-industrial-assemblies/iron-bar-stock-rack",
+      "role": "canonical-design",
+      "sha256": "4578fae9805073304429c9d56859c0ca2164ddec1ceb5a0dd9bc0ad05702f298",
+      "geometrySHA256": "5db522c753e05c04f0e19eef00ff34e4a43e0bd37dff4b1bd61f54bb335eca9d",
+      "bytes": 316360,
+      "indexedTriangles": 2436,
+      "localBoundsM": [
+        [
+          -3.259999990463257,
+          0.0,
+          -2.484999895095825
+        ],
+        [
+          3.259999990463257,
+          2.8206796646118164,
+          -0.9206891655921936
+        ]
+      ],
+      "materialNames": [
+        "hammered_iron",
+        "steel_recess",
+        "oxidized_iron"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies",
+      "path": "city-2-v31-jan01-hour8-generic-foundry-industrial-assemblies/models/mould-casting-bench.glb",
+      "canonicalDesignKey": "foundry-industrial-assemblies/mould-casting-bench",
+      "role": "canonical-design",
+      "sha256": "2f978d79f0c27767e51f9912f61d044dcb307893cb895682a886cad6a4f4e8af",
+      "geometrySHA256": "b98fbd72351758f02fc81630bb7e7373e8b25210faa6617dfc5d44c4319b8970",
+      "bytes": 537288,
+      "indexedTriangles": 3392,
+      "localBoundsM": [
+        [
+          -3.2049999237060547,
+          0.0,
+          -2.515000104904175
+        ],
+        [
+          3.1549999713897705,
+          1.059999942779541,
+          -0.6000000238418579
+        ]
+      ],
+      "materialNames": [
+        "aged_foundry_timber",
+        "wood_joint_shadow",
+        "hammered_iron",
+        "steel_recess",
+        "casting_sand",
+        "coal",
+        "hot_metal_ed5be3ed"
+      ],
+      "embeddedImageCount": 12,
+      "externalResourceURI": false
+    }
+  ],
+  "completeDesignFamilies": 5,
+  "standardGLBFiles": 5,
+  "indexedTriangles": 20778
+}

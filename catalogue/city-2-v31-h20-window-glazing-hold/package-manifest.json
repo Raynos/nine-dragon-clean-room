@@ -1,0 +1,194 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "validation": "held from promotion",
+  "fileCount": 37,
+  "bytes": 6075204,
+  "scope": "Immutable H20 actual native glazing, not installed.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a04fa4d119f130797faaf7b3b474db28ea9251b7dc95cb94d39dcc93acfd052f",
+      "bytes": 2530
+    },
+    {
+      "path": "build.log",
+      "sha256": "cb8c92772ccafb02d232e879b155b3f205f0394671d63981f2b5f62a6db592e5",
+      "bytes": 863
+    },
+    {
+      "path": "capture-webgpu.mjs",
+      "sha256": "a779c52a60f8127d41fa5c811fc9e4dfadc36ded6e1049103d6251c91795f404",
+      "bytes": 5518
+    },
+    {
+      "path": "carp-capture/candidate-repeat.png",
+      "sha256": "65d5baa6a1153cbf2f03527a7ecda135ccfcbc5c7495d39747a3b37d74fe4b69",
+      "bytes": 446964
+    },
+    {
+      "path": "carp-capture/candidate.png",
+      "sha256": "f3f612447ffa81decfab5591aee5776cc711f33e8b041f458144cd0730a504c6",
+      "bytes": 446964
+    },
+    {
+      "path": "carp-capture/capture.log",
+      "sha256": "b925dc1bf352ea5d8784e169d5b2600144da5aa7244e7aeeeff37a5fbcb18b92",
+      "bytes": 1628
+    },
+    {
+      "path": "carp-capture/cool.png",
+      "sha256": "7a502215ccd1e06e144e962542ac58a08fd4d599328ad64f82c7d18ab3ad7520",
+      "bytes": 447079
+    },
+    {
+      "path": "carp-capture/existing-pane-actual-webgpu-hold.jpg",
+      "sha256": "824da790b4c9c380ba4fd17e5b32185e1383d485be80251736e89ea5e418daa2",
+      "bytes": 331377
+    },
+    {
+      "path": "carp-capture/gpu-validation.json",
+      "sha256": "19a2e1f2def0deaeec7aec131b0ff4da0899b64fab049d9ffc327e09a18f3d48",
+      "bytes": 1112
+    },
+    {
+      "path": "carp-capture/noop.png",
+      "sha256": "e9317954cde093985966f82796d1908efc0912ed3de06b9ffe55e212c88274ed",
+      "bytes": 447357
+    },
+    {
+      "path": "carp-capture/raw-control-coordinate-receipt.json",
+      "sha256": "aeeeaaa29ccaa193837d668d04bfa84e24b224058dfa5999835a90da4aa0ed01",
+      "bytes": 1239
+    },
+    {
+      "path": "carp-capture/restored.png",
+      "sha256": "e9317954cde093985966f82796d1908efc0912ed3de06b9ffe55e212c88274ed",
+      "bytes": 447357
+    },
+    {
+      "path": "carp-capture/shader-capture-receipt.json",
+      "sha256": "8c9028496d6f6db96f93cba68e6fe88ea1429fd3172e56aaa7a95caac3be7ac1",
+      "bytes": 16427
+    },
+    {
+      "path": "carp-capture/stock-repeat.png",
+      "sha256": "e9317954cde093985966f82796d1908efc0912ed3de06b9ffe55e212c88274ed",
+      "bytes": 447357
+    },
+    {
+      "path": "carp-capture/stock.png",
+      "sha256": "277f29489754fdca8ca1657db7e4ec708c189995ed2b9514efb7447563bd3d17",
+      "bytes": 447357
+    },
+    {
+      "path": "carp-capture/validation.log",
+      "sha256": "19a2e1f2def0deaeec7aec131b0ff4da0899b64fab049d9ffc327e09a18f3d48",
+      "bytes": 1112
+    },
+    {
+      "path": "compiled-source-parity.json",
+      "sha256": "40aa57512b1e84491584e21a8038f74f9fc464b9c817c27bbfb5ff30b66fb821",
+      "bytes": 6084
+    },
+    {
+      "path": "current-authored-camera.json",
+      "sha256": "e52eca299ae2ef054ee617fe32599a12700ea7009b8d7fe656effea210bb13dd",
+      "bytes": 887
+    },
+    {
+      "path": "current-extract-proof.json",
+      "sha256": "991b06193ae683887eb9fe2853f85a4aa9aecdb378d5a1b6a307471489751582",
+      "bytes": 2073
+    },
+    {
+      "path": "extract-full-macro.mjs",
+      "sha256": "b76181415d08f4a75a937ce5f0fb728dfe8e7cb4a40f7360b71d6834a330d123",
+      "bytes": 10374
+    },
+    {
+      "path": "extract.log",
+      "sha256": "e0c7ca44a1e538516245dbe30b80aa5ba450962c34143f41ea572ff6a59ea77d",
+      "bytes": 241
+    },
+    {
+      "path": "hooks.mjs",
+      "sha256": "0e830ab74b669f0f1257351339c2b769bcb88aa9a5d722237ed854908a50bcda",
+      "bytes": 4250
+    },
+    {
+      "path": "index.html",
+      "sha256": "779ff82c3b9c774527709eff1ddd53591b4b763859d90a333251bf3f1ac3ffe6",
+      "bytes": 194
+    },
+    {
+      "path": "native.mjs",
+      "sha256": "bac17910a36d17e26b0ebc64a2efde0160e56583f4d5ecbe8e623c0ad052d222",
+      "bytes": 2498
+    },
+    {
+      "path": "original-address-associations.json.gz",
+      "sha256": "6ba730a307064d77e4f2202384c90140c6d144ec19c50797821a6b27bfd252ee",
+      "bytes": 22679
+    },
+    {
+      "path": "pane-scope-receipt.json",
+      "sha256": "e6a85c0ca6c2c16f3d0ed6a04a60051e4a4bda560e4914d12cdaa2590363bc1e",
+      "bytes": 4151
+    },
+    {
+      "path": "preview.mjs",
+      "sha256": "7db0fac14ddc810c227e7dad63bc6ba2117cf7162e7ef040563c0886bef79014",
+      "bytes": 5835
+    },
+    {
+      "path": "selection.json",
+      "sha256": "f17b294e3f453221fca10c41538113306f7d9d856bcd6b2d2fd641fb2f6d1e0f",
+      "bytes": 154121
+    },
+    {
+      "path": "serialized-source-proof.json",
+      "sha256": "110eab0c5548b6cb995115bf7c50b5ecaad6fee693eca2191290aa1df081927b",
+      "bytes": 991
+    },
+    {
+      "path": "serialized-source-proof.log",
+      "sha256": "237dd0f5d36f04708bbc6dc581322ce72d286b5095d893f2f9211053c66991ff",
+      "bytes": 460
+    },
+    {
+      "path": "source-modules.json",
+      "sha256": "a5e2e20ff4651885c8b30efff18fb727fed6c6ed0d13199eeea6c055456b75c3",
+      "bytes": 918
+    },
+    {
+      "path": "validate-gpu.py",
+      "sha256": "8a1e8de1c4195a296274f7e024fe89dbd5e35cf7c32d87b2a6154b43a36257b1",
+      "bytes": 4751
+    },
+    {
+      "path": "verify-cpu.log",
+      "sha256": "ef5c7cd7eba775c27066505269130361271945425c99c7930f2a23813e4cfd1c",
+      "bytes": 999
+    },
+    {
+      "path": "verify-cpu.py",
+      "sha256": "ea9ac9f8d3b493d8ffbc1eb133e452424cc4d9de8dda137ecdbfd0fecb140bb3",
+      "bytes": 3891
+    },
+    {
+      "path": "verify-source-data.py",
+      "sha256": "2c47dce7341487e41ae0a99ea851c0b288e59c3688065766acef7e8a045b8655",
+      "bytes": 2838
+    },
+    {
+      "path": "vite.config.mjs",
+      "sha256": "ea2ad0ec3e4f9d2830765de0ef0abedca46218bf18a6b335d294eb12b9f89637",
+      "bytes": 2907
+    },
+    {
+      "path": "zone-golden-carp.json.gz",
+      "sha256": "0e11a392e74d15d39013e68e21f7d2516b3e498c00a45aae449cab351135d33a",
+      "bytes": 2351821
+    }
+  ]
+}

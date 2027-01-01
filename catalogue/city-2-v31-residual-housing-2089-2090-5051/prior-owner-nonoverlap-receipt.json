@@ -1,0 +1,13 @@
+{
+  "priorArt": "d1aac27845bc2ae3e56907731877351ca0425def",
+  "priorCoveragePath": "nine-dragon-catalogue/city-2-v31-hour10-review/candidate-native-coverage.json.gz",
+  "priorCoverageSHA256": "7f82ed7c4e86d757de2878bce1e1d840ce39c3c9c359f53dcb0571d1e9ebda2b",
+  "sourceRows": 26,
+  "overlap": {
+    "exact": 0,
+    "heldOnly": 0,
+    "physicalOnly": 0
+  },
+  "sourceKey": "stable piece+cell+previous row following exact current canonical physical+mesh rejoin",
+  "scope": "Conservative independent overlap check against prior H10 cumulative published exact/physical legacy/held owner sets. H10 queue itself marked all rows prior-unmapped, all this batch exact rejoin current."
+}

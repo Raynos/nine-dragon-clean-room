@@ -1,0 +1,67 @@
+{
+  "status": "HOLD_INCOMPLETE_ORIGINAL_SOURCE_CONTROLS",
+  "scope": "Reduced-resolution actual original source Day V5 diagnostic, unchanged authored projection, native actual WebGPU; original strict full native control matrix incomplete or source nondeterminism. No performance acceptance, no gameplay or production.",
+  "nativeResolution": [
+    768,
+    480
+  ],
+  "captureStatus": "rendered",
+  "completedModes": [
+    "stock-a",
+    "candidate",
+    "audit-stock",
+    "restored"
+  ],
+  "actualV5CandidateImage": true,
+  "sourceIndependentGuardCompleted": true,
+  "strictFullNativeControlMatrixComplete": false,
+  "stock-a": {
+    "changedNativeHardwareSamplesAgainstWarmedOriginal": 5,
+    "actualNativeRawSampleBytes": 11796480,
+    "actualNativeSampleCount": 4,
+    "sourceOriginalGpuBytesConstant": true,
+    "resolvedRawBytes": 2949120
+  },
+  "candidate": {
+    "changedNativeHardwareSamplesAgainstWarmedOriginal": 110165,
+    "actualNativeRawSampleBytes": 11796480,
+    "actualNativeSampleCount": 4,
+    "sourceOriginalGpuBytesConstant": true,
+    "resolvedRawBytes": 2949120
+  },
+  "audit-stock": {
+    "changedNativeHardwareSamplesAgainstWarmedOriginal": 1277978,
+    "actualNativeRawSampleBytes": 11796480,
+    "actualNativeSampleCount": 4,
+    "sourceOriginalGpuBytesConstant": true,
+    "resolvedRawBytes": 2949120
+  },
+  "restored": {
+    "changedNativeHardwareSamplesAgainstWarmedOriginal": 3,
+    "actualNativeRawSampleBytes": 11796480,
+    "actualNativeSampleCount": 4,
+    "sourceOriginalGpuBytesConstant": true,
+    "resolvedRawBytes": 2949120
+  },
+  "actualDisplayChangedPixels": 33620,
+  "actualDisplaySignificantRGB8Pixels": 15858,
+  "actualDisplayPeakRGB": 101,
+  "sourceEligibleHardwareSamples": 116608,
+  "sourceUnclassifiedMarkerSamples": 0,
+  "candidateChangedHardwareSamplesOutsideExactEligible": 8,
+  "outsideIndicesCoincidingWithKnownWarmStockDrift": 5,
+  "unexplainedOutsideKnownWarmStockDrift": 3,
+  "outsideIndicesCoincidingWithOriginalStockOrRestoreControlUnion": 5,
+  "unexplainedOutsideOriginalStockRestoreControlUnion": 3,
+  "candidateResolvedChangedPixelsVsFormalStock": 30103,
+  "candidateResolvedSignificantPixelsVsFormalStock": 26924,
+  "candidateResolvedChangedOutsideAllEligibleSamplesPixels": 7,
+  "candidateResolvedSignificantOutsideAllEligibleSamplesPixels": 0,
+  "peakResolvedOutsideAllEligibleSamples": 0.001953125,
+  "formalStockRestoredResolvedChangedPixels": 3,
+  "formalStockRestoredResolvedSignificantPixels": 0,
+  "originalSourceGpuBytesConstantPerMode": true,
+  "newGeometryModels": 0,
+  "sourcePrototype": "optional material only; exact original source Day composition and original authoring projection",
+  "largeResolutionAttemptStatus": "1280\u00d7800 source-native stock captured; original source baseline drift and candidate amount-zero software-render capture timed out at 150s before visible candidate. No 1280 candidate visual claimed."
+}

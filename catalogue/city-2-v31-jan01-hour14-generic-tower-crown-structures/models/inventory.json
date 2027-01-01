@@ -1,0 +1,46 @@
+{
+  "scope": "Five independent generic existing-city-style major structural architecture assemblies; source-neutral art not integration.",
+  "modelDesigns": 5,
+  "models": [
+    {
+      "file": "triple-curved-lattice-tower-crown.glb",
+      "uniqueStoredIndexedTriangles": 12288,
+      "renderedNodeInstanceTriangles": 12288,
+      "nodeInstances": 1,
+      "bytes": 813872,
+      "SHA256": "459abe8eb08eb32cf1b0aa783d1bc2a75fe2997e7e02cab9f4d41e38c216fb93"
+    },
+    {
+      "file": "deep-dual-truss-service-span.glb",
+      "uniqueStoredIndexedTriangles": 7472,
+      "renderedNodeInstanceTriangles": 89664,
+      "nodeInstances": 12,
+      "bytes": 484316,
+      "SHA256": "3ddf9ab1573635e49dfb9246a0297cc2fa167a9ed9d5f14ec9abbd59ff8c2891"
+    },
+    {
+      "file": "masonry-tower-aperture-envelope.glb",
+      "uniqueStoredIndexedTriangles": 13712,
+      "renderedNodeInstanceTriangles": 68560,
+      "nodeInstances": 5,
+      "bytes": 858188,
+      "SHA256": "c0e9d3c6360f12a01ab436342dda93e85ab83ae816eb7fa65c0c27372f6016e9"
+    },
+    {
+      "file": "stacked-corrugated-timber-terrace-enclosure.glb",
+      "uniqueStoredIndexedTriangles": 13332,
+      "renderedNodeInstanceTriangles": 13332,
+      "nodeInstances": 1,
+      "bytes": 856780,
+      "SHA256": "508666e03d7d8bfc6917ca34484be52494fa3d14385cb9a8c31b267b9b087394"
+    },
+    {
+      "file": "elevated-house-over-open-hall.glb",
+      "uniqueStoredIndexedTriangles": 6780,
+      "renderedNodeInstanceTriangles": 6780,
+      "nodeInstances": 1,
+      "bytes": 456984,
+      "SHA256": "82a36698fa5d7771b41f290dc5dbbb38c77366d637ac2c99280e759079bdf7fb"
+    }
+  ]
+}

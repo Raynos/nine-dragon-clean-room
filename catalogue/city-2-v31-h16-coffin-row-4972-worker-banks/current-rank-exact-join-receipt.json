@@ -1,0 +1,10 @@
+{
+  "rankSource": "Fresh H16 68-lens residual queue",
+  "queueSHA256": "03a7e4ca79874302c66cb67b7e096b8f7ad20e0be05d37ea7ab73752f5741e04",
+  "currentRows": 16,
+  "joinedRows": 16,
+  "clearFAR": 12839,
+  "clearFARwall": 12831,
+  "exactNativePhysicalRowAndMeshMatches": 16,
+  "currentPriorCoverageClear": true
+}

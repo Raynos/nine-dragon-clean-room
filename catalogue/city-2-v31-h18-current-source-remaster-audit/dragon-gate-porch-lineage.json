@@ -1,0 +1,108 @@
+{
+  "nativeInfo": {
+    "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "priorRawParent": "3390",
+  "currentOriginalPresent": false,
+  "children": [
+    {
+      "id": "3390.0",
+      "kind": "shell",
+      "g": "463",
+      "dist": 0,
+      "shape": "homes",
+      "c": [
+        -14.2,
+        256.075,
+        94.4
+      ],
+      "size": [
+        6.6,
+        7.05,
+        7.4
+      ],
+      "yaw": -90,
+      "mat": "timber",
+      "look": {
+        "surface": 1,
+        "tint": 135
+      }
+    },
+    {
+      "id": "3390.1",
+      "kind": "shell",
+      "g": "463",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -15.085,
+        251.275,
+        94.4
+      ],
+      "size": [
+        6.6,
+        2.55,
+        5.63
+      ],
+      "yaw": -90,
+      "mat": "timber",
+      "look": {
+        "surface": 1,
+        "tint": 135
+      }
+    },
+    {
+      "id": "3390.2",
+      "kind": "shell",
+      "g": "463",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -10.815,
+        251.275,
+        94.4
+      ],
+      "size": [
+        6.6,
+        2.55,
+        0.63
+      ],
+      "yaw": -90,
+      "mat": "timber",
+      "look": {
+        "surface": 1,
+        "tint": 135
+      }
+    },
+    {
+      "id": "3390.3",
+      "kind": "shell",
+      "g": "463",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -11.7,
+        251.275,
+        93.815
+      ],
+      "size": [
+        5.43,
+        2.55,
+        1.14
+      ],
+      "yaw": -90,
+      "mat": "timber",
+      "look": {
+        "surface": 1,
+        "tint": 135
+      }
+    }
+  ],
+  "targets": 16809,
+  "scope": "Current actual undress output after new Dragon Gate PORCH; all derived children held from art work until exact current physical aperture mapping."
+}

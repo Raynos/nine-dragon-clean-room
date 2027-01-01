@@ -1,0 +1,57 @@
+{
+  "changedOutsideTargetUnionAnyRGB": 0,
+  "source": "zone/low-bridge",
+  "exactSourceCamera": [
+    -97.57324614364707,
+    162.439484998911,
+    -1.980000000000001
+  ],
+  "target": [
+    -77.76788476881566,
+    159.65602297970972,
+    -1.9799999999999975
+  ],
+  "fov": 52,
+  "sourceTriangles": 655068,
+  "contextCells": 99,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 13498,
+  "trialTargetVisiblePixels": 13498,
+  "stockVisibleOwnerFaces": 3,
+  "trialVisibleOwnerFaces": 3,
+  "exactGuardScreenPixels": 8513,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 8513,
+  "fullFrameSignificantChangePixels": 3813,
+  "fullFrameSignificantChangePercent": 0.37236328125,
+  "recessGeomPixels": 717,
+  "visibleGeomPixelsByDesign": {
+    "10-harbour-support-edge": 0,
+    "04-long-partywall-three-ledge": 0,
+    "11-harbour-upper-home-course": 0,
+    "01-tall-partywall-recess-bay": 0,
+    "05-harbour-backwall-flutes": 0,
+    "06-harbour-housing-sill": 0,
+    "08-medium-home-spine": 0,
+    "07-small-home-jamb-pocket": 0,
+    "13-paired-low-housing-well": 0,
+    "03-mid-house-straight-apron": 717,
+    "02-tall-home-floor-collar": 0,
+    "12-wide-terrace-transfer-band": 0,
+    "09-tall-home-step-cladding": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "99": 8202,
+    "197": 3470,
+    "198": 1826
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "99": 8202,
+    "197": 3470,
+    "198": 1826
+  },
+  "occlusionTransitionPixels": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

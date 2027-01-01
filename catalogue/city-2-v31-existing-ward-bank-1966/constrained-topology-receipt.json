@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 176,
+  "sourceFaces": 44,
+  "oldFullStripCandidateTriangles": 3116,
+  "newConstrainedCandidateTriangles": 1680,
+  "actualNonPlanarGuardRectangleChecks": 99472,
+  "designs": {
+    "05-east-transfer-reed": {
+      "sourceFaces": 6,
+      "geometryCandidates": 6,
+      "pockets": 10,
+      "candidateTriangles": 364,
+      "candidateVertices": 204,
+      "pocketM2": 41.62714200991974
+    },
+    "01-east-ward-banded-apron": {
+      "sourceFaces": 12,
+      "geometryCandidates": 8,
+      "pockets": 19,
+      "candidateTriangles": 590,
+      "candidateVertices": 333,
+      "pocketM2": 41.69089918790243
+    },
+    "03-crown-tier-stepped-cornice": {
+      "sourceFaces": 8,
+      "geometryCandidates": 3,
+      "pockets": 8,
+      "candidateTriangles": 286,
+      "candidateVertices": 168,
+      "pocketM2": 11.541158181214941
+    },
+    "04-west-transfer-keystone": {
+      "sourceFaces": 6,
+      "geometryCandidates": 6,
+      "pockets": 6,
+      "candidateTriangles": 156,
+      "candidateVertices": 96,
+      "pocketM2": 35.26912465012498
+    },
+    "02-west-ward-gabled-cassette": {
+      "sourceFaces": 12,
+      "geometryCandidates": 3,
+      "pockets": 13,
+      "candidateTriangles": 284,
+      "candidateVertices": 178,
+      "pocketM2": 20.575911617105966
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

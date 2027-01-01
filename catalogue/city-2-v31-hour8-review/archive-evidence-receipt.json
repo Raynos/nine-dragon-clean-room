@@ -1,0 +1,89 @@
+{
+  "sourcePin": "5d502e81f370f7e6b195d766661a28ebf1cf45f9",
+  "scope": "Actual repository WebGPU captures from prior recorded builds. Not this hourly batch or current pin gameplay. Trace lenses sampled from archived controls.csv, not claimed exact camera to archive still.",
+  "files": [
+    {
+      "path": "docs/night/galleries/README.md",
+      "gitBlob": "07d639ca93912cc264df3efe0b3d16574853fad0",
+      "bytes": 8938
+    },
+    {
+      "path": "docs/night/galleries/amber.jpg",
+      "gitBlob": "23b7c367d087081a5c5331dc88f9728dfefa167d",
+      "bytes": 504321,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "docs/night/galleries/before-wards.jpg",
+      "gitBlob": "1dcf9d03c551b06a8586390e65384f2b065f7161",
+      "bytes": 330974,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "docs/night/galleries/clear.jpg",
+      "gitBlob": "43d61798e9d293e9b035b5179bff934d136aa234",
+      "bytes": 305611,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "docs/night/galleries/controls.csv",
+      "gitBlob": "4264ba6853b265817e21cdd5bb041953b17bc357",
+      "bytes": 202503
+    },
+    {
+      "path": "docs/night/galleries/cost.csv",
+      "gitBlob": "b286a2cc0bd5b3b3b6195b149cfcc7b9cea06c30",
+      "bytes": 142675
+    },
+    {
+      "path": "docs/night/galleries/girder.jpg",
+      "gitBlob": "38a07c5b9c50d07ed6ec65d2a2d09a8d4b5ccc1e",
+      "bytes": 437789,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "docs/night/README.md",
+      "gitBlob": "3483408a85a7d21b5516e87753ba5f157601b2de",
+      "bytes": 4173
+    },
+    {
+      "path": "docs/night/galleries/tall-rise7.jpg",
+      "gitBlob": "83745381fbecaefd1679015d2f172ade7f7ebc69",
+      "bytes": 251585,
+      "dimensions": [
+        804,
+        1748
+      ]
+    },
+    {
+      "path": "docs/night/galleries/wards.jpg",
+      "gitBlob": "9198e43cf4bcb00584b27d96f1e1c83b933f88c5",
+      "bytes": 371879,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "docs/night/galleries/wide-rise7.jpg",
+      "gitBlob": "c28cd2f9235a32160978aafddcdbb0fd313f5fa7",
+      "bytes": 268374,
+      "dimensions": [
+        1440,
+        900
+      ]
+    }
+  ]
+}

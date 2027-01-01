@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 224,
+  "sourceFaces": 56,
+  "oldFullStripCandidateTriangles": 3192,
+  "newConstrainedCandidateTriangles": 1718,
+  "actualNonPlanarGuardRectangleChecks": 246788,
+  "designs": {
+    "03-cruciform-service-web": {
+      "sourceFaces": 40,
+      "geometryCandidates": 13,
+      "pockets": 20,
+      "candidateTriangles": 596,
+      "candidateVertices": 420,
+      "pocketM2": 32.642630921560986
+    },
+    "02-double-lip-deck-fascia": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 4,
+      "candidateTriangles": 120,
+      "candidateVertices": 72,
+      "pocketM2": 31.93154654546231
+    },
+    "01-buttressed-pedestal-reveal": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 4,
+      "candidateTriangles": 112,
+      "candidateVertices": 68,
+      "pocketM2": 52.35571229993973
+    },
+    "04-faceted-terrace-cassette": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 11,
+      "candidateTriangles": 338,
+      "candidateVertices": 181,
+      "pocketM2": 63.7765943793418
+    },
+    "05-deep-loggia-spandrel": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 16,
+      "candidateTriangles": 552,
+      "candidateVertices": 288,
+      "pocketM2": 55.9099973522915
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

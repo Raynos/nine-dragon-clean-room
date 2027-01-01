@@ -1,0 +1,68 @@
+{
+  "pin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "allEqual": true,
+  "paths": [
+    {
+      "path": "pages/city/hours.ts",
+      "exactPriorBlob": "a5aa15f302ef4f8658b5c67b5e8889e89579b891",
+      "latestBlob": "a5aa15f302ef4f8658b5c67b5e8889e89579b891",
+      "mirror": "a5aa15f302ef4f8658b5c67b5e8889e89579b891"
+    },
+    {
+      "path": "src/core/rng.ts",
+      "exactPriorBlob": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "latestBlob": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "mirror": "c16818ff9e9792ac1c5f1cd24818b09c82797258"
+    },
+    {
+      "path": "src/look/light/ferry.ts",
+      "exactPriorBlob": "14e37aac288cee88eb680ebcd0b0bd280311ecdc",
+      "latestBlob": "14e37aac288cee88eb680ebcd0b0bd280311ecdc",
+      "mirror": "14e37aac288cee88eb680ebcd0b0bd280311ecdc"
+    },
+    {
+      "path": "src/look/light/harbour.ts",
+      "exactPriorBlob": "84a56e1ebe76cbe6ac7d3bb13b95e2c6780bc461",
+      "latestBlob": "84a56e1ebe76cbe6ac7d3bb13b95e2c6780bc461",
+      "mirror": "84a56e1ebe76cbe6ac7d3bb13b95e2c6780bc461"
+    },
+    {
+      "path": "src/look/light/hours.ts",
+      "exactPriorBlob": "bb5591de18640a4d54fd745a22b5f8f4d2b75d27",
+      "latestBlob": "bb5591de18640a4d54fd745a22b5f8f4d2b75d27",
+      "mirror": "bb5591de18640a4d54fd745a22b5f8f4d2b75d27"
+    },
+    {
+      "path": "src/look/light/kowloon/channel.ts",
+      "exactPriorBlob": "2537cfe8bf01e5e4d130425121edd3f4d273fe5c",
+      "latestBlob": "2537cfe8bf01e5e4d130425121edd3f4d273fe5c",
+      "mirror": "2537cfe8bf01e5e4d130425121edd3f4d273fe5c"
+    },
+    {
+      "path": "src/look/light/kowloon/streets.ts",
+      "exactPriorBlob": "bbcc4faceeae035ab05ff3f968cd09f6279f880c",
+      "latestBlob": "bbcc4faceeae035ab05ff3f968cd09f6279f880c",
+      "mirror": "bbcc4faceeae035ab05ff3f968cd09f6279f880c"
+    },
+    {
+      "path": "src/look/light/kowloon/terrace-light.ts",
+      "exactPriorBlob": "ed3aa29d83541c30595cc22578278bb786846537",
+      "latestBlob": "ed3aa29d83541c30595cc22578278bb786846537",
+      "mirror": "ed3aa29d83541c30595cc22578278bb786846537"
+    },
+    {
+      "path": "src/look/light/terminal.ts",
+      "exactPriorBlob": "81c381b369693b58c01dd0d1e6d09f1b1ed94940",
+      "latestBlob": "81c381b369693b58c01dd0d1e6d09f1b1ed94940",
+      "mirror": "81c381b369693b58c01dd0d1e6d09f1b1ed94940"
+    },
+    {
+      "path": "src/look/tsl.ts",
+      "exactPriorBlob": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "latestBlob": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "mirror": "2da30ae8a44017d33bd47e2bb40007bc50183319"
+    }
+  ],
+  "exactRecordedCameras": true,
+  "sourceOnlyNoMutation": true
+}

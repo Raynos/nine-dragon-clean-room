@@ -1,0 +1,6 @@
+{
+  "unionProtectedTexels": 287793,
+  "changedOpaqueTexels": 70034,
+  "opaqueSurfaceM2": 1018.5859859459185,
+  "technique": "Native stock tint-informed opaque proxy: source hue-preserving cast rebates, transfer slab edge, thin backwall pocket and two phase-accurate housing treatments. Guard texels exactly stock; no change to lamp texture."
+}

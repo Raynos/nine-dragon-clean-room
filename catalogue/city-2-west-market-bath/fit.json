@@ -1,0 +1,74 @@
+{
+  "scope": "Pinhole projection and rays against other darkroom tray and tongs only, not live pixels/HUD or room obstructions",
+  "rows": [
+    {
+      "w": 1440,
+      "h": 900,
+      "eye": [
+        0,
+        0.42,
+        0.3
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 39.70138337996867,
+      "ticks": 710,
+      "rays": 3550,
+      "occluded": {
+        "print": 0
+      },
+      "margins": {
+        "print": 13.1
+      }
+    },
+    {
+      "w": 874,
+      "h": 402,
+      "eye": [
+        0,
+        0.42,
+        0.3
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 36,
+      "ticks": 710,
+      "rays": 3550,
+      "occluded": {
+        "print": 0
+      },
+      "margins": {
+        "print": -15.8
+      }
+    },
+    {
+      "w": 402,
+      "h": 874,
+      "eye": [
+        0,
+        0.42,
+        0.3
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 71.2120924848188,
+      "ticks": 710,
+      "rays": 3550,
+      "occluded": {
+        "print": 0
+      },
+      "margins": {
+        "print": 33.5
+      }
+    }
+  ]
+}

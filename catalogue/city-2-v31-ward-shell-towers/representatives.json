@@ -1,0 +1,222 @@
+[
+  {
+    "file": "05-double-well-ceramic-base.glb",
+    "faceId": 22,
+    "source": {
+      "piece": "21879",
+      "row": 260582,
+      "activePieceIndex": 21733,
+      "group": "2642",
+      "cell": "0,4,5",
+      "center": [
+        -224.882,
+        277.45,
+        115.494
+      ],
+      "half": [
+        7.4,
+        27.45,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8042304400970566,
+        "z": 0,
+        "w": 0.5943175912096955
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 119,
+        "pitch": 2.9
+      },
+      "meshHash": "a90ba25c9b3b77b619095762df5c62bccd63f12bd571b64a359c2572ad4315cf",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        5
+      ],
+      "own": 157
+    },
+    "design": "05-double-well-ceramic-base",
+    "triangles": 270,
+    "vertices": 810,
+    "sha256": "73a35950526b0e5b0218f16d5c96f717309aa1686d57c24baf78a43247c9d41c"
+  },
+  {
+    "file": "01-deep-fluted-terracotta-pilaster.glb",
+    "faceId": 8,
+    "source": {
+      "piece": "21897",
+      "row": 260600,
+      "activePieceIndex": 21751,
+      "group": "2651",
+      "cell": "0,5,4",
+      "center": [
+        -227.096,
+        348.45,
+        22.085
+      ],
+      "half": [
+        5.4,
+        23.45,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9044886452952546,
+        "z": 0,
+        "w": 0.42649770284487465
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 100,
+        "pitch": 2.9
+      },
+      "meshHash": "a6877643226c1d8bd9629df32850df796c6af183027e6dd253fb9f5c7ba87f8f",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 38
+    },
+    "design": "01-deep-fluted-terracotta-pilaster",
+    "triangles": 182,
+    "vertices": 546,
+    "sha256": "c5519fd6ddf69d2aa8f973159f891b16b8485311871b02cf5c50d056dabd8700"
+  },
+  {
+    "file": "02-stepped-copper-sill-spandrel.glb",
+    "faceId": 16,
+    "source": {
+      "piece": "21901",
+      "row": 260604,
+      "activePieceIndex": 21755,
+      "group": "2653",
+      "cell": "0,5,4",
+      "center": [
+        -230.117,
+        348.45,
+        54.325
+      ],
+      "half": [
+        5.4,
+        23.45,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8818266311954841,
+        "z": 0,
+        "w": 0.4715737402723179
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 135,
+        "pitch": 2.9
+      },
+      "meshHash": "e49cc275f3f48309473ca9e775c017e28615a559a296df5b3ca78d55d9187071",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 110
+    },
+    "design": "02-stepped-copper-sill-spandrel",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "811f63b4b2ef3dd58e8d047659d873fd347096bb422a020b22e03a664eb27acb"
+  },
+  {
+    "file": "03-octagonal-limestone-ashlar.glb",
+    "faceId": 28,
+    "source": {
+      "piece": "21903",
+      "row": 260606,
+      "activePieceIndex": 21757,
+      "group": "2654",
+      "cell": "0,5,5",
+      "center": [
+        -233.171,
+        348.45,
+        74.932
+      ],
+      "half": [
+        5.4,
+        23.45,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8581366012447488,
+        "z": 0,
+        "w": 0.5134214385902784
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "d7da813e3cb6590eb2e8190d5aac3ad0838482aee2d626209547d56ddb8302dc",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 226
+    },
+    "design": "03-octagonal-limestone-ashlar",
+    "triangles": 308,
+    "vertices": 924,
+    "sha256": "4d3edfb8efc7b9541878a174d37cfdc4ec7bc4c97356ef90e9e89c0b54ff36d7"
+  },
+  {
+    "file": "04-chevron-braced-panel.glb",
+    "faceId": 39,
+    "source": {
+      "piece": "21905",
+      "row": 260608,
+      "activePieceIndex": 21759,
+      "group": "2655",
+      "cell": "0,5,5",
+      "center": [
+        -237.856,
+        351.35,
+        92.576
+      ],
+      "half": [
+        6.4,
+        26.35,
+        5.3275
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8311688981925524,
+        "z": 0,
+        "w": 0.5560200200328929
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "8177c4934895506e40c4109e120891210ebe809f9aff2443f6220424c0698f09",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 163
+    },
+    "design": "04-chevron-braced-panel",
+    "triangles": 198,
+    "vertices": 594,
+    "sha256": "4e8569adbfece2620576ce23c8035ccb2d1198e8e7c9eed6aa1ded40cad61e20"
+  }
+]

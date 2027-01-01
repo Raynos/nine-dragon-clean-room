@@ -1,0 +1,129 @@
+{
+  "stillpool-worker": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "e896efdd13eb895a0dbfb1477f55b3ec1adf3370a4eed37b519da10db414cb82",
+        "file": "01-still-pool-high-stack-jambs.glb",
+        "bytes": 134248,
+        "sha256": "d8e1268321bfbffa11f7890d44ff0879a5ba9d43b8674fcf0b5160562feab76a",
+        "triangles": 876,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02451180502769226
+      },
+      {
+        "normalized_geometry_sha256": "f7d65da2e100005267603bea7e2d02cb0d6b05aea06cf05ed09dbc12893cf69e",
+        "file": "02-still-pool-wide-stack-spandrels.glb",
+        "bytes": 97816,
+        "sha256": "38b26661f0d6ac65811d9fe913893f8a490dcd8bb83d6926139ba3a2a075402a",
+        "triangles": 588,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02046496404454218
+      },
+      {
+        "normalized_geometry_sha256": "b991ed32c01e62362f9e3cdf10f529012a94f6658b404243173bdfb1ec4070d0",
+        "file": "03-still-pool-narrow-rainscreen.glb",
+        "bytes": 100856,
+        "sha256": "8807ff324ae814ddde57a5ca58b5cbd0072e2f2f9efc3a392c37fb89b51e99a8",
+        "triangles": 716,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.015585273844508436
+      },
+      {
+        "normalized_geometry_sha256": "d8b833b10007410da9af70d4706c99bd035a907087a976759075da31e9757731",
+        "file": "04-still-pool-short-stack-cassette.glb",
+        "bytes": 114352,
+        "sha256": "1cb06cefb4c004a657b764ed610ac7818f4d98a2297e3f3ab1eb5100fd8e52e2",
+        "triangles": 812,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0083664018968987
+      },
+      {
+        "normalized_geometry_sha256": "5acd0792aabc9c74cd76d3cee07bfa3ff6f06d2d5bbe96e65184349637ac5d6d",
+        "file": "05-still-pool-wide-bearing-podium.glb",
+        "bytes": 45304,
+        "sha256": "978df32d734fc06c04bfabfd60594cbea7430829ad5a68d2097c5df05bb43649",
+        "triangles": 300,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05040647343527085
+      },
+      {
+        "normalized_geometry_sha256": "73346cb91c6e5f9bd8a0aeffa95972bd0fb9a9c310131f75adcaf819192a8c80",
+        "file": "06-still-pool-narrow-plinth-collar.glb",
+        "bytes": 39036,
+        "sha256": "626071f8665b1a4805e81d891fc3bd006445b41df79dfaee99ce38717aec8299",
+        "triangles": 252,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.040071548440107393
+      },
+      {
+        "normalized_geometry_sha256": "356a933087ea4c7db6d3a30786c5404f082ee3cf3ec22f4dc8afe2809e2d12c0",
+        "file": "07-mask-yard-lower-core-bays.glb",
+        "bytes": 31644,
+        "sha256": "18f18ad21c56ef58616df458f962935d00b7c48ae7026e1f048118f36fa1644c",
+        "triangles": 156,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0587100600520657
+      },
+      {
+        "normalized_geometry_sha256": "fe5be91b4727401d2215d4f38f12e2a00aa8fd2841082ba125d4061b484d9f95",
+        "file": "08-mask-yard-mid-core-returns.glb",
+        "bytes": 54664,
+        "sha256": "c7f9a2fc332cc9119883e3b25a4b796d0ee9429c1a29b107d876bb122292729b",
+        "triangles": 396,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.016450021996795166
+      },
+      {
+        "normalized_geometry_sha256": "01d479f64300183d62f2ca739839c8dbeb930b221405477dcc6f0cd5eb15b6a8",
+        "file": "09-mask-yard-upper-service-panel.glb",
+        "bytes": 32220,
+        "sha256": "10dc08298e2b49b8eee439c90b591d4b95fc400d0f6d75f2c31d41e76453ae5f",
+        "triangles": 204,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.012476502024194754
+      },
+      {
+        "normalized_geometry_sha256": "0f889a9876e8f8658744bc65b735f9111fade2192c09734303035a85c5212e4d",
+        "file": "11-sky-housing-2076-jamb-field.glb",
+        "bytes": 68016,
+        "sha256": "7b7acff3e549c5b2f653ad1bceddd5cafa97ecf5f3d7fcb031e0b2c4d2b4c5d0",
+        "triangles": 468,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02929502935645944
+      },
+      {
+        "normalized_geometry_sha256": "424e55c8346e4bfa910525846c36b0705cc2e6943c167656d34aa1fe570ba06f",
+        "file": "12-sky-housing-2094-crown-panel.glb",
+        "bytes": 47040,
+        "sha256": "1bd68513a4a7aa60f583c2f2724d582608db36362c44fb63bd5094d3849345ab",
+        "triangles": 332,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.006828427903221977
+      }
+    ],
+    "glb_count": 11,
+    "triangles_sum_across_exports": 5100,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 11
+  },
+  "_audit": {
+    "glb_count": 11,
+    "distinct_binary_sha256": 11,
+    "repeated_binary": {},
+    "repeated_normalized_geometry": {},
+    "triangles_across_exports": 5100,
+    "zero_area_triangles": 0,
+    "repeated_index_triangles": 0
+  }
+}

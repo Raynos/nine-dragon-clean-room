@@ -1,0 +1,50 @@
+[
+  {
+    "lens": "zone-hanging-village",
+    "sameRankRows": true,
+    "previousOwners": 44,
+    "currentOwners": 44
+  },
+  {
+    "lens": "golden-mills",
+    "sameRankRows": true,
+    "previousOwners": 22,
+    "currentOwners": 22
+  },
+  {
+    "lens": "zone-mill-roofs",
+    "sameRankRows": true,
+    "previousOwners": 66,
+    "currentOwners": 66
+  },
+  {
+    "lens": "zone-west-market",
+    "sameRankRows": true,
+    "previousOwners": 1,
+    "currentOwners": 1
+  },
+  {
+    "lens": "archive-dive-9000ms",
+    "sameRankRows": true,
+    "previousOwners": 288,
+    "currentOwners": 288
+  },
+  {
+    "lens": "archive-wide-2000ms",
+    "sameRankRows": true,
+    "previousOwners": 137,
+    "currentOwners": 137
+  },
+  {
+    "lens": "golden-train-bridge",
+    "sameRankRows": true,
+    "previousOwners": 200,
+    "currentOwners": 200
+  },
+  {
+    "lens": "archive-wide-4000ms",
+    "sameRankRows": true,
+    "previousOwners": 252,
+    "currentOwners": 252
+  }
+]

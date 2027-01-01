@@ -1,0 +1,84 @@
+{
+  "source": "inspection/worker-a-2671",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "north-dam/city",
+    "feet": {
+      "x": -11.762090390153437,
+      "y": 250.17000000000002,
+      "z": -233.72996467752878
+    },
+    "headingDegrees": 3.1449574646980243,
+    "requestedPitch": 6,
+    "zoom": 1.7,
+    "actualPitch": 0.10471975511965977,
+    "actualYaw": 3.196482516183947,
+    "eyes": [
+      -12.768281661312445,
+      250.92835267769757,
+      -240.74162568167876
+    ],
+    "arm": 7.095108685941428,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,3,0",
+      "3,4,0",
+      "4,3,0",
+      "4,4,0"
+    ],
+    "stockSolids": 283,
+    "fov": 52,
+    "eye": [
+      -12.768281661312445,
+      250.92835267769757,
+      -240.74162568167876
+    ],
+    "hero": {
+      "x": -11.762090390153437,
+      "y": 250.17000000000002,
+      "z": -233.72996467752878
+    },
+    "id": "inspection/worker-a-2671",
+    "target": [
+      221.773,
+      275.81,
+      102.636
+    ],
+    "scope": "Actual source eye from golden/own-window reaimed towards exact source group; no gameplay",
+    "originalLens": "golden/own-window"
+  },
+  "eye": [
+    -12.768281661312445,
+    250.92835267769757,
+    -240.74162568167876
+  ],
+  "at": [
+    221.773,
+    275.81,
+    102.636
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1440,
+  "H": 900,
+  "triangles": 24,
+  "vertices": 48,
+  "cells": 2,
+  "nearTarget": 0,
+  "farTarget": 4,
+  "nativeInfo": {
+    "source": "76438c94347052e73e1384f053cf29a1f3a42646",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored golden/own-window source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

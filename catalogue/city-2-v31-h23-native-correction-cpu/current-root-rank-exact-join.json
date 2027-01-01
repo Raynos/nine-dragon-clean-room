@@ -1,0 +1,52 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "currentNativeRankRowsExact": 77,
+  "allCurrentSourcePhysicalAndOrdinalFieldsMatch": true,
+  "rootNativeRankSHA256": "d8ac276bf1354ce40d5539511fac8044ad9c1774fd343f52d12eddcedd21cec8",
+  "rootCurrentRefSHA256": "cf6d7fa0e2f55de62bcf6c11dc9c60158943987fadaca180aaa6031d678d8536",
+  "routes": [
+    {
+      "lens": "golden/whole-city",
+      "physicalExactRows": 60,
+      "totalWallPixels": 3637,
+      "selectedWallPixels": 1650,
+      "scoreMatchesIndependentPhysicalRejoin": true
+    },
+    {
+      "lens": "zone/goodnight-bridge",
+      "physicalExactRows": 5,
+      "totalWallPixels": 605,
+      "selectedWallPixels": 526,
+      "scoreMatchesIndependentPhysicalRejoin": true
+    },
+    {
+      "lens": "golden/tea-hill",
+      "physicalExactRows": 25,
+      "totalWallPixels": 1271,
+      "selectedWallPixels": 658,
+      "scoreMatchesIndependentPhysicalRejoin": true
+    },
+    {
+      "lens": "golden/carp-on-cables",
+      "physicalExactRows": 1,
+      "totalWallPixels": 38,
+      "selectedWallPixels": 38,
+      "scoreMatchesIndependentPhysicalRejoin": true
+    },
+    {
+      "lens": "golden/square-from-above",
+      "physicalExactRows": 3,
+      "totalWallPixels": 438,
+      "selectedWallPixels": 438,
+      "scoreMatchesIndependentPhysicalRejoin": true
+    },
+    {
+      "lens": "golden/own-window",
+      "physicalExactRows": 11,
+      "totalWallPixels": 265,
+      "selectedWallPixels": 139,
+      "scoreMatchesIndependentPhysicalRejoin": true
+    }
+  ],
+  "scope": "Root historical remap current native exact rows and current rank references independently rejoined to all current actual admitted source rows, including actual current nth and pieceIndex. Not runtime visibility."
+}

@@ -1,0 +1,17 @@
+package,group,piece,activePieceIndex,cell,row,face,maxFaceOrWholeSqueezeM,changedCoordinateCount,reason
+nd2-v31-hour9-2663,2663,22060,21910,"0,6,3",260759,0,0.3950519561767578,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22060,21910,"0,6,3",260759,4,0.3950519561767578,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22062,21912,"0,6,3",260761,0,0.39481353759765625,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22062,21912,"0,6,3",260761,4,0.39481353759765625,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22063,21913,"0,6,3",260762,0,0.6387252807617188,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22063,21913,"0,6,3",260762,4,0.6387252807617188,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22065,21915,"0,6,3",260764,0,0.6384868621826172,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22065,21915,"0,6,3",260764,4,0.6384868621826172,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22066,21916,"0,6,3",260765,0,1.0206871032714844,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22066,21916,"0,6,3",260765,4,1.0206871032714844,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22067,21917,"0,6,3",260766,0,1.0206871032714844,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22067,21917,"0,6,3",260766,4,1.0206871032714844,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22068,21918,"0,6,3",260767,0,1.2635993957519531,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22068,21918,"0,6,3",260767,4,1.2635993957519531,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22070,21920,"0,7,3",260769,0,1.2643604278564453,2,actual Cells.make squeeze changes this face or whole structural box
+nd2-v31-hour9-2663,2663,22070,21920,"0,7,3",260769,4,1.2643604278564453,2,actual Cells.make squeeze changes this face or whole structural box

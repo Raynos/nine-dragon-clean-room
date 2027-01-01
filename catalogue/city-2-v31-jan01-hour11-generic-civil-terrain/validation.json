@@ -1,0 +1,226 @@
+{
+  "format": "glTF 2.0",
+  "designCount": 5,
+  "triangleTotal": 7440,
+  "byteTotal": 1128444,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "timber-marine-ramp.glb",
+      "sha256": "4563df19ac44a851eafa59c9958f72a78c26bfdcb89e309e32228e2aa1c8edb9",
+      "triangles": 780,
+      "vertices": 1423,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999828857284,
+      "bytes": 93872,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "masonry-arched-footbridge.glb",
+      "sha256": "624c452ef0483077f5b89f367e49629336563b4efd3a93417a685600b75ba26b",
+      "triangles": 1168,
+      "vertices": 2190,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999719828963,
+      "bytes": 122528,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "granite-river-landing.glb",
+      "sha256": "a466256b0802bf84a77be34b3e8a339f81ea07ce58142cc6ac92e1f0167b7c5e",
+      "triangles": 1224,
+      "vertices": 2416,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 1,
+      "bytes": 119236,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "cross-braced-timber-wharf.glb",
+      "sha256": "218effbabd62209f4b4e9ed356f3bc5bda43d157f037411541e33c49a123a399",
+      "triangles": 1088,
+      "vertices": 1900,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999714589862,
+      "bytes": 103136,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "weathered-stratified-rock-module.glb",
+      "sha256": "45e16dce65f8a8ba696c888e93c1480f257028c7878ffd2a669a163bf06a20e8",
+      "triangles": 3180,
+      "vertices": 8856,
+      "textureDimensions": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999563459929,
+      "bytes": 689672,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    }
+  ]
+}

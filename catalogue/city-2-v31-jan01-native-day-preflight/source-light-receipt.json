@@ -1,0 +1,24 @@
+{
+  "scope": "Source public city release exact decoded packed light cells and original source water, stair lamp derivation; renderer not yet run",
+  "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "light": {
+    "cell": 4,
+    "n": [
+      128,
+      128,
+      128
+    ],
+    "low": [
+      -256,
+      0,
+      -256
+    ],
+    "lamps": 10621,
+    "bytes": 12582912,
+    "sha256": "9f6a2a5a9b1187757b8730bd1c5a17db8e745b4d16e07c5bbd114df2586b4ffd"
+  },
+  "sourceWaterCount": 38,
+  "sourceLampCount": 38,
+  "sourceEnvPathCount": 624
+}

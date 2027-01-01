@@ -1,0 +1,68 @@
+{
+  "source": "inspection/detail-middle-group-5053",
+  "exactSourceCamera": [
+    70,
+    290,
+    60
+  ],
+  "target": [
+    76,
+    236,
+    -103
+  ],
+  "fov": 11,
+  "sourceTriangles": 11532,
+  "contextCells": 8,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 86957,
+  "trialTargetVisiblePixels": 86957,
+  "stockVisibleOwnerFaces": 13,
+  "trialVisibleOwnerFaces": 13,
+  "exactGuardScreenPixels": 60864,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 60864,
+  "fullFrameSignificantChangePixels": 17206,
+  "fullFrameSignificantChangePercent": 2.9871527777777778,
+  "recessGeomPixels": 6874,
+  "visibleGeomPixelsByDesign": {
+    "03-5053-terminal-finned-drainage-bay": 0,
+    "01-5053-tall-backwall-raked-storey-band": 6003,
+    "02-5053-narrow-services-pier-crown": 0,
+    "04-5053-two-storey-shell-folded-pilaster": 871,
+    "05-5053-six-storey-shell-spandrel-fins": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "13": 25738,
+    "15": 80,
+    "17": 54234,
+    "19": 199,
+    "25": 117,
+    "27": 16,
+    "29": 517,
+    "31": 98,
+    "33": 2076,
+    "41": 12,
+    "43": 3,
+    "53": 3762,
+    "55": 105
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "13": 25738,
+    "15": 80,
+    "17": 54234,
+    "19": 199,
+    "25": 117,
+    "27": 16,
+    "29": 517,
+    "31": 98,
+    "33": 2076,
+    "41": 12,
+    "43": 3,
+    "53": 3762,
+    "55": 105
+  },
+  "occlusionTransitionPixels": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

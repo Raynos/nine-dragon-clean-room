@@ -1,0 +1,486 @@
+{
+  "scope": "Actual current native original source Whole City authored eye viewport crop in same camera/frustum; exact conservative stock intersecting source context, not whole city/gameplay. Same actual rendered ACES intermediate pre-tone native texture readback, not separate rerender; projected source tagged union conservative (includes occluded source triangles).",
+  "lens": "replay-first-174k-tri",
+  "viewportCrop": {
+    "virtualWidth": 1920,
+    "virtualHeight": 1200,
+    "x": 384,
+    "y": 80,
+    "width": 560,
+    "height": 350
+  },
+  "completeControls": true,
+  "gpuBuffersIdenticalAllAvailableModes": true,
+  "gpuBytes": 10893048,
+  "oldGate": false,
+  "analyticGate": false,
+  "owners": 90,
+  "targetCells": 4,
+  "contextCells": 38,
+  "triangles": 174549,
+  "taggedTriangles": 720,
+  "projectedTriangles": 638,
+  "supportPixels": 32156,
+  "comparisons": {
+    "cold-stock__stock-a": {
+      "raster": {
+        "pixels": 1,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "offTargetUnion": {
+        "pixels": 1,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "60d519d7d5a57b4001c5ff60ef2029f824da7cbb21ea99438968e0657dd4682b",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      }
+    },
+    "stock-a__stock-b": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "1708db650facccadcf444e2409bdec8c7b1a8426c8b5846239abbb86167b5874",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      }
+    },
+    "stock-a__stock-c": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "1016fd9fe084a593472dcc5c449a0f890418d5ce64529b849b5f0c443523cd79",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      }
+    },
+    "stock-a__noop": {
+      "raster": {
+        "pixels": 1,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "offTargetUnion": {
+        "pixels": 1,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "3b97bafe3dd0009ec6be67ca520c09ed2d10371f2eb677c5f7099d0e9bf83993"
+      }
+    },
+    "stock-a__analytic-noop": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "92483a72d13101c4644a40b9f3f1c3cafa222736873c47a23a92e4cc884fe53a"
+      }
+    },
+    "candidate-a__candidate-b": {
+      "raster": {
+        "pixels": 106,
+        "atLeast8": 33,
+        "max": 16
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 6
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "181b8c7ae74312204d935c2d14d456bf2fe55aced849f24c536b1e73b4037151"
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "24d0ba39045a68ada407dfb03d863f23235dfd6dda205901c08ad12af290e0cc",
+        "sameModeFirstChangedPixels": 113,
+        "sameModeFirstChangedComponents": 331
+      }
+    },
+    "analytic-a__analytic-b": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 2
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 2
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "c762fb09b85e3a51f6de3e76f8e51a5d7e54a18fa470de5c516e06117315cea7"
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "a98a1f28dd30c3fe41022c3fe68e093b6b9bba45110a8c78e2fb6c35c9d7495d",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      }
+    },
+    "stock-a__restored-a": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "92483a72d13101c4644a40b9f3f1c3cafa222736873c47a23a92e4cc884fe53a",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      }
+    },
+    "stock-a__restored-b": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "92483a72d13101c4644a40b9f3f1c3cafa222736873c47a23a92e4cc884fe53a",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      }
+    },
+    "restored-a__restored-b": {
+      "raster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "offTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "92483a72d13101c4644a40b9f3f1c3cafa222736873c47a23a92e4cc884fe53a",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "92483a72d13101c4644a40b9f3f1c3cafa222736873c47a23a92e4cc884fe53a",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      }
+    },
+    "stock-a__h20-restored-a": {
+      "raster": {
+        "pixels": 1,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "offTargetUnion": {
+        "pixels": 1,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "60d519d7d5a57b4001c5ff60ef2029f824da7cbb21ea99438968e0657dd4682b",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      }
+    },
+    "stock-a__h20-restored-b": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 1,
+        "max": 13
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 1,
+        "max": 13
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "3848df1ba45b7db5034b6c896c7fe993cf9f5a450f984f852799379a5cf51bc6",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      }
+    },
+    "h20-restored-a__h20-restored-b": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 1,
+        "max": 13
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 1,
+        "max": 13
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "60d519d7d5a57b4001c5ff60ef2029f824da7cbb21ea99438968e0657dd4682b",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "3848df1ba45b7db5034b6c896c7fe993cf9f5a450f984f852799379a5cf51bc6",
+        "sameModeFirstChangedPixels": 2,
+        "sameModeFirstChangedComponents": 6
+      }
+    },
+    "noop__candidate-a": {
+      "raster": {
+        "pixels": 5139,
+        "atLeast8": 4974,
+        "max": 42
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 5
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "3b97bafe3dd0009ec6be67ca520c09ed2d10371f2eb677c5f7099d0e9bf83993"
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "181b8c7ae74312204d935c2d14d456bf2fe55aced849f24c536b1e73b4037151"
+      }
+    },
+    "analytic-noop__analytic-a": {
+      "raster": {
+        "pixels": 5138,
+        "atLeast8": 4985,
+        "max": 42
+      },
+      "offTargetUnion": {
+        "pixels": 1,
+        "atLeast8": 0,
+        "max": 1
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "92483a72d13101c4644a40b9f3f1c3cafa222736873c47a23a92e4cc884fe53a"
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "c762fb09b85e3a51f6de3e76f8e51a5d7e54a18fa470de5c516e06117315cea7"
+      }
+    },
+    "candidate-a__analytic-a": {
+      "raster": {
+        "pixels": 1054,
+        "atLeast8": 429,
+        "max": 26
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 7
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "181b8c7ae74312204d935c2d14d456bf2fe55aced849f24c536b1e73b4037151"
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "c762fb09b85e3a51f6de3e76f8e51a5d7e54a18fa470de5c516e06117315cea7"
+      }
+    },
+    "noop__analytic-noop": {
+      "raster": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 2
+      },
+      "offTargetUnion": {
+        "pixels": 2,
+        "atLeast8": 0,
+        "max": 2
+      },
+      "linearReadbackExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "3b97bafe3dd0009ec6be67ca520c09ed2d10371f2eb677c5f7099d0e9bf83993"
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 1568000,
+        "sha256": "92483a72d13101c4644a40b9f3f1c3cafa222736873c47a23a92e4cc884fe53a"
+      }
+    }
+  },
+  "availableFrames": [
+    "cold-stock",
+    "stock-a",
+    "stock-b",
+    "stock-c",
+    "noop",
+    "candidate-a",
+    "candidate-b",
+    "analytic-noop",
+    "analytic-a",
+    "analytic-b",
+    "restored-a",
+    "restored-b",
+    "h20-restored-a",
+    "h20-restored-b"
+  ],
+  "missingFrames": [],
+  "analyticArmComplete": true,
+  "oldArmComplete": true,
+  "strictCommonBaselineControls": false,
+  "strictAnalyticRestorationControls": false,
+  "strictH20RestorationControls": false,
+  "priorIndependentSourceStockControlFailure": true,
+  "visualPromotionEligible": false,
+  "boardSHA256": "03a5a6329e83eb15a8db571fd69342b668fba3c6d8b3e0d226f53c3ea1256f71"
+}

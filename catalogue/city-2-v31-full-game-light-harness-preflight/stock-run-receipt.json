@@ -1,0 +1,102 @@
+{
+  "source": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+  "trackedSourceClean": true,
+  "environment": {
+    "node": "v24.24.0",
+    "browser": "Google Chrome for Testing 144.0.7559.133",
+    "playwright": "1.62.1",
+    "MADE_MOST": 700,
+    "NO_PICTURE": false
+  },
+  "hashes": {
+    "tools/draw.mjs": "f1d6846c4aa85c49a8b59f024fbed1cc975db537ac120d5513257cc73d44d763",
+    "tools/built-page.mjs": "17b437afe6fd7a27802567596e0bb922a7fa6251e59d4feea3e1afc6469c707a",
+    "tools/first-folk.mjs": "292316056272353343064715a1b92d3f5fd26724b08352cf45481eb6f3cfdd98",
+    "tools/stills.mjs": "b4bfe77de6dca75a0156071bfba41eb303f83340880de9673a81c7837f819470",
+    "dist-site/index.html": "f8d32d87188e8d9b50450b0f32668ec05c0cc2fe82e004e9c1a47c63706c17db",
+    "dist-site/next/films/878defec-7f242b7d.city.gz": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c"
+  },
+  "wish": {
+    "page": "/one/?city=city&hud=0",
+    "first": true,
+    "view": "640x460",
+    "steps": [
+      [
+        "go",
+        1
+      ],
+      [
+        "shot",
+        "1"
+      ]
+    ]
+  },
+  "result": {
+    "cold": {
+      "sourcePageStoodAtSeconds": 155.0,
+      "firstFolk": {
+        "drawn": 28,
+        "there": 28,
+        "figures": 26,
+        "waits": 0
+      },
+      "realAdapter": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "description": ""
+      },
+      "crashAtSeconds": 171.7,
+      "crash": "Playwright Target crashed in actual frames(3) after game revealed; screenshot not reached."
+    },
+    "warm": {
+      "crashAtSeconds": 113.9,
+      "crash": "Playwright Target crashed in boot page.evaluate before game revealed",
+      "resourceMonitor": {
+        "lastAvailableRAMMiB": 1327,
+        "swapMiB": 0,
+        "lastTwoLargestChromeRSSKiB": [
+          1875792,
+          1267136
+        ]
+      }
+    },
+    "phone": {
+      "wish": {
+        "page": "/one/?city=city&hud=0&tier=phone",
+        "first": true,
+        "view": "390x844",
+        "steps": [
+          [
+            "go",
+            1
+          ],
+          [
+            "shot",
+            "1"
+          ]
+        ],
+        "log": true
+      },
+      "sourcePageStoodAtSeconds": 143.5,
+      "firstFolk": {
+        "drawn": 16,
+        "there": 16,
+        "figures": 16,
+        "waits": 4
+      },
+      "trueMobilePointerConfirmed": true,
+      "realAdapter": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "description": ""
+      },
+      "stoppedAtSeconds": 359.7,
+      "outerBoundSeconds": 360,
+      "processExit": 124,
+      "stop": "Outer test deadline closed browser while waiting for actual frames(3) after unveiled stock game; screenshot not reached. Browser did not spontaneously crash before deadline.",
+      "resourceObservation": "Late GPU process remained CPU-active; about 4.5GB available RAM in late sample, so deadline cannot be attributed solely to memory pressure."
+    }
+  },
+  "actualScreenshotDelivered": false,
+  "scope": "Actual stock game unveiling and first actor readiness verified in desktop and phone runs, but no actual capture succeeded. Warm desktop memory pressure observed; phone unsuppressed post-unveil frame wait outlasted bound despite memory available."
+}

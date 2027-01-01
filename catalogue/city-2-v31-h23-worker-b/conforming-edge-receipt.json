@@ -1,0 +1,187 @@
+{
+  "sourceFaces": 1004,
+  "facesWithStitchedAlignedEdges": 117,
+  "trianglesAddedByConforming": 286,
+  "finalOutwardTriangles": 36016,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "01-1427-compact-stacked-court-paired-pier-cassettes": {
+      "faces": 72,
+      "finalTriangles": 3152,
+      "trianglesAddedByConforming": 48
+    },
+    "04-1427-mid-height-narrow-entry-rebate-panels": {
+      "faces": 48,
+      "finalTriangles": 2240,
+      "trianglesAddedByConforming": 12
+    },
+    "11-1427-long-compact-return-recessed-window-belt": {
+      "faces": 24,
+      "finalTriangles": 1488,
+      "trianglesAddedByConforming": 12
+    },
+    "07-1427-long-lower-west-courtyard-rain-spine-channels": {
+      "faces": 24,
+      "finalTriangles": 608,
+      "trianglesAddedByConforming": 12
+    },
+    "02-1427-long-raised-gallery-load-bearing-side-courses": {
+      "faces": 48,
+      "finalTriangles": 3168,
+      "trianglesAddedByConforming": 28
+    },
+    "05-1427-deep-upper-terrace-paired-horizontal-stringers": {
+      "faces": 24,
+      "finalTriangles": 1488,
+      "trianglesAddedByConforming": 4
+    },
+    "06-1443-short-upper-terrace-shoulder-casing": {
+      "faces": 108,
+      "finalTriangles": 1912,
+      "trianglesAddedByConforming": 6
+    },
+    "15-1443-upper-compact-court-wall-rebates": {
+      "faces": 52,
+      "finalTriangles": 1128,
+      "trianglesAddedByConforming": 18
+    },
+    "29-1668-north-narrow-mid-height-court-panel-recess": {
+      "faces": 36,
+      "finalTriangles": 904,
+      "trianglesAddedByConforming": 8
+    },
+    "18-1668-northern-long-gallery-horizontal-spandrel": {
+      "faces": 20,
+      "finalTriangles": 440,
+      "trianglesAddedByConforming": 0
+    },
+    "13-1668-northern-broad-balcony-return-casing": {
+      "faces": 44,
+      "finalTriangles": 1368,
+      "trianglesAddedByConforming": 16
+    },
+    "24-1668-north-broad-horizontal-bearing-strip": {
+      "faces": 24,
+      "finalTriangles": 1040,
+      "trianglesAddedByConforming": 8
+    },
+    "14-1425-western-tall-deep-court-double-belt-reveal": {
+      "faces": 36,
+      "finalTriangles": 512,
+      "trianglesAddedByConforming": 0
+    },
+    "12-1425-long-low-west-retaining-wall-ribs": {
+      "faces": 24,
+      "finalTriangles": 1168,
+      "trianglesAddedByConforming": 2
+    },
+    "20-1425-lower-compact-west-band-casing": {
+      "faces": 16,
+      "finalTriangles": 832,
+      "trianglesAddedByConforming": 6
+    },
+    "09-1425-long-lower-west-block-foundation-apron": {
+      "faces": 28,
+      "finalTriangles": 1464,
+      "trianglesAddedByConforming": 4
+    },
+    "21-1425-deep-low-west-gallery-longitudinal-rebated-panels": {
+      "faces": 16,
+      "finalTriangles": 672,
+      "trianglesAddedByConforming": 16
+    },
+    "35-1425-western-lower-short-block-corner-plinth": {
+      "faces": 16,
+      "finalTriangles": 768,
+      "trianglesAddedByConforming": 12
+    },
+    "10-1427-short-narrow-gallery-lateral-drain-casing": {
+      "faces": 24,
+      "finalTriangles": 944,
+      "trianglesAddedByConforming": 4
+    },
+    "08-1059-compact-east-aperture-side-service-piers": {
+      "faces": 60,
+      "finalTriangles": 2040,
+      "trianglesAddedByConforming": 4
+    },
+    "16-1059-east-long-return-masonry-weather-course": {
+      "faces": 16,
+      "finalTriangles": 960,
+      "trianglesAddedByConforming": 12
+    },
+    "27-1059-east-compact-short-shaft-casing": {
+      "faces": 12,
+      "finalTriangles": 376,
+      "trianglesAddedByConforming": 0
+    },
+    "03-1059-compact-east-dwelling-vertical-rainscreen-bays": {
+      "faces": 56,
+      "finalTriangles": 3472,
+      "trianglesAddedByConforming": 36
+    },
+    "23-1059-east-tall-deep-court-vertical-casing": {
+      "faces": 12,
+      "finalTriangles": 664,
+      "trianglesAddedByConforming": 0
+    },
+    "19-5053-short-stair-front-weather-pan-recess": {
+      "faces": 40,
+      "finalTriangles": 912,
+      "trianglesAddedByConforming": 4
+    },
+    "22-5053-short-low-stair-return-base-fascia": {
+      "faces": 24,
+      "finalTriangles": 272,
+      "trianglesAddedByConforming": 4
+    },
+    "28-5053-short-broad-stair-floor-weather-lip": {
+      "faces": 8,
+      "finalTriangles": 176,
+      "trianglesAddedByConforming": 0
+    },
+    "26-5053-short-uneven-stair-court-corner-dado": {
+      "faces": 28,
+      "finalTriangles": 632,
+      "trianglesAddedByConforming": 6
+    },
+    "17-5053-short-stepwell-compact-lateral-pier-frame": {
+      "faces": 12,
+      "finalTriangles": 216,
+      "trianglesAddedByConforming": 2
+    },
+    "30-5053-stair-side-compact-shoulder-rain-rebate": {
+      "faces": 12,
+      "finalTriangles": 216,
+      "trianglesAddedByConforming": 0
+    },
+    "31-1668-north-narrow-short-gallery-jamb-casings": {
+      "faces": 12,
+      "finalTriangles": 120,
+      "trianglesAddedByConforming": 0
+    },
+    "25-1668-north-very-deep-long-wall-rain-channels": {
+      "faces": 8,
+      "finalTriangles": 176,
+      "trianglesAddedByConforming": 2
+    },
+    "34-1425-compact-western-upper-wall-weather-frame": {
+      "faces": 4,
+      "finalTriangles": 168,
+      "trianglesAddedByConforming": 0
+    },
+    "32-5053-wide-thin-one-floor-stair-front-apron": {
+      "faces": 8,
+      "finalTriangles": 176,
+      "trianglesAddedByConforming": 0
+    },
+    "33-5053-wide-thin-short-stair-floor-corner-reveal": {
+      "faces": 8,
+      "finalTriangles": 144,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

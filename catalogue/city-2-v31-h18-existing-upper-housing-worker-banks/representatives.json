@@ -1,0 +1,1154 @@
+[
+  {
+    "file": "06-court-long-terrace-spines.glb",
+    "faceId": 6,
+    "source": {
+      "piece": "20714",
+      "row": 258725,
+      "activePieceIndex": 20522,
+      "group": "2153",
+      "cell": "1,5,1",
+      "center": [
+        -158.68,
+        338.85,
+        -183.551
+      ],
+      "half": [
+        4.65,
+        13.85,
+        5.067
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.69842153100173,
+        "z": 0,
+        "w": 0.7156866388533459
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 147,
+        "pitch": 2.9
+      },
+      "meshHash": "a3304493a277278ea97fe2f851b83972d5d77b15c5971db64aa139b215ddd062",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 5
+    },
+    "design": "06-court-long-terrace-spines",
+    "triangles": 612,
+    "vertices": 1836,
+    "sha256": "5712d1f368f7eb8a7b21d4533f46d286876d99dba3215896dd1f21da3373f4b9",
+    "oldSingleFaceHash": "f47cb24adc0fcae042addd2bac832c2ef3bae7c50ec3d672aeb3b8b02bf7e72d",
+    "wholeOwner": true,
+    "weldedVertices": 308,
+    "weldedEdges": 918,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 4,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 218,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 5,
+        "recessPockets": 9
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 218,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 6,
+        "recessPockets": 9
+      },
+      {
+        "face": 5,
+        "triangles": 170,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 7,
+        "recessPockets": 7
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "eb4eb687ef6c12a0e54e3d56dab94c0d03f53684a7f969d23fa9cd67ef97435a"
+  },
+  {
+    "file": "07-court-wide-mid-rise.glb",
+    "faceId": 12,
+    "source": {
+      "piece": "20720",
+      "row": 258731,
+      "activePieceIndex": 20528,
+      "group": "2156",
+      "cell": "1,5,1",
+      "center": [
+        -158.765,
+        333.75,
+        -151.371
+      ],
+      "half": [
+        6.4,
+        8.75,
+        5.2315
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 244,
+        "pitch": 2.9
+      },
+      "meshHash": "74ef56728d51d093b085e37415477200f526c5ef1a93f76aef520afeb58d00a5",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 56
+    },
+    "design": "07-court-wide-mid-rise",
+    "triangles": 60,
+    "vertices": 180,
+    "sha256": "8e5738449268c31d9b060cc351e39ca83e5a03b19911339b554f4b823b9b204e",
+    "oldSingleFaceHash": "76f55685eb2beee46ebb7a4a86f5482a3112c48496f828221d836bbd84e80791",
+    "wholeOwner": true,
+    "weldedVertices": 32,
+    "weldedEdges": 90,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 26,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 12,
+        "recessPockets": 1
+      },
+      {
+        "face": 1,
+        "triangles": 26,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 13,
+        "recessPockets": 1
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 14,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 15,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "293882e15c67759bfbdffc8ac6f7151f41d5db1871f46994a930e4f2128421de"
+  },
+  {
+    "file": "02-upper-short-service-fascias.glb",
+    "faceId": 17,
+    "source": {
+      "piece": "19474",
+      "row": 257160,
+      "activePieceIndex": 19290,
+      "group": "2091",
+      "cell": "4,5,3",
+      "center": [
+        54.618,
+        341,
+        -54.6
+      ],
+      "half": [
+        2.674999999999997,
+        3.25,
+        3.1499999999999986
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 1,
+      "paint": {
+        "as": 71,
+        "tint": 119,
+        "pitch": 2.9
+      },
+      "meshHash": "9fd1902e4729a42146545418e63b7c8a3036e3a609a46637dce62521695536af",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 60
+    },
+    "design": "02-upper-short-service-fascias",
+    "triangles": 252,
+    "vertices": 756,
+    "sha256": "fd6dc1ba36f11ce3324539fefeb4d8b2bfd3cd3de0daf22da70ad31f9f796c43",
+    "oldSingleFaceHash": "637ad08f3ee2a68e1e603144f8b67a0cd0a75ea97bc686497b46c4d5ec911ede",
+    "wholeOwner": true,
+    "weldedVertices": 128,
+    "weldedEdges": 378,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 74,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 16,
+        "recessPockets": 3
+      },
+      {
+        "face": 1,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 17,
+        "recessPockets": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 18,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 74,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 19,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "4301f1fa4b5e7449f27029eaf17b66a22b132d108f0b7d773d322e39a0e0f188"
+  },
+  {
+    "file": "01-upper-compact-mid-floor-jambs.glb",
+    "faceId": 20,
+    "source": {
+      "piece": "19485",
+      "row": 257171,
+      "activePieceIndex": 19301,
+      "group": "2102",
+      "cell": "1,5,2",
+      "center": [
+        -133.538,
+        342.5,
+        -67.4
+      ],
+      "half": [
+        3.575,
+        4.75,
+        3.15
+      ],
+      "rot": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "w": 6.123233995736766e-17
+      },
+      "face": 0,
+      "paint": {
+        "as": 71,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "a6b43d1bf6ea17fcedd002a3850e5a6697d4da66a0d65a00bbee9627bd0fad97",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 216
+    },
+    "design": "01-upper-compact-mid-floor-jambs",
+    "triangles": 156,
+    "vertices": 468,
+    "sha256": "66b2768f0567d10d9351a017581ac8e61cb436ac806595043e45972b42534d2c",
+    "oldSingleFaceHash": "62ebeab8eb5e5270998ac5847d1ad538e5f3ef0825dd1397547b437804b98cb7",
+    "wholeOwner": true,
+    "weldedVertices": 80,
+    "weldedEdges": 234,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 50,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 20,
+        "recessPockets": 2
+      },
+      {
+        "face": 1,
+        "triangles": 50,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 21,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 50,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 22,
+        "recessPockets": 2
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 23,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "8bf3ccbc641ca910b2336eef421ceafc5809fcbb1e880c6c237d6b7811ba1156"
+  },
+  {
+    "file": "12-upper-broad-phase68-base-belt.glb",
+    "faceId": 30,
+    "source": {
+      "piece": "20698",
+      "row": 258709,
+      "activePieceIndex": 20506,
+      "group": "2552",
+      "cell": "1,5,2",
+      "center": [
+        -149.905,
+        328.3,
+        -84.411
+      ],
+      "half": [
+        4.45,
+        3.3,
+        3.6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6802476714909188,
+        "z": 0,
+        "w": 0.7329823363705179
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 239,
+        "pitch": 2.9
+      },
+      "meshHash": "e4de4dda3d8ed7971dc92079170c75282bc49488af04690f623446b62ea70773",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 221
+    },
+    "design": "12-upper-broad-phase68-base-belt",
+    "triangles": 428,
+    "vertices": 1284,
+    "sha256": "4a6781a7e6e3bfca4bc27239a78b6ca12daa239d9dd150a3e5f1a8b3c6bbab6e",
+    "oldSingleFaceHash": "2a9da1c6da7a1122360ce66786c2d8db554667ac21bbdc17b344d60d778878d0",
+    "wholeOwner": true,
+    "weldedVertices": 216,
+    "weldedEdges": 642,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 28,
+        "recessPockets": 3
+      },
+      {
+        "face": 1,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 29,
+        "recessPockets": 3
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 130,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 30,
+        "recessPockets": 4
+      },
+      {
+        "face": 5,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 31,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "cb309b33a96e5396803c5f3a350fe2e11423aa38c04f22f9ddcc5921305ff10c"
+  },
+  {
+    "file": "05-court-tall-rainscreen-bands.glb",
+    "faceId": 33,
+    "source": {
+      "piece": "20730",
+      "row": 258741,
+      "activePieceIndex": 20538,
+      "group": "2161",
+      "cell": "1,5,2",
+      "center": [
+        -162.661,
+        338.85,
+        -92.749
+      ],
+      "half": [
+        3.9,
+        13.85,
+        4.8305
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7183266764810811,
+        "z": 0,
+        "w": 0.6957059622107922
+      },
+      "face": 1,
+      "paint": {
+        "as": 68,
+        "tint": 147,
+        "pitch": 2.9
+      },
+      "meshHash": "bfe7f98739b93d1af974ee9c9245fa9730b14ac27adac12d5c3456b137840488",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 76
+    },
+    "design": "05-court-tall-rainscreen-bands",
+    "triangles": 1196,
+    "vertices": 3588,
+    "sha256": "b233572cbdc65224ae5821ccae0ddbee81ea0856fb0d69627ae72dfc9aed42af",
+    "oldSingleFaceHash": "306f775da22bc5d599df8951e214e058271f1a7502a5e9a23c23419d7a05c274",
+    "wholeOwner": true,
+    "weldedVertices": 600,
+    "weldedEdges": 1794,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 386,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 32,
+        "recessPockets": 12
+      },
+      {
+        "face": 1,
+        "triangles": 386,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 33,
+        "recessPockets": 12
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 194,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 34,
+        "recessPockets": 6
+      },
+      {
+        "face": 5,
+        "triangles": 226,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 35,
+        "recessPockets": 7
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "bc04d534a8363dafae8b0575c5bc2dc3830edf0d3238f6b41634ddf74220f840"
+  },
+  {
+    "file": "03-upper-long-gallery-housing.glb",
+    "faceId": 48,
+    "source": {
+      "piece": "19491",
+      "row": 257176,
+      "activePieceIndex": 19306,
+      "group": "2108",
+      "cell": "2,5,2",
+      "center": [
+        -69.554,
+        341,
+        -67.4
+      ],
+      "half": [
+        4.875,
+        3.25,
+        3.15
+      ],
+      "rot": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "w": 6.123233995736766e-17
+      },
+      "face": 0,
+      "paint": {
+        "as": 71,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "befad7fe051bf8c6480ef2c293e9aa97fe01e3b326fc7bbdde42fbfb45648c08",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 78
+    },
+    "design": "03-upper-long-gallery-housing",
+    "triangles": 300,
+    "vertices": 900,
+    "sha256": "1b4d2900eb69ca74290d3b249161508575e64a41043d66e9562b18642de1dfb3",
+    "oldSingleFaceHash": "7e385cdcb49a888e59e35914f8a2e7fe9bbaeb92a897be874dfe654d054349d1",
+    "wholeOwner": true,
+    "weldedVertices": 152,
+    "weldedEdges": 450,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 48,
+        "recessPockets": 3
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 49,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 50,
+        "recessPockets": 3
+      },
+      {
+        "face": 5,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 51,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "b39e9a8546a6e635f4cfbb3c872d877e515afcd32772c8ef04c5241c64caacd8"
+  },
+  {
+    "file": "04-upper-tall-narrow-gallery.glb",
+    "faceId": 60,
+    "source": {
+      "piece": "19501",
+      "row": 257186,
+      "activePieceIndex": 19316,
+      "group": "2118",
+      "cell": "6,5,2",
+      "center": [
+        129.127,
+        344,
+        -67.4
+      ],
+      "half": [
+        2.675,
+        6.25,
+        3.15
+      ],
+      "rot": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "w": 6.123233995736766e-17
+      },
+      "face": 0,
+      "paint": {
+        "as": 71,
+        "tint": 28,
+        "pitch": 2.9
+      },
+      "meshHash": "cfa20c391b66864a0d6b7815aae5f6f301f1e43e6a682afc232238f0fce7a29c",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 242
+    },
+    "design": "04-upper-tall-narrow-gallery",
+    "triangles": 556,
+    "vertices": 1668,
+    "sha256": "1f7f9efcae50e1a3ce89087a265f16a60fe4a96e03c91a308dd9bad48cf834b5",
+    "oldSingleFaceHash": "4fee707babdbf84c8ef919a063eafa2483c3db241ab3b5a545ed9b88bf146d77",
+    "wholeOwner": true,
+    "weldedVertices": 280,
+    "weldedEdges": 834,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 162,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 60,
+        "recessPockets": 5
+      },
+      {
+        "face": 1,
+        "triangles": 130,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 61,
+        "recessPockets": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 130,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 62,
+        "recessPockets": 4
+      },
+      {
+        "face": 5,
+        "triangles": 130,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 63,
+        "recessPockets": 4
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "90d13bb7fc897f2726f4669f1f76a8929cdffab43a6b72a36c4501bd59f9c0f5"
+  },
+  {
+    "file": "09-upper-phase72-crown-raincap.glb",
+    "faceId": 66,
+    "source": {
+      "piece": "22502",
+      "row": 261186,
+      "activePieceIndex": 22355,
+      "group": "2685",
+      "cell": "7,6,2",
+      "center": [
+        239.284,
+        405.75,
+        -76.962
+      ],
+      "half": [
+        5.034,
+        10.75,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9005199748138253,
+        "z": 0,
+        "w": 0.4348146443731024
+      },
+      "face": 4,
+      "paint": {
+        "as": 72,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "16aab2ef27eeb075701d6a24b56f7bbb5292ae181c24993d3046349308a01ea8",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 47
+    },
+    "design": "09-upper-phase72-crown-raincap",
+    "triangles": 940,
+    "vertices": 2820,
+    "sha256": "dc417a8b2168958efe013cc5a1fa7a4ef86a169df45e90b82796d6856551c015",
+    "oldSingleFaceHash": "ee3e1c4b23cf91e089ddf70d6daa43e645a3dea35933da66636fd66167828b99",
+    "wholeOwner": true,
+    "weldedVertices": 472,
+    "weldedEdges": 1410,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 258,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 64,
+        "recessPockets": 8
+      },
+      {
+        "face": 1,
+        "triangles": 258,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 65,
+        "recessPockets": 8
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 226,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 66,
+        "recessPockets": 7
+      },
+      {
+        "face": 5,
+        "triangles": 194,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 67,
+        "recessPockets": 6
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "71c652a8921b3f0c44a7aad42d80907694287286e37b8f841a136de05bab3b34"
+  },
+  {
+    "file": "10-upper-tall-phase68-pilaster-shafts.glb",
+    "faceId": 70,
+    "source": {
+      "piece": "22431",
+      "row": 261115,
+      "activePieceIndex": 22284,
+      "group": "2672",
+      "cell": "7,4,5",
+      "center": [
+        214.249,
+        272.11,
+        72.251
+      ],
+      "half": [
+        4.65,
+        18.99000000000001,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.8739419328719168,
+        "z": 0,
+        "w": 0.48603034675635026
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "183950e53f3e1e7d43eebe961b2d5cadce86b55408a2f75faad577451305efe8",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 110
+    },
+    "design": "10-upper-tall-phase68-pilaster-shafts",
+    "triangles": 620,
+    "vertices": 1860,
+    "sha256": "575546b4e8ac61ccf50d97862f78be99f82c2716ae5a07cd13eba610adcb0b3f",
+    "oldSingleFaceHash": "6e07249520d70c9efa08fb09ef3c88fe05e15df967a06882ce92447f3639a9fc",
+    "wholeOwner": true,
+    "weldedVertices": 312,
+    "weldedEdges": 930,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 68,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 226,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 69,
+        "recessPockets": 7
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 194,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 70,
+        "recessPockets": 6
+      },
+      {
+        "face": 5,
+        "triangles": 194,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 71,
+        "recessPockets": 6
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "0d47aecca8f1ba58d48654155f5093e9db061a8bced06fe00521096c34917136"
+  },
+  {
+    "file": "13-upper-phase68-mid-floor-reveals.glb",
+    "faceId": 74,
+    "source": {
+      "piece": "20645",
+      "row": 258656,
+      "activePieceIndex": 20453,
+      "group": "2534",
+      "cell": "1,5,0",
+      "center": [
+        -145.976,
+        328.3,
+        -226.662
+      ],
+      "half": [
+        3.7,
+        3.3,
+        3.6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7593848772977246,
+        "z": 0,
+        "w": 0.6506416895123766
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "17ae8ed48da2c5a131f5545fd962c7b17f0ccf3d6d74dc1c0579c233fe133540",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 203
+    },
+    "design": "13-upper-phase68-mid-floor-reveals",
+    "triangles": 372,
+    "vertices": 1116,
+    "sha256": "8cfed7da3713748590aacbdd542d58f7cd9bc63f1cb879f988a415dcf34761cd",
+    "oldSingleFaceHash": "87f90aa0d1cc9aefd52079b92ebedec673a2f0e1856aa05d82efe8248661ca7d",
+    "wholeOwner": true,
+    "weldedVertices": 188,
+    "weldedEdges": 558,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 72,
+        "recessPockets": 4
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 73,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 122,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 74,
+        "recessPockets": 5
+      },
+      {
+        "face": 5,
+        "triangles": 146,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 75,
+        "recessPockets": 6
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "15c09d1c1645b8c16ab6b83b0c955641e601de3aa51b26e089387aed8efe2cfb"
+  },
+  {
+    "file": "08-upper-phase64-high-gallery.glb",
+    "faceId": 80,
+    "source": {
+      "piece": "22484",
+      "row": 261168,
+      "activePieceIndex": 22337,
+      "group": "2676",
+      "cell": "7,5,2",
+      "center": [
+        210.873,
+        344.75,
+        -68.173
+      ],
+      "half": [
+        3.426,
+        14.75,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.8588436959811425,
+        "z": 0,
+        "w": 0.5122377435073004
+      },
+      "face": 0,
+      "paint": {
+        "as": 64,
+        "tint": 100,
+        "pitch": 2.9
+      },
+      "meshHash": "fb8be0d8623bba577bc98522573833a9151ceb7b2e0dd194a231edc7bc0228cd",
+      "phase": 0,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 244
+    },
+    "design": "08-upper-phase64-high-gallery",
+    "triangles": 756,
+    "vertices": 2268,
+    "sha256": "3cb0668892fb38bd61aa36122a360eac582b1d3ef1eb8f41dcade174e78c2d11",
+    "oldSingleFaceHash": "39233a9ca5b89534ae8c9765ad6c45e3d3459779f579fe4842a80a854c7729c1",
+    "wholeOwner": true,
+    "weldedVertices": 380,
+    "weldedEdges": 1134,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 194,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 80,
+        "recessPockets": 8
+      },
+      {
+        "face": 1,
+        "triangles": 194,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 81,
+        "recessPockets": 8
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 194,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 82,
+        "recessPockets": 8
+      },
+      {
+        "face": 5,
+        "triangles": 170,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 83,
+        "recessPockets": 7
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "d193ed4dd4f690d9bbb9a30feae689e741b3cb91851513c51b9808890021be4c"
+  }
+]

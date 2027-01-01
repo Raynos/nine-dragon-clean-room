@@ -1,0 +1,214 @@
+{
+  "nativeInfo": {
+    "source": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "result": [
+    {
+      "id": "zone/station-road",
+      "source": {
+        "id": "zone/station-road",
+        "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+        "mark": "station-road/road",
+        "feet": {
+          "x": 186,
+          "y": 250.17000000000002,
+          "z": 31
+        },
+        "headingDegrees": 45,
+        "requestedPitch": -8,
+        "zoom": 1.35,
+        "actualPitch": -0.13962634015954636,
+        "actualYaw": 3.9269908169872414,
+        "eyes": [
+          181.3378709417951,
+          252.509484998911,
+          27.214683350466416
+        ],
+        "target": [
+          195.34237627378852,
+          249.7260229797097,
+          41.21918868245983
+        ],
+        "arm": 6.031948653295327,
+        "heroShown": true,
+        "near": 0.1,
+        "localCells": [
+          "6,3,4",
+          "6,4,4",
+          "7,3,4",
+          "7,4,4"
+        ],
+        "stockSolids": 3900,
+        "fov": 52
+      },
+      "eye": [
+        181.3378709417951,
+        252.509484998911,
+        27.214683350466416
+      ],
+      "at": [
+        195.34237627378852,
+        249.7260229797097,
+        41.21918868245983
+      ],
+      "hero": {
+        "x": 186,
+        "y": 250.17000000000002,
+        "z": 31
+      },
+      "W": 1280,
+      "H": 800,
+      "triangles": 213782,
+      "vertices": 441930,
+      "cells": 18,
+      "raster": "213782 triangles, 74203 raster candidates",
+      "faceGatePixels": 24484,
+      "gateProtectedPixels": 19443,
+      "gateNearPixels": 0,
+      "gateOpaqueCandidatePixels": 5041,
+      "changedRGBPixels": 5041,
+      "fullFrameCoveragePercent": 0.49228515625,
+      "maxChannelDelta": 62,
+      "gateBox": [
+        970,
+        0,
+        1071,
+        302
+      ],
+      "byGroupPixels": {
+        "2670": 24484
+      },
+      "protectedExact": true,
+      "near90Exact": true,
+      "liveRendererTested": false
+    },
+    {
+      "id": "golden/hanging-houses",
+      "source": {
+        "id": "golden/hanging-houses",
+        "kind": "authored fixed source lens",
+        "hero": {
+          "x": -166,
+          "y": 372.05,
+          "z": -90.4
+        },
+        "eye": [
+          -125,
+          360,
+          -60
+        ],
+        "target": [
+          -190,
+          350,
+          -110
+        ],
+        "fov": 54
+      },
+      "eye": [
+        -125,
+        360,
+        -60
+      ],
+      "at": [
+        -190,
+        350,
+        -110
+      ],
+      "hero": {
+        "x": -166,
+        "y": 372.05,
+        "z": -90.4
+      },
+      "W": 1280,
+      "H": 800,
+      "triangles": 362305,
+      "vertices": 739539,
+      "cells": 23,
+      "raster": "362305 triangles, 121550 raster candidates",
+      "faceGatePixels": 5836,
+      "gateProtectedPixels": 4704,
+      "gateNearPixels": 0,
+      "gateOpaqueCandidatePixels": 1132,
+      "changedRGBPixels": 1132,
+      "fullFrameCoveragePercent": 0.11054687499999999,
+      "maxChannelDelta": 90,
+      "gateBox": [
+        1153,
+        223,
+        1238,
+        359
+      ],
+      "byGroupPixels": {
+        "2648": 5836
+      },
+      "protectedExact": true,
+      "near90Exact": true,
+      "liveRendererTested": false
+    },
+    {
+      "id": "golden/bridges",
+      "source": {
+        "id": "golden/bridges",
+        "kind": "authored fixed source lens",
+        "hero": null,
+        "eye": [
+          -55,
+          150,
+          60
+        ],
+        "target": [
+          -40,
+          140,
+          -120
+        ],
+        "fov": 54
+      },
+      "eye": [
+        -55,
+        150,
+        60
+      ],
+      "at": [
+        -40,
+        140,
+        -120
+      ],
+      "hero": {
+        "x": -55,
+        "y": 147,
+        "z": 60
+      },
+      "W": 1280,
+      "H": 800,
+      "triangles": 586061,
+      "vertices": 1236231,
+      "cells": 91,
+      "raster": "586061 triangles, 244888 raster candidates",
+      "faceGatePixels": 33951,
+      "gateProtectedPixels": 22251,
+      "gateNearPixels": 0,
+      "gateOpaqueCandidatePixels": 11700,
+      "changedRGBPixels": 11700,
+      "fullFrameCoveragePercent": 1.142578125,
+      "maxChannelDelta": 104,
+      "gateBox": [
+        309,
+        324,
+        505,
+        676
+      ],
+      "byGroupPixels": {
+        "104": 19383,
+        "124": 14568
+      },
+      "protectedExact": true,
+      "near90Exact": true,
+      "liveRendererTested": false
+    }
+  ]
+}

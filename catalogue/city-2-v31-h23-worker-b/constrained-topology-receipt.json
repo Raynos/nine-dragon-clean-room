@@ -1,0 +1,291 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 4016,
+  "sourceFaces": 1004,
+  "oldFullStripCandidateTriangles": 65026,
+  "newConstrainedCandidateTriangles": 35730,
+  "actualNonPlanarGuardRectangleChecks": 446380,
+  "designs": {
+    "01-1427-compact-stacked-court-paired-pier-cassettes": {
+      "sourceFaces": 72,
+      "geometryCandidates": 45,
+      "pockets": 94,
+      "candidateTriangles": 3104,
+      "candidateVertices": 1792,
+      "pocketM2": 168.30598456084886
+    },
+    "04-1427-mid-height-narrow-entry-rebate-panels": {
+      "sourceFaces": 48,
+      "geometryCandidates": 37,
+      "pockets": 67,
+      "candidateTriangles": 2228,
+      "candidateVertices": 1264,
+      "pocketM2": 139.30060903806907
+    },
+    "11-1427-long-compact-return-recessed-window-belt": {
+      "sourceFaces": 24,
+      "geometryCandidates": 15,
+      "pockets": 36,
+      "candidateTriangles": 1476,
+      "candidateVertices": 816,
+      "pocketM2": 64.78140124273929
+    },
+    "07-1427-long-lower-west-courtyard-rain-spine-channels": {
+      "sourceFaces": 24,
+      "geometryCandidates": 8,
+      "pockets": 14,
+      "candidateTriangles": 596,
+      "candidateVertices": 376,
+      "pocketM2": 41.031491279664124
+    },
+    "02-1427-long-raised-gallery-load-bearing-side-courses": {
+      "sourceFaces": 48,
+      "geometryCandidates": 26,
+      "pockets": 96,
+      "candidateTriangles": 3140,
+      "candidateVertices": 1728,
+      "pocketM2": 216.0113281727841
+    },
+    "05-1427-deep-upper-terrace-paired-horizontal-stringers": {
+      "sourceFaces": 24,
+      "geometryCandidates": 13,
+      "pockets": 36,
+      "candidateTriangles": 1484,
+      "candidateVertices": 816,
+      "pocketM2": 65.55226995080693
+    },
+    "06-1443-short-upper-terrace-shoulder-casing": {
+      "sourceFaces": 108,
+      "geometryCandidates": 30,
+      "pockets": 53,
+      "candidateTriangles": 1906,
+      "candidateVertices": 1280,
+      "pocketM2": 69.76809215135837
+    },
+    "15-1443-upper-compact-court-wall-rebates": {
+      "sourceFaces": 52,
+      "geometryCandidates": 17,
+      "pockets": 32,
+      "candidateTriangles": 1110,
+      "candidateVertices": 720,
+      "pocketM2": 49.253634620656705
+    },
+    "29-1668-north-narrow-mid-height-court-panel-recess": {
+      "sourceFaces": 36,
+      "geometryCandidates": 14,
+      "pockets": 26,
+      "candidateTriangles": 896,
+      "candidateVertices": 560,
+      "pocketM2": 36.62339662534896
+    },
+    "18-1668-northern-long-gallery-horizontal-spandrel": {
+      "sourceFaces": 20,
+      "geometryCandidates": 8,
+      "pockets": 10,
+      "candidateTriangles": 440,
+      "candidateVertices": 280,
+      "pocketM2": 15.776077946876967
+    },
+    "13-1668-northern-broad-balcony-return-casing": {
+      "sourceFaces": 44,
+      "geometryCandidates": 21,
+      "pockets": 40,
+      "candidateTriangles": 1352,
+      "candidateVertices": 816,
+      "pocketM2": 78.67832555555903
+    },
+    "24-1668-north-broad-horizontal-bearing-strip": {
+      "sourceFaces": 24,
+      "geometryCandidates": 12,
+      "pockets": 31,
+      "candidateTriangles": 1032,
+      "candidateVertices": 592,
+      "pocketM2": 62.76775802949025
+    },
+    "14-1425-western-tall-deep-court-double-belt-reveal": {
+      "sourceFaces": 36,
+      "geometryCandidates": 11,
+      "pockets": 11,
+      "candidateTriangles": 512,
+      "candidateVertices": 364,
+      "pocketM2": 12.218890970505946
+    },
+    "12-1425-long-low-west-retaining-wall-ribs": {
+      "sourceFaces": 24,
+      "geometryCandidates": 15,
+      "pockets": 28,
+      "candidateTriangles": 1166,
+      "candidateVertices": 656,
+      "pocketM2": 31.765913699387703
+    },
+    "20-1425-lower-compact-west-band-casing": {
+      "sourceFaces": 16,
+      "geometryCandidates": 12,
+      "pockets": 25,
+      "candidateTriangles": 826,
+      "candidateVertices": 464,
+      "pocketM2": 48.42441860989169
+    },
+    "09-1425-long-lower-west-block-foundation-apron": {
+      "sourceFaces": 28,
+      "geometryCandidates": 16,
+      "pockets": 44,
+      "candidateTriangles": 1460,
+      "candidateVertices": 816,
+      "pocketM2": 128.3247988812966
+    },
+    "21-1425-deep-low-west-gallery-longitudinal-rebated-panels": {
+      "sourceFaces": 16,
+      "geometryCandidates": 4,
+      "pockets": 16,
+      "candidateTriangles": 656,
+      "candidateVertices": 384,
+      "pocketM2": 41.3626418198922
+    },
+    "35-1425-western-lower-short-block-corner-plinth": {
+      "sourceFaces": 16,
+      "geometryCandidates": 7,
+      "pockets": 23,
+      "candidateTriangles": 756,
+      "candidateVertices": 432,
+      "pocketM2": 24.40337965853719
+    },
+    "10-1427-short-narrow-gallery-lateral-drain-casing": {
+      "sourceFaces": 24,
+      "geometryCandidates": 22,
+      "pockets": 28,
+      "candidateTriangles": 940,
+      "candidateVertices": 544,
+      "pocketM2": 110.4632414160196
+    },
+    "08-1059-compact-east-aperture-side-service-piers": {
+      "sourceFaces": 60,
+      "geometryCandidates": 40,
+      "pockets": 60,
+      "candidateTriangles": 2036,
+      "candidateVertices": 1200,
+      "pocketM2": 91.24963282417825
+    },
+    "16-1059-east-long-return-masonry-weather-course": {
+      "sourceFaces": 16,
+      "geometryCandidates": 15,
+      "pockets": 29,
+      "candidateTriangles": 948,
+      "candidateVertices": 528,
+      "pocketM2": 58.90816186352651
+    },
+    "27-1059-east-compact-short-shaft-casing": {
+      "sourceFaces": 12,
+      "geometryCandidates": 9,
+      "pockets": 11,
+      "candidateTriangles": 376,
+      "candidateVertices": 224,
+      "pocketM2": 8.843025614332989
+    },
+    "03-1059-compact-east-dwelling-vertical-rainscreen-bays": {
+      "sourceFaces": 56,
+      "geometryCandidates": 41,
+      "pockets": 84,
+      "candidateTriangles": 3436,
+      "candidateVertices": 1904,
+      "pocketM2": 150.9161364533397
+    },
+    "23-1059-east-tall-deep-court-vertical-casing": {
+      "sourceFaces": 12,
+      "geometryCandidates": 7,
+      "pockets": 16,
+      "candidateTriangles": 664,
+      "candidateVertices": 368,
+      "pocketM2": 21.93805556092386
+    },
+    "19-5053-short-stair-front-weather-pan-recess": {
+      "sourceFaces": 40,
+      "geometryCandidates": 21,
+      "pockets": 26,
+      "candidateTriangles": 908,
+      "candidateVertices": 576,
+      "pocketM2": 20.983899830155316
+    },
+    "22-5053-short-low-stair-return-base-fascia": {
+      "sourceFaces": 24,
+      "geometryCandidates": 5,
+      "pockets": 7,
+      "candidateTriangles": 268,
+      "candidateVertices": 208,
+      "pocketM2": 5.117178607468549
+    },
+    "28-5053-short-broad-stair-floor-weather-lip": {
+      "sourceFaces": 8,
+      "geometryCandidates": 4,
+      "pockets": 5,
+      "candidateTriangles": 176,
+      "candidateVertices": 112,
+      "pocketM2": 3.447646844816353
+    },
+    "26-5053-short-uneven-stair-court-corner-dado": {
+      "sourceFaces": 28,
+      "geometryCandidates": 15,
+      "pockets": 18,
+      "candidateTriangles": 626,
+      "candidateVertices": 400,
+      "pocketM2": 14.201598750143747
+    },
+    "17-5053-short-stepwell-compact-lateral-pier-frame": {
+      "sourceFaces": 12,
+      "geometryCandidates": 5,
+      "pockets": 6,
+      "candidateTriangles": 214,
+      "candidateVertices": 144,
+      "pocketM2": 7.483427865780799
+    },
+    "30-5053-stair-side-compact-shoulder-rain-rebate": {
+      "sourceFaces": 12,
+      "geometryCandidates": 3,
+      "pockets": 6,
+      "candidateTriangles": 216,
+      "candidateVertices": 144,
+      "pocketM2": 13.048404586675224
+    },
+    "31-1668-north-narrow-short-gallery-jamb-casings": {
+      "sourceFaces": 12,
+      "geometryCandidates": 2,
+      "pockets": 3,
+      "candidateTriangles": 120,
+      "candidateVertices": 96,
+      "pocketM2": 2.2999000355637755
+    },
+    "25-1668-north-very-deep-long-wall-rain-channels": {
+      "sourceFaces": 8,
+      "geometryCandidates": 3,
+      "pockets": 4,
+      "candidateTriangles": 174,
+      "candidateVertices": 112,
+      "pocketM2": 14.602551035048492
+    },
+    "34-1425-compact-western-upper-wall-weather-frame": {
+      "sourceFaces": 4,
+      "geometryCandidates": 3,
+      "pockets": 5,
+      "candidateTriangles": 168,
+      "candidateVertices": 96,
+      "pocketM2": 3.0098579474129252
+    },
+    "32-5053-wide-thin-one-floor-stair-front-apron": {
+      "sourceFaces": 8,
+      "geometryCandidates": 3,
+      "pockets": 4,
+      "candidateTriangles": 176,
+      "candidateVertices": 112,
+      "pocketM2": 4.230930521036365
+    },
+    "33-5053-wide-thin-short-stair-floor-corner-reveal": {
+      "sourceFaces": 8,
+      "geometryCandidates": 3,
+      "pockets": 4,
+      "candidateTriangles": 144,
+      "candidateVertices": 96,
+      "pocketM2": 3.309366791730181
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Retained profile surfaces share pocket edges; no gameplay integration."
+}

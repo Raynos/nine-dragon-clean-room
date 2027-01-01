@@ -1,0 +1,13 @@
+{
+  "source": "inspection/worker-a-1890+1901+1906",
+  "sourceOwnerVisiblePixels": 4795,
+  "candidateOwnerVisiblePixels": 4786,
+  "protectedPixelCount": 3766,
+  "guardChanged": 0,
+  "changedPixels": 24,
+  "geometryPixels": 11,
+  "offTargetNativePositionAndRGBBitExactPixels": 1291205,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored golden/whole-city source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

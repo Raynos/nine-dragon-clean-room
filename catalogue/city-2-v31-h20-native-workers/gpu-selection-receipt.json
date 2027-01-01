@@ -1,0 +1,130 @@
+{
+  "scope": "Current exact candidate cells prioritized by high clear-FAR wall coverage on whole-city and square-from-above source lenses, force actual existing tall tower groups1891/1893/1896/1899 and square original owner groups476/481/496/1407/1409/895; remaining highest route observation cells. H19 archived rank physically rejoined on current H20 source. CPU proof covers all admitted owners.",
+  "fullOwnerCount": 56,
+  "fullCells": 28,
+  "selectedOwnerCount": 28,
+  "selectedCells": [
+    "6,1,5",
+    "4,3,6",
+    "6,1,7",
+    "5,1,7",
+    "3,3,6",
+    "4,4,7",
+    "5,3,2",
+    "6,3,4",
+    "7,4,5",
+    "2,5,2",
+    "1,4,3",
+    "0,5,5"
+  ],
+  "scores": {
+    "1,4,3": 395,
+    "6,3,4": 726,
+    "2,1,1": 0,
+    "6,1,5": 696,
+    "4,3,6": 2214,
+    "1,5,3": 30,
+    "1,5,2": 0,
+    "2,5,2": 484,
+    "7,3,7": 80,
+    "7,4,5": 667,
+    "5,1,2": 0,
+    "6,1,7": 1286,
+    "5,1,7": 4160,
+    "4,1,2": 0,
+    "6,5,0": 114,
+    "1,6,1": 0,
+    "0,6,2": 170,
+    "6,6,1": 0,
+    "7,6,1": 300,
+    "7,4,7": 324,
+    "1,4,1": 0,
+    "3,3,6": 1608,
+    "5,3,2": 881,
+    "4,4,7": 2109,
+    "1,6,2": 0,
+    "0,4,5": 170,
+    "0,5,5": 336,
+    "0,5,6": 88
+  },
+  "byLens": {
+    "1,4,3": {
+      "golden/own-window": 387,
+      "golden/whole-city": 4
+    },
+    "6,3,4": {
+      "golden/whole-city": 363
+    },
+    "2,1,1": {},
+    "6,1,5": {
+      "golden/square-from-above": 348
+    },
+    "4,3,6": {
+      "golden/whole-city": 215,
+      "zone/mask-yard": 944,
+      "golden/square-from-above": 420
+    },
+    "1,5,3": {
+      "golden/whole-city": 15
+    },
+    "1,5,2": {},
+    "2,5,2": {
+      "golden/own-window": 484
+    },
+    "7,3,7": {
+      "golden/whole-city": 40
+    },
+    "7,4,5": {
+      "golden/own-window": 391,
+      "golden/whole-city": 138
+    },
+    "5,1,2": {},
+    "6,1,7": {
+      "golden/whole-city": 643
+    },
+    "5,1,7": {
+      "golden/whole-city": 2080
+    },
+    "4,1,2": {},
+    "6,5,0": {
+      "golden/whole-city": 57
+    },
+    "1,6,1": {},
+    "0,6,2": {
+      "golden/whole-city": 85
+    },
+    "6,6,1": {},
+    "7,6,1": {
+      "golden/whole-city": 150
+    },
+    "7,4,7": {
+      "golden/whole-city": 162
+    },
+    "1,4,1": {},
+    "3,3,6": {
+      "golden/square-from-above": 804
+    },
+    "5,3,2": {
+      "golden/own-window": 881
+    },
+    "4,4,7": {
+      "golden/whole-city": 249,
+      "zone/mask-yard": 283,
+      "golden/square-from-above": 664
+    },
+    "1,6,2": {},
+    "0,4,5": {
+      "golden/own-window": 34,
+      "golden/whole-city": 68
+    },
+    "0,5,5": {
+      "golden/own-window": 106,
+      "golden/whole-city": 115
+    },
+    "0,5,6": {
+      "golden/own-window": 28,
+      "golden/whole-city": 30
+    }
+  },
+  "selectedDataSHA256": "46b164d15272cfb3bb9b736ad6832b240f1ea3b57455e44926e407da1cd1e850"
+}

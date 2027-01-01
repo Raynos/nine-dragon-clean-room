@@ -1,0 +1,192 @@
+{
+  "scope": "Six independent generic city architecture PBR material swatches; not models or source-linked assets. BaseColor sRGB, normal and ORM linear. Periodic analytic 8m repeat; validation offline. No runtime install.",
+  "resolution": 512,
+  "materials": [
+    {
+      "id": "warm-mineral-panel",
+      "repeatMetres": 8,
+      "maps": [
+        {
+          "path": "basecolor.png",
+          "sha256": "6ed45afcb38f76751098926bcaf4367b86d131e7e881d0e088861fc377010f6e",
+          "bytes": 179105
+        },
+        {
+          "path": "normal.png",
+          "sha256": "e6fa976516ce62758e9726a70d0b8f61af6ff76774e6cde0b6352624f4d9ecc7",
+          "bytes": 219639
+        },
+        {
+          "path": "orm.png",
+          "sha256": "49adbe82b3e2dc1b7c1890e6d718fca67a0911525bfb50720dd90a85f3bddbaa",
+          "bytes": 77726
+        }
+      ],
+      "roughnessMean": 0.8152076361467138,
+      "metallic": 0,
+      "seamMeanRGBDifference": 0.00119224526735814,
+      "adjacentMeanRGBDifference": 0.00473636091057283,
+      "normalMaxError": 2.220446049250313e-16,
+      "basecolorMean": [
+        0.5567725433895677,
+        0.4524153742453283,
+        0.3291772245481347
+      ]
+    },
+    {
+      "id": "ivory-aggregate-concrete",
+      "repeatMetres": 8,
+      "maps": [
+        {
+          "path": "basecolor.png",
+          "sha256": "ff50f966b2e59d64f2203528c549865fb22f23ab33ef062a7f187378068761d8",
+          "bytes": 205311
+        },
+        {
+          "path": "normal.png",
+          "sha256": "0fa064c70d1840974cbfbc6ce822476457e4c503b7fa37119fd2a6e917f84156",
+          "bytes": 186991
+        },
+        {
+          "path": "orm.png",
+          "sha256": "c1d7e0218cd4ce202dd766a926a80cdaebea5ed363b30c9390cd9583d6347f98",
+          "bytes": 73909
+        }
+      ],
+      "roughnessMean": 0.8739928192676127,
+      "metallic": 0,
+      "seamMeanRGBDifference": 0.0013355786628432332,
+      "adjacentMeanRGBDifference": 0.005111194264332084,
+      "normalMaxError": 2.220446049250313e-16,
+      "basecolorMean": [
+        0.652580632752343,
+        0.6232702483161824,
+        0.5354551840055061
+      ]
+    },
+    {
+      "id": "deep-jade-glazed-ceramic",
+      "repeatMetres": 8,
+      "maps": [
+        {
+          "path": "basecolor.png",
+          "sha256": "a4787c89d151d1e119b8962b14b776e9d4691df82226c0d919334c461992cac7",
+          "bytes": 174470
+        },
+        {
+          "path": "normal.png",
+          "sha256": "248698540580187ed0b2e6c235d83d5fbcb422f36e87395cd8ac8be513144e62",
+          "bytes": 212597
+        },
+        {
+          "path": "orm.png",
+          "sha256": "5dbcc617db670b733a2c28b4acefabd2e269626728bb48dea86f23b5142cd8b6",
+          "bytes": 85617
+        }
+      ],
+      "roughnessMean": 0.37558200115087,
+      "metallic": 0,
+      "seamMeanRGBDifference": 0.0017987090536674818,
+      "adjacentMeanRGBDifference": 0.004735153997027853,
+      "normalMaxError": 2.220446049250313e-16,
+      "basecolorMean": [
+        0.2579125958864542,
+        0.45863795332636564,
+        0.4106487518024264
+      ]
+    },
+    {
+      "id": "rust-terracotta-masonry",
+      "repeatMetres": 8,
+      "maps": [
+        {
+          "path": "basecolor.png",
+          "sha256": "fcd5105fe5cf7fc170b8dc82f6699f51ef0e45eb0ca2c79f5804c01f1ec67bec",
+          "bytes": 179555
+        },
+        {
+          "path": "normal.png",
+          "sha256": "4feb262160b76e7da0419843e6df83048b8126d80d63e663c989d0b6c23ea9df",
+          "bytes": 239566
+        },
+        {
+          "path": "orm.png",
+          "sha256": "bd1f153b1da6ef561a77364ec62fa4d4c18ce756160a6556e176441a534a085e",
+          "bytes": 93585
+        }
+      ],
+      "roughnessMean": 0.7691992089844639,
+      "metallic": 0,
+      "seamMeanRGBDifference": 0.004032810341085358,
+      "adjacentMeanRGBDifference": 0.007531220825020122,
+      "normalMaxError": 2.220446049250313e-16,
+      "basecolorMean": [
+        0.548961337144711,
+        0.2950196806790714,
+        0.2102997686185591
+      ]
+    },
+    {
+      "id": "graphite-ribbed-metal",
+      "repeatMetres": 8,
+      "maps": [
+        {
+          "path": "basecolor.png",
+          "sha256": "1f1e624f7707e62501fedc1b001f487227e910221d067606020e8491cae4b639",
+          "bytes": 161405
+        },
+        {
+          "path": "normal.png",
+          "sha256": "da74a47ad061d6c051f2a0549d0e5ab5d75e668481559baa7cf7691381ca0bc0",
+          "bytes": 330968
+        },
+        {
+          "path": "orm.png",
+          "sha256": "91b1360c91aaa28d10750cb332977d124660b4f08543825d94c942cad4bf96a7",
+          "bytes": 81527
+        }
+      ],
+      "roughnessMean": 0.42550599720706495,
+      "metallic": 0.78,
+      "seamMeanRGBDifference": 0.0014749146319032382,
+      "adjacentMeanRGBDifference": 0.0033537876568511234,
+      "normalMaxError": 2.220446049250313e-16,
+      "basecolorMean": [
+        0.30524324347589876,
+        0.36361468879820436,
+        0.40255215596256544
+      ]
+    },
+    {
+      "id": "aged-blue-green-panel",
+      "repeatMetres": 8,
+      "maps": [
+        {
+          "path": "basecolor.png",
+          "sha256": "649589f814b9a7e415bef724544bc61368aafe30243f8efbb07c611927fa38d3",
+          "bytes": 185067
+        },
+        {
+          "path": "normal.png",
+          "sha256": "ffe6efed4ed3838ea7551affb517935e14fb83f5eaaa665f2a958e6a4bed90ab",
+          "bytes": 260982
+        },
+        {
+          "path": "orm.png",
+          "sha256": "022e74fa278f9c16aa520f723bdf4081e1d9bb979fcf8dfa04e451578470d674",
+          "bytes": 81447
+        }
+      ],
+      "roughnessMean": 0.6747524708066602,
+      "metallic": 0,
+      "seamMeanRGBDifference": 0.001753569417797091,
+      "adjacentMeanRGBDifference": 0.0041698505190996635,
+      "normalMaxError": 2.220446049250313e-16,
+      "basecolorMean": [
+        0.35368460139612656,
+        0.4688045191901396,
+        0.5077986871984794
+      ]
+    }
+  ]
+}

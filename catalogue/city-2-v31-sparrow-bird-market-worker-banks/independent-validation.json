@@ -1,0 +1,102 @@
+{
+  "exactProtectedTexels": 924324,
+  "sourceFaces": 468,
+  "sourceCornerByteComparisons": 3744,
+  "verifiedCandidateTriangles": 13290,
+  "candidateRecessPockets": 481,
+  "nativeFractionalCoordCount": 6079,
+  "independentPocketRectangleChecks": 9799,
+  "inwardTriangles": 9468,
+  "retainedGeometryFaces": 219,
+  "retainedGeometryPockets": 481,
+  "retainedGeometryAddedTriangles": 12354,
+  "screenHeldFaces": 2,
+  "models": {
+    "01-outer-terrace-low-spined-backwall": {
+      "hash": "a5d97051dd322b4b0d4245756213ea9df25984948aa1c9635285639545d5d094",
+      "triangles": 46,
+      "vertices": 138,
+      "texture": [
+        57,
+        89
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 246,
+      "screenHeld": false
+    },
+    "05-outer-phase68-double-bay-cassette": {
+      "hash": "d73d59bdb7da93877d2cbb8886c5b03435bd8d342035c2eeab3f6de7dbab6533",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        73,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 108,
+      "screenHeld": false
+    },
+    "06-outer-phase66-offset-drain-chamber": {
+      "hash": "ef131a41b1df1b66d013e8fb2693dac3167bc153abc917f16c20ae95026b1330",
+      "triangles": 26,
+      "vertices": 78,
+      "texture": [
+        53,
+        48
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 324,
+      "screenHeld": false
+    },
+    "04-outer-lower-raked-transverse-band": {
+      "hash": "40298215cfb57e506d8ce9e5a2b528bf22c3973c3c213b3d4b35a47847f3ff95",
+      "triangles": 142,
+      "vertices": 426,
+      "texture": [
+        65,
+        65
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 177,
+      "screenHeld": false
+    },
+    "07-outer-phase70-octagonal-pier": {
+      "hash": "f1b3798a8893647e035ac9e0ce7d2705c6e24362d5c5ac0163ffe60b07692717",
+      "triangles": 138,
+      "vertices": 414,
+      "texture": [
+        65,
+        65
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 28,
+      "screenHeld": false
+    },
+    "03-outer-top-deep-diamond-spandrel": {
+      "hash": "f6e1b1ce07b320aec21ef364d9a4600a1b128ac6e03e5f9bb5b7b6e4c7b70fce",
+      "triangles": 80,
+      "vertices": 240,
+      "texture": [
+        79,
+        78
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 417,
+      "screenHeld": false
+    },
+    "02-outer-terrace-upper-buttress": {
+      "hash": "399d0193315ff6d283284e20ac175e5262432bfebcb04f790d76fe5247d4ad58",
+      "triangles": 54,
+      "vertices": 162,
+      "texture": [
+        58,
+        89
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 106,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 117,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

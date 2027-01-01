@@ -1,0 +1,54 @@
+{
+  "source": "inspection/worker-a-1059",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "fov": 46,
+    "id": "inspection/worker-a-1059",
+    "target": [
+      62.904694444444445,
+      117.9020833333333,
+      190.2819166666667
+    ],
+    "scope": "Actual source eye from golden/whole-city reaimed towards exact assigned source group; no gameplay",
+    "originalLens": "golden/whole-city"
+  },
+  "eye": [
+    520,
+    330,
+    560
+  ],
+  "at": [
+    62.904694444444445,
+    117.9020833333333,
+    190.2819166666667
+  ],
+  "fov": 46,
+  "aspect": 1.6,
+  "W": 1440,
+  "H": 900,
+  "triangles": 6468,
+  "vertices": 12936,
+  "cells": 11,
+  "nearTarget": 0,
+  "farTarget": 144,
+  "nativeInfo": {
+    "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored golden/whole-city source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

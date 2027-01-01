@@ -1,0 +1,107 @@
+{
+  "archive/dive-9000ms": {
+    "allClearFar": 192817,
+    "prior-geometry": 146361,
+    "ready-opaque-vertical": 12583,
+    "top-floor-hold": 294,
+    "conditional-worker-guard": 30032,
+    "prior-target-held": 3183,
+    "conditional-horizontal-top": 32,
+    "conditional-material-guard": 332
+  },
+  "archive/wide-2000ms": {
+    "allClearFar": 132055,
+    "conditional-worker-guard": 38228,
+    "top-floor-hold": 65,
+    "prior-target-held": 4677,
+    "ready-opaque-vertical": 13937,
+    "prior-geometry": 69258,
+    "conditional-horizontal-top": 73,
+    "glass-hold": 5817
+  },
+  "archive/wide-4000ms": {
+    "allClearFar": 257559,
+    "conditional-worker-guard": 40273,
+    "top-floor-hold": 35,
+    "ready-opaque-vertical": 11400,
+    "prior-geometry": 193606,
+    "conditional-horizontal-top": 52,
+    "prior-target-held": 11712,
+    "conditional-material-guard": 481
+  },
+  "golden/mills": {
+    "allClearFar": 36253,
+    "ready-opaque-vertical": 986,
+    "top-floor-hold": 7,
+    "prior-geometry": 28448,
+    "conditional-worker-guard": 1412,
+    "prior-target-held": 5400
+  },
+  "golden/train-bridge": {
+    "allClearFar": 242589,
+    "conditional-worker-guard": 43028,
+    "prior-geometry": 183500,
+    "prior-target-held": 5562,
+    "ready-opaque-vertical": 7899,
+    "top-floor-hold": 84,
+    "conditional-material-guard": 723,
+    "glass-hold": 1793
+  },
+  "harbour/dive-4500ms": {
+    "allClearFar": 102799,
+    "conditional-worker-guard": 16485,
+    "prior-geometry": 69437,
+    "ready-opaque-vertical": 11278,
+    "top-floor-hold": 288,
+    "conditional-horizontal-top": 36,
+    "prior-target-held": 5275
+  },
+  "harbour/wide-1500ms": {
+    "allClearFar": 89595,
+    "ready-opaque-vertical": 8001,
+    "prior-geometry": 52571,
+    "conditional-worker-guard": 22372,
+    "conditional-horizontal-top": 26,
+    "top-floor-hold": 228,
+    "prior-target-held": 2126,
+    "glass-hold": 4271
+  },
+  "harbour/wide-3000ms": {
+    "allClearFar": 226683,
+    "conditional-worker-guard": 52982,
+    "ready-opaque-vertical": 13260,
+    "prior-geometry": 140751,
+    "top-floor-hold": 57,
+    "prior-target-held": 13491,
+    "conditional-material-guard": 370,
+    "glass-hold": 5772
+  },
+  "harbour/wide-6000ms": {
+    "allClearFar": 63112,
+    "prior-geometry": 47691,
+    "ready-opaque-vertical": 6284,
+    "prior-target-held": 1955,
+    "conditional-worker-guard": 7157,
+    "conditional-horizontal-top": 25
+  },
+  "zone/hanging-village": {
+    "allClearFar": 55177,
+    "ready-opaque-vertical": 1380,
+    "prior-geometry": 43793,
+    "top-floor-hold": 26,
+    "conditional-material-guard": 136,
+    "conditional-worker-guard": 2130,
+    "prior-target-held": 7712
+  },
+  "zone/mill-roofs": {
+    "allClearFar": 21318,
+    "ready-opaque-vertical": 560,
+    "top-floor-hold": 7,
+    "prior-geometry": 16647,
+    "conditional-worker-guard": 1772,
+    "prior-target-held": 2332
+  },
+  "zone/spiral": {},
+  "zone/west-market": {},
+  "zone/white-wards": {}
+}

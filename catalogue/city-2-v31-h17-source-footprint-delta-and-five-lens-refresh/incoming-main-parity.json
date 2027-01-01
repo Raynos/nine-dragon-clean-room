@@ -1,0 +1,101 @@
+{
+  "activeWorktreePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "fetchedNextPin": "00b9a6063df64a76ac9bfb73e15eab1d729b6e60",
+  "activeWorktreeUnchanged": true,
+  "loadedNativeSourceCount": 649,
+  "loadedNativeSourceChanged": {},
+  "criticalPaths": {
+    "pages/city/now.json": {
+      "old": "7eb2bf049fe66bbf8c8bfa693791cd72e2197fed",
+      "new": "7eb2bf049fe66bbf8c8bfa693791cd72e2197fed",
+      "exact": true
+    },
+    "pages/city/places.json": {
+      "old": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "new": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "exact": true
+    },
+    "src/zone/city/fronts/878defec.fronts": {
+      "old": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "new": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "exact": true
+    },
+    "src/zone/city/cuts/878defec.json": {
+      "old": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "new": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "exact": true
+    },
+    "src/zone/city/land/878defec.raised.json": {
+      "old": "1bbc5ac05fa18375469c7f829421b3e56bcc161e",
+      "new": "1bbc5ac05fa18375469c7f829421b3e56bcc161e",
+      "exact": true
+    },
+    "src/zone/city/land/878defec.land": {
+      "old": "d20e5b81a7fe15724e58e249cc5ae9dfadb7cdf0",
+      "new": "d20e5b81a7fe15724e58e249cc5ae9dfadb7cdf0",
+      "exact": true
+    },
+    "src/zone/city/roofs/878defec.json": {
+      "old": "d454d18964a485f42951b1a635cad6bcd0667d18",
+      "new": "d454d18964a485f42951b1a635cad6bcd0667d18",
+      "exact": true
+    },
+    "src/zone/city/ways/878defec.ways": {
+      "old": "8107519c61833328588a75def1a4051245ec6f58",
+      "new": "8107519c61833328588a75def1a4051245ec6f58",
+      "exact": true
+    },
+    "src/zone/city/undress.ts": {
+      "old": "f5d519050fcf5a29710caadaf99e0647c2e67b46",
+      "new": "f5d519050fcf5a29710caadaf99e0647c2e67b46",
+      "exact": true
+    },
+    "src/zone/city/district.ts": {
+      "old": "fe2df4b04933bfba1a39492d21b1b055058245ed",
+      "new": "fe2df4b04933bfba1a39492d21b1b055058245ed",
+      "exact": true
+    },
+    "src/page/cells.ts": {
+      "old": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "new": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "exact": true
+    },
+    "src/core/stream.ts": {
+      "old": "9136e39d9a82e6c672f90827ce25c0f8a42e9681",
+      "new": "9136e39d9a82e6c672f90827ce25c0f8a42e9681",
+      "exact": true
+    },
+    "src/page/draw.ts": {
+      "old": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "new": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "exact": true
+    },
+    "src/far/far.ts": {
+      "old": "59823e07755a36d6e05262254fc996d0ec982b93",
+      "new": "59823e07755a36d6e05262254fc996d0ec982b93",
+      "exact": true
+    },
+    "src/districts/dragon-gate/card.ts": {
+      "old": "23bb177a7d3968bdfb267a0343636e79e473744e",
+      "new": "23bb177a7d3968bdfb267a0343636e79e473744e",
+      "exact": true
+    },
+    "pages/city/look.ts": {
+      "old": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "new": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "exact": true
+    },
+    "pages/city/facade.ts": {
+      "old": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "new": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "exact": true
+    }
+  },
+  "relevantChangedPaths": [
+    "src/look/light/wet-clothes.ts",
+    "src/look/light/workwear.ts"
+  ],
+  "allChangedPathCount": 18,
+  "loadedNativeExact": true,
+  "scope": "Incoming later main Git object verification only; active d00d9d worktree not changed. Current geometry/renderer can only be considered exact where all relevant actual source dependencies match. No gameplay claim."
+}

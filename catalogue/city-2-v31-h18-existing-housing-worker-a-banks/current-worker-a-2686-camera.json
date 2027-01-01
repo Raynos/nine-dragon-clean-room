@@ -1,0 +1,57 @@
+{
+  "source": "inspection/worker-a-2686",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "eye": [
+      -2.85676,
+      256.35975,
+      119.03657
+    ],
+    "hero": {
+      "x": 0.59213,
+      "y": 255.09753,
+      "z": 114.57376
+    },
+    "fov": 52,
+    "id": "inspection/worker-a-2686",
+    "target": [
+      240.852,
+      414.75,
+      -87.283
+    ],
+    "scope": "Actual source eye from archive/wide-2000ms reaimed towards exact assigned source group; no gameplay",
+    "originalLens": "archive/wide-2000ms"
+  },
+  "eye": [
+    -2.85676,
+    256.35975,
+    119.03657
+  ],
+  "at": [
+    240.852,
+    414.75,
+    -87.283
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1440,
+  "H": 900,
+  "triangles": 24,
+  "vertices": 48,
+  "cells": 1,
+  "nearTarget": 0,
+  "farTarget": 4,
+  "nativeInfo": {
+    "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored archive/wide-2000ms source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

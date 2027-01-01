@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "5d502e81f370f7e6b195d766661a28ebf1cf45f9",
+  "sourceGroups": [
+    "2",
+    "3"
+  ],
+  "sourceRows": 45,
+  "targetRows": 32,
+  "targetUniqueSourcePieces": 32,
+  "sourceClosedViewOwners": [
+    "157",
+    "169",
+    "186",
+    "192",
+    "324"
+  ],
+  "sourceClosedViews": 97,
+  "sourceClosedViewFaces": 16,
+  "sourceApertureIntersection": [],
+  "heldRows": 13,
+  "priorSourceSamples": 25710,
+  "sourceTopAreaM2": 647.421306,
+  "candidateTopAreaM2": 647.4215364456177,
+  "stockTrianglesReplacement": 384,
+  "candidateTriangles": 6016,
+  "candidateVertices": 18048,
+  "maxEnvelopeOverrunM": 6.591796875454747e-06,
+  "maxTopCornerErrorM": 0.0,
+  "minStockVolumeFraction": 0.8321928839863695,
+  "candidateClosedManifold": true
+}

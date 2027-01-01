@@ -1,0 +1,197 @@
+{
+  "scope": "Actual exact current source native strict control and recommended upper policy; both use original current pavement, actual native GPU attributes and current source cameras; no new geometry or gameplay.",
+  "tiers": {
+    "desktop": {
+      "sourceParts": 7721,
+      "strictEligibleSourceIndices": 4569,
+      "recommendedEligibleSourceIndices": 4702,
+      "nativeGPUAttributesExact": true,
+      "retailAndUpperMasksIndependentExact": true,
+      "actualStrictFrames": 18,
+      "results": [
+        {
+          "lens": "cross-day",
+          "strictSelectedPixels": 104600,
+          "recommendedSelectedPixels": 186484,
+          "visibleOriginalPodiumPixels": 3627,
+          "strictSelectedPodiumPixels": 3003,
+          "recommendedSelectedPodiumPixels": 0,
+          "visibleOriginalUpperFlatsPixels": 84887,
+          "strictSelectedUpperFlatsPixels": 0,
+          "recommendedSelectedUpperFlatsPixels": 84887,
+          "strictPodiumAtLeast8": 821,
+          "recommendedPodiumAtLeast8": 0,
+          "strictUpperFlatsAtLeast8": 0,
+          "recommendedUpperFlatsAtLeast8": 38721,
+          "strictVsStock": {
+            "changedRGB": 103830,
+            "atLeast8": 41738,
+            "offMaskRGB": 3,
+            "offMaskMaxLSB": 1,
+            "outsideAdjacency": 0
+          },
+          "recommendedVsStock": {
+            "changedRGB": 185351,
+            "atLeast8": 79638,
+            "offMaskRGB": 3,
+            "offMaskMaxLSB": 1,
+            "outsideAdjacency": 0
+          },
+          "strictVsRecommended": {
+            "changedRGB": 87403,
+            "atLeast8": 39542,
+            "offMaskRGB": 1,
+            "offMaskMaxLSB": 1,
+            "outsideAdjacency": 0
+          },
+          "stockIdenticalCurrentBothPolicies": true,
+          "strictNoopRepeatRestoreExact": true,
+          "partMasksIdenticalBothPolicies": true,
+          "comparisonPhoto": "matched-strict-vs-upper-desktop.jpg",
+          "photoSHA256": "5dfbc01a4f9910486b0e43c728f1fbdbb5d5c0518cc255483256a0935c0360ea",
+          "rawCrop": [
+            605,
+            410,
+            925,
+            600
+          ]
+        },
+        {
+          "lens": "cross",
+          "strictSelectedPixels": 104600,
+          "recommendedSelectedPixels": 186484,
+          "visibleOriginalPodiumPixels": 3627,
+          "strictSelectedPodiumPixels": 3003,
+          "recommendedSelectedPodiumPixels": 0,
+          "visibleOriginalUpperFlatsPixels": 84887,
+          "strictSelectedUpperFlatsPixels": 0,
+          "recommendedSelectedUpperFlatsPixels": 84887,
+          "strictPodiumAtLeast8": 0,
+          "recommendedPodiumAtLeast8": 0,
+          "strictUpperFlatsAtLeast8": 0,
+          "recommendedUpperFlatsAtLeast8": 0,
+          "strictVsStock": {
+            "changedRGB": 49235,
+            "atLeast8": 0,
+            "offMaskRGB": 0,
+            "offMaskMaxLSB": 0,
+            "outsideAdjacency": 0
+          },
+          "recommendedVsStock": {
+            "changedRGB": 89152,
+            "atLeast8": 0,
+            "offMaskRGB": 0,
+            "offMaskMaxLSB": 0,
+            "outsideAdjacency": 0
+          },
+          "strictVsRecommended": {
+            "changedRGB": 42029,
+            "atLeast8": 0,
+            "offMaskRGB": 0,
+            "offMaskMaxLSB": 0,
+            "outsideAdjacency": 0
+          },
+          "stockIdenticalCurrentBothPolicies": true,
+          "strictNoopRepeatRestoreExact": true,
+          "partMasksIdenticalBothPolicies": true
+        }
+      ]
+    },
+    "phone": {
+      "sourceParts": 4554,
+      "strictEligibleSourceIndices": 2521,
+      "recommendedEligibleSourceIndices": 2654,
+      "nativeGPUAttributesExact": true,
+      "retailAndUpperMasksIndependentExact": true,
+      "actualStrictFrames": 18,
+      "results": [
+        {
+          "lens": "cross-day",
+          "strictSelectedPixels": 99279,
+          "recommendedSelectedPixels": 181513,
+          "visibleOriginalPodiumPixels": 3630,
+          "strictSelectedPodiumPixels": 3006,
+          "recommendedSelectedPodiumPixels": 0,
+          "visibleOriginalUpperFlatsPixels": 85240,
+          "strictSelectedUpperFlatsPixels": 0,
+          "recommendedSelectedUpperFlatsPixels": 85240,
+          "strictPodiumAtLeast8": 825,
+          "recommendedPodiumAtLeast8": 0,
+          "strictUpperFlatsAtLeast8": 0,
+          "recommendedUpperFlatsAtLeast8": 38992,
+          "strictVsStock": {
+            "changedRGB": 98700,
+            "atLeast8": 40290,
+            "offMaskRGB": 2,
+            "offMaskMaxLSB": 1,
+            "outsideAdjacency": 0
+          },
+          "recommendedVsStock": {
+            "changedRGB": 180579,
+            "atLeast8": 78457,
+            "offMaskRGB": 3,
+            "offMaskMaxLSB": 1,
+            "outsideAdjacency": 0
+          },
+          "strictVsRecommended": {
+            "changedRGB": 87769,
+            "atLeast8": 39817,
+            "offMaskRGB": 2,
+            "offMaskMaxLSB": 1,
+            "outsideAdjacency": 0
+          },
+          "stockIdenticalCurrentBothPolicies": true,
+          "strictNoopRepeatRestoreExact": true,
+          "partMasksIdenticalBothPolicies": true,
+          "comparisonPhoto": "matched-strict-vs-upper-phone.jpg",
+          "photoSHA256": "f0a79b979780f2dd95e3bfc562cadf001df008f5cda28852a0affca212153d92",
+          "rawCrop": [
+            605,
+            410,
+            925,
+            600
+          ]
+        },
+        {
+          "lens": "cross",
+          "strictSelectedPixels": 99279,
+          "recommendedSelectedPixels": 181513,
+          "visibleOriginalPodiumPixels": 3630,
+          "strictSelectedPodiumPixels": 3006,
+          "recommendedSelectedPodiumPixels": 0,
+          "visibleOriginalUpperFlatsPixels": 85240,
+          "strictSelectedUpperFlatsPixels": 0,
+          "recommendedSelectedUpperFlatsPixels": 85240,
+          "strictPodiumAtLeast8": 0,
+          "recommendedPodiumAtLeast8": 0,
+          "strictUpperFlatsAtLeast8": 0,
+          "recommendedUpperFlatsAtLeast8": 0,
+          "strictVsStock": {
+            "changedRGB": 47689,
+            "atLeast8": 0,
+            "offMaskRGB": 1,
+            "offMaskMaxLSB": 1,
+            "outsideAdjacency": 0
+          },
+          "recommendedVsStock": {
+            "changedRGB": 87945,
+            "atLeast8": 0,
+            "offMaskRGB": 1,
+            "offMaskMaxLSB": 1,
+            "outsideAdjacency": 0
+          },
+          "strictVsRecommended": {
+            "changedRGB": 42384,
+            "atLeast8": 0,
+            "offMaskRGB": 0,
+            "offMaskMaxLSB": 0,
+            "outsideAdjacency": 0
+          },
+          "stockIdenticalCurrentBothPolicies": true,
+          "strictNoopRepeatRestoreExact": true,
+          "partMasksIdenticalBothPolicies": true
+        }
+      ]
+    }
+  }
+}

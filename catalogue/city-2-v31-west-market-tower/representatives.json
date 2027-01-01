@@ -1,0 +1,82 @@
+[
+  {
+    "design": "01-terraced-crown",
+    "sourcePiece": "21879",
+    "sourceRow": 260582,
+    "front": "-224.88 277.45 115.49 z+",
+    "sourceBay": [
+      0,
+      18
+    ],
+    "origin": [
+      0,
+      53.9999885559082,
+      0
+    ],
+    "triangles": 30
+  },
+  {
+    "design": "02-vertical-buttress",
+    "sourcePiece": "21879",
+    "sourceRow": 260582,
+    "front": "-224.88 277.45 115.49 x+",
+    "sourceBay": [
+      2,
+      9
+    ],
+    "origin": [
+      5.75,
+      26.999988555908203,
+      0
+    ],
+    "triangles": 40
+  },
+  {
+    "design": "03-blind-spandrel",
+    "sourcePiece": "21879",
+    "sourceRow": 260582,
+    "front": "-224.88 277.45 115.49 z+",
+    "sourceBay": [
+      3,
+      15
+    ],
+    "origin": [
+      8.880000114440918,
+      44.9999885559082,
+      0
+    ],
+    "triangles": 30
+  },
+  {
+    "design": "04-belt-course",
+    "sourcePiece": "21879",
+    "sourceRow": 260582,
+    "front": "-224.88 277.45 115.49 z+",
+    "sourceBay": [
+      3,
+      9
+    ],
+    "origin": [
+      8.880000114440918,
+      26.999988555908203,
+      0
+    ],
+    "triangles": 20
+  },
+  {
+    "design": "05-lintel-hood",
+    "sourcePiece": "21879",
+    "sourceRow": 260582,
+    "front": "-224.88 277.45 115.49 z+",
+    "sourceBay": [
+      3,
+      5
+    ],
+    "origin": [
+      8.880000114440918,
+      14.999988555908203,
+      0
+    ],
+    "triangles": 30
+  }
+]

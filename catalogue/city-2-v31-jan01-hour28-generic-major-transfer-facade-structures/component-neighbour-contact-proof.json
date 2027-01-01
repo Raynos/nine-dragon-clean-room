@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "split-y-bridge-pier-head-and-bearing-saddle.glb",
+      "actualSHA256": "a88af69466775380b3397632ba768f909eb3251c799cc462f69469c9615932fc",
+      "positionWeldedActualMeshComponentCount": 58,
+      "maxConservativeNearestOtherComponentGapMetres": 0.005000114440917969,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "angular-stepped-apartment-gable-and-return-facade.glb",
+      "actualSHA256": "a3d6c488347c212353d2c761f8f2da375af4e6170ca3aaad5a1b2b29cb13daaf",
+      "positionWeldedActualMeshComponentCount": 358,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "enclosed-clerestory-skybridge-box-and-end-bulkheads.glb",
+      "actualSHA256": "debf499aee06380c7d1d703d17988e5ff791249c57062b686ad62f9c941c8548",
+      "positionWeldedActualMeshComponentCount": 351,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-tapered-tower-base-portal-and-collar.glb",
+      "actualSHA256": "06e7d4833dd9f25edaf0153e454ce081dbe33840316bd93184105f2df28bff6e",
+      "positionWeldedActualMeshComponentCount": 51,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "high-level-glazed-transfer-storey-and-open-structural-bays.glb",
+      "actualSHA256": "f8fd0499d7c90fdd6481a8397ee6cfe114acde2dcae1a2a690b5b55f00aa1e40",
+      "positionWeldedActualMeshComponentCount": 309,
+      "maxConservativeNearestOtherComponentGapMetres": 0.024999618530273438,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

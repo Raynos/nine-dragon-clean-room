@@ -1,0 +1,9 @@
+# H22 actual native GPU service indexed/no-tonemap retry — source pass, inspection strict hold
+
+Current source 854c5ef, seven original service deck owners from exact CPU native preview. Actual authored standard Whole City and same-source-eye narrowed reaim2633. 15 raw software-WebGPU captures, zero events, exact original GPU data upload/retirement/direct range re-add and every stock/candidate/repeat/restore mode expected bytes exact, original source restored after independent mask passes exact. All 11 shader capture images raw RGB pixel-identical across first and retry GPU sessions.
+
+Retry uses actual native indexed Whole/Joined separately with exact original/candidate source byte-verified side/lower vs original upper-cap target tags and explicitly no tone mapping. Actual projected mask output pure red/non-target black with zero ambiguity; no dilation/threshold waiver. 
+- Original authored source strict mask PASS: 333 RGB changed (261 ≥8), exact projected side/lower union361 pixels, zero changed outside mask, zero ambiguity.
+- Same-eye narrowed inspection HOLD: 91,361 RGB changed (70,987 ≥8), projected side/lower union110,903. Exactly ONE persistent RGB1 off-mask pixel x352,y253 (stock RGB195,166,132; candidate194,166,132), zero ≥8 off-mask. Both independent original expanded-mask and native indexed no-tonemap retry show exact same off-mask pixel; not a color-classification artifact. No strict inspection promotion. Both actual shader/restore/GPU proofs remain valid, but no full source-image mask pass or live gameplay/installation claim.
+
+Comparison sheets explicitly label source strict PASS, inspection strict HOLD. The source authored-scale changes remain modest. No tower GPU run because inspection strict mask hold unresolved. Raw frames retained and byte-identical names hardlinked to same capture or first preserved GPU evidence. No new model count, source branch, or gameplay change.

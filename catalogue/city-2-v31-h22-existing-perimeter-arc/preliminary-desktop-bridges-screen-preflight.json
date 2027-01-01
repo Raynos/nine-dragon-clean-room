@@ -1,0 +1,758 @@
+{
+  "scope": "CPU first-hit pixel-center projection of actual current stock/candidate native GPU input subset and exact current same-eye source cameras. Source owner/face arrays exact current native byte rejoined; 1e-4m world position tolerance, 1e-3 normal tolerance. Not actual shader, MSAA, complete first-hit full game or texture proof.",
+  "actualMatchingStockCandidateOwnerSlices": [
+    {
+      "mode": "stock",
+      "piece": "16",
+      "cell": "2,1,0",
+      "posOffset": 0,
+      "indexOffset": 0,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "17",
+      "cell": "2,1,0",
+      "posOffset": 24,
+      "indexOffset": 36,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "36",
+      "cell": "2,1,0",
+      "posOffset": 96,
+      "indexOffset": 144,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "37",
+      "cell": "2,1,0",
+      "posOffset": 120,
+      "indexOffset": 180,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "38",
+      "cell": "2,1,0",
+      "posOffset": 144,
+      "indexOffset": 216,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "13",
+      "cell": "3,1,0",
+      "posOffset": 96,
+      "indexOffset": 144,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "14",
+      "cell": "3,1,0",
+      "posOffset": 120,
+      "indexOffset": 180,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "15",
+      "cell": "3,1,0",
+      "posOffset": 144,
+      "indexOffset": 216,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "32",
+      "cell": "3,1,0",
+      "posOffset": 240,
+      "indexOffset": 360,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "33",
+      "cell": "3,1,0",
+      "posOffset": 264,
+      "indexOffset": 396,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "34",
+      "cell": "3,1,0",
+      "posOffset": 288,
+      "indexOffset": 432,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "35",
+      "cell": "3,1,0",
+      "posOffset": 312,
+      "indexOffset": 468,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "56",
+      "cell": "2,2,0",
+      "posOffset": 0,
+      "indexOffset": 0,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "57",
+      "cell": "2,2,0",
+      "posOffset": 24,
+      "indexOffset": 36,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "58",
+      "cell": "2,2,0",
+      "posOffset": 48,
+      "indexOffset": 72,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "78",
+      "cell": "2,2,0",
+      "posOffset": 120,
+      "indexOffset": 180,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "79",
+      "cell": "2,2,0",
+      "posOffset": 144,
+      "indexOffset": 216,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "80",
+      "cell": "2,2,0",
+      "posOffset": 168,
+      "indexOffset": 252,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "100",
+      "cell": "2,3,0",
+      "posOffset": 0,
+      "indexOffset": 0,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "101",
+      "cell": "2,3,0",
+      "posOffset": 24,
+      "indexOffset": 36,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "102",
+      "cell": "2,3,0",
+      "posOffset": 48,
+      "indexOffset": 72,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "103",
+      "cell": "2,3,0",
+      "posOffset": 72,
+      "indexOffset": 108,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "122",
+      "cell": "2,3,0",
+      "posOffset": 120,
+      "indexOffset": 180,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "123",
+      "cell": "2,3,0",
+      "posOffset": 144,
+      "indexOffset": 216,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "124",
+      "cell": "2,3,0",
+      "posOffset": 168,
+      "indexOffset": 252,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "125",
+      "cell": "2,3,0",
+      "posOffset": 192,
+      "indexOffset": 288,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "52",
+      "cell": "3,2,0",
+      "posOffset": 72,
+      "indexOffset": 108,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "53",
+      "cell": "3,2,0",
+      "posOffset": 96,
+      "indexOffset": 144,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "54",
+      "cell": "3,2,0",
+      "posOffset": 120,
+      "indexOffset": 180,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "55",
+      "cell": "3,2,0",
+      "posOffset": 144,
+      "indexOffset": 216,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "75",
+      "cell": "3,2,0",
+      "posOffset": 264,
+      "indexOffset": 396,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "76",
+      "cell": "3,2,0",
+      "posOffset": 288,
+      "indexOffset": 432,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "77",
+      "cell": "3,2,0",
+      "posOffset": 312,
+      "indexOffset": 468,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "96",
+      "cell": "3,3,0",
+      "posOffset": 72,
+      "indexOffset": 108,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "97",
+      "cell": "3,3,0",
+      "posOffset": 96,
+      "indexOffset": 144,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "98",
+      "cell": "3,3,0",
+      "posOffset": 120,
+      "indexOffset": 180,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "99",
+      "cell": "3,3,0",
+      "posOffset": 144,
+      "indexOffset": 216,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "118",
+      "cell": "3,3,0",
+      "posOffset": 240,
+      "indexOffset": 360,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "119",
+      "cell": "3,3,0",
+      "posOffset": 264,
+      "indexOffset": 396,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "120",
+      "cell": "3,3,0",
+      "posOffset": 288,
+      "indexOffset": 432,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "stock",
+      "piece": "121",
+      "cell": "3,3,0",
+      "posOffset": 312,
+      "indexOffset": 468,
+      "vertexCount": 24,
+      "indexCount": 36
+    },
+    {
+      "mode": "candidate",
+      "piece": "16",
+      "cell": "2,1,0",
+      "posOffset": 0,
+      "indexOffset": 0,
+      "vertexCount": 412,
+      "indexCount": 420
+    },
+    {
+      "mode": "candidate",
+      "piece": "17",
+      "cell": "2,1,0",
+      "posOffset": 412,
+      "indexOffset": 420,
+      "vertexCount": 1948,
+      "indexCount": 1956
+    },
+    {
+      "mode": "candidate",
+      "piece": "36",
+      "cell": "2,1,0",
+      "posOffset": 2408,
+      "indexOffset": 2448,
+      "vertexCount": 1276,
+      "indexCount": 1284
+    },
+    {
+      "mode": "candidate",
+      "piece": "37",
+      "cell": "2,1,0",
+      "posOffset": 3684,
+      "indexOffset": 3732,
+      "vertexCount": 700,
+      "indexCount": 708
+    },
+    {
+      "mode": "candidate",
+      "piece": "38",
+      "cell": "2,1,0",
+      "posOffset": 4384,
+      "indexOffset": 4440,
+      "vertexCount": 412,
+      "indexCount": 420
+    },
+    {
+      "mode": "candidate",
+      "piece": "13",
+      "cell": "3,1,0",
+      "posOffset": 96,
+      "indexOffset": 144,
+      "vertexCount": 604,
+      "indexCount": 612
+    },
+    {
+      "mode": "candidate",
+      "piece": "14",
+      "cell": "3,1,0",
+      "posOffset": 700,
+      "indexOffset": 756,
+      "vertexCount": 220,
+      "indexCount": 228
+    },
+    {
+      "mode": "candidate",
+      "piece": "15",
+      "cell": "3,1,0",
+      "posOffset": 920,
+      "indexOffset": 984,
+      "vertexCount": 796,
+      "indexCount": 804
+    },
+    {
+      "mode": "candidate",
+      "piece": "32",
+      "cell": "3,1,0",
+      "posOffset": 1788,
+      "indexOffset": 1896,
+      "vertexCount": 220,
+      "indexCount": 228
+    },
+    {
+      "mode": "candidate",
+      "piece": "33",
+      "cell": "3,1,0",
+      "posOffset": 2008,
+      "indexOffset": 2124,
+      "vertexCount": 604,
+      "indexCount": 612
+    },
+    {
+      "mode": "candidate",
+      "piece": "34",
+      "cell": "3,1,0",
+      "posOffset": 2612,
+      "indexOffset": 2736,
+      "vertexCount": 2044,
+      "indexCount": 2052
+    },
+    {
+      "mode": "candidate",
+      "piece": "35",
+      "cell": "3,1,0",
+      "posOffset": 4656,
+      "indexOffset": 4788,
+      "vertexCount": 2332,
+      "indexCount": 2340
+    },
+    {
+      "mode": "candidate",
+      "piece": "56",
+      "cell": "2,2,0",
+      "posOffset": 0,
+      "indexOffset": 0,
+      "vertexCount": 220,
+      "indexCount": 228
+    },
+    {
+      "mode": "candidate",
+      "piece": "57",
+      "cell": "2,2,0",
+      "posOffset": 220,
+      "indexOffset": 228,
+      "vertexCount": 796,
+      "indexCount": 804
+    },
+    {
+      "mode": "candidate",
+      "piece": "58",
+      "cell": "2,2,0",
+      "posOffset": 1016,
+      "indexOffset": 1032,
+      "vertexCount": 796,
+      "indexCount": 804
+    },
+    {
+      "mode": "candidate",
+      "piece": "78",
+      "cell": "2,2,0",
+      "posOffset": 1860,
+      "indexOffset": 1908,
+      "vertexCount": 508,
+      "indexCount": 516
+    },
+    {
+      "mode": "candidate",
+      "piece": "79",
+      "cell": "2,2,0",
+      "posOffset": 2368,
+      "indexOffset": 2424,
+      "vertexCount": 1588,
+      "indexCount": 1596
+    },
+    {
+      "mode": "candidate",
+      "piece": "80",
+      "cell": "2,2,0",
+      "posOffset": 3956,
+      "indexOffset": 4020,
+      "vertexCount": 508,
+      "indexCount": 516
+    },
+    {
+      "mode": "candidate",
+      "piece": "100",
+      "cell": "2,3,0",
+      "posOffset": 0,
+      "indexOffset": 0,
+      "vertexCount": 604,
+      "indexCount": 612
+    },
+    {
+      "mode": "candidate",
+      "piece": "101",
+      "cell": "2,3,0",
+      "posOffset": 604,
+      "indexOffset": 612,
+      "vertexCount": 1372,
+      "indexCount": 1380
+    },
+    {
+      "mode": "candidate",
+      "piece": "102",
+      "cell": "2,3,0",
+      "posOffset": 1976,
+      "indexOffset": 1992,
+      "vertexCount": 604,
+      "indexCount": 612
+    },
+    {
+      "mode": "candidate",
+      "piece": "103",
+      "cell": "2,3,0",
+      "posOffset": 2580,
+      "indexOffset": 2604,
+      "vertexCount": 988,
+      "indexCount": 996
+    },
+    {
+      "mode": "candidate",
+      "piece": "122",
+      "cell": "2,3,0",
+      "posOffset": 3592,
+      "indexOffset": 3636,
+      "vertexCount": 892,
+      "indexCount": 900
+    },
+    {
+      "mode": "candidate",
+      "piece": "123",
+      "cell": "2,3,0",
+      "posOffset": 4484,
+      "indexOffset": 4536,
+      "vertexCount": 1756,
+      "indexCount": 1764
+    },
+    {
+      "mode": "candidate",
+      "piece": "124",
+      "cell": "2,3,0",
+      "posOffset": 6240,
+      "indexOffset": 6300,
+      "vertexCount": 244,
+      "indexCount": 252
+    },
+    {
+      "mode": "candidate",
+      "piece": "125",
+      "cell": "2,3,0",
+      "posOffset": 6484,
+      "indexOffset": 6552,
+      "vertexCount": 2500,
+      "indexCount": 2508
+    },
+    {
+      "mode": "candidate",
+      "piece": "52",
+      "cell": "3,2,0",
+      "posOffset": 72,
+      "indexOffset": 108,
+      "vertexCount": 2332,
+      "indexCount": 2340
+    },
+    {
+      "mode": "candidate",
+      "piece": "53",
+      "cell": "3,2,0",
+      "posOffset": 2404,
+      "indexOffset": 2448,
+      "vertexCount": 1372,
+      "indexCount": 1380
+    },
+    {
+      "mode": "candidate",
+      "piece": "54",
+      "cell": "3,2,0",
+      "posOffset": 3776,
+      "indexOffset": 3828,
+      "vertexCount": 2140,
+      "indexCount": 2148
+    },
+    {
+      "mode": "candidate",
+      "piece": "55",
+      "cell": "3,2,0",
+      "posOffset": 5916,
+      "indexOffset": 5976,
+      "vertexCount": 2332,
+      "indexCount": 2340
+    },
+    {
+      "mode": "candidate",
+      "piece": "75",
+      "cell": "3,2,0",
+      "posOffset": 8344,
+      "indexOffset": 8460,
+      "vertexCount": 2908,
+      "indexCount": 2916
+    },
+    {
+      "mode": "candidate",
+      "piece": "76",
+      "cell": "3,2,0",
+      "posOffset": 11252,
+      "indexOffset": 11376,
+      "vertexCount": 268,
+      "indexCount": 276
+    },
+    {
+      "mode": "candidate",
+      "piece": "77",
+      "cell": "3,2,0",
+      "posOffset": 11520,
+      "indexOffset": 11652,
+      "vertexCount": 1468,
+      "indexCount": 1476
+    },
+    {
+      "mode": "candidate",
+      "piece": "96",
+      "cell": "3,3,0",
+      "posOffset": 72,
+      "indexOffset": 108,
+      "vertexCount": 892,
+      "indexCount": 900
+    },
+    {
+      "mode": "candidate",
+      "piece": "97",
+      "cell": "3,3,0",
+      "posOffset": 964,
+      "indexOffset": 1008,
+      "vertexCount": 1276,
+      "indexCount": 1284
+    },
+    {
+      "mode": "candidate",
+      "piece": "98",
+      "cell": "3,3,0",
+      "posOffset": 2240,
+      "indexOffset": 2292,
+      "vertexCount": 988,
+      "indexCount": 996
+    },
+    {
+      "mode": "candidate",
+      "piece": "99",
+      "cell": "3,3,0",
+      "posOffset": 3228,
+      "indexOffset": 3288,
+      "vertexCount": 796,
+      "indexCount": 804
+    },
+    {
+      "mode": "candidate",
+      "piece": "118",
+      "cell": "3,3,0",
+      "posOffset": 4096,
+      "indexOffset": 4200,
+      "vertexCount": 1108,
+      "indexCount": 1116
+    },
+    {
+      "mode": "candidate",
+      "piece": "119",
+      "cell": "3,3,0",
+      "posOffset": 5204,
+      "indexOffset": 5316,
+      "vertexCount": 244,
+      "indexCount": 252
+    },
+    {
+      "mode": "candidate",
+      "piece": "120",
+      "cell": "3,3,0",
+      "posOffset": 5448,
+      "indexOffset": 5568,
+      "vertexCount": 460,
+      "indexCount": 468
+    },
+    {
+      "mode": "candidate",
+      "piece": "121",
+      "cell": "3,3,0",
+      "posOffset": 5908,
+      "indexOffset": 6036,
+      "vertexCount": 2500,
+      "indexCount": 2508
+    }
+  ],
+  "rows": [
+    {
+      "lens": 0,
+      "camera": "golden/bridges exact current source lens static source native subset, desktop; context near stock, current conservative cover masks. Not gameplay.",
+      "stockSelectedOwnerPixels": 34981,
+      "guardedStockSelectedFaceFirstHitPixels": 23362,
+      "protectedChangedFirstHitSamples": 0,
+      "offTargetStockFirstHitCount": 295051,
+      "offTargetMoveSamples": 0,
+      "selectedSameOwnerGeometryMovePixels": 1773,
+      "selectedSameOwnerNormalMovePixels": 452,
+      "failedFaces": [],
+      "maxGuardedWorldPositionDeltaM": 2.288818359375e-05
+    }
+  ]
+}

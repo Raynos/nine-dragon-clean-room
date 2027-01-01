@@ -1,0 +1,115 @@
+{
+  "scope": "Independent actual generic binary GLBs parsed; welded manifold and positive volume, actual clear aperture rays, 5 independently geometrically distinct models. No source-specific data or integration.",
+  "models": [
+    {
+      "model": "01-masonry-sash-matrix.glb",
+      "normalizedExactGeometryHash": "12e3d0dc4905d255a37d409fdaa5825f133fffdc5602d679c79c4c1c22b3fc3c",
+      "completeClosedManifoldTriCount": 2852,
+      "closedManifoldWeldedEdges": 4278,
+      "positiveEnclosedVolumeM3": 15.496732644543005,
+      "actualThroughApertureRayChecks": 108,
+      "zeroSourceExtrasOrExternalURI": true,
+      "normalMaxLengthError": 1.1920928955078125e-07,
+      "genericActualGeometryBoundsM": [
+        [
+          -4.5,
+          0.0,
+          -0.23000000417232513
+        ],
+        [
+          4.5,
+          12.0,
+          -0.0
+        ]
+      ]
+    },
+    {
+      "model": "02-concrete-transfer-belt.glb",
+      "normalizedExactGeometryHash": "ecf232c806a3ed0054009a8707e9e1b6fee5526954f59b32bf460739af3daaa0",
+      "completeClosedManifoldTriCount": 3548,
+      "closedManifoldWeldedEdges": 5322,
+      "positiveEnclosedVolumeM3": 13.00640789220327,
+      "actualThroughApertureRayChecks": 108,
+      "zeroSourceExtrasOrExternalURI": true,
+      "normalMaxLengthError": 1.1920928955078125e-07,
+      "genericActualGeometryBoundsM": [
+        [
+          -4.5,
+          0.0,
+          -0.23000000417232513
+        ],
+        [
+          4.5,
+          12.0,
+          -0.0
+        ]
+      ]
+    },
+    {
+      "model": "03-folded-spandrel-tessellation.glb",
+      "normalizedExactGeometryHash": "1f7a64c087c9f98ad761bd505bafa57cb38093ff4bbd0317fd8998c31cf368e5",
+      "completeClosedManifoldTriCount": 2904,
+      "closedManifoldWeldedEdges": 4356,
+      "positiveEnclosedVolumeM3": 12.544303899529659,
+      "actualThroughApertureRayChecks": 108,
+      "zeroSourceExtrasOrExternalURI": true,
+      "normalMaxLengthError": 1.1920928955078125e-07,
+      "genericActualGeometryBoundsM": [
+        [
+          -4.5,
+          0.0,
+          -0.23000000417232513
+        ],
+        [
+          4.5,
+          12.0,
+          -0.0
+        ]
+      ]
+    },
+    {
+      "model": "04-radial-service-pier-tier.glb",
+      "normalizedExactGeometryHash": "9335d69481d87e3f2e93f7f219b07d9bb32a9767c252a0f0a236c49aa7d8ba00",
+      "completeClosedManifoldTriCount": 2956,
+      "closedManifoldWeldedEdges": 4434,
+      "positiveEnclosedVolumeM3": 13.44105513948918,
+      "actualThroughApertureRayChecks": 108,
+      "zeroSourceExtrasOrExternalURI": true,
+      "normalMaxLengthError": 1.1920928955078125e-07,
+      "genericActualGeometryBoundsM": [
+        [
+          -4.5,
+          0.0,
+          -0.23000000417232513
+        ],
+        [
+          4.5,
+          12.0,
+          -0.0
+        ]
+      ]
+    },
+    {
+      "model": "05-deep-ceramic-return-array.glb",
+      "normalizedExactGeometryHash": "d5f45615587cf05fbd791c12aa3e73e773ba1504a2a5dabce670cad6fbdf5db1",
+      "completeClosedManifoldTriCount": 2884,
+      "closedManifoldWeldedEdges": 4326,
+      "positiveEnclosedVolumeM3": 11.624503446947132,
+      "actualThroughApertureRayChecks": 90,
+      "zeroSourceExtrasOrExternalURI": true,
+      "normalMaxLengthError": 1.1920928955078125e-07,
+      "genericActualGeometryBoundsM": [
+        [
+          -4.5,
+          0.0,
+          -0.23000000417232513
+        ],
+        [
+          4.5,
+          12.0,
+          -0.0
+        ]
+      ]
+    }
+  ]
+}

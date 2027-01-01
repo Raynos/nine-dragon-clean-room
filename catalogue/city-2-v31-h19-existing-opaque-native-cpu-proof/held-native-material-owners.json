@@ -1,0 +1,164 @@
+[
+  {
+    "piece": "59471",
+    "group": "6829",
+    "cell": "7,5,4",
+    "nth": 329909,
+    "pieceIndex": 59204,
+    "paint": {
+      "as": 38,
+      "tint": 26
+    },
+    "half": [
+      24.635,
+      1.605,
+      1.5
+    ],
+    "nativeHash": "3936151a0a67dc139cf5963f55616d90d30fc62cf63877948282f013a7370f95",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "59487",
+    "group": "6845",
+    "cell": "7,5,4",
+    "nth": 329925,
+    "pieceIndex": 59220,
+    "paint": {
+      "as": 38,
+      "tint": 26
+    },
+    "half": [
+      29.199973030809463,
+      1.2,
+      1.2
+    ],
+    "nativeHash": "2187ce6cc8722ee4c8091080a22e1dc825efacee1140001b73f394aec90894ae",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "59481",
+    "group": "6839",
+    "cell": "7,4,4",
+    "nth": 329919,
+    "pieceIndex": 59214,
+    "paint": {
+      "as": 38,
+      "tint": 26
+    },
+    "half": [
+      28.575016789146424,
+      1.2,
+      1.2
+    ],
+    "nativeHash": "495b4ca19a74daaec84067fac18ca7ef32bb257304fa3b428c2ef60399d5b832",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "59478",
+    "group": "6836",
+    "cell": "7,4,5",
+    "nth": 329916,
+    "pieceIndex": 59211,
+    "paint": {
+      "as": 38,
+      "tint": 26
+    },
+    "half": [
+      22.074568104495274,
+      1.2,
+      1.2
+    ],
+    "nativeHash": "80523501f6979d5dd381053f2362cf3419b7ff23968279c0b352c6af788f78ae",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "30677",
+    "group": "4895",
+    "cell": "6,6,1",
+    "nth": 279041,
+    "pieceIndex": 30509,
+    "paint": {
+      "as": 38,
+      "tint": 0
+    },
+    "half": [
+      7.16,
+      0.679,
+      1.1
+    ],
+    "nativeHash": "e29087f04f59a7cc08b825c568d641541b70b892e3c8955f5c237bb8e6bde5af",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "2391",
+    "group": "282",
+    "cell": "4,1,5",
+    "nth": 237184,
+    "pieceIndex": 2313,
+    "paint": {
+      "as": 38,
+      "tint": 0
+    },
+    "half": [
+      14.225,
+      1.4,
+      2.5
+    ],
+    "nativeHash": "eb5e74655933d690204369b8c2e7effce673c243e036781feaf6d3247eb14652",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "21563",
+    "group": "2621",
+    "cell": "7,6,2",
+    "nth": 260205,
+    "pieceIndex": 21420,
+    "paint": {
+      "as": 38,
+      "tint": 0
+    },
+    "half": [
+      13.838,
+      1.1,
+      1.1
+    ],
+    "nativeHash": "fdf9a94ad6c6ef4122218f537c0f9863c19cce674f9ad315fc8edb19c6340f96",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "21562",
+    "group": "2620",
+    "cell": "7,6,2",
+    "nth": 260204,
+    "pieceIndex": 21419,
+    "paint": {
+      "as": 38,
+      "tint": 0
+    },
+    "half": [
+      12.977,
+      1.1,
+      1.1
+    ],
+    "nativeHash": "3dd8012c24865cdfb1358c9c21452faab47a4a70bec90b717216ec3a74f96a0e",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "23741",
+    "group": "2754",
+    "cell": "7,6,4",
+    "nth": 263483,
+    "pieceIndex": 23592,
+    "paint": {
+      "as": 16,
+      "tint": 0
+    },
+    "half": [
+      7.2,
+      1.8,
+      4.2
+    ],
+    "nativeHash": "7de47f7d3fc7b920db4961517f1a7ee4b3e40511956cb44abb6f5579040e150d",
+    "reason": "homes-shell code16 source material and phase held"
+  }
+]

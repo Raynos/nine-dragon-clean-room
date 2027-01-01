@@ -1,0 +1,362 @@
+{
+  "format": "glTF 2.0",
+  "designCount": 5,
+  "triangleTotal": 18168,
+  "byteTotal": 1459168,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "cantilever-cliff-walkway-underframe.glb",
+      "sha256": "09d67901a1dd1cf28de454778aae0e66d9f8db371c4ae24efd4b916ae1735a85",
+      "triangles": 2100,
+      "vertices": 3764,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.999999982874763,
+      "bytes": 179896,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "timber-lookout-cargo-hoist.glb",
+      "sha256": "c7a4c80505a9264cc60b233bbc506dd872b03bc6c24685fb406c97caf34a9c8e",
+      "triangles": 2416,
+      "vertices": 4086,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999706371305,
+      "bytes": 201380,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "masonry-timber-passage-surround.glb",
+      "sha256": "6a79e7f961ca2a3f8914fcd5c2ebe5510c9b185503ad4083cf5eee7501c49a8c",
+      "triangles": 1088,
+      "vertices": 2002,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999828828869,
+      "bytes": 142844,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "heritage-lantern-street-arch.glb",
+      "sha256": "f28032b70ad9a7e46e028c23b77556541c8a34a906df9d74d4c54640c4811734",
+      "triangles": 9292,
+      "vertices": 15850,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999754528813,
+      "bytes": 654252,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "reclaimed-timber-sheet-site-screen.glb",
+      "sha256": "711c1362781b8a8adffbb333f4f94eb42971b6abcd728f6c3f1c608da037cb44",
+      "triangles": 3272,
+      "vertices": 5496,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.999999971651994,
+      "bytes": 280796,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    }
+  ]
+}

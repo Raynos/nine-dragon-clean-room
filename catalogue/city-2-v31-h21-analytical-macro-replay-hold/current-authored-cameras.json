@@ -1,0 +1,37 @@
+{
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "rows": [
+    {
+      "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+      "priorRankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+      "exact": true,
+      "rec": {
+        "id": "golden/whole-city",
+        "kind": "authored fixed current source lens; diagnostic hero fallback eye-3m matches native rank admission",
+        "hero": {
+          "x": 520,
+          "y": 327,
+          "z": 560
+        },
+        "eyes": [
+          520,
+          330,
+          560
+        ],
+        "target": [
+          0,
+          235,
+          0
+        ],
+        "fov": 46
+      }
+    }
+  ]
+}

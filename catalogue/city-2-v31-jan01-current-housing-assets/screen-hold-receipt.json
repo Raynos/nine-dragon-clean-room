@@ -1,0 +1,1209 @@
+{
+  "holds": [
+    {
+      "id": 3037,
+      "source": {
+        "piece": "12998",
+        "row": 248955,
+        "activePieceIndex": 12914,
+        "group": "1428",
+        "cell": "1,2,5",
+        "center": [
+          -175.366,
+          183.339,
+          70.655
+        ],
+        "half": [
+          0.795,
+          3.339,
+          1.65
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.900140184610409,
+          "z": 0,
+          "w": 0.43560033063524956
+        },
+        "face": 1,
+        "paint": {
+          "as": 64,
+          "tint": 219,
+          "pitch": 2.9
+        },
+        "meshHash": "8f1f269b8ed67fbe6cfcdd69702e141be9b946f0f66d041b6b3981860edb1476",
+        "cellMeshHash": "8448e9bdd2dcce4e41face7eb4758d19e4b81652bf8f9484a8ee3dbc3e9cd5b2",
+        "phase": 0,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 48
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 1.077757931085395
+    },
+    {
+      "id": 3588,
+      "source": {
+        "piece": "16591",
+        "row": 253056,
+        "activePieceIndex": 16430,
+        "group": "1703",
+        "cell": "2,1,6",
+        "center": [
+          -90.979,
+          69.3,
+          163.198
+        ],
+        "half": [
+          3.6,
+          4.3,
+          3.1
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8673444616784955,
+          "z": 0,
+          "w": 0.49770833305826895
+        },
+        "face": 0,
+        "paint": {
+          "as": 72,
+          "tint": 119,
+          "pitch": 2.9
+        },
+        "meshHash": "32a38bcf2459bc4230f401dc93adc27031c27c0bf705fa3381149c862d943175",
+        "cellMeshHash": "349ed724e803975a3cb5dde688fbcd3ea0c50c7807d1d5353e0b761b16a88edb",
+        "phase": 0.6666666666666666,
+        "coords": [
+          0,
+          2
+        ],
+        "own": 96
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 1.7708756173822362
+    },
+    {
+      "id": 4234,
+      "source": {
+        "piece": "7119",
+        "row": 242140,
+        "activePieceIndex": 7035,
+        "group": "977",
+        "cell": "6,2,5",
+        "center": [
+          185.645,
+          182.889,
+          92.117
+        ],
+        "half": [
+          0.795,
+          3.339,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.862897610644604,
+          "z": 0,
+          "w": 0.5053787822453901
+        },
+        "face": 4,
+        "paint": {
+          "as": 74,
+          "tint": 108,
+          "pitch": 2.9
+        },
+        "meshHash": "024a39decec56081fcb774ec5658da792ee8ca8db94e8116a36875ec00db06fb",
+        "cellMeshHash": "a3932eb7211ce6a0d1ff917cfa8936656e968f18f464dc07606e20798d4d3d28",
+        "phase": 0.8333333333333334,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 132
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 3,
+      "removedM2": 2.0088091645747714
+    },
+    {
+      "id": 4252,
+      "source": {
+        "piece": "7149",
+        "row": 242170,
+        "activePieceIndex": 7065,
+        "group": "981",
+        "cell": "6,2,5",
+        "center": [
+          186.084,
+          153.2,
+          95.706
+        ],
+        "half": [
+          1.75,
+          3.2,
+          1.65
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.862897610644604,
+          "z": 0,
+          "w": 0.5053787822453901
+        },
+        "face": 4,
+        "paint": {
+          "as": 64,
+          "tint": 121,
+          "pitch": 2.9
+        },
+        "meshHash": "8d204d1a079f478dc0d2f9af3632013738d001629c3775e1ad952edd4a7bc767",
+        "cellMeshHash": "46e50744ae023739d4571df576d5fa776e9bdfa057896fee0d0bf05612db7667",
+        "phase": 0,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 78
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 3,
+      "removedM2": 2.782607754966283
+    },
+    {
+      "id": 5970,
+      "source": {
+        "piece": "24932",
+        "row": 266779,
+        "activePieceIndex": 24768,
+        "group": "3055",
+        "cell": "1,5,1",
+        "center": [
+          -138.625,
+          321.65,
+          -131.359
+        ],
+        "half": [
+          2.522,
+          2.9,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7071067811865475,
+          "z": 0,
+          "w": 0.7071067811865476
+        },
+        "face": 0,
+        "paint": {
+          "as": 67,
+          "tint": 116,
+          "pitch": 2.9
+        },
+        "meshHash": "e73f463625b0c20e0c4d4e61d410f73bf0acbe42b3fb1ac476ad8c565605153f",
+        "cellMeshHash": "a29fefe99872426a375bb3b6d821e2a8f4d3822eeafa7f0af53e29a921b4d392",
+        "phase": 0.25,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 172
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 4,
+      "removedM2": 2.4770818074466656
+    },
+    {
+      "id": 5975,
+      "source": {
+        "piece": "24932",
+        "row": 266779,
+        "activePieceIndex": 24768,
+        "group": "3055",
+        "cell": "1,5,1",
+        "center": [
+          -138.625,
+          321.65,
+          -131.359
+        ],
+        "half": [
+          2.522,
+          2.9,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7071067811865475,
+          "z": 0,
+          "w": 0.7071067811865476
+        },
+        "face": 5,
+        "paint": {
+          "as": 67,
+          "tint": 116,
+          "pitch": 2.9
+        },
+        "meshHash": "e73f463625b0c20e0c4d4e61d410f73bf0acbe42b3fb1ac476ad8c565605153f",
+        "cellMeshHash": "a29fefe99872426a375bb3b6d821e2a8f4d3822eeafa7f0af53e29a921b4d392",
+        "phase": 0.25,
+        "coords": [
+          0,
+          2
+        ],
+        "own": 172
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 3.8785152879339
+    },
+    {
+      "id": 7921,
+      "source": {
+        "piece": "10128",
+        "row": 245446,
+        "activePieceIndex": 10044,
+        "group": "1231",
+        "cell": "0,3,5",
+        "center": [
+          -198.468,
+          229.789,
+          103.024
+        ],
+        "half": [
+          0.795,
+          3.339,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8358744309212657,
+          "z": 0,
+          "w": 0.5489207007683808
+        },
+        "face": 1,
+        "paint": {
+          "as": 70,
+          "tint": 32,
+          "pitch": 2.9
+        },
+        "meshHash": "f9b73a510cb76a0affa737e9372544afcb6a6e56c8fca8fb496d3ae0d739acf7",
+        "cellMeshHash": "889abed62ed77ded35bf2c2d5f0292c73314325ee3b99676e0d08769ef28a9ff",
+        "phase": 0.5,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 111
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 12.059214008494035
+    },
+    {
+      "id": 7925,
+      "source": {
+        "piece": "10128",
+        "row": 245446,
+        "activePieceIndex": 10044,
+        "group": "1231",
+        "cell": "0,3,5",
+        "center": [
+          -198.468,
+          229.789,
+          103.024
+        ],
+        "half": [
+          0.795,
+          3.339,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8358744309212657,
+          "z": 0,
+          "w": 0.5489207007683808
+        },
+        "face": 5,
+        "paint": {
+          "as": 70,
+          "tint": 32,
+          "pitch": 2.9
+        },
+        "meshHash": "f9b73a510cb76a0affa737e9372544afcb6a6e56c8fca8fb496d3ae0d739acf7",
+        "cellMeshHash": "889abed62ed77ded35bf2c2d5f0292c73314325ee3b99676e0d08769ef28a9ff",
+        "phase": 0.5,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 111
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 4.017634570474454
+    },
+    {
+      "id": 7997,
+      "source": {
+        "piece": "10169",
+        "row": 245487,
+        "activePieceIndex": 10085,
+        "group": "1236",
+        "cell": "0,3,5",
+        "center": [
+          -197.414,
+          204.646,
+          100.694
+        ],
+        "half": [
+          0.795,
+          3.096,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8525854437573219,
+          "z": 0,
+          "w": 0.522587850120083
+        },
+        "face": 5,
+        "paint": {
+          "as": 66,
+          "tint": 3,
+          "pitch": 2.9
+        },
+        "meshHash": "f7a289f4c453ef87437d2acc59fb455d656faf883ffa264d32a0c6c4b27818b8",
+        "cellMeshHash": "78f9017522c2d55c172bdb25d3b9abada8ee74c81fc3d4dac31f8e96257fa55a",
+        "phase": 0.16666666666666666,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 217
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 0.6080910834489416
+    },
+    {
+      "id": 8005,
+      "source": {
+        "piece": "10176",
+        "row": 245494,
+        "activePieceIndex": 10092,
+        "group": "1237",
+        "cell": "0,3,5",
+        "center": [
+          -197.097,
+          204.889,
+          103.617
+        ],
+        "half": [
+          0.795,
+          3.339,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8358744309212657,
+          "z": 0,
+          "w": 0.5489207007683808
+        },
+        "face": 1,
+        "paint": {
+          "as": 66,
+          "tint": 32,
+          "pitch": 2.9
+        },
+        "meshHash": "b5b68f7019b3161c2275af90be97883d68cc9110231a139cd845303e0fd07a13",
+        "cellMeshHash": "b50500dc120d26b643c2ab370ef4b213391c5a8ed14ee1fde91e744cfe2a9451",
+        "phase": 0.16666666666666666,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 44
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 1.8088779681035323
+    },
+    {
+      "id": 8077,
+      "source": {
+        "piece": "10248",
+        "row": 245566,
+        "activePieceIndex": 10164,
+        "group": "1246",
+        "cell": "0,3,5",
+        "center": [
+          -203.178,
+          205.339,
+          123.991
+        ],
+        "half": [
+          0.795,
+          3.339,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7974470447454691,
+          "z": 0,
+          "w": 0.6033889382700994
+        },
+        "face": 1,
+        "paint": {
+          "as": 68,
+          "tint": 142,
+          "pitch": 2.9
+        },
+        "meshHash": "f3a4a1124f5e61cf9457ad20094f1f4c7e0ec3f7d537c14d4eda562a015f0681",
+        "cellMeshHash": "d139855592a47798119c6ec6b89330cde9e528296a5a449fa2cc7f04463c58ed",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 225
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 3.0147925906199475
+    },
+    {
+      "id": 8081,
+      "source": {
+        "piece": "10248",
+        "row": 245566,
+        "activePieceIndex": 10164,
+        "group": "1246",
+        "cell": "0,3,5",
+        "center": [
+          -203.178,
+          205.339,
+          123.991
+        ],
+        "half": [
+          0.795,
+          3.339,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7974470447454691,
+          "z": 0,
+          "w": 0.6033889382700994
+        },
+        "face": 5,
+        "paint": {
+          "as": 68,
+          "tint": 142,
+          "pitch": 2.9
+        },
+        "meshHash": "f3a4a1124f5e61cf9457ad20094f1f4c7e0ec3f7d537c14d4eda562a015f0681",
+        "cellMeshHash": "d139855592a47798119c6ec6b89330cde9e528296a5a449fa2cc7f04463c58ed",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 225
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 1.2052839000133635
+    },
+    {
+      "id": 8166,
+      "source": {
+        "piece": "10391",
+        "row": 245709,
+        "activePieceIndex": 10307,
+        "group": "1264",
+        "cell": "0,3,7",
+        "center": [
+          -214.752,
+          217.5,
+          199.244
+        ],
+        "half": [
+          1.75,
+          3.05,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7285981451139288,
+          "z": 0,
+          "w": 0.6849414156966581
+        },
+        "face": 0,
+        "paint": {
+          "as": 70,
+          "tint": 32,
+          "pitch": 2.9
+        },
+        "meshHash": "c9945ce29e4da1a00dfd602f6efa961850708a33c907a8adaa8bf4e7d7520023",
+        "cellMeshHash": "874adbbd27444df18d7efff2cf1220c1cea36a6fd5efe499aa6a3e8bab913444",
+        "phase": 0.5,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 12
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 4,
+      "removedM2": 2.947303703435597
+    },
+    {
+      "id": 8167,
+      "source": {
+        "piece": "10391",
+        "row": 245709,
+        "activePieceIndex": 10307,
+        "group": "1264",
+        "cell": "0,3,7",
+        "center": [
+          -214.752,
+          217.5,
+          199.244
+        ],
+        "half": [
+          1.75,
+          3.05,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7285981451139288,
+          "z": 0,
+          "w": 0.6849414156966581
+        },
+        "face": 1,
+        "paint": {
+          "as": 70,
+          "tint": 32,
+          "pitch": 2.9
+        },
+        "meshHash": "c9945ce29e4da1a00dfd602f6efa961850708a33c907a8adaa8bf4e7d7520023",
+        "cellMeshHash": "874adbbd27444df18d7efff2cf1220c1cea36a6fd5efe499aa6a3e8bab913444",
+        "phase": 0.5,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 12
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 4,
+      "removedM2": 2.947303703435597
+    },
+    {
+      "id": 8171,
+      "source": {
+        "piece": "10391",
+        "row": 245709,
+        "activePieceIndex": 10307,
+        "group": "1264",
+        "cell": "0,3,7",
+        "center": [
+          -214.752,
+          217.5,
+          199.244
+        ],
+        "half": [
+          1.75,
+          3.05,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7285981451139288,
+          "z": 0,
+          "w": 0.6849414156966581
+        },
+        "face": 5,
+        "paint": {
+          "as": 70,
+          "tint": 32,
+          "pitch": 2.9
+        },
+        "meshHash": "c9945ce29e4da1a00dfd602f6efa961850708a33c907a8adaa8bf4e7d7520023",
+        "cellMeshHash": "874adbbd27444df18d7efff2cf1220c1cea36a6fd5efe499aa6a3e8bab913444",
+        "phase": 0.5,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 12
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 0.9282625073481756
+    },
+    {
+      "id": 8737,
+      "source": {
+        "piece": "11162",
+        "row": 246804,
+        "activePieceIndex": 11078,
+        "group": "1300",
+        "cell": "3,3,7",
+        "center": [
+          -53.156,
+          194.3,
+          201.445
+        ],
+        "half": [
+          1.75,
+          4.3,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.6925084008763844,
+          "z": 0,
+          "w": 0.7214098105207836
+        },
+        "face": 1,
+        "paint": {
+          "as": 68,
+          "tint": 32,
+          "pitch": 2.9
+        },
+        "meshHash": "638a49e53d7ffc73ab053faac0e5091981e86a34d14ff6c598fb3f6a56d77efa",
+        "cellMeshHash": "93599b00b76173e074b7f2b144a5e431daf580880e1fe5934bfe90acd9bb3493",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 94
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 9.030356537619433
+    },
+    {
+      "id": 8975,
+      "source": {
+        "piece": "8548",
+        "row": 243704,
+        "activePieceIndex": 8464,
+        "group": "1064",
+        "cell": "4,3,7",
+        "center": [
+          53.152,
+          193.231,
+          201.154
+        ],
+        "half": [
+          0.769,
+          3.2305,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.6908950291287101,
+          "z": 0,
+          "w": 0.7229550876266372
+        },
+        "face": 5,
+        "paint": {
+          "as": 68,
+          "tint": 125,
+          "pitch": 2.9
+        },
+        "meshHash": "1838734461e1b097bd9fa95e5ded9f74e1a56c0e6ee33c54b736b5ba29f913d5",
+        "cellMeshHash": "5483084e234e8725867b57be39fd51c7ab64358e18c5b48c0e8c50283b9b7d1f",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 54
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 1.589926145309623
+    },
+    {
+      "id": 9029,
+      "source": {
+        "piece": "8820",
+        "row": 243976,
+        "activePieceIndex": 8736,
+        "group": "1098",
+        "cell": "4,3,7",
+        "center": [
+          54.181,
+          193.339,
+          238.211
+        ],
+        "half": [
+          0.795,
+          3.339,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.6934647055820934,
+          "z": 0,
+          "w": 0.7204905982120381
+        },
+        "face": 5,
+        "paint": {
+          "as": 68,
+          "tint": 108,
+          "pitch": 2.9
+        },
+        "meshHash": "ea4fdd977b35a8c8073789db280f21fbb299f0c32fafe8d903bb155986c5c641",
+        "cellMeshHash": "73acc2276106bf388a8489c52410fd85b35a18f8f38a5dc94c82735983a7aba5",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 42
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 1.3774697658380557
+    },
+    {
+      "id": 9101,
+      "source": {
+        "piece": "9195",
+        "row": 244351,
+        "activePieceIndex": 9111,
+        "group": "1145",
+        "cell": "4,3,7",
+        "center": [
+          47.409,
+          239.263,
+          214.759
+        ],
+        "half": [
+          0.777,
+          3.263,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7007598661035339,
+          "z": 0,
+          "w": 0.7133972316028128
+        },
+        "face": 5,
+        "paint": {
+          "as": 72,
+          "tint": 140,
+          "pitch": 2.9
+        },
+        "meshHash": "93b46b7bdb7dac5e91b7a504270ce2b3543ef619e7e50dbb22a610ce83d461e1",
+        "cellMeshHash": "947eca160c15684a31f7e08ad3b602c4f298a70362c4169b612c19c0bc312405",
+        "phase": 0.6666666666666666,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 231
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 1.1831560736678668
+    },
+    {
+      "id": 9209,
+      "source": {
+        "piece": "9282",
+        "row": 244438,
+        "activePieceIndex": 9198,
+        "group": "1156",
+        "cell": "4,3,7",
+        "center": [
+          49.277,
+          216.7,
+          235.051
+        ],
+        "half": [
+          1.75,
+          3.7,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.6934647055820934,
+          "z": 0,
+          "w": 0.7204905982120381
+        },
+        "face": 5,
+        "paint": {
+          "as": 64,
+          "tint": 41,
+          "pitch": 2.9
+        },
+        "meshHash": "e586bb0a0a8e251f1dd887826c389c942519520807bd7d193d14a598d033b70b",
+        "cellMeshHash": "c88e0b408c4e5810b2ec0128e80cf47e08b7c4885757b5a4348b08628d21a4c9",
+        "phase": 0,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 119
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 0.4119836558641328
+    },
+    {
+      "id": 9535,
+      "source": {
+        "piece": "5813",
+        "row": 240834,
+        "activePieceIndex": 5729,
+        "group": "894",
+        "cell": "7,1,7",
+        "center": [
+          199.787,
+          90.738,
+          216.07
+        ],
+        "half": [
+          1.582,
+          3.7375,
+          1.965
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.7136784771552855,
+          "z": 0,
+          "w": 0.7004734336470674
+        },
+        "face": 1,
+        "paint": {
+          "as": 64,
+          "tint": 41,
+          "pitch": 2.9
+        },
+        "meshHash": "836ab2faf37da467528eb01c510fd5f3ec447607b9ce0f25a0086bd5c03d3171",
+        "cellMeshHash": "16996847e042d4d77f30c07e2f0184ec025bfc74d1f2a55bf053495c5f00f7e0",
+        "phase": 0,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 168
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 9.259476616130767
+    },
+    {
+      "id": 9538,
+      "source": {
+        "piece": "5813",
+        "row": 240834,
+        "activePieceIndex": 5729,
+        "group": "894",
+        "cell": "7,1,7",
+        "center": [
+          199.787,
+          90.738,
+          216.07
+        ],
+        "half": [
+          1.582,
+          3.7375,
+          1.965
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.7136784771552855,
+          "z": 0,
+          "w": 0.7004734336470674
+        },
+        "face": 4,
+        "paint": {
+          "as": 64,
+          "tint": 41,
+          "pitch": 2.9
+        },
+        "meshHash": "836ab2faf37da467528eb01c510fd5f3ec447607b9ce0f25a0086bd5c03d3171",
+        "cellMeshHash": "16996847e042d4d77f30c07e2f0184ec025bfc74d1f2a55bf053495c5f00f7e0",
+        "phase": 0,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 168
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 6.262962947424924
+    },
+    {
+      "id": 10511,
+      "source": {
+        "piece": "8740",
+        "row": 243896,
+        "activePieceIndex": 8656,
+        "group": "1088",
+        "cell": "4,2,7",
+        "center": [
+          55.604,
+          145.793,
+          192.676
+        ],
+        "half": [
+          0.772,
+          3.2435,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.6837324132666126,
+          "z": 0,
+          "w": 0.7297328189471912
+        },
+        "face": 5,
+        "paint": {
+          "as": 70,
+          "tint": 108,
+          "pitch": 2.9
+        },
+        "meshHash": "54b9076915d37ffef4783529f9b2cbb6b99e1ecaee0a58ea0e54a93550d2627d",
+        "cellMeshHash": "9216d412e4628b529e0e18dc902f2c4e923d6f9043b0b629437194f80aa08669",
+        "phase": 0.5,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 164
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 2,
+      "removedM2": 1.3632863985612818
+    },
+    {
+      "id": 10649,
+      "source": {
+        "piece": "8923",
+        "row": 244079,
+        "activePieceIndex": 8839,
+        "group": "1111",
+        "cell": "4,2,7",
+        "center": [
+          56.36,
+          146.765,
+          214.587
+        ],
+        "half": [
+          0.789,
+          3.315,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7007598661035339,
+          "z": 0,
+          "w": 0.7133972316028128
+        },
+        "face": 5,
+        "paint": {
+          "as": 74,
+          "tint": 125,
+          "pitch": 2.9
+        },
+        "meshHash": "e538a6365a57c618dca892464749b87a11ea989ef30b37ade9826ef837c8e58d",
+        "cellMeshHash": "c22624018c2d2555898061762911e24579a3bcf57f364d3afd1ec0a8ff7f563c",
+        "phase": 0.8333333333333334,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 8
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 0.4649830356163983
+    },
+    {
+      "id": 11015,
+      "source": {
+        "piece": "9583",
+        "row": 244901,
+        "activePieceIndex": 9499,
+        "group": "1163",
+        "cell": "0,2,5",
+        "center": [
+          -192.462,
+          182.646,
+          109.269
+        ],
+        "half": [
+          1.75,
+          3.096,
+          2.05
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8358744309212657,
+          "z": 0,
+          "w": 0.5489207007683808
+        },
+        "face": 5,
+        "paint": {
+          "as": 74,
+          "tint": 32,
+          "pitch": 2.9
+        },
+        "meshHash": "f0570eb556baf1f1dab36896d3a8f0e4fe95b9ba9d23acf5482ab0c5651d6db8",
+        "cellMeshHash": "359af7ad707d5b47150900a8594f042d22bee708430a081f71ad9df9515792b8",
+        "phase": 0.8333333333333334,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 198
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 3,
+      "removedM2": 5.91390001779063
+    },
+    {
+      "id": 11105,
+      "source": {
+        "piece": "10215",
+        "row": 245533,
+        "activePieceIndex": 10131,
+        "group": "1242",
+        "cell": "0,2,5",
+        "center": [
+          -195.113,
+          189.475,
+          98.112
+        ],
+        "half": [
+          1.75,
+          2.925,
+          2.029
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.8525854437573219,
+          "z": 0,
+          "w": 0.522587850120083
+        },
+        "face": 5,
+        "paint": {
+          "as": 66,
+          "tint": 147,
+          "pitch": 2.9
+        },
+        "meshHash": "f48ecb8ba2281008eb7f8284e38de340e7bd8fb353e77777576aca1aef62ed07",
+        "cellMeshHash": "2806a59e669446b0f0de397ac602bd2ad8827f8ad417d3b33a317041e4516d5a",
+        "phase": 0.16666666666666666,
+        "coords": [
+          0,
+          1
+        ],
+        "own": 238
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 1.58569303495837
+    },
+    {
+      "id": 12413,
+      "source": {
+        "piece": "46876",
+        "row": 300564,
+        "activePieceIndex": 46703,
+        "group": "5051",
+        "cell": "0,5,3",
+        "center": [
+          -206.404,
+          372.52,
+          -52.682
+        ],
+        "half": [
+          2.4645,
+          2.95,
+          1.292
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9191456523153265,
+          "z": 0,
+          "w": 0.3939178465490399
+        },
+        "face": 5,
+        "paint": {
+          "as": 66,
+          "tint": 35,
+          "pitch": 2.9
+        },
+        "meshHash": "ec7bac0abe942f0467fba8fe8d7750765a91fc90f49d5bcefb490fa5ffaf51ae",
+        "cellMeshHash": "203bbc23bdaee42fd61adc295e362f8aa08cacd055c4e628375a63ca2f67a65c",
+        "phase": 0.16666666666666666,
+        "coords": [
+          0,
+          2
+        ],
+        "own": 238
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 5.623096827387842
+    },
+    {
+      "id": 12473,
+      "source": {
+        "piece": "25904",
+        "row": 269043,
+        "activePieceIndex": 25740,
+        "group": "3301",
+        "cell": "1,6,0",
+        "center": [
+          -191.887,
+          396.65,
+          -234.866
+        ],
+        "half": [
+          2.383,
+          2.9,
+          2.4
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.6342988383863783,
+          "z": 0,
+          "w": 0.7730879533543975
+        },
+        "face": 5,
+        "paint": {
+          "as": 67,
+          "tint": 100,
+          "pitch": 2.9
+        },
+        "meshHash": "aa96bcd603664143a9af06f00123a44446ff49433c3e89c965229d38c5cda68f",
+        "cellMeshHash": "b44882b390a4338d00ea872ac20414276dd200b07fd26b68e6434fa2d6804481",
+        "phase": 0.25,
+        "coords": [
+          0,
+          2
+        ],
+        "own": 184
+      },
+      "reason": "Actual real current source camera exact protected RGB/light/position sample differs with optional geometry; entire original face restored.",
+      "removedPockets": 1,
+      "removedM2": 2.2571182246190284
+    }
+  ],
+  "scope": "Whole exact source face held when actual matched source aperture guard fails; only opaque material remains candidate. No relaxation."
+}

@@ -1,0 +1,486 @@
+[
+  {
+    "file": "09-mask-yard-upper-service-panel.glb",
+    "faceId": 2,
+    "source": {
+      "piece": "42305",
+      "row": 290988,
+      "activePieceIndex": 42132,
+      "group": "627",
+      "cell": "6,2,5",
+      "center": [
+        132.626,
+        190.75,
+        98.377
+      ],
+      "half": [
+        4.4795,
+        5.25,
+        1.8965
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.989176509964781,
+        "z": 0,
+        "w": -0.14673047445536164
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "a72364d279960b95048b6c11e3a7b99368ea313d56f3681f9ff425222dba6f5f",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 138
+    },
+    "design": "09-mask-yard-upper-service-panel",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "826c26fb63615c97e803d61bccec500b1da69aee657194397fe5a9d8140f6922"
+  },
+  {
+    "file": "07-mask-yard-lower-core-bays.glb",
+    "faceId": 107,
+    "source": {
+      "piece": "41599",
+      "row": 290282,
+      "activePieceIndex": 41426,
+      "group": "627",
+      "cell": "5,2,5",
+      "center": [
+        81.478,
+        140.5,
+        119.409
+      ],
+      "half": [
+        4.516,
+        9.5,
+        2.08
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8577286100002721,
+        "z": 0,
+        "w": 0.5141027441932217
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "7b465f8f935e70a143c097d433a392efbf3dc6c2c1f805dd4f78a6cf8f931041",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 248
+    },
+    "design": "07-mask-yard-lower-core-bays",
+    "triangles": 82,
+    "vertices": 246,
+    "sha256": "780b48dc9756fdff816fef7fd01d59cfb2f22041f81155417e935504991fdf56"
+  },
+  {
+    "file": "08-mask-yard-mid-core-returns.glb",
+    "faceId": 111,
+    "source": {
+      "piece": "41613",
+      "row": 290296,
+      "activePieceIndex": 41440,
+      "group": "627",
+      "cell": "5,2,5",
+      "center": [
+        81.549,
+        162.5,
+        119.447
+      ],
+      "half": [
+        4.5,
+        7.5,
+        1.9995
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8577286100002721,
+        "z": 0,
+        "w": 0.5141027441932217
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "aeeb3313ad2ba086104d8a4df7b730c514fad99720801b750f0fb8f09efcd6a4",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 158
+    },
+    "design": "08-mask-yard-mid-core-returns",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "15504f085c5ac34bf4348d61b47d4f8abb6857453a83d2adf7db4a6cef0a1303"
+  },
+  {
+    "file": "11-sky-housing-2076-jamb-field.glb",
+    "faceId": 18,
+    "source": {
+      "piece": "19459",
+      "row": 257144,
+      "activePieceIndex": 19274,
+      "group": "2076",
+      "cell": "1,5,3",
+      "center": [
+        -159.7,
+        345.5,
+        -54.6
+      ],
+      "half": [
+        3.5749999999999886,
+        7.75,
+        3.1499999999999986
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 4,
+      "paint": {
+        "as": 71,
+        "tint": 11,
+        "pitch": 2.9
+      },
+      "meshHash": "73125a03c7d375b353f2dc3ab77c7b4990a760c18fcdb9242d7ea227d688654a",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 1
+    },
+    "design": "11-sky-housing-2076-jamb-field",
+    "triangles": 122,
+    "vertices": 366,
+    "sha256": "147ee458154b284fcaab4db5f1196f33943fc4b5e9ba13dc92b3bc817f7dbdee"
+  },
+  {
+    "file": "12-sky-housing-2094-crown-panel.glb",
+    "faceId": 22,
+    "source": {
+      "piece": "19477",
+      "row": 257160,
+      "activePieceIndex": 19290,
+      "group": "2094",
+      "cell": "5,5,3",
+      "center": [
+        97.005,
+        341,
+        -54.6
+      ],
+      "half": [
+        4.174999999999997,
+        3.25,
+        3.1499999999999986
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 4,
+      "paint": {
+        "as": 71,
+        "tint": 100,
+        "pitch": 2.9
+      },
+      "meshHash": "920d4d904cccc796497dcdfd6b193bed6cf24683c8a15d56221b85739839e4c4",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 10
+    },
+    "design": "12-sky-housing-2094-crown-panel",
+    "triangles": 162,
+    "vertices": 486,
+    "sha256": "fad4b5b29925f3bf23fb297ce8d1a6839c2ffb9cbb65c6bfa5410e3e4ec1ceec"
+  },
+  {
+    "file": "06-still-pool-narrow-plinth-collar.glb",
+    "faceId": 33,
+    "source": {
+      "piece": "21351",
+      "row": 259936,
+      "activePieceIndex": 21203,
+      "group": "2596",
+      "cell": "7,6,0",
+      "center": [
+        208.902,
+        392.05,
+        -217.049
+      ],
+      "half": [
+        1.95,
+        3.05,
+        6.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6467032533710749,
+        "z": 0,
+        "w": 0.7627417007606621
+      },
+      "face": 1,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "381042ca315e979aa6fd48a947e9c284bf8377be5f046924f9b49c55e2b24e33",
+      "phase": 0,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 139
+    },
+    "design": "06-still-pool-narrow-plinth-collar",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "44890c886c9633095b79fa6ac7d3d333f52e7f7b4290674e6b69a1b2c1861e39"
+  },
+  {
+    "file": "04-still-pool-short-stack-cassette.glb",
+    "faceId": 41,
+    "source": {
+      "piece": "21362",
+      "row": 259947,
+      "activePieceIndex": 21214,
+      "group": "2596",
+      "cell": "7,6,0",
+      "center": [
+        206.646,
+        409.75,
+        -212.157
+      ],
+      "half": [
+        2.607,
+        14.75,
+        6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6574147013799164,
+        "z": 0,
+        "w": 0.7535289711813046
+      },
+      "face": 1,
+      "paint": {
+        "as": 72,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "b312ba8bbbb6b3e1feedfecc6123950a1828448a69df9d697f9117b70346d525",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 102
+    },
+    "design": "04-still-pool-short-stack-cassette",
+    "triangles": 290,
+    "vertices": 870,
+    "sha256": "4bcfc14eff11418c8f42cc3459fc5300a9d3d34dcc21c14ad145635c0d1b0981"
+  },
+  {
+    "file": "05-still-pool-wide-bearing-podium.glb",
+    "faceId": 60,
+    "source": {
+      "piece": "21393",
+      "row": 259978,
+      "activePieceIndex": 21245,
+      "group": "2596",
+      "cell": "7,6,0",
+      "center": [
+        203.53,
+        392.05,
+        -197.299
+      ],
+      "half": [
+        3.524,
+        3.05,
+        6.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.690339635807888,
+        "z": 0,
+        "w": 0.7234854436909097
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "0b96f2aebade53f21ad6e2aa20e487f868fe098da3e0a069b1c4a43bae846f18",
+      "phase": 0,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 209
+    },
+    "design": "05-still-pool-wide-bearing-podium",
+    "triangles": 114,
+    "vertices": 342,
+    "sha256": "c1bbc991c221484084dc2a39980cb7a1a2fe39d6603b490638437ba4ff2323e6"
+  },
+  {
+    "file": "03-still-pool-narrow-rainscreen.glb",
+    "faceId": 48,
+    "source": {
+      "piece": "21373",
+      "row": 259958,
+      "activePieceIndex": 21225,
+      "group": "2596",
+      "cell": "7,6,0",
+      "center": [
+        205.009,
+        411.2,
+        -207.513
+      ],
+      "half": [
+        2.8235,
+        16.2,
+        6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6691241211713678,
+        "z": 0,
+        "w": 0.7431506647152007
+      },
+      "face": 0,
+      "paint": {
+        "as": 72,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "b6fb5fa8a26d8d52553ba6265ac50be8eceb051ad968752690ee81f8aa4bb2d8",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 154
+    },
+    "design": "03-still-pool-narrow-rainscreen",
+    "triangles": 290,
+    "vertices": 870,
+    "sha256": "52e7952b5e2f7a5807740d1706b1fa4fd5a65b02246b5a932fc365ff9571ee14"
+  },
+  {
+    "file": "02-still-pool-wide-stack-spandrels.glb",
+    "faceId": 64,
+    "source": {
+      "piece": "21394",
+      "row": 259979,
+      "activePieceIndex": 21246,
+      "group": "2596",
+      "cell": "7,6,0",
+      "center": [
+        203.53,
+        412.65,
+        -197.299
+      ],
+      "half": [
+        3.524,
+        17.65,
+        6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.690339635807888,
+        "z": 0,
+        "w": 0.7234854436909097
+      },
+      "face": 0,
+      "paint": {
+        "as": 72,
+        "tint": 100,
+        "pitch": 2.9
+      },
+      "meshHash": "db42dad450ceea9c15403c84255f3a216750db4cdfa2ad20640babe5fe978b1e",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 147
+    },
+    "design": "02-still-pool-wide-stack-spandrels",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "66e044cf42671d02c33cc4869d61e62d3dedd27e9f3fcbdefaca36a1e4ee254d"
+  },
+  {
+    "file": "01-still-pool-high-stack-jambs.glb",
+    "faceId": 68,
+    "source": {
+      "piece": "21398",
+      "row": 259983,
+      "activePieceIndex": 21250,
+      "group": "2596",
+      "cell": "7,6,1",
+      "center": [
+        203.221,
+        415.55,
+        -189.755
+      ],
+      "half": [
+        3.6635,
+        20.55,
+        6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6942879103860016,
+        "z": 0,
+        "w": 0.7196973652111278
+      },
+      "face": 0,
+      "paint": {
+        "as": 72,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "1dd85e5dbe92d6f098ad79b790fb3c04e00dbafa7929fb6b2642b72c52b045de",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 109
+    },
+    "design": "01-still-pool-high-stack-jambs",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "35810bac4a82f54f85e9156afed5a39014a3bffd1e3b14138f7ef935410fdf1b"
+  }
+]

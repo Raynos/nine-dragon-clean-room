@@ -1,0 +1,12 @@
+{
+  "newModels": 9,
+  "earlierModelRecords": 119,
+  "priorModelHashReceiptSHA256": {
+    "nd2-v31-hour10-root/publish/glb-independent.json": "670f8cafb72df5ae2a6b4400ebaf8a18d0fb20240d31713bd7c90502710fbc19",
+    "nd2-v31-hour11-root/publish/glb-independent.json": "5006645c666f6f66a6781262f699f95cd4b455ff82bc224af544fb7ed5c76900",
+    "nd2-v31-hour12-root/publish/glb-independent.json": "37850d72753c8c9ad437b1dd7bf8139c74c8248b172f2a910c619195d9f6ab4c"
+  },
+  "repeatBinarySHA256": [],
+  "repeatNormalizedGeometrySHA256": [],
+  "scope": "Independent local normalized geometry fingerprint across prior H10\u201312 report records; current nine model topology and source rows independently validated."
+}

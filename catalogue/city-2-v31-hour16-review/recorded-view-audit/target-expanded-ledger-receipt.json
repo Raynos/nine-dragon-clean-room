@@ -1,0 +1,13 @@
+{
+  "source": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "previousNativeRows": 19318,
+  "expandedNativeRows": 19321,
+  "previousPieces": 16709,
+  "expandedPieces": 16712,
+  "addedStablePieces": [
+    "13390",
+    "45979",
+    "45980"
+  ],
+  "allPriorRowsExactMultiplicity": true
+}

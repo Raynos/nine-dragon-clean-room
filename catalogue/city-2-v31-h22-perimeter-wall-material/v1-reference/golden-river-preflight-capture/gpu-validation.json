@@ -1,0 +1,52 @@
+{
+  "scope": "Actual current native cityWalls with optional material-only source face attribute; current source FAR-cell subset with simplified private lighting, not full gameplay. Containment union includes occluded triangles; not per-window rendered pixel proof.",
+  "lens": "golden-river",
+  "ownerOccurrences": 12,
+  "stockRepeat": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "candidateRepeat": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "restoredStock": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "originalVsNoop": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "macroChange": {
+    "pixels": 287,
+    "atLeast8": 226,
+    "max": 33
+  },
+  "offTargetUnion": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "gpuBuffersIdenticalAllModes": true,
+  "gpuBytes": 3132124,
+  "taggedTriangles": 96,
+  "projectedTriangles": 96,
+  "supportPixels": 66055,
+  "coolChange": {
+    "pixels": 287,
+    "atLeast8": 137,
+    "max": 27
+  },
+  "coolOffTargetUnion": {
+    "pixels": 0,
+    "atLeast8": 0,
+    "max": 0
+  },
+  "strictPass": true,
+  "boardSHA256": "31b7593808b940d2ee510e387f3c874bab8f49ff3fe2421a1597c8e31ac3284a"
+}

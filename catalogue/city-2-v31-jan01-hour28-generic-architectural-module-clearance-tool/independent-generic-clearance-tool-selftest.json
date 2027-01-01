@@ -1,0 +1,486 @@
+{
+  "scope": "Actual generic modular and static GLB scenes tested against transformed original independent generic local volumes only, with arbitrary synthetic positive caller transform. All positive cases clear; deliberately entire-model protected synthetic volume held. No original source, collision/nav/game or source authority certification.",
+  "actualPositiveRoleOrFullSceneTests": 56,
+  "actualNegativeSyntheticContactTests": 5,
+  "rows": [
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 28996,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 9548,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 9548,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 9548,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 352,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 28996,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 9548,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 9548,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 9548,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 352,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "stepped-stairbridge-side-canopy.glb",
+      "genericVariantKind": "intentional-synthetic-contact-HOLD",
+      "actualExpectedAllTrianglesHeld": true,
+      "actualTriangleBoundsHeld": 28996
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 9084,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 792,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 792,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 792,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 792,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 5,
+      "actualTrianglesChecked": 5916,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 9084,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 792,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 792,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 792,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 792,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 5,
+      "actualTrianglesChecked": 5916,
+      "actualSyntheticGenericVolumesChecked": 3,
+      "allClear": true
+    },
+    {
+      "model": "ceremonial-processional-hall-frontage.glb",
+      "genericVariantKind": "intentional-synthetic-contact-HOLD",
+      "actualExpectedAllTrianglesHeld": true,
+      "actualTriangleBoundsHeld": 9084
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 17760,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 4440,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 4440,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 4440,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 4440,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 17760,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 4440,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 4440,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 4440,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 4440,
+      "actualSyntheticGenericVolumesChecked": 16,
+      "allClear": true
+    },
+    {
+      "model": "sawtooth-industrial-clerestory-bank.glb",
+      "genericVariantKind": "intentional-synthetic-contact-HOLD",
+      "actualExpectedAllTrianglesHeld": true,
+      "actualTriangleBoundsHeld": 17760
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 32120,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 9708,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 10268,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 10268,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 1876,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 32120,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 9708,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 10268,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 10268,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 1876,
+      "actualSyntheticGenericVolumesChecked": 12,
+      "allClear": true
+    },
+    {
+      "model": "stacked-glazed-alley-arcade-elevation.glb",
+      "genericVariantKind": "intentional-synthetic-contact-HOLD",
+      "actualExpectedAllTrianglesHeld": true,
+      "actualTriangleBoundsHeld": 32120
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 12016,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 5,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "original-modular",
+      "genericSceneIndex": 6,
+      "actualTrianglesChecked": 336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 0,
+      "actualTrianglesChecked": 12016,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 1,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 2,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 3,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 4,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 5,
+      "actualTrianglesChecked": 2336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "static-modular",
+      "genericSceneIndex": 6,
+      "actualTrianglesChecked": 336,
+      "actualSyntheticGenericVolumesChecked": 5,
+      "allClear": true
+    },
+    {
+      "model": "curved-retaining-gallery-arc.glb",
+      "genericVariantKind": "intentional-synthetic-contact-HOLD",
+      "actualExpectedAllTrianglesHeld": true,
+      "actualTriangleBoundsHeld": 12016
+    }
+  ],
+  "allPASS": true
+}

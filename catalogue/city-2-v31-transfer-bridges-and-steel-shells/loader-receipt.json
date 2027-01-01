@@ -1,0 +1,36 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-folded-shallow-transfer.glb",
+      "triangles": 756,
+      "meshes": 5,
+      "sha256": "23e7469ad59bea876be0bb5ff20e14ee0609e3712c4d314e4cb8c0655be17ad4"
+    },
+    {
+      "file": "02-shear-key-welded-box.glb",
+      "triangles": 708,
+      "meshes": 5,
+      "sha256": "c21c8546cf600c007367c6c24f2bc1cf4ea51b8a561bbc88f81b3b4daec38dc6"
+    },
+    {
+      "file": "03-stepped-splice-transfer.glb",
+      "triangles": 972,
+      "meshes": 5,
+      "sha256": "a0197f4173ded06f560bc39c4cf06e49ff79124e82496cb65d5bbcbc19215d52"
+    },
+    {
+      "file": "04-warren-hanger-lattice.glb",
+      "triangles": 1344,
+      "meshes": 5,
+      "sha256": "be899e47e2cdbd01e8c5e91474b44602568facdc6ce59fdb253a50970f98d17c"
+    },
+    {
+      "file": "05-standing-seam-shell.glb",
+      "triangles": 708,
+      "meshes": 5,
+      "sha256": "76dceb74e70f31bdaf3fad71a34f44e3d2b70b93910d9bf81d44fd7d08bae28c"
+    }
+  ],
+  "validGLBs": 5
+}

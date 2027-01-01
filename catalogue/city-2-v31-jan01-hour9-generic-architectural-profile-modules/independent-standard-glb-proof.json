@@ -1,0 +1,253 @@
+{
+  "scope": "Standalone generic standard GLB bytes only; no source world identity, placement, runtime rendering or collision data.",
+  "canonicalDistinctDesigns": 5,
+  "totalTriangles": 37232,
+  "totalStandardGLBBytes": 4037272,
+  "models": [
+    {
+      "file": "arched-coffer-transfer-header.glb",
+      "standardGLBBytes": 701296,
+      "sha256": "00d6e892407128b00b2260a26d7e9ff481aeb8341c4f56fd4ac3261bc2fc58ac",
+      "geometrySHA256": "39f6471955361dd7a2757255fc5b09233c17a59f1e3a104d77a04a5f70f4127c",
+      "indexedTriangles": 6464,
+      "weldedVertices": 3234,
+      "closedWatertightTopology": true,
+      "normalsOutwardUnit": true,
+      "localBoundsM": [
+        [
+          -3.75,
+          -1.25,
+          -1.399999976158142
+        ],
+        [
+          3.75,
+          1.25,
+          1.399999976158142
+        ]
+      ],
+      "volumeRetainedFraction": 0.9234428781596963,
+      "protectedCompletePlanes": [
+        {
+          "axis": 0,
+          "sign": -1,
+          "areaM2": 6.9999998807907104
+        },
+        {
+          "axis": 0,
+          "sign": 1,
+          "areaM2": 6.9999998807907104
+        },
+        {
+          "axis": 1,
+          "sign": -1,
+          "areaM2": 20.99999964237213
+        },
+        {
+          "axis": 1,
+          "sign": 1,
+          "areaM2": 20.99999964237213
+        }
+      ],
+      "materialNames": [
+        "Warm mineral concrete",
+        "Deep stone relief",
+        "Dressed bearing cap"
+      ],
+      "externalResourceURI": false,
+      "embeddedImages": 0,
+      "extrasMetadata": false
+    },
+    {
+      "file": "deep-return-terrace-fascia.glb",
+      "standardGLBBytes": 749836,
+      "sha256": "c6b3450e142843a440f3fd2ddd98884114f282ea2d5893429a4db337e606dc6b",
+      "geometrySHA256": "b8b80c70046f551efc17abe856b1a29babb0b3fcf6f7a3526b7e5bce3f5f5666",
+      "indexedTriangles": 6912,
+      "weldedVertices": 3458,
+      "closedWatertightTopology": true,
+      "normalsOutwardUnit": true,
+      "localBoundsM": [
+        [
+          -4.400000095367432,
+          -0.550000011920929,
+          -1.7000000476837158
+        ],
+        [
+          4.400000095367432,
+          0.550000011920929,
+          1.7000000476837158
+        ]
+      ],
+      "volumeRetainedFraction": 0.978296014933504,
+      "protectedCompletePlanes": [
+        {
+          "axis": 0,
+          "sign": -1,
+          "areaM2": 3.740000185966494
+        },
+        {
+          "axis": 0,
+          "sign": 1,
+          "areaM2": 3.740000185966494
+        },
+        {
+          "axis": 1,
+          "sign": -1,
+          "areaM2": 29.920001487731952
+        },
+        {
+          "axis": 1,
+          "sign": 1,
+          "areaM2": 29.920001487731952
+        }
+      ],
+      "materialNames": [
+        "Warm mineral concrete",
+        "Deep stone relief",
+        "Dressed bearing cap"
+      ],
+      "externalResourceURI": false,
+      "embeddedImages": 0,
+      "extrasMetadata": false
+    },
+    {
+      "file": "folded-steel-chord-web.glb",
+      "standardGLBBytes": 665084,
+      "sha256": "8b53522daa246471432e8ac0746e51c746ae51f74b988f2cec025df08d28da5c",
+      "geometrySHA256": "ad8aeb06353c8b21298542d68d677ecd1f86884b58d55e7c2e5572038b02896f",
+      "indexedTriangles": 6128,
+      "weldedVertices": 3066,
+      "closedWatertightTopology": true,
+      "normalsOutwardUnit": true,
+      "localBoundsM": [
+        [
+          -6.0,
+          -0.6000000238418579,
+          -0.6000000238418579
+        ],
+        [
+          6.0,
+          0.6000000238418579,
+          0.6000000238418579
+        ]
+      ],
+      "volumeRetainedFraction": 0.9437270123209238,
+      "protectedCompletePlanes": [
+        {
+          "axis": 0,
+          "sign": -1,
+          "areaM2": 1.4400001144409202
+        },
+        {
+          "axis": 0,
+          "sign": 1,
+          "areaM2": 1.4400001144409202
+        },
+        {
+          "axis": 1,
+          "sign": -1,
+          "areaM2": 14.40000057220459
+        },
+        {
+          "axis": 1,
+          "sign": 1,
+          "areaM2": 14.40000057220459
+        }
+      ],
+      "materialNames": [
+        "Weathered fabricated steel",
+        "Dark oxide web",
+        "Compression flange"
+      ],
+      "externalResourceURI": false,
+      "embeddedImages": 0,
+      "extrasMetadata": false
+    },
+    {
+      "file": "four-corner-fluted-compression-pier.glb",
+      "standardGLBBytes": 798160,
+      "sha256": "5622924007e78ee270436c29caf2303620c578c5c1c7711f29f19b7c60dcddf5",
+      "geometrySHA256": "6227242ad9f21facf55e58044f8d3117c69bcb4794bb2e7a33123ae90bf2bf22",
+      "indexedTriangles": 7360,
+      "weldedVertices": 3682,
+      "closedWatertightTopology": true,
+      "normalsOutwardUnit": true,
+      "localBoundsM": [
+        [
+          -0.699999988079071,
+          -11.0,
+          -0.699999988079071
+        ],
+        [
+          0.699999988079071,
+          11.0,
+          0.699999988079071
+        ]
+      ],
+      "volumeRetainedFraction": 0.8874220876118184,
+      "protectedCompletePlanes": [
+        {
+          "axis": 1,
+          "sign": -1,
+          "areaM2": 1.9599999332427984
+        },
+        {
+          "axis": 1,
+          "sign": 1,
+          "areaM2": 1.9599999332427984
+        }
+      ],
+      "materialNames": [
+        "Warm mineral concrete",
+        "Deep stone relief",
+        "Dressed bearing cap"
+      ],
+      "externalResourceURI": false,
+      "embeddedImages": 0,
+      "extrasMetadata": false
+    },
+    {
+      "file": "laced-waist-transfer-pier.glb",
+      "standardGLBBytes": 1122896,
+      "sha256": "2e93796b354d0310bbaa560fc3d92132cb57fea349226d7615d51cea14b4cb57",
+      "geometrySHA256": "625971f706af4f5178ede770361b1f3a4f22a6f0e2956e7eb32ee81b75537bd8",
+      "indexedTriangles": 10368,
+      "weldedVertices": 5186,
+      "closedWatertightTopology": true,
+      "normalsOutwardUnit": true,
+      "localBoundsM": [
+        [
+          -0.75,
+          -8.5,
+          -0.75
+        ],
+        [
+          0.75,
+          8.5,
+          0.75
+        ]
+      ],
+      "volumeRetainedFraction": 0.9114504601523216,
+      "protectedCompletePlanes": [
+        {
+          "axis": 1,
+          "sign": -1,
+          "areaM2": 2.25
+        },
+        {
+          "axis": 1,
+          "sign": 1,
+          "areaM2": 2.25
+        }
+      ],
+      "materialNames": [
+        "Warm mineral concrete",
+        "Deep stone relief",
+        "Dressed bearing cap"
+      ],
+      "externalResourceURI": false,
+      "embeddedImages": 0,
+      "extrasMetadata": false
+    }
+  ]
+}

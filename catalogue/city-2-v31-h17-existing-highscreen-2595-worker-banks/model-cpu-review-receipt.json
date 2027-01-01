@@ -1,0 +1,677 @@
+{
+  "models": [
+    {
+      "file": "01-still-pool-lower-core-deep-bay.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5052042376032799,
+        0.18935332971898758,
+        -0.8419703051961044
+      ],
+      "extentM": [
+        9.241786262433614,
+        34.34711524969708
+      ],
+      "stock": {
+        "binarySHA256": "fa9cec2748b4adb722088d49b2cad1cf8634fe9f792cd0157c75f69eea2f7ba5",
+        "modelVisiblePixels": 32250,
+        "detail": {
+          "centerLocal": [
+            0.2637239430745524,
+            -5.798538163456612,
+            -3.856521036783846
+          ],
+          "extentM": [
+            10.499996983892007,
+            8.137497662516306
+          ],
+          "pocketUV": [
+            0.08333333333333333,
+            0.6277372262773723,
+            0.9583333333333334,
+            0.7226277372262774
+          ],
+          "actualModelVisiblePixels": 162000
+        }
+      },
+      "candidate": {
+        "binarySHA256": "20f18e52125aa17910d13f9bfea12e95f3e6a0ffe96830752a79fe54bf0d97ae",
+        "modelVisiblePixels": 32250,
+        "detail": {
+          "centerLocal": [
+            0.2637239430745524,
+            -5.798538163456612,
+            -3.856521036783846
+          ],
+          "extentM": [
+            10.499996983892007,
+            8.137497662516306
+          ],
+          "pocketUV": [
+            0.08333333333333333,
+            0.6277372262773723,
+            0.9583333333333334,
+            0.7226277372262774
+          ],
+          "actualModelVisiblePixels": 162000
+        }
+      }
+    },
+    {
+      "file": "11-sky-housing-phase71-short-collar.glb",
+      "orthographicSourceNormalDirection": [
+        0.5351289752927909,
+        0.18935332971898755,
+        0.8232753466042937
+      ],
+      "extentM": [
+        9.428298465300644,
+        11.06618364203459
+      ],
+      "stock": {
+        "binarySHA256": "4d5e216df0924f09ffdfdabd5d7b201164daff2b44e3e4d6db4e2a23bd5baf24",
+        "modelVisiblePixels": 97694,
+        "detail": {
+          "centerLocal": [
+            -1.4793121337890511,
+            0.24358974358972318,
+            3.1499992370605483
+          ],
+          "extentM": [
+            7.307692307692307,
+            5.663461538461537
+          ],
+          "pocketUV": [
+            0.10344827586206896,
+            0.28205128205128205,
+            0.4827586206896552,
+            0.6666666666666666
+          ],
+          "actualModelVisiblePixels": 189945
+        }
+      },
+      "candidate": {
+        "binarySHA256": "4cf663aed0d69b43d0144f26f081f67810d13683be3cb9d0023f6bd8f69bcd40",
+        "modelVisiblePixels": 97694,
+        "detail": {
+          "centerLocal": [
+            -1.4793121337890511,
+            0.24358974358972318,
+            3.1499992370605483
+          ],
+          "extentM": [
+            7.307692307692307,
+            5.663461538461537
+          ],
+          "pocketUV": [
+            0.10344827586206896,
+            0.28205128205128205,
+            0.4827586206896552,
+            0.6666666666666666
+          ],
+          "actualModelVisiblePixels": 189945
+        }
+      }
+    },
+    {
+      "file": "09-upper-city-phase68-terrace-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8336232120053094,
+        0.18935332971898755,
+        0.5188618861800155
+      ],
+      "extentM": [
+        16.400502117029543,
+        30.171064848189555
+      ],
+      "stock": {
+        "binarySHA256": "f68332fd89db4f9d38a04bc942c35d18923406313214416e25a2d2d7ed16bb70",
+        "modelVisiblePixels": 64390,
+        "detail": {
+          "centerLocal": [
+            -5.296697523584896,
+            -5.9013008449388735,
+            4.847885855044964
+          ],
+          "extentM": [
+            6.744350798233693,
+            5.226871868631112
+          ],
+          "pocketUV": [
+            0.7924528301886793,
+            0.6521739130434783,
+            0.9811320754716981,
+            0.7739130434782608
+          ],
+          "actualModelVisiblePixels": 291600
+        }
+      },
+      "candidate": {
+        "binarySHA256": "bbf8ba04894dc47ec83a744c808550c89ad6f5b00aabe87826454c06d8134de8",
+        "modelVisiblePixels": 64390,
+        "detail": {
+          "centerLocal": [
+            -5.296697523584896,
+            -5.9013008449388735,
+            4.847885855044964
+          ],
+          "extentM": [
+            6.744350798233693,
+            5.226871868631112
+          ],
+          "pocketUV": [
+            0.7924528301886793,
+            0.6521739130434783,
+            0.9811320754716981,
+            0.7739130434782608
+          ],
+          "actualModelVisiblePixels": 291600
+        }
+      }
+    },
+    {
+      "file": "08-upper-city-phase64-pier-bay.glb",
+      "orthographicSourceNormalDirection": [
+        -0.7917323384337469,
+        0.18935332971898755,
+        -0.5807798384952452
+      ],
+      "extentM": [
+        13.893010756492728,
+        37.086479341237
+      ],
+      "stock": {
+        "binarySHA256": "424edd69395f07d1bd43021c30c60dd09a82e6284ad3e79ff0e78aa3277ce48b",
+        "modelVisiblePixels": 44974,
+        "detail": {
+          "centerLocal": [
+            2.3968085859582686,
+            10.32584066585622,
+            -5.075877194668379
+          ],
+          "extentM": [
+            5.872337629140448,
+            4.551061662583847
+          ],
+          "pocketUV": [
+            0.723404255319149,
+            0.1836734693877551,
+            0.9787234042553191,
+            0.23129251700680273
+          ],
+          "actualModelVisiblePixels": 190755
+        }
+      },
+      "candidate": {
+        "binarySHA256": "9f179f880e020b6ad4a56c87baf1d382efd65e461d49e44c9b4da4dcfed9154e",
+        "modelVisiblePixels": 44974,
+        "detail": {
+          "centerLocal": [
+            2.3968085859582686,
+            10.32584066585622,
+            -5.075877194668379
+          ],
+          "extentM": [
+            5.872337629140448,
+            4.551061662583847
+          ],
+          "pocketUV": [
+            0.723404255319149,
+            0.1836734693877551,
+            0.9787234042553191,
+            0.23129251700680273
+          ],
+          "actualModelVisiblePixels": 190755
+        }
+      }
+    },
+    {
+      "file": "07-low-bridge-phase68-gallery-face.glb",
+      "orthographicSourceNormalDirection": [
+        0.5351289752927909,
+        0.18935332971898755,
+        0.8232753466042937
+      ],
+      "extentM": [
+        12.06461672803476,
+        25.87607470678727
+      ],
+      "stock": {
+        "binarySHA256": "14fcfd609630060c40258a145da21afd65c432631b057e63472c07962b227d73",
+        "modelVisiblePixels": 55298,
+        "detail": {
+          "centerLocal": [
+            3.0492857578822523,
+            7.439999999999998,
+            4.500996765136719
+          ],
+          "extentM": [
+            4.799999999999999,
+            3.7199999999999993
+          ],
+          "pocketUV": [
+            0.7428571428571429,
+            0.14,
+            0.9714285714285714,
+            0.24
+          ],
+          "actualModelVisiblePixels": 291600
+        }
+      },
+      "candidate": {
+        "binarySHA256": "e5f57dfec2fb687911cbfae2ff0b62eba0a1f6c63cff0a0c6ce485f619fdfa5c",
+        "modelVisiblePixels": 55298,
+        "detail": {
+          "centerLocal": [
+            3.0492857578822523,
+            7.439999999999998,
+            4.500996765136719
+          ],
+          "extentM": [
+            4.799999999999999,
+            3.7199999999999993
+          ],
+          "pocketUV": [
+            0.7428571428571429,
+            0.14,
+            0.9714285714285714,
+            0.24
+          ],
+          "actualModelVisiblePixels": 291600
+        }
+      }
+    },
+    {
+      "file": "12-carp-cables-phase68-short-facade.glb",
+      "orthographicSourceNormalDirection": [
+        -0.6100162625305957,
+        0.18935332971898755,
+        -0.769431917698074
+      ],
+      "extentM": [
+        14.895789272409763,
+        20.006975688426735
+      ],
+      "stock": {
+        "binarySHA256": "54c6c2204f20b2ef474afeb4060cf0143df0c2900637b2c52519fbd2bb4cc12e",
+        "modelVisiblePixels": 86054,
+        "detail": {
+          "centerLocal": [
+            0.5874902426979816,
+            6.927083333333314,
+            -5.47930306729404
+          ],
+          "extentM": [
+            4.396085639144908,
+            3.4069663703373037
+          ],
+          "pocketUV": [
+            0.29545454545454547,
+            0.06944444444444445,
+            0.5,
+            0.1388888888888889
+          ],
+          "actualModelVisiblePixels": 291600
+        }
+      },
+      "candidate": {
+        "binarySHA256": "81d0aa2798519ef77d1c3e25078e5b732752809fb241504b9f94e5c3a86ba621",
+        "modelVisiblePixels": 86054,
+        "detail": {
+          "centerLocal": [
+            0.5874902426979816,
+            6.927083333333314,
+            -5.47930306729404
+          ],
+          "extentM": [
+            4.396085639144908,
+            3.4069663703373037
+          ],
+          "pocketUV": [
+            0.29545454545454547,
+            0.06944444444444445,
+            0.5,
+            0.1388888888888889
+          ],
+          "actualModelVisiblePixels": 291600
+        }
+      }
+    },
+    {
+      "file": "10-upper-city-phase64-wide-panel.glb",
+      "orthographicSourceNormalDirection": [
+        0.2717400996098209,
+        0.18935332971898755,
+        -0.9435584956897887
+      ],
+      "extentM": [
+        18.676331500621025,
+        24.464099166241486
+      ],
+      "stock": {
+        "binarySHA256": "13c0a78afa6e6e5f61909db35f65dcab6f1daae5be7e1b1faf536e7a220957af",
+        "modelVisiblePixels": 88128,
+        "detail": {
+          "centerLocal": [
+            0.3733267241931344,
+            -2.8988764044943878,
+            -8.349510145593861
+          ],
+          "extentM": [
+            7.247191011235953,
+            5.616573033707864
+          ],
+          "pocketUV": [
+            0.8360655737704918,
+            0.550561797752809,
+            0.9836065573770492,
+            0.7191011235955056
+          ],
+          "actualModelVisiblePixels": 291600
+        }
+      },
+      "candidate": {
+        "binarySHA256": "c05b9742b6d0e38db6ce07557598c2d8684a8bb7424a04880180ead6f47ccef6",
+        "modelVisiblePixels": 88126,
+        "detail": {
+          "centerLocal": [
+            0.3733267241931344,
+            -2.8988764044943878,
+            -8.349510145593861
+          ],
+          "extentM": [
+            7.247191011235953,
+            5.616573033707864
+          ],
+          "pocketUV": [
+            0.8360655737704918,
+            0.550561797752809,
+            0.9836065573770492,
+            0.7191011235955056
+          ],
+          "actualModelVisiblePixels": 291600
+        }
+      }
+    },
+    {
+      "file": "02-still-pool-lower-core-slim-plinth.glb",
+      "orthographicSourceNormalDirection": [
+        -0.4739370499478805,
+        0.18935332971898755,
+        -0.859958713666553
+      ],
+      "extentM": [
+        11.146604854864481,
+        34.366007907971294
+      ],
+      "stock": {
+        "binarySHA256": "90559b3e231c45a1e63fb3d1ec1f3e9719d2d60f1ea73e54e5352badea571711",
+        "modelVisiblePixels": 39016,
+        "detail": {
+          "centerLocal": [
+            0.683888641357413,
+            -9.664232306932888,
+            -2.645321258544925
+          ],
+          "extentM": [
+            5.879995968461135,
+            4.55699687555738
+          ],
+          "pocketUV": [
+            0.4,
+            0.7664233576642335,
+            0.7,
+            0.8175182481751825
+          ],
+          "actualModelVisiblePixels": 261630
+        }
+      },
+      "candidate": {
+        "binarySHA256": "58ddadbbf7b62e84b570a57d39cf5ac4977c215e35456db818d74420d1d7c7b3",
+        "modelVisiblePixels": 39016,
+        "detail": {
+          "centerLocal": [
+            0.683888641357413,
+            -9.664232306932888,
+            -2.645321258544925
+          ],
+          "extentM": [
+            5.879995968461135,
+            4.55699687555738
+          ],
+          "pocketUV": [
+            0.4,
+            0.7664233576642335,
+            0.7,
+            0.8175182481751825
+          ],
+          "actualModelVisiblePixels": 261630
+        }
+      }
+    },
+    {
+      "file": "04-still-pool-phase72-spandrel-belt.glb",
+      "orthographicSourceNormalDirection": [
+        -0.505204234718327,
+        0.18935332971898755,
+        -0.8419703069271516
+      ],
+      "extentM": [
+        12.595561009738065,
+        25.922715451387553
+      ],
+      "stock": {
+        "binarySHA256": "bc87132afdee50f27b3ce9984f0534e1462da6c5a7c8d899052f99ebb02b5e7f",
+        "modelVisiblePixels": 57998,
+        "detail": {
+          "centerLocal": [
+            3.0637524726681704,
+            -7.711998901367224,
+            -3.755843980742668
+          ],
+          "extentM": [
+            7.317074921884842,
+            5.6707330644607525
+          ],
+          "pocketUV": [
+            0.6097560975609756,
+            0.77,
+            0.975609756097561,
+            0.87
+          ],
+          "actualModelVisiblePixels": 189540
+        }
+      },
+      "candidate": {
+        "binarySHA256": "9a2afc44117f336398e951fb63cf22cca590e63d1d1ba7586b4afd96df9e3825",
+        "modelVisiblePixels": 57998,
+        "detail": {
+          "centerLocal": [
+            3.0637524726681704,
+            -7.711998901367224,
+            -3.755843980742668
+          ],
+          "extentM": [
+            7.317074921884842,
+            5.6707330644607525
+          ],
+          "pocketUV": [
+            0.6097560975609756,
+            0.77,
+            0.975609756097561,
+            0.87
+          ],
+          "actualModelVisiblePixels": 189540
+        }
+      }
+    },
+    {
+      "file": "03-still-pool-phase71-jamb-rebates.glb",
+      "orthographicSourceNormalDirection": [
+        -0.4739370442569903,
+        0.18935332971898755,
+        -0.8599587168028939
+      ],
+      "extentM": [
+        11.314293589895586,
+        16.859571028218983
+      ],
+      "stock": {
+        "binarySHA256": "ffbefc3bd0f518c6431e280170e77b6ab5422fd9a5aff6b1776036ff80c04790",
+        "modelVisiblePixels": 78256,
+        "detail": {
+          "centerLocal": [
+            3.7224243967940254,
+            -2.904755801246324,
+            -2.424102405082891
+          ],
+          "extentM": [
+            7.261904761904763,
+            5.627976190476192
+          ],
+          "pocketUV": [
+            0.7317073170731707,
+            0.5714285714285714,
+            0.975609756097561,
+            0.8095238095238095
+          ],
+          "actualModelVisiblePixels": 176985
+        }
+      },
+      "candidate": {
+        "binarySHA256": "de2ac0fa1c68b321836169304ee8201ca78d47625658ad6216de0b3df21ec8e5",
+        "modelVisiblePixels": 78256,
+        "detail": {
+          "centerLocal": [
+            3.7224243967940254,
+            -2.904755801246324,
+            -2.424102405082891
+          ],
+          "extentM": [
+            7.261904761904763,
+            5.627976190476192
+          ],
+          "pocketUV": [
+            0.7317073170731707,
+            0.5714285714285714,
+            0.975609756097561,
+            0.8095238095238095
+          ],
+          "actualModelVisiblePixels": 176985
+        }
+      }
+    },
+    {
+      "file": "05-harbour-phase68-tall-narrow-cassettes.glb",
+      "orthographicSourceNormalDirection": [
+        0.8475953710381313,
+        0.18935332971898755,
+        -0.49570899075875624
+      ],
+      "extentM": [
+        12.807226457711124,
+        35.524639892171166
+      ],
+      "stock": {
+        "binarySHA256": "0f042c5892e3098126dfcb3198faef4f5c5bc4fd712331a9182fbf22304de6a7",
+        "modelVisiblePixels": 42758,
+        "detail": {
+          "centerLocal": [
+            5.628654220581041,
+            -12.050359712230204,
+            2.705948883056635
+          ],
+          "extentM": [
+            4.874999099752771,
+            3.778124302308398
+          ],
+          "pocketUV": [
+            0.65625,
+            0.841726618705036,
+            0.96875,
+            0.8776978417266187
+          ],
+          "actualModelVisiblePixels": 191970
+        }
+      },
+      "candidate": {
+        "binarySHA256": "f19d3a482a40a53614d67d3ea435b646cfb59747e9124e81662416aa4e924b16",
+        "modelVisiblePixels": 42758,
+        "detail": {
+          "centerLocal": [
+            5.628654220581041,
+            -12.050359712230204,
+            2.705948883056635
+          ],
+          "extentM": [
+            4.874999099752771,
+            3.778124302308398
+          ],
+          "pocketUV": [
+            0.65625,
+            0.841726618705036,
+            0.96875,
+            0.8776978417266187
+          ],
+          "actualModelVisiblePixels": 191970
+        }
+      }
+    },
+    {
+      "file": "06-harbour-phase68-tall-wide-cassettes.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8290452303113145,
+        0.18935332971898755,
+        0.5261457237518822
+      ],
+      "extentM": [
+        18.676331570787415,
+        43.7095159398148
+      ],
+      "stock": {
+        "binarySHA256": "384cc91cc4b914919ced5572d00ebef35b300721ee686c107fb51b5030829b30",
+        "modelVisiblePixels": 50862,
+        "detail": {
+          "centerLocal": [
+            -5.712726662557628,
+            -9.854384376570522,
+            -3.4590416609967463
+          ],
+          "extentM": [
+            6.249123735037467,
+            4.843070894654037
+          ],
+          "pocketUV": [
+            0.18032786885245902,
+            0.7017543859649122,
+            0.36065573770491804,
+            0.7777777777777778
+          ],
+          "actualModelVisiblePixels": 244620
+        }
+      },
+      "candidate": {
+        "binarySHA256": "516abe0fe45ab69c9ba28cf8c46810b82d525c1a6a20553de828c5a71e9133b2",
+        "modelVisiblePixels": 50862,
+        "detail": {
+          "centerLocal": [
+            -5.712726662557628,
+            -9.854384376570522,
+            -3.4590416609967463
+          ],
+          "extentM": [
+            6.249123735037467,
+            4.843070894654037
+          ],
+          "pocketUV": [
+            0.18032786885245902,
+            0.7017543859649122,
+            0.36065573770491804,
+            0.7777777777777778
+          ],
+          "actualModelVisiblePixels": 244620
+        }
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

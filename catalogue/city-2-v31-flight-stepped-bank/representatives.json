@@ -1,0 +1,220 @@
+[
+  {
+    "file": "04-core-racetrack-rebate.glb",
+    "faceId": 0,
+    "source": {
+      "piece": "22089",
+      "row": 260788,
+      "activePieceIndex": 21939,
+      "group": "2664",
+      "cell": "5,3,1",
+      "center": [
+        114.965,
+        248.05,
+        -131.596
+      ],
+      "half": [
+        3.206,
+        2.05,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 1,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "de9db69ab5a8cef2240f63f404409022a5619af229dab71c57ecd5f306488473",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 57
+    },
+    "design": "04-core-racetrack-rebate",
+    "triangles": 34,
+    "vertices": 102,
+    "sha256": "c3b41dc265f1708605a4799afa498ccba37502bf519750e458aa6fac922dce48"
+  },
+  {
+    "file": "01-lower-twin-jamb-recess.glb",
+    "faceId": 190,
+    "source": {
+      "piece": "22077",
+      "row": 260776,
+      "activePieceIndex": 21927,
+      "group": "2664",
+      "cell": "5,4,2",
+      "center": [
+        117.792,
+        267.65,
+        -119.191
+      ],
+      "half": [
+        3.039,
+        3.65,
+        4.37
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7104924923820097,
+        "z": 0,
+        "w": 0.7037047806209646
+      },
+      "face": 1,
+      "paint": {
+        "as": 64,
+        "tint": 100,
+        "pitch": 2.9
+      },
+      "meshHash": "4c241f8e09b639f9e4145e5467d4c16d87d45ef33c14d3fdb910e0998ad330c1",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 139
+    },
+    "design": "01-lower-twin-jamb-recess",
+    "triangles": 128,
+    "vertices": 384,
+    "sha256": "8a79d5bf9f4d0ebff720a002b4f3d509139a3950bb1df8b82ea1be6d718cd717"
+  },
+  {
+    "file": "05-slab-drip-channel.glb",
+    "faceId": 164,
+    "source": {
+      "piece": "22144",
+      "row": 260843,
+      "activePieceIndex": 21994,
+      "group": "2664",
+      "cell": "5,5,1",
+      "center": [
+        117.008,
+        324.1,
+        -138.028
+      ],
+      "half": [
+        3.206,
+        0.3,
+        8.308
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 1,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "5341c0482f84361ea56fdb789fb2b6b89ba5d6a51550d6f58d42388e34208ef5",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 128
+    },
+    "design": "05-slab-drip-channel",
+    "triangles": 26,
+    "vertices": 78,
+    "sha256": "5e4a74a146b377d3f106034c7b0d846392a30d7978660baf65279e4ecfcf596a"
+  },
+  {
+    "file": "02-mid-housing-fan-spandrel.glb",
+    "faceId": 46,
+    "source": {
+      "piece": "22108",
+      "row": 260807,
+      "activePieceIndex": 21958,
+      "group": "2664",
+      "cell": "5,4,1",
+      "center": [
+        116.288,
+        299.05,
+        -131.596
+      ],
+      "half": [
+        3.206,
+        4.45,
+        7.588
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 1,
+      "paint": {
+        "as": 66,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "b82257b700f93e60ab014462b0a5c6595daed7e9d23f8eac15dfb181d861b5ea",
+      "phase": 0.16666666666666666,
+      "coords": [
+        0,
+        5
+      ],
+      "own": 141
+    },
+    "design": "02-mid-housing-fan-spandrel",
+    "triangles": 112,
+    "vertices": 336,
+    "sha256": "d9bf6f3938e50fcf55f769efc470b8637c56d345d82fafd0e1083813b8228814"
+  },
+  {
+    "file": "03-upper-clerestory-shingle.glb",
+    "faceId": 162,
+    "source": {
+      "piece": "22143",
+      "row": 260842,
+      "activePieceIndex": 21993,
+      "group": "2664",
+      "cell": "5,5,1",
+      "center": [
+        117.008,
+        321.2,
+        -138.028
+      ],
+      "half": [
+        3.206,
+        2.6,
+        8.308
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 1,
+      "paint": {
+        "as": 66,
+        "tint": 52,
+        "pitch": 2.9
+      },
+      "meshHash": "66d776846b38d63472be68d0eda41adaf7c33aa8b0890f99ccaffc9a4458bc34",
+      "phase": 0.16666666666666666,
+      "coords": [
+        0,
+        6
+      ],
+      "own": 184
+    },
+    "design": "03-upper-clerestory-shingle",
+    "triangles": 78,
+    "vertices": 234,
+    "sha256": "5701d497f4bde417bd453be4636de767a53b6c2ca2446d483af6609815e251bd"
+  }
+]

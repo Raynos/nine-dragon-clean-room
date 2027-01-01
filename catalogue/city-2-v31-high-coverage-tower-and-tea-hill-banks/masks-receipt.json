@@ -1,0 +1,59 @@
+{
+  "source": "golden/masks",
+  "exactSourceCamera": [
+    130.1541809127216,
+    193.60000000000002,
+    -4.730993321392918
+  ],
+  "target": [
+    116.01204528899065,
+    193.60000000000002,
+    9.411142302338014
+  ],
+  "fov": 52,
+  "sourceTriangles": 633581,
+  "contextCells": 97,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 6877,
+  "trialTargetVisiblePixels": 6871,
+  "stockVisibleOwnerFaces": 6,
+  "trialVisibleOwnerFaces": 6,
+  "exactGuardScreenPixels": 4703,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 4703,
+  "fullFrameSignificantChangePixels": 981,
+  "fullFrameSignificantChangePercent": 0.1703125,
+  "recessGeomPixels": 5,
+  "visibleGeomPixelsByDesign": {
+    "07-whole-city-broad-backed-buttress": 0,
+    "05-station-tower-stepped-rebates": 0,
+    "01-mask-tower-split-reed": 0,
+    "02-mask-tower-coped-deck": 0,
+    "08-own-window-standing-lap-shell": 0,
+    "06-own-window-sill-cassette": 0,
+    "11-tea-hill-stone-plinth-coursing": 0,
+    "03-square-crown-splayed-supports": 0,
+    "09-tea-hill-faceted-lintel-bank": 0,
+    "10-tea-hill-tall-pier-bank": 5
+  },
+  "visibleStockOwnerPixelCounts": {
+    "68": 1054,
+    "71": 5166,
+    "97": 234,
+    "99": 172,
+    "101": 71,
+    "103": 180
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "68": 1054,
+    "71": 5166,
+    "97": 234,
+    "99": 172,
+    "101": 65,
+    "103": 180
+  },
+  "occlusionTransitionPixels": 6,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

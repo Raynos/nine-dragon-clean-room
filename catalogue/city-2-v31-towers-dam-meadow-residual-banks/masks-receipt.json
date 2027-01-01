@@ -1,0 +1,61 @@
+{
+  "source": "golden/masks",
+  "exactSourceCamera": [
+    130.1541809127216,
+    193.60000000000002,
+    -4.730993321392918
+  ],
+  "target": [
+    116.01204528899065,
+    193.60000000000002,
+    9.411142302338014
+  ],
+  "fov": 52,
+  "sourceTriangles": 633581,
+  "contextCells": 97,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 10125,
+  "trialTargetVisiblePixels": 10119,
+  "stockVisibleOwnerFaces": 8,
+  "trialVisibleOwnerFaces": 8,
+  "exactGuardScreenPixels": 7784,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 7784,
+  "fullFrameSignificantChangePixels": 1449,
+  "fullFrameSignificantChangePercent": 0.2515625,
+  "recessGeomPixels": 414,
+  "visibleGeomPixelsByDesign": {
+    "01-terrace-tower-reed-stack": 0,
+    "02-market-tower-raked-spandrel": 319,
+    "06-tower-edge-double-step": 95,
+    "07-meadow-terrace-drip-edge": 0,
+    "04-meadow-shouldered-cassette": 0,
+    "03-meadow-low-sill-bands": 0,
+    "08-meadow-closed-foundation-recess": 0,
+    "05-meadow-folded-bearing-shell": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "4": 625,
+    "7": 696,
+    "8": 3129,
+    "11": 5554,
+    "13": 95,
+    "15": 20,
+    "18": 4,
+    "20": 2
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "4": 625,
+    "7": 694,
+    "8": 3127,
+    "11": 5554,
+    "13": 93,
+    "15": 20,
+    "18": 4,
+    "20": 2
+  },
+  "occlusionTransitionPixels": 6,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

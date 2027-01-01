@@ -1,0 +1,69 @@
+{
+  "priorMain": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "exactSelected": 69,
+  "primaryB29": {
+    "authoredClearWallSamples": 887,
+    "authoredWallByLens": {
+      "golden/bridges": 250,
+      "golden/from-the-temple": 18,
+      "golden/own-window": 305,
+      "golden/whole-city": 314
+    },
+    "closedRegisterAssociationCount": 748,
+    "coverRiskOwnerCountByLens": {},
+    "groupCount": 3,
+    "phaseCounts": {
+      "68": 1,
+      "80": 28
+    },
+    "primaryAuthoredLens": "golden/whole-city",
+    "wholeOwnerCount": 29
+  },
+  "reserve40": {
+    "authoredClearWallSamples": 978,
+    "authoredWallByLens": {
+      "golden/masks": 45,
+      "golden/own-window": 55,
+      "golden/tea-hill": 401,
+      "golden/whole-city": 419,
+      "zone/low-bridge": 58
+    },
+    "closedRegisterAssociationCount": 385,
+    "coverRiskOwnerCountByLens": {},
+    "groupCount": 15,
+    "phaseCounts": {
+      "64": 4,
+      "66": 4,
+      "68": 8,
+      "71": 2,
+      "72": 4,
+      "73": 2,
+      "74": 2,
+      "75": 2,
+      "80": 12
+    },
+    "primaryAuthoredLens": "golden/whole-city",
+    "wholeOwnerCount": 40
+  },
+  "groups": [
+    "1162",
+    "1843",
+    "1961",
+    "2296",
+    "2299",
+    "2388",
+    "2612",
+    "3138",
+    "3139",
+    "3142",
+    "3143",
+    "3145",
+    "3146",
+    "3147",
+    "3148",
+    "3829",
+    "5043",
+    "5058"
+  ],
+  "planningPackageSHA256": "409aef36dbbeccdc8af7a49bcfcfe859f69b32863817842463a314966bcc3708"
+}

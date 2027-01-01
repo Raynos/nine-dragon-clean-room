@@ -1,0 +1,21 @@
+{
+  "pin": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "group": "5053",
+  "releaseSha256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "sourceFaces": 136,
+  "sourceRows": 34,
+  "priorHitRowsMapped": 4,
+  "sourceCuts": 289,
+  "addedTriangles": 0,
+  "scope": "Stock source face CPU proxy, exact train-bridge eye and axis, partial face-only diagram; approximate light, no surrounding city/near handoff/production shader. Nominal and matched actual aperture texel union unchanged.",
+  "workerFootprints": 533,
+  "faces": 136,
+  "nominalProtectedTexels": 2332548,
+  "actualProtectedTexels": 405071,
+  "unionProtectedTexels": 2338044,
+  "changedOpaqueTexels": 2675460,
+  "projectedFaces": 29,
+  "untouchedProtectedMask": true,
+  "zeroNewGeometryTriangles": true,
+  "liveRendererTested": false
+}

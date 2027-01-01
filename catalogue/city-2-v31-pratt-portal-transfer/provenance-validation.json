@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "candidateNativeExactKeys": 1,
+  "candidateStableOwners": 1,
+  "priorQueueSHA256": "9ca01b262083419dd556e12bde6000d3d05e788c727f015f15c32521ed9c4dcf",
+  "priorSelectedOrHeldOverlap": 0,
+  "wholeOwnerSameNativeRow": true,
+  "sourceCameraEvidence": "H11 full current 33-lens source receipt; reconstructed current Cells.make CPU scene from exact prior authored source lens; release unchanged"
+}

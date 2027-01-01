@@ -1,0 +1,3 @@
+# Coordinated traditional residence room furnishings
+
+Six original complete distinct indexed local PBR GLB model families: brass wedding bed, carved blackwood settle, folded privacy curtain, mirrored wood wardrobe, red altar cabinet, vintage CRT television stand. Independently parsed and checked for finite geometry/winding and no duplicate normalized geometry or file bytes in the current cohort. Exact source fixtures mapped to original room and collision envelopes, original layout and interactions retained. Actual source stock-context triangle attributes preserved independently; source-specific data remains private. Model candidates, not production integration or gameplay; source-matched visual review separate.

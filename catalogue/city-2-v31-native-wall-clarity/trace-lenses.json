@@ -1,0 +1,206 @@
+[
+  {
+    "id": "trace/wide-plus4s",
+    "kind": "actual recorded game camera trace pose, rounded in published controls.csv; stock source reprojected, not exact archive still or live recreation",
+    "eyes": [
+      7.29333,
+      262.50717,
+      114.73529
+    ],
+    "target": [
+      -1.2628505045985383,
+      267.0029099972869,
+      97.22586119579503
+    ],
+    "up": [
+      0.09869600517798954,
+      0.974407925188153,
+      0.20196111975433592
+    ],
+    "quaternion": [
+      -0.11021022912730453,
+      -0.22387046542718145,
+      0.025490052993875262,
+      -0.9680320125406461
+    ],
+    "feet": {
+      "x": 4.39693,
+      "y": 261.9218,
+      "z": 110.2431
+    },
+    "fov": 52,
+    "phone": false,
+    "sourcePath": "docs/night/galleries/controls.csv",
+    "sourceGitBlob": "4264ba6853b265817e21cdd5bb041953b17bc357",
+    "sourceSHA256": "b64a531e27f344f29d4aac0d927031081042b9e71c03d8657c1853c9e210bd7f",
+    "sourceLine": 66,
+    "simulationSeconds": 13.78333,
+    "secondsFromFirstTraceSample": 4,
+    "row": {
+      "view": "wide",
+      "elapsed_ms": "3993.49383",
+      "simulation_s": "13.78333",
+      "x": "4.39693",
+      "y": "261.9218",
+      "z": "110.2431",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "3.38109",
+      "yaw": "6.7305",
+      "hands_off": "16.18256",
+      "eye_x": "7.29333",
+      "eye_y": "262.50717",
+      "eye_z": "114.73529",
+      "qx": "-0.11021",
+      "qy": "-0.22387",
+      "qz": "0.02549",
+      "qw": "-0.96803",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": "",
+      "sourceLine": 66
+    }
+  },
+  {
+    "id": "trace/wide-plus7s",
+    "kind": "actual recorded game camera trace pose, rounded in published controls.csv; stock source reprojected, not exact archive still or live recreation",
+    "eyes": [
+      2.28267,
+      264.72739,
+      109.10007
+    ],
+    "target": [
+      -13.955022606213802,
+      253.13592140715238,
+      107.69465380287673
+    ],
+    "up": [
+      -0.5774141275588556,
+      0.8149200203873027,
+      -0.04998285373409217
+    ],
+    "quaternion": [
+      0.22418909067968282,
+      -0.6438973883252945,
+      -0.20561916600007307,
+      -0.7020371525079822
+    ],
+    "feet": {
+      "x": -3.23576,
+      "y": 259.06526,
+      "z": 109.26164
+    },
+    "fov": 52,
+    "phone": false,
+    "sourcePath": "docs/night/galleries/controls.csv",
+    "sourceGitBlob": "4264ba6853b265817e21cdd5bb041953b17bc357",
+    "sourceSHA256": "b64a531e27f344f29d4aac0d927031081042b9e71c03d8657c1853c9e210bd7f",
+    "sourceLine": 118,
+    "simulationSeconds": 16.76667,
+    "secondsFromFirstTraceSample": 6.983340000000002,
+    "row": {
+      "view": "wide",
+      "elapsed_ms": "6990.68154",
+      "simulation_s": "16.76667",
+      "x": "-3.23576",
+      "y": "259.06526",
+      "z": "109.26164",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "4.60663",
+      "yaw": "7.76725",
+      "hands_off": "19.16576",
+      "eye_x": "2.28267",
+      "eye_y": "264.72739",
+      "eye_z": "109.10007",
+      "qx": "0.22419",
+      "qy": "-0.6439",
+      "qz": "-0.20562",
+      "qw": "-0.70204",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": "",
+      "sourceLine": 118
+    }
+  },
+  {
+    "id": "trace/touch-plus14s",
+    "kind": "actual recorded game camera trace pose, rounded in published controls.csv; stock source reprojected, not exact archive still or live recreation",
+    "eyes": [
+      -11.06507,
+      262.07896,
+      118.79925
+    ],
+    "target": [
+      -11.804002040143189,
+      249.3121726167929,
+      103.42189264081654
+    ],
+    "up": [
+      -0.030628032738143275,
+      0.7697550582551875,
+      -0.6376041670983212
+    ],
+    "quaternion": [
+      0.3391993683944041,
+      -0.022579957955028433,
+      -0.008139984842955333,
+      -0.9404082489144503
+    ],
+    "feet": {
+      "x": -11.73548,
+      "y": 254.84021,
+      "z": 112.44867
+    },
+    "fov": 74,
+    "phone": true,
+    "sourcePath": "docs/night/galleries/controls.csv",
+    "sourceGitBlob": "4264ba6853b265817e21cdd5bb041953b17bc357",
+    "sourceSHA256": "b64a531e27f344f29d4aac0d927031081042b9e71c03d8657c1853c9e210bd7f",
+    "sourceLine": 1008,
+    "simulationSeconds": 21.86667,
+    "secondsFromFirstTraceSample": 14,
+    "row": {
+      "view": "touch",
+      "elapsed_ms": "13987.60938",
+      "simulation_s": "21.86667",
+      "x": "-11.73548",
+      "y": "254.84021",
+      "z": "112.44867",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "3.39721",
+      "yaw": "6.33561",
+      "hands_off": "23.3323",
+      "eye_x": "-11.06507",
+      "eye_y": "262.07896",
+      "eye_z": "118.79925",
+      "qx": "0.3392",
+      "qy": "-0.02258",
+      "qz": "-0.00814",
+      "qw": "-0.94041",
+      "fov": "74",
+      "hp": "100",
+      "pitch": "-0.48234",
+      "vy": "-2.6",
+      "opened": "1",
+      "spray_quads": "11",
+      "scarf_dx": "0.14705",
+      "scarf_dy": "-0.00316",
+      "scarf_dz": "-0.07951",
+      "sourceLine": 1008
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "priorArt": "5a796906cf29f43c5c089a894a79af011ff0dcf8",
+  "priorQueue": "nine-dragon-catalogue/city-2-v31-hour11-review/ranked-remaining-33-lens-owners.json.gz",
+  "priorExcerptSHA256": "fe6869b27487c1502b0fb7b275934dcd9e36a77418404c2e484be346d642c8a3",
+  "priorRows": 24,
+  "currentNativeRows": 24,
+  "priorMappedOverlap": 0,
+  "exactSourceMeshHashRejoins": 24,
+  "actualMappedOwners": 24,
+  "geometryOwners": 24,
+  "materialOwners": 24,
+  "fullyHeldOwners": 0,
+  "groups": {
+    "212": {
+      "faces": 96,
+      "stockHeldUnknownWorker": 15,
+      "geometryFaces": 50,
+      "pockets": 318,
+      "changedMaterialFaces": 78,
+      "changedTexels": 275659,
+      "changedM2": 3488.6360974951235,
+      "changedGeometryM2": 981.6487507105127,
+      "exactOwners": 24,
+      "actualMappedOwners": 24,
+      "geometryOwners": 24,
+      "materialOwners": 24,
+      "fullyHeldOwners": 0
+    }
+  },
+  "scope": "Only rows marked exact residual uncovered in prior committed 33-lens nonduplication audit and independently joined to current native physical signature+hash; not a count of unique architectural designs, windows remastered, installations or game-ready live production."
+}

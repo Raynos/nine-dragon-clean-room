@@ -1,0 +1,393 @@
+{
+  "scope": "Actual current native single-sample source authored viewport at fixed scale; raw CDP native GPU screenshot and same-render RGBA16F original data. Derived deterministic linear box RGB display is separate, not raw screenshot. Exact same-strategy comparisons only, H21 hardware-MSAA hold not cleared by this experiment; not gameplay.",
+  "lens": "replay-first-174k-tri",
+  "samplePolicy": "native single sample; fixed 2x2 grid if scale2, no hardware MSAA",
+  "scale": 2,
+  "nativeSize": [
+    1120,
+    700
+  ],
+  "derivedDisplaySize": [
+    560,
+    350
+  ],
+  "viewportCrop": {
+    "virtualWidth": 1920,
+    "virtualHeight": 1200,
+    "x": 384,
+    "y": 80,
+    "width": 560,
+    "height": 350
+  },
+  "completeControls": true,
+  "gpuBuffersIdenticalAllAvailableModes": true,
+  "gpuBytes": 10893048,
+  "owners": 90,
+  "targetCells": 4,
+  "contextCells": 38,
+  "triangles": 174549,
+  "taggedTriangles": 720,
+  "projectedTriangles": 638,
+  "nativeSupportPixels": 126775,
+  "derivedDisplaySupportPixels": 31810,
+  "comparisons": {
+    "cold-stock__stock-a": {
+      "nativeRaster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "resolveLinearExact": true,
+      "resolveRGBExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "derivedDisplay": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "stock-a__stock-b": {
+      "nativeRaster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "resolveLinearExact": true,
+      "resolveRGBExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "derivedDisplay": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "stock-a__stock-c": {
+      "nativeRaster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "resolveLinearExact": true,
+      "resolveRGBExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "derivedDisplay": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "stock-a__analytic-noop": {
+      "nativeRaster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "resolveLinearExact": true,
+      "resolveRGBExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d"
+      },
+      "derivedDisplay": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "analytic-a__analytic-b": {
+      "nativeRaster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "resolveLinearExact": true,
+      "resolveRGBExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "031bed60f4d8a70ee59772f63a21fefe01734ccd22fe82dd4621415a8d014fdc"
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "031bed60f4d8a70ee59772f63a21fefe01734ccd22fe82dd4621415a8d014fdc",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "derivedDisplay": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "stock-a__restored-a": {
+      "nativeRaster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "resolveLinearExact": true,
+      "resolveRGBExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "derivedDisplay": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "stock-a__restored-b": {
+      "nativeRaster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "resolveLinearExact": true,
+      "resolveRGBExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "derivedDisplay": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "restored-a__restored-b": {
+      "nativeRaster": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": true,
+      "resolveLinearExact": true,
+      "resolveRGBExact": true,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d",
+        "sameModeFirstChangedPixels": 0,
+        "sameModeFirstChangedComponents": 0
+      },
+      "derivedDisplay": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    },
+    "analytic-noop__analytic-a": {
+      "nativeRaster": {
+        "pixels": 27395,
+        "atLeast8": 27387,
+        "max": 43
+      },
+      "nativeOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      },
+      "linearReadbackExact": false,
+      "resolveLinearExact": false,
+      "resolveRGBExact": false,
+      "linearA": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "5104fe87fc32afc925a9c6df1507e6793ae360648db75cc6ad1f5c6d548fc68d"
+      },
+      "linearB": {
+        "format": "rgba16float",
+        "bytes": 6272000,
+        "sha256": "031bed60f4d8a70ee59772f63a21fefe01734ccd22fe82dd4621415a8d014fdc"
+      },
+      "derivedDisplay": {
+        "pixels": 9052,
+        "atLeast8": 8410,
+        "max": 43
+      },
+      "derivedDisplayOffTargetUnion": {
+        "pixels": 0,
+        "atLeast8": 0,
+        "max": 0
+      }
+    }
+  },
+  "availableFrames": [
+    "cold-stock",
+    "stock-a",
+    "stock-b",
+    "stock-c",
+    "analytic-noop",
+    "analytic-a",
+    "analytic-b",
+    "restored-a",
+    "restored-b"
+  ],
+  "missingFrames": [],
+  "strictThisStrategyPass": true,
+  "hardwareMSAAProductionHoldUnchanged": true,
+  "boardSHA256": "3030dfbf90e7348f7be765b4f6dd53ea54104a8c7c071bc9180b864c815e0689"
+}

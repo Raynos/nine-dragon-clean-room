@@ -1,0 +1,29 @@
+--- a/pages/city/look.ts
++++ b/pages/city/look.ts
+@@ -40,7 +40,7 @@
+ /** `normal`: as a material's normalNode has it, in the eye's space. What is left out stays as it was */
+ export type NearLook = (dot: Dot) => { colour: THREE.Node; normal?: THREE.Node; rough?: THREE.Node; metal?: THREE.Node; /** standing water, 0–1 */ film?: THREE.Node; /** light it throws back, added to what shines */ shine?: THREE.Node };
+ /** `lit`: how strongly all that shines does so, 0 to 1 */
+-export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook): THREE.MeshStandardNodeMaterial {
++export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook, useFacadePhase = false): THREE.MeshStandardNodeMaterial {
+   // (a hair further back than it is: whatever a district lays on the city's own floor, at the same height, lies on top. They fought for every pixel)
+   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), n = abs(normalWorldGeometry), p = positionWorld, t = attribute<'vec4'>('tone', 'vec4').mul(255);
+   // (the highest bit of the kind's byte is no part of the kind: it says that a corner lies at the high end of its face, src/page/cells.ts. Both are read at the corners: between two of them lies a mix)
+@@ -59,7 +59,7 @@
+     const paints = commonList(palette.map((v) => new THREE.Vector3(...[v >> 16, (v >> 8) & 255, v & 255].map((x) => Math.min(0.85, (x / 255) ** 2 * LIFT)))), 'vec3');
+     const paint = paints.element(floor(t.y.add(0.5)).toInt()) as unknown as V, home = as.greaterThan(63.5).and(as.lessThan(79.5)), back = as.greaterThan(79.5); dye = paint;
+     // the fronts of homes (storeys of 3 m, a window to every 2.9 m or so of wall, whose number along the wall comes with the corner) and of bare back walls (3.2 m): facade.ts
+-    const up = p.y.div(3).sub(as.sub(64).div(12)) as unknown as F, tall = select(back, float(3.2), float(3)) as unknown as F, floors = select(back, p.y.div(3.2), up) as unknown as F, un = floor(t.z), across = fract(t.z) as unknown as F, own = floor(t.w.add(0.5)), side = (fwidth(t.z) as unknown as F).max(0.004), soft = max(fwidth(p.y), 0.02) as unknown as F, storey = floor(floors);
++    const phaseZ = useFacadePhase ? attribute<'float'>('facadePhase', 'float') as unknown as F : t.z as unknown as F; const up = p.y.div(3).sub(as.sub(64).div(12)) as unknown as F, tall = select(back, float(3.2), float(3)) as unknown as F, floors = select(back, p.y.div(3.2), up) as unknown as F, un = floor(phaseZ), across = fract(phaseZ) as unknown as F, own = floor(t.w.add(0.5)), side = (fwidth(phaseZ) as unknown as F).max(0.004), soft = max(fwidth(p.y), 0.02) as unknown as F, storey = floor(floors);
+     const inside0 = p.xz.sub(normalWorldGeometry.xz.mul(.7)).div(26) as unknown as THREE.Node<'vec2'>;
+     const front0 = facade({ no: un, across, storey, high: fract(floors).mul(tall), tall, own, side, soft, base: paint, patch, stain, y: p.y, along, near: by, plot: inside0 }), /* (from afar the broad stains, 10 to 30 m each, are blots over a whole street of houses) */ wall = mix(worn(front0.colour as V), (front0.colour as V).mul(.84), (front0.far as F).mul(.75)) as unknown as V;
+     let q = select(is(0), concrete({ at: on, flat, own, base: paint, stain, patch, y: p.y, near: by, /* (`high` runs from 0 to 1 up a face; where nobody told its corners it stands still, and that is no step) */ tall: fwidth(p.y).div(max(fwidth(high), 1e-6)) }), paint) as unknown as V;
+@@ -138,7 +138,7 @@
+   const hewn = face.mul(lip.mul(0.5).sub(under.mul(0.4)).sub(crack.mul(0.45)).mul(close).add(1)).mul(mix(float(1), fine.a.mul(0.6).add(0.7), by)) as unknown as V, built = mix(hewn.mul(cut.mul(0.6).oneMinus()).mul(gloom.oneMinus()).mul(brow.mul(0.7).add(1)), vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.5).add(0.75)), masonry) as unknown as V;
+   c = select(as.equal(4), mix(mix(built.mul(wept.oneMinus()), mix(inHole, sides, reveal), mouth).mul(pores), mix(bare, (paved.xyz as unknown as V).mul(pores), level), moss), c) as unknown as V;
+   if (!near) { m.colorNode = c; return m; }
+-  const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: t.z as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(max(mouth, masonry), wept).oneMinus()), float(0)) as unknown as F, slab: { own: set.one, joint: set.joint, lean: set.lean } as unknown as Dot['slab'], indoors });
++  const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: (useFacadePhase ? attribute<'float'>('facadePhase', 'float') : t.z) as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(max(mouth, masonry), wept).oneMinus()), float(0)) as unknown as F, slab: { own: set.one, joint: set.joint, lean: set.lean } as unknown as Dot['slab'], indoors });
+   m.colorNode = made.colour as typeof m.colorNode; if (made.normal) m.normalNode = made.normal as typeof m.normalNode; if (made.rough) m.roughnessNode = made.rough as typeof m.roughnessNode; if (made.metal) m.metalnessNode = made.metal as typeof m.metalnessNode; if (made.shine) m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(made.shine as unknown as V) as unknown as V;
+   if (made.film) receiveFilm(m, made.film);
+   return m;

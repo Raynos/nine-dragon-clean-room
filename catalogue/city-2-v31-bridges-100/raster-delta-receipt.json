@@ -1,0 +1,102 @@
+{
+  "currentPin": "c7cd286cee4e531283634407392ca300b0b25588",
+  "scope": "Exact current packed native source context. CPU perspective raster, 2x resolution fixed lighting and source paint/nominal window proxy. No game shader or live image. Two arms use identical context and lens. Changed target pixels not live render proof.",
+  "results": {
+    "wide": {
+      "stock": {
+        "sourceNativeContextTriangles": 594296,
+        "targetTriangles": 36,
+        "totalTriangles": 594332,
+        "visibleTargetPixels2x": {
+          "376": 0,
+          "377": 32442,
+          "378": 5206
+        },
+        "imageSHA256": "bdf088f311d67837a18ddbdb94125ab76d28bb6f99d07ead9cd464f79f0213ce"
+      },
+      "candidate": {
+        "sourceNativeContextTriangles": 594296,
+        "targetTriangles": 2124,
+        "totalTriangles": 596420,
+        "visibleTargetPixels2x": {
+          "376": 0,
+          "377": 33133,
+          "378": 4388
+        },
+        "imageSHA256": "a38080da44929c0cdbc9f021e609f09722513c5b263b1d96eefe9423e375e84f"
+      },
+      "changedSupersamplesGte8": 8020,
+      "changedWithinStockOrCandidateTarget": 8020,
+      "changedOutsideTarget": 0,
+      "totalSupersamples": 3708800,
+      "targetProjectedBounds1220x760": [
+        335,
+        642,
+        432,
+        759
+      ],
+      "camera": {
+        "name": "wide",
+        "eye": [
+          -55,
+          150,
+          60
+        ],
+        "at": [
+          -40,
+          140,
+          -120
+        ],
+        "fov": 54
+      }
+    },
+    "detail": {
+      "stock": {
+        "sourceNativeContextTriangles": 594296,
+        "targetTriangles": 36,
+        "totalTriangles": 594332,
+        "visibleTargetPixels2x": {
+          "376": 212200,
+          "377": 247241,
+          "378": 39674
+        },
+        "imageSHA256": "6d0a28d69d5865a5cb91da136f7a320205af845b8ff66c61764cbd56a1fb541f"
+      },
+      "candidate": {
+        "sourceNativeContextTriangles": 594296,
+        "targetTriangles": 2124,
+        "totalTriangles": 596420,
+        "visibleTargetPixels2x": {
+          "376": 212144,
+          "377": 252481,
+          "378": 33473
+        },
+        "imageSHA256": "8de40e5c910106e451da15ee32bb85a6e34501f431295df5b603e9795d64fe56"
+      },
+      "changedSupersamplesGte8": 118591,
+      "changedWithinStockOrCandidateTarget": 118591,
+      "changedOutsideTarget": 0,
+      "totalSupersamples": 3708800,
+      "targetProjectedBounds1220x760": [
+        491,
+        151,
+        762,
+        759
+      ],
+      "camera": {
+        "name": "detail",
+        "eye": [
+          -55,
+          150,
+          60
+        ],
+        "at": [
+          -82.27,
+          88,
+          -59.79
+        ],
+        "fov": 18
+      }
+    }
+  }
+}

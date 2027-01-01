@@ -1,0 +1,594 @@
+{
+  "source": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "artBase": "fcd91532a574a8037f096e65169a20246db08aa9",
+  "finalPlacementSHA256": "003156326094cfd77e0fb2e55a57dd5edb58f8ffb188843903782a5cd6cd249c",
+  "fileCountExcludingManifest": 108,
+  "bytesExcludingManifest": 5029567,
+  "files": [
+    {
+      "file": "01-carp-on-cables-existing-banks.jpg",
+      "size": 379155,
+      "sha256": "330b7f37adf9a6440bcaceb15b070c296d67a37c1fdee54a4b2b04ab7f448078"
+    },
+    {
+      "file": "01-own-window-existing-banks.jpg",
+      "size": 314255,
+      "sha256": "b05f39b52f84998ea318e05154a157b3727d320eb2e8b086c7fd83e560cab0fc"
+    },
+    {
+      "file": "01-tall-backwall-gallery-spines.glb",
+      "size": 223732,
+      "sha256": "b2d1016944088e771bf4c451fa5d96400b21a558298b2ae419ff8026fa9e084c"
+    },
+    {
+      "file": "01-tea-hill-existing-banks.jpg",
+      "size": 249954,
+      "sha256": "58b4f44be3cb1de8b56f19d9af1fe744ae276b87e177eebeda2789138b165ec9"
+    },
+    {
+      "file": "01-whole-city-existing-banks.jpg",
+      "size": 235352,
+      "sha256": "1797049b8d8bd11b341d8f8b4a6bba728fe06c8622b1afed12b3aea031c3c1f8"
+    },
+    {
+      "file": "01-wide-3000ms-existing-banks.jpg",
+      "size": 355567,
+      "sha256": "5db724581bc17323734837409ecc0c671e878f7e1b96ccbb813aab0f402edfec"
+    },
+    {
+      "file": "02-bridge-backwall-fascia.glb",
+      "size": 76040,
+      "sha256": "e176c425289249d9d67eb35abf11ea7b2dddf95ee5a06299c39f3519aa4529c2"
+    },
+    {
+      "file": "03-existing-residual-295-matched.jpg",
+      "size": 220742,
+      "sha256": "ba198cf8f92e5b136c23d7eb7b5f4cc96f23e1b50ceec6a4dcd0e6ff151889ba"
+    },
+    {
+      "file": "03-upper-compact-six-metre-housing.glb",
+      "size": 44968,
+      "sha256": "e471f96f3aa0e85303f31fc7c0a97d41a9624ec6f7f5cf84ffca8ff62d3545c6"
+    },
+    {
+      "file": "04-secondary-model-families-01.jpg",
+      "size": 232829,
+      "sha256": "33dfe14dd08c383054c26e9a44c69126759bfbde537abdead4171eb1d592a4a4"
+    },
+    {
+      "file": "04-secondary-model-families-02.jpg",
+      "size": 250439,
+      "sha256": "5fd5205e485177cdaaf4fb32f46910398fe5c8d9c9d8f2d2ff035a0594f2f985"
+    },
+    {
+      "file": "04-secondary-model-families-03.jpg",
+      "size": 270924,
+      "sha256": "c970fe52cc503c35a22e06ec119f859f8c6048eabd7e74e1325e676c47e51b1a"
+    },
+    {
+      "file": "04-secondary-model-families-04.jpg",
+      "size": 197181,
+      "sha256": "a971d77375f18fca13bc69611e3e7dce0660a5706d86a9f505b09012cbdda73d"
+    },
+    {
+      "file": "05-upper-short-floor-spandrel.glb",
+      "size": 29544,
+      "sha256": "99d22f42a412bf3e6a3ba2ee17d3ea34ad98b305948adc54cd6ac63888565817"
+    },
+    {
+      "file": "06-upper-wide-short-housing-fascia.glb",
+      "size": 53064,
+      "sha256": "324530be33b114268bfc0f690bddb46afac4e126abea48349bc41a4f14205301"
+    },
+    {
+      "file": "07-court-high-housing-pilasters.glb",
+      "size": 40176,
+      "sha256": "3cd4d9051bfb2040a8b346f1215bb82c20145e420a2096973e5db9ce54853771"
+    },
+    {
+      "file": "09-crown-compact-and-low-housing.glb",
+      "size": 55304,
+      "sha256": "13e7bb6317c2b42a5e2642dfff5d28faf1efe2806a2b3cbc6c6a3476bb1311d8"
+    },
+    {
+      "file": "10-tall-occupied-service-spines.glb",
+      "size": 319056,
+      "sha256": "c97ca4f8921a1347600f6f0bb5aebd8357dc1d66efe9f6ff34d9810222919be7"
+    },
+    {
+      "file": "11-high-phase72-terrace-panels.glb",
+      "size": 102280,
+      "sha256": "279d7d2f0fc8b5dea9778dd9fe9310bc691d20bf73cb29d55387c824ab356cdf"
+    },
+    {
+      "file": "12-phase64-tall-gallery-shell.glb",
+      "size": 113580,
+      "sha256": "c3660346ab80e619f4bdc97f79588b33a5c75682a5231b31a06081878f5cf636"
+    },
+    {
+      "file": "13-phase64-compact-house.glb",
+      "size": 14324,
+      "sha256": "74604225ef0f1d4724aea4c79c3f59079c79f431f57e96351abce3624fefa10e"
+    },
+    {
+      "file": "README.md",
+      "size": 10310,
+      "sha256": "69d850a461f659beb06c0c058f622dbe03d02c4aa6cfc4f9e26c4bf5fa2d9b61"
+    },
+    {
+      "file": "append-candidate.py",
+      "size": 1704,
+      "sha256": "925ad8c3801bf59dafa68ba831cac6098c85ade86f730c68fcf0b8f994dda43b"
+    },
+    {
+      "file": "bank-review.py",
+      "size": 2052,
+      "sha256": "7f9cabca2ea47112642e9585a5ed25f1c8ff50f2dc8d0d0dd4cbe57538407cbd"
+    },
+    {
+      "file": "build.py",
+      "size": 22804,
+      "sha256": "df03bab158eba7958571a58104e6ea0b51b809bc8184946c0169757eb28c32fc"
+    },
+    {
+      "file": "camera-source-verification.json",
+      "size": 633,
+      "sha256": "020404aa21602abef2f6fa6e7cb58128b8c6751c7d778c371b1ce183d7982947"
+    },
+    {
+      "file": "carp-on-cables-receipt.json",
+      "size": 1989,
+      "sha256": "33b3e301c244c3ea53b9464d7f652673e44dd1d6bc46111159a56545905e5bf6"
+    },
+    {
+      "file": "compose-bank-review.py",
+      "size": 2905,
+      "sha256": "5e1fc9da3b0f114c63093612c933278c738066c4446e16539cbfdc7ba6492204"
+    },
+    {
+      "file": "compose-model-pairs.py",
+      "size": 2973,
+      "sha256": "f9579bc4c7faf751c9345e0258be814246c1e3330e9c954ef97604a1ea265cb0"
+    },
+    {
+      "file": "conforming-edge-receipt.json",
+      "size": 2174,
+      "sha256": "3343d2498b488f46ee42f5d0e5c852c8ed0a9806d44f0e280fd8d8b61179b533"
+    },
+    {
+      "file": "constrained-topology-receipt.json",
+      "size": 3382,
+      "sha256": "f19fe93877e2afc70e7fe537b61c9209a0f23c4e0317871b358c1a24c7e23008"
+    },
+    {
+      "file": "coverage-receipt.json",
+      "size": 7977,
+      "sha256": "86cc34984730ff079237e56afbaee575ac4c2d1f59c44e8bb146862717946627"
+    },
+    {
+      "file": "coverage.py",
+      "size": 2877,
+      "sha256": "d264d3f9fbcb6659e703c18a9d1598bf5259ba3d27878032b594b5ae4588c968"
+    },
+    {
+      "file": "current-carp-on-cables-camera.json",
+      "size": 1032,
+      "sha256": "ec3fe087135bac0cdb545270b2e347aa9da4764ce1bbe27b2be1161990108e62"
+    },
+    {
+      "file": "current-ledger-receipt.json",
+      "size": 315,
+      "sha256": "d9453e404d998f8e901aa60cc2924258cd20bf1071ca7fe105453a2d0ec6fa01"
+    },
+    {
+      "file": "current-normalized-geometry.json",
+      "size": 5195,
+      "sha256": "fefe067a90e13d5935e4c8c60a55c428f2ec26ee239befd0afd11e20921121b9"
+    },
+    {
+      "file": "current-own-window-camera.json",
+      "size": 1690,
+      "sha256": "f4477b948b732f99bbae7eaf4f72232211b59ab6eb039766752cbfa587c918af"
+    },
+    {
+      "file": "current-rank-selection.json",
+      "size": 443,
+      "sha256": "faff9bd11cb841e6cb0977ab94fc232bf8850baff382a3de8eff48a29440822c"
+    },
+    {
+      "file": "current-register-guard-receipt.json",
+      "size": 2739,
+      "sha256": "4467d9a8199cf0943c5966e6b02d1f4bc5a3caba802afcc8b8ad3718edce4f5e"
+    },
+    {
+      "file": "current-rejoin-receipt.json",
+      "size": 368,
+      "sha256": "4e165c3f7f4b4a604ac4f8fd648da68967b6160ad457ce74da5b9fa9fb2e06e4"
+    },
+    {
+      "file": "current-secondary-295-camera.json",
+      "size": 1735,
+      "sha256": "a5e05c1791dec0a941004d03cd95dca61407d15e134e609316485d1ad0d333bb"
+    },
+    {
+      "file": "current-tea-hill-camera.json",
+      "size": 1629,
+      "sha256": "adf20bccca79e81c04466e5d678b200d2082f43bc71ce93bcdc6b11ae987fbc2"
+    },
+    {
+      "file": "current-whole-city-camera.json",
+      "size": 957,
+      "sha256": "828a7bb14222c33867e03918cceeaa7e891300fa8506e24b88e3223103d7991d"
+    },
+    {
+      "file": "current-wide-3000ms-camera.json",
+      "size": 2214,
+      "sha256": "ff6e6b6825cd9bf4fd9aab5adf1afa62ec620e6450a5912e6f9d350ecd3e2db5"
+    },
+    {
+      "file": "earcut-faces.mjs",
+      "size": 647,
+      "sha256": "f119f5b1e27608015e03cc1ed274231cebf4780d23aab2d840b8507641232201"
+    },
+    {
+      "file": "export-whole-owners.py",
+      "size": 6460,
+      "sha256": "dcbb2cf66d8eee4f8bef8e75433959c5297768e2c4856429dd34d57c1bcdced3"
+    },
+    {
+      "file": "extract.mjs",
+      "size": 10557,
+      "sha256": "0ddb4cc095aba49ca821cf601e5171c445c3cce7f2f33027ce86e1d35b1db7c5"
+    },
+    {
+      "file": "final-hold-face-ids.json",
+      "size": 25,
+      "sha256": "7411f6ef2565d676798129149ca6b822a2b1aae2127d857b2dcf5002b15ddaac"
+    },
+    {
+      "file": "final-screen-gate.json",
+      "size": 466,
+      "sha256": "596f8f4e70275dc5b0dcf06926911e285e3e8cb4e8cc234038e39f66db6a0996"
+    },
+    {
+      "file": "finalize.py",
+      "size": 5866,
+      "sha256": "5533ae19e9b84219077880d2218b19c3f3aa83fec23468e6074b0e4b9f007f45"
+    },
+    {
+      "file": "fit-receipt.json",
+      "size": 10667,
+      "sha256": "24f01a86b8d2d08975480d80d991841faf7bff23bc4af6917e5e7a3574ac474a"
+    },
+    {
+      "file": "guarded-closed-addresses.json.gz",
+      "size": 20411,
+      "sha256": "8927051ac415a7623b318be9473cb5477674ee073495e17be319e72229545b4b"
+    },
+    {
+      "file": "held-owners.json.gz",
+      "size": 22,
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f"
+    },
+    {
+      "file": "hooks.mjs",
+      "size": 4250,
+      "sha256": "ceed40ca3d285edd7d2a14084e6e45a05c0ac2fbd31dacea9c455c7a517711e6"
+    },
+    {
+      "file": "independent-validation.json",
+      "size": 4431,
+      "sha256": "6d7708f0095790d5481ded4ea29bc4e01649a3549a427cd1cbba265105cc4284"
+    },
+    {
+      "file": "initial-screen-hold-evidence.json",
+      "size": 783,
+      "sha256": "6966f97a89b33df7bfa1eb8d79ce643ea103433eeecd9553a471fd6d429ae6f9"
+    },
+    {
+      "file": "isolated-295-receipt.json",
+      "size": 603,
+      "sha256": "1a35edd41cf4850edd3ee093ac35b2e9bb8ea7d9b0de5ed5eb56272136d9cb01"
+    },
+    {
+      "file": "lenses.json",
+      "size": 55645,
+      "sha256": "12dc47c56a194fb65784800173ee690924347efcb61167b47fe6986c7f5ec2cc"
+    },
+    {
+      "file": "material-receipt.json",
+      "size": 344,
+      "sha256": "d1d228e8665771e0e3d33cdf147e9748c88ca8e3711f1e027d7b3305067b1473"
+    },
+    {
+      "file": "model-cpu-review-receipt.json",
+      "size": 6842,
+      "sha256": "6ee0783f838e56f20e49b4d6f939b4ced777fcf2aa57391e9089fc19471205db"
+    },
+    {
+      "file": "native-coordinate-handoff.json",
+      "size": 1272,
+      "sha256": "908c62ab19f6c24203243d4e6406072d9af1df6508e2513d90cec6773b5b208d"
+    },
+    {
+      "file": "native-faces.json.gz",
+      "size": 87720,
+      "sha256": "a87f1f982af01dad6b7ee24a356301b672cc1a942200f7dc324a64f7d2b46830"
+    },
+    {
+      "file": "native-owner-admission.json.gz",
+      "size": 9156,
+      "sha256": "04b3c0b40ffe9f6f415a212853a65e4b4ec8cb7c050aae9b2a254e4831480e3e"
+    },
+    {
+      "file": "native.mjs",
+      "size": 2498,
+      "sha256": "bac17910a36d17e26b0ebc64a2efde0160e56583f4d5ecbe8e623c0ad052d222"
+    },
+    {
+      "file": "own-window-receipt.json",
+      "size": 2111,
+      "sha256": "217be2a6aa009851dfe46ef2861bbe4c9173a97bb4334dc52bafff92fddc91b1"
+    },
+    {
+      "file": "owner-status.json",
+      "size": 15787,
+      "sha256": "dcde39e3a9b453fc59f351d7906cfd94a79faf72cf684a0f4c4bee0f0b3ac202"
+    },
+    {
+      "file": "owner-status.py",
+      "size": 2418,
+      "sha256": "633c5d5fc8e79f93df4ac45139d1cc392a4abf1cd6fab0e8423b25d1b5848f40"
+    },
+    {
+      "file": "phone-corner-check.mjs",
+      "size": 3317,
+      "sha256": "8eda5e65dccdfb252c2589ae160c11daf9aff6ad73ff42b004d1288e23efbe0b"
+    },
+    {
+      "file": "phone-corner-receipt.json",
+      "size": 11287,
+      "sha256": "8fbbfc1612c179925bd5f33da6cb0ea4b43bfb50656b6fa8768a0827e1011cfa"
+    },
+    {
+      "file": "placements.json.gz",
+      "size": 433799,
+      "sha256": "003156326094cfd77e0fb2e55a57dd5edb58f8ffb188843903782a5cd6cd249c"
+    },
+    {
+      "file": "preselection-split-holds.json.gz",
+      "size": 1549,
+      "sha256": "2b356358a19c1f5043e26ff6863c9fa6daefcf755f5ebadf1c500c03bbbb4526"
+    },
+    {
+      "file": "preview.sh",
+      "size": 1399,
+      "sha256": "3eb9b7a3b8bec43354c2d8ed8c07274d34adb0e39b8f2049b22c1aed22027a85"
+    },
+    {
+      "file": "prior-glb-nondup-receipt.json",
+      "size": 1397,
+      "sha256": "1bfe071850221dcc6c53be985ed735d171412bc63091d4ee813b6a46f07c4ccc"
+    },
+    {
+      "file": "prior-nonoverlap-receipt.json",
+      "size": 14323,
+      "sha256": "e75c2d255d8011bcdb57505ac5ad8f3d6fc85bc447b048b7f8c51744509632db"
+    },
+    {
+      "file": "prior-overlap.py",
+      "size": 1514,
+      "sha256": "a903703dc2fab09405b420849dbb5b133d1aa0ab5f8a650f0c5087c4e3d17dd5"
+    },
+    {
+      "file": "prior-residual-queue.json.gz",
+      "size": 6683,
+      "sha256": "d927c46f90d297ff01df5e1cb39397787734267017350880c534ea8574ce64c3"
+    },
+    {
+      "file": "raster-in-place.cpp",
+      "size": 5805,
+      "sha256": "55328c33406158cdce522f319eb575dbf21a00f486fa42dee7214a5932b2e0d5"
+    },
+    {
+      "file": "rederive-route-lenses.mjs",
+      "size": 6247,
+      "sha256": "b95014c713fb0a9279184d7985c7ddc8e17567718c3a65913a3ff84c93ebd6ce"
+    },
+    {
+      "file": "rederived-route-lenses.json",
+      "size": 2160,
+      "sha256": "77bead8c99766eb0746c1736d4feaefc6f41f04126b773839c747328507d4230"
+    },
+    {
+      "file": "register-reconcile.py",
+      "size": 2159,
+      "sha256": "3ae3b4a7b60f213adbf72d44822791bcf302c5dda7f5cf83f027895ca71f2110"
+    },
+    {
+      "file": "rejoin.mjs",
+      "size": 2229,
+      "sha256": "a43c0598d46c45911902cc762cc444c09382b793fc03e23a205fae7ff97654ed"
+    },
+    {
+      "file": "render-glb-cpu-review.py",
+      "size": 4489,
+      "sha256": "06a8b243d60ad235b5257f47035b5a5f1b12e5a986809e2699b3ec04c9d55adf"
+    },
+    {
+      "file": "representatives-single-face-qa.json",
+      "size": 10329,
+      "sha256": "742a7f23dab557c32a07b37333347d91a0aee0a7880b98f27d2a5096f4bee6c2"
+    },
+    {
+      "file": "representatives.json",
+      "size": 25002,
+      "sha256": "eb77c993d8e485e4484d24fa97854f5d5f132044390d4e09ad0bd736da7a7fe4"
+    },
+    {
+      "file": "retriangulate.py",
+      "size": 7461,
+      "sha256": "bbca648a31fc1b149be2724dfb0b7015ea88eac9148bec0042e4712f3e973e47"
+    },
+    {
+      "file": "screen-hold-receipt.json",
+      "size": 7017,
+      "sha256": "20632d0b3050b81ba1284d27e396c2fbaaae840d77e788af8cfe55975e79ef8d"
+    },
+    {
+      "file": "shade.py",
+      "size": 15466,
+      "sha256": "014e088969e8ef4703913ea6819fb9f7baf9fe25c64a831dbc2ff4bf2295af73"
+    },
+    {
+      "file": "source-owner-queue.json.gz",
+      "size": 7311,
+      "sha256": "6ebac79efc61b93c04531f27ff5a80cd7175c46678e0900c2fbcf52dc52d3882"
+    },
+    {
+      "file": "source-receipt.json",
+      "size": 55033,
+      "sha256": "e6662d3c668cb484c5580e8a9518aa6b4c5865b7f5dade34454cc2e6a53e250c"
+    },
+    {
+      "file": "stitch-collinear.py",
+      "size": 4510,
+      "sha256": "7c0847f7b325b18718389870eae11f42060aec3b690b650a9ee8ad8425dafaf1"
+    },
+    {
+      "file": "tea-hill-receipt.json",
+      "size": 2396,
+      "sha256": "74f202e015af9c12fad6333236fdb5ad1a9a8d3773f2dc60f996d116b5634691"
+    },
+    {
+      "file": "validate-whole-owners.py",
+      "size": 4742,
+      "sha256": "410567760a71e7da68ad4f4749b717536f584e4051d99fc4179070969e9f8cec"
+    },
+    {
+      "file": "validate.py",
+      "size": 8589,
+      "sha256": "224cc52a0f17173a1cfe80c6fe6106002a811ba673ac93213d81aa01a2ac0972"
+    },
+    {
+      "file": "verify-normalized.py",
+      "size": 4154,
+      "sha256": "55717bdbab2cc49a22bde15b6eeaee7a9173b6a2dbcde50b13f9b8519f740a21"
+    },
+    {
+      "file": "verify-prior-models.py",
+      "size": 1213,
+      "sha256": "f012481e13c1ad3714b279cfa2d957d866b54d298c0647c77e7cb99f6e298e2c"
+    },
+    {
+      "file": "whole-city-receipt.json",
+      "size": 2125,
+      "sha256": "cbd0c357c9ed339c3cb45a3eb74109c09816cb74af4a2553af262916cc6b7861"
+    },
+    {
+      "file": "whole-owner-independent-validation.json",
+      "size": 8460,
+      "sha256": "4a7e52e1d3ae37f0947273913537c8abe1d21d6d7c91097d020755860e7a8a2a"
+    },
+    {
+      "file": "whole-owner-source.json",
+      "size": 109574,
+      "sha256": "5c64935e0c3be74ab112b43bfaec6b9f57c3be1cc43acf05753af5c656ab438b"
+    },
+    {
+      "file": "whole-owner-source.mjs",
+      "size": 1831,
+      "sha256": "09f76596df6c2fbf24d4290365831d614ca3dafe99beef0ae661db33e36f9333"
+    },
+    {
+      "file": "whole-source-gate.json",
+      "size": 545,
+      "sha256": "9f320c35e0c3d1103bd88ea975c44270be4b5271263c68f197523abf2a467bc3"
+    },
+    {
+      "file": "whole-source-gate.mjs",
+      "size": 1999,
+      "sha256": "7477cf4e69ec032b68d5c1e67ed39be9e37a2273f1d1fb98cc3677c2208a3941"
+    },
+    {
+      "file": "wide-3000ms-receipt.json",
+      "size": 2311,
+      "sha256": "c86eb0c2d9f53766bf382e1490d15934c1c3fd919ca6a7cbb25baf688bcab79b"
+    },
+    {
+      "file": "worker-guards.json.gz",
+      "size": 85841,
+      "sha256": "0337774ccb1838fc667baf20d2682f88026aa73ef685c37f22d21c30d971dd4d"
+    },
+    {
+      "file": "worker-guards.mjs",
+      "size": 3639,
+      "sha256": "6e8794bf80dca122e09658697dec49fcd9bec92010fdd0c5f72a2796bb322472"
+    },
+    {
+      "file": "worker-receipt.json",
+      "size": 52856,
+      "sha256": "cc8ed628f4c5cdb04ab35f2b13ccb0d271773a1e391775b1c58cc08da2e77d5d"
+    },
+    {
+      "file": "world-float-check.py",
+      "size": 941,
+      "sha256": "4edb949e5c7f17ad3a1d3b89e15f6236b6d028126a3373a022d756e1db01d5dd"
+    },
+    {
+      "file": "world-float-hold-ids.json",
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "world-float-receipt.json",
+      "size": 318,
+      "sha256": "eef1b9914e327b333a3c06e4c7f2948ef20d5bf2d0ef65134c82be0f3aeadfef"
+    }
+  ],
+  "cameraGuardRows": [
+    [
+      "harbour/wide-3000ms (1280\u00d7800)",
+      154,
+      280,
+      6059,
+      1016032
+    ],
+    [
+      "golden/tea-hill (1280\u00d7800)",
+      127,
+      213,
+      4199,
+      1017967
+    ],
+    [
+      "golden/own-window (1280\u00d7800)",
+      146,
+      389,
+      4678,
+      1017315
+    ],
+    [
+      "golden/whole-city (1280\u00d7800)",
+      123,
+      124,
+      2890,
+      1019708
+    ],
+    [
+      "golden/carp-on-cables (1280\u00d7800)",
+      210,
+      313,
+      2746,
+      1020084
+    ],
+    [
+      "Existing group295 isolated (1440\u00d7900)",
+      625,
+      2934,
+      46566,
+      1224000
+    ]
+  ],
+  "scope": "Frozen complete H17 secondary current source art handoff; no gameplay installation or result beyond verified source CPU comparisons and actual GLB QA."
+}

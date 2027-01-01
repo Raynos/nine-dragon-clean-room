@@ -1,0 +1,156 @@
+{
+  "source": {
+    "source": "5d502e81f370f7e6b195d766661a28ebf1cf45f9",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 5,
+  "GLBs": 5,
+  "sourceOwners": 170,
+  "sourceFaces": 340,
+  "sourceCameraFacingFaces": 340,
+  "workerMatchedFaces": 111,
+  "actualGuardHoleAddresses": 376,
+  "actualGuardFixtures": 235,
+  "walkBays": 51,
+  "nominalProtectedTexels": 318967,
+  "actualProtectedTexels": 172912,
+  "unionProtectedTexels": 336411,
+  "changedOpaqueTexels": 526026,
+  "opaqueSurfaceM2": 3920.8662782646607,
+  "nonPlanarTrianglesSafe": 9580,
+  "stockOutwardTriangles": 680,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Native paint16/18 opaque upright faces use palette proxy, house phases64\u201379 use phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Five exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "04-canted-foundation-block": {
+      "sourceFaces": 22,
+      "changedFaces": 22,
+      "pockets": 22,
+      "candidateTriangles": 1100,
+      "surfaceM2": 849.8943578685471,
+      "pocketAreaM2": 672.3549814152984,
+      "heldNoWorker": 0
+    },
+    "02-braised-courtyard-spandrel": {
+      "sourceFaces": 76,
+      "changedFaces": 30,
+      "pockets": 36,
+      "candidateTriangles": 2478,
+      "surfaceM2": 3621.037730713654,
+      "pocketAreaM2": 135.46399673884105,
+      "heldNoWorker": 15
+    },
+    "05-terrace-edge-groove": {
+      "sourceFaces": 126,
+      "changedFaces": 126,
+      "pockets": 126,
+      "candidateTriangles": 7812,
+      "surfaceM2": 693.1165970772958,
+      "pocketAreaM2": 450.33671861060736,
+      "heldNoWorker": 0
+    },
+    "03-ashlar-service-tower": {
+      "sourceFaces": 66,
+      "changedFaces": 66,
+      "pockets": 105,
+      "candidateTriangles": 6432,
+      "surfaceM2": 871.5012296988198,
+      "pocketAreaM2": 559.2540055752816,
+      "heldNoWorker": 0
+    },
+    "01-ribbed-ceramic-tenement": {
+      "sourceFaces": 50,
+      "changedFaces": 29,
+      "pockets": 43,
+      "candidateTriangles": 2406,
+      "surfaceM2": 2263.7930499337817,
+      "pocketAreaM2": 163.23036316507574,
+      "heldNoWorker": 0
+    }
+  },
+  "initialStripAddedTriangles": 19548,
+  "designs": {
+    "04-canted-foundation-block": {
+      "sourceFaces": 22,
+      "sourceAreaM2": 849.8943578685471,
+      "initialConstrainedTriangles": 572,
+      "initialGeometryCandidates": 22,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 22,
+      "retainedPockets": 22,
+      "retainedPocketM2": 672.3549814152984,
+      "finalTriangles": 572,
+      "finalAddedTriangles": 528
+    },
+    "02-braised-courtyard-spandrel": {
+      "sourceFaces": 76,
+      "sourceAreaM2": 3621.037730713654,
+      "initialConstrainedTriangles": 722,
+      "initialGeometryCandidates": 30,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 30,
+      "retainedPockets": 36,
+      "retainedPocketM2": 135.46399673884105,
+      "finalTriangles": 722,
+      "finalAddedTriangles": 570
+    },
+    "05-terrace-edge-groove": {
+      "sourceFaces": 126,
+      "sourceAreaM2": 693.1165970772958,
+      "initialConstrainedTriangles": 2772,
+      "initialGeometryCandidates": 126,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 126,
+      "retainedPockets": 126,
+      "retainedPocketM2": 450.33671861060736,
+      "finalTriangles": 2772,
+      "finalAddedTriangles": 2520
+    },
+    "03-ashlar-service-tower": {
+      "sourceFaces": 66,
+      "sourceAreaM2": 871.5012296988198,
+      "initialConstrainedTriangles": 2862,
+      "initialGeometryCandidates": 66,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 66,
+      "retainedPockets": 105,
+      "retainedPocketM2": 559.2540055752812,
+      "finalTriangles": 2862,
+      "finalAddedTriangles": 2730
+    },
+    "01-ribbed-ceramic-tenement": {
+      "sourceFaces": 50,
+      "sourceAreaM2": 2263.7930499337817,
+      "initialConstrainedTriangles": 948,
+      "initialGeometryCandidates": 29,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 29,
+      "retainedPockets": 43,
+      "retainedPocketM2": 163.23036316507574,
+      "finalTriangles": 948,
+      "finalAddedTriangles": 848
+    }
+  },
+  "screenGeometryHolds": 0,
+  "retainedGeometryFaces": 273,
+  "retainedPockets": 332,
+  "retainedPocketM2": 1980.6400655051038,
+  "addedOutwardTriangles": 7196,
+  "finalOutwardTriangles": 7876,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus five distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane",
+  "selectedMaterial": "aged ceramic, terracotta, concrete and slate drip-groove fields; opaque-only; transition around original aperture union. Candidate visual proof, not live game.",
+  "materialReceipt": {
+    "unionProtectedTexels": 336411,
+    "changedOpaqueTexels": 526026,
+    "opaqueSurfaceM2": 3920.8662782646607,
+    "technique": "Native stock tint-informed opaque proxy: aged ceramic west, warm terracotta east, cast concrete and horizontal slate slab edge. Guard texels exactly stock; no change to lamp texture."
+  }
+}

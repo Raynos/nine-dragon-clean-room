@@ -1,0 +1,72 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-low-bridge-pier-flared-capital.glb",
+      "triangles": 384,
+      "meshes": 4,
+      "sha256": "1878feabdae78605917e33e7c2fe4a80d7051bd83669e5489657296309361c93"
+    },
+    {
+      "file": "02-lower-bay-deep-concrete-pier.glb",
+      "triangles": 960,
+      "meshes": 4,
+      "sha256": "4270aca04046bf83706c4dc8ee3e18fe6d3e9b19f4dcaff42c6941b2e8c8e2a3"
+    },
+    {
+      "file": "03-hanging-village-paired-column.glb",
+      "triangles": 960,
+      "meshes": 4,
+      "sha256": "b294eb5fa724d18e813461bb326bee53483e2c50965abe48ed786c92448cfa2c"
+    },
+    {
+      "file": "04-tea-hill-slender-fluted-column.glb",
+      "triangles": 960,
+      "meshes": 4,
+      "sha256": "c8fe0f1d2f132abbf8b56bf0cf564f915a504d91cc718a2d6e6db15f783ba806"
+    },
+    {
+      "file": "05-low-bridge-tile-transfer-square.glb",
+      "triangles": 1598,
+      "meshes": 4,
+      "sha256": "09004b595c519801f9ccc7baefadb3fcefdd4b4ce118da54cd199d897097db22"
+    },
+    {
+      "file": "06-long-housing-deck-soffit.glb",
+      "triangles": 688,
+      "meshes": 4,
+      "sha256": "905c929cd445c3a579478990f15c42afa76c334eb4c44d116f12f8c02973114e"
+    },
+    {
+      "file": "07-short-gallery-molded-edge.glb",
+      "triangles": 586,
+      "meshes": 4,
+      "sha256": "62959b77946484dfc348b723bed26918d3ec1438b9f03724c522adda9ed0349a"
+    },
+    {
+      "file": "08-steel-shell-raked-inset-field.glb",
+      "triangles": 760,
+      "meshes": 4,
+      "sha256": "ee5ff698c3869a55bcf647da517d1b21da74bbce332d43664d6d05684bd0a697"
+    },
+    {
+      "file": "09-low-bridge-short-raked-girder.glb",
+      "triangles": 952,
+      "meshes": 4,
+      "sha256": "353f203258b50244e637bf295b8fef97ec6dd32b583e2358ac02af64ba9629ff"
+    },
+    {
+      "file": "10-tea-hill-long-shear-girder.glb",
+      "triangles": 1760,
+      "meshes": 4,
+      "sha256": "dc54cc6ec275e7cb703023487dea52fec58ccf839fd9f4c6370d16dbace76c78"
+    },
+    {
+      "file": "11-painted-transfer-box-folded-flange.glb",
+      "triangles": 960,
+      "meshes": 4,
+      "sha256": "3332efafad79ab56a498f4daf9298ba8f47f738bf3a0587bc0092b8792f368cb"
+    }
+  ],
+  "validGLBs": 11
+}

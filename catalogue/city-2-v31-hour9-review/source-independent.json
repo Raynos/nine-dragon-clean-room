@@ -1,0 +1,93 @@
+{
+  "1966": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "2634": {
+    "declared": 649,
+    "matchedGit": 649,
+    "checkedSparseWorkingFileBytes": 593,
+    "matchedSparseWorkingFileBytes": 593,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "2571": {
+    "declared": 622,
+    "matchedGit": 622,
+    "checkedSparseWorkingFileBytes": 567,
+    "matchedSparseWorkingFileBytes": 567,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "steel": {
+    "declared": 617,
+    "matchedGit": 617,
+    "checkedSparseWorkingFileBytes": 563,
+    "matchedSparseWorkingFileBytes": 563,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "ward-towers": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "2663": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "more-banks": {
+    "declared": 649,
+    "matchedGit": 649,
+    "checkedSparseWorkingFileBytes": 593,
+    "matchedSparseWorkingFileBytes": 593,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "more-shells": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "uncovered-audit": {
+    "declared": 642,
+    "matchedGit": 642,
+    "checkedSparseWorkingFileBytes": 587,
+    "matchedSparseWorkingFileBytes": 587,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "boundary-audit": {
+    "declared": 0,
+    "matchedGit": 0,
+    "checkedSparseWorkingFileBytes": 0,
+    "matchedSparseWorkingFileBytes": 0,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "rock-address-audit": {
+    "declared": 0,
+    "matchedGit": 0,
+    "checkedSparseWorkingFileBytes": 0,
+    "matchedSparseWorkingFileBytes": 0,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "sourcePin": "1b237f686e71caf396917d14fcdac81e65257424",
+  "globalDeclarationCount": 5659,
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c"
+}

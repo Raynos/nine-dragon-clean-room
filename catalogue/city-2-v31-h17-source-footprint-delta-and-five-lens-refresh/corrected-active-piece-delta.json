@@ -1,0 +1,506 @@
+[
+  {
+    "before": {
+      "piece": "3378",
+      "group": "451",
+      "center": [
+        -23.6,
+        253.3,
+        89.2
+      ],
+      "size": [
+        8.4,
+        6.6,
+        9
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3378",
+      "group": "451",
+      "center": [
+        -23.6,
+        253.3,
+        89.2
+      ],
+      "size": [
+        9,
+        6.6,
+        8.4
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3379",
+      "group": "452",
+      "center": [
+        25.6,
+        254.8,
+        89.2
+      ],
+      "size": [
+        8.4,
+        9.6,
+        9
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3379",
+      "group": "452",
+      "center": [
+        25.6,
+        254.8,
+        89.2
+      ],
+      "size": [
+        9,
+        9.6,
+        8.4
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3380",
+      "group": "453",
+      "center": [
+        -23.6,
+        256.3,
+        98.6
+      ],
+      "size": [
+        9.6,
+        12.6,
+        9
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3380",
+      "group": "453",
+      "center": [
+        -23.6,
+        256.3,
+        98.6
+      ],
+      "size": [
+        9,
+        12.6,
+        9.6
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3381",
+      "group": "454",
+      "center": [
+        25.6,
+        253.3,
+        98.6
+      ],
+      "size": [
+        9.6,
+        6.6,
+        9
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3381",
+      "group": "454",
+      "center": [
+        25.6,
+        253.3,
+        98.6
+      ],
+      "size": [
+        9,
+        6.6,
+        9.6
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3382",
+      "group": "455",
+      "center": [
+        -23.6,
+        259.3,
+        109
+      ],
+      "size": [
+        9.6,
+        18.6,
+        9
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3382",
+      "group": "455",
+      "center": [
+        -23.6,
+        259.3,
+        109
+      ],
+      "size": [
+        9,
+        18.6,
+        9.6
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3383",
+      "group": "456",
+      "center": [
+        25.6,
+        257.8,
+        109
+      ],
+      "size": [
+        9.6,
+        15.6,
+        9
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3383",
+      "group": "456",
+      "center": [
+        25.6,
+        257.8,
+        109
+      ],
+      "size": [
+        9,
+        15.6,
+        9.6
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3384",
+      "group": "457",
+      "center": [
+        -23.6,
+        257.8,
+        119
+      ],
+      "size": [
+        9.6,
+        15.6,
+        9
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3384",
+      "group": "457",
+      "center": [
+        -23.6,
+        257.8,
+        119
+      ],
+      "size": [
+        9,
+        15.6,
+        9.6
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3385",
+      "group": "458",
+      "center": [
+        25.6,
+        260.8,
+        119
+      ],
+      "size": [
+        9.6,
+        21.6,
+        9
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3385",
+      "group": "458",
+      "center": [
+        25.6,
+        260.8,
+        119
+      ],
+      "size": [
+        9,
+        21.6,
+        9.6
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3386",
+      "group": "459",
+      "center": [
+        -23.6,
+        260.8,
+        129
+      ],
+      "size": [
+        9.6,
+        21.6,
+        9
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3386",
+      "group": "459",
+      "center": [
+        -23.6,
+        260.8,
+        129
+      ],
+      "size": [
+        9,
+        21.6,
+        9.6
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3387",
+      "group": "460",
+      "center": [
+        25.6,
+        256.3,
+        129
+      ],
+      "size": [
+        9.6,
+        12.6,
+        9
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3387",
+      "group": "460",
+      "center": [
+        25.6,
+        256.3,
+        129
+      ],
+      "size": [
+        9,
+        12.6,
+        9.6
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3388",
+      "group": "461",
+      "center": [
+        -23.6,
+        256.3,
+        138.6
+      ],
+      "size": [
+        9.6,
+        12.6,
+        9
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3388",
+      "group": "461",
+      "center": [
+        -23.6,
+        256.3,
+        138.6
+      ],
+      "size": [
+        9,
+        12.6,
+        9.6
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3389",
+      "group": "462",
+      "center": [
+        25.6,
+        259.3,
+        138.6
+      ],
+      "size": [
+        9.6,
+        18.6,
+        9
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3389",
+      "group": "462",
+      "center": [
+        25.6,
+        259.3,
+        138.6
+      ],
+      "size": [
+        9,
+        18.6,
+        9.6
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3390",
+      "group": "463",
+      "center": [
+        -14.2,
+        254.8,
+        94.4
+      ],
+      "size": [
+        7.4,
+        9.6,
+        6.6
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3390",
+      "group": "463",
+      "center": [
+        -14.2,
+        254.8,
+        94.4
+      ],
+      "size": [
+        6.6,
+        9.6,
+        7.4
+      ],
+      "yaw": -90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  },
+  {
+    "before": {
+      "piece": "3391",
+      "group": "464",
+      "center": [
+        16.4,
+        256.3,
+        98.4
+      ],
+      "size": [
+        7.4,
+        12.6,
+        6.6
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    },
+    "after": {
+      "piece": "3391",
+      "group": "464",
+      "center": [
+        16.4,
+        256.3,
+        98.4
+      ],
+      "size": [
+        6.6,
+        12.6,
+        7.4
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "homes"
+    }
+  }
+]

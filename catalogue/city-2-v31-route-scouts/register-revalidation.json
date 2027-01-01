@@ -1,0 +1,211 @@
+{
+  "previous": "6918843a7f12cf77fc128d400de2a045e9885719",
+  "current": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "currentDependencies": 603,
+  "previousDependencies": 603,
+  "filesCompared": 32,
+  "identicalFilesModuloPinAndDependencyCount": 32,
+  "currentStockCounts": {
+    "housingBlocks": 8857,
+    "closedViews": 186708,
+    "cuts": 289,
+    "cards": 181,
+    "faces": 44493
+  },
+  "files": [
+    {
+      "name": "cells.json",
+      "before": "f37fd39b0691faa588ca3becaa0af5cfb855f85aebfc44e7f9d699fa92bea0e5",
+      "after": "f37fd39b0691faa588ca3becaa0af5cfb855f85aebfc44e7f9d699fa92bea0e5",
+      "semanticIdentical": true
+    },
+    {
+      "name": "face-register.csv.gz",
+      "before": "c3e303d0c9cbceca0cacc24906ffc73e50457a7562574959171eafef7c772844",
+      "after": "c3e303d0c9cbceca0cacc24906ffc73e50457a7562574959171eafef7c772844",
+      "semanticIdentical": true
+    },
+    {
+      "name": "groups.json.gz",
+      "before": "1a3a60ee3919abdeb47c201363ca23085a757bfc17cdf91a6830994b2679da98",
+      "after": "1a3a60ee3919abdeb47c201363ca23085a757bfc17cdf91a6830994b2679da98",
+      "semanticIdentical": true
+    },
+    {
+      "name": "housing-blocks.json.gz",
+      "before": "dfa0b0efff4ae6f3c0d4002ae973c1c6dc6a0a70a44c33dcd48f46cf1641bd20",
+      "after": "dfa0b0efff4ae6f3c0d4002ae973c1c6dc6a0a70a44c33dcd48f46cf1641bd20",
+      "semanticIdentical": true
+    },
+    {
+      "name": "register-summary.json",
+      "before": "48f3f52b0cc6fc79e1746fb2668c0c7106a80efd6b00288979cfc4f86bea06f3",
+      "after": "48f3f52b0cc6fc79e1746fb2668c0c7106a80efd6b00288979cfc4f86bea06f3",
+      "semanticIdentical": true
+    },
+    {
+      "name": "register-verification.json",
+      "before": "23e6e4977623d0dc483c12c1f795d66179951e6cad0b65c5af7b2ac4cb667378",
+      "after": "23e6e4977623d0dc483c12c1f795d66179951e6cad0b65c5af7b2ac4cb667378",
+      "semanticIdentical": true
+    },
+    {
+      "name": "sills.json",
+      "before": "af0b278d92477a3f089e9578c128e7b1f983e447edcd243abb473086a26686d4",
+      "after": "af0b278d92477a3f089e9578c128e7b1f983e447edcd243abb473086a26686d4",
+      "semanticIdentical": true
+    },
+    {
+      "name": "top-housing-groups.csv",
+      "before": "3441cd09149b13caf34517e1c79c5e092e9ac6a3e11f5b262ec613fc31f928f4",
+      "after": "3441cd09149b13caf34517e1c79c5e092e9ac6a3e11f5b262ec613fc31f928f4",
+      "semanticIdentical": true
+    },
+    {
+      "name": "unmatched-housing-groups.csv",
+      "before": "9d305f9151fb4448ea49d9efcc8aa79186a661883c83aaa6061cfc97d227f388",
+      "after": "9d305f9151fb4448ea49d9efcc8aa79186a661883c83aaa6061cfc97d227f388",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-00.json.gz",
+      "before": "4b5bebe99989c13f7e9dfc8a40f48b94ecefdd55b4be49b80f1064e355334bf4",
+      "after": "4b5bebe99989c13f7e9dfc8a40f48b94ecefdd55b4be49b80f1064e355334bf4",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-01.json.gz",
+      "before": "ccd7d41ccdbbfe6b3669bb76d9ebfb1fe096f8717b8d336e0d1930282df78f02",
+      "after": "ccd7d41ccdbbfe6b3669bb76d9ebfb1fe096f8717b8d336e0d1930282df78f02",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-02.json.gz",
+      "before": "65a675dee4b042dcb7f0cec7cc7aec00a88c69d65ce1fc04b1f337477a829096",
+      "after": "65a675dee4b042dcb7f0cec7cc7aec00a88c69d65ce1fc04b1f337477a829096",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-03.json.gz",
+      "before": "f31b79ff0ea603b3c36a7d4f431f183d0864988fe045a8525ac6558e32632756",
+      "after": "f31b79ff0ea603b3c36a7d4f431f183d0864988fe045a8525ac6558e32632756",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-04.json.gz",
+      "before": "3147e4f3e4083dbb7ffedb677ebdaf6e27457eb32f4058538e4c03927a45a75f",
+      "after": "3147e4f3e4083dbb7ffedb677ebdaf6e27457eb32f4058538e4c03927a45a75f",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-05.json.gz",
+      "before": "93c838669453f5a8edc1ec7ab24a77afe30c17a60c24b019a4462d514d503d3f",
+      "after": "93c838669453f5a8edc1ec7ab24a77afe30c17a60c24b019a4462d514d503d3f",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-06.json.gz",
+      "before": "8d1b24b5a67d20f67fe63c0c4e8a9e925c3b79865ae7d3ce7ee4c63a1b515abb",
+      "after": "8d1b24b5a67d20f67fe63c0c4e8a9e925c3b79865ae7d3ce7ee4c63a1b515abb",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-07.json.gz",
+      "before": "467aead4d46b3afd9ba39fe7bdec285dfca67043c2a960a0c2a81305a4a12b00",
+      "after": "467aead4d46b3afd9ba39fe7bdec285dfca67043c2a960a0c2a81305a4a12b00",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-08.json.gz",
+      "before": "ed5e6cd2e99af753d60394774601cd11fb4e2ad631ad204ad8d65937d3021c87",
+      "after": "ed5e6cd2e99af753d60394774601cd11fb4e2ad631ad204ad8d65937d3021c87",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-09.json.gz",
+      "before": "c94d9b42a40350320e269d8573fc267440241d0b75dd0c476b6706cc06ab4679",
+      "after": "c94d9b42a40350320e269d8573fc267440241d0b75dd0c476b6706cc06ab4679",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-10.json.gz",
+      "before": "0bb634aec95a5654906d2f56afa33452329a96b93723004bc86eafc3a6d961fd",
+      "after": "0bb634aec95a5654906d2f56afa33452329a96b93723004bc86eafc3a6d961fd",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-11.json.gz",
+      "before": "f9243919444ad9ea2bea9f7e258359cd49d9fa4b1708a08617171ce0f27a46af",
+      "after": "f9243919444ad9ea2bea9f7e258359cd49d9fa4b1708a08617171ce0f27a46af",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-12.json.gz",
+      "before": "f85de6202702dd23cbb206be902a895248a74a77cf79c4cbad0d610a81132150",
+      "after": "f85de6202702dd23cbb206be902a895248a74a77cf79c4cbad0d610a81132150",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-13.json.gz",
+      "before": "87589bc2505d09b0dde29ec39f8585746004e74837997f3df854078ebcaf3077",
+      "after": "87589bc2505d09b0dde29ec39f8585746004e74837997f3df854078ebcaf3077",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-14.json.gz",
+      "before": "36b12b92a7da307c5f0ccbb9f3f6a1005eaac696336ca4eca9d61de52b0512bc",
+      "after": "36b12b92a7da307c5f0ccbb9f3f6a1005eaac696336ca4eca9d61de52b0512bc",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-15.json.gz",
+      "before": "0fc3545d0b904d98b8ac199bdfac69bebc9f7f9a75b8b4676157261883de716f",
+      "after": "0fc3545d0b904d98b8ac199bdfac69bebc9f7f9a75b8b4676157261883de716f",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-16.json.gz",
+      "before": "dccaba18109ded66017763299e634bccbd38f4aa0aea8a441a82a0486c850238",
+      "after": "dccaba18109ded66017763299e634bccbd38f4aa0aea8a441a82a0486c850238",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-17.json.gz",
+      "before": "dec5382b1341b4427a2a4b83f5defbb07b46b7742a9a7e10696db739bd28df20",
+      "after": "dec5382b1341b4427a2a4b83f5defbb07b46b7742a9a7e10696db739bd28df20",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-18.json.gz",
+      "before": "bffa8fadc85cac7a7216bed85e158b929dfde18724e76e5059aef0d7fe706fef",
+      "after": "bffa8fadc85cac7a7216bed85e158b929dfde18724e76e5059aef0d7fe706fef",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-19.json.gz",
+      "before": "56b66f6c51006d7081adfafa86a7aaea94193fc601107fbe3570f2bc49fb27df",
+      "after": "56b66f6c51006d7081adfafa86a7aaea94193fc601107fbe3570f2bc49fb27df",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-20.json.gz",
+      "before": "179514109e13662ca5a3d64fd399c4494b3f076e3e6ffd68b8f697a53037720d",
+      "after": "179514109e13662ca5a3d64fd399c4494b3f076e3e6ffd68b8f697a53037720d",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-addresses-21.json.gz",
+      "before": "4120febb756cb0417bf661f1fb05d54d78d8a1692124d6353b26871ae8bf6cd4",
+      "after": "4120febb756cb0417bf661f1fb05d54d78d8a1692124d6353b26871ae8bf6cd4",
+      "semanticIdentical": true
+    },
+    {
+      "name": "view-manifest.json",
+      "before": "21263e8d4f3260fee044cbf70cc79485e584c4a7da57cd4b8ecd2e7849863e58",
+      "after": "21263e8d4f3260fee044cbf70cc79485e584c4a7da57cd4b8ecd2e7849863e58",
+      "semanticIdentical": true
+    }
+  ],
+  "scope": "current native worker data; no live rendering state or stock/candidate gameplay claim"
+}

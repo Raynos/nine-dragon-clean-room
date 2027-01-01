@@ -1,0 +1,45 @@
+{
+  "scope": "Actual renderer PNG pixel equality, GPU buffer readback/slot range proof. Pixels are image comparisons, not independent GPU target mask or full gameplay.",
+  "results": [
+    {
+      "lens": "source",
+      "changedRGBPixels": 268,
+      "changedAtLeast8": 129,
+      "changedRGBBBox": [
+        483,
+        339,
+        528,
+        351
+      ],
+      "stockRepeatExact": true,
+      "candidateRepeatExact": true,
+      "restoredStockExact": true,
+      "actualCandidateGPUChangedBytes": 686468,
+      "offTargetGPUBytes": 0,
+      "actualGPUExpectedMismatchBytes": 0,
+      "restoredGPUBytesDiffer": 0,
+      "output": "matched-source-native-gpu.jpg",
+      "sha256": "4921e64cb92a28254420054f526294a221b81d53cbd310bd5812df0975acdbb1"
+    },
+    {
+      "lens": "inspection",
+      "changedRGBPixels": 8137,
+      "changedAtLeast8": 4763,
+      "changedRGBBBox": [
+        343,
+        267,
+        613,
+        347
+      ],
+      "stockRepeatExact": true,
+      "candidateRepeatExact": true,
+      "restoredStockExact": true,
+      "actualCandidateGPUChangedBytes": 686468,
+      "offTargetGPUBytes": 0,
+      "actualGPUExpectedMismatchBytes": 0,
+      "restoredGPUBytesDiffer": 0,
+      "output": "matched-inspection-native-gpu.jpg",
+      "sha256": "2ceef17d5d67e5ae4124d5cad94197007bc371fe021de63110cd6ed89d566915"
+    }
+  ]
+}

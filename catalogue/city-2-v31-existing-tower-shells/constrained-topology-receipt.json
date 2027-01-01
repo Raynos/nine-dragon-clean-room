@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 128,
+  "sourceFaces": 32,
+  "oldFullStripCandidateTriangles": 9096,
+  "newConstrainedCandidateTriangles": 5054,
+  "actualNonPlanarGuardRectangleChecks": 1399492,
+  "designs": {
+    "05-original-transfer-fascia": {
+      "sourceFaces": 16,
+      "geometryCandidates": 16,
+      "pockets": 16,
+      "candidateTriangles": 608,
+      "candidateVertices": 352,
+      "pocketM2": 243.9143468333925
+    },
+    "01-south-cast-spandrel": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 36,
+      "candidateTriangles": 1160,
+      "candidateVertices": 592,
+      "pocketM2": 224.92260566381623
+    },
+    "02-tall-east-ward-arcade": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 36,
+      "candidateTriangles": 1592,
+      "candidateVertices": 808,
+      "pocketM2": 233.82315887595868
+    },
+    "03-high-west-ashlar-panel": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 24,
+      "candidateTriangles": 534,
+      "candidateVertices": 280,
+      "pocketM2": 159.48865599746665
+    },
+    "04-north-east-ward-reed-return": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 36,
+      "candidateTriangles": 1160,
+      "candidateVertices": 592,
+      "pocketM2": 136.05087102154837
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

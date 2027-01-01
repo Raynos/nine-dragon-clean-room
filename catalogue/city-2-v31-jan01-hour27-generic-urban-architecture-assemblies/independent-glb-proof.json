@@ -1,0 +1,122 @@
+[
+  {
+    "file": "linked-floating-market-pontoon-shelter-arcade.glb",
+    "sha256": "4c49c1be30bc38630d532f44331f634cbaef096ca0661a988e1f2010f612df36",
+    "triangles": 10628,
+    "bytes": 1569040,
+    "materialPrimitives": 15,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.0,
+        0.009999999776482582,
+        -6.755631923675537
+      ],
+      [
+        9.0,
+        5.329999923706055,
+        6.576383590698242
+      ]
+    ]
+  },
+  {
+    "file": "open-riveted-railway-signal-and-maintenance-gantry.glb",
+    "sha256": "cc4f610d733aa2ecdd71367917be4af859bf641dd4b47bd85fdcadcb8bc8ef3d",
+    "triangles": 10584,
+    "bytes": 1307524,
+    "materialPrimitives": 10,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.697500228881836,
+        0.0,
+        -2.2300000190734863
+      ],
+      [
+        9.697500228881836,
+        9.444999694824219,
+        2.2300000190734863
+      ]
+    ]
+  },
+  {
+    "file": "monumental-blind-industrial-tower-relief-and-crown-module.glb",
+    "sha256": "93479d2b3f9bd54f351ce1b13b9b41998f19a9ab9249f39436e8dccfa462a772",
+    "triangles": 8440,
+    "bytes": 1157556,
+    "materialPrimitives": 15,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.125,
+        0.0,
+        -2.7950000762939453
+      ],
+      [
+        11.125,
+        25.954999923706055,
+        1.090000033378601
+      ]
+    ]
+  },
+  {
+    "file": "three-stepped-occupied-roof-islands-and-open-roof-links.glb",
+    "sha256": "69e0ce136e397d3ef201703dfe4177ae9d1fc09d6232d5a87ad15716f15c8df3",
+    "triangles": 25700,
+    "bytes": 2848112,
+    "materialPrimitives": 20,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.225000381469727,
+        0.0,
+        -4.050000190734863
+      ],
+      [
+        10.225000381469727,
+        8.65999984741211,
+        4.59499979019165
+      ]
+    ]
+  },
+  {
+    "file": "rectangular-sunken-civic-court-and-open-stair-surround.glb",
+    "sha256": "ad469028e39fca91208e45d910854cfb987fc7d22d1fa1089e3ff03117d82e1e",
+    "triangles": 9428,
+    "bytes": 1241788,
+    "materialPrimitives": 14,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.765000343322754,
+        -0.949999988079071,
+        -10.239999771118164
+      ],
+      [
+        9.765000343322754,
+        4.684999942779541,
+        8.050000190734863
+      ]
+    ]
+  }
+]

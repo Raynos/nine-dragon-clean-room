@@ -1,0 +1,90 @@
+{
+  "validModels": 6,
+  "independentBinaryChecks": [
+    {
+      "file": "01-tile-platform-deep-coffer.glb",
+      "triangles": 784,
+      "minNormalDot": 0.9999999769656931,
+      "minTriangleAreaM2": 0.034728322344790286,
+      "maxOBBOverrunM": 3.8146972691777137e-07,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "02-upper-concrete-corbel.glb",
+      "triangles": 384,
+      "minNormalDot": 0.9999999799994576,
+      "minTriangleAreaM2": 0.04574340581893921,
+      "maxOBBOverrunM": 1.258850099716824e-07,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "03-intermediate-raked-cassette.glb",
+      "triangles": 448,
+      "minNormalDot": 0.9999999717360653,
+      "minTriangleAreaM2": 0.049035005271434784,
+      "maxOBBOverrunM": 3.0517578020194946e-08,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "04-low-tier-fluted-pilaster.glb",
+      "triangles": 480,
+      "minNormalDot": 0.9999999684631644,
+      "minTriangleAreaM2": 0.031527678823863425,
+      "maxOBBOverrunM": 1.716613766689079e-07,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "05-thin-tile-edge-fold.glb",
+      "triangles": 320,
+      "minNormalDot": 0.9999999718854113,
+      "minTriangleAreaM2": 0.01028124988079071,
+      "maxOBBOverrunM": 0.0,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "06-narrow-pedestal-return.glb",
+      "triangles": 336,
+      "minNormalDot": 0.9999999730422984,
+      "minTriangleAreaM2": 0.045814996165633115,
+      "maxOBBOverrunM": 4.7683715642676816e-08,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    }
+  ],
+  "scope": "per-mesh topology, open web ray-projection, top deck preserved, geometry bounded to exact original stock source pieces. Not collision."
+}

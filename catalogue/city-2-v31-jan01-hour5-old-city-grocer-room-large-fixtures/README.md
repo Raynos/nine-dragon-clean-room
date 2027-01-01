@@ -1,0 +1,3 @@
+# Coordinated old-city grocer room furnishings
+
+Five original distinct complete indexed local PBR GLBs: dry-goods display, stocked larder, ceiling dried-goods rail, stepped produce rack and trade serving counter. All five representative model binaries independently parsed, vertex/index/normal/winding validity and nonduplicate geometry checked. Original source fixture fit validation mapped nine exact source positions using representative families and four separate private same-family sizes; original room layout/collision, source lighting and interaction coordinates untouched. Source-specific data is not included. Model candidates, not production integration or gameplay. Source-matched visual review separate.

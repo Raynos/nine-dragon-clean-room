@@ -1,0 +1,94 @@
+{
+  "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+  "byteExactStockCacheVerified": {
+    "carp-on-cables": {
+      "sceneStockSHA256": "690db4afedd6d14b9d6b377abeb26f23cf47072771c2109b0ecd34226a9d129e",
+      "stockRasterSHA256": "a0d61f7669320e0bb0350c8de9aae3dbe192f291332efbd41a594b39cb72e56f",
+      "sceneStockBytes": 16314903,
+      "stockRasterBytes": 49152000
+    },
+    "dive-9000ms": {
+      "sceneStockSHA256": "f8bb3ab07382e7681ba5074c134909c30c0dcbca3dda43a69ee144cbcd9d9b78",
+      "stockRasterSHA256": "db10eec9ad9a1d6955659240f55eb7937d5257d9d4a4c4c8fc96c9b483572b0f",
+      "sceneStockBytes": 22612176,
+      "stockRasterBytes": 49152000
+    },
+    "from-the-temple": {
+      "sceneStockSHA256": "6d1fac6be2ee9496c3c43b1378f2bec87ac29b210557ea40b3205393906b67b1",
+      "stockRasterSHA256": "5b8968159311993285de72d59b27a8cb8259558ca3c380bf4b681759ab417ac9",
+      "sceneStockBytes": 37000836,
+      "stockRasterBytes": 49152000
+    },
+    "mask-yard": {
+      "sceneStockSHA256": "868f0bc2a4205d698ed0e4a239a3a19836514c3fd08f8f081801a04643015436",
+      "stockRasterSHA256": "510474d42f499b97c56ef4776f78eba78c5707fbb9ce4b1c065250664dfd1de8",
+      "sceneStockBytes": 42816504,
+      "stockRasterBytes": 49152000
+    },
+    "masks": {
+      "sceneStockSHA256": "32b82a63975a3c95b771cabf2147f22ccf34e792bbe4bdfcf0f8f6399fc4e83c",
+      "stockRasterSHA256": "8065d327ed644a9d91470a57b07924f0d66f5a171fd89fc5fecc38f05d5fb510",
+      "sceneStockBytes": 38507253,
+      "stockRasterBytes": 49152000
+    },
+    "mills": {
+      "sceneStockSHA256": "06d5a0afe862064427a705a500ab8f6178cf108266e312bbff28ebec80aca8d5",
+      "stockRasterSHA256": "3eda8e0c1644af55a359b1e55faef7a62bf6fc693d24c73bdb1fdab971fcf4b4",
+      "sceneStockBytes": 7002675,
+      "stockRasterBytes": 49152000
+    },
+    "tea-hill": {
+      "sceneStockSHA256": "c8a91ab8cf307a2206875975abc82c447bca95b56ec1db14f1256202b27ec8b7",
+      "stockRasterSHA256": "797139bf0fb8ab1164eebaba5b25c2f5cad2f2a2dffd04d554e90400ef17f87d",
+      "sceneStockBytes": 27756606,
+      "stockRasterBytes": 49152000
+    },
+    "wide-2000ms": {
+      "sceneStockSHA256": "467dc9f15199abe351b9b845d0d8075683308324ee803a93d08172c9e37ecde4",
+      "stockRasterSHA256": "4e549789f83db8ba71eeadbbbe9266e421d408eeae3ef47e5a1aac35f8098c2e",
+      "sceneStockBytes": 25861854,
+      "stockRasterBytes": 49152000
+    },
+    "wide-4000ms": {
+      "sceneStockSHA256": "0233fb4a8efb13ccadc92b8b289dba67a1767fc567181a1c695af43135af36aa",
+      "stockRasterSHA256": "1ae8dfbdcb14f6b1acec53b6627961d79cbdae1e4d75df284a1c70c72129ac4b",
+      "sceneStockBytes": 21942300,
+      "stockRasterBytes": 49152000
+    },
+    "worker-a-1059": {
+      "sceneStockSHA256": "652dfd5929d986f4c69b214bb94544d64a2a6f1127f64aa44b3096bb93bbc93d",
+      "stockRasterSHA256": "e90a040c01eb7a53774819dc646a4bec6c1444d4eb709c5a292d58b616c38d76",
+      "sceneStockBytes": 375276,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-2549+2550+2551+2553": {
+      "sceneStockSHA256": "bb2a951d5ede5f7b5573f5651d6a85256da93ba50dc4e9da6b9e66506014617a",
+      "stockRasterSHA256": "1a57fb6bfec96a1f61495a7d4929bbdda465145d30c1215e2bda46cc48370045",
+      "sceneStockBytes": 8376,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-2686": {
+      "sceneStockSHA256": "83d094bf713c335d836e7777078c8fe490e8238745bb2df57674781d9129d67b",
+      "stockRasterSHA256": "98044fe82d57dc3ce5bbb52b1774caed849b885191700b32eb2cd6c3dace76ca",
+      "sceneStockBytes": 1404,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-489": {
+      "sceneStockSHA256": "9db789462b6f7781dfb6e9a86e555bcfb204045d4a60b86d77c7c0344e235c86",
+      "stockRasterSHA256": "023323497c9aa8ce1c24d9ca2462979a7f76a15970c893d3b0517f7f1e04c3c3",
+      "sceneStockBytes": 708,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-5046": {
+      "sceneStockSHA256": "b659a47e520477af804d54e9bd70834c92c68edd62e84eaf81ed9105371f712b",
+      "stockRasterSHA256": "7adad52a25929e147df33427fbb57e4fdc768d2e6c11eb86812c6129ecbac4da",
+      "sceneStockBytes": 358464,
+      "stockRasterBytes": 62208000
+    }
+  },
+  "freshReextract": [
+    "whole-city",
+    "train-bridge"
+  ],
+  "scope": "Byte-exact stock original native meshes and raster reused for 14/16 matched final candidate rerenders after global holds. Whole City and Train Bridge freshly derived from same source. Stock and trial CPU render inputs excluded from published art assets."
+}

@@ -1,0 +1,131 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 944,
+  "sourceFaces": 236,
+  "oldFullStripCandidateTriangles": 11808,
+  "newConstrainedCandidateTriangles": 11718,
+  "actualNonPlanarGuardRectangleChecks": 498496,
+  "designs": {
+    "06-wholecity-short-bearing": {
+      "sourceFaces": 32,
+      "geometryCandidates": 14,
+      "pockets": 34,
+      "candidateTriangles": 1144,
+      "candidateVertices": 672,
+      "pocketM2": 80.78281393904199
+    },
+    "05-wholecity-deeper-tall-bearing": {
+      "sourceFaces": 40,
+      "geometryCandidates": 16,
+      "pockets": 40,
+      "candidateTriangles": 1038,
+      "candidateVertices": 640,
+      "pocketM2": 135.08223365660842
+    },
+    "04-wholecity-thin-tall-bearing": {
+      "sourceFaces": 36,
+      "geometryCandidates": 18,
+      "pockets": 49,
+      "candidateTriangles": 1242,
+      "candidateVertices": 732,
+      "pocketM2": 170.8303509110217
+    },
+    "07-wholecity-narrow-occupied": {
+      "sourceFaces": 24,
+      "geometryCandidates": 10,
+      "pockets": 19,
+      "candidateTriangles": 648,
+      "candidateVertices": 400,
+      "pocketM2": 124.59625093784783
+    },
+    "03-harbour-dive-lower-support": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 47,
+      "candidateTriangles": 1500,
+      "candidateVertices": 784,
+      "pocketM2": 138.80008469634495
+    },
+    "01-harbour-dive-broad-house": {
+      "sourceFaces": 12,
+      "geometryCandidates": 4,
+      "pockets": 21,
+      "candidateTriangles": 696,
+      "candidateVertices": 384,
+      "pocketM2": 65.55215955412805
+    },
+    "02-harbour-dive-compact-house": {
+      "sourceFaces": 8,
+      "geometryCandidates": 6,
+      "pockets": 12,
+      "candidateTriangles": 296,
+      "candidateVertices": 176,
+      "pocketM2": 33.78405002655116
+    },
+    "14-upper-phase72-tall-housing": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 15,
+      "candidateTriangles": 368,
+      "candidateVertices": 196,
+      "pocketM2": 53.98844986724801
+    },
+    "15-masks-phase68-court-house": {
+      "sourceFaces": 4,
+      "geometryCandidates": 2,
+      "pockets": 2,
+      "candidateTriangles": 88,
+      "candidateVertices": 56,
+      "pocketM2": 1.414553699770984
+    },
+    "08-wholecity-low-occupied": {
+      "sourceFaces": 12,
+      "geometryCandidates": 8,
+      "pockets": 26,
+      "candidateTriangles": 644,
+      "candidateVertices": 360,
+      "pocketM2": 50.15374576579744
+    },
+    "09-teahill-tall-structural": {
+      "sourceFaces": 40,
+      "geometryCandidates": 20,
+      "pockets": 96,
+      "candidateTriangles": 3118,
+      "candidateVertices": 1696,
+      "pocketM2": 261.0020819342616
+    },
+    "12-teahill-phase68-occupied": {
+      "sourceFaces": 4,
+      "geometryCandidates": 0,
+      "pockets": 0,
+      "candidateTriangles": 8,
+      "candidateVertices": 16,
+      "pocketM2": 0
+    },
+    "11-teahill-phase75-occupied": {
+      "sourceFaces": 4,
+      "geometryCandidates": 2,
+      "pockets": 8,
+      "candidateTriangles": 200,
+      "candidateVertices": 112,
+      "pocketM2": 57.587755655039864
+    },
+    "10-teahill-phase69-occupied": {
+      "sourceFaces": 4,
+      "geometryCandidates": 2,
+      "pockets": 3,
+      "candidateTriangles": 80,
+      "candidateVertices": 52,
+      "pocketM2": 14.235207560061912
+    },
+    "13-mills-phase64-upper-tower": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 20,
+      "candidateTriangles": 648,
+      "candidateVertices": 336,
+      "pocketM2": 79.07094252546165
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Retained profile surfaces share pocket edges; no gameplay integration."
+}

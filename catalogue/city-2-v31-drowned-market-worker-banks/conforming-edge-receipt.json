@@ -1,0 +1,47 @@
+{
+  "sourceFaces": 476,
+  "facesWithStitchedAlignedEdges": 57,
+  "trianglesAddedByConforming": 156,
+  "finalOutwardTriangles": 19452,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "01-market-low-return-cassette": {
+      "faces": 72,
+      "finalTriangles": 3706,
+      "trianglesAddedByConforming": 20
+    },
+    "03-market-lower-twin-fold": {
+      "faces": 76,
+      "finalTriangles": 2648,
+      "trianglesAddedByConforming": 12
+    },
+    "05-market-upper-octagonal-coffer": {
+      "faces": 64,
+      "finalTriangles": 2644,
+      "trianglesAddedByConforming": 10
+    },
+    "07-market-crown-diamond-web": {
+      "faces": 84,
+      "finalTriangles": 4354,
+      "trianglesAddedByConforming": 38
+    },
+    "06-market-top-drain-chamber": {
+      "faces": 52,
+      "finalTriangles": 1472,
+      "trianglesAddedByConforming": 14
+    },
+    "02-market-service-stack-spine": {
+      "faces": 60,
+      "finalTriangles": 2232,
+      "trianglesAddedByConforming": 22
+    },
+    "04-market-bridge-spandrel-trough": {
+      "faces": 68,
+      "finalTriangles": 2396,
+      "trianglesAddedByConforming": 40
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

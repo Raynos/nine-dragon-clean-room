@@ -1,0 +1,32 @@
+{
+  "nativeSource": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "actualSoftwareGPU": "WebGPU",
+  "candidateGPUChangedBytes": 316483,
+  "phaseGPUBytesChanged": 23306,
+  "unexpectedGPUBytes": 0,
+  "expectedMismatchedGPUBytes": 0,
+  "restoredGPUExact": true,
+  "cpuBytesRetired": 1793820,
+  "phaseBufferBytes": 262160,
+  "stockNormalShaderVsOptionalPhaseStock": [
+    {
+      "camera": 0,
+      "originalVsPhaseStockChangedPixels": 16,
+      "originalVsPhaseStockGE8": 1,
+      "originalVsPhaseStockMax": 27,
+      "candidateChangedPixels": 25882,
+      "candidateGE8": 12298,
+      "stockRepeatCandidateRepeatRestoredExact": true
+    },
+    {
+      "camera": 1,
+      "originalVsPhaseStockChangedPixels": 12,
+      "originalVsPhaseStockGE8": 0,
+      "originalVsPhaseStockMax": 1,
+      "candidateChangedPixels": 867,
+      "candidateGE8": 230,
+      "stockRepeatCandidateRepeatRestoredExact": true
+    }
+  ],
+  "visualLimitation": "Concrete reveal carries bright pale panels, mismatched with housing wall wash; geometry ABI breakthrough, not art promotion. Original vs optional stock has 1 >=8 RGB difference in cam0; cannot claim pixel exact normal shader equivalence."
+}

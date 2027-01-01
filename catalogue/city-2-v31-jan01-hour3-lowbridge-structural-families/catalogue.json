@@ -1,0 +1,226 @@
+{
+  "scope": "New standalone source-aligned architectural concrete model families. These remain art candidates, not game integration or full game screenshot proof. Exact source fit/placement is tracked separately; no source identity or placement metadata is exported in models.",
+  "actualDistinctCompleteGLBs": 10,
+  "trianglesAcrossRepresentativeGLBs": 2568,
+  "actualOriginalGeometryFitCandidates": 61,
+  "strictContextAdmittedOriginalFits": 60,
+  "heldOriginalFits": 1,
+  "wholeMeshNormalAndCoordinateManifoldValidation": 10,
+  "previousActualModelGeometryOverlapCount": 0,
+  "independentPriorNormalizedAndBinaryCompared": 711,
+  "originalProtectedTopAndPrimaryEndFaceAreaM2": 421.821,
+  "trueInwardPocketCountAcrossAdmittedFits": 387,
+  "nearCollisionFixturesAndAdjacentOwners": "Untouched in source screen proof; candidate replaces exact original far structural render sides only. Original walk/upward and primary bearing endcaps retained. Not a game integration claim.",
+  "maximumOriginalEnvelopeFloatToleranceM": 7.812500012971402e-06,
+  "lowResolutionNativeCPUFirstHitProof960x600": [
+    {
+      "view": "district view",
+      "originalContextTriangles": 652056,
+      "stockOriginalSelectedSideSamples": 2002,
+      "significantGeometrySamples": 341,
+      "significantGeometryAndMaterialSamples": 887,
+      "offOriginalSelectedSideMaskChanges": 0,
+      "exactRepeatAndRestore": true
+    },
+    {
+      "view": "rail crossing view",
+      "originalContextTriangles": 497578,
+      "stockOriginalSelectedSideSamples": 286,
+      "significantGeometrySamples": 47,
+      "significantGeometryAndMaterialSamples": 130,
+      "offOriginalSelectedSideMaskChanges": 0,
+      "exactRepeatAndRestore": true
+    },
+    {
+      "view": "harbour wide view",
+      "originalContextTriangles": 500664,
+      "stockOriginalSelectedSideSamples": 340,
+      "significantGeometrySamples": 40,
+      "significantGeometryAndMaterialSamples": 153,
+      "offOriginalSelectedSideMaskChanges": 0,
+      "exactRepeatAndRestore": true
+    }
+  ],
+  "highResolutionNativeCPUFirstHitProof1920x1200": [
+    {
+      "view": "district view",
+      "originalContextTriangles": 652056,
+      "stockOriginalSelectedSideSamples": 8160,
+      "significantGeometrySamples": 1355,
+      "significantGeometryAndMaterialSamples": 3506,
+      "offOriginalSelectedSideMaskChanges": 0,
+      "exactRepeatAndRestore": true
+    },
+    {
+      "view": "rail crossing view",
+      "originalContextTriangles": 497578,
+      "stockOriginalSelectedSideSamples": 1176,
+      "significantGeometrySamples": 208,
+      "significantGeometryAndMaterialSamples": 531,
+      "offOriginalSelectedSideMaskChanges": 0,
+      "exactRepeatAndRestore": true
+    },
+    {
+      "view": "harbour wide view",
+      "originalContextTriangles": 500664,
+      "stockOriginalSelectedSideSamples": 1327,
+      "significantGeometrySamples": 197,
+      "significantGeometryAndMaterialSamples": 611,
+      "offOriginalSelectedSideMaskChanges": 0,
+      "exactRepeatAndRestore": true
+    }
+  ],
+  "allDistinctRepresentativesVisibleInStrictMatchedViews": true,
+  "rows": [
+    {
+      "name": "gallery-landing-ribbed-fascia",
+      "file": "models/gallery-landing-ribbed-fascia.glb",
+      "sha256": "3b861002e8e51f20ae704abe9d8b9af3509c3495fe162c2180755f220f1c2487",
+      "triangles": 318,
+      "dimensionsMetresXYZ": [
+        2.3297,
+        0.6,
+        7.2907
+      ],
+      "description": "Three cast recess fields in a wide gallery landing edge, full original upward deck.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "deep-transfer-fascia-lintel",
+      "file": "models/deep-transfer-fascia-lintel.glb",
+      "sha256": "d578611a9d060603d7fb9c337772cde3c12a519d5e626b58f7a2a65bca206e2a",
+      "triangles": 216,
+      "dimensionsMetresXYZ": [
+        0.8749,
+        1.6,
+        5.4435
+      ],
+      "description": "Long thick edge panel, paired tapered concrete coffer recesses.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "capped-transverse-crosshead",
+      "file": "models/capped-transverse-crosshead.glb",
+      "sha256": "5fa4f276d62c7d987614f8d13967eef33a65c028a8bcf9c622d38e6e324977c7",
+      "triangles": 216,
+      "dimensionsMetresXYZ": [
+        4.8995,
+        1.22,
+        1.1461
+      ],
+      "description": "Twin broad rectangular cheeks and a full central crosshead bearing.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "service-edge-triple-panel",
+      "file": "models/service-edge-triple-panel.glb",
+      "sha256": "7daf2cb9cf4061068d3ecfb12d3df05f732e8f90e704c175116f825e11ce51f6",
+      "triangles": 318,
+      "dimensionsMetresXYZ": [
+        0.7591,
+        1.6,
+        5.4376
+      ],
+      "description": "Three upright machine service fields, central octagonal recess and two staggered side cast pockets.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "long-stepped-transfer-bearer",
+      "file": "models/long-stepped-transfer-bearer.glb",
+      "sha256": "8e24407d70979ed67e60664fca0858c00f71f5a0c577f904a5a2c286ab458a5d",
+      "triangles": 114,
+      "dimensionsMetresXYZ": [
+        6.7921,
+        1.5,
+        1.3421
+      ],
+      "description": "Heavy long bearing beam with one broad angular central cast relief.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "shallow-gallery-cantilever-edge",
+      "file": "models/shallow-gallery-cantilever-edge.glb",
+      "sha256": "a95a3b71064d41ca3ef4d09328d604915d3250c7d24d5f8712e18e90fab3dd46",
+      "triangles": 420,
+      "dimensionsMetresXYZ": [
+        1.317,
+        0.6,
+        7.2391
+      ],
+      "description": "Four longitudinal shallow cast fascia slots, original walk deck unchanged.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "paired-bearing-pedestal-crossbar",
+      "file": "models/paired-bearing-pedestal-crossbar.glb",
+      "sha256": "b71eaf3b39765521eb4077576ed8e4022ef339b2f5f4a142d316086cf0b6223d",
+      "triangles": 216,
+      "dimensionsMetresXYZ": [
+        3.6511,
+        0.92,
+        1.0825
+      ],
+      "description": "Opposed angular recessed shoulder cheeks and thick middle collar.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "mechanical-beam-shoe",
+      "file": "models/mechanical-beam-shoe.glb",
+      "sha256": "d89dcec05897b3fd2e6eef02f38c856a35978dd58d58dc7804c2d6a6a44ccdbd",
+      "triangles": 216,
+      "dimensionsMetresXYZ": [
+        5.5438,
+        1.5,
+        1.2785
+      ],
+      "description": "Asymmetric deep long beam with blunt near-end coffer and tapered long support gusset relief.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "coffered-gallery-service-edge",
+      "file": "models/coffered-gallery-service-edge.glb",
+      "sha256": "b531d71a6dda9cb8301d39798fb5c997873b6e5bcf33d799d8d7169ccce67929",
+      "triangles": 216,
+      "dimensionsMetresXYZ": [
+        1.7718,
+        1.1,
+        5.4892
+      ],
+      "description": "Poured broad service edge with two balanced inset coffers and thick end ribs.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    },
+    {
+      "name": "return-landing-cast-lip",
+      "file": "models/return-landing-cast-lip.glb",
+      "sha256": "804414931fb14b2a300945112b1f77cb8a86a57a2e96a991eff00d106b914cf2",
+      "triangles": 318,
+      "dimensionsMetresXYZ": [
+        2.2139,
+        0.6,
+        7.2848
+      ],
+      "description": "Three stepped cast landing return recesses with tapered end pockets.",
+      "closedMesh": true,
+      "primitiveNormalsValid": true,
+      "materials": "Ordinary glTF PBR aged cast concrete, bevel and recessed formwork"
+    }
+  ]
+}

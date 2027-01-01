@@ -1,0 +1,783 @@
+{
+  "current": "1ff66fe307719e5b73676a0d892389c37bbbfe28",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "cuts": 289,
+  "canonicalPrivateFrontHouseRows": 13560,
+  "eligibleFarFragments": 13688,
+  "eligibleFarPhoneFragments": 13688,
+  "sourceUniqueMatched": 13446,
+  "sourceMissingOrAmbiguous": 242,
+  "sourceKindOrYawMismatch": 0,
+  "ownerMismatchFragments": 280,
+  "ownerMatchedFragments": 13166,
+  "phoneMismatchFragments": 280,
+  "windowCoordinateDiffFragments": 140,
+  "trialPaintOnlyChanges": 298,
+  "sourcePropertyOwnDifferentFromArchive": 1,
+  "verifiedBufferIdenticalGeometry": 13446,
+  "sourcePiecesMatched": 13291,
+  "sourcePiecesMismatch": 127,
+  "canonicalFrontRowsMatched": 13291,
+  "canonicalFrontRowsMismatch": 127,
+  "scope": "Native current base geometry and render attributes after undress/cuts/cell partition; no live masks or GPU. Does not prove complete shader/worker equality.",
+  "nightMarketReference": [
+    {
+      "cell": "1,2,4",
+      "row": 256491,
+      "piece": "18786",
+      "group": "1963",
+      "frontRow": 6080,
+      "stockOwner": 211,
+      "workerOwner": 123,
+      "trialOwner": 123,
+      "seedMismatch": true,
+      "phaseMismatch": false,
+      "worldCenter": [
+        -162.6,
+        186.5,
+        10.6
+      ],
+      "size": [
+        20.8,
+        11,
+        12.6
+      ],
+      "expectedCenter": [
+        -162.60000610351562,
+        215.14999389648438,
+        10.600000381469727
+      ],
+      "paint": 68,
+      "phone": true
+    },
+    {
+      "cell": "1,3,4",
+      "row": 256491,
+      "piece": "18786",
+      "group": "1963",
+      "frontRow": 6080,
+      "stockOwner": 82,
+      "workerOwner": 123,
+      "trialOwner": 123,
+      "seedMismatch": true,
+      "phaseMismatch": false,
+      "worldCenter": [
+        -162.6,
+        220.65,
+        10.6
+      ],
+      "size": [
+        20.8,
+        57.3,
+        12.6
+      ],
+      "expectedCenter": [
+        -162.60000610351562,
+        215.14999389648438,
+        10.600000381469727
+      ],
+      "paint": 68,
+      "phone": true
+    }
+  ],
+  "topGroups": [
+    {
+      "group": "4931",
+      "fragments": 1774,
+      "seedMismatch": 46,
+      "phaseMismatch": 24,
+      "pieces": 1749,
+      "mismatchPieces": 21,
+      "cells": [
+        "3,1,1",
+        "3,2,1",
+        "3,3,1",
+        "4,1,1",
+        "4,2,1",
+        "4,3,1",
+        "3,4,1",
+        "4,5,1",
+        "3,4,2",
+        "3,5,2",
+        "4,5,2",
+        "4,4,2",
+        "4,1,2",
+        "3,1,2",
+        "4,4,1",
+        "4,2,2",
+        "4,3,2",
+        "3,2,2",
+        "3,3,2",
+        "3,5,1"
+      ]
+    },
+    {
+      "group": "1728",
+      "fragments": 52,
+      "seedMismatch": 37,
+      "phaseMismatch": 21,
+      "pieces": 31,
+      "mismatchPieces": 17,
+      "cells": [
+        "2,0,3",
+        "2,0,1",
+        "3,0,3",
+        "3,0,2",
+        "3,0,1",
+        "2,0,2"
+      ]
+    },
+    {
+      "group": "503",
+      "fragments": 18,
+      "seedMismatch": 18,
+      "phaseMismatch": 15,
+      "pieces": 6,
+      "mismatchPieces": 6,
+      "cells": [
+        "6,3,4",
+        "6,4,4",
+        "6,4,3",
+        "7,4,3",
+        "7,4,4",
+        "7,3,4"
+      ]
+    },
+    {
+      "group": "283",
+      "fragments": 22,
+      "seedMismatch": 18,
+      "phaseMismatch": 14,
+      "pieces": 12,
+      "mismatchPieces": 8,
+      "cells": [
+        "2,2,3",
+        "1,2,3",
+        "1,3,3",
+        "5,2,3",
+        "6,3,3",
+        "2,2,2",
+        "1,2,2",
+        "5,2,2",
+        "5,3,2",
+        "1,3,2",
+        "6,3,2"
+      ]
+    },
+    {
+      "group": "531",
+      "fragments": 41,
+      "seedMismatch": 18,
+      "phaseMismatch": 10,
+      "pieces": 31,
+      "mismatchPieces": 8,
+      "cells": [
+        "2,0,4",
+        "2,0,3",
+        "3,0,4",
+        "3,0,3"
+      ]
+    },
+    {
+      "group": "212",
+      "fragments": 80,
+      "seedMismatch": 16,
+      "phaseMismatch": 0,
+      "pieces": 72,
+      "mismatchPieces": 8,
+      "cells": [
+        "3,1,6",
+        "3,2,6",
+        "4,1,6",
+        "4,2,6",
+        "4,3,6",
+        "3,1,5",
+        "4,1,5",
+        "3,2,5",
+        "4,2,5",
+        "3,3,5",
+        "3,3,6",
+        "4,3,5"
+      ]
+    },
+    {
+      "group": "1966",
+      "fragments": 12,
+      "seedMismatch": 12,
+      "phaseMismatch": 7,
+      "pieces": 3,
+      "mismatchPieces": 3,
+      "cells": [
+        "1,3,4",
+        "1,4,4",
+        "1,3,3",
+        "1,4,3",
+        "0,4,3",
+        "0,4,4",
+        "0,3,4",
+        "0,3,3"
+      ]
+    },
+    {
+      "group": "185",
+      "fragments": 10,
+      "seedMismatch": 10,
+      "phaseMismatch": 5,
+      "pieces": 4,
+      "mismatchPieces": 4,
+      "cells": [
+        "2,3,1",
+        "2,4,1",
+        "1,3,1",
+        "1,4,1"
+      ]
+    },
+    {
+      "group": "1739",
+      "fragments": 20,
+      "seedMismatch": 10,
+      "phaseMismatch": 0,
+      "pieces": 15,
+      "mismatchPieces": 5,
+      "cells": [
+        "0,0,7",
+        "1,0,7",
+        "0,1,7",
+        "1,1,7"
+      ]
+    },
+    {
+      "group": "1963",
+      "fragments": 8,
+      "seedMismatch": 8,
+      "phaseMismatch": 0,
+      "pieces": 4,
+      "mismatchPieces": 4,
+      "cells": [
+        "1,2,4",
+        "1,3,4",
+        "1,4,4",
+        "1,2,3",
+        "1,3,3",
+        "1,4,3"
+      ]
+    },
+    {
+      "group": "1835",
+      "fragments": 4,
+      "seedMismatch": 4,
+      "phaseMismatch": 3,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,1,5",
+        "4,1,5",
+        "4,1,4",
+        "3,1,4"
+      ]
+    },
+    {
+      "group": "445",
+      "fragments": 1069,
+      "seedMismatch": 4,
+      "phaseMismatch": 0,
+      "pieces": 1067,
+      "mismatchPieces": 2,
+      "cells": [
+        "3,3,3",
+        "3,3,4",
+        "4,3,3",
+        "4,3,4",
+        "3,2,3",
+        "4,2,3",
+        "4,2,4",
+        "3,1,3",
+        "4,1,3",
+        "3,2,4",
+        "4,1,4",
+        "3,1,4"
+      ]
+    },
+    {
+      "group": "124",
+      "fragments": 4,
+      "seedMismatch": 4,
+      "phaseMismatch": 0,
+      "pieces": 2,
+      "mismatchPieces": 2,
+      "cells": [
+        "2,0,1",
+        "2,1,1",
+        "2,2,1"
+      ]
+    },
+    {
+      "group": "635",
+      "fragments": 4,
+      "seedMismatch": 4,
+      "phaseMismatch": 0,
+      "pieces": 2,
+      "mismatchPieces": 2,
+      "cells": [
+        "7,3,6",
+        "7,3,5",
+        "7,4,5",
+        "7,4,6"
+      ]
+    },
+    {
+      "group": "637",
+      "fragments": 4,
+      "seedMismatch": 4,
+      "phaseMismatch": 0,
+      "pieces": 2,
+      "mismatchPieces": 2,
+      "cells": [
+        "7,3,6",
+        "7,3,5",
+        "7,4,5",
+        "7,4,6"
+      ]
+    },
+    {
+      "group": "631",
+      "fragments": 4,
+      "seedMismatch": 4,
+      "phaseMismatch": 0,
+      "pieces": 2,
+      "mismatchPieces": 2,
+      "cells": [
+        "0,3,6",
+        "0,4,6"
+      ]
+    },
+    {
+      "group": "1885",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 2,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "4,1,0",
+        "4,1,1"
+      ]
+    },
+    {
+      "group": "1819",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,1,0",
+        "3,1,1"
+      ]
+    },
+    {
+      "group": "1875",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,1,0",
+        "3,1,1"
+      ]
+    },
+    {
+      "group": "1823",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "5,1,4",
+        "4,1,4"
+      ]
+    },
+    {
+      "group": "1852",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "5,1,4",
+        "5,1,5"
+      ]
+    },
+    {
+      "group": "1840",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "5,1,3",
+        "4,1,3"
+      ]
+    },
+    {
+      "group": "1828",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,1,3",
+        "3,1,2"
+      ]
+    },
+    {
+      "group": "1881",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "2,1,2",
+        "3,1,2"
+      ]
+    },
+    {
+      "group": "1839",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "2,1,1",
+        "3,1,1"
+      ]
+    },
+    {
+      "group": "1865",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "2,1,1",
+        "3,1,1"
+      ]
+    },
+    {
+      "group": "1879",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "4,1,1",
+        "4,1,2"
+      ]
+    },
+    {
+      "group": "1756",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "1,1,5",
+        "2,1,5"
+      ]
+    },
+    {
+      "group": "1765",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,1,5",
+        "4,1,5"
+      ]
+    },
+    {
+      "group": "1827",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,1,5",
+        "3,1,4"
+      ]
+    },
+    {
+      "group": "1772",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "4,1,5",
+        "5,1,5"
+      ]
+    },
+    {
+      "group": "1812",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "4,1,5",
+        "4,1,4"
+      ]
+    },
+    {
+      "group": "2080",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "1,5,3",
+        "2,5,3"
+      ]
+    },
+    {
+      "group": "2096",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "5,5,3",
+        "6,5,3"
+      ]
+    },
+    {
+      "group": "2124",
+      "fragments": 4,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 3,
+      "mismatchPieces": 1,
+      "cells": [
+        "5,5,3",
+        "5,5,2"
+      ]
+    },
+    {
+      "group": "524",
+      "fragments": 3,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 2,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,3,7",
+        "4,3,7"
+      ]
+    },
+    {
+      "group": "1741",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "0,1,7",
+        "1,1,7"
+      ]
+    },
+    {
+      "group": "1745",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "0,1,7",
+        "1,1,7"
+      ]
+    },
+    {
+      "group": "1749",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "0,1,7",
+        "1,1,7"
+      ]
+    },
+    {
+      "group": "1965",
+      "fragments": 5,
+      "seedMismatch": 2,
+      "phaseMismatch": 0,
+      "pieces": 4,
+      "mismatchPieces": 1,
+      "cells": [
+        "1,3,4",
+        "1,4,4",
+        "1,3,3",
+        "1,4,3"
+      ]
+    },
+    {
+      "group": "120",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 0,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "2,0,1",
+        "2,1,1"
+      ]
+    },
+    {
+      "group": "4972",
+      "fragments": 454,
+      "seedMismatch": 2,
+      "phaseMismatch": 0,
+      "pieces": 453,
+      "mismatchPieces": 1,
+      "cells": [
+        "1,1,5",
+        "1,2,5",
+        "2,1,5",
+        "2,1,6",
+        "2,2,6",
+        "1,1,6",
+        "2,2,5",
+        "1,2,6"
+      ]
+    },
+    {
+      "group": "627",
+      "fragments": 1063,
+      "seedMismatch": 2,
+      "phaseMismatch": 0,
+      "pieces": 1062,
+      "mismatchPieces": 1,
+      "cells": [
+        "6,1,6",
+        "6,1,5",
+        "6,2,5",
+        "6,3,6",
+        "5,1,6",
+        "5,2,6",
+        "5,3,6",
+        "6,3,5",
+        "5,1,5",
+        "5,3,5",
+        "6,2,6",
+        "5,2,5"
+      ]
+    },
+    {
+      "group": "1735",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 0,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,0,2",
+        "3,1,2"
+      ]
+    },
+    {
+      "group": "1736",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 0,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,0,2",
+        "3,1,2"
+      ]
+    },
+    {
+      "group": "1737",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 0,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,0,2",
+        "3,1,2"
+      ]
+    },
+    {
+      "group": "1738",
+      "fragments": 2,
+      "seedMismatch": 2,
+      "phaseMismatch": 0,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "3,0,2",
+        "3,1,2"
+      ]
+    },
+    {
+      "group": "1882",
+      "fragments": 2,
+      "seedMismatch": 1,
+      "phaseMismatch": 1,
+      "pieces": 1,
+      "mismatchPieces": 1,
+      "cells": [
+        "2,1,4",
+        "3,1,4"
+      ]
+    },
+    {
+      "group": "1951",
+      "fragments": 131,
+      "seedMismatch": 0,
+      "phaseMismatch": 12,
+      "pieces": 131,
+      "mismatchPieces": 0,
+      "cells": [
+        "2,2,3",
+        "1,2,4",
+        "1,2,3"
+      ]
+    },
+    {
+      "group": "1668",
+      "fragments": 88,
+      "seedMismatch": 0,
+      "phaseMismatch": 4,
+      "pieces": 88,
+      "mismatchPieces": 0,
+      "cells": [
+        "5,1,3",
+        "5,1,2",
+        "4,1,2"
+      ]
+    }
+  ]
+}

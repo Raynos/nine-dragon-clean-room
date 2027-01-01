@@ -1,0 +1,110 @@
+{
+  "": {
+    "hashes": {
+      "set": "a0c8b3a198405b322f3e0907b7fd54cdd9aa32d1b4707ef7768e67a22cbde669",
+      "needle": "1edaf17c994c68d45cc4d6a6b4b78f961a2fc6a006e3134ad0e19a99ee5dfe85",
+      "knob": "3a91d275495958d31778f887144f5f03965a786450da5a4704820055395d7c31",
+      "eye": "d399eaf00ef73ffd6dea5947aeded4bebceb4b65b0d562142375bf4d8e803ff6"
+    },
+    "motion": "2bb6a8ed95ee2385e978fb4433c9efc86ec133d110a7e0dba7c9076a4a6fc79f",
+    "ticks": 430,
+    "triangles": 452,
+    "bounds": [
+      [
+        -0.20000000298023224,
+        0,
+        -0.09000000357627869
+      ],
+      [
+        0.20000000298023224,
+        0.25,
+        0.07599999755620956
+      ]
+    ],
+    "lens": {
+      "from": [
+        0,
+        0.3,
+        0.6
+      ],
+      "to": [
+        0,
+        0.14,
+        0
+      ],
+      "fov": 38
+    }
+  },
+  "?birdRadio=invalid": {
+    "hashes": {
+      "set": "a0c8b3a198405b322f3e0907b7fd54cdd9aa32d1b4707ef7768e67a22cbde669",
+      "needle": "1edaf17c994c68d45cc4d6a6b4b78f961a2fc6a006e3134ad0e19a99ee5dfe85",
+      "knob": "3a91d275495958d31778f887144f5f03965a786450da5a4704820055395d7c31",
+      "eye": "d399eaf00ef73ffd6dea5947aeded4bebceb4b65b0d562142375bf4d8e803ff6"
+    },
+    "motion": "2bb6a8ed95ee2385e978fb4433c9efc86ec133d110a7e0dba7c9076a4a6fc79f",
+    "ticks": 430,
+    "triangles": 452,
+    "bounds": [
+      [
+        -0.20000000298023224,
+        0,
+        -0.09000000357627869
+      ],
+      [
+        0.20000000298023224,
+        0.25,
+        0.07599999755620956
+      ]
+    ],
+    "lens": {
+      "from": [
+        0,
+        0.3,
+        0.6
+      ],
+      "to": [
+        0,
+        0.14,
+        0
+      ],
+      "fov": 38
+    }
+  },
+  "?birdRadio=walnut": {
+    "hashes": {
+      "set": "876fd305bf635e711579dbb3c458133057605792cee5c81865512d555981de1c",
+      "needle": "1edaf17c994c68d45cc4d6a6b4b78f961a2fc6a006e3134ad0e19a99ee5dfe85",
+      "knob": "3a91d275495958d31778f887144f5f03965a786450da5a4704820055395d7c31",
+      "eye": "d399eaf00ef73ffd6dea5947aeded4bebceb4b65b0d562142375bf4d8e803ff6"
+    },
+    "motion": "2bb6a8ed95ee2385e978fb4433c9efc86ec133d110a7e0dba7c9076a4a6fc79f",
+    "ticks": 430,
+    "triangles": 1500,
+    "bounds": [
+      [
+        -0.20000000298023224,
+        0,
+        -0.09000000357627869
+      ],
+      [
+        0.20000000298023224,
+        0.25,
+        0.07450000196695328
+      ]
+    ],
+    "lens": {
+      "from": [
+        0,
+        0.3,
+        0.6
+      ],
+      "to": [
+        0,
+        0.14,
+        0
+      ],
+      "fov": 38
+    }
+  }
+}

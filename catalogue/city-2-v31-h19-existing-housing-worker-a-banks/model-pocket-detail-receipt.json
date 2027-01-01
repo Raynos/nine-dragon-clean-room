@@ -1,0 +1,106 @@
+[
+  {
+    "file": "05-detail-03-broad-high-cassette-courses.jpg",
+    "model": "03-broad-high-cassette-courses.glb",
+    "stockSHA256": "109d345b2d0cae5c8f3753c6986528b242bd6a1f5046a2147fd404f0e3d77429",
+    "candidateSHA256": "12c1ddc0d73b4242dd62d1daeb555dc92285f457d75cd7c9e3acc47a82ddacef",
+    "sourcePiece": "18740",
+    "faceId": 6,
+    "orthographicSourceNormalDirection": [
+      0.5749235931992103,
+      0.10703346955685297,
+      -0.8111761204433544
+    ],
+    "centerRelativeToSourceOwnerM": [
+      4.153401214599597,
+      -5.903229062310601,
+      -4.3453993530273465
+    ],
+    "extentM": [
+      8.0,
+      6.4
+    ],
+    "visibleStockPixels": 800000,
+    "visibleCandidatePixels": 800000,
+    "changedRGBPixelsGE8": 68759,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-11-deep-short-housing-bank.jpg",
+    "model": "11-deep-short-housing-bank.glb",
+    "stockSHA256": "5d807cd3b2f6aea93f814c69e098eaa2a1c0de9115e870231970566e70833c72",
+    "candidateSHA256": "4d7fad71f6fb3159d94ce2b3c116286f639f989b193926225fc3477a00719fa2",
+    "sourcePiece": "22009",
+    "faceId": 141,
+    "orthographicSourceNormalDirection": [
+      -0.03152133797445179,
+      0.10703346955685297,
+      -0.9937556247120932
+    ],
+    "centerRelativeToSourceOwnerM": [
+      5.903892844428583,
+      -1.4538433368389292,
+      -2.08183744725973
+    ],
+    "extentM": [
+      8.0,
+      6.29998779296875
+    ],
+    "visibleStockPixels": 345121,
+    "visibleCandidatePixels": 345121,
+    "changedRGBPixelsGE8": 28357,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-01-tall-square-shaft-paired-piers.jpg",
+    "model": "01-tall-square-shaft-paired-piers.glb",
+    "stockSHA256": "ae05dbc4689fcbd5573d1e8d7ac10b1f46366a1801a62b981f8e074f96d0ce76",
+    "candidateSHA256": "77050a806d4da29a7b5c06a18daece96a00a9f5267c3c2e83c675ed29dfc5e3f",
+    "sourcePiece": "17629",
+    "faceId": 112,
+    "orthographicSourceNormalDirection": [
+      0.9857589836249838,
+      0.10703346955685294,
+      -0.12970374935699105
+    ],
+    "centerRelativeToSourceOwnerM": [
+      4.203438942171488,
+      -8.43589743589743,
+      4.070693366987257
+    ],
+    "extentM": [
+      8.0,
+      8.043589743589745
+    ],
+    "visibleStockPixels": 451200,
+    "visibleCandidatePixels": 451200,
+    "changedRGBPixelsGE8": 50243,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-21-bell-round-wide-housing-courts.jpg",
+    "model": "21-bell-round-wide-housing-courts.glb",
+    "stockSHA256": "7e408651560c2f8f13bb26683a985e3b52980dbe5f81797bacc1223bc21bdf28",
+    "candidateSHA256": "549e16b1eb349db53b447da1798c885162f5e7d9d06cb9ea17d45868b821fe18",
+    "sourcePiece": "21465",
+    "faceId": 163,
+    "orthographicSourceNormalDirection": [
+      -0.973031541425936,
+      0.10703346955685294,
+      0.20433662369944652
+    ],
+    "centerRelativeToSourceOwnerM": [
+      -10.799996948242182,
+      0.7448287437701993,
+      -1.8103420199690277
+    ],
+    "extentM": [
+      8.0,
+      6.4
+    ],
+    "visibleStockPixels": 800000,
+    "visibleCandidatePixels": 800000,
+    "changedRGBPixelsGE8": 49573,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  }
+]

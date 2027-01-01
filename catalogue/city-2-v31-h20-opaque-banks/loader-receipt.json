@@ -1,0 +1,114 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-forty-metre-rectangular-tower-stepped-service-bays.glb",
+      "triangles": 3360,
+      "meshes": 3,
+      "sha256": "4fb03e6fc485ffa1b705d192109d0b8d2ca1cf162436f95e2034e2a959e82999"
+    },
+    {
+      "file": "02-forty-six-metre-square-shaft-compression-spine.glb",
+      "triangles": 3168,
+      "meshes": 3,
+      "sha256": "03f930a6fe19b3abfbfc8902c0738f09bb6db559886445ec37afb83bdd5bbdb2"
+    },
+    {
+      "file": "03-compact-transfer-podium-lapped-bearing.glb",
+      "triangles": 2304,
+      "meshes": 4,
+      "sha256": "894bfa7206d956493c1b93b17bd6efdff304ae9d077929390785264b6088509e"
+    },
+    {
+      "file": "04-long-original-bar-closed-splice-collar.glb",
+      "triangles": 4560,
+      "meshes": 4,
+      "sha256": "580664511f29c671be91b3f98565947d4bdd8ed711cf0dc967ba8b845479b2e6"
+    },
+    {
+      "file": "05-deep-original-transfer-deck-cross-coffer.glb",
+      "triangles": 2960,
+      "meshes": 4,
+      "sha256": "7d00e5a634f8a1576fa56b0d13b0e6d764f8ae22b20de3692df0fa9fe6f0ecd0"
+    },
+    {
+      "file": "06-wide-long-truss-raked-load-web.glb",
+      "triangles": 4816,
+      "meshes": 4,
+      "sha256": "d58737e59545f7a74c5422acad3073c587318afc10e89f39ae4a0338e965658d"
+    },
+    {
+      "file": "07-low-bridge-deck-closed-parapet-rib.glb",
+      "triangles": 4016,
+      "meshes": 4,
+      "sha256": "9734fa33a3a84f3daab90183cd7fdda9587fb8c2519297f74cf46d80e214425d"
+    },
+    {
+      "file": "08-low-bridge-tall-rectangular-support.glb",
+      "triangles": 1680,
+      "meshes": 3,
+      "sha256": "f11ceaa199f280ecd25091a1b3232b5e40ecb9bee93cc6f8081040656e3ee529"
+    },
+    {
+      "file": "09-low-bridge-compact-transfer-cap.glb",
+      "triangles": 1728,
+      "meshes": 3,
+      "sha256": "5d65e9c6549fcb2986bc24367c8d5846372d9b50ff50d0851a4e2604c98de7cf"
+    },
+    {
+      "file": "10-slender-nine-storey-blade-pier.glb",
+      "triangles": 1520,
+      "meshes": 3,
+      "sha256": "2a6a9833f043b8c3658fbf01ab14abb15a2092e16d9a7d0567c88d4e124eb752"
+    },
+    {
+      "file": "11-thin-housing-terrace-folded-drip-band.glb",
+      "triangles": 2784,
+      "meshes": 4,
+      "sha256": "94251d278ca16d1cb85e0ab612e462b27cd49039ee8aa00fcb4f7e5bfc258ac8"
+    },
+    {
+      "file": "12-broad-housing-terrace-double-bearing-rim.glb",
+      "triangles": 3536,
+      "meshes": 4,
+      "sha256": "7cde2256e401dfc288fdf24c73f8c4506a809dd2991f3ddfe9c9e625928aab27"
+    },
+    {
+      "file": "13-tin-roof-cluster-corrugated-lap-seam.glb",
+      "triangles": 2608,
+      "meshes": 4,
+      "sha256": "b1a61cdd14c6a63b29e10fb13ac118b52338ab3732d326ce77e74c970c1d0865"
+    },
+    {
+      "file": "14-square-terrace-closed-radial-bearings.glb",
+      "triangles": 3536,
+      "meshes": 4,
+      "sha256": "947268300586d84854f669261a9ebd25e687a8af7dc8e9ca8e3c506ec1b55553"
+    },
+    {
+      "file": "15-rectangular-terrace-closed-transverse-bays.glb",
+      "triangles": 2784,
+      "meshes": 4,
+      "sha256": "5edc2ec7d075ec492115fa1261f71eebbc65627c3f49708933d3565794e1ed36"
+    },
+    {
+      "file": "16-long-thin-tin-awning-folded-soffit.glb",
+      "triangles": 2608,
+      "meshes": 4,
+      "sha256": "3d54e4659d1faeb74d64c26334fc1888cbac34d2c5930e522f1425c691a43806"
+    },
+    {
+      "file": "17-square-platform-stepped-compression-edge.glb",
+      "triangles": 3744,
+      "meshes": 4,
+      "sha256": "5b6098642efe237d797133276ab4537def265f7ee6350693932cd3261bea3ec8"
+    },
+    {
+      "file": "18-deep-narrow-terrace-transfer-channels.glb",
+      "triangles": 2960,
+      "meshes": 4,
+      "sha256": "9175e5e731c9fc4c7a80346278ea8e42d359957d433b670bf4125589835d034e"
+    }
+  ],
+  "validGLBs": 18
+}

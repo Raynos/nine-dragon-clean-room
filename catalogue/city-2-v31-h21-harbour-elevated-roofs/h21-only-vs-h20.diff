@@ -1,0 +1,139 @@
+--- H20-verified-material
++++ H21-structural-draft
+@@ -412,7 +412,7 @@
+  * projection. The 900 m camera still sees the far bank with true parallax.
+  * Draw it last so a street or a ceiling rejects the hidden pixels before
+  * lighting a single window. The depth buffer stays the playable city's. */
+-export function oppositeBankCombined(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0), lots = waterfront(phone), selected: readonly number[] = [], strength: N = float(0), diagnostic: N = float(0), roofStrength: N = float(0), approvedPhoneSelection = false, upperFlatsPreservePodium = false): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
++export function oppositeBankCombinedH21(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0), lots = waterfront(phone), selected: readonly number[] = [], strength: N = float(0), diagnostic: N = float(0), roofStrength: N = float(0), approvedPhoneSelection = false, upperFlatsPreservePodium = false, elevatedSelected: readonly number[] = [], elevatedStrength: N = float(0)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
+   // Opposite sides of a rectangular building cannot both face the
+   // eye. A high lens can see both sloping panels on a hipped roof,
+   // and an approaching ferry shows both cheeks of its bow.
+@@ -471,6 +471,45 @@
+     }
+   }
+   g.setAttribute('iMacro',new THREE.InstancedBufferAttribute(selector,1));
++  // H21 independent structural arm covers only existing previously ungraded
++  // elevated plant rooms, upper stepped tower masses, and original sloped
++  // crowns. No H20 ground/FLATS, new PODIUM, docks or small aerials.
++  const elevatedClass = (b: Offshore, back: number): number => {
++    if ((b.velocity ?? 0) !== 0 || b.pier < -1 || b.base < .5) return 0;
++    const part=b.part ?? 0;
++    if (part===0 && back===0) return 1;
++    if (part===-1 && back===0 && Math.min(b.deep,b.wide)>=10 && b.high>=10) return 2;
++    if (part===HIP && b.both) return 3;
++    return 0;
++  };
++  const elevatedOptIn = elevatedSelected.length>0 && (!phone || approvedPhoneSelection);
++  const elevatedAudit = new Float32Array(n);
++  if (elevatedOptIn) {
++    const parentKey=(b:Offshore)=>JSON.stringify([b.x,b.z,b.seed]);
++    const parentMap = new Map<string,Offshore[]>();
++    for(let i=0;i<n;i++){
++      const b=list[i]!;
++      if(other[i]!==0 || (b.velocity ?? 0)!==0 || b.pier < -1) continue;
++      const k=parentKey(b),group=parentMap.get(k)??[];group.push(b);parentMap.set(k,group);
++    }
++    for(const i of elevatedSelected){
++      if(!Number.isInteger(i)||i<0||i>=n) throw Error('Stale H21 elevated source ordinal');
++      const b=list[i]!, c=elevatedClass(b,other[i]!);
++      if(!c || selector[i]!==0) throw Error('H21 elevated selection is invalid or overlaps H20 material');
++      const parents=(parentMap.get(parentKey(b))??[]).filter(q=>q!==b&&q.base<b.base&&Math.abs(q.base+q.high-b.base)<.001);
++      if(parents.length!==1) throw Error('H21 source child must have exact current original parent roof');
++      const q=parents[0]!, hip=c===3;
++      const fits=hip?b.deep<=q.wide+.001&&b.wide<=q.deep+.001:b.deep<=q.deep+.001&&b.wide<=q.wide+.001;
++      const angle=hip?Math.abs(Math.cos(b.turn-q.turn))<1e-6:Math.abs(Math.sin(b.turn-q.turn))<1e-6&&Math.cos(b.turn-q.turn)>.99999;
++      if(!fits||!angle||(c!==1&&q.part!==-1)) throw Error('H21 source parent footprint/bearing mismatch');
++      elevatedAudit[i]=c;
++    }
++    for(let i=0;i<n;i++) if(elevatedAudit[i]!==elevatedClass(list[i]!,other[i]!)) throw Error('H21 exact full-tier elevated predicate mismatch');
++  }
++  // CPU-only class audit; never consumed as a ninth vertex buffer. HIP
++  // physical owners have both original return faces, and both get class 3.
++  g.setAttribute('iElevatedAudit',new THREE.InstancedBufferAttribute(elevatedAudit,1));
++
+ 
+   const m = new THREE.MeshBasicNodeMaterial({ fog: false, depthWrite: false });
+   m.name = 'harbour, opposite bank';
+@@ -486,6 +525,12 @@
+   const macroSelection = float(fullOptIn ? 1 : 0)
+     .mul(step(abs(turn.z),0)).mul(step(-1,plot.w)).mul(sourcePolicy).mul(step(10,plot.y))
+     .toVar('harbourMacroSelection');
++  const h21Static=step(abs(turn.z),0).mul(step(-1,plot.w)).mul(step(.5,sourceBottom));
++  const h21Plant=step(abs(turn.w),.016).mul(h21Static);
++  const h21Raised=step(abs(turn.w.add(1)),.016).mul(step(10,min(plot.x,plot.z))).mul(step(10,plot.y)).mul(h21Static);
++  const h21Hip=step(abs(turn.w.sub(HIP)),.025).mul(h21Static);
++  const h21Selection = max(h21Plant,max(h21Raised,h21Hip)).mul(float(elevatedOptIn?1:0)).toVar('harbourElevatedSelection');
++
+   const rotate = (v: N): N => vec3(v.x.mul(turn.x).sub(v.z.mul(turn.y)), v.y, v.z.mul(turn.x).add(v.x.mul(turn.y)));
+   // The top ring of vertices closes in towards the aerial. Tilt the
+   // normals by the real slope of each of the four glass panels.
+@@ -668,7 +713,54 @@
+   const roofMacro = top.mul(mix(vec3(1.12,1.02,.89),vec3(.94,1.02,1.13),step(.5,kind))).mul(roofTone);
+   const facade = mix(body,facadeMacro,gate);
+   const roofFinish = mix(top,roofMacro,gate);
+-  const quay = promenade(mix(facade.add(window.mul(crown.mul(.92).oneMinus())), roofFinish, roof), plot, actual, at.y, under, lamps);
++  // H21 geometry-aligned structural finishes on new source surface scope.
++  // Preserve all H20 surfaces exactly; no new vertex binding or displacement.
++  // Fade arm out near the eye; original stock source emissions remain below.
++  const h21Gate=clamp(elevatedStrength,0,1).mul(h21Selection)
++    .mul(smoothstep(180,420,dist)).mul(mix(.12,1,daylight));
++  const h21Height=y.div(max(1,plot.y)), h21HeightPx=max(.025,fwidth(h21Height));
++  const h21Plinth=smoothstep(float(.28).add(h21HeightPx),float(.08).sub(h21HeightPx),h21Height);
++  const h21Coping=smoothstep(float(.76).sub(h21HeightPx),float(.96).add(h21HeightPx),h21Height);
++  // Actual existing plant-room block: broad recessed ventilation panel,
++  // source-edge plinth, and broad louver spacing resolved by footprint.
++  const h21PanelX=abs(x.div(max(1,wide.mul(.5))));
++  const h21Vent=smoothstep(.85,.62,h21PanelX)
++    .mul(smoothstep(.13,.29,h21Height)).mul(smoothstep(.87,.66,h21Height));
++  const h21SlatU=y.div(max(1.8,min(3.6,plot.y.mul(.32))));
++  const h21SlatFade=smoothstep(1.0,.20,fwidth(h21SlatU));
++  const h21Slat=smoothstep(.31,.47,abs(fract(h21SlatU).sub(.5))).mul(h21SlatFade);
++  const h21PlantTone=float(1).sub(h21Plinth.mul(.34)).sub(h21Vent.mul(h21Slat.mul(.19).add(.29))).add(h21Coping.mul(.17));
++  const h21PlantWall=body.mul(h21PlantTone);
++  // Existing setback tower tiers share parent seed and x/z. Their
++  // original ground parent was tall, so match its H20 floor-family
++  // bands in world height rather than resetting the band at each setback.
++  const h21FamilyOffice=max(step(.69,kind),step(.936,at.w));
++  const h21ZoneHeight=mix(mix(4,6,step(.48,kind)),5,h21FamilyOffice).mul(3.4);
++  const h21WorldBand=world.y.div(h21ZoneHeight),h21WorldFade=smoothstep(.9,.30,fwidth(h21WorldBand));
++  const h21DeckDist=abs(fract(h21WorldBand).sub(.5));
++  const h21Deck=smoothstep(.5,.32,h21DeckDist).oneMinus().mul(h21WorldFade);
++  const h21DeckEdge=smoothstep(.09,.01,abs(h21DeckDist.sub(.30))).mul(h21WorldFade);
++  const h21TowerTone=float(1).sub(h21Deck.mul(.32)).sub(insetFinish.mul(.16))
++    .sub(h21Plinth.mul(.22)).sub(h21Coping.mul(.12))
++    .mul(h21DeckEdge.mul(.17).add(pierFinish.mul(.17)).add(1));
++  const h21TowerWall=body.mul(zoneTint).mul(h21TowerTone);
++  // Keep stock sloped crown glass and both original return faces;
++  // broad architectural glazing ribs, eave and ridge bands, not opacity.
++  const h21RibU=x.div(max(6,wide.mul(.19))),h21RibFade=smoothstep(.9,.22,fwidth(h21RibU));
++  const h21Rib=smoothstep(.36,.475,abs(fract(h21RibU).sub(.5))).mul(h21RibFade);
++  const h21HipTone=float(1).sub(h21Rib.mul(.22)).sub(h21Plinth.mul(.18)).add(h21Coping.mul(.11));
++  const h21HipWall=body.mul(h21HipTone);
++  const h21Wall=mix(mix(h21PlantWall,h21TowerWall,h21Raised),h21HipWall,h21Hip);
++  // Filter original stock roof noise only on these previously ungraded
++  // elevated tops; independently readable parapet/service membrane.
++  const h21Top = under.mul(open.mul(.43).add(.33)).add(beam.mul(max(0,sun.y))).mul(pigment)
++    .mul(filteredPlate.mul(smoothstep(1,3.6,rim).mul(.56).add(.41)).add(smoothstep(1,.2,rim).mul(.34)));
++  const h21RoofTone=rimBand.mul(.25).add(membrane.mul(membraneFade).mul(.13)).add(.84);
++  const h21Roof=h21Top.mul(h21RoofTone);
++  const finalFacade=elevatedOptIn?mix(facade,h21Wall,h21Gate):facade;
++  const finalRoof=elevatedOptIn?mix(roofFinish,h21Roof,h21Gate):roofFinish;
++  // Original source window/retail/canopy/terminal/ferry emissions untouched.
++  const quay = promenade(mix(finalFacade.add(window.mul(crown.mul(.92).oneMinus())), finalRoof, roof), plot, actual, at.y, under, lamps);
+   const surface = terminalColour(quay, turn.w, at.w, actual, plot, sun, normal, under, lamps, tide);
+   // The setting sun lights the haze on its own side of the harbour.
+   const sunset = pow(max(0, dot(ray, sun)), 8);
+@@ -685,7 +777,11 @@
+   // Production diagnostic=0 remains untouched; use original part attribute.
+   const selectionMask = macroSelection.mul(mix(1,roof,step(1.5,diagnostic)));
+   const sourcePartMask = mix(step(abs(turn.w.sub(PODIUM)),.016),step(abs(turn.w.sub(FLATS)),.016),step(3.5,diagnostic));
+-  const debugMask = mix(selectionMask,sourcePartMask,step(2.5,diagnostic));
++  const h20DebugMask = mix(selectionMask,sourcePartMask,step(2.5,diagnostic));
++  // H21 diagnostic 5 all new surfaces, 6 plant rooms, 7 raised mass,
++  // 8 hip crowns, 9 selected original elevated roof tops.
++  const h21Debug=mix(mix(mix(mix(h21Selection,h21Plant,step(5.5,diagnostic)),h21Raised,step(6.5,diagnostic)),h21Hip,step(7.5,diagnostic)),h21Selection.mul(roof),step(8.5,diagnostic));
++  const debugMask=mix(h20DebugMask,h21Debug,step(4.5,diagnostic));
+   m.colorNode = mix(mix(air, litBank, through), vec3(debugMask), clamp(diagnostic,0,1));
+   const mesh = new THREE.Mesh(g, m);
+   mesh.name = m.name; mesh.frustumCulled = false; mesh.renderOrder = 1000;

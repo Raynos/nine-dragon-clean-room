@@ -1,0 +1,50 @@
+{
+  "stage": "Pre-conformance, conservative first material proxy, same physical candidate pockets. All five screen guard checks passed; no geometry holds. Final higher-contrast pocket material and conforming triangle receipts separate.",
+  "cameraReceipts": [
+    {
+      "camera": "zone/coffin-row",
+      "significantRGB": 233,
+      "inwardGeometry": 1223,
+      "protectedExact": 9056,
+      "guardChanged": 0,
+      "guardLampMismatch": 0,
+      "offTargetRGBMismatch": 0
+    },
+    {
+      "camera": "zone/mask-yard",
+      "significantRGB": 0,
+      "inwardGeometry": 0,
+      "protectedExact": 9,
+      "guardChanged": 0,
+      "guardLampMismatch": 0,
+      "offTargetRGBMismatch": 0
+    },
+    {
+      "camera": "inspection/residual-4972",
+      "significantRGB": 2256,
+      "inwardGeometry": 12602,
+      "protectedExact": 78348,
+      "guardChanged": 0,
+      "guardLampMismatch": 0,
+      "offTargetRGBMismatch": 0
+    },
+    {
+      "camera": "inspection/zoom-4972",
+      "significantRGB": 4946,
+      "inwardGeometry": 38174,
+      "protectedExact": 219112,
+      "guardChanged": 0,
+      "guardLampMismatch": 0,
+      "offTargetRGBMismatch": 0
+    },
+    {
+      "camera": "context/reaim-coffin-4972",
+      "significantRGB": 473,
+      "inwardGeometry": 4687,
+      "protectedExact": 30450,
+      "guardChanged": 0,
+      "guardLampMismatch": 0,
+      "offTargetRGBMismatch": 0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "priorCandidateManifestCount": 53,
+  "priorRecordsWithIdentityExamined": 10775,
+  "sourceGroups": [
+    "2643",
+    "2674",
+    "2682",
+    "2692"
+  ],
+  "stablePieceIds": [
+    "21880",
+    "21881",
+    "22479",
+    "22480",
+    "22495",
+    "22496",
+    "22515",
+    "22516"
+  ],
+  "matchingPriorExplicitRefs": [],
+  "scope": "Earlier V3.1 hour0\u20138 candidate explicit placement/carrier/native identity records available for review; no overlap with these 8 current stable IDs or four groups. Does not claim older non-source-mapped general asset catalogue has no similar architectural forms."
+}

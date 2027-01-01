@@ -1,0 +1,268 @@
+{
+  "currentSourcePin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "compiledSourceMode": "Same byte-verified current source mirror as previous H15 native GPU subset; all 37 compiled module Git blob IDs rejoined to exact H16 pin. No source transforms.",
+  "compiledTrackedModules": 37,
+  "exactCurrentModules": 37,
+  "mismatched": [],
+  "rows": [
+    {
+      "path": "pages/city/facade.ts",
+      "H15Git": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "currentGit": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "compiledActualBlob": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "allIdentical": true
+    },
+    {
+      "path": "pages/city/fronts.ts",
+      "H15Git": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "currentGit": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "compiledActualBlob": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "allIdentical": true
+    },
+    {
+      "path": "pages/city/letters.ts",
+      "H15Git": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "currentGit": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "compiledActualBlob": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "allIdentical": true
+    },
+    {
+      "path": "pages/city/look.ts",
+      "H15Git": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "currentGit": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "compiledActualBlob": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "allIdentical": true
+    },
+    {
+      "path": "pages/city/tenement.ts",
+      "H15Git": "dcb90911edbf422e97573268b0981baff6698209",
+      "currentGit": "dcb90911edbf422e97573268b0981baff6698209",
+      "compiledActualBlob": "dcb90911edbf422e97573268b0981baff6698209",
+      "allIdentical": true
+    },
+    {
+      "path": "src/actors/camera.ts",
+      "H15Git": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "currentGit": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "compiledActualBlob": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "allIdentical": true
+    },
+    {
+      "path": "src/actors/steady.ts",
+      "H15Git": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "currentGit": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "compiledActualBlob": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/canvas-roof.ts",
+      "H15Git": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "currentGit": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "compiledActualBlob": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/ends.ts",
+      "H15Git": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "currentGit": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "compiledActualBlob": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/frees.ts",
+      "H15Git": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "currentGit": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "compiledActualBlob": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/hook.ts",
+      "H15Git": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "currentGit": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "compiledActualBlob": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/physics.ts",
+      "H15Git": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "currentGit": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "compiledActualBlob": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/place.ts",
+      "H15Git": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "currentGit": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "compiledActualBlob": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/rng.ts",
+      "H15Git": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "currentGit": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "compiledActualBlob": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/space.ts",
+      "H15Git": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "currentGit": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "compiledActualBlob": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "allIdentical": true
+    },
+    {
+      "path": "src/core/world-stamp.ts",
+      "H15Git": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "currentGit": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "compiledActualBlob": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "allIdentical": true
+    },
+    {
+      "path": "src/draw/bounds.ts",
+      "H15Git": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "currentGit": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "compiledActualBlob": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "allIdentical": true
+    },
+    {
+      "path": "src/draw/in-cube.ts",
+      "H15Git": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "currentGit": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "compiledActualBlob": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "allIdentical": true
+    },
+    {
+      "path": "src/draw/indexed.ts",
+      "H15Git": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "currentGit": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "compiledActualBlob": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "allIdentical": true
+    },
+    {
+      "path": "src/draw/one-build.ts",
+      "H15Git": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "currentGit": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "compiledActualBlob": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "allIdentical": true
+    },
+    {
+      "path": "src/draw/shared.ts",
+      "H15Git": "405ed347872805010078f630154c1599fb0cf1ec",
+      "currentGit": "405ed347872805010078f630154c1599fb0cf1ec",
+      "compiledActualBlob": "405ed347872805010078f630154c1599fb0cf1ec",
+      "allIdentical": true
+    },
+    {
+      "path": "src/draw/uploaded.ts",
+      "H15Git": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "currentGit": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "compiledActualBlob": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "allIdentical": true
+    },
+    {
+      "path": "src/draw/wall-tiles.ts",
+      "H15Git": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "currentGit": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "compiledActualBlob": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "allIdentical": true
+    },
+    {
+      "path": "src/draw/whole.ts",
+      "H15Git": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "currentGit": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "compiledActualBlob": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "allIdentical": true
+    },
+    {
+      "path": "src/look/common.ts",
+      "H15Git": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "currentGit": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "compiledActualBlob": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "allIdentical": true
+    },
+    {
+      "path": "src/look/letters/signs.css",
+      "H15Git": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "currentGit": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "compiledActualBlob": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "allIdentical": true
+    },
+    {
+      "path": "src/look/light/reflections.ts",
+      "H15Git": "37bf470b1366c038ba81c775366e505383b928e5",
+      "currentGit": "37bf470b1366c038ba81c775366e505383b928e5",
+      "compiledActualBlob": "37bf470b1366c038ba81c775366e505383b928e5",
+      "allIdentical": true
+    },
+    {
+      "path": "src/look/noise.ts",
+      "H15Git": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "currentGit": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "compiledActualBlob": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "allIdentical": true
+    },
+    {
+      "path": "src/look/price.ts",
+      "H15Git": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "currentGit": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "compiledActualBlob": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "allIdentical": true
+    },
+    {
+      "path": "src/look/signs.ts",
+      "H15Git": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "currentGit": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "compiledActualBlob": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "allIdentical": true
+    },
+    {
+      "path": "src/look/tsl.ts",
+      "H15Git": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "currentGit": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "compiledActualBlob": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "allIdentical": true
+    },
+    {
+      "path": "src/metrics.ts",
+      "H15Git": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "currentGit": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "compiledActualBlob": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "allIdentical": true
+    },
+    {
+      "path": "src/page/cells.ts",
+      "H15Git": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "currentGit": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "compiledActualBlob": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "allIdentical": true
+    },
+    {
+      "path": "src/page/draw.ts",
+      "H15Git": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "currentGit": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "compiledActualBlob": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "allIdentical": true
+    },
+    {
+      "path": "src/page/land.ts",
+      "H15Git": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "currentGit": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "compiledActualBlob": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "allIdentical": true
+    },
+    {
+      "path": "src/page/pieces.ts",
+      "H15Git": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "currentGit": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "compiledActualBlob": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "allIdentical": true
+    },
+    {
+      "path": "src/page/rock.ts",
+      "H15Git": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "currentGit": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "compiledActualBlob": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "allIdentical": true
+    }
+  ]
+}

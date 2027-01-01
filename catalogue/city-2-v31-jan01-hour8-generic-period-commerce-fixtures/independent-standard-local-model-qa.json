@@ -1,0 +1,120 @@
+{
+  "scope": "Independent complete standard GLB binary parse and local geometry/textures QA; no source integration or performance claim.",
+  "models": [
+    {
+      "file": "historic-round-shoulder-refrigerator.glb",
+      "sha256": "b036063c9cb9cc57dd0628d890f33dbd628f497233d5f10145b1c824d4b389e3",
+      "triangles": 2012,
+      "actualLocalBounds": [
+        [
+          -0.2980000078678131,
+          0.0,
+          -0.2980000078678131
+        ],
+        [
+          0.2980000078678131,
+          1.4780000448226929,
+          0.30480000376701355
+        ]
+      ],
+      "minimumSmoothNormalFaceDot": 0.9749773336709059,
+      "minimumTriangleAreaM2": 9.088022455874843e-07,
+      "maximumUnitNormalError": 3.717389251978176e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "embeddedOriginalPBRImagesDecoded": 18,
+      "sourceFreeGLBMetadata": true
+    },
+    {
+      "file": "historic-cargo-delivery-bicycle.glb",
+      "sha256": "f4129c7bf0f76188ed38402ca9c542b60f1481083c85a6ae8bf37e3fc4bf30e8",
+      "triangles": 14756,
+      "actualLocalBounds": [
+        [
+          -0.8560000061988831,
+          0.012000000104308128,
+          -0.19567301869392395
+        ],
+        [
+          0.8560000061988831,
+          1.0089999437332153,
+          0.19567301869392395
+        ]
+      ],
+      "minimumSmoothNormalFaceDot": 0.8917979619750473,
+      "minimumTriangleAreaM2": 1.5631268340315575e-06,
+      "maximumUnitNormalError": 3.5522988328651195e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "embeddedOriginalPBRImagesDecoded": 22,
+      "sourceFreeGLBMetadata": true
+    },
+    {
+      "file": "historic-mechanical-platform-scale.glb",
+      "sha256": "8fa76317b7ef8397099b677508ef64f7e7cc180a5172362b59e16a4d918d4016",
+      "triangles": 3056,
+      "actualLocalBounds": [
+        [
+          -0.2290000021457672,
+          0.03099999949336052,
+          -0.289000004529953
+        ],
+        [
+          0.2290000021457672,
+          1.2289999723434448,
+          0.2980000078678131
+        ]
+      ],
+      "minimumSmoothNormalFaceDot": 0.9999999646919678,
+      "minimumTriangleAreaM2": 2.770902341729445e-07,
+      "maximumUnitNormalError": 3.585394559024735e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "embeddedOriginalPBRImagesDecoded": 18,
+      "sourceFreeGLBMetadata": true
+    },
+    {
+      "file": "historic-freestanding-garment-rail.glb",
+      "sha256": "a052618307e471147ed6baed3d3fcee49970aea8e46bfcf34540f739ed5e2768",
+      "triangles": 25712,
+      "actualLocalBounds": [
+        [
+          -0.6980000138282776,
+          0.004000000189989805,
+          -0.23999999463558197
+        ],
+        [
+          0.6980000138282776,
+          1.5609999895095825,
+          0.23999999463558197
+        ]
+      ],
+      "minimumSmoothNormalFaceDot": 0.9999999594046242,
+      "minimumTriangleAreaM2": 2.443104210636874e-06,
+      "maximumUnitNormalError": 4.099862160877876e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "embeddedOriginalPBRImagesDecoded": 24,
+      "sourceFreeGLBMetadata": true
+    },
+    {
+      "file": "historic-hardware-open-tool-rack.glb",
+      "sha256": "dce4ee3cff0790190dac041425b1118907663ec3f30d1e507b7caa1c138acab0",
+      "triangles": 6688,
+      "actualLocalBounds": [
+        [
+          -0.6190000176429749,
+          0.0,
+          -0.24899999797344208
+        ],
+        [
+          0.6190000176429749,
+          1.8990000486373901,
+          0.24899999797344208
+        ]
+      ],
+      "minimumSmoothNormalFaceDot": 0.917109535020093,
+      "minimumTriangleAreaM2": 7.499993145421158e-07,
+      "maximumUnitNormalError": 4.3812955929922737e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "embeddedOriginalPBRImagesDecoded": 28,
+      "sourceFreeGLBMetadata": true
+    }
+  ]
+}

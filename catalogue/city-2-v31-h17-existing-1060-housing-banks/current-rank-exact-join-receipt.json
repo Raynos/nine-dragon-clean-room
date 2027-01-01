@@ -1,0 +1,11 @@
+{
+  "rankSource": "Verified H16 final 68-lens residual queue + exact H17 current native ledger",
+  "priorRankSHA256": "2e3b4a889afb294c0768796b2c50a31ac58aedc836645ca35ebeafdd50b7afd7",
+  "currentNativeLedgerSHA256": "d5398af7efad021a2e375766118d892b7abe352883d456e46e0ec38b0cebb04e",
+  "priorRows": 36,
+  "joinedCurrentRows": 36,
+  "clearFAR": 757,
+  "clearFARwall": 746,
+  "exactNativePhysicalRowAndMeshMatches": 36,
+  "priorCoverageClear": true
+}

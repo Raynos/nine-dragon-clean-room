@@ -1,0 +1,47 @@
+{
+  "id": "reaim/806-golden-masks",
+  "eye": [
+    130.1541809127216,
+    193.60000000000002,
+    -4.730993321392918
+  ],
+  "target": [
+    112.3777889196741,
+    94.40945118167619,
+    17.837638979434033
+  ],
+  "hero": {
+    "x": 127.4,
+    "y": 192.10000000000002,
+    "z": -1.1
+  },
+  "fov": 52,
+  "kind": "same current authored eye/hero/FOV, target-only reaim",
+  "sourceOriginalTarget": [
+    116.01204528899065,
+    193.60000000000002,
+    9.411142302338014
+  ],
+  "sourceAuthoredLensId": "golden/masks",
+  "source": "reaim/806-golden-masks",
+  "at": [
+    112.3777889196741,
+    94.40945118167619,
+    17.837638979434033
+  ],
+  "W": 1280,
+  "H": 800,
+  "triangles": 431273,
+  "vertices": 931491,
+  "cells": 47,
+  "taggedOwners": 170,
+  "nativeInfo": {
+    "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Actual original current stock native source geometry, per-lens near/possible-card/skyline gates; offline CPU first-hit source proof, not live gameplay."
+}

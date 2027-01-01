@@ -1,0 +1,5 @@
+# Canonical architectural envelope modules
+
+Five distinct source-neutral, closed architectural envelope mesh designs: paired cast pier, stepped transfer frieze, folded ceramic diaphragm, four-flute service spine, and faceted buttress. Each is an original generic solid module, with a continuous recessed front profile, closed backing, continuous outer rim, UV coordinates, outward geometric normals, indexed geometry and matte PBR material slots. No model contains real city source records, placements, source IDs, source textures, or external resource references.
+
+The conventional local axes are X across the face, Y up and Z outward. The front boundary is at Z = 0; all relief and the backing lie at Z < 0. A caller can scale the module to a verified opaque rectangular footprint and orient that plane against an existing architectural wall. Recompute transformed normals correctly after non-uniform scaling. These are structural envelope prototypes, not replacement walkable buildings or a complete source-city integration. The model files alone are not evidence of actual in-game appearance or integration.

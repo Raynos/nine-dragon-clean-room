@@ -1,0 +1,399 @@
+{
+  "scope": "Optional same-art static grouping variants. Generic independently authored architecture, no new model count, game performance/source fit claim. World-bake components to original material groups, preserve all float32 triangle attributes and embedded material PNG bytes.",
+  "variants": [
+    {
+      "sameCanonicalArtModel": "tiered-mineral-rock-opening-bank.glb",
+      "canonicalSHA256": "e6a5f1808d6206f9716b1a0187ede2c24d82a97852188ba6ada619bc1a1c9df9",
+      "variant": "tiered-mineral-rock-opening-bank-static-batched.glb",
+      "variantSHA256": "e734b9ec1d97b87686246c5cf859c89897e682e988c543e9bdd21720efc6962e",
+      "canonicalBytes": 1352688,
+      "variantBytes": 1914320,
+      "actualCanonicalComponentNodes": 136,
+      "actualStaticMaterialGroups": 9,
+      "actualTriangles": 16692,
+      "allOpaque": true,
+      "groups": [
+        {
+          "material": 0,
+          "triangles": 4216,
+          "vertexCount": 7871,
+          "attributeTriangleDigest": "fcead65a77bc8834addabae98b9bba013e9f5e0850b9d0dd5d09ce5170bc9b09"
+        },
+        {
+          "material": 1,
+          "triangles": 2232,
+          "vertexCount": 4167,
+          "attributeTriangleDigest": "5229ccdbda5b50a129703128d925320caf69e503f2c532993bf402cc573c82b2"
+        },
+        {
+          "material": 2,
+          "triangles": 1240,
+          "vertexCount": 2315,
+          "attributeTriangleDigest": "4b9684f166a5a15762ffba697cc9cf3078a77a3ad57320c0fa036d6740e670fe"
+        },
+        {
+          "material": 3,
+          "triangles": 1488,
+          "vertexCount": 2778,
+          "attributeTriangleDigest": "a36697465b565129f6f6dd03701ffa50d9a4e8a96ea672dc43fff2765c52380c"
+        },
+        {
+          "material": 4,
+          "triangles": 992,
+          "vertexCount": 1852,
+          "attributeTriangleDigest": "3151c65d4149cefd8ead4b0354cbeb6aeb99367c81e2b256c23f27e4ebb7bdf6"
+        },
+        {
+          "material": 5,
+          "triangles": 1780,
+          "vertexCount": 3072,
+          "attributeTriangleDigest": "4f34c8cb9f4a59ba6174758082e249ddc7d20f1286b3b7e3ae7ff55441f80cd6"
+        },
+        {
+          "material": 6,
+          "triangles": 2728,
+          "vertexCount": 5093,
+          "attributeTriangleDigest": "44eeeef4c75498fdc5cdbdf1e19e98228430a911b814606cd46118450a112e6b"
+        },
+        {
+          "material": 7,
+          "triangles": 1736,
+          "vertexCount": 3241,
+          "attributeTriangleDigest": "5ad8c79a76044fcffe618a34131c807d17e32cbe78def9c50bff9364c1950b62"
+        },
+        {
+          "material": 8,
+          "triangles": 280,
+          "vertexCount": 480,
+          "attributeTriangleDigest": "475391fe57cf9bd418e2939fb923066f2d38537235df6645c048320930519e24"
+        }
+      ]
+    },
+    {
+      "sameCanonicalArtModel": "side-anchored-rock-opening-service-ledge.glb",
+      "canonicalSHA256": "4d641d13c6833a919523c81c9ff9c1fdc03b3c5d16dce3cb7c9c38c295c189e6",
+      "variant": "side-anchored-rock-opening-service-ledge-static-batched.glb",
+      "variantSHA256": "be9188d56bce9ffe5f651cb51ec56dc115999fe67cbc4c3387239eccb0fc8d4f",
+      "canonicalBytes": 1556876,
+      "variantBytes": 1876088,
+      "actualCanonicalComponentNodes": 163,
+      "actualStaticMaterialGroups": 14,
+      "actualTriangles": 12644,
+      "allOpaque": true,
+      "groups": [
+        {
+          "material": 0,
+          "triangles": 2976,
+          "vertexCount": 5556,
+          "attributeTriangleDigest": "5a7f8babeac92fc962d9b029a6000f26ca3b459b407efbab4be30c47e4bbddb0"
+        },
+        {
+          "material": 1,
+          "triangles": 1984,
+          "vertexCount": 3704,
+          "attributeTriangleDigest": "a3c647068226e6da1f34d47016495ce34de0f4cc4debc87beb277e375322f8c9"
+        },
+        {
+          "material": 2,
+          "triangles": 992,
+          "vertexCount": 1852,
+          "attributeTriangleDigest": "cb726b6405780029085512827937a32fc3d1a5e616a4dc3d59e8f85c08f7a2eb"
+        },
+        {
+          "material": 3,
+          "triangles": 496,
+          "vertexCount": 926,
+          "attributeTriangleDigest": "2f4c246d9c45b8f1a0453b60bc90cfa50a50c5ae4b1ba1067df1612ca3270ef9"
+        },
+        {
+          "material": 4,
+          "triangles": 336,
+          "vertexCount": 576,
+          "attributeTriangleDigest": "342025a9eba66a28457ca355a90db2397a07d0d6cc9770cf9d49dd3fb8d22886"
+        },
+        {
+          "material": 5,
+          "triangles": 72,
+          "vertexCount": 144,
+          "attributeTriangleDigest": "129974eb946c42f07edc42305f90f34f6ba69ddfcf07913084c3f97edbed6abf"
+        },
+        {
+          "material": 6,
+          "triangles": 616,
+          "vertexCount": 1008,
+          "attributeTriangleDigest": "0b528c85761d8ad10fe4614c449dfb5c1145125614d616ea330ac09469337bec"
+        },
+        {
+          "material": 7,
+          "triangles": 940,
+          "vertexCount": 1632,
+          "attributeTriangleDigest": "ec478189246412c337fa5df67808ca2129946d8bb5b2227b593c5bd900974999"
+        },
+        {
+          "material": 8,
+          "triangles": 640,
+          "vertexCount": 1208,
+          "attributeTriangleDigest": "1273c7b5eec1fcb2852212f88a6aef95500c3e65dabdcae866bae043a6ead0e5"
+        },
+        {
+          "material": 9,
+          "triangles": 1320,
+          "vertexCount": 2160,
+          "attributeTriangleDigest": "d8e3760768bbebbe7bc2a115fe9e86062a156eeb61b5fa89322f11483c4fcfdb"
+        },
+        {
+          "material": 10,
+          "triangles": 560,
+          "vertexCount": 960,
+          "attributeTriangleDigest": "998c010c90e1739910e04e496884c71314089419454583010d0107650b4b9555"
+        },
+        {
+          "material": 11,
+          "triangles": 224,
+          "vertexCount": 384,
+          "attributeTriangleDigest": "00b9ce23c15e1d4c2af23dddaf329c6739448f50f67718e3528b0cbb6d744018"
+        },
+        {
+          "material": 12,
+          "triangles": 992,
+          "vertexCount": 1852,
+          "attributeTriangleDigest": "494c4959d1405b4c0e55aa8ee8d108d003bfb736546f6652cb5410fd8553d604"
+        },
+        {
+          "material": 13,
+          "triangles": 496,
+          "vertexCount": 926,
+          "attributeTriangleDigest": "3de8a3ff8bd80588875c3399cd2762197df8c229e33f19865b1bee831174cb20"
+        }
+      ]
+    },
+    {
+      "sameCanonicalArtModel": "cut-face-terrace-bearing-rock-relief.glb",
+      "canonicalSHA256": "6fc79aa177ffe2b3be148e2885222ffa7b37bf56a0ae517648b0bcd1b8056c7e",
+      "variant": "cut-face-terrace-bearing-rock-relief-static-batched.glb",
+      "variantSHA256": "9d86d94be68208ab17e37788d8d4df1755e0165d66484e9de0cb89a183e1b467",
+      "canonicalBytes": 1461588,
+      "variantBytes": 2086508,
+      "actualCanonicalComponentNodes": 176,
+      "actualStaticMaterialGroups": 10,
+      "actualTriangles": 18472,
+      "allOpaque": true,
+      "groups": [
+        {
+          "material": 0,
+          "triangles": 3968,
+          "vertexCount": 7408,
+          "attributeTriangleDigest": "dc3b7c512ccd456dff6f2c203e8568dff470c6eb1609cebacd81f4a4d3b0c14c"
+        },
+        {
+          "material": 1,
+          "triangles": 1984,
+          "vertexCount": 3704,
+          "attributeTriangleDigest": "8b0c97857fcd738fc1dce0717f5c82e08c6a963935c7a178fcf3b43065963bc4"
+        },
+        {
+          "material": 2,
+          "triangles": 1984,
+          "vertexCount": 3704,
+          "attributeTriangleDigest": "606dbd844367f180e57443e0d664c26866061b7343b47e8b0b71cd3e2ca5058b"
+        },
+        {
+          "material": 3,
+          "triangles": 1488,
+          "vertexCount": 2778,
+          "attributeTriangleDigest": "0bd38a6101f3c45eeef211739de4c89c27c592bd4405696ea67c19ca0b85d5d6"
+        },
+        {
+          "material": 4,
+          "triangles": 1488,
+          "vertexCount": 2778,
+          "attributeTriangleDigest": "0d7d7a0686847fab93bdb6ecee45c854cc347c1edae77997e4d0a33e30181320"
+        },
+        {
+          "material": 5,
+          "triangles": 1908,
+          "vertexCount": 3312,
+          "attributeTriangleDigest": "7829b2893b886bac4fc63a11c72eb1c4530d5ef997f8ac73559cb7b2bcac901b"
+        },
+        {
+          "material": 6,
+          "triangles": 924,
+          "vertexCount": 1584,
+          "attributeTriangleDigest": "d15d36b3ba754c617f43e71851c43ea4701545ea56c4472564eacd7615ba68e9"
+        },
+        {
+          "material": 7,
+          "triangles": 264,
+          "vertexCount": 432,
+          "attributeTriangleDigest": "30bd65733ad4fe0c792ae761b3015e9daf336ca73383f69aad1085d60dd69d02"
+        },
+        {
+          "material": 8,
+          "triangles": 2480,
+          "vertexCount": 4630,
+          "attributeTriangleDigest": "0484b46c36679dccf955eef20289cd4a4812cb79527ca84aef00a91e585187e1"
+        },
+        {
+          "material": 9,
+          "triangles": 1984,
+          "vertexCount": 3704,
+          "attributeTriangleDigest": "3203c0aa14d58c7303bd60c7ef41d20c0b81c09d51da0ae79040a4b934efa54f"
+        }
+      ]
+    },
+    {
+      "sameCanonicalArtModel": "tall-paired-rock-home-retaining-frame.glb",
+      "canonicalSHA256": "375acb25e1d2944c2f5f833d472c37d4f6e74bfe2973b64b96d611e202f8cee8",
+      "variant": "tall-paired-rock-home-retaining-frame-static-batched.glb",
+      "variantSHA256": "390146ceaa0185a908dc47aa8479a85d669d7ee1ad77015483b0824e265885de",
+      "canonicalBytes": 1315284,
+      "variantBytes": 1853260,
+      "actualCanonicalComponentNodes": 150,
+      "actualStaticMaterialGroups": 9,
+      "actualTriangles": 15856,
+      "allOpaque": true,
+      "groups": [
+        {
+          "material": 0,
+          "triangles": 2728,
+          "vertexCount": 5093,
+          "attributeTriangleDigest": "e9e257dba83eb6c9fd576622fbb49f638286a3becc3f8dd9ddf450ba96ece8b0"
+        },
+        {
+          "material": 1,
+          "triangles": 2728,
+          "vertexCount": 5093,
+          "attributeTriangleDigest": "093d96f88911e6e24ff04f07988e18948b005cb1382a31843a6917d10c07042a"
+        },
+        {
+          "material": 2,
+          "triangles": 1984,
+          "vertexCount": 3704,
+          "attributeTriangleDigest": "7217ab0e126a3aab0ba9b74c981573d5d3e95ee824772ff532af217c809242bb"
+        },
+        {
+          "material": 3,
+          "triangles": 2232,
+          "vertexCount": 4167,
+          "attributeTriangleDigest": "51c223c5dd8992205a35d643c7a6b267ee43fe0f09fd58cfde3921129ce47219"
+        },
+        {
+          "material": 4,
+          "triangles": 2232,
+          "vertexCount": 4167,
+          "attributeTriangleDigest": "e052266ef100df44f6a5941f1e0c6b96806177ed0843f16cff7ce76a69428c06"
+        },
+        {
+          "material": 5,
+          "triangles": 952,
+          "vertexCount": 1680,
+          "attributeTriangleDigest": "114d892389692ab5e0172ae9564e884632a426783d2400a6113d42c2dcafdd49"
+        },
+        {
+          "material": 6,
+          "triangles": 1512,
+          "vertexCount": 2592,
+          "attributeTriangleDigest": "31e24f179a30388438c35276e32d3571772c632bd2135716e1c75293ce4f3b3b"
+        },
+        {
+          "material": 7,
+          "triangles": 992,
+          "vertexCount": 1852,
+          "attributeTriangleDigest": "43f9b62a55f47094e9fd11e17ec9de7047e0874fa9124006cde722d94370f80b"
+        },
+        {
+          "material": 8,
+          "triangles": 496,
+          "vertexCount": 926,
+          "attributeTriangleDigest": "e117900842d5bd69c0559930b526f4137454916482eecfc7f00fdef355838f33"
+        }
+      ]
+    },
+    {
+      "sameCanonicalArtModel": "rock-home-entry-rain-canopy-drain-frame.glb",
+      "canonicalSHA256": "db2db2572146e7eedd69391c3bb8aa0cd7b9036da87f25542b849875b8a02162",
+      "variant": "rock-home-entry-rain-canopy-drain-frame-static-batched.glb",
+      "variantSHA256": "277810420fe652aa9eeb2af2216893c0515782eddbdee98182b0d260a18b6b68",
+      "canonicalBytes": 1494776,
+      "variantBytes": 1893964,
+      "actualCanonicalComponentNodes": 133,
+      "actualStaticMaterialGroups": 12,
+      "actualTriangles": 14392,
+      "allOpaque": true,
+      "groups": [
+        {
+          "material": 0,
+          "triangles": 1240,
+          "vertexCount": 2315,
+          "attributeTriangleDigest": "dbcac2ccb590102f39ad987c772fbefd0c58af992fbe2ae69e236900c7b1e5af"
+        },
+        {
+          "material": 1,
+          "triangles": 1736,
+          "vertexCount": 3241,
+          "attributeTriangleDigest": "1ace359988947efa212c0034a76dcee04806b41cd92f4a99d3edd5fb11aafe6b"
+        },
+        {
+          "material": 2,
+          "triangles": 1736,
+          "vertexCount": 3241,
+          "attributeTriangleDigest": "836a9fcc29e74054358f9bbe671b8c8ae930d9003cb95a9fb26d5dd23b9142f6"
+        },
+        {
+          "material": 3,
+          "triangles": 992,
+          "vertexCount": 1852,
+          "attributeTriangleDigest": "85883e78986f5bb5c49194364a962247453c24d01442007016c584f1e7b285ba"
+        },
+        {
+          "material": 4,
+          "triangles": 1488,
+          "vertexCount": 2778,
+          "attributeTriangleDigest": "025cbca8bb62dc46ce2111c2c27e905311bc10cbcf2eccd8ade617c5ea854d4d"
+        },
+        {
+          "material": 5,
+          "triangles": 1436,
+          "vertexCount": 2496,
+          "attributeTriangleDigest": "00f5d6fe5c925675e693cc94865d23cc696306fbce545a9dfffae9f3d8d35488"
+        },
+        {
+          "material": 6,
+          "triangles": 3136,
+          "vertexCount": 5572,
+          "attributeTriangleDigest": "6f82381685b02699215114b6915540ba497d7d92b107e046ea8b6856fd4a1c51"
+        },
+        {
+          "material": 7,
+          "triangles": 220,
+          "vertexCount": 360,
+          "attributeTriangleDigest": "4989df80da6a0013a21fdc4217df9d378e74e944a93dfb506d34486690ff8367"
+        },
+        {
+          "material": 8,
+          "triangles": 668,
+          "vertexCount": 1256,
+          "attributeTriangleDigest": "aea2ab4910c6bf2b70ab7c9dd160d39e6d7c1e5fbe8f943b09b82b44257b5bc3"
+        },
+        {
+          "material": 9,
+          "triangles": 992,
+          "vertexCount": 1852,
+          "attributeTriangleDigest": "38ddf1134d9c1866a2acee70299babc793075afe548b4c38fae62dabbe356e57"
+        },
+        {
+          "material": 10,
+          "triangles": 496,
+          "vertexCount": 926,
+          "attributeTriangleDigest": "c04dab9980c08131f68a62236dd4260992114a161fe3821e189d9e6eb6c381e6"
+        },
+        {
+          "material": 11,
+          "triangles": 252,
+          "vertexCount": 432,
+          "attributeTriangleDigest": "71994cd077b5b61d7f93bf7afa16eee1e79c8d26e51d62ca626b3acdfe41c827"
+        }
+      ]
+    }
+  ]
+}

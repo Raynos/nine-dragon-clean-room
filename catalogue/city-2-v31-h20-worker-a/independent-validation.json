@@ -1,0 +1,210 @@
+{
+  "independentPocketRectangleChecks": 59438,
+  "inwardTriangles": 11324,
+  "exactProtectedTexels": 1032344,
+  "sourceFaces": 104,
+  "sourceCornerByteComparisons": 832,
+  "verifiedCandidateTriangles": 13656,
+  "candidateRecessPockets": 354,
+  "nativeFractionalCoordCount": 6706,
+  "retainedGeometryFaces": 72,
+  "retainedGeometryPockets": 354,
+  "retainedGeometryAddedTriangles": 13448,
+  "screenHeldFaces": 12,
+  "models": {
+    "14-village-tall-broad-occupied-shaft": {
+      "hash": "8c5b31f1e76e54ca9ee52d9c9dcb85859eda31f04c6cf16df343c1cedf31cce3",
+      "triangles": 322,
+      "vertices": 966,
+      "texture": [
+        139,
+        287
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 3,
+      "screenHeld": false
+    },
+    "13-village-tall-thin-occupied-spine": {
+      "hash": "f8a0239cd89cd9fff6ecc1c7b8b5230a992a5630f3c1962a4c8d680b9228b52b",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        103,
+        287
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 6,
+      "screenHeld": false
+    },
+    "01-bridge-thin-deep-backwall-ribs": {
+      "hash": "1c2e25331cb0c32d11e0e637d1229845cb92cfba3cf66e407171b55b51ce8ffa",
+      "triangles": 522,
+      "vertices": 1566,
+      "texture": [
+        150,
+        179
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 23,
+      "screenHeld": false
+    },
+    "11-compact-narrow-multi-storey-house": {
+      "hash": "01f9ad43512c4739c7c335372ec1ff7352482f9e86376de8605052cc39120938",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        36,
+        75
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 29,
+      "screenHeld": false
+    },
+    "15-compact-6m-harbour-terrace": {
+      "hash": "8023d6f08b30686f9abeefb0e6d245209100956a6c55277159814733e0effe59",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        63,
+        58
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 60,
+      "screenHeld": false
+    },
+    "16-broad-6m-harbour-terrace": {
+      "hash": "dd5a3b7bfd8920325efb4154f5b4f97d90dd018b638e2d45f84838d0be47b542",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        63,
+        58
+      ],
+      "minimumNormalAlignment": 1.0,
+      "faceId": 36,
+      "screenHeld": false
+    },
+    "04-narrow-phase80-tall-backwall-spine": {
+      "hash": "f654a348ffbdb4f6a46acb9566805b1d57b9c004b355c1e2e6201f5436fb68d0",
+      "triangles": 202,
+      "vertices": 606,
+      "texture": [
+        70,
+        288
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 40,
+      "screenHeld": false
+    },
+    "09-short-courtyard-spandrel": {
+      "hash": "629ca6106435d25e6f85ff838bef76a4d9f379bc7685816e86bc888f46d38625",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        51,
+        32
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 53,
+      "screenHeld": false
+    },
+    "10-tall-courtyard-cassette": {
+      "hash": "0244fc8a457f84d8ba7ae085469f3e4626d59a555426a8f3ee909776ca6db74b",
+      "triangles": 42,
+      "vertices": 126,
+      "texture": [
+        51,
+        58
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 48,
+      "screenHeld": false
+    },
+    "06-square-9m-home-plinth": {
+      "hash": "86bc852a4013ce760d75fe035a40235781d1c14628fb4f03f69f2fd72d4a8031",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        79,
+        84
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 64,
+      "screenHeld": false
+    },
+    "07-square-tall-court-jambs": {
+      "hash": "ab92a4bf8f38eb8f7e5982b8beda9dc6e1bcfec920c13bb8d029df67f65b2376",
+      "triangles": 482,
+      "vertices": 1446,
+      "texture": [
+        79,
+        214
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 68,
+      "screenHeld": false
+    },
+    "05-high-square-occupied-piers": {
+      "hash": "67a305612dbb671064c6a28c43ca4cad6104f432aa3134b0a17a1e883b20ed67",
+      "triangles": 802,
+      "vertices": 2406,
+      "texture": [
+        87,
+        514
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 83,
+      "screenHeld": false
+    },
+    "08-bridge-mid-housing-cassette": {
+      "hash": "441704346d74c18272c2ad480915d30ef33391408a7ac060facc20102f51cbbc",
+      "triangles": 226,
+      "vertices": 678,
+      "texture": [
+        68,
+        123
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 86,
+      "screenHeld": false
+    },
+    "02-low-broad-backwall-recess": {
+      "hash": "e45d2a03f86b2d6101a8f06c89c8e4c56e8618855ab059c75ab5b9797a9f51c7",
+      "triangles": 202,
+      "vertices": 606,
+      "texture": [
+        154,
+        49
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 90,
+      "screenHeld": false
+    },
+    "03-wide-coffered-backwall-bank": {
+      "hash": "af73af16c175973ad8edde4d1e53fabf98a940e8a5023df05ca79f18bf07a622",
+      "triangles": 362,
+      "vertices": 1086,
+      "texture": [
+        188,
+        89
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 92,
+      "screenHeld": false
+    },
+    "12-short-stair-side-house": {
+      "hash": "481859c6c2ccf8da86465f4cd398a96ff795e2fb44f4b1ad91855dfd144a2594",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        36,
+        51
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 100,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 26,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

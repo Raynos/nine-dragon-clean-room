@@ -1,0 +1,60 @@
+{
+  "commit": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "sourceGroup": "5053",
+  "sourceNativeRows": 1783,
+  "nativeContextRows": 11166,
+  "sourceWindowViews": 1050,
+  "sourceFaces": 373,
+  "windowOwners": 143,
+  "designs": {
+    "mass-01-recessed-shear-web": {
+      "placements": 26,
+      "farTriangles": 1560,
+      "nearTriangles": 1976,
+      "stockTriangles": 312,
+      "surfaceArea": 4020.634
+    },
+    "mass-03-transfer-deck": {
+      "placements": 38,
+      "farTriangles": 1368,
+      "nearTriangles": 1672,
+      "stockTriangles": 456,
+      "surfaceArea": 3614.204
+    },
+    "mass-04-gallery-slab": {
+      "placements": 39,
+      "farTriangles": 1404,
+      "nearTriangles": 1716,
+      "stockTriangles": 468,
+      "surfaceArea": 1585.071
+    },
+    "mass-05-splayed-base-apron": {
+      "placements": 2,
+      "farTriangles": 72,
+      "nearTriangles": 88,
+      "stockTriangles": 24,
+      "surfaceArea": 174.919
+    },
+    "mass-02-battered-podium": {
+      "placements": 3,
+      "farTriangles": 132,
+      "nearTriangles": 156,
+      "stockTriangles": 36,
+      "surfaceArea": 503.49
+    }
+  },
+  "targetRows": 108,
+  "targetDistinctPieceIds": 108,
+  "stockTriangles": 1296,
+  "farTriangles": 4536,
+  "nearTriangles": 5608,
+  "sourceCutCount": 289,
+  "badMesh": 0,
+  "outsideEnvelopeVertices": 0,
+  "closedManifoldMeshes": 216,
+  "sourceWindowOwnerRemeshed": 0,
+  "stockTopFaceChanged": 0,
+  "collisionChanged": false,
+  "sourceRenderChanged": false,
+  "note": "All candidate meshes validated, contain no vertex outside individual native OBB, watertight and positive signed volume, top unchanged. Limiting to native solid rows with no cuts/hull, no original window owner. No live renderer/physics changes or claims."
+}

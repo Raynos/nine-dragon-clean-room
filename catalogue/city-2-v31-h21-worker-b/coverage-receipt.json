@@ -1,0 +1,272 @@
+{
+  "exactOwners": 66,
+  "geometryOwners": 52,
+  "materialOnlyProxyOwners": 8,
+  "fullyStockOwners": 6,
+  "owners": {
+    "22286": {
+      "geometry": 4,
+      "material": 4
+    },
+    "12997": {
+      "geometry": 4,
+      "material": 4
+    },
+    "13005": {
+      "geometry": 3,
+      "material": 4
+    },
+    "16576": {
+      "geometry": 1,
+      "material": 4
+    },
+    "8730": {
+      "geometry": 0,
+      "material": 0
+    },
+    "8538": {
+      "geometry": 4,
+      "material": 4
+    },
+    "1855": {
+      "geometry": 0,
+      "material": 4
+    },
+    "19481": {
+      "geometry": 0,
+      "material": 4
+    },
+    "19484": {
+      "geometry": 1,
+      "material": 4
+    },
+    "9711": {
+      "geometry": 3,
+      "material": 4
+    },
+    "9775": {
+      "geometry": 0,
+      "material": 4
+    },
+    "10279": {
+      "geometry": 3,
+      "material": 3
+    },
+    "10319": {
+      "geometry": 3,
+      "material": 4
+    },
+    "10103": {
+      "geometry": 4,
+      "material": 4
+    },
+    "10111": {
+      "geometry": 4,
+      "material": 4
+    },
+    "10119": {
+      "geometry": 4,
+      "material": 4
+    },
+    "10127": {
+      "geometry": 3,
+      "material": 4
+    },
+    "10135": {
+      "geometry": 3,
+      "material": 4
+    },
+    "10183": {
+      "geometry": 3,
+      "material": 4
+    },
+    "10239": {
+      "geometry": 0,
+      "material": 4
+    },
+    "10247": {
+      "geometry": 4,
+      "material": 4
+    },
+    "10343": {
+      "geometry": 3,
+      "material": 4
+    },
+    "10407": {
+      "geometry": 2,
+      "material": 4
+    },
+    "6477": {
+      "geometry": 0,
+      "material": 0
+    },
+    "11122": {
+      "geometry": 4,
+      "material": 4
+    },
+    "11130": {
+      "geometry": 3,
+      "material": 4
+    },
+    "3433": {
+      "geometry": 4,
+      "material": 4
+    },
+    "8554": {
+      "geometry": 4,
+      "material": 4
+    },
+    "8802": {
+      "geometry": 3,
+      "material": 4
+    },
+    "8818": {
+      "geometry": 3,
+      "material": 3
+    },
+    "9210": {
+      "geometry": 4,
+      "material": 4
+    },
+    "27571": {
+      "geometry": 2,
+      "material": 3
+    },
+    "27841": {
+      "geometry": 2,
+      "material": 4
+    },
+    "27848": {
+      "geometry": 2,
+      "material": 4
+    },
+    "27862": {
+      "geometry": 0,
+      "material": 1
+    },
+    "6532": {
+      "geometry": 0,
+      "material": 4
+    },
+    "6548": {
+      "geometry": 0,
+      "material": 4
+    },
+    "6556": {
+      "geometry": 4,
+      "material": 4
+    },
+    "6564": {
+      "geometry": 2,
+      "material": 4
+    },
+    "6807": {
+      "geometry": 4,
+      "material": 4
+    },
+    "6831": {
+      "geometry": 0,
+      "material": 0
+    },
+    "6839": {
+      "geometry": 4,
+      "material": 4
+    },
+    "8594": {
+      "geometry": 3,
+      "material": 4
+    },
+    "8754": {
+      "geometry": 3,
+      "material": 4
+    },
+    "8826": {
+      "geometry": 0,
+      "material": 0
+    },
+    "8842": {
+      "geometry": 4,
+      "material": 4
+    },
+    "8930": {
+      "geometry": 0,
+      "material": 0
+    },
+    "19429": {
+      "geometry": 3,
+      "material": 4
+    },
+    "17005": {
+      "geometry": 3,
+      "material": 4
+    },
+    "17020": {
+      "geometry": 3,
+      "material": 4
+    },
+    "17052": {
+      "geometry": 3,
+      "material": 4
+    },
+    "17053": {
+      "geometry": 0,
+      "material": 0
+    },
+    "11290": {
+      "geometry": 1,
+      "material": 4
+    },
+    "46865": {
+      "geometry": 3,
+      "material": 3
+    },
+    "21913": {
+      "geometry": 1,
+      "material": 4
+    },
+    "21915": {
+      "geometry": 4,
+      "material": 4
+    },
+    "27109": {
+      "geometry": 3,
+      "material": 4
+    },
+    "21442": {
+      "geometry": 4,
+      "material": 4
+    },
+    "21444": {
+      "geometry": 4,
+      "material": 4
+    },
+    "25144": {
+      "geometry": 3,
+      "material": 4
+    },
+    "25158": {
+      "geometry": 3,
+      "material": 4
+    },
+    "25165": {
+      "geometry": 0,
+      "material": 4
+    },
+    "25222": {
+      "geometry": 3,
+      "material": 4
+    },
+    "27781": {
+      "geometry": 4,
+      "material": 4
+    },
+    "27788": {
+      "geometry": 4,
+      "material": 4
+    },
+    "27869": {
+      "geometry": 4,
+      "material": 4
+    }
+  }
+}

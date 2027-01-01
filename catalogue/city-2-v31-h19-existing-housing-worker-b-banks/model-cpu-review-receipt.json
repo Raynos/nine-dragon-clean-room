@@ -1,0 +1,305 @@
+{
+  "models": [
+    {
+      "file": "08-compact-deep-phase66-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        -0.4617932838484244,
+        0.18935332971898755,
+        -0.8665404084731542
+      ],
+      "extentM": [
+        5.345078076053884,
+        9.423185838468534
+      ],
+      "stock": {
+        "binarySHA256": "1cd6549cf0e07b6fd3740c11c19cb44c5837a4b20df0e1038df9bce8c964c407",
+        "modelVisiblePixels": 66912
+      },
+      "candidate": {
+        "binarySHA256": "fe17900687b817bddf3e06c55f22ee881cd8d7c13cdd492e74fe7a772f992886",
+        "modelVisiblePixels": 66912
+      }
+    },
+    {
+      "file": "04-radio-lane-low-plinth-break.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351289752927909,
+        0.18935332971898755,
+        -0.8232753466042937
+      ],
+      "extentM": [
+        12.559885372183546,
+        11.815696020068218
+      ],
+      "stock": {
+        "binarySHA256": "76a1b0a9ff50b792359337b9795c4ab6865c8b9e41b6d0dce4ae832889d0a4da",
+        "modelVisiblePixels": 119000
+      },
+      "candidate": {
+        "binarySHA256": "bea9afc98e7b40a822adffa09f9f318aac21cf77aaf03b04d20c55f191835391",
+        "modelVisiblePixels": 119000
+      }
+    },
+    {
+      "file": "07-compact-phase68-sill-water-table.glb",
+      "orthographicSourceNormalDirection": [
+        0.6450805565891263,
+        0.18935332971898755,
+        0.7402812925064332
+      ],
+      "extentM": [
+        4.674323195076792,
+        9.340629547131062
+      ],
+      "stock": {
+        "binarySHA256": "105e402b522f375af8e34092a0d5c37a8189c3b0c56cbb9f9a7b2d4bbbc67293",
+        "modelVisiblePixels": 59148
+      },
+      "candidate": {
+        "binarySHA256": "16783cf6291a5e14737fb293e1317aa92209ee30b9f7034ff4317046e0ca42af",
+        "modelVisiblePixels": 59148
+      }
+    },
+    {
+      "file": "05-compact-deep-phase74-eave-drainage.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351864229871683,
+        0.18935332971898755,
+        -0.8232380027516539
+      ],
+      "extentM": [
+        5.3450780314115685,
+        9.423185819993039
+      ],
+      "stock": {
+        "binarySHA256": "3e8a464d2a7e980685a70333c974f04387e800d74b68a0229d7e6800a345ce83",
+        "modelVisiblePixels": 66912
+      },
+      "candidate": {
+        "binarySHA256": "b24a757acea7dee20a59ca3c8caaa12bf757628984dd06a8ad7d83b7caf0e204",
+        "modelVisiblePixels": 66912
+      }
+    },
+    {
+      "file": "14-west-market-narrow-wing-plinth.glb",
+      "orthographicSourceNormalDirection": [
+        0.34258511487630655,
+        0.18935332971898755,
+        0.9202069091185526
+      ],
+      "extentM": [
+        6.60182111164383,
+        7.039945962544397
+      ],
+      "stock": {
+        "binarySHA256": "a73d4e69d193c905d838f3584af5c9fc1ad5b973dce6e03a0cd5b73c1c68741b",
+        "modelVisiblePixels": 105292
+      },
+      "candidate": {
+        "binarySHA256": "f5901b7a3cbb2ac5f53e9e22e26d142237c26d6bd194296c72d324a088e80d52",
+        "modelVisiblePixels": 105292
+      }
+    },
+    {
+      "file": "09-compact-shallow-phase66-rebate.glb",
+      "orthographicSourceNormalDirection": [
+        -0.9227110112424298,
+        0.18935332971898758,
+        0.3357822304058169
+      ],
+      "extentM": [
+        4.73301422644063,
+        9.329516199005061
+      ],
+      "stock": {
+        "binarySHA256": "770918aefaeefc438b6b8a9351632d1c41e252f991ca19697d789ef6e2d11140",
+        "modelVisiblePixels": 59858
+      },
+      "candidate": {
+        "binarySHA256": "d3148a04a1e617cbd5f48d1b5e1c5eeb6f22e7628222a9598dbda86c347691bf",
+        "modelVisiblePixels": 59858
+      }
+    },
+    {
+      "file": "06-compact-shallow-phase74-apron.glb",
+      "orthographicSourceNormalDirection": [
+        -0.7881415957224798,
+        0.18935332971898755,
+        0.5856433570154754
+      ],
+      "extentM": [
+        4.733014479624495,
+        9.329516262381016
+      ],
+      "stock": {
+        "binarySHA256": "4043f110db3091d2ddc0aadffa29d1b7436e118e6ead298dc00836393dfb459e",
+        "modelVisiblePixels": 59858
+      },
+      "candidate": {
+        "binarySHA256": "dac1d374d384af429c2a3e7a251bf6e78040c062c28b89a4e1c78027997b021e",
+        "modelVisiblePixels": 59858
+      }
+    },
+    {
+      "file": "01-radio-lane-mid-rise-drainage-ribs.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351289752927909,
+        0.18935332971898755,
+        -0.8232753466042937
+      ],
+      "extentM": [
+        12.450887702064461,
+        14.729670651218676
+      ],
+      "stock": {
+        "binarySHA256": "9357bb1e56a8efa73854f58123b7e2b7c37b0f370aa2aa376f9ee0bdcd569617",
+        "modelVisiblePixels": 96920
+      },
+      "candidate": {
+        "binarySHA256": "2a7abdc78e309b9552d1712be6dd68e35ebbe538d8bb6ff8cacc0d884abd5e76",
+        "modelVisiblePixels": 96920
+      }
+    },
+    {
+      "file": "03-radio-lane-five-floor-cassettes.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351289752927909,
+        0.18935332971898755,
+        -0.8232753466042937
+      ],
+      "extentM": [
+        12.559885372183546,
+        17.707150118580394
+      ],
+      "stock": {
+        "binarySHA256": "5e49bc80f8ab49450b39502ef4e2c62f544ade7504fe860fe784c3571142744e",
+        "modelVisiblePixels": 82368
+      },
+      "candidate": {
+        "binarySHA256": "65b6d2fcfe93a7796967a9ebb3a14c5e5ef55b4f5fd83337deda8d83bbd2fcfb",
+        "modelVisiblePixels": 82368
+      }
+    },
+    {
+      "file": "02-radio-lane-tall-bearing-gallery.glb",
+      "orthographicSourceNormalDirection": [
+        0.8232753466042937,
+        0.18935332971898755,
+        -0.5351289752927909
+      ],
+      "extentM": [
+        12.618576425324589,
+        20.641763821499524
+      ],
+      "stock": {
+        "binarySHA256": "3602363a1dafb82f7a8530041474dba96eb8a7fe1770fd39dbb8d396c3a9515e",
+        "modelVisiblePixels": 71866
+      },
+      "candidate": {
+        "binarySHA256": "9705f00864af64943276aace72f351b16dd0bf7db62aae9fd5618c2bb4fb2696",
+        "modelVisiblePixels": 71866
+      }
+    },
+    {
+      "file": "16-gold-street-compact-corner-bay.glb",
+      "orthographicSourceNormalDirection": [
+        0.7774557099468488,
+        0.18935332971898755,
+        -0.5997565636117488
+      ],
+      "extentM": [
+        8.870732713397407,
+        8.232539126054803
+      ],
+      "stock": {
+        "binarySHA256": "e4fc5985558a83e65466fcb2c4ca3ea6dd9659dac930bd868bb7c8b372cde483",
+        "modelVisiblePixels": 120068
+      },
+      "candidate": {
+        "binarySHA256": "155133bfecd97630986454155e919198347298b30e9adb942449597c023320ee",
+        "modelVisiblePixels": 120068
+      }
+    },
+    {
+      "file": "18-wheel-makers-short-workshop-reveal.glb",
+      "orthographicSourceNormalDirection": [
+        0.516575660507723,
+        0.18935332971898755,
+        0.8350418573313207
+      ],
+      "extentM": [
+        6.535667933006231,
+        6.991326799144164
+      ],
+      "stock": {
+        "binarySHA256": "ce611897da225ca72b68e0862b6a17895e8c6686cf17479a525896fb9d2f2a0a",
+        "modelVisiblePixels": 105076
+      },
+      "candidate": {
+        "binarySHA256": "199e5fcbb73c6deb7927423edbf3bed063fa9e96a526c3f013459efa10673f60",
+        "modelVisiblePixels": 105076
+      }
+    },
+    {
+      "file": "10-west-market-single-floor-deep-sill.glb",
+      "orthographicSourceNormalDirection": [
+        0.10929685756422912,
+        0.18935332971898755,
+        0.9758071087314936
+      ],
+      "extentM": [
+        8.423926996048694,
+        4.653126017390819
+      ],
+      "stock": {
+        "binarySHA256": "1167c422c43d5a73175f23318733cbe09f77dd773942c4d43503dd69f6d21e90",
+        "modelVisiblePixels": 177546
+      },
+      "candidate": {
+        "binarySHA256": "61bac26d83a01ddd5f2eff33d1ab835eb9fa704b2c24cdd67268926e102e8e71",
+        "modelVisiblePixels": 177546
+      }
+    },
+    {
+      "file": "11-west-market-single-floor-shallow-weathercap.glb",
+      "orthographicSourceNormalDirection": [
+        -0.15453303517083786,
+        0.18935332971898755,
+        -0.9696725517231168
+      ],
+      "extentM": [
+        7.7086924204965515,
+        4.61304652798431
+      ],
+      "stock": {
+        "binarySHA256": "16c2de47437da76ff2e2ff21409b45f34c348e592f57dc759d13e7d45cb92ba8",
+        "modelVisiblePixels": 167696
+      },
+      "candidate": {
+        "binarySHA256": "df3eb4229250c1b6a4764fd0788962d0478f141d58ba9de88ac507172b2c230a",
+        "modelVisiblePixels": 167696
+      }
+    },
+    {
+      "file": "13-west-market-two-floor-shallow-fascia.glb",
+      "orthographicSourceNormalDirection": [
+        -0.9696725528363708,
+        0.18935332971898758,
+        0.1545330281853311
+      ],
+      "extentM": [
+        8.827134420011314,
+        7.157421946109192
+      ],
+      "stock": {
+        "binarySHA256": "2233250eaf1e9bab1f568f96ea151db7a6e9e5c1c036a0777cba2668cba83343",
+        "modelVisiblePixels": 136392
+      },
+      "candidate": {
+        "binarySHA256": "d89f3b82a63f28fc5498bc2f5093c8eb0ec5e2fed5b04015ceefca8840bae566",
+        "modelVisiblePixels": 136392
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

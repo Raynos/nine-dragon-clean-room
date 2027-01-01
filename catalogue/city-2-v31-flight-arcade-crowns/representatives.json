@@ -1,0 +1,218 @@
+[
+  {
+    "file": "03-double-rabbet-terrace-band.glb",
+    "faceId": 258,
+    "source": {
+      "piece": "19850",
+      "row": 257682,
+      "activePieceIndex": 19659,
+      "group": "2287",
+      "cell": "1,5,3",
+      "center": [
+        -187.998,
+        324.605,
+        -32.454
+      ],
+      "half": [
+        2.3785,
+        0.405,
+        8.9
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7975102271147185,
+        "z": 0,
+        "w": 0.6033054265025553
+      },
+      "face": 0,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "d0cfe995fb68eec41c4a1bbb3919cf900f185449619414ab9a3819107a690c47",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 175
+    },
+    "design": "03-double-rabbet-terrace-band",
+    "triangles": 28,
+    "vertices": 84,
+    "sha256": "fe5fa465e0e0c92ab55b5622caf723de4dba697d989b0405a6a7d7cba430e1a7"
+  },
+  {
+    "file": "01-triple-reed-structural-pier.glb",
+    "faceId": 125,
+    "source": {
+      "piece": "19833",
+      "row": 257638,
+      "activePieceIndex": 19642,
+      "group": "2287",
+      "cell": "1,4,3",
+      "center": [
+        -191.799,
+        296.225,
+        -33.529
+      ],
+      "half": [
+        1.8535,
+        9.225,
+        0.3
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7975102271147185,
+        "z": 0,
+        "w": 0.6033054265025553
+      },
+      "face": 5,
+      "paint": {
+        "as": 16,
+        "tint": 157
+      },
+      "meshHash": "cab72f6c8bc4e241377922473afb019527a16f4aff139ae9abca8273e881ed8d",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 140
+    },
+    "design": "01-triple-reed-structural-pier",
+    "triangles": 114,
+    "vertices": 342,
+    "sha256": "e7946a15d33d9648b26877674dfa321a6575ddd72e2f2325780b8b179d629b75"
+  },
+  {
+    "file": "02-stepped-arcade-infill.glb",
+    "faceId": 123,
+    "source": {
+      "piece": "19831",
+      "row": 257636,
+      "activePieceIndex": 19640,
+      "group": "2287",
+      "cell": "1,4,3",
+      "center": [
+        -190.017,
+        296.225,
+        -35.471
+      ],
+      "half": [
+        4.6635,
+        9.225,
+        0.55
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.13732353145184192,
+        "z": 0,
+        "w": 0.9905262478650402
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 157,
+        "pitch": 2.9
+      },
+      "meshHash": "ae33109c9d76186373b66c4cc85e28f0193f462ad435494c6aa3269275072ff6",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 214
+    },
+    "design": "02-stepped-arcade-infill",
+    "triangles": 122,
+    "vertices": 366,
+    "sha256": "87566edaf53a1bc13858ec4ec53c810ee90b3d10c8588bc5c1c708952941b204"
+  },
+  {
+    "file": "04-louvered-service-gallery.glb",
+    "faceId": 452,
+    "source": {
+      "piece": "20800.2",
+      "row": 258954,
+      "activePieceIndex": 20621,
+      "group": "2554",
+      "cell": "0,6,1",
+      "center": [
+        -199.5,
+        424.8,
+        -154.961
+      ],
+      "half": [
+        1.511,
+        5.8,
+        13.55
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 0,
+      "paint": {
+        "as": 27,
+        "tint": 249
+      },
+      "meshHash": "6d872060c508ef87ebb479d67b187282f6da6c83c28eb7079fb29ce9ff99dd6f",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 125
+    },
+    "design": "04-louvered-service-gallery",
+    "triangles": 62,
+    "vertices": 186,
+    "sha256": "1e9f0de77e1b7d5b76797008e9b2e21ee0c147e64dd0f6aef09746523ffeca40"
+  },
+  {
+    "file": "05-faceted-tin-crown-casing.glb",
+    "faceId": 480,
+    "source": {
+      "piece": "20854.2",
+      "row": 259144,
+      "activePieceIndex": 20687,
+      "group": "2554",
+      "cell": "0,6,1",
+      "center": [
+        -199.5,
+        446.3,
+        -154.961
+      ],
+      "half": [
+        1.511,
+        6.3,
+        13.55
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 0,
+      "paint": {
+        "as": 19,
+        "tint": 249
+      },
+      "meshHash": "14d0b89b1da5d889f3df727f04a1725d32f4a86e40970953171bff666306b9b2",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 32
+    },
+    "design": "05-faceted-tin-crown-casing",
+    "triangles": 74,
+    "vertices": 222,
+    "sha256": "0a029ca014c2f7a8a41240e4e9ece230750e7404cb0acd3dbf6d813e106732d2"
+  }
+]

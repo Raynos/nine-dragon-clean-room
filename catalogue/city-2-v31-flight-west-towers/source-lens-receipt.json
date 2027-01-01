@@ -1,0 +1,92 @@
+{
+  "source": "archive/wide-4000ms",
+  "exactSourceCamera": [
+    7.29333,
+    262.50717,
+    114.73529
+  ],
+  "target": [
+    -5.540940756897808,
+    269.2507799959303,
+    88.47114679369255
+  ],
+  "fov": 52,
+  "sourceTriangles": 363696,
+  "contextCells": 93,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 19951,
+  "trialTargetVisiblePixels": 19872,
+  "stockVisibleOwnerFaces": 19,
+  "trialVisibleOwnerFaces": 19,
+  "exactGuardScreenPixels": 13745,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 13745,
+  "fullFrameSignificantChangePixels": 6046,
+  "fullFrameSignificantChangePercent": 1.0496527777777778,
+  "recessGeomPixels": 1506,
+  "visibleGeomPixelsByDesign": {
+    "03-terrace-slab-coping": 348,
+    "01-lower-terrace-buttress": 59,
+    "02-paper-wall-fan-fold": 469,
+    "04-high-ward-banded-coffer": 306,
+    "05-radial-ward-shoulder": 324
+  },
+  "visibleStockOwnerPixelCounts": {
+    "20": 1006,
+    "22": 520,
+    "32": 114,
+    "36": 37,
+    "40": 62,
+    "44": 450,
+    "46": 362,
+    "51": 2206,
+    "55": 226,
+    "59": 1628,
+    "63": 202,
+    "67": 1002,
+    "71": 149,
+    "77": 866,
+    "79": 5373,
+    "81": 2,
+    "83": 1,
+    "85": 1159,
+    "87": 4586
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "20": 1004,
+    "22": 518,
+    "32": 114,
+    "36": 37,
+    "40": 62,
+    "44": 450,
+    "46": 362,
+    "51": 2197,
+    "55": 225,
+    "59": 1614,
+    "63": 201,
+    "67": 991,
+    "71": 148,
+    "77": 855,
+    "79": 5357,
+    "81": 2,
+    "83": 1,
+    "85": 1159,
+    "87": 4575
+  },
+  "occlusionTransitionPixels": 79,
+  "scope": "FrontSide current stock native source frustum and candidate outward face replacement triangles, software z-buffered same recorded flight camera pose incl quaternion roll, native phase-correct Thrown and actual worker protection union plus opaque paper-wall post stripe, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay.",
+  "cameraUp": [
+    0.09869600517798954,
+    0.9744079251881529,
+    0.20196111975433595
+  ],
+  "cameraQuat": [
+    -0.11021022912730455,
+    -0.22387046542718148,
+    0.025490052993875262,
+    -0.9680320125406461
+  ],
+  "traceElapsedMS": "3993.49383"
+}

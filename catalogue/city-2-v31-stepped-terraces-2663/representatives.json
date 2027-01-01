@@ -1,0 +1,219 @@
+[
+  {
+    "file": "01-terraced-anchor-plinth.glb",
+    "faceId": 12,
+    "source": {
+      "piece": "22033",
+      "row": 260732,
+      "activePieceIndex": 21883,
+      "group": "2663",
+      "cell": "0,6,3",
+      "center": [
+        -239.665,
+        398.05,
+        -52.013
+      ],
+      "half": [
+        3.9735,
+        2.05,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9216533505573717,
+        "z": 0,
+        "w": 0.38801430567231726
+      },
+      "face": 1,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "fcfb7447ef4c43f48900535195e67368e7d46b81f9c47ef62abcbc42bfa63068",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 249
+    },
+    "design": "01-terraced-anchor-plinth",
+    "triangles": 30,
+    "vertices": 90,
+    "sha256": "97bc67d3407d4565169888319d3b05576f541de8a5d966d4e0029d056a1407e0"
+  },
+  {
+    "file": "04-tall-court-shoulder.glb",
+    "faceId": 2,
+    "source": {
+      "piece": "22028",
+      "row": 260727,
+      "activePieceIndex": 21878,
+      "group": "2663",
+      "cell": "0,6,3",
+      "center": [
+        -237.289,
+        403.95,
+        -60.46
+      ],
+      "half": [
+        2.151,
+        3.85,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9235519194862347,
+        "z": 0,
+        "w": 0.383473404571023
+      },
+      "face": 1,
+      "paint": {
+        "as": 68,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "cd086cf6cb34926d749fcc49f992c3cce20807d4cd11fc2f48b1f7e6935c1b87",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 233
+    },
+    "design": "04-tall-court-shoulder",
+    "triangles": 110,
+    "vertices": 330,
+    "sha256": "9f67d131cc9e97f02c1ee47d35d8401cb9eac99bc822654d5443319ad97c3d53"
+  },
+  {
+    "file": "03-terrace-canted-drip-edge.glb",
+    "faceId": 78,
+    "source": {
+      "piece": "22067",
+      "row": 260766,
+      "activePieceIndex": 21917,
+      "group": "2663",
+      "cell": "0,6,3",
+      "center": [
+        -242.904,
+        444.1,
+        -43.91
+      ],
+      "half": [
+        3.984,
+        0.3,
+        7.414
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9191147112451611,
+        "z": 0,
+        "w": 0.39399003486474643
+      },
+      "face": 1,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "d8d4f397a5ac6ba56ad0da33896bba00194130735b622327161de9eacb0a4fc7",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 164
+    },
+    "design": "03-terrace-canted-drip-edge",
+    "triangles": 22,
+    "vertices": 66,
+    "sha256": "88b37640ee67bae52c360ebeb6a6e658b6d298dd4469599d72004c96d281e12e"
+  },
+  {
+    "file": "05-upper-splayed-bays.glb",
+    "faceId": 40,
+    "source": {
+      "piece": "22047",
+      "row": 260746,
+      "activePieceIndex": 21897,
+      "group": "2663",
+      "cell": "0,6,3",
+      "center": [
+        -240.487,
+        441.3,
+        -52.816
+      ],
+      "half": [
+        3.9735,
+        2.5,
+        7.414
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9216533505573717,
+        "z": 0,
+        "w": 0.38801430567231726
+      },
+      "face": 1,
+      "paint": {
+        "as": 67,
+        "tint": 135,
+        "pitch": 2.9
+      },
+      "meshHash": "8d6c7c112ed1d59f573695ba732c63a392fd518c8657320637006c9fb24cd3df",
+      "phase": 0.25,
+      "coords": [
+        0,
+        5
+      ],
+      "own": 23
+    },
+    "design": "05-upper-splayed-bays",
+    "triangles": 28,
+    "vertices": 84,
+    "sha256": "de917f17d3ced331e82f0fec828489c7b75ed9322212a8acb1e598e2ab23237a"
+  },
+  {
+    "file": "02-narrow-service-pilaster.glb",
+    "faceId": 37,
+    "source": {
+      "piece": "22045",
+      "row": 260744,
+      "activePieceIndex": 21895,
+      "group": "2663",
+      "cell": "0,6,3",
+      "center": [
+        -235.828,
+        434.15,
+        -48.263
+      ],
+      "half": [
+        1.6,
+        4.15,
+        0.9
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9216533505573717,
+        "z": 0,
+        "w": 0.38801430567231726
+      },
+      "face": 5,
+      "paint": {
+        "as": 16,
+        "tint": 2
+      },
+      "meshHash": "e07ea60722c38a621783e0ef8b625c7522c1336b34651d7502e29a7de3157c56",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 190
+    },
+    "design": "02-narrow-service-pilaster",
+    "triangles": 26,
+    "vertices": 78,
+    "sha256": "dfe23aff6b864cec40fe0f4b2d7ece52f50b2f9e2affabf52fd6cffac3a4b5ae"
+  }
+]

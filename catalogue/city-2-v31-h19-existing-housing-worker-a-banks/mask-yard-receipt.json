@@ -1,0 +1,65 @@
+{
+  "source": "zone/mask-yard",
+  "exactSourceCamera": [
+    136.5361320222333,
+    194.439484998911,
+    -7.053847938896615
+  ],
+  "target": [
+    123.28375855633602,
+    191.65602297970972,
+    7.664403883519183
+  ],
+  "fov": 52,
+  "sourceTriangles": 702084,
+  "contextCells": 112,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 811,
+  "trialTargetVisiblePixels": 811,
+  "stockVisibleOwnerFaces": 2,
+  "trialVisibleOwnerFaces": 2,
+  "exactGuardScreenPixels": 810,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 810,
+  "fullFrameSignificantChangePixels": 0,
+  "fullFrameSignificantChangePercent": 0.0,
+  "recessGeomPixels": 0,
+  "visibleGeomPixelsByDesign": {
+    "08-upper-court-phase72-cassette": 0,
+    "03-broad-high-cassette-courses": 0,
+    "14-narrow-depth-cottage": 0,
+    "19-mid-compact-market-housing": 0,
+    "20-low-market-housing-belt": 0,
+    "09-gate-adjacent-wide-terrace": 0,
+    "16-tall-thin-service-bank": 0,
+    "10-small-bridge-dwelling-jambs": 0,
+    "05-mid-tower-plinth-and-reveal": 0,
+    "11-deep-short-housing-bank": 0,
+    "02-wide-occupied-service-spine": 0,
+    "18-low-bridge-short-spandrel": 0,
+    "17-deep-low-bridge-long-cassette": 0,
+    "01-tall-square-shaft-paired-piers": 0,
+    "07-court-gallery-low-base": 0,
+    "04-tall-phase64-deep-jamb-rebates": 0,
+    "15-narrow-stair-bank": 0,
+    "13-compact-deep-bank-spandrels": 0,
+    "12-high-deep-gallery-bank": 0,
+    "06-mid-phase72-terrace-spandrel": 0,
+    "21-bell-round-wide-housing-courts": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "48": 560,
+    "51": 251
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "48": 560,
+    "51": 251
+  },
+  "occlusionTransitionPixels": 0,
+  "offTargetNativePositionAndRGBBitExactPixels": 1023189,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

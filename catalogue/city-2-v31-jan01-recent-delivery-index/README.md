@@ -1,0 +1,5 @@
+# Recent January 1 original architecture delivery index
+
+The machine-readable JSON is an exact recent delivery subset of the public art branch: complete original standalone canonical GLBs, optional same-family variants, and separate original generic material or method banks. Every asset link is a repository path, immutable first-published commit, and exact Git blob SHA. Triangle counts are decoded from the actual canonical model binaries, not inferred from pack records.
+
+Use `canonicalPath` for base artwork. Each `variants` entry is an optional substitute for that one canonical design, not another design, placement, or asset bundle. Source-local application requires independent placement, opening, lighting, collision and original silhouette validation. These original independent assets have not been installed into the game; no runtime performance or source-coverage claim is implied. This index is not the entire art branch and does not count previous archived or variant GLBs as unique original designs.

@@ -1,0 +1,74 @@
+{
+  "scope": "All stock original serialized source arrays rehashed, owner-face tag reconstructed independently from exact current source native normal/tone and owner offsets; target/context cells disjoint, all context stock has no macro attribute and every original array byte preserved. Not GPU or rendered-pixel claim.",
+  "lenses": [
+    {
+      "lens": "golden-river",
+      "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+      "sourceDataSHA256": "9c912f1f36e98b00a91737e1c0882b61183b48bf755eb08a310f1c214b625a56",
+      "ownerCount": 12,
+      "exactFaceTags": 48,
+      "banks": {
+        "context": {
+          "cells": 8,
+          "vertices": 37542,
+          "triangles": 16378,
+          "originalSourceBytes": 909834,
+          "maskBytes": 0
+        },
+        "target": {
+          "cells": 2,
+          "vertices": 12225,
+          "triangles": 4319,
+          "originalSourceBytes": 284103,
+          "maskBytes": 48900
+        }
+      }
+    },
+    {
+      "lens": "zone-riverside",
+      "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+      "sourceDataSHA256": "86503b6882c299880ea1f0844a4e7dcdb23e9cc2ea61b63fdb74787de9b61e46",
+      "ownerCount": 11,
+      "exactFaceTags": 44,
+      "banks": {
+        "context": {
+          "cells": 8,
+          "vertices": 37542,
+          "triangles": 16378,
+          "originalSourceBytes": 909834,
+          "maskBytes": 0
+        },
+        "target": {
+          "cells": 2,
+          "vertices": 12225,
+          "triangles": 4319,
+          "originalSourceBytes": 284103,
+          "maskBytes": 48900
+        }
+      }
+    },
+    {
+      "lens": "golden-bridges",
+      "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+      "sourceDataSHA256": "93e0c3539bdeff8d1c7af7d4c38347d6f184833af40863ded1d29f4c2d8023a9",
+      "ownerCount": 41,
+      "exactFaceTags": 164,
+      "banks": {
+        "context": {
+          "cells": 72,
+          "vertices": 624093,
+          "triangles": 289055,
+          "originalSourceBytes": 15325743,
+          "maskBytes": 0
+        },
+        "target": {
+          "cells": 6,
+          "vertices": 23541,
+          "triangles": 9303,
+          "originalSourceBytes": 558915,
+          "maskBytes": 94164
+        }
+      }
+    }
+  ]
+}

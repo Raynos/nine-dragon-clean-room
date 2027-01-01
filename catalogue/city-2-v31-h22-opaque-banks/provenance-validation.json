@@ -1,0 +1,210 @@
+{
+  "wholeSplitHeldNativeRows": 0,
+  "wholeSplitHeldOwners": [],
+  "rootSourceCommit": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "selectedStableOwners": 48,
+  "exactResidualQueueRows": 48,
+  "priorCoverageOverlap": 0,
+  "closedWorkerAddresses": 0,
+  "matchAnyWorkerFront": 0,
+  "currentRegisterFileHashes": {
+    "view-addresses-00.json.gz": "9a06cc9119252fa0e8c7e4869aae3c3198f4e15c1ba2a79442f9482dc7567e13",
+    "view-addresses-01.json.gz": "cc8becbf9eb724d483b265a7fb056072415644b68aa930bb23aa7e603e056353",
+    "view-addresses-02.json.gz": "51fdfc1c53748d009e28af3b8874d58a08b480886f77e4c7be0caeb3d880c676",
+    "view-addresses-03.json.gz": "58adf378866717b7a875bb42d41df3cc391c48e8badeaa636079a3155b1f1dac",
+    "view-addresses-04.json.gz": "a5626aa3ad079fa0b2d9fd0104b12242ab537d0ae0f7508a72f91bf48075aea8",
+    "view-addresses-05.json.gz": "a4fc633702428354c952923771127d8106838441d96bea24b22015e7ac98af35",
+    "view-addresses-06.json.gz": "549593e233dfe55618859f396938c8ed73aeb3c294eb26c5b204609e408db609",
+    "view-addresses-07.json.gz": "508c50ab6662ab96139210e0b2ffa7fac99191aaf96a6687948c3ff9440abde3",
+    "view-addresses-08.json.gz": "f359b7a5637cbe95fc247b7f3015ca87130cd9bc98662519434b2c46a48159ed",
+    "view-addresses-09.json.gz": "12d05100c11cd41ba3e0eb2f3ceecfed4e9146d031dbeb4de53003af8f1f126e",
+    "view-addresses-10.json.gz": "907185c455dfe1d343d010764eac375cddfec88bf442a342a0bef27c698f34e8",
+    "view-addresses-11.json.gz": "97d73ac246595452b73ae655cdab7f5d1f5d6878b4951834caff23d3778cb05e",
+    "view-addresses-12.json.gz": "fc803685142fb192f803227daf0f5e697e0a28de15f69f075e829195822b326d",
+    "view-addresses-13.json.gz": "e2bb33e5184a86319b3c011bb0c78595b920a5667b1c3fbdc61cdac796901469",
+    "view-addresses-14.json.gz": "528ca6f5dd6aaa83994304bf4ef73080c729ae807cc46852098720abd13500fb",
+    "view-addresses-15.json.gz": "676a5ecda50a648715c680408722f8dde86120d16d15802192aefc2a174d6c3d",
+    "view-addresses-16.json.gz": "de1e10d99baaf5b458ef99499abb1a5e397e918aa5df03f1a45a9db4743d78e2",
+    "view-addresses-17.json.gz": "d2c5308534637382bac223a8ecfb6fc523aeb5cca728657d87ed7a5f26414d96",
+    "view-addresses-18.json.gz": "eee59c410108a60f503a684bbce54ac523bacfb9d02f9e57b4837ebdc8a3220b",
+    "view-addresses-19.json.gz": "335be975d81bc7b0cafb67f09aea67fa33642fbee252c739cabeb7083936aac4",
+    "view-addresses-20.json.gz": "185a358b3632922d12907769752a308ddf4d4c670ff286b44eb974666d793021",
+    "view-addresses-21.json.gz": "88c58cad2e52768c065f9024597acd49bae7185e1abda29910950cf319633079"
+  },
+  "currentRegisterFaceSHA": {
+    "face-register.csv.gz": "c76cfd6f2dd72afead4d4bd068e5b1a4d44628755388b0738ea70ff3147db708"
+  },
+  "priorRegisterByteParity": {
+    "view-addresses-00.json.gz": true,
+    "view-addresses-01.json.gz": true,
+    "view-addresses-02.json.gz": true,
+    "view-addresses-03.json.gz": true,
+    "view-addresses-04.json.gz": true,
+    "view-addresses-05.json.gz": true,
+    "view-addresses-06.json.gz": true,
+    "view-addresses-07.json.gz": true,
+    "view-addresses-08.json.gz": true,
+    "view-addresses-09.json.gz": true,
+    "view-addresses-10.json.gz": true,
+    "view-addresses-11.json.gz": true,
+    "view-addresses-12.json.gz": true,
+    "view-addresses-13.json.gz": true,
+    "view-addresses-14.json.gz": true,
+    "view-addresses-15.json.gz": true,
+    "view-addresses-16.json.gz": true,
+    "view-addresses-17.json.gz": true,
+    "view-addresses-18.json.gz": true,
+    "view-addresses-19.json.gz": true,
+    "view-addresses-20.json.gz": true,
+    "view-addresses-21.json.gz": true,
+    "face-register.csv.gz": true
+  },
+  "currentPhysicalLedgerSHA256": "b7864eda53848f80add4ac6e23045d2707e2aa26a3cca36641ed6464a7e71368",
+  "independentCurrentPhysicalRows": 48,
+  "manifoldChecks": [
+    {
+      "model": "01-deep-square-service-platforms.glb",
+      "uniqueUndirectedWeldedEdges": 5829,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 727.0197528610314,
+      "triangles": 3886
+    },
+    {
+      "model": "02-deep-rectangular-service-platforms.glb",
+      "uniqueUndirectedWeldedEdges": 4176,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 767.6434831841804,
+      "triangles": 2784
+    },
+    {
+      "model": "03-tower-34m-square-column.glb",
+      "uniqueUndirectedWeldedEdges": 3240,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 340.19487002370346,
+      "triangles": 2160
+    },
+    {
+      "model": "04-compact-eight-metre-service-core.glb",
+      "uniqueUndirectedWeldedEdges": 1320,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 59.90377343504695,
+      "triangles": 880
+    },
+    {
+      "model": "05-thin-tall-wall-pier.glb",
+      "uniqueUndirectedWeldedEdges": 2808,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 41.968656360283155,
+      "triangles": 1872
+    },
+    {
+      "model": "06-deep-service-core-transfer.glb",
+      "uniqueUndirectedWeldedEdges": 3648,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 192.54427436629763,
+      "triangles": 2432
+    },
+    {
+      "model": "07-vertical-wide-blade-pier-bank.glb",
+      "uniqueUndirectedWeldedEdges": 2418,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 59.05627947920406,
+      "triangles": 1612
+    },
+    {
+      "model": "08-vertical-narrow-blade-column-bank.glb",
+      "uniqueUndirectedWeldedEdges": 2016,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 38.87019599495836,
+      "triangles": 1344
+    },
+    {
+      "model": "09-tall-transfer-beam-bank.glb",
+      "uniqueUndirectedWeldedEdges": 4992,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 229.86220218539248,
+      "triangles": 3328
+    },
+    {
+      "model": "10-compact-transfer-beam-bank.glb",
+      "uniqueUndirectedWeldedEdges": 5829,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 217.83493234971198,
+      "triangles": 3886
+    },
+    {
+      "model": "11-giant-thin-platform-underside-bank.glb",
+      "uniqueUndirectedWeldedEdges": 5712,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 302.1270177484734,
+      "triangles": 3808
+    },
+    {
+      "model": "12-wide-deep-transfer-apron.glb",
+      "uniqueUndirectedWeldedEdges": 5112,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 760.6753672643872,
+      "triangles": 3408
+    },
+    {
+      "model": "13-tower-edge-nine-metre-support.glb",
+      "uniqueUndirectedWeldedEdges": 1584,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 102.81805922227716,
+      "triangles": 1056
+    },
+    {
+      "model": "14-bridge-paired-support-vertical.glb",
+      "uniqueUndirectedWeldedEdges": 1848,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 75.6741078720212,
+      "triangles": 1232
+    },
+    {
+      "model": "15-bridge-paired-support-transfer-cap.glb",
+      "uniqueUndirectedWeldedEdges": 3240,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 237.75524233826937,
+      "triangles": 2160
+    },
+    {
+      "model": "16-long-platform-underframe-bank.glb",
+      "uniqueUndirectedWeldedEdges": 4890,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 77.229561499209,
+      "triangles": 3260
+    },
+    {
+      "model": "17-large-terrace-deck-bank.glb",
+      "uniqueUndirectedWeldedEdges": 3384,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 62.74433680022918,
+      "triangles": 2256
+    },
+    {
+      "model": "18-tin-terrace-grouped-lap-bank.glb",
+      "uniqueUndirectedWeldedEdges": 2808,
+      "nonManifoldEdges": 0,
+      "negativeOrDegenerateVolume": false,
+      "closedVolumeM3": 9.235845942760772,
+      "triangles": 1872
+    }
+  ]
+}

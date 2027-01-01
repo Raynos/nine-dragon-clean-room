@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 1296,
+  "sourceFaces": 324,
+  "oldFullStripCandidateTriangles": 20564,
+  "newConstrainedCandidateTriangles": 9614,
+  "actualNonPlanarGuardRectangleChecks": 73008,
+  "designs": {
+    "02-double-sill-drainage-fascia": {
+      "sourceFaces": 192,
+      "geometryCandidates": 192,
+      "pockets": 192,
+      "candidateTriangles": 5376,
+      "candidateVertices": 3264,
+      "pocketM2": 623.4016560054729
+    },
+    "01-battered-concrete-collar": {
+      "sourceFaces": 64,
+      "geometryCandidates": 64,
+      "pockets": 64,
+      "candidateTriangles": 1792,
+      "candidateVertices": 1088,
+      "pocketM2": 860.0646760144626
+    },
+    "04-middle-phase-bifurcated-spandrel": {
+      "sourceFaces": 20,
+      "geometryCandidates": 11,
+      "pockets": 25,
+      "candidateTriangles": 536,
+      "candidateVertices": 330,
+      "pocketM2": 86.7841073380222
+    },
+    "05-high-phase-banded-shoulder": {
+      "sourceFaces": 24,
+      "geometryCandidates": 18,
+      "pockets": 42,
+      "candidateTriangles": 1386,
+      "candidateVertices": 768,
+      "pocketM2": 106.91861784407573
+    },
+    "03-low-phase-nested-cassettes": {
+      "sourceFaces": 24,
+      "geometryCandidates": 14,
+      "pockets": 20,
+      "candidateTriangles": 524,
+      "candidateVertices": 336,
+      "pocketM2": 105.60609596977736
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

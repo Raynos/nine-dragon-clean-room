@@ -1,0 +1,43 @@
+{
+  "scope": "Actual verified current source modules, native Whole/Joined stock/candidate, GPU buffer checks; exact source lens and source-eye reaimed, native FAR cell subset (not live game). Closed address guard proof separate CPU proof; not claim pixel-bit exact all windows in actual output.",
+  "cases": [
+    {
+      "lens": 0,
+      "pixels": 576000,
+      "originalVsPhaseStockChangedPixels": 0,
+      "originalVsPhaseStockAtLeast8": 0,
+      "originalVsPhaseStockMaxChannelDelta": 0,
+      "stockAndCandidateRepeatExact": true,
+      "restoredStockPixelExact": true,
+      "candidateVsStockChangedPixels": 114,
+      "candidateVsStockAtLeast8": 7,
+      "candidateVsStockMaxChannelDelta": 99,
+      "actualGPUBytesRetired": 2168336,
+      "gpuChangedBytes": 833177,
+      "offTargetGPUBytes": 0,
+      "actualGPUBytesDisagreeWithExpected": 0,
+      "restoredGPUExact": true,
+      "imageFile": "0-tea-housing-actual-webgpu.jpg",
+      "imageSHA256": "107ac26df029d44d409f90012899ae6dd1a5ccea40557605d6d33012c161f774"
+    },
+    {
+      "lens": 1,
+      "pixels": 576000,
+      "originalVsPhaseStockChangedPixels": 8,
+      "originalVsPhaseStockAtLeast8": 0,
+      "originalVsPhaseStockMaxChannelDelta": 1,
+      "stockAndCandidateRepeatExact": true,
+      "restoredStockPixelExact": true,
+      "candidateVsStockChangedPixels": 1834,
+      "candidateVsStockAtLeast8": 211,
+      "candidateVsStockMaxChannelDelta": 152,
+      "actualGPUBytesRetired": 2168336,
+      "gpuChangedBytes": 833177,
+      "offTargetGPUBytes": 0,
+      "actualGPUBytesDisagreeWithExpected": 0,
+      "restoredGPUExact": true,
+      "imageFile": "1-tea-housing-actual-webgpu.jpg",
+      "imageSHA256": "e80c1a3202e14af3e5176096d5271e60415efba9ccdfe0cbbc836327df10a576"
+    }
+  ]
+}

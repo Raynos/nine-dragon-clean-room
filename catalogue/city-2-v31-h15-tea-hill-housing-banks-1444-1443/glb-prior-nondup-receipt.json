@@ -1,0 +1,15 @@
+{
+  "newUnique": 11,
+  "priorHour10to14VerifiedRows": 208,
+  "priorUniqueGeometry": 208,
+  "priorUniqueBinary": 208,
+  "overlapGeometry": [],
+  "overlapBinary": [],
+  "inputs": {
+    "nd2-v31-hour10-root/publish/glb-independent.json": "670f8cafb72df5ae2a6b4400ebaf8a18d0fb20240d31713bd7c90502710fbc19",
+    "nd2-v31-hour11-root/publish/glb-independent.json": "5006645c666f6f66a6781262f699f95cd4b455ff82bc224af544fb7ed5c76900",
+    "nd2-v31-hour12-root/publish/glb-independent.json": "37850d72753c8c9ad437b1dd7bf8139c74c8248b172f2a910c619195d9f6ab4c",
+    "nd2-v31-hour13-root/publish/glb-independent.json": "b068d27c32f3d4cc2498d344b8321586fcbd6f501e415aa558ebde26b5eb8626",
+    "nd2-v31-hour14-root/publish/glb-independent.json": "790913e18911ce7360857ac131b987cc53484b5aec4f4ce4ad6fc78fb20bdeca"
+  }
+}

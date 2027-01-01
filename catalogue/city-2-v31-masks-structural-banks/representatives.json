@@ -1,0 +1,203 @@
+[
+  {
+    "id": "01-battered-socket-column",
+    "file": "01-battered-socket-column.glb",
+    "piece": "1397",
+    "group": "212",
+    "sourceOwners": [
+      "1086",
+      "1087",
+      "1091",
+      "1392",
+      "1393",
+      "1397"
+    ],
+    "description": "Massive original 19.98 m cast compression columns: stepped foundation shoe, tapered chamfered shaft, deep transition socket and cap.",
+    "sha256": "e8d3dbd74fc1a8e0698da9e3fc8ce85b62746c37c246d13d367907943a966a5f",
+    "half": [
+      1.3685,
+      9.99,
+      1.3685
+    ],
+    "candidateTriangles": 416,
+    "vertices": 210,
+    "minTriangleAreaM2": 0.11917686732922939,
+    "topExactCoverageAreaM2": 7.491169,
+    "closedManifold": true,
+    "signedVolumeM3": 94.56551130025842
+  },
+  {
+    "id": "02-fluted-needle-column",
+    "file": "02-fluted-needle-column.glb",
+    "piece": "2195",
+    "group": "212",
+    "sourceOwners": [
+      "2189",
+      "2195",
+      "2180",
+      "2181",
+      "2182",
+      "2193",
+      "2194"
+    ],
+    "description": "Original upper 23.98 m slim towers: recessed central face flutes, blunt square supports and stacked socket collars.",
+    "sha256": "56984aa7ddc1d6cf20b06f6bf58328e25266f1821261030c4e2f97a55208e1f1",
+    "half": [
+      0.739,
+      11.99,
+      0.739
+    ],
+    "candidateTriangles": 624,
+    "vertices": 314,
+    "minTriangleAreaM2": 0.043620218281886926,
+    "topExactCoverageAreaM2": 2.184484,
+    "closedManifold": true,
+    "signedVolumeM3": 34.09643079681709
+  },
+  {
+    "id": "03-collar-splice-pier",
+    "file": "03-collar-splice-pier.glb",
+    "piece": "1550",
+    "group": "212",
+    "sourceOwners": [
+      "939",
+      "1571",
+      "1545",
+      "1546",
+      "1550",
+      "1551",
+      "1563",
+      "1565",
+      "1569",
+      "1570",
+      "1734",
+      "1742",
+      "1865",
+      "1878",
+      "1879",
+      "1892",
+      "1900"
+    ],
+    "description": "Original middle-pier casings: broad concave face channels, boxed double load-transfer belts, upper chamfer return.",
+    "sha256": "780d4b9e372dddcb342e5315cb87e2a4720374f16c4880c6599b1900b132abd9",
+    "half": [
+      1.2105,
+      8.99,
+      1.2105
+    ],
+    "candidateTriangles": 1024,
+    "vertices": 514,
+    "minTriangleAreaM2": 0.036931017465251924,
+    "topExactCoverageAreaM2": 5.861240999999999,
+    "closedManifold": true,
+    "signedVolumeM3": 69.20009299673818
+  },
+  {
+    "id": "04-coffered-transfer-deck",
+    "file": "04-coffered-transfer-deck.glb",
+    "piece": "2167",
+    "group": "212",
+    "sourceOwners": [
+      "1694",
+      "1851",
+      "2009",
+      "2167",
+      "1210",
+      "1363",
+      "1516",
+      "1689",
+      "1825",
+      "1983",
+      "2141",
+      "2298",
+      "1846",
+      "2004",
+      "2162",
+      "2323"
+    ],
+    "description": "Actual square floorplate: full roof plane, cast beveled perimeter, deep continuous orthogonal coffers underneath.",
+    "sha256": "c4b5e6bc2143366668225f92d83fd1207d8958a1051b0c3a0c7f94f281164cbe",
+    "half": [
+      5.6,
+      0.5,
+      5.6
+    ],
+    "candidateTriangles": 624,
+    "vertices": 314,
+    "minTriangleAreaM2": 0.047523840000000026,
+    "topExactCoverageAreaM2": 125.43999999999997,
+    "closedManifold": true,
+    "signedVolumeM3": 105.95197091839998
+  },
+  {
+    "id": "05-directional-rib-edge-deck",
+    "file": "05-directional-rib-edge-deck.glb",
+    "piece": "2325",
+    "group": "212",
+    "sourceOwners": [
+      "1215",
+      "1368",
+      "1521",
+      "1528",
+      "1682",
+      "1690",
+      "1691",
+      "1692",
+      "1831",
+      "1989",
+      "2147",
+      "2304",
+      "1839",
+      "1847",
+      "1848",
+      "1849",
+      "2005",
+      "2006",
+      "2007",
+      "2163",
+      "2164",
+      "2165",
+      "2314",
+      "2324",
+      "2325",
+      "2326"
+    ],
+    "description": "Actual rectangular transfer deck: intact upper flat source plane, tapered lip and long directional underside cassette ribs.",
+    "sha256": "77e2038a4125d538f13adb7a930e0707c7a145b90fc1eda879e25835b7fabea7",
+    "half": [
+      5.6,
+      0.5,
+      5.0
+    ],
+    "candidateTriangles": 720,
+    "vertices": 362,
+    "minTriangleAreaM2": 0.037338331196807774,
+    "topExactCoverageAreaM2": 111.99999999999997,
+    "closedManifold": true,
+    "signedVolumeM3": 84.53619300986665
+  },
+  {
+    "id": "06-radial-bearing-infill-deck",
+    "file": "06-radial-bearing-infill-deck.glb",
+    "piece": "2306",
+    "group": "212",
+    "sourceOwners": [
+      "2306",
+      "2307",
+      "2156"
+    ],
+    "description": "Actual square inner deck: intact roof plane, polygonal diamond hub and radial diagonal ribs on underside.",
+    "sha256": "99927939ec62f9cd2d20797368b6ff14f2a18ba453e340f1a675d4d234b20a0c",
+    "half": [
+      5.0,
+      0.5,
+      5.0
+    ],
+    "candidateTriangles": 624,
+    "vertices": 314,
+    "minTriangleAreaM2": 0.06675162087087384,
+    "topExactCoverageAreaM2": 100.0,
+    "closedManifold": true,
+    "signedVolumeM3": 73.46280577777777
+  }
+]

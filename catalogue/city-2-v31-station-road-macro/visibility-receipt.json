@@ -1,0 +1,84 @@
+{
+  "source": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "scope": "CPU exact stock/candidate mesh ray test inside source screen target rectangle. No live GPU, district cover filtering, household alpha derivative or lighting certification; source far shell mesh identical in stock and trial. Counts samples, not pixel coverage.",
+  "camera": {
+    "id": "zone/station-road",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "station-road/road",
+    "feet": {
+      "x": 186,
+      "y": 250.17000000000002,
+      "z": 31
+    },
+    "headingDegrees": 45,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.9269908169872414,
+    "eyes": [
+      181.3378709417951,
+      252.509484998911,
+      27.214683350466416
+    ],
+    "target": [
+      195.34237627378852,
+      249.7260229797097,
+      41.21918868245983
+    ],
+    "arm": 6.031948653295327,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,3,4",
+      "6,4,4",
+      "7,3,4",
+      "7,4,4"
+    ],
+    "stockSolids": 3900,
+    "fov": 52
+  },
+  "sourceBoundingBox": [
+    939,
+    0,
+    1083,
+    293
+  ],
+  "results": [
+    {
+      "grid": [
+        36,
+        22
+      ],
+      "rays": 40,
+      "stockHostFirst": 19,
+      "candidateVisible": 6,
+      "candidateOverNonhost": 0,
+      "stockHostNoCandidate": 13,
+      "perFamily": {
+        "04-lattice": 1,
+        "02-buttress": 4,
+        "01-plinth": 1
+      },
+      "perPanel": 6
+    },
+    {
+      "grid": [
+        144,
+        90
+      ],
+      "rays": 612,
+      "stockHostFirst": 310,
+      "candidateVisible": 84,
+      "candidateOverNonhost": 0,
+      "stockHostNoCandidate": 226,
+      "perFamily": {
+        "05-cap": 5,
+        "04-lattice": 11,
+        "03-transfer": 9,
+        "02-buttress": 38,
+        "01-plinth": 21
+      },
+      "perPanel": 40
+    }
+  ]
+}

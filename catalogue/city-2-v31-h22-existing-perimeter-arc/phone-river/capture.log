@@ -1,0 +1,52 @@
+27 undefined undefined undefined
+2836 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+5741 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+7169 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+8182 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+9200 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+10657 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+11668 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+12729 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+14022 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+15452 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+16462 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+18149 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+20158 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+21179 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+22192 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+23370 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+24404 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+25420 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+26452 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+27457 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+28580 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+29599 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+30647 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+31832 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+33603 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+34623 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+35657 rendering stock-depth WebGPU undefined
+36673 rendering stock-depth WebGPU undefined
+37705 rendering stock-depth WebGPU undefined
+38812 rendering stock-depth WebGPU undefined
+39845 rendering stock-depth WebGPU undefined
+41265 rendering stock-depth WebGPU undefined
+42307 rendering stock-depth WebGPU undefined
+43455 rendering stock-depth WebGPU undefined
+44496 rendering stock-depth WebGPU undefined
+45500 rendering stock-depth WebGPU undefined
+46511 ready stock-depth WebGPU undefined
+render 0 original-shader
+capture 0 original-shader
+render 0 phase-stock
+capture 0 phase-stock
+render 0 phase-stock-repeat
+capture 0 phase-stock-repeat
+render 0 phase-candidate-no-depth
+capture 0 phase-candidate-no-depth
+render 0 phase-candidate
+capture 0 phase-candidate
+render 0 phase-candidate-repeat
+capture 0 phase-candidate-repeat
+render 0 phase-stock-restored
+capture 0 phase-stock-restored

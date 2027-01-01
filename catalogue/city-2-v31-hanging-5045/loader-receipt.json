@@ -1,0 +1,198 @@
+{
+  "validGLBs": 24,
+  "models": [
+    {
+      "file": "hh-01-deep-ledger-courses-44804-1_5_1.glb",
+      "triangles": 950,
+      "meshes": 1,
+      "vertices": 582,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.152557373046875e-06
+    },
+    {
+      "file": "hh-01-deep-ledger-courses-44805-1_5_1.glb",
+      "triangles": 620,
+      "meshes": 1,
+      "vertices": 372,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.152557373046875e-06
+    },
+    {
+      "file": "hh-01-deep-ledger-courses-44806-1_5_1.glb",
+      "triangles": 512,
+      "meshes": 1,
+      "vertices": 324,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.152557373046875e-06
+    },
+    {
+      "file": "hh-05-opaque-braced-shear-blade-44809-1_5_1.glb",
+      "triangles": 76,
+      "meshes": 1,
+      "vertices": 80,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 5.960464477539063e-08
+    },
+    {
+      "file": "hh-05-opaque-braced-shear-blade-44810-1_5_1.glb",
+      "triangles": 76,
+      "meshes": 1,
+      "vertices": 80,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 0.0
+    },
+    {
+      "file": "hh-05-opaque-braced-shear-blade-44811-1_5_1.glb",
+      "triangles": 76,
+      "meshes": 1,
+      "vertices": 80,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 5.960464477539063e-08
+    },
+    {
+      "file": "hh-02-folded-channel-web-44814-1_5_1.glb",
+      "triangles": 556,
+      "meshes": 1,
+      "vertices": 328,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 6.556510925292969e-06
+    },
+    {
+      "file": "hh-02-folded-channel-web-44815-1_5_1.glb",
+      "triangles": 354,
+      "meshes": 1,
+      "vertices": 216,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 6.556510925292969e-06
+    },
+    {
+      "file": "hh-02-folded-channel-web-44816-1_5_1.glb",
+      "triangles": 496,
+      "meshes": 1,
+      "vertices": 293,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 6.556510925292969e-06
+    },
+    {
+      "file": "hh-05-opaque-braced-shear-blade-44819-1_5_1.glb",
+      "triangles": 76,
+      "meshes": 1,
+      "vertices": 80,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 1.1444091807533141e-07
+    },
+    {
+      "file": "hh-05-opaque-braced-shear-blade-44820-1_5_1.glb",
+      "triangles": 76,
+      "meshes": 1,
+      "vertices": 80,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 5.960464477539063e-08
+    },
+    {
+      "file": "hh-04-stepped-transfer-register-44821-1_5_1.glb",
+      "triangles": 360,
+      "meshes": 1,
+      "vertices": 232,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 6.551742553817519e-06
+    },
+    {
+      "file": "hh-03-faceted-stone-cassette-44824-1_5_1.glb",
+      "triangles": 492,
+      "meshes": 1,
+      "vertices": 304,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.271766662597656e-06
+    },
+    {
+      "file": "hh-03-faceted-stone-cassette-44825-1_5_1.glb",
+      "triangles": 882,
+      "meshes": 1,
+      "vertices": 514,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.271766662597656e-06
+    },
+    {
+      "file": "hh-03-faceted-stone-cassette-44826-1_5_1.glb",
+      "triangles": 1064,
+      "meshes": 1,
+      "vertices": 631,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.271766662597656e-06
+    },
+    {
+      "file": "hh-05-opaque-braced-shear-blade-44829-1_5_1.glb",
+      "triangles": 76,
+      "meshes": 1,
+      "vertices": 80,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 0.0
+    },
+    {
+      "file": "hh-05-opaque-braced-shear-blade-44830-1_5_1.glb",
+      "triangles": 76,
+      "meshes": 1,
+      "vertices": 80,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 1.1920928955078125e-07
+    },
+    {
+      "file": "hh-04-stepped-transfer-register-44831-1_5_1.glb",
+      "triangles": 412,
+      "meshes": 1,
+      "vertices": 264,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.569789886474609e-06
+    },
+    {
+      "file": "hh-01-deep-ledger-courses-44807-1_6_1.glb",
+      "triangles": 710,
+      "meshes": 1,
+      "vertices": 442,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.152557373046875e-06
+    },
+    {
+      "file": "hh-05-opaque-braced-shear-blade-44812-1_6_1.glb",
+      "triangles": 76,
+      "meshes": 1,
+      "vertices": 80,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 2.384185791015625e-07
+    },
+    {
+      "file": "hh-02-folded-channel-web-44817-1_6_1.glb",
+      "triangles": 300,
+      "meshes": 1,
+      "vertices": 192,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 6.556510925292969e-06
+    },
+    {
+      "file": "hh-04-stepped-transfer-register-44822-1_6_1.glb",
+      "triangles": 12,
+      "meshes": 1,
+      "vertices": 24,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 8.697509764843403e-06
+    },
+    {
+      "file": "hh-03-faceted-stone-cassette-44827-1_6_1.glb",
+      "triangles": 734,
+      "meshes": 1,
+      "vertices": 436,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 7.271766662597656e-06
+    },
+    {
+      "file": "hh-04-stepped-transfer-register-44832-1_6_1.glb",
+      "triangles": 212,
+      "meshes": 1,
+      "vertices": 144,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 8.697509764843403e-06
+    }
+  ],
+  "scope": "Blender glTF import with embedded textures; actual source OBB validated, not a game mount"
+}

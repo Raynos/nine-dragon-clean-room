@@ -1,0 +1,365 @@
+{
+  "sourcePin": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "oldNativeRows": 19226,
+  "newNativeRows": 19234,
+  "newActivePieces": [
+    {
+      "piece": "3398.0",
+      "group": "465",
+      "center": [
+        1,
+        254.825,
+        137
+      ],
+      "size": [
+        15,
+        0.75,
+        8
+      ],
+      "yaw": 0,
+      "kind": "shell",
+      "shape": "box"
+    },
+    {
+      "piece": "3398.2",
+      "group": "465",
+      "center": [
+        8.375,
+        252.225,
+        137
+      ],
+      "size": [
+        0.25,
+        4.45,
+        8
+      ],
+      "yaw": 0,
+      "kind": "shell",
+      "shape": "box"
+    },
+    {
+      "piece": "3398.3.0",
+      "group": "465",
+      "center": [
+        1,
+        253.975,
+        133.15
+      ],
+      "size": [
+        14.5,
+        0.95,
+        0.3
+      ],
+      "yaw": 0,
+      "kind": "shell",
+      "shape": "box"
+    },
+    {
+      "piece": "3398.3.1",
+      "group": "465",
+      "center": [
+        -3.3,
+        251.75,
+        133.15
+      ],
+      "size": [
+        5.9,
+        3.5,
+        0.3
+      ],
+      "yaw": 0,
+      "kind": "shell",
+      "shape": "box"
+    },
+    {
+      "piece": "3398.3.2",
+      "group": "465",
+      "center": [
+        5.3,
+        251.75,
+        133.15
+      ],
+      "size": [
+        5.9,
+        3.5,
+        0.3
+      ],
+      "yaw": 0,
+      "kind": "shell",
+      "shape": "box"
+    },
+    {
+      "piece": "21228.4",
+      "group": "2576",
+      "center": [
+        140.75,
+        342.65,
+        -142.012
+      ],
+      "size": [
+        0.976,
+        4.7,
+        9.1
+      ],
+      "yaw": 90,
+      "kind": "shell",
+      "shape": "box"
+    }
+  ],
+  "newNativeRowsExact": [
+    {
+      "cell": "4,3,6",
+      "row": 238188,
+      "piece": "3398.0",
+      "pieceIndex": 3317,
+      "group": "465",
+      "center": [
+        4.25,
+        254.825,
+        137
+      ],
+      "half": [
+        4.25,
+        0.375,
+        4
+      ],
+      "rot": null,
+      "paint": {
+        "as": 27,
+        "tint": 14
+      },
+      "was": null,
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": null,
+      "far": true,
+      "phone": true,
+      "staticSkyline": false,
+      "nativeMeshHash": "944ded9ab8aa571155495e203d878b1f8305ddbacde92e0fb52d469ad89119ad"
+    },
+    {
+      "cell": "4,3,6",
+      "row": 238190,
+      "piece": "3398.2",
+      "pieceIndex": 3319,
+      "group": "465",
+      "center": [
+        8.375,
+        252.225,
+        137
+      ],
+      "half": [
+        0.125,
+        2.2249999999999943,
+        4
+      ],
+      "rot": null,
+      "paint": {
+        "as": 27,
+        "tint": 14
+      },
+      "was": null,
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": null,
+      "far": true,
+      "phone": true,
+      "staticSkyline": false,
+      "nativeMeshHash": "a1bec28fb6eb0894bb10a9ebba9f68b35c5d33efb0808da1f8658f52be2eac86"
+    },
+    {
+      "cell": "4,3,6",
+      "row": 238191,
+      "piece": "3398.3.0",
+      "pieceIndex": 3320,
+      "group": "465",
+      "center": [
+        4.125,
+        253.975,
+        133.15
+      ],
+      "half": [
+        4.125,
+        0.4749999999999943,
+        0.15000000000000568
+      ],
+      "rot": null,
+      "paint": {
+        "as": 27,
+        "tint": 14
+      },
+      "was": null,
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": null,
+      "far": true,
+      "phone": true,
+      "staticSkyline": false,
+      "nativeMeshHash": "2314b29346ac3db98507d502fbd89cf573006bc64a76ac8e557aecb77771d1f0"
+    },
+    {
+      "cell": "4,3,6",
+      "row": 238193,
+      "piece": "3398.3.2",
+      "pieceIndex": 3322,
+      "group": "465",
+      "center": [
+        5.3,
+        251.75,
+        133.15
+      ],
+      "half": [
+        2.95,
+        1.75,
+        0.15000000000000568
+      ],
+      "rot": null,
+      "paint": {
+        "as": 27,
+        "tint": 14
+      },
+      "was": null,
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": null,
+      "far": true,
+      "phone": true,
+      "staticSkyline": false,
+      "nativeMeshHash": "acfd2c90c89d754c4077211060d03856ae78a1cea56590704dd8fff55db189ae"
+    },
+    {
+      "cell": "6,5,1",
+      "row": 259826,
+      "piece": "21228.4",
+      "pieceIndex": 21093,
+      "group": "2576",
+      "center": [
+        140.75,
+        342.65,
+        -142.012
+      ],
+      "half": [
+        0.488,
+        2.35,
+        4.55
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "paint": {
+        "as": 25,
+        "tint": 140
+      },
+      "was": null,
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": null,
+      "far": true,
+      "phone": true,
+      "staticSkyline": false,
+      "nativeMeshHash": "2830be313fad0043dd4bfe9aad82202179a592ec36a60a060ddc3e9697ceb026"
+    },
+    {
+      "cell": "3,3,6",
+      "row": 238188,
+      "piece": "3398.0",
+      "pieceIndex": 3317,
+      "group": "465",
+      "center": [
+        -3.25,
+        254.825,
+        137
+      ],
+      "half": [
+        3.25,
+        0.375,
+        4
+      ],
+      "rot": null,
+      "paint": {
+        "as": 27,
+        "tint": 14
+      },
+      "was": null,
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": null,
+      "far": true,
+      "phone": true,
+      "staticSkyline": false,
+      "nativeMeshHash": "fc4a0ec235f449db95d3d0256177eca4869850ddc1bd554337b6ef785b3bc523"
+    },
+    {
+      "cell": "3,3,6",
+      "row": 238191,
+      "piece": "3398.3.0",
+      "pieceIndex": 3320,
+      "group": "465",
+      "center": [
+        -3.125,
+        253.975,
+        133.15
+      ],
+      "half": [
+        3.125,
+        0.4749999999999943,
+        0.15000000000000568
+      ],
+      "rot": null,
+      "paint": {
+        "as": 27,
+        "tint": 14
+      },
+      "was": null,
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": null,
+      "far": true,
+      "phone": true,
+      "staticSkyline": false,
+      "nativeMeshHash": "cd52c71e410397e34612aceaff036660564202bb7c1aebc2bf46c3d8fe38bce8"
+    },
+    {
+      "cell": "3,3,6",
+      "row": 238192,
+      "piece": "3398.3.1",
+      "pieceIndex": 3321,
+      "group": "465",
+      "center": [
+        -3.3,
+        251.75,
+        133.15
+      ],
+      "half": [
+        2.95,
+        1.75,
+        0.15000000000000568
+      ],
+      "rot": null,
+      "paint": {
+        "as": 27,
+        "tint": 14
+      },
+      "was": null,
+      "near": false,
+      "inside": false,
+      "hull": false,
+      "since": null,
+      "far": true,
+      "phone": true,
+      "staticSkyline": false,
+      "nativeMeshHash": "c41f110766e44dc3961d778928d0edc683974f3c0db195bd37ddf887e3ad5843"
+    }
+  ],
+  "priorLedgerDecodedUnchanged": true
+}

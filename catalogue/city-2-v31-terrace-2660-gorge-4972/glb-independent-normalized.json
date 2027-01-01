@@ -1,0 +1,109 @@
+{
+  "2660-4972": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "5831451d8702b69c9d1361e089d0876c238a0fd886347d1010f183b790d889cd",
+        "file": "01-terrace-thin-drip-coping.glb",
+        "bytes": 40336,
+        "sha256": "8be4a2fdd8ae624e91cf15abcd3494b70965b0ed54203d630c47d5f20c596965",
+        "triangles": 300,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.008235719997675832
+      },
+      {
+        "normalized_geometry_sha256": "9a4d1d6643719226e97a467de7ed0e9f28efaf1fc0c592efbbccfe6f8c39bc1b",
+        "file": "02-terrace-deep-rolled-edge.glb",
+        "bytes": 55980,
+        "sha256": "5a13bb1735fab4903301bf0792246e1b7e7686cc244689b10c867b44ebaf5272",
+        "triangles": 444,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.01350084220399836
+      },
+      {
+        "normalized_geometry_sha256": "baebb80c572f92dabbc9656ab0abb1902401a45dcb98b9a4457616d739d744ae",
+        "file": "03-terrace-bearing-plinth.glb",
+        "bytes": 22160,
+        "sha256": "2992a29435fc650a33d37bdac62c651f15e831cfc580281521c5423401b90050",
+        "triangles": 116,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.38767745086872074
+      },
+      {
+        "normalized_geometry_sha256": "abb9318dd06d3814129707353775d5fd9cbf1623de2ec1dcc56af4e6e5627ccb",
+        "file": "04-high-terrace-housing-web.glb",
+        "bytes": 45604,
+        "sha256": "6a44b9c745b01b2a596607b93cf2eb566f2b1e4bbecf6d04e26e86e3ad838af1",
+        "triangles": 324,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05434999437200598
+      },
+      {
+        "normalized_geometry_sha256": "a039990e43dacce20090ac1f22a9ef5288933a698e1e61ba32490fa9817bb185",
+        "file": "05-terrace-house-reveal.glb",
+        "bytes": 28460,
+        "sha256": "d4bc1ac94af9a87dcd3c143c04a5968668b80c1b72de9213802ccf0f0f43f012",
+        "triangles": 182,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.16776643608626768
+      },
+      {
+        "normalized_geometry_sha256": "c9e63d50a2ec84d0a3e6301eed55fdb2050399a958a8f749d370c18fd9f7d049",
+        "file": "06-gorge-endwall-flute.glb",
+        "bytes": 53628,
+        "sha256": "694693794a2e3abad188dc0f96ec8a191b6b8de65af756a62a701872284cb718",
+        "triangles": 364,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05174199707524317
+      },
+      {
+        "normalized_geometry_sha256": "7122bf1f05dd72ecfe884d561be9e2d2794898fa47b80d16ee8778e89235b1e4",
+        "file": "07-gorge-upper-backwall-ribs.glb",
+        "bytes": 79648,
+        "sha256": "7e9d106400d01a6dead1232327ac0cfc3b142d6cb2bb55b3abc808fee2b6b41d",
+        "triangles": 588,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.015449173860693374
+      },
+      {
+        "normalized_geometry_sha256": "6e80172751fa579ffe4f3dea750031684ac15d1cda866851c4f7f3a4d305c032",
+        "file": "08-gorge-lower-backwall-courses.glb",
+        "bytes": 54560,
+        "sha256": "a30a728a1f71ed3f39810e393eb15a8d26fb9beadfc98ac70fb92386eea40c20",
+        "triangles": 376,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.023424859149001786
+      },
+      {
+        "normalized_geometry_sha256": "e79a8d90f133caff601c4b7fd34e5f3c0d74063a08276226a5f08a9f3138c5ec",
+        "file": "09-gorge-occupied-belt.glb",
+        "bytes": 11208,
+        "sha256": "514302839e3729f7dbe9fdd0f6efc656c387ca6d1e4acd93982389f38a5a0c84",
+        "triangles": 32,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.2605688083987793
+      }
+    ],
+    "glb_count": 9,
+    "triangles_sum_across_exports": 2726,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 9
+  },
+  "_audit": {
+    "glb_count": 9,
+    "distinct_binary_sha256": 9,
+    "repeated_binary": {},
+    "repeated_normalized_geometry": {},
+    "triangles_across_exports": 2726,
+    "zero_area_triangles": 0,
+    "repeated_index_triangles": 0
+  }
+}

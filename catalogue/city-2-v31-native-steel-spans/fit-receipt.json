@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "1b237f686e71caf396917d14fcdac81e65257424",
+  "sourceGroups": [
+    "15",
+    "16",
+    "19",
+    "20",
+    "10"
+  ],
+  "selectedNativeRows": 16,
+  "targetUniqueSourcePieces": 6,
+  "uniqueDesigns": 5,
+  "heldGroup10NonTargetRows": 8,
+  "sourceWindowAddressShards": 22,
+  "registeredClosedViews": 0,
+  "registeredFaces": 0,
+  "sourceApertureOwners": [],
+  "stockTrianglesReplacement": 192,
+  "candidateTriangles": 8680,
+  "candidateVertices": 26040,
+  "maxEnvelopeOverrunM": 6.103515613586907e-06,
+  "maxTopCornerErrorM": 2.220446049250313e-16,
+  "sourceTopAreaM2": 1506.8000000000002,
+  "candidateTopAreaM2": 1506.7999687194824,
+  "priorSourceSamples": 18656,
+  "nativeStockRenderNote": "Paint38 native far proxy is opaque with authored lattice material; open-web on these four owners only. Paint19 group10 remains opaque plate girder. All changes solely candidate render geometry.",
+  "memberOverlapNote": "Individual closed convex beam prisms overlap within physical welded joint zones; not a single manifold union, no watertight collision replacement."
+}

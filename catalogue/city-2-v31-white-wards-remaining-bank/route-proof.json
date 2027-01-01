@@ -1,0 +1,23 @@
+{
+  "source": "golden/train-bridge",
+  "eye": [
+    70,
+    290,
+    60
+  ],
+  "at": [
+    0,
+    270,
+    -120
+  ],
+  "fov": 54,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 498214,
+  "vertices": 1054698,
+  "cells": 113,
+  "currentMatchedPrior4931Rays": 0,
+  "rays": [],
+  "scope": "Native stock frustum cells; exact current source authored lens and first hits. CPU diagnostic only; no district dressing or live shading."
+}

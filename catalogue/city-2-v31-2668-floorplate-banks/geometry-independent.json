@@ -1,0 +1,62 @@
+{
+  "validModels": 4,
+  "independentBinaryChecks": [
+    {
+      "file": "01-rolled-outer-plate.glb",
+      "triangles": 188,
+      "minNormalDot": 0.9999999942620084,
+      "minTriangleAreaM2": 0.0024640083049087824,
+      "maxOBBOverrunM": 1.1253356912988011e-07,
+      "sideProjectedOpenFraction": 0.09016666666666662,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 7584,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "02-deep-tee-outer-plate.glb",
+      "triangles": 432,
+      "minNormalDot": 1.0,
+      "minTriangleAreaM2": 0.007624490584630106,
+      "maxOBBOverrunM": 1.1253356912988011e-07,
+      "sideProjectedOpenFraction": 0.01635416666666667,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 11400,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "03-closed-inner-service-tray.glb",
+      "triangles": 252,
+      "minNormalDot": 1.0,
+      "minTriangleAreaM2": 0.006474999421834937,
+      "maxOBBOverrunM": 7.629394893626795e-09,
+      "sideProjectedOpenFraction": 0.06470833333333337,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 10296,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "04-coursed-base-bearing.glb",
+      "triangles": 468,
+      "minNormalDot": 1.0,
+      "minTriangleAreaM2": 0.027074985164404097,
+      "maxOBBOverrunM": 1.1253356912988011e-07,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    }
+  ],
+  "scope": "per-mesh topology, open web ray-projection, top deck preserved, geometry bounded to exact original stock source pieces. Not collision."
+}

@@ -1,0 +1,70 @@
+38 undefined undefined undefined
+1204 build current authoritative waterfront and original pavement WebGPU undefined
+2429 render original stock WebGPU undefined
+3440 render original stock WebGPU undefined
+4462 render original stock WebGPU undefined
+5472 render original stock WebGPU undefined
+6587 compile actual H20 current baseline WebGPU undefined
+7766 compile actual H20 current baseline WebGPU undefined
+9364 compile H21 zero elevation current baseline WebGPU undefined
+10380 compile H21 zero elevation current baseline WebGPU undefined
+11478 GPU immutable attribute parity WebGPU undefined
+12510 GPU immutable attribute parity WebGPU undefined
+13535 ready stock WebGPU undefined
+cross-engine source identity {"nativeCPUPreciseWaterfrontHash":"30e41e65b7255ca9ef6538a4d6a7746af44a18b3f8bb6369d9590aba63eb85cd","actualBrowserPreciseWaterfrontHash":"11250387b7279f8f08942daa3b73fcd7262f3dee1ce920acce1a5f7b914aafd8","preciseDoubleHashExact":false,"browserIndependentWaterfrontExact":true,"nativeCPUPavementSHA256":"9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760","actualBrowserPavementSHA256":"9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760","browserIndependentPavementExact":true,"CPUOriginalPavementChangedBytes":0,"CPUOriginalPavementMaxLSB":0,"CPUOriginalPavementChannelChanges":[0,0,0,0],"CPUOriginalPavementSumLSB":0}
+await font
+font ready
+render south stock
+render complete south stock
+capture complete south stock
+render south stock-repeat
+render complete south stock-repeat
+capture complete south stock-repeat
+render south alloff
+render complete south alloff
+capture complete south alloff
+render south h20
+render complete south h20
+capture complete south h20
+render south h20-repeat
+render complete south h20-repeat
+capture complete south h20-repeat
+render south h21-zero
+render complete south h21-zero
+capture complete south h21-zero
+render south elevated-only
+render complete south elevated-only
+capture complete south elevated-only
+render south candidate
+render complete south candidate
+capture complete south candidate
+render south candidate-repeat
+render complete south candidate-repeat
+capture complete south candidate-repeat
+render south h20-restored
+render complete south h20-restored
+capture complete south h20-restored
+render south stock-restored
+render complete south stock-restored
+capture complete south stock-restored
+render south h20-mask
+render complete south h20-mask
+capture complete south h20-mask
+render south podium-mask
+render complete south podium-mask
+capture complete south podium-mask
+render south elevated-mask
+render complete south elevated-mask
+capture complete south elevated-mask
+render south plant-mask
+render complete south plant-mask
+capture complete south plant-mask
+render south tower-mask
+render complete south tower-mask
+capture complete south tower-mask
+render south hip-mask
+render complete south hip-mask
+capture complete south hip-mask
+render south elevated-roof-mask
+render complete south elevated-roof-mask
+capture complete south elevated-roof-mask

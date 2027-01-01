@@ -1,0 +1,122 @@
+[
+  {
+    "file": "split-y-bridge-pier-head-and-bearing-saddle.glb",
+    "sha256": "a88af69466775380b3397632ba768f909eb3251c799cc462f69469c9615932fc",
+    "triangles": 1544,
+    "bytes": 1055080,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.175000190734863,
+        0.0,
+        -2.9000000953674316
+      ],
+      [
+        7.175000190734863,
+        16.90999984741211,
+        2.9000000953674316
+      ]
+    ]
+  },
+  {
+    "file": "angular-stepped-apartment-gable-and-return-facade.glb",
+    "sha256": "a3d6c488347c212353d2c761f8f2da375af4e6170ca3aaad5a1b2b29cb13daaf",
+    "triangles": 10408,
+    "bytes": 2302824,
+    "materialPrimitives": 14,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.375,
+        -0.11999999731779099,
+        -5.425000190734863
+      ],
+      [
+        6.625,
+        14.130000114440918,
+        0.4650000035762787
+      ]
+    ]
+  },
+  {
+    "file": "enclosed-clerestory-skybridge-box-and-end-bulkheads.glb",
+    "sha256": "debf499aee06380c7d1d703d17988e5ff791249c57062b686ad62f9c941c8548",
+    "triangles": 9056,
+    "bytes": 1937852,
+    "materialPrimitives": 13,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.579000473022461,
+        -0.1949940174818039,
+        -2.2200000286102295
+      ],
+      [
+        9.579000473022461,
+        4.809999942779541,
+        2.2200000286102295
+      ]
+    ]
+  },
+  {
+    "file": "monumental-tapered-tower-base-portal-and-collar.glb",
+    "sha256": "06e7d4833dd9f25edaf0153e454ce081dbe33840316bd93184105f2df28bff6e",
+    "triangles": 1412,
+    "bytes": 960072,
+    "materialPrimitives": 7,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.974999904632568,
+        0.0,
+        -3.7890212535858154
+      ],
+      [
+        7.974999904632568,
+        10.119999885559082,
+        3.7890212535858154
+      ]
+    ]
+  },
+  {
+    "file": "high-level-glazed-transfer-storey-and-open-structural-bays.glb",
+    "sha256": "f8fd0499d7c90fdd6481a8397ee6cfe114acde2dcae1a2a690b5b55f00aa1e40",
+    "triangles": 8300,
+    "bytes": 1973256,
+    "materialPrimitives": 16,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.452963829040527,
+        0.0,
+        -2.2799999713897705
+      ],
+      [
+        7.452963829040527,
+        10.385000228881836,
+        2.2799999713897705
+      ]
+    ]
+  }
+]

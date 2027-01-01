@@ -1,0 +1,193 @@
+{
+  "new": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "d0f6e857b6c88bc954879099f2407c08d49433217f2229ef8e0f60b9f0c88862",
+        "file": "01-deep-square-service-platforms.glb",
+        "bytes": 329996,
+        "sha256": "300f03d392109194e6ed3753fc878f6a17b8fd0d69a53c0ec75d03fc61a90cfd",
+        "triangles": 3886,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02097599489593449
+      },
+      {
+        "normalized_geometry_sha256": "cd8be7d5191afcebf1aecbd4b1571f8c1d119ebf7bfd40ff6d397db95bb15758",
+        "file": "02-deep-rectangular-service-platforms.glb",
+        "bytes": 237380,
+        "sha256": "f3f871731e5b8b2fb394e6cfb15a47ac884ce3e492d557c8d1dc61937081d6ce",
+        "triangles": 2784,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04803198200988845
+      },
+      {
+        "normalized_geometry_sha256": "84957e3a1f330740027bfb210b447f9abbc1a6d7b9a26266e027a46c9564d33c",
+        "file": "03-tower-34m-square-column.glb",
+        "bytes": 184292,
+        "sha256": "c738ceff456f9778b7cb335cb63a1db3b7b78d8dbde93ef6d34b366fde65182f",
+        "triangles": 2160,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.08760819271856235
+      },
+      {
+        "normalized_geometry_sha256": "12cc64991e45b30e650538e37391e3894c7cc89b4792bd051bf678e9e01b5b5a",
+        "file": "04-compact-eight-metre-service-core.glb",
+        "bytes": 76624,
+        "sha256": "e37c6eea4956ebc0d6f97f1f55bf61e5f0250d614992eb7f1d9208f5dee076f3",
+        "triangles": 880,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.021190386037446274
+      },
+      {
+        "normalized_geometry_sha256": "345814a9b8e2ce6616c79cc8fa0def039dc8552039281e421f6a1441ec1606cf",
+        "file": "05-thin-tall-wall-pier.glb",
+        "bytes": 159924,
+        "sha256": "8d3eb3d1e7da23a16a4e5cd5ec6f34c9e8189afcd822ec01d4b68106172e2188",
+        "triangles": 1872,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.012541651725769043
+      },
+      {
+        "normalized_geometry_sha256": "5c8714845290acce35e297bc1033737e01f487a207be31278dd19647f1e28934",
+        "file": "06-deep-service-core-transfer.glb",
+        "bytes": 207976,
+        "sha256": "0bccd2ed1b31e8e1c2571f0a7d24bdedb663a3ea8ae84105e0075008a069b31b",
+        "triangles": 2432,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.030014965639111324
+      },
+      {
+        "normalized_geometry_sha256": "6d52f94b047201858ba9c4dd40b6eecae85a19b80ba95cba23fc1700808a0fa7",
+        "file": "07-vertical-wide-blade-pier-bank.glb",
+        "bytes": 138108,
+        "sha256": "b4a9f1587ff28b53d8c40bc71277d008f029ee204acd9badb4a1d49c9d647dc0",
+        "triangles": 1612,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.020640022764212063
+      },
+      {
+        "normalized_geometry_sha256": "59e0a58dddad84451c85dda6d7a2954bddeb4966fab1ee2bef3aefa647d597a3",
+        "file": "08-vertical-narrow-blade-column-bank.glb",
+        "bytes": 115616,
+        "sha256": "ab0cd3b772f62ff8ad6ac1e3294e5ccc8571d8ac4c99320aa1cf7a6e6a504683",
+        "triangles": 1344,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02644499487459484
+      },
+      {
+        "normalized_geometry_sha256": "259222a09793062c9bf1801ce94916b0017377ce099180abc893f83fea9c4cf0",
+        "file": "09-tall-transfer-beam-bank.glb",
+        "bytes": 283160,
+        "sha256": "f2293ff39f8a9e58bbfd8f928317315e385ac9941291d85c4f7d90254535414e",
+        "triangles": 3328,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02083293180980661
+      },
+      {
+        "normalized_geometry_sha256": "47747576409dd3717c9d69de4292bec5d8d5838542b7b1dd6ff5826cd4a69c46",
+        "file": "10-compact-transfer-beam-bank.glb",
+        "bytes": 330056,
+        "sha256": "47d6f703ad7224442f7078d480f03297e086a120f564d42d83e425ad9ba3315a",
+        "triangles": 3886,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.01520478974361339
+      },
+      {
+        "normalized_geometry_sha256": "8cdefe27868c9356af9e8ac15bd1fddde905747cf8428d29a57a54c690101db2",
+        "file": "11-giant-thin-platform-underside-bank.glb",
+        "bytes": 323612,
+        "sha256": "631565703b50f579784fe2a2673ba94a662c16f5d194aeb0d762966b14a76a04",
+        "triangles": 3808,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.01452262224930223
+      },
+      {
+        "normalized_geometry_sha256": "f4475124c1358684da86d0d5da68a54c5d3c5865e6071f73f6d07407ba8387fc",
+        "file": "12-wide-deep-transfer-apron.glb",
+        "bytes": 289992,
+        "sha256": "ae875722ba6fe41215201d8ebb7990c2bfd4adcfa2a3e26b88bc485262c81a07",
+        "triangles": 3408,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02730001206396082
+      },
+      {
+        "normalized_geometry_sha256": "0247da7cda9f63dd60e4a210d0d599580490f8ad10bcf123a89a4d7ac1e1b479",
+        "file": "13-tower-edge-nine-metre-support.glb",
+        "bytes": 91404,
+        "sha256": "d9a1cb78b294d85b8c173b3bbc9c226fdd1c4038e084309c12b37b67e59d00d8",
+        "triangles": 1056,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.03962881604309132
+      },
+      {
+        "normalized_geometry_sha256": "ace804b2609079f53575d06f1f88899a887d49b9a7a2529754210ea2280f3881",
+        "file": "14-bridge-paired-support-vertical.glb",
+        "bytes": 106328,
+        "sha256": "8240c238b0c485b0648d544f01116b654dd7b0618084f7604d7d6d3c23f7653f",
+        "triangles": 1232,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02234070840518143
+      },
+      {
+        "normalized_geometry_sha256": "ccedd1a62cbcfc9a3301660d6880781e27e34b7727291fcc9cae5bbc007f8210",
+        "file": "15-bridge-paired-support-transfer-cap.glb",
+        "bytes": 185044,
+        "sha256": "cdf24d26793973bd95bdb2911b5f3f4a65996049f9fa0aae5b330559e20065e8",
+        "triangles": 2160,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.03989997861384609
+      },
+      {
+        "normalized_geometry_sha256": "68ea559c7d7ac4136186c1f69fb7adf53b144880d8d891894b7b11325dd3fcc5",
+        "file": "16-long-platform-underframe-bank.glb",
+        "bytes": 277520,
+        "sha256": "0e05a89c5f35c5bdd39335a35002bc16a13b51c62a6afe2e4753ffaa6f81cfb0",
+        "triangles": 3260,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.009666715205817411
+      },
+      {
+        "normalized_geometry_sha256": "8d9228a12d58d91b94a6027a28f5921fdcebeeeacf237c9a50933d3c839225e0",
+        "file": "17-large-terrace-deck-bank.glb",
+        "bytes": 193144,
+        "sha256": "5d16f3bf55e0e181826ea5833ead916724cbe229eca8e723e86613334cdd40b0",
+        "triangles": 2256,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.008704606726226458
+      },
+      {
+        "normalized_geometry_sha256": "77125e764a2006e6e578e48b24430a576ef466c81611f37e598bf0a98f8287e9",
+        "file": "18-tin-terrace-grouped-lap-bank.glb",
+        "bytes": 160896,
+        "sha256": "c89c7a826905d6b65905d846fed05efe69ff724813243371e09e69878350d794",
+        "triangles": 1872,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00302400170660011
+      }
+    ],
+    "glb_count": 18,
+    "triangles_sum_across_exports": 43236,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 18
+  },
+  "priorRows": 546,
+  "binaryOverlap": [],
+  "geometryOverlap": []
+}

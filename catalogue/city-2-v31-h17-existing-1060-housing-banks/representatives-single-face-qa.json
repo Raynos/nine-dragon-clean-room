@@ -1,0 +1,442 @@
+[
+  {
+    "file": "08-bank1060-occupied-core-cassette.glb",
+    "faceId": 125,
+    "source": {
+      "piece": "8490",
+      "row": 243616,
+      "activePieceIndex": 8403,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        64.361,
+        107.963,
+        236.461
+      ],
+      "half": [
+        1.558,
+        2.9875,
+        4.075
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.693860711154794,
+        "z": 0,
+        "w": 0.7201092372104134
+      },
+      "face": 1,
+      "paint": {
+        "as": 64,
+        "tint": 108,
+        "pitch": 2.9
+      },
+      "meshHash": "a5b7c6bf0dd5d8d2f970ca09bb3a2804b867d2e941c49a65f88cb8df9026b7ce",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 80
+    },
+    "design": "08-bank1060-occupied-core-cassette",
+    "triangles": 146,
+    "vertices": 438,
+    "sha256": "6156be2b37469df07267ab4df24816a2c63b1769870dbd7e73c8bc50eae3cd32"
+  },
+  {
+    "file": "11-bank1060-upper-window-terrace.glb",
+    "faceId": 4,
+    "source": {
+      "piece": "8355",
+      "row": 243409,
+      "activePieceIndex": 8268,
+      "group": "1060",
+      "cell": "4,1,7",
+      "center": [
+        63.41,
+        115.475,
+        215.734
+      ],
+      "half": [
+        1.66,
+        3.475,
+        4.465
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7003488625866094,
+        "z": 0,
+        "w": 0.7138007219621191
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 108,
+        "pitch": 2.9
+      },
+      "meshHash": "b45dd56f513c7d6e1996a2c56093701af475d4c68aa3329331ad318ebd315fe5",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 142
+    },
+    "design": "11-bank1060-upper-window-terrace",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "07f7093d524a77a893fc2427fef3d141818cbc29f8a5bb189282977ef5debda8"
+  },
+  {
+    "file": "05-bank1060-upper-cast-spandrel.glb",
+    "faceId": 111,
+    "source": {
+      "piece": "8482",
+      "row": 243608,
+      "activePieceIndex": 8395,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        65.166,
+        105.1,
+        238.59
+      ],
+      "half": [
+        3.33,
+        6.1,
+        0.575
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.01856051077008033,
+        "z": 0,
+        "w": 0.9998277388830307
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "0840ac26f46eeaf1606dc2bbedc28f3dd5c5a6db34d96e3ed25ddfad13efe1df",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 71
+    },
+    "design": "05-bank1060-upper-cast-spandrel",
+    "triangles": 258,
+    "vertices": 774,
+    "sha256": "1003a74f5bea36f6da48a59e57a6f120e45f59b0d5b58412de64aff6a695331e"
+  },
+  {
+    "file": "06-bank1060-high-lintel-web.glb",
+    "faceId": 135,
+    "source": {
+      "piece": "8496",
+      "row": 243631,
+      "activePieceIndex": 8409,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        65.091,
+        115.6,
+        238.593
+      ],
+      "half": [
+        3.405,
+        3.6,
+        0.525
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.01856051077008033,
+        "z": 0,
+        "w": 0.9998277388830307
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "ae55187ec807e201298f822927b1e496a3baea97465997958ab6c1e3f69c7caf",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 23
+    },
+    "design": "06-bank1060-high-lintel-web",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "febf155e69acd39476b223dc7d5238411fdfcf9c5800e104bd611e27bfd5e1ba"
+  },
+  {
+    "file": "07-bank1060-crown-reveal.glb",
+    "faceId": 39,
+    "source": {
+      "piece": "8359",
+      "row": 243413,
+      "activePieceIndex": 8272,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        64.333,
+        124.6,
+        213.506
+      ],
+      "half": [
+        3.48,
+        4.6,
+        0.475
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.009511900983990709,
+        "z": 0,
+        "w": 0.9999547608465449
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "8e444cc147ed81d423ae4b69cc0012602f8d19d812185858fc0e6c220568b3ba",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 156
+    },
+    "design": "07-bank1060-crown-reveal",
+    "triangles": 66,
+    "vertices": 198,
+    "sha256": "2de129fb28b0d851a6d49ad76388110896713b55c75598a422f55a76b7d028ea"
+  },
+  {
+    "file": "01-bank1060-lower-bearing-dado.glb",
+    "faceId": 50,
+    "source": {
+      "piece": "8441",
+      "row": 243549,
+      "activePieceIndex": 8354,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        65.085,
+        70.1,
+        230.345
+      ],
+      "half": [
+        3.105,
+        6.1,
+        0.725
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.01856051077008033,
+        "z": 0,
+        "w": 0.9998277388830307
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "7307dadbc7e941773b9be6bb0189fda857e6495c75bb1a521adcfc7ce9851216",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 247
+    },
+    "design": "01-bank1060-lower-bearing-dado",
+    "triangles": 74,
+    "vertices": 222,
+    "sha256": "dedecf97510714289534839531fa5e6a2ab1ef99de924fff704d12b72ee395dd"
+  },
+  {
+    "file": "09-bank1060-lower-window-web.glb",
+    "faceId": 71,
+    "source": {
+      "piece": "8449",
+      "row": 243557,
+      "activePieceIndex": 8362,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        65.395,
+        72.963,
+        236.4
+      ],
+      "half": [
+        1.4305,
+        2.9875,
+        3.04
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.693860711154794,
+        "z": 0,
+        "w": 0.7201092372104134
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 108,
+        "pitch": 2.9
+      },
+      "meshHash": "4ad334a1fd409f012acbc950f321ddf81b43f09d0838529dedb8d68338f1931b",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 24
+    },
+    "design": "09-bank1060-lower-window-web",
+    "triangles": 50,
+    "vertices": 150,
+    "sha256": "09baced8c40b78cafa8c674e72c33e0ea38bb98618eaf38e46856fe437c02900"
+  },
+  {
+    "file": "02-bank1060-lower-service-courses.glb",
+    "faceId": 79,
+    "source": {
+      "piece": "8455",
+      "row": 243572,
+      "activePieceIndex": 8368,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        65.316,
+        82.1,
+        238.585
+      ],
+      "half": [
+        3.18,
+        5.1,
+        0.675
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.01856051077008033,
+        "z": 0,
+        "w": 0.9998277388830307
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "0c8c3e13925b9ffd302e9361ea6df0fba52d1afe4d7dda9a410e79ceab6e92e9",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 229
+    },
+    "design": "02-bank1060-lower-service-courses",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "3d7377726e725cc0b6a71a6ada5c3ab5521a96cf2ee541fccacdbc443fa4d50a"
+  },
+  {
+    "file": "10-bank1060-middle-occupied-dado.glb",
+    "faceId": 88,
+    "source": {
+      "piece": "8463",
+      "row": 243580,
+      "activePieceIndex": 8376,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        65.02,
+        84.463,
+        236.421
+      ],
+      "half": [
+        1.473,
+        2.4875,
+        3.415
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.693860711154794,
+        "z": 0,
+        "w": 0.7201092372104134
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 108,
+        "pitch": 2.9
+      },
+      "meshHash": "61ef27f0e8a72911ad1068b137637e605ad23ef279cd6be1bbe244b831a62d36",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 127
+    },
+    "design": "10-bank1060-middle-occupied-dado",
+    "triangles": 74,
+    "vertices": 222,
+    "sha256": "41a8f66b75a330b9e601b0b1f820493eb6292c4266e104a9ef4e856c9a2a0e24"
+  },
+  {
+    "file": "03-bank1060-core-vertical-coffer.glb",
+    "faceId": 95,
+    "source": {
+      "piece": "8467",
+      "row": 243593,
+      "activePieceIndex": 8380,
+      "group": "1060",
+      "cell": "5,1,7",
+      "center": [
+        64.935,
+        93.1,
+        230.351
+      ],
+      "half": [
+        3.255,
+        5.1,
+        0.625
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.01856051077008033,
+        "z": 0,
+        "w": 0.9998277388830307
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "0bc340e7d739b4b941659563b5d651b63a467eac4208d0b1235a07b257368ec2",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 89
+    },
+    "design": "03-bank1060-core-vertical-coffer",
+    "triangles": 26,
+    "vertices": 78,
+    "sha256": "04ea14a657768a9879949f4d4550b7f9273ece908f0e8b784a5d435113a133c9"
+  }
+]

@@ -1,0 +1,1208 @@
+{
+  "source": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "owners": 66,
+  "cellTierMeshes": 54,
+  "cornerMatches": 132,
+  "cornerByteChecks": 3168,
+  "upperAndLowerFaces": 264,
+  "stockTopAndBottomTriangles": 528,
+  "existingTopAreaM2": 1766.014412999999,
+  "scope": "Full exact current stock Cells.make local positions, normals, paint and relative index bytes on both desktop and phone. Candidate placements touch only upright faces; preserve original upper and lower triangles (near and collision unchanged).",
+  "match": [
+    {
+      "piece": "21913",
+      "row": 260601,
+      "cell": "0,6,0",
+      "tier": "desktop",
+      "hash": "0b810339e72e806eeaf79aa7f6375baec36f0abc3253307beb25a66414d899fc",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "21913",
+      "row": 260601,
+      "cell": "0,6,0",
+      "tier": "phone",
+      "hash": "0b810339e72e806eeaf79aa7f6375baec36f0abc3253307beb25a66414d899fc",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "19484",
+      "row": 257170,
+      "cell": "1,5,2",
+      "tier": "desktop",
+      "hash": "a3ada3c8f343c73e43172bc92e7f1ffaee260090473ff1aeaebde5e6e7e0db1c",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "19484",
+      "row": 257170,
+      "cell": "1,5,2",
+      "tier": "phone",
+      "hash": "a3ada3c8f343c73e43172bc92e7f1ffaee260090473ff1aeaebde5e6e7e0db1c",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10343",
+      "row": 245661,
+      "cell": "0,3,7",
+      "tier": "desktop",
+      "hash": "c4e22cd326b1cab951de2bac988810322ee0768b22f05b38ffe6b3154ab1c9f0",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10343",
+      "row": 245661,
+      "cell": "0,3,7",
+      "tier": "phone",
+      "hash": "c4e22cd326b1cab951de2bac988810322ee0768b22f05b38ffe6b3154ab1c9f0",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10407",
+      "row": 245725,
+      "cell": "0,3,7",
+      "tier": "desktop",
+      "hash": "cf90b8aeea30155b72d1f568493d0e968f4a53bbe24de1fd9a6f0ff6a0b55e98",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10407",
+      "row": 245725,
+      "cell": "0,3,7",
+      "tier": "phone",
+      "hash": "cf90b8aeea30155b72d1f568493d0e968f4a53bbe24de1fd9a6f0ff6a0b55e98",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "3433",
+      "row": 238228,
+      "cell": "4,3,7",
+      "tier": "desktop",
+      "hash": "9abef5d2fc4a955c48f6c763d63317c6dca808dec3f17952bd31f1627afcf113",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "3433",
+      "row": 238228,
+      "cell": "4,3,7",
+      "tier": "phone",
+      "hash": "9abef5d2fc4a955c48f6c763d63317c6dca808dec3f17952bd31f1627afcf113",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6477",
+      "row": 241498,
+      "cell": "7,3,7",
+      "tier": "desktop",
+      "hash": "49d66cd005565809d0659bc83fb36e7ee374245e8e43cac166384a686cbe25e3",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6477",
+      "row": 241498,
+      "cell": "7,3,7",
+      "tier": "phone",
+      "hash": "49d66cd005565809d0659bc83fb36e7ee374245e8e43cac166384a686cbe25e3",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27841",
+      "row": 273782,
+      "cell": "7,4,5",
+      "tier": "desktop",
+      "hash": "d2c23cedb0983d8fcbea7974fbee4bc7ad045b1c09c2add8f550b6831b57c965",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27841",
+      "row": 273782,
+      "cell": "7,4,5",
+      "tier": "phone",
+      "hash": "d2c23cedb0983d8fcbea7974fbee4bc7ad045b1c09c2add8f550b6831b57c965",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "17052",
+      "row": 253607,
+      "cell": "2,1,7",
+      "tier": "desktop",
+      "hash": "3f2cd4fad6f9f6805146ecda793665ac285315df413a179f15556337382a81ac",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "17052",
+      "row": 253607,
+      "cell": "2,1,7",
+      "tier": "phone",
+      "hash": "3f2cd4fad6f9f6805146ecda793665ac285315df413a179f15556337382a81ac",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "46865",
+      "row": 300553,
+      "cell": "0,5,3",
+      "tier": "desktop",
+      "hash": "442d7788e1efb5444bf0732ae947833bea320656df40be02ad8cfa0a04a6f696",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "46865",
+      "row": 300553,
+      "cell": "0,5,3",
+      "tier": "phone",
+      "hash": "442d7788e1efb5444bf0732ae947833bea320656df40be02ad8cfa0a04a6f696",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27781",
+      "row": 273722,
+      "cell": "7,5,5",
+      "tier": "desktop",
+      "hash": "588ac1a5d582d9f0fbba0198f24b1f4eca219e36895192f689e57148c9396a08",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27781",
+      "row": 273722,
+      "cell": "7,5,5",
+      "tier": "phone",
+      "hash": "588ac1a5d582d9f0fbba0198f24b1f4eca219e36895192f689e57148c9396a08",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "21915",
+      "row": 260603,
+      "cell": "0,6,0",
+      "tier": "desktop",
+      "hash": "2223a48e5ec4d0f342ef2e5f393667be82f4d6b16808b9faa3fad9b6209abc33",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "21915",
+      "row": 260603,
+      "cell": "0,6,0",
+      "tier": "phone",
+      "hash": "2223a48e5ec4d0f342ef2e5f393667be82f4d6b16808b9faa3fad9b6209abc33",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10111",
+      "row": 245429,
+      "cell": "0,3,5",
+      "tier": "desktop",
+      "hash": "d10af7aae6e72208b7f48afcbe49a68f41f40562066d533634d9ac1a2c703f3a",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10111",
+      "row": 245429,
+      "cell": "0,3,5",
+      "tier": "phone",
+      "hash": "d10af7aae6e72208b7f48afcbe49a68f41f40562066d533634d9ac1a2c703f3a",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27848",
+      "row": 273789,
+      "cell": "7,4,5",
+      "tier": "desktop",
+      "hash": "b8e9108fd7b7e9ac5ac01e3b506bac8f41e4ea895d0494d08eedd79be54071d3",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27848",
+      "row": 273789,
+      "cell": "7,4,5",
+      "tier": "phone",
+      "hash": "b8e9108fd7b7e9ac5ac01e3b506bac8f41e4ea895d0494d08eedd79be54071d3",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10135",
+      "row": 245453,
+      "cell": "0,3,5",
+      "tier": "desktop",
+      "hash": "adfd142f44b50e855071a68c27fe202d27424f02f99fd56bc8297693065fb550",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10135",
+      "row": 245453,
+      "cell": "0,3,5",
+      "tier": "phone",
+      "hash": "adfd142f44b50e855071a68c27fe202d27424f02f99fd56bc8297693065fb550",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10319",
+      "row": 245637,
+      "cell": "0,3,6",
+      "tier": "desktop",
+      "hash": "8f206ce27ef16e2db9e65144f939d0882bb9683a461f1b6ec80efcff8e103a2d",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10319",
+      "row": 245637,
+      "cell": "0,3,6",
+      "tier": "phone",
+      "hash": "8f206ce27ef16e2db9e65144f939d0882bb9683a461f1b6ec80efcff8e103a2d",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "17020",
+      "row": 253566,
+      "cell": "2,1,7",
+      "tier": "desktop",
+      "hash": "22f5ba8d4d68a87ba2437c64b382860e4ac1e5d73d783d0a748780cc81d62b0e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "17020",
+      "row": 253566,
+      "cell": "2,1,7",
+      "tier": "phone",
+      "hash": "22f5ba8d4d68a87ba2437c64b382860e4ac1e5d73d783d0a748780cc81d62b0e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "21442",
+      "row": 260030,
+      "cell": "6,6,1",
+      "tier": "desktop",
+      "hash": "89ad6e103a283ba87348febeb1104281f7e29625fe14690a57bc680a5551d335",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "21442",
+      "row": 260030,
+      "cell": "6,6,1",
+      "tier": "phone",
+      "hash": "89ad6e103a283ba87348febeb1104281f7e29625fe14690a57bc680a5551d335",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "13005",
+      "row": 248962,
+      "cell": "1,2,5",
+      "tier": "desktop",
+      "hash": "413b505d13e275d1d13fda4844632cd4d6c4090ae552da9a996dbf67e9c0f8b7",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "13005",
+      "row": 248962,
+      "cell": "1,2,5",
+      "tier": "phone",
+      "hash": "413b505d13e275d1d13fda4844632cd4d6c4090ae552da9a996dbf67e9c0f8b7",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "9711",
+      "row": 245029,
+      "cell": "0,2,6",
+      "tier": "desktop",
+      "hash": "e81b9fe19abed7b071996f41cef44f40df44f0c73377f65056a09087eb9dd3d7",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "9711",
+      "row": 245029,
+      "cell": "0,2,6",
+      "tier": "phone",
+      "hash": "e81b9fe19abed7b071996f41cef44f40df44f0c73377f65056a09087eb9dd3d7",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "16576",
+      "row": 253041,
+      "cell": "2,1,6",
+      "tier": "desktop",
+      "hash": "422d6992a51a401a937d89cc76adb085db96353f0fb91290def5128a4d2d1630",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "16576",
+      "row": 253041,
+      "cell": "2,1,6",
+      "tier": "phone",
+      "hash": "422d6992a51a401a937d89cc76adb085db96353f0fb91290def5128a4d2d1630",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "1855",
+      "row": 236713,
+      "cell": "4,2,5",
+      "tier": "desktop",
+      "hash": "49e2c76376366b51835a17b80b1b8a897f1802e182ee0b6f8aca4382aa2c4ec4",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "1855",
+      "row": 236713,
+      "cell": "4,2,5",
+      "tier": "phone",
+      "hash": "49e2c76376366b51835a17b80b1b8a897f1802e182ee0b6f8aca4382aa2c4ec4",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10239",
+      "row": 245557,
+      "cell": "0,3,5",
+      "tier": "desktop",
+      "hash": "d2f5e7c71b8db7fc13505c3644a5228dff4e75ce550dacebfda9e1aba154b6d4",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10239",
+      "row": 245557,
+      "cell": "0,3,5",
+      "tier": "phone",
+      "hash": "d2f5e7c71b8db7fc13505c3644a5228dff4e75ce550dacebfda9e1aba154b6d4",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10247",
+      "row": 245565,
+      "cell": "0,3,5",
+      "tier": "desktop",
+      "hash": "114d98319af92fae01322748ebbdeaabdd2f12185ee122ff3ff2da284ca16abb",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10247",
+      "row": 245565,
+      "cell": "0,3,5",
+      "tier": "phone",
+      "hash": "114d98319af92fae01322748ebbdeaabdd2f12185ee122ff3ff2da284ca16abb",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8538",
+      "row": 243694,
+      "cell": "4,3,6",
+      "tier": "desktop",
+      "hash": "9ddba65fe0b3f7ccdfcb1705e188f6c23370182794538aedbdac70388202447e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8538",
+      "row": 243694,
+      "cell": "4,3,6",
+      "tier": "phone",
+      "hash": "9ddba65fe0b3f7ccdfcb1705e188f6c23370182794538aedbdac70388202447e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10127",
+      "row": 245445,
+      "cell": "0,3,5",
+      "tier": "desktop",
+      "hash": "84cb821da00bcd6f958d54407568e57adb527c1ec5cdd5e7342206869cabaed8",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10127",
+      "row": 245445,
+      "cell": "0,3,5",
+      "tier": "phone",
+      "hash": "84cb821da00bcd6f958d54407568e57adb527c1ec5cdd5e7342206869cabaed8",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10183",
+      "row": 245501,
+      "cell": "0,3,5",
+      "tier": "desktop",
+      "hash": "0aaa9fc310db9a395cf2d8e07f6c31879db4bbe11aa1d89c99206fa9448ac394",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10183",
+      "row": 245501,
+      "cell": "0,3,5",
+      "tier": "phone",
+      "hash": "0aaa9fc310db9a395cf2d8e07f6c31879db4bbe11aa1d89c99206fa9448ac394",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27571",
+      "row": 273512,
+      "cell": "7,4,5",
+      "tier": "desktop",
+      "hash": "591117e76d6502ab2e5c0886361d0294faf27db2b770a9a3039d8c2d4d2bd5f0",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27571",
+      "row": 273512,
+      "cell": "7,4,5",
+      "tier": "phone",
+      "hash": "591117e76d6502ab2e5c0886361d0294faf27db2b770a9a3039d8c2d4d2bd5f0",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27869",
+      "row": 273810,
+      "cell": "7,5,5",
+      "tier": "desktop",
+      "hash": "ff0b054b93c9c240f49825cbddd60f9ba308836b943a928eb89e25aea9593d51",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27869",
+      "row": 273810,
+      "cell": "7,5,5",
+      "tier": "phone",
+      "hash": "ff0b054b93c9c240f49825cbddd60f9ba308836b943a928eb89e25aea9593d51",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10103",
+      "row": 245421,
+      "cell": "0,3,5",
+      "tier": "desktop",
+      "hash": "874f1baf3db824bf6dfc189401ed4f7fec8ee647359e93a8d7ba181077788804",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10103",
+      "row": 245421,
+      "cell": "0,3,5",
+      "tier": "phone",
+      "hash": "874f1baf3db824bf6dfc189401ed4f7fec8ee647359e93a8d7ba181077788804",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "25158",
+      "row": 267923,
+      "cell": "0,4,5",
+      "tier": "desktop",
+      "hash": "832fccbd589220aebe7d5e8491e32f1d3f03c6e11dc82fdfdf6e2346f607a6bc",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "25158",
+      "row": 267923,
+      "cell": "0,4,5",
+      "tier": "phone",
+      "hash": "832fccbd589220aebe7d5e8491e32f1d3f03c6e11dc82fdfdf6e2346f607a6bc",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "21444",
+      "row": 260032,
+      "cell": "7,6,1",
+      "tier": "desktop",
+      "hash": "266e111687e4d21a124a07428b0c41c3b5dfd58a0be8231bc9094a9e1b90f77d",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "21444",
+      "row": 260032,
+      "cell": "7,6,1",
+      "tier": "phone",
+      "hash": "266e111687e4d21a124a07428b0c41c3b5dfd58a0be8231bc9094a9e1b90f77d",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8818",
+      "row": 243974,
+      "cell": "4,3,7",
+      "tier": "desktop",
+      "hash": "bf010197ddfd7ed14e91793e079c9eee760c7fe164156dd244d55fbb92b7b8de",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8818",
+      "row": 243974,
+      "cell": "4,3,7",
+      "tier": "phone",
+      "hash": "bf010197ddfd7ed14e91793e079c9eee760c7fe164156dd244d55fbb92b7b8de",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "19481",
+      "row": 257167,
+      "cell": "1,5,2",
+      "tier": "desktop",
+      "hash": "ae612eacca23fc0713e81f1aa69ddc4b6ff34bc0bee8ba5573636c15922eb680",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "19481",
+      "row": 257167,
+      "cell": "1,5,2",
+      "tier": "phone",
+      "hash": "ae612eacca23fc0713e81f1aa69ddc4b6ff34bc0bee8ba5573636c15922eb680",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6532",
+      "row": 241553,
+      "cell": "7,2,7",
+      "tier": "desktop",
+      "hash": "7b03738b03b5084e2b896feb35153b80caec7ae4e88fdfea3810f5070af0b252",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6532",
+      "row": 241553,
+      "cell": "7,2,7",
+      "tier": "phone",
+      "hash": "7b03738b03b5084e2b896feb35153b80caec7ae4e88fdfea3810f5070af0b252",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6556",
+      "row": 241577,
+      "cell": "7,2,7",
+      "tier": "desktop",
+      "hash": "bae46db6ac9f82a90b0dac097bcb90e413335d5f044f7994b089cc908dfb34f5",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6556",
+      "row": 241577,
+      "cell": "7,2,7",
+      "tier": "phone",
+      "hash": "bae46db6ac9f82a90b0dac097bcb90e413335d5f044f7994b089cc908dfb34f5",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "25144",
+      "row": 267909,
+      "cell": "0,4,5",
+      "tier": "desktop",
+      "hash": "9057a0839184af0c8dbd69851c60d2ecffc368d4a398ddaf789f74daead5fa5e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "25144",
+      "row": 267909,
+      "cell": "0,4,5",
+      "tier": "phone",
+      "hash": "9057a0839184af0c8dbd69851c60d2ecffc368d4a398ddaf789f74daead5fa5e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "25165",
+      "row": 267930,
+      "cell": "0,4,5",
+      "tier": "desktop",
+      "hash": "300f250a8c5dfdac1aa52ea016a03f4965d6d8eaa70d6b322506df27f4457254",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "25165",
+      "row": 267930,
+      "cell": "0,4,5",
+      "tier": "phone",
+      "hash": "300f250a8c5dfdac1aa52ea016a03f4965d6d8eaa70d6b322506df27f4457254",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8842",
+      "row": 243998,
+      "cell": "4,2,7",
+      "tier": "desktop",
+      "hash": "3f28f202ccbd2ac8f9eb24dd4759f0be522a03f72cf6849d6235b3962b8a8406",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8842",
+      "row": 243998,
+      "cell": "4,2,7",
+      "tier": "phone",
+      "hash": "3f28f202ccbd2ac8f9eb24dd4759f0be522a03f72cf6849d6235b3962b8a8406",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "9775",
+      "row": 245093,
+      "cell": "0,2,6",
+      "tier": "desktop",
+      "hash": "de63fa264aa5734fae2c4705cf7d35d6642c9dde7c17ff8a762bd2e875f0183e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "9775",
+      "row": 245093,
+      "cell": "0,2,6",
+      "tier": "phone",
+      "hash": "de63fa264aa5734fae2c4705cf7d35d6642c9dde7c17ff8a762bd2e875f0183e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10119",
+      "row": 245437,
+      "cell": "0,3,5",
+      "tier": "desktop",
+      "hash": "d180a059c5b6a5162747879074a6442bbc3d2d146293427ee7061a3d9339094e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10119",
+      "row": 245437,
+      "cell": "0,3,5",
+      "tier": "phone",
+      "hash": "d180a059c5b6a5162747879074a6442bbc3d2d146293427ee7061a3d9339094e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "9210",
+      "row": 244366,
+      "cell": "4,3,7",
+      "tier": "desktop",
+      "hash": "553e91476a96b208fa9d20e203457ce0c50d3e0347cafbde4a26a4b8b0ecb9ac",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "9210",
+      "row": 244366,
+      "cell": "4,3,7",
+      "tier": "phone",
+      "hash": "553e91476a96b208fa9d20e203457ce0c50d3e0347cafbde4a26a4b8b0ecb9ac",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6807",
+      "row": 241828,
+      "cell": "7,2,7",
+      "tier": "desktop",
+      "hash": "e4194b6b4e396252b109cad1a26897287094395986e2adb841fda7ca9d3ae57b",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6807",
+      "row": 241828,
+      "cell": "7,2,7",
+      "tier": "phone",
+      "hash": "e4194b6b4e396252b109cad1a26897287094395986e2adb841fda7ca9d3ae57b",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8554",
+      "row": 243710,
+      "cell": "4,3,7",
+      "tier": "desktop",
+      "hash": "ee851fef9bfe40ac678bc705472999ef63fbe0ca1b8d1eb171cb5006232e4a4f",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8554",
+      "row": 243710,
+      "cell": "4,3,7",
+      "tier": "phone",
+      "hash": "ee851fef9bfe40ac678bc705472999ef63fbe0ca1b8d1eb171cb5006232e4a4f",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8802",
+      "row": 243958,
+      "cell": "4,3,7",
+      "tier": "desktop",
+      "hash": "57da88c3a18f80b884c6e3a5d7fb963fd0a5b7c7898cdbf868e7141308771415",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8802",
+      "row": 243958,
+      "cell": "4,3,7",
+      "tier": "phone",
+      "hash": "57da88c3a18f80b884c6e3a5d7fb963fd0a5b7c7898cdbf868e7141308771415",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "17053",
+      "row": 253608,
+      "cell": "2,1,7",
+      "tier": "desktop",
+      "hash": "812b4ce5e7d339be07781027da8ac18f71c4fbe2a1a6d660230e9c09f2f0b4ef",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "17053",
+      "row": 253608,
+      "cell": "2,1,7",
+      "tier": "phone",
+      "hash": "812b4ce5e7d339be07781027da8ac18f71c4fbe2a1a6d660230e9c09f2f0b4ef",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "17005",
+      "row": 253551,
+      "cell": "2,1,7",
+      "tier": "desktop",
+      "hash": "2b1985a4ffedbfff4f681d8941c974ee992f220dbb33621fd08d90a9664adbf4",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "17005",
+      "row": 253551,
+      "cell": "2,1,7",
+      "tier": "phone",
+      "hash": "2b1985a4ffedbfff4f681d8941c974ee992f220dbb33621fd08d90a9664adbf4",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27862",
+      "row": 273803,
+      "cell": "7,4,5",
+      "tier": "desktop",
+      "hash": "129218b76fa7b7ed1119cba5e082ba1c82ca6917cfe0785e90d75e47ec0eeb92",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27862",
+      "row": 273803,
+      "cell": "7,4,5",
+      "tier": "phone",
+      "hash": "129218b76fa7b7ed1119cba5e082ba1c82ca6917cfe0785e90d75e47ec0eeb92",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "12997",
+      "row": 248954,
+      "cell": "1,2,5",
+      "tier": "desktop",
+      "hash": "f4ba86bebcdd277c374c6ded604e4c065cf7ae80f6a9f96f4e99c9afa8794024",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "12997",
+      "row": 248954,
+      "cell": "1,2,5",
+      "tier": "phone",
+      "hash": "f4ba86bebcdd277c374c6ded604e4c065cf7ae80f6a9f96f4e99c9afa8794024",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "25222",
+      "row": 267987,
+      "cell": "0,4,5",
+      "tier": "desktop",
+      "hash": "39c2176018301a61610470206e388321b37b230bf009eecbcd347e3d5ff6a5eb",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "25222",
+      "row": 267987,
+      "cell": "0,4,5",
+      "tier": "phone",
+      "hash": "39c2176018301a61610470206e388321b37b230bf009eecbcd347e3d5ff6a5eb",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6548",
+      "row": 241569,
+      "cell": "7,2,7",
+      "tier": "desktop",
+      "hash": "a197b5fc2b1432f6ec7ca78bb70d9d86b5be311de39848c54aa14b1ded5fdcb2",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6548",
+      "row": 241569,
+      "cell": "7,2,7",
+      "tier": "phone",
+      "hash": "a197b5fc2b1432f6ec7ca78bb70d9d86b5be311de39848c54aa14b1ded5fdcb2",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8930",
+      "row": 244086,
+      "cell": "4,2,7",
+      "tier": "desktop",
+      "hash": "586f5ff98041879b174d75b976ced50381ceb63c50792831fe82c3383e500a18",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8930",
+      "row": 244086,
+      "cell": "4,2,7",
+      "tier": "phone",
+      "hash": "586f5ff98041879b174d75b976ced50381ceb63c50792831fe82c3383e500a18",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6564",
+      "row": 241585,
+      "cell": "7,2,7",
+      "tier": "desktop",
+      "hash": "d112ff49d05bea04687254c30fd1cd2a35edfb6537d1a5a946eaa18f30cee13e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6564",
+      "row": 241585,
+      "cell": "7,2,7",
+      "tier": "phone",
+      "hash": "d112ff49d05bea04687254c30fd1cd2a35edfb6537d1a5a946eaa18f30cee13e",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27788",
+      "row": 273729,
+      "cell": "7,5,5",
+      "tier": "desktop",
+      "hash": "fd67f6158a0a52aa73238f211830e2f07d64d45f1547c8d5aa9a86f42f1d2495",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27788",
+      "row": 273729,
+      "cell": "7,5,5",
+      "tier": "phone",
+      "hash": "fd67f6158a0a52aa73238f211830e2f07d64d45f1547c8d5aa9a86f42f1d2495",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6831",
+      "row": 241852,
+      "cell": "7,2,7",
+      "tier": "desktop",
+      "hash": "e5fcd013467437e15ee701a6df08328723af4d3cbd8f4e246297c88e2ce18f78",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6831",
+      "row": 241852,
+      "cell": "7,2,7",
+      "tier": "phone",
+      "hash": "e5fcd013467437e15ee701a6df08328723af4d3cbd8f4e246297c88e2ce18f78",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8594",
+      "row": 243750,
+      "cell": "4,2,7",
+      "tier": "desktop",
+      "hash": "9af977c01a4913fdb0a954b9a41d570b523894e5b6e063efd8e29c380e9f9c8a",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8594",
+      "row": 243750,
+      "cell": "4,2,7",
+      "tier": "phone",
+      "hash": "9af977c01a4913fdb0a954b9a41d570b523894e5b6e063efd8e29c380e9f9c8a",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8826",
+      "row": 243982,
+      "cell": "4,2,7",
+      "tier": "desktop",
+      "hash": "40483c4887fdba4ac44a98be6187e80f060c19f4dfa0002fabe0c064fa0cc943",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8826",
+      "row": 243982,
+      "cell": "4,2,7",
+      "tier": "phone",
+      "hash": "40483c4887fdba4ac44a98be6187e80f060c19f4dfa0002fabe0c064fa0cc943",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6839",
+      "row": 241860,
+      "cell": "7,2,7",
+      "tier": "desktop",
+      "hash": "fecae59340efac5c6bf7ddd3c98a8c80637bc935a93bb9c420f80956005e6bcb",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "6839",
+      "row": 241860,
+      "cell": "7,2,7",
+      "tier": "phone",
+      "hash": "fecae59340efac5c6bf7ddd3c98a8c80637bc935a93bb9c420f80956005e6bcb",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27109",
+      "row": 271430,
+      "cell": "0,6,2",
+      "tier": "desktop",
+      "hash": "63d092e321148b31fac0d3945e5cdf5b497275a7df272d22582022b684d54bd0",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "27109",
+      "row": 271430,
+      "cell": "0,6,2",
+      "tier": "phone",
+      "hash": "63d092e321148b31fac0d3945e5cdf5b497275a7df272d22582022b684d54bd0",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "22286",
+      "row": 260970,
+      "cell": "6,4,3",
+      "tier": "desktop",
+      "hash": "1a4ba522212c0fd2adf482e6f88cccfd043451525e36217ce359a408ba1cf0c0",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "22286",
+      "row": 260970,
+      "cell": "6,4,3",
+      "tier": "phone",
+      "hash": "1a4ba522212c0fd2adf482e6f88cccfd043451525e36217ce359a408ba1cf0c0",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "19429",
+      "row": 257117,
+      "cell": "1,1,7",
+      "tier": "desktop",
+      "hash": "791e5169726b0ba9dd2d3ba312821a733c388b353bc1946f538ae06886a24550",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "19429",
+      "row": 257117,
+      "cell": "1,1,7",
+      "tier": "phone",
+      "hash": "791e5169726b0ba9dd2d3ba312821a733c388b353bc1946f538ae06886a24550",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8754",
+      "row": 243910,
+      "cell": "4,2,7",
+      "tier": "desktop",
+      "hash": "5e5c2fa588d54e1469ddf17df6cad01a4f634e51ecb16cc3a7a70627e0819bab",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8754",
+      "row": 243910,
+      "cell": "4,2,7",
+      "tier": "phone",
+      "hash": "5e5c2fa588d54e1469ddf17df6cad01a4f634e51ecb16cc3a7a70627e0819bab",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "11130",
+      "row": 246772,
+      "cell": "3,3,7",
+      "tier": "desktop",
+      "hash": "815a0ceb86c16c4d2f8578e220a6eb10284b4e21ea18360c004925a8f30d68b8",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "11130",
+      "row": 246772,
+      "cell": "3,3,7",
+      "tier": "phone",
+      "hash": "815a0ceb86c16c4d2f8578e220a6eb10284b4e21ea18360c004925a8f30d68b8",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "11290",
+      "row": 246932,
+      "cell": "3,2,7",
+      "tier": "desktop",
+      "hash": "c0b3ef714f54fb34c142de5e7a7affced47adcb9637d2e129de969b4ccea44fc",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "11290",
+      "row": 246932,
+      "cell": "3,2,7",
+      "tier": "phone",
+      "hash": "c0b3ef714f54fb34c142de5e7a7affced47adcb9637d2e129de969b4ccea44fc",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8730",
+      "row": 243886,
+      "cell": "4,2,6",
+      "tier": "desktop",
+      "hash": "e473eb07e127ff766a87abaf5db55a84aca592918626b7d291cb3e100d7a10f9",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "8730",
+      "row": 243886,
+      "cell": "4,2,6",
+      "tier": "phone",
+      "hash": "e473eb07e127ff766a87abaf5db55a84aca592918626b7d291cb3e100d7a10f9",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10279",
+      "row": 245597,
+      "cell": "0,3,6",
+      "tier": "desktop",
+      "hash": "9bed768ad78f044a1f3ea9d6c1c2e24978957f2ee1ff5eb0b2b68c8f7e32ae39",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "10279",
+      "row": 245597,
+      "cell": "0,3,6",
+      "tier": "phone",
+      "hash": "9bed768ad78f044a1f3ea9d6c1c2e24978957f2ee1ff5eb0b2b68c8f7e32ae39",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "11122",
+      "row": 246764,
+      "cell": "3,3,7",
+      "tier": "desktop",
+      "hash": "09d3b1a50cfd9711ffe687183aa3fa1044c6a9833a0be5bfebd39fddae37776f",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    },
+    {
+      "piece": "11122",
+      "row": 246764,
+      "cell": "3,3,7",
+      "tier": "phone",
+      "hash": "09d3b1a50cfd9711ffe687183aa3fa1044c6a9833a0be5bfebd39fddae37776f",
+      "upperAndLowerFacesExact": true,
+      "entireStockCornersExact": true
+    }
+  ]
+}

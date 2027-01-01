@@ -1,0 +1,53 @@
+{
+  "independentPocketRectangleChecks": 159608,
+  "inwardTriangles": 3056,
+  "exactProtectedTexels": 354125,
+  "sourceFaces": 12,
+  "sourceCornerByteComparisons": 96,
+  "verifiedCandidateTriangles": 3964,
+  "candidateRecessPockets": 154,
+  "nativeFractionalCoordCount": 1986,
+  "retainedGeometryFaces": 12,
+  "retainedGeometryPockets": 154,
+  "retainedGeometryAddedTriangles": 3940,
+  "models": {
+    "01-chevron-rib-service-spine": {
+      "hash": "6f194343db9b158b83af31b2c877ba18b97861055782d9cad39c9883b7fea7b5",
+      "triangles": 1210,
+      "vertices": 3630,
+      "texture": [
+        130,
+        1311
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 2,
+      "screenHeld": false
+    },
+    "02-hooded-drip-fascia": {
+      "hash": "b6582d3fa8a56166958cabb0872f6a4724cd814cc0fd717643712d9cf234b01d",
+      "triangles": 22,
+      "vertices": 66,
+      "texture": [
+        130,
+        24
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 4,
+      "screenHeld": false
+    },
+    "03-diamond-lantern-cassette": {
+      "hash": "7947c96286f3c60f07b3038c306813445e35a2a3e2ba669959dcd29b223d82f7",
+      "triangles": 258,
+      "vertices": 774,
+      "texture": [
+        100,
+        311
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 8,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 3,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

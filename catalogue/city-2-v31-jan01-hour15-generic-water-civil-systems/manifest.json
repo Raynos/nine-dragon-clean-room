@@ -1,0 +1,47 @@
+{
+  "format": "GLB/glTF2 local metres",
+  "status": "independently authored generic civil landscape art; static prototypes not surveyed or integrated",
+  "distinctDesignFamilies": 2,
+  "triangles": 22156,
+  "bytes": 1689344,
+  "models": [
+    {
+      "file": "timber-wheel-masonry-millrace.glb",
+      "sha256": "60227e944b3f163d00dbf83a18f982a8f6fba263c265ada149b28d2cc787bb27",
+      "triangles": 8636,
+      "bytes": 621904,
+      "localBounds": [
+        [
+          -7.349999904632568,
+          -0.550000011920929,
+          -2.930000066757202
+        ],
+        [
+          7.349999904632568,
+          6.655572891235352,
+          3.5999999046325684
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "layered-harbour-breakwater-armour.glb",
+      "sha256": "2be73fa73b3972d794de2e9ccb8b7facd7616d5f48a78b2bc4866b8778d046c7",
+      "triangles": 13520,
+      "bytes": 1067440,
+      "localBounds": [
+        [
+          -9.516938209533691,
+          -0.28356504440307617,
+          -5.599999904632568
+        ],
+        [
+          9.383477210998535,
+          7.610000133514404,
+          4.625054359436035
+        ]
+      ],
+      "materials": 10
+    }
+  ]
+}

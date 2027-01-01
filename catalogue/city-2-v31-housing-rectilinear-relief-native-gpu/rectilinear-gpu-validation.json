@@ -1,0 +1,47 @@
+{
+  "scope": "Exact same native source geometry surrounding two candidate profiles, actual GPU, simplified matched source shader; not gameplay",
+  "cases": [
+    {
+      "lens": 0,
+      "pixels": 576000,
+      "originalVsPhaseStockChangedPixels": 16,
+      "originalVsPhaseStockMaxChannelDelta": 27,
+      "stockAndBothCandidateRepeatExact": true,
+      "restoredStockPixelExact": true,
+      "rectilinearVsStockChangedPixels": 25413,
+      "foldedVsStockChangedPixels": 25873,
+      "rectilinearVsFoldedChangedPixels": 12780,
+      "rectilinearVsFoldedAtLeast8": 10594,
+      "actualGPUBytesRetired": 2055980,
+      "foldedGPUChangedBytes": 323059,
+      "rectilinearGPUChangedBytes": 280079,
+      "offTargetGPUBytes": 0,
+      "actualGPUBytesDisagreeWithExpected": 0,
+      "restoredGPUExact": true,
+      "stockOriginalExactPriorCapture": true,
+      "phaseStockExactPriorCapture": true,
+      "originalVsOptInResidualExactPriorDelta": true
+    },
+    {
+      "lens": 1,
+      "pixels": 576000,
+      "originalVsPhaseStockChangedPixels": 12,
+      "originalVsPhaseStockMaxChannelDelta": 1,
+      "stockAndBothCandidateRepeatExact": true,
+      "restoredStockPixelExact": true,
+      "rectilinearVsStockChangedPixels": 839,
+      "foldedVsStockChangedPixels": 865,
+      "rectilinearVsFoldedChangedPixels": 233,
+      "rectilinearVsFoldedAtLeast8": 198,
+      "actualGPUBytesRetired": 2055980,
+      "foldedGPUChangedBytes": 323059,
+      "rectilinearGPUChangedBytes": 280079,
+      "offTargetGPUBytes": 0,
+      "actualGPUBytesDisagreeWithExpected": 0,
+      "restoredGPUExact": true,
+      "stockOriginalExactPriorCapture": true,
+      "phaseStockExactPriorCapture": true,
+      "originalVsOptInResidualExactPriorDelta": true
+    }
+  ]
+}

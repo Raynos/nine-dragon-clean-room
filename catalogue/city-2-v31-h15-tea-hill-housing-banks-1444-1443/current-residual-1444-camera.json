@@ -1,0 +1,58 @@
+{
+  "source": "inspection/residual-1444",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/residual-1444",
+    "kind": "exact authored tea-hill eye, re-aimed source owners group 1444",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "target": [
+      -189.96925,
+      214.6,
+      75.498
+    ],
+    "fov": 9.869882649337868,
+    "scope": "Isolated exact source group, omits unrelated dressing, not gameplay",
+    "parentLens": "golden/tea-hill"
+  },
+  "eye": [
+    244.08955572888217,
+    424.0698875764834,
+    -15.463199626680547
+  ],
+  "at": [
+    -189.96925,
+    214.6,
+    75.498
+  ],
+  "fov": 9.869882649337868,
+  "aspect": 1.6,
+  "W": 1408,
+  "H": 880,
+  "triangles": 2376,
+  "vertices": 4752,
+  "cells": 4,
+  "nearTarget": 0,
+  "farTarget": 228,
+  "nativeInfo": {
+    "source": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored source eye re-aimed (see author in camera receipt), unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

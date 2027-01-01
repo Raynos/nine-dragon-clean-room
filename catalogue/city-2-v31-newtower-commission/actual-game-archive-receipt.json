@@ -1,0 +1,22 @@
+[
+  {
+    "repoPath": "docs/media/zone/hanging-village-d.jpg",
+    "gitBlob": "ae88507dd4bf975e66faee6425133309784dadf8",
+    "scope": "existing archived game frame, not a fresh after or matched current render"
+  },
+  {
+    "repoPath": "docs/media/zone/mill-roofs-d.jpg",
+    "gitBlob": "eecca8e7ca4f1c3866d8c71a6bc07b6e435d301d",
+    "scope": "existing archived game frame, not a fresh after or matched current render"
+  },
+  {
+    "repoPath": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/field/gap-new-tower-d.jpg",
+    "gitBlob": "9682001a95f5b051942992284345578cb36a0b53",
+    "scope": "existing archived game frame, not a fresh after or matched current render"
+  },
+  {
+    "repoPath": "docs/research/v2-for-real/big/city/shots/up-new-tower.jpg",
+    "gitBlob": "6e39175769c45f07ac3c3e9a4d929cfb5eaa0a91",
+    "scope": "existing archived game frame, not a fresh after or matched current render"
+  }
+]

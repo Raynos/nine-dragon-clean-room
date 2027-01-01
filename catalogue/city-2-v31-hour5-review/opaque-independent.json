@@ -1,0 +1,26 @@
+{
+  "hanging": {
+    "count": 69,
+    "faces": 4,
+    "nonOverlappingAreaM2": 385.53,
+    "checkedPairs": 15739,
+    "conflicts": 0,
+    "scope": "rectangular stock worker apertures, cut bands, walking bays, fixtures, nominal protected masks and accepted peer rectangles; independent of renderer visibility"
+  },
+  "station": {
+    "count": 272,
+    "faces": 4,
+    "nonOverlappingAreaM2": 461.714,
+    "checkedPairs": 66902,
+    "conflicts": 0,
+    "scope": "rectangular stock worker apertures, cut bands, walking bays, fixtures, nominal protected masks and accepted peer rectangles; independent of renderer visibility"
+  },
+  "2664": {
+    "count": 237,
+    "faces": 78,
+    "nonOverlappingAreaM2": 1133.749,
+    "checkedPairs": 7499,
+    "conflicts": 0,
+    "scope": "rectangular stock worker apertures, cut bands, walking bays, fixtures, nominal protected masks and accepted peer rectangles; independent of renderer visibility"
+  }
+}

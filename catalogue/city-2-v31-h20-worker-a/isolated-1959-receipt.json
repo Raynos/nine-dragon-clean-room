@@ -1,0 +1,13 @@
+{
+  "source": "inspection/worker-a-1959",
+  "sourceOwnerVisiblePixels": 4731,
+  "candidateOwnerVisiblePixels": 4703,
+  "protectedPixelCount": 4109,
+  "guardChanged": 0,
+  "changedPixels": 29,
+  "geometryPixels": 53,
+  "offTargetNativePositionAndRGBBitExactPixels": 1291269,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored zone/hanging-village source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

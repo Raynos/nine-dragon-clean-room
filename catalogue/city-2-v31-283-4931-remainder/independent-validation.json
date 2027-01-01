@@ -1,0 +1,20 @@
+{
+  "nativeRowsCompared": 5428,
+  "rankRefsCompared": 935,
+  "remainingQueueRowsCompared": 4235,
+  "normalizedIdentityQuaternions": 259,
+  "legacyPhysicalRowDriftMatches": 299,
+  "uniqueConditionalBroadRowKeys": 2075,
+  "currentSourceDependenciesExact": 642,
+  "actualRankCounts": {
+    "283": {
+      "prior-geometry-or-target": 228392,
+      "uncovered-visible-geometry": 1
+    },
+    "4931": {
+      "prior-geometry-or-target": 124663,
+      "uncovered-visible-geometry": 2212
+    }
+  },
+  "scope": "Independent file identity and rank conservation verification. Every current raw record matches same ledger record byte/value fields. Every rank sample preserved exactly. No modeled asset or game rendering."
+}

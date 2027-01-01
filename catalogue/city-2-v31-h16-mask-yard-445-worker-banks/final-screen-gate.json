@@ -1,0 +1,12 @@
+{
+  "finalCameraHoldIDs": {
+    "bad-context-residual-445.json": [],
+    "bad-context-bell-round.json": [],
+    "bad-context-wide-3000ms.json": [],
+    "bad-context-train-bridge.json": [],
+    "bad-context-low-bridge.json": [],
+    "bad-context-mask-yard.json": []
+  },
+  "finalNativeGuardZeroMismatch": true,
+  "scope": "Frozen conformed final placements; five actual source route/trace cameras plus isolated camera reaim. All actual screen guard, native position and RGB preservation tests pass."
+}

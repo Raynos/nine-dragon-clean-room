@@ -1,0 +1,34 @@
+{
+  "pin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "files": [
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3.1-graphics-PLAN.md",
+      "sha256": "e012fef715a8f0cb0a027964976e0c19daec114bec504bcabcb1a2fed4f79131"
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/BUILDINGS.md",
+      "sha256": "39ba9acbedae1cd1e31c853b546212c376f730b60f73c735ec1d44781ca6fad2"
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/DISTRICTS.md",
+      "sha256": "d096c1fba5d84f1f4fc9ceb2a152e46df35bdb79a394ff15bb99aa49f29967e6"
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/HEIGHTS.md",
+      "sha256": "2e9ccb52de42d5a47ade60c7ff721d4e94acfab35b812d256a922ee2f6afdc2c"
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/COST.md",
+      "sha256": "f81a33dd9a65837be2e6e6679c1ee9b55e9e8dc0360c55cd9451d8ba58bc8af7"
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/CROSSINGS.md",
+      "sha256": "0ed2efcb962aa01773b58f14ec1245bc73513054ef077c6833bb3b3eb963e008"
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/PROOF.md",
+      "sha256": "fafb21a41d82188f607c6931db39406cb0211762877f4e8a545757836d9b1d4d"
+    }
+  ],
+  "scope": "Source plan provenance; plan explicitly mandates actual city, near/mid/far, evidence and preserve route identity."
+}

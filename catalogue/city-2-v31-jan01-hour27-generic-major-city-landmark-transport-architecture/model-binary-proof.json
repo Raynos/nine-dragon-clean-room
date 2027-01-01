@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent source-neutral local architecture visual GLB studies, local metres, not source-fitted or installed gameplay.",
+  "designFamilies": 5,
+  "triangles": 77082,
+  "binaryBytes": 5802904,
+  "localClearanceRays": 588,
+  "expectedSolidSilhouetteRays": 171,
+  "actualExportedGLBStudioAngles": 10,
+  "models": [
+    {
+      "file": "deep-tapered-school-gallery-cantilever-truss-bank.glb",
+      "sha256": "9de4921e4e81cfa87afe46d6fc135c2dcbf4b46a74e2e373737de193233c2b95",
+      "bytes": 1035848,
+      "triangles": 12868,
+      "boundsM": [
+        [
+          -10.050000190734863,
+          0.28086820244789124,
+          -6.109169006347656
+        ],
+        [
+          10.050000190734863,
+          3.8299999237060547,
+          5.509169101715088
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0007019717013463378,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 12,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 12868,
+      "genericOpeningClearanceRays": 90,
+      "genericOpeningBlockedRays": 0,
+      "expectedSilhouetteSolidHitRays": 0,
+      "missingExpectedSilhouetteHits": 0,
+      "studioAngleSampleCounts": [
+        96,
+        64
+      ]
+    },
+    {
+      "file": "ornate-striped-fairground-carousel-roof-shell.glb",
+      "sha256": "1721caef5eb2c61b430526fd7c319d0aa847076bd637652c4e065bad3528b0bd",
+      "bytes": 1899408,
+      "triangles": 26792,
+      "boundsM": [
+        [
+          -7.509995937347412,
+          4.03000020980835,
+          -7.509995937347412
+        ],
+        [
+          7.509995937347412,
+          9.369999885559082,
+          7.509995937347412
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0005219863378442824,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 16,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 26792,
+      "genericOpeningClearanceRays": 33,
+      "genericOpeningBlockedRays": 0,
+      "expectedSilhouetteSolidHitRays": 80,
+      "missingExpectedSilhouetteHits": 0,
+      "studioAngleSampleCounts": [
+        96,
+        64
+      ]
+    },
+    {
+      "file": "tall-sewn-battened-sail-mast-display-assembly.glb",
+      "sha256": "a6095fe2b8dbc6def623d70ac71beab9cb0b8509ae8164d656542395b589002b",
+      "bytes": 853832,
+      "triangles": 15178,
+      "boundsM": [
+        [
+          -2.3350000381469727,
+          0.0,
+          -1.684999942779541
+        ],
+        [
+          8.058830261230469,
+          12.199999809265137,
+          1.3849999904632568
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0002805815602187067,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 22,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 15178,
+      "genericOpeningClearanceRays": 0,
+      "genericOpeningBlockedRays": 0,
+      "expectedSilhouetteSolidHitRays": 91,
+      "missingExpectedSilhouetteHits": 0,
+      "studioAngleSampleCounts": [
+        96,
+        64
+      ]
+    },
+    {
+      "file": "triple-open-freight-track-corrugated-shed-shell.glb",
+      "sha256": "10f5456963bd1875ec62f18875170f583f7d616c0361f664652d059f3bdf331f",
+      "bytes": 934584,
+      "triangles": 10604,
+      "boundsM": [
+        [
+          -11.569999694824219,
+          0.0,
+          -6.135000228881836
+        ],
+        [
+          11.569999694824219,
+          7.690000057220459,
+          5.534999847412109
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0005611798260360956,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 16,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 10604,
+      "genericOpeningClearanceRays": 297,
+      "genericOpeningBlockedRays": 0,
+      "expectedSilhouetteSolidHitRays": 0,
+      "missingExpectedSilhouetteHits": 0,
+      "studioAngleSampleCounts": [
+        96,
+        64
+      ]
+    },
+    {
+      "file": "elevated-open-window-timber-signal-house-shell.glb",
+      "sha256": "e00b58cebedd3d62b3ebbcda2da848b985f2f2fd1828e352279c0212be989406",
+      "bytes": 1079232,
+      "triangles": 11640,
+      "boundsM": [
+        [
+          -4.045000076293945,
+          0.0,
+          -4.735000133514404
+        ],
+        [
+          4.045000076293945,
+          10.307872772216797,
+          4.735000133514404
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0008383000385947526,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 22,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 11640,
+      "genericOpeningClearanceRays": 168,
+      "genericOpeningBlockedRays": 0,
+      "expectedSilhouetteSolidHitRays": 0,
+      "missingExpectedSilhouetteHits": 0,
+      "studioAngleSampleCounts": [
+        96,
+        64
+      ]
+    }
+  ]
+}

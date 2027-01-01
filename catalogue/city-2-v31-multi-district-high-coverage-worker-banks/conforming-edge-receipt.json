@@ -1,0 +1,62 @@
+{
+  "sourceFaces": 76,
+  "facesWithStitchedAlignedEdges": 18,
+  "trianglesAddedByConforming": 74,
+  "finalOutwardTriangles": 6894,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "01-164-tall-partywall-web": {
+      "faces": 8,
+      "finalTriangles": 1380,
+      "trianglesAddedByConforming": 16
+    },
+    "05-6486-tall-hanging-shell-shoulder": {
+      "faces": 8,
+      "finalTriangles": 16,
+      "trianglesAddedByConforming": 0
+    },
+    "06-6486-short-hanging-shell-lozenge": {
+      "faces": 12,
+      "finalTriangles": 232,
+      "trianglesAddedByConforming": 0
+    },
+    "04-2079-vertical-home-chevron": {
+      "faces": 4,
+      "finalTriangles": 212,
+      "trianglesAddedByConforming": 0
+    },
+    "03-2092-2093-bridge-house-spandrel": {
+      "faces": 8,
+      "finalTriangles": 296,
+      "trianglesAddedByConforming": 0
+    },
+    "09-482-473-high-bank-trapezoids": {
+      "faces": 8,
+      "finalTriangles": 856,
+      "trianglesAddedByConforming": 0
+    },
+    "02-2316-horizon-backwall-fold": {
+      "faces": 12,
+      "finalTriangles": 1792,
+      "trianglesAddedByConforming": 36
+    },
+    "07-2539-compact-house-gable-field": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "08-2652-2656-tall-tower-flutes": {
+      "faces": 8,
+      "finalTriangles": 1040,
+      "trianglesAddedByConforming": 14
+    },
+    "10-2693-upper-tower-raked-spine": {
+      "faces": 4,
+      "finalTriangles": 1062,
+      "trianglesAddedByConforming": 8
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

@@ -1,0 +1,54 @@
+{
+  "source": "harbour/wide-3000ms",
+  "exactSourceCamera": [
+    3.5083,
+    258.98181,
+    118.24858
+  ],
+  "target": [
+    7.268604861008178,
+    265.152752695181,
+    89.13192542559756
+  ],
+  "fov": 52,
+  "sourceTriangles": 501840,
+  "contextCells": 111,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 47,
+  "trialTargetVisiblePixels": 47,
+  "stockVisibleOwnerFaces": 2,
+  "trialVisibleOwnerFaces": 2,
+  "exactGuardScreenPixels": 16,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 16,
+  "fullFrameSignificantChangePixels": 5,
+  "fullFrameSignificantChangePercent": 0.00048828125,
+  "recessGeomPixels": 0,
+  "visibleGeomPixelsByDesign": {
+    "10-mask-yard-upper-crown-house": 0,
+    "09-mask-yard-upper-court-house-bays": 0,
+    "05-mask-yard-radial-gallery-pier": 0,
+    "06-mask-yard-radial-crown-pier": 0,
+    "02-mask-yard-arc-lower-rainscreen": 0,
+    "03-mask-yard-arc-gallery-fascia": 0,
+    "04-mask-yard-arc-upper-crown": 0,
+    "07-mask-yard-bridge-house-spandrel": 0,
+    "01-mask-yard-arc-foundation-plinth": 0,
+    "08-mask-yard-bridge-house-jambs": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "0": 40,
+    "3": 7
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "0": 40,
+    "3": 7
+  },
+  "occlusionTransitionPixels": 0,
+  "offTargetNativePositionAndRGBBitExactPixels": 1023953,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

@@ -1,0 +1,4 @@
+import {city,cells,nativeInfo,currentHashes,mod,showsFar,THIN_PHONE} from './native.mjs';import {readFileSync,writeFileSync} from 'node:fs';
+const path=process.argv[4],out=process.argv[5],ids=new Set(JSON.parse(readFileSync(path)));const descendants=city.city.pieces.filter(x=>String(x.id).split('.')[0]==='3390'&&String(x.id)!=='3390');
+for(const x of descendants)ids.add(String(x.id));
+writeFileSync(path,JSON.stringify([...ids].sort())+'\n');writeFileSync(out,JSON.stringify({nativeInfo,priorRawParent:'3390',currentOriginalPresent:city.city.pieces.some(x=>String(x.id)==='3390'),children:descendants,targets:ids.size,scope:'Current actual undress output after new Dragon Gate PORCH; all derived children held from art work until exact current physical aperture mapping.'},null,2)+'\n');console.log(descendants)

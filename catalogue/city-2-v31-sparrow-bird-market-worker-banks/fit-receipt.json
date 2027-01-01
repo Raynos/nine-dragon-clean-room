@@ -1,0 +1,198 @@
+{
+  "source": {
+    "source": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 7,
+  "GLBs": 7,
+  "sourceOwners": 117,
+  "sourceFaces": 468,
+  "sourceCameraFacingFaces": 468,
+  "workerMatchedFaces": 420,
+  "actualGuardHoleAddresses": 645,
+  "actualGuardFixtures": 465,
+  "walkBays": 47,
+  "nominalProtectedTexels": 900490,
+  "actualProtectedTexels": 294488,
+  "unionProtectedTexels": 924324,
+  "changedOpaqueTexels": 379857,
+  "opaqueSurfaceM2": 5097.531619313789,
+  "nonPlanarTrianglesSafe": 15642,
+  "stockOutwardTriangles": 936,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Stock phase64\u201380 use phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Distinct exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "01-outer-terrace-low-spined-backwall": {
+      "sourceFaces": 96,
+      "changedFaces": 47,
+      "pockets": 115,
+      "candidateTriangles": 6026,
+      "surfaceM2": 3877.3234120518946,
+      "pocketAreaM2": 394.3170337707207,
+      "heldNoWorker": 0
+    },
+    "05-outer-phase68-double-bay-cassette": {
+      "sourceFaces": 116,
+      "changedFaces": 51,
+      "pockets": 98,
+      "candidateTriangles": 6440,
+      "surfaceM2": 3017.5046402571506,
+      "pocketAreaM2": 205.66547733496137,
+      "heldNoWorker": 23
+    },
+    "06-outer-phase66-offset-drain-chamber": {
+      "sourceFaces": 56,
+      "changedFaces": 7,
+      "pockets": 7,
+      "candidateTriangles": 532,
+      "surfaceM2": 1396.1464676075184,
+      "pocketAreaM2": 8.68509771759314,
+      "heldNoWorker": 25
+    },
+    "04-outer-lower-raked-transverse-band": {
+      "sourceFaces": 96,
+      "changedFaces": 48,
+      "pockets": 114,
+      "candidateTriangles": 7664,
+      "surfaceM2": 2997.281175339266,
+      "pocketAreaM2": 210.7455396697322,
+      "heldNoWorker": 0
+    },
+    "07-outer-phase70-octagonal-pier": {
+      "sourceFaces": 32,
+      "changedFaces": 26,
+      "pockets": 56,
+      "candidateTriangles": 3952,
+      "surfaceM2": 1275.5334239066215,
+      "pocketAreaM2": 148.01062430883994,
+      "heldNoWorker": 0
+    },
+    "03-outer-top-deep-diamond-spandrel": {
+      "sourceFaces": 56,
+      "changedFaces": 34,
+      "pockets": 75,
+      "candidateTriangles": 5352,
+      "surfaceM2": 3111.7717192756018,
+      "pocketAreaM2": 278.31762240550455,
+      "heldNoWorker": 0
+    },
+    "02-outer-terrace-upper-buttress": {
+      "sourceFaces": 16,
+      "changedFaces": 8,
+      "pockets": 20,
+      "candidateTriangles": 1212,
+      "surfaceM2": 765.7967841006842,
+      "pocketAreaM2": 64.47825039924938,
+      "heldNoWorker": 0
+    }
+  },
+  "initialStripAddedTriangles": 30242,
+  "designs": {
+    "01-outer-terrace-low-spined-backwall": {
+      "sourceFaces": 96,
+      "sourceAreaM2": 3877.3234120518946,
+      "initialConstrainedTriangles": 2708,
+      "initialGeometryCandidates": 47,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 47,
+      "retainedPockets": 115,
+      "retainedPocketM2": 394.3170337707206,
+      "finalTriangles": 2722,
+      "finalAddedTriangles": 2530
+    },
+    "05-outer-phase68-double-bay-cassette": {
+      "sourceFaces": 116,
+      "sourceAreaM2": 3017.5046402571506,
+      "initialConstrainedTriangles": 3352,
+      "initialGeometryCandidates": 51,
+      "screenHolds": 1,
+      "retainedGeometryFaces": 50,
+      "retainedPockets": 97,
+      "retainedPocketM2": 204.44584026389023,
+      "finalTriangles": 3336,
+      "finalAddedTriangles": 3104
+    },
+    "06-outer-phase66-offset-drain-chamber": {
+      "sourceFaces": 56,
+      "sourceAreaM2": 1396.1464676075184,
+      "initialConstrainedTriangles": 280,
+      "initialGeometryCandidates": 7,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 7,
+      "retainedPockets": 7,
+      "retainedPocketM2": 8.68509771759314,
+      "finalTriangles": 280,
+      "finalAddedTriangles": 168
+    },
+    "04-outer-lower-raked-transverse-band": {
+      "sourceFaces": 96,
+      "sourceAreaM2": 2997.281175339266,
+      "initialConstrainedTriangles": 2452,
+      "initialGeometryCandidates": 48,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 48,
+      "retainedPockets": 114,
+      "retainedPocketM2": 210.7455396697322,
+      "finalTriangles": 2472,
+      "finalAddedTriangles": 2280
+    },
+    "07-outer-phase70-octagonal-pier": {
+      "sourceFaces": 32,
+      "sourceAreaM2": 1275.5334239066215,
+      "initialConstrainedTriangles": 1960,
+      "initialGeometryCandidates": 26,
+      "screenHolds": 1,
+      "retainedGeometryFaces": 25,
+      "retainedPockets": 53,
+      "retainedPocketM2": 144.53726027908837,
+      "finalTriangles": 1866,
+      "finalAddedTriangles": 1802
+    },
+    "03-outer-top-deep-diamond-spandrel": {
+      "sourceFaces": 56,
+      "sourceAreaM2": 3111.7717192756018,
+      "initialConstrainedTriangles": 2054,
+      "initialGeometryCandidates": 34,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 34,
+      "retainedPockets": 75,
+      "retainedPocketM2": 278.31762240550455,
+      "finalTriangles": 2062,
+      "finalAddedTriangles": 1950
+    },
+    "02-outer-terrace-upper-buttress": {
+      "sourceFaces": 16,
+      "sourceAreaM2": 765.7967841006842,
+      "initialConstrainedTriangles": 548,
+      "initialGeometryCandidates": 8,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 8,
+      "retainedPockets": 20,
+      "retainedPocketM2": 64.47825039924938,
+      "finalTriangles": 552,
+      "finalAddedTriangles": 520
+    }
+  },
+  "screenGeometryHolds": 2,
+  "retainedGeometryFaces": 219,
+  "retainedPockets": 481,
+  "retainedPocketM2": 1305.5266445057784,
+  "addedOutwardTriangles": 12354,
+  "finalOutwardTriangles": 13290,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus seven distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane; exact conforming collinear interior edges",
+  "selectedMaterial": "seven phase- and tier-specific source-fitted opaque relief fields; opaque-only; transition around original aperture union. Candidate visual proof, not live game.",
+  "materialReceipt": {
+    "unionProtectedTexels": 924324,
+    "changedOpaqueTexels": 379857,
+    "opaqueSurfaceM2": 5097.531619313789,
+    "technique": "Native stock tint-informed opaque proxy: tier-specific folded return cassettes, service spines, twin-folds, transverse troughs, octagonal coffers, drainage chambers and crown diamond webs. Guard texels exactly stock; no change to lamp texture."
+  }
+}

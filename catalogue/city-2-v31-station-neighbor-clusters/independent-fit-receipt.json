@@ -1,0 +1,594 @@
+{
+  "source": "c7cd286cee4e531283634407392ca300b0b25588",
+  "fitCounts": {
+    "maskAndPeerChecks": 8884,
+    "exactMounts": 324
+  },
+  "geometryHashes": {
+    "01-stepped-corbel": "1c4ca741eb65269384c9bb01214fe0720a189d0087900ea72af5d7919e275fb2",
+    "02-keel-pilaster": "8bac15236d69c8fc761d3b32dbd52bf1b46c9a434420fa0baea4dcc09952d3c4",
+    "03-diamond-coffer": "24dc3f3696f065fdada0fc6b0a0251c7bc56a07cf37c16adcfdba06468692cf7",
+    "04-castellated-fascia": "cd4d5f03547549830460a39a33963a7d52e1c32771a002c9006331d3c445907f",
+    "05-folded-cassette": "a2d4d50334ac16027c0bb1283bd5acdecc27b15a72abac151ccae47435bb7a83"
+  },
+  "facesVerified": 188,
+  "stockClosedViews": {
+    "2669": 204,
+    "2668": 461
+  },
+  "groups": [
+    {
+      "group": "2668",
+      "eligibleFullFarOwners": 38,
+      "fittedOwners": 33,
+      "fittedFaces": 76,
+      "acceptedAssemblies": 253,
+      "mountAreaM2": 1004.5030290646941,
+      "stockClosedViews": 461,
+      "priorNativeSourceVisiblePixels": 4113,
+      "previousVisibleExactPieces": 18,
+      "fittedVisibleSourcePieces": 16,
+      "exactSourceRankRowReplay": [
+        {
+          "piece": "22315",
+          "row": 261014,
+          "cell": "7,3,7",
+          "center": [
+            234.53,
+            252.65,
+            223.05
+          ],
+          "half": [
+            3.067,
+            2.55,
+            6.265
+          ],
+          "paint": 68,
+          "fitted": false
+        },
+        {
+          "piece": "22324",
+          "row": 261023,
+          "cell": "7,3,7",
+          "center": [
+            234.415,
+            252.65,
+            216.742
+          ],
+          "half": [
+            3.291,
+            2.55,
+            6.265
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22358",
+          "row": 261057,
+          "cell": "7,3,7",
+          "center": [
+            234.267,
+            248.05,
+            210.102
+          ],
+          "half": [
+            3.2945,
+            2.05,
+            6.265
+          ],
+          "paint": 16,
+          "fitted": false
+        },
+        {
+          "piece": "22359",
+          "row": 261058,
+          "cell": "7,3,7",
+          "center": [
+            234.267,
+            252.65,
+            210.102
+          ],
+          "half": [
+            3.2945,
+            2.55,
+            6.265
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22332",
+          "row": 261031,
+          "cell": "7,4,7",
+          "center": [
+            234.988,
+            272.7,
+            216.732
+          ],
+          "half": [
+            3.291,
+            3.1,
+            6.838
+          ],
+          "paint": 74,
+          "fitted": true
+        },
+        {
+          "piece": "22334",
+          "row": 261033,
+          "cell": "7,4,7",
+          "center": [
+            237.491,
+            278.95,
+            216.686
+          ],
+          "half": [
+            3.291,
+            2.55,
+            4.742
+          ],
+          "paint": 66,
+          "fitted": true
+        },
+        {
+          "piece": "22337",
+          "row": 261036,
+          "cell": "7,4,7",
+          "center": [
+            237.659,
+            285.25,
+            216.683
+          ],
+          "half": [
+            3.291,
+            3.25,
+            4.91
+          ],
+          "paint": 64,
+          "fitted": true
+        },
+        {
+          "piece": "22340",
+          "row": 261039,
+          "cell": "7,4,7",
+          "center": [
+            235.57,
+            290.9,
+            216.721
+          ],
+          "half": [
+            3.291,
+            1.9,
+            7.42
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22342",
+          "row": 261041,
+          "cell": "7,4,7",
+          "center": [
+            238.001,
+            295.95,
+            216.676
+          ],
+          "half": [
+            3.291,
+            2.55,
+            5.252
+          ],
+          "paint": 74,
+          "fitted": true
+        },
+        {
+          "piece": "22345",
+          "row": 261044,
+          "cell": "7,4,7",
+          "center": [
+            235.87,
+            301.4,
+            216.716
+          ],
+          "half": [
+            3.291,
+            2.4,
+            7.72
+          ],
+          "paint": 72,
+          "fitted": true
+        },
+        {
+          "piece": "22347",
+          "row": 261046,
+          "cell": "7,4,7",
+          "center": [
+            238.331,
+            306.95,
+            216.67
+          ],
+          "half": [
+            3.291,
+            2.55,
+            5.582
+          ],
+          "paint": 70,
+          "fitted": true
+        },
+        {
+          "piece": "22367",
+          "row": 261066,
+          "cell": "7,4,7",
+          "center": [
+            234.839,
+            272.7,
+            210.088
+          ],
+          "half": [
+            3.2945,
+            3.1,
+            6.838
+          ],
+          "paint": 74,
+          "fitted": true
+        },
+        {
+          "piece": "22369",
+          "row": 261068,
+          "cell": "7,4,7",
+          "center": [
+            237.343,
+            278.95,
+            210.027
+          ],
+          "half": [
+            3.2945,
+            2.55,
+            4.742
+          ],
+          "paint": 66,
+          "fitted": true
+        },
+        {
+          "piece": "22372",
+          "row": 261071,
+          "cell": "7,4,7",
+          "center": [
+            237.511,
+            285.25,
+            210.023
+          ],
+          "half": [
+            3.2945,
+            3.25,
+            4.91
+          ],
+          "paint": 64,
+          "fitted": true
+        },
+        {
+          "piece": "22375",
+          "row": 261074,
+          "cell": "7,4,7",
+          "center": [
+            235.421,
+            290.9,
+            210.074
+          ],
+          "half": [
+            3.2945,
+            1.9,
+            7.42
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22377",
+          "row": 261076,
+          "cell": "7,4,7",
+          "center": [
+            237.852,
+            295.95,
+            210.015
+          ],
+          "half": [
+            3.2945,
+            2.55,
+            5.252
+          ],
+          "paint": 74,
+          "fitted": true
+        },
+        {
+          "piece": "22380",
+          "row": 261079,
+          "cell": "7,4,7",
+          "center": [
+            235.721,
+            301.4,
+            210.067
+          ],
+          "half": [
+            3.2945,
+            2.4,
+            7.72
+          ],
+          "paint": 72,
+          "fitted": true
+        },
+        {
+          "piece": "22382",
+          "row": 261081,
+          "cell": "7,4,7",
+          "center": [
+            238.182,
+            306.95,
+            210.007
+          ],
+          "half": [
+            3.2945,
+            2.55,
+            5.582
+          ],
+          "paint": 70,
+          "fitted": true
+        }
+      ]
+    },
+    {
+      "group": "2669",
+      "eligibleFullFarOwners": 12,
+      "fittedOwners": 12,
+      "fittedFaces": 25,
+      "acceptedAssemblies": 71,
+      "mountAreaM2": 298.582865030791,
+      "stockClosedViews": 204,
+      "priorNativeSourceVisiblePixels": 2816,
+      "previousVisibleExactPieces": 14,
+      "fittedVisibleSourcePieces": 12,
+      "exactSourceRankRowReplay": [
+        {
+          "piece": "22416",
+          "row": 261115,
+          "cell": "7,3,6",
+          "center": [
+            238.79339781500178,
+            251.4,
+            188.43414409244326
+          ],
+          "half": [
+            1.7600271419765985,
+            1.3000000000000012,
+            0.9582631972262079
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22393",
+          "row": 261092,
+          "cell": "7,3,7",
+          "center": [
+            234.055,
+            248.05,
+            202.743
+          ],
+          "half": [
+            3.1305,
+            2.05,
+            6.265
+          ],
+          "paint": 16,
+          "fitted": false
+        },
+        {
+          "piece": "22394",
+          "row": 261093,
+          "cell": "7,3,7",
+          "center": [
+            234.055,
+            254.3,
+            202.743
+          ],
+          "half": [
+            3.1305,
+            4.2,
+            6.265
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22404",
+          "row": 261103,
+          "cell": "7,3,7",
+          "center": [
+            233.828,
+            248.05,
+            196.408
+          ],
+          "half": [
+            3.1315,
+            2.05,
+            6.265
+          ],
+          "paint": 16,
+          "fitted": false
+        },
+        {
+          "piece": "22405",
+          "row": 261104,
+          "cell": "7,3,7",
+          "center": [
+            233.828,
+            254.3,
+            196.408
+          ],
+          "half": [
+            3.1315,
+            4.2,
+            6.265
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22418",
+          "row": 261117,
+          "cell": "7,4,6",
+          "center": [
+            236.112,
+            261.65,
+            189.936
+          ],
+          "half": [
+            3.137,
+            2.55,
+            4.223
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22421",
+          "row": 261120,
+          "cell": "7,4,6",
+          "center": [
+            233.982,
+            267.15,
+            190.035
+          ],
+          "half": [
+            3.137,
+            2.45,
+            6.691
+          ],
+          "paint": 67,
+          "fitted": true
+        },
+        {
+          "piece": "22423",
+          "row": 261122,
+          "cell": "7,4,6",
+          "center": [
+            236.444,
+            272.75,
+            189.921
+          ],
+          "half": [
+            3.137,
+            2.55,
+            4.556
+          ],
+          "paint": 65,
+          "fitted": true
+        },
+        {
+          "piece": "22396",
+          "row": 261095,
+          "cell": "7,4,7",
+          "center": [
+            236.612,
+            261.65,
+            202.662
+          ],
+          "half": [
+            3.1305,
+            2.55,
+            4.223
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22399",
+          "row": 261098,
+          "cell": "7,4,7",
+          "center": [
+            234.481,
+            267.15,
+            202.729
+          ],
+          "half": [
+            3.1305,
+            2.45,
+            6.691
+          ],
+          "paint": 67,
+          "fitted": true
+        },
+        {
+          "piece": "22401",
+          "row": 261100,
+          "cell": "7,4,7",
+          "center": [
+            236.945,
+            272.75,
+            202.651
+          ],
+          "half": [
+            3.1305,
+            2.55,
+            4.556
+          ],
+          "paint": 65,
+          "fitted": true
+        },
+        {
+          "piece": "22407",
+          "row": 261106,
+          "cell": "7,4,7",
+          "center": [
+            236.384,
+            261.65,
+            196.309
+          ],
+          "half": [
+            3.1315,
+            2.55,
+            4.223
+          ],
+          "paint": 68,
+          "fitted": true
+        },
+        {
+          "piece": "22410",
+          "row": 261109,
+          "cell": "7,4,7",
+          "center": [
+            234.253,
+            267.15,
+            196.392
+          ],
+          "half": [
+            3.1315,
+            2.45,
+            6.691
+          ],
+          "paint": 67,
+          "fitted": true
+        },
+        {
+          "piece": "22412",
+          "row": 261111,
+          "cell": "7,4,7",
+          "center": [
+            236.716,
+            272.75,
+            196.297
+          ],
+          "half": [
+            3.1315,
+            2.55,
+            4.556
+          ],
+          "paint": 65,
+          "fitted": true
+        }
+      ]
+    }
+  ],
+  "scope": "Archive address and opaque mask validation. Source rank replay checks row identity only; prior source-pixel counts are not current gameplay."
+}

@@ -1,0 +1,28 @@
+{
+  "sourceMain": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "independentCurrentLedgerSHA256": "b7864eda53848f80add4ac6e23045d2707e2aa26a3cca36641ed6464a7e71368",
+  "completeRowMatches": 45,
+  "fields": [
+    "cell",
+    "row",
+    "piece",
+    "pieceIndex",
+    "group",
+    "center",
+    "half",
+    "rot",
+    "paint",
+    "was",
+    "near",
+    "inside",
+    "hull",
+    "since",
+    "far",
+    "phone",
+    "staticSkyline",
+    "nativeMeshHash"
+  ],
+  "mismatches": [],
+  "priorStableOwnerHoldCount": 8047,
+  "priorStableOwnerHoldOverlaps": []
+}

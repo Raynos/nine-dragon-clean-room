@@ -1,0 +1,7 @@
+{
+  "prior": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "current": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "priorDataSHA256": "83621832475fca4fe658857db317f007f3e550d34115251ca2f78ca2948292c7",
+  "currentDataSHA256": "06d4148aade8a20952b05ec33529fff83da5f2fe22f2d13cee44e8a3d353a1b7",
+  "allFiveSourceOwnersMustRejoinUnderNewPin": true
+}

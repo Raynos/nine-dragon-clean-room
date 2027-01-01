@@ -1,0 +1,679 @@
+{
+  "scope": "Original generic model export inventory; describes only the exported GLB models. No game source locations, identity, or installation assertions. Units: local metres, GLTF Y up.",
+  "uniqueDesignFamilies": 21,
+  "glbFiles": 22,
+  "models": [
+    {
+      "path": "../city-2-v31-jan01-hour6-roast-fixtures-models/glazed-roast-hanging-rail.glb",
+      "designFamily": "glazed-roast-hanging-rail",
+      "bytes": 1261248,
+      "sha256": "c9362023cf93bd86d884473d43c343d262b471db310c9c3465f161f4717c2fc7",
+      "triangles": 4032,
+      "localModelAABB": [
+        [
+          -1.0099999904632568,
+          0.16775089502334595,
+          -0.06589704006910324
+        ],
+        [
+          1.0099999904632568,
+          0.7335000038146973,
+          0.06411220878362656
+        ]
+      ],
+      "materials": [
+        "brushed_worktop",
+        "tin_silver",
+        "food_glaze_amber",
+        "roast_skin",
+        "food_glaze_dark",
+        "roast_cut_face",
+        "food_glaze_bronze"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-roast-fixtures-models/stacked-ceramic-bowl-rail.glb",
+      "designFamily": "stacked-ceramic-bowl-rail",
+      "bytes": 1608688,
+      "sha256": "37432d3f4ea03cca5df93218a22073b3fcd83c69f774d696a73288d8120abb46",
+      "triangles": 15544,
+      "localModelAABB": [
+        [
+          -1.5099999904632568,
+          -0.14000000059604645,
+          -0.14900000393390656
+        ],
+        [
+          1.5099999904632568,
+          0.3970000147819519,
+          0.14900000393390656
+        ]
+      ],
+      "materials": [
+        "brushed_worktop",
+        "dark_iron",
+        "ceramic_ivory",
+        "ceramic_rim",
+        "cream_enamel",
+        "ceramic_blue"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-roast-fixtures-models/tiled-roast-preparation-block.glb",
+      "designFamily": "tiled-roast-preparation-block",
+      "bytes": 3864952,
+      "sha256": "cc4ac9406b9f5c3579f2dc82b2c53862d9652090e86e6a32abea6b780a259d15",
+      "triangles": 21968,
+      "localModelAABB": [
+        [
+          -1.309999942779541,
+          0.0,
+          -0.36000001430511475
+        ],
+        [
+          1.309999942779541,
+          2.1389999389648438,
+          0.36899998784065247
+        ]
+      ],
+      "materials": [
+        "tile_grout",
+        "muted_terracotta_tile",
+        "warm_field_tile",
+        "brushed_worktop",
+        "tin_silver",
+        "dark_iron",
+        "aged_walnut",
+        "pale_cut_wood",
+        "dark_stained_wood",
+        "roast_skin",
+        "roast_cut_face",
+        "old_cardboard",
+        "cream_paper",
+        "ceramic_blue",
+        "ceramic_rim"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-tailor-fixtures-models/tailor-cutting-sewing-station.glb",
+      "designFamily": "tailor-cutting-sewing-station",
+      "bytes": 3942352,
+      "sha256": "2e03ea450fd6493fe6ecb7dd5346e3e97d93580ee0a359951ec6b1a17391ed02",
+      "triangles": 14808,
+      "localModelAABB": [
+        [
+          -1.309999942779541,
+          0.0,
+          -0.36899998784065247
+        ],
+        [
+          1.309999942779541,
+          1.0889999866485596,
+          0.36899998784065247
+        ]
+      ],
+      "materials": [
+        "dark_stained_wood",
+        "aged_walnut",
+        "cloth_ochre",
+        "cloth_copper",
+        "cloth_indigo",
+        "cloth_taupe",
+        "cloth_plum",
+        "cloth_olive",
+        "cloth_ink",
+        "cloth_burgundy",
+        "pale_cut_wood",
+        "bolt_paper",
+        "sewing_blacken",
+        "tin_silver",
+        "sewing_gold"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-tailor-fixtures-models/tailor-empty-garment-hanging-rail.glb",
+      "designFamily": "tailor-empty-garment-hanging-rail",
+      "bytes": 2539404,
+      "sha256": "84fca92edee9e586254a48b53eae62655a56e85e5929a404a8a340c9552c16cf",
+      "triangles": 11792,
+      "localModelAABB": [
+        [
+          -0.8122000098228455,
+          0.20447398722171783,
+          -0.05788815766572952
+        ],
+        [
+          0.8122000098228455,
+          1.059999942779541,
+          0.05784104764461517
+        ]
+      ],
+      "materials": [
+        "tin_silver",
+        "pale_cut_wood",
+        "cloth_copper",
+        "dress_trim",
+        "cloth_indigo",
+        "cloth_ochre",
+        "cloth_taupe"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-tailor-fixtures-models/tailor-stocked-cloth-bolt-bank.glb",
+      "designFamily": "tailor-stocked-cloth-bolt-bank",
+      "bytes": 2681080,
+      "sha256": "fbf3f1fe4c7a638eae29bbe012d57ef0f8f7e6ef9e67561f3c799f1944f03079",
+      "triangles": 9184,
+      "localModelAABB": [
+        [
+          -1.6610000133514404,
+          0.0,
+          -0.19900000095367432
+        ],
+        [
+          1.6610000133514404,
+          1.149999976158142,
+          0.17900000512599945
+        ]
+      ],
+      "materials": [
+        "dark_stained_wood",
+        "aged_walnut",
+        "cloth_burgundy",
+        "cloth_ink",
+        "cloth_plum",
+        "cloth_indigo",
+        "cloth_ochre",
+        "cloth_taupe",
+        "cloth_olive",
+        "cloth_copper"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-noodle-fixtures-models/noodle-street-stockpot-kitchen.glb",
+      "designFamily": "noodle-street-stockpot-kitchen",
+      "bytes": 2876600,
+      "sha256": "1c4bab67a2d02aaa59b27c96629921740fe93cec67ce04af01a4689ed5ebe142",
+      "triangles": 13656,
+      "localModelAABB": [
+        [
+          -1.0800000429153442,
+          0.0,
+          -0.36000001430511475
+        ],
+        [
+          1.0800000429153442,
+          1.616695523262024,
+          0.36800000071525574
+        ]
+      ],
+      "materials": [
+        "tile_grout",
+        "ochre_stove_tile",
+        "soot_black",
+        "original_burner_glow",
+        "dark_iron",
+        "worn_stainless",
+        "broth_dark",
+        "steel_highlights",
+        "pale_cut_wood",
+        "sage_glazed_tile",
+        "wicker",
+        "noodle_golden",
+        "bowl_white",
+        "bowl_rim_blue"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-noodle-fixtures-models/noodle-wall-range-and-splashback.glb",
+      "designFamily": "noodle-wall-range-and-splashback",
+      "bytes": 2300648,
+      "sha256": "f137803539838254a264add3f47292fb6b060050f52b9062a8125976aef84ed6",
+      "triangles": 16936,
+      "localModelAABB": [
+        [
+          -1.0299999713897705,
+          0.0,
+          -0.3499999940395355
+        ],
+        [
+          1.0299999713897705,
+          1.7319999933242798,
+          0.3499999940395355
+        ]
+      ],
+      "materials": [
+        "tile_grout",
+        "field_glazed_tile",
+        "worn_stainless",
+        "soot_black",
+        "original_burner_glow",
+        "dark_iron",
+        "dark_stained_wood",
+        "steel_highlights",
+        "bowl_white",
+        "bowl_rim_blue"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-fish-fixtures-models/illuminated-two-tier-fish-tank-bank.glb",
+      "designFamily": "illuminated-two-tier-fish-tank-bank",
+      "bytes": 2573244,
+      "sha256": "0f9ec15473ca14c7c33f390b2dbe35d4198f4759aab8c567253e3c602d23289e",
+      "triangles": 23952,
+      "localModelAABB": [
+        [
+          -0.75,
+          0.0,
+          -0.2199999988079071
+        ],
+        [
+          0.75,
+          1.6200000047683716,
+          0.2199999988079071
+        ]
+      ],
+      "materials": [
+        "dark_iron",
+        "worn_stainless",
+        "tank_back",
+        "gravel",
+        "tank_glass",
+        "tank_water_surface",
+        "tank_light",
+        "fish_darker",
+        "fish_red",
+        "fish_belly",
+        "fish_fin",
+        "fish_eye",
+        "fish_silver"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-fish-fixtures-models/inclined-ice-fish-display-counter.glb",
+      "designFamily": "inclined-ice-fish-display-counter",
+      "bytes": 2571372,
+      "sha256": "6fefb7a12a2577797f0001fa6e35215cca57df679d944792aafcc69f59b5cbb1",
+      "triangles": 16538,
+      "localModelAABB": [
+        [
+          -1.090000033378601,
+          0.05999999865889549,
+          -0.39899998903274536
+        ],
+        [
+          1.090000033378601,
+          0.9399999976158142,
+          0.4000000059604645
+        ]
+      ],
+      "materials": [
+        "tile_grout",
+        "cream_glazed_tile",
+        "worn_stainless",
+        "ice_shade",
+        "ice_white",
+        "fish_darker",
+        "fish_red",
+        "fish_belly",
+        "fish_fin",
+        "fish_eye",
+        "fish_silver"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-herbal-and-mahjong-fixtures-models/dried-herbal-bunch-display-rail.glb",
+      "designFamily": "dried-herbal-bunch-display-rail",
+      "bytes": 3149996,
+      "sha256": "4d490a6677d2b487c401ede008dbdc0b75ad01a7fb6a3f9338acb240d6528f0e",
+      "triangles": 27248,
+      "localModelAABB": [
+        [
+          -1.1649999618530273,
+          0.1325228065252304,
+          -0.06629781424999237
+        ],
+        [
+          1.1649999618530273,
+          0.7990000247955322,
+          0.05373372882604599
+        ]
+      ],
+      "materials": [
+        "brown_lacquer",
+        "dark_metal",
+        "reed",
+        "aged_rattan",
+        "ochre_herb",
+        "deep_herb",
+        "rose_brown_herb",
+        "pale_botanical"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-herbal-and-mahjong-fixtures-models/felt-inlaid-mahjong-playing-table.glb",
+      "designFamily": "felt-inlaid-mahjong-playing-table",
+      "bytes": 877508,
+      "sha256": "0229261eab7df4fbf3cb53a80f5eca9e0095d04446b66fc106c967e988387874",
+      "triangles": 1792,
+      "localModelAABB": [
+        [
+          -0.44999998807907104,
+          0.0,
+          -0.44999998807907104
+        ],
+        [
+          0.44999998807907104,
+          0.75,
+          0.44999998807907104
+        ]
+      ],
+      "materials": [
+        "mahogany",
+        "dark_metal",
+        "ebony",
+        "felt",
+        "aged_brass"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-herbal-and-mahjong-fixtures-models/herbal-remedy-basket-counter.glb",
+      "designFamily": "herbal-remedy-basket-counter",
+      "bytes": 4794208,
+      "sha256": "ef80888f3b7fd6db0c3af9427f42734b31ad2999c5df67a1f249b869b8c783ca",
+      "triangles": 38452,
+      "localModelAABB": [
+        [
+          -1.309999942779541,
+          0.0,
+          -0.3700000047683716
+        ],
+        [
+          1.309999942779541,
+          1.1776084899902344,
+          0.3700000047683716
+        ]
+      ],
+      "materials": [
+        "dark_wood",
+        "brown_lacquer",
+        "bare_wood",
+        "aged_brass",
+        "aged_rattan",
+        "reed",
+        "deep_herb",
+        "rose_brown_herb",
+        "ochre_herb",
+        "pale_botanical",
+        "clay",
+        "jade_jar",
+        "ceramic",
+        "dark_metal"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-herbal-and-mahjong-fixtures-models/medicinal-jar-and-paper-shelf.glb",
+      "designFamily": "medicinal-jar-and-paper-shelf",
+      "bytes": 1458308,
+      "sha256": "917c737e6541a64ce3f7d7d78f20c75b83fc77239dde6584bdfc9ac73c6320bb",
+      "triangles": 5224,
+      "localModelAABB": [
+        [
+          -0.4749999940395355,
+          0.0,
+          -0.18000000715255737
+        ],
+        [
+          0.4749999940395355,
+          0.800000011920929,
+          0.18000000715255737
+        ]
+      ],
+      "materials": [
+        "dark_wood",
+        "brown_lacquer",
+        "bare_wood",
+        "paper",
+        "jade_jar",
+        "dark_metal",
+        "ceramic",
+        "clay"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-barber-fixtures-models/compact-framed-barber-mirror-bank.glb",
+      "designFamily": "framed-barber-mirror-bank",
+      "bytes": 1627436,
+      "sha256": "500ff173d31d77e811375a1b1defdc4ca210104237d42d32887a9476bf410c65",
+      "triangles": 3432,
+      "localModelAABB": [
+        [
+          -1.319000005722046,
+          0.15000000596046448,
+          -0.11900000274181366
+        ],
+        [
+          1.319000005722046,
+          1.2489999532699585,
+          0.11900000274181366
+        ]
+      ],
+      "materials": [
+        "dark_walnut",
+        "aged_wood",
+        "warm_brass",
+        "mirror_polished_glass",
+        "barber_blue_glaze",
+        "brushed_silver",
+        "label_paper",
+        "warm_amber_glass",
+        "cream_linen",
+        "aged_ceramic_cream",
+        "barber_green_glaze"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-barber-fixtures-models/long-framed-barber-mirror-bank.glb",
+      "designFamily": "framed-barber-mirror-bank",
+      "bytes": 1733208,
+      "sha256": "a75dac3278b1e418e34a55cf9c4ee4a767c0d25e7c926f79d7e0957b15230e25",
+      "triangles": 5052,
+      "localModelAABB": [
+        [
+          -1.6490000486373901,
+          0.15000000596046448,
+          -0.11900000274181366
+        ],
+        [
+          1.6490000486373901,
+          1.2489999532699585,
+          0.11900000274181366
+        ]
+      ],
+      "materials": [
+        "dark_walnut",
+        "aged_wood",
+        "warm_brass",
+        "mirror_polished_glass",
+        "barber_blue_glaze",
+        "brushed_silver",
+        "label_paper",
+        "warm_amber_glass",
+        "cream_linen",
+        "aged_ceramic_cream",
+        "barber_green_glaze"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-barber-fixtures-models/period-barber-ceramic-cabinet.glb",
+      "designFamily": "period-barber-ceramic-cabinet",
+      "bytes": 1904860,
+      "sha256": "7e033b8df9ab4fecff92af73b1431bc864678c3e2cb8719f643f0145bb425234",
+      "triangles": 4480,
+      "localModelAABB": [
+        [
+          -0.4490000009536743,
+          0.0,
+          -0.2240000069141388
+        ],
+        [
+          0.4490000009536743,
+          1.5989999771118164,
+          0.242584228515625
+        ]
+      ],
+      "materials": [
+        "dark_walnut",
+        "aged_wood",
+        "warm_brass",
+        "aged_ceramic_cream",
+        "barber_blue_glaze",
+        "brushed_silver",
+        "label_paper",
+        "warm_amber_glass",
+        "barber_green_glaze",
+        "cream_linen",
+        "dark_cloth"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-barber-fixtures-models/vintage-hydraulic-barber-chair.glb",
+      "designFamily": "vintage-hydraulic-barber-chair",
+      "bytes": 948272,
+      "sha256": "533d92d61c413b520474062288b8b6bc945735ef5c2359cbf414656c52fa5fef",
+      "triangles": 2832,
+      "localModelAABB": [
+        [
+          -0.33399999141693115,
+          0.0,
+          -0.7900000214576721
+        ],
+        [
+          0.3379831612110138,
+          1.2182981967926025,
+          0.7730000019073486
+        ]
+      ],
+      "materials": [
+        "dull_chrome",
+        "aged_chrome",
+        "dark_steel",
+        "chair_dark_leather_piping",
+        "chair_oxblood_leather"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-barber-fixtures-models/wall-porcelain-barber-basin.glb",
+      "designFamily": "wall-porcelain-barber-basin",
+      "bytes": 831916,
+      "sha256": "cdc613ec9e6e2ca98c0e820a322246d1a69f4350d5e8ad963bcf49d69884bb0c",
+      "triangles": 1552,
+      "localModelAABB": [
+        [
+          -0.24799999594688416,
+          0.02500000037252903,
+          -0.198410764336586
+        ],
+        [
+          0.24799999594688416,
+          0.8467063307762146,
+          0.1720000058412552
+        ]
+      ],
+      "materials": [
+        "aged_ceramic_cream",
+        "brushed_silver",
+        "warm_brass",
+        "aged_chrome",
+        "dark_steel"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-shrine-fixtures-models/historic-lacquer-high-altar.glb",
+      "designFamily": "historic-lacquer-high-altar",
+      "bytes": 2269016,
+      "sha256": "72d7a10d47d16527b1f84257f817323f3324de743fa94655acc67cab6527d0f5",
+      "triangles": 12008,
+      "localModelAABB": [
+        [
+          -1.2979999780654907,
+          0.0,
+          -0.3499999940395355
+        ],
+        [
+          1.2979999780654907,
+          2.197999954223633,
+          0.3659999966621399
+        ]
+      ],
+      "materials": [
+        "deep_lacquer",
+        "old_red_lacquer",
+        "aged_brass",
+        "gold_leaf",
+        "bronze",
+        "dark_old_wood",
+        "incense_ash",
+        "incense_stick",
+        "incense_ember",
+        "porcelain",
+        "offering_fruit",
+        "red_silk",
+        "candle_flame"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-shrine-fixtures-models/small-potted-money-tree.glb",
+      "designFamily": "small-potted-money-tree",
+      "bytes": 1228748,
+      "sha256": "0aa1d25ea4babc97979b84baba6495eb5053c4806926893a3fb798c2e36dd8e7",
+      "triangles": 5988,
+      "localModelAABB": [
+        [
+          -0.17913316190242767,
+          0.0,
+          -0.1547093242406845
+        ],
+        [
+          0.14471019804477692,
+          0.9317155480384827,
+          0.14471685886383057
+        ]
+      ],
+      "materials": [
+        "terracotta_glaze",
+        "earth",
+        "tree_bark",
+        "green_leaf",
+        "young_leaf",
+        "dark_leaf"
+      ]
+    },
+    {
+      "path": "../city-2-v31-jan01-hour6-shrine-fixtures-models/stacked-period-tea-chests.glb",
+      "designFamily": "stacked-period-tea-chests",
+      "bytes": 832192,
+      "sha256": "8eb9976af453f5dfc3a159973564e2221dc7f4d316f1fd16f3f7390171583db2",
+      "triangles": 1976,
+      "localModelAABB": [
+        [
+          -0.39100000262260437,
+          0.0,
+          -0.23899999260902405
+        ],
+        [
+          0.39100000262260437,
+          0.8889999985694885,
+          0.23899999260902405
+        ]
+      ],
+      "materials": [
+        "chest_warm_wood",
+        "chest_dark_wood",
+        "chest_brass",
+        "chest_label",
+        "chest_old_tea_tin"
+      ]
+    }
+  ]
+}

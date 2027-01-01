@@ -1,0 +1,55 @@
+{
+  "scope": "Temporary independently reproduced actual current CPU first-hit stock/candidate world position arrays, NOT gameplay; final exact receipt retained, large raw files omitted reproducibly.",
+  "files": [
+    {
+      "name": "0-candidate.raw",
+      "bytes": 27648000,
+      "sha256": "bdd389ee5e026a97d93f0c1b004cd9fe1ae27f842083a6e4d628efb14ce8d04d"
+    },
+    {
+      "name": "0-stock.raw",
+      "bytes": 27648000,
+      "sha256": "2c50a468b9301773e85db77f36fd010740509640bd1146e070e5f157c9bba7fb"
+    },
+    {
+      "name": "1-candidate.raw",
+      "bytes": 27648000,
+      "sha256": "f8f89ff75984b05e7f92f4033b28f08d077b5402693f661e1d1e10f3e816bf01"
+    },
+    {
+      "name": "1-stock.raw",
+      "bytes": 27648000,
+      "sha256": "a237b61b39b93243c58b8c64d56fac7fc8db64bc7311f0418baa2cadbc43ba55"
+    },
+    {
+      "name": "2-candidate.raw",
+      "bytes": 27648000,
+      "sha256": "33243b451de1a6841b5c52940d3dc351efc05e17676ed62b6378f069cdbfc7f9"
+    },
+    {
+      "name": "2-stock.raw",
+      "bytes": 27648000,
+      "sha256": "cc00b2bda153f9acfd3491987b3b304b7cd9241ae2e3d438ede800bb18cca0e2"
+    },
+    {
+      "name": "3-candidate.raw",
+      "bytes": 27648000,
+      "sha256": "010487f454494fcee3951b24a25db511ccaf64d21ac3fbbb32812cf719bef9d7"
+    },
+    {
+      "name": "3-stock.raw",
+      "bytes": 27648000,
+      "sha256": "3b314dcd15574c5010be1468785fecbaf1bec7c11f936594eba9f9c0548a9e82"
+    },
+    {
+      "name": "candidate.bin",
+      "bytes": 8027495,
+      "sha256": "979b7c05446da687b951693caec9c8842d1f12818a78985636884a9a6cdd2511"
+    },
+    {
+      "name": "stock.bin",
+      "bytes": 7144245,
+      "sha256": "cd47e4985bfd244374adbd14bc1afa7a24bff898e6fad92b31575fc458fb34d9"
+    }
+  ]
+}

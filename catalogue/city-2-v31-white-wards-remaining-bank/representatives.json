@@ -1,0 +1,185 @@
+[
+  {
+    "file": "03-tiered-plinth-coffer.glb",
+    "source": {
+      "piece": "34790",
+      "row": 283275,
+      "activePieceIndex": 34617,
+      "group": "4931",
+      "cell": "3,2,2",
+      "center": [
+        -3.778,
+        176.416,
+        -111.306
+      ],
+      "half": [
+        4.0475,
+        4.292,
+        1.742
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.06540312923014306,
+        "z": 0,
+        "w": 0.9978589232386035
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "931f3c889a3a03c3298492dfdb319a33e2210c67e5157d5f5163879388d8a61b"
+    },
+    "design": "03-tiered-plinth-coffer",
+    "triangles": 162,
+    "vertices": 486,
+    "sha256": "4388874d245404e007b0cce5fece58aad494f2a84313bd2eaec9a9e659d9ce8a"
+  },
+  {
+    "file": "01-podium-shear-buttress.glb",
+    "source": {
+      "piece": "37908",
+      "row": 286456,
+      "activePieceIndex": 37735,
+      "group": "4931",
+      "cell": "4,3,1",
+      "center": [
+        28.112687445085303,
+        222.145,
+        -148.23762723165444
+      ],
+      "half": [
+        0.948,
+        7.0645,
+        1.925
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8314696123025451,
+        "z": 0,
+        "w": -0.5555702330196023
+      },
+      "face": 1,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "3f39fbdd5fa256545393804870455d049fd4d352c9bcda7cfc99f9835dd49e7c"
+    },
+    "design": "01-podium-shear-buttress",
+    "triangles": 170,
+    "vertices": 510,
+    "sha256": "1240f68d339335bcf914de5a375d8f94397e51164b793275439d724d10549f17"
+  },
+  {
+    "file": "02-lower-gallery-rebate.glb",
+    "source": {
+      "piece": "37894",
+      "row": 286442,
+      "activePieceIndex": 37721,
+      "group": "4931",
+      "cell": "4,3,1",
+      "center": [
+        26.952,
+        208.96,
+        -151.164
+      ],
+      "half": [
+        4.1085,
+        2.5,
+        1.973
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8314696123025451,
+        "z": 0,
+        "w": -0.5555702330196023
+      },
+      "face": 5,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "095702acaa72de073f9c95687133159812d829cebd75562b6d82d3acd5937de8"
+    },
+    "design": "02-lower-gallery-rebate",
+    "triangles": 52,
+    "vertices": 156,
+    "sha256": "f205382ee2c9ede3803775ea34ffc79f60fb5c2a9037aee9f7006f4ca9c4a24b"
+  },
+  {
+    "file": "05-sloping-spandrel-return.glb",
+    "source": {
+      "piece": "33721",
+      "row": 282188,
+      "activePieceIndex": 33548,
+      "group": "4931",
+      "cell": "4,4,1",
+      "center": [
+        28.387,
+        261.161,
+        -136.263
+      ],
+      "half": [
+        3.966,
+        4.5645,
+        1.4325
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6593458151000688,
+        "z": 0,
+        "w": 0.7518398074789774
+      },
+      "face": 1,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "a031a6e42137c4a0a18bbcc4a856af0d57bc74ef1e322e2ebddcc5a24d0dfeb4"
+    },
+    "design": "05-sloping-spandrel-return",
+    "triangles": 146,
+    "vertices": 438,
+    "sha256": "ec9e1e2f97a624a6415ae0699c487d3e8e4d23a1a43b82fae598e19344ffe258"
+  },
+  {
+    "file": "04-inset-zigzag-faience.glb",
+    "source": {
+      "piece": "33721",
+      "row": 282188,
+      "activePieceIndex": 33548,
+      "group": "4931",
+      "cell": "4,4,1",
+      "center": [
+        28.387,
+        261.161,
+        -136.263
+      ],
+      "half": [
+        3.966,
+        4.5645,
+        1.4325
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6593458151000688,
+        "z": 0,
+        "w": 0.7518398074789774
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "a031a6e42137c4a0a18bbcc4a856af0d57bc74ef1e322e2ebddcc5a24d0dfeb4"
+    },
+    "design": "04-inset-zigzag-faience",
+    "triangles": 74,
+    "vertices": 222,
+    "sha256": "daab01ba27970c1914370f0a4f1d9ca6b7ac1ae14824a055d8eb74bd343ea171"
+  }
+]

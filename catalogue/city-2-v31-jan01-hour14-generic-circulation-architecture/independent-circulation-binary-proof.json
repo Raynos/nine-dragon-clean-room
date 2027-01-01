@@ -1,0 +1,129 @@
+{
+  "scope": "Actual binary independent parser, exact original generic construction triangle multiset, finite indexed geometry, each actual original closed construction component positive manifold, embedded independent PBR bytes and no URI or source metadata. Components may contact or overlap as architectural assemblies; not a single fused shell. No city source placement or gameplay.",
+  "models": [
+    {
+      "file": "01-stacked-external-stair-gallery.glb",
+      "actualBinaryGeometryHash": "0d43273c07bc93758713a4cb113d604380ffde1ff312bdecf6a3331c5da4691f",
+      "actualBinarySHA256": "42b5ba11bfeb51d38d09e7d33295b5428868b981220e1b45f1edfcb15164ef5f",
+      "triangles": 9024,
+      "actualBinaryExactSourceNeutralConstructionTriangleMatch": true,
+      "closedPositiveComponentCount": 752,
+      "componentClosedEdges": 13536,
+      "sumComponentVolumeM3": 78.27070905100801,
+      "boundsM": [
+        [
+          -6.0,
+          -0.30705755949020386,
+          -3.240000009536743
+        ],
+        [
+          6.0,
+          13.6875,
+          3.240000009536743
+        ]
+      ],
+      "embeddedPBRMaps": 3,
+      "noExternalURIOrMetadata": true
+    },
+    {
+      "file": "02-terraced-open-access-podium.glb",
+      "actualBinaryGeometryHash": "1f0d42f0876066602edfa8db80ca9c4b73459cf771e9c3587345aefb24e23724",
+      "actualBinarySHA256": "400a400e2fa4de8b950dc06da06743981de8ecad0d57d54c1b50bbedcbac251c",
+      "triangles": 1848,
+      "actualBinaryExactSourceNeutralConstructionTriangleMatch": true,
+      "closedPositiveComponentCount": 154,
+      "componentClosedEdges": 2772,
+      "sumComponentVolumeM3": 85.43998555611873,
+      "boundsM": [
+        [
+          -6.215000152587891,
+          -0.30000001192092896,
+          -4.614999771118164
+        ],
+        [
+          6.199999809265137,
+          9.317500114440918,
+          6.722499847412109
+        ]
+      ],
+      "embeddedPBRMaps": 3,
+      "noExternalURIOrMetadata": true
+    },
+    {
+      "file": "03-elevated-masonry-arcade.glb",
+      "actualBinaryGeometryHash": "e42b73bb5b756df92d98646ace3c63be92338a8d870ce1cd95bb9e4b640b60b7",
+      "actualBinarySHA256": "d396c633c4bdec69cf542efb1a1a6b80afd188984c64dd70bafafe1df4761133",
+      "triangles": 2568,
+      "actualBinaryExactSourceNeutralConstructionTriangleMatch": true,
+      "closedPositiveComponentCount": 214,
+      "componentClosedEdges": 3852,
+      "sumComponentVolumeM3": 97.3070152121142,
+      "boundsM": [
+        [
+          -9.800000190734863,
+          0.0,
+          -3.299999952316284
+        ],
+        [
+          9.800000190734863,
+          8.3774995803833,
+          3.299999952316284
+        ]
+      ],
+      "embeddedPBRMaps": 3,
+      "noExternalURIOrMetadata": true
+    },
+    {
+      "file": "04-braced-steel-covered-access-bridge.glb",
+      "actualBinaryGeometryHash": "84d8ff2af38801eab16ebf89c31237c6ad44176a6bb1c50199144db9d0a496d8",
+      "actualBinarySHA256": "0e7600381bc5893846b77fa8fdf4b55348d247efb48c4a0432cb8b786a6427ce",
+      "triangles": 3684,
+      "actualBinaryExactSourceNeutralConstructionTriangleMatch": true,
+      "closedPositiveComponentCount": 307,
+      "componentClosedEdges": 5526,
+      "sumComponentVolumeM3": 59.06071559169717,
+      "boundsM": [
+        [
+          -11.5600004196167,
+          0.0,
+          -2.190000057220459
+        ],
+        [
+          11.5600004196167,
+          10.367500305175781,
+          2.190000057220459
+        ]
+      ],
+      "embeddedPBRMaps": 3,
+      "noExternalURIOrMetadata": true
+    },
+    {
+      "file": "05-clerestory-market-concourse.glb",
+      "actualBinaryGeometryHash": "f5a83ad59e3a83fe36b75ee11e20d66bb51f745b40270b831bb1cf64876baa58",
+      "actualBinarySHA256": "651d322c523d38aa7100db8ea08c8bd8a8d739cad7c1608aecbaaa13393b981e",
+      "triangles": 2928,
+      "actualBinaryExactSourceNeutralConstructionTriangleMatch": true,
+      "closedPositiveComponentCount": 244,
+      "componentClosedEdges": 4392,
+      "sumComponentVolumeM3": 94.56663960283366,
+      "boundsM": [
+        [
+          -9.420000076293945,
+          0.0,
+          -4.820000171661377
+        ],
+        [
+          9.420000076293945,
+          8.057499885559082,
+          4.820000171661377
+        ]
+      ],
+      "embeddedPBRMaps": 3,
+      "noExternalURIOrMetadata": true
+    }
+  ],
+  "distinctNormalizedModelGeometryHashes": 5,
+  "distinctEmbeddedPBRMapDigests": 15,
+  "totalTriangles": 20052,
+  "totalClosedPositiveConstructionComponents": 1671
+}

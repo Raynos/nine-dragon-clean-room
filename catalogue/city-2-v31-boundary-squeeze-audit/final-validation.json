@@ -1,0 +1,22 @@
+{
+  "sourcePin": "1b237f686e71caf396917d14fcdac81e65257424",
+  "references": 5639,
+  "exactIdentity": 5639,
+  "distinctNativeRows": 2163,
+  "nativeCells": 100,
+  "placementRecords": 4717,
+  "placementOuterCellRecords": 1619,
+  "nativeTargetsNotPlaced": 330,
+  "materialOnlyCarriers": 576,
+  "priorSqueezeHoldsVerified": 16,
+  "affectedPriorHoldOwners": 8,
+  "selectedExactFacesWithSqueezedSibling": 16,
+  "newHolds": 0,
+  "candidateVerticesChecked": 194937,
+  "candidateVerticesPastCubeOverTolerance": 0,
+  "sourceRawHashesVerified": 5047,
+  "sourceLocalCornersBitExact": 4314,
+  "candidateLocalCornersBitExact": 3984,
+  "verifiedSnapshotFiles": 43,
+  "snapshotDrift": []
+}

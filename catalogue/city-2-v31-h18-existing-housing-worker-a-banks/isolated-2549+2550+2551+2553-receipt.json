@@ -1,0 +1,13 @@
+{
+  "source": "inspection/worker-a-2549+2550+2551+2553",
+  "sourceOwnerVisiblePixels": 6648,
+  "candidateOwnerVisiblePixels": 6590,
+  "protectedPixelCount": 4403,
+  "guardChanged": 0,
+  "changedPixels": 415,
+  "geometryPixels": 748,
+  "offTargetNativePositionAndRGBBitExactPixels": 1289352,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored archive/dive-9000ms source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

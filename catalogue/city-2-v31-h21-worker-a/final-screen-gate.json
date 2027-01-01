@@ -1,0 +1,210 @@
+{
+  "allPassed": true,
+  "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "finalPlacementSHA256": "f1745fde7997b0fd544dc104a9c58a876220f763fcad9d54f8f1debb586abf7a",
+  "heldFaceIds": [
+    11,
+    15,
+    81,
+    106,
+    108,
+    112,
+    114,
+    120,
+    122,
+    126,
+    136
+  ],
+  "localPrecisionHoldFaceIDs": [
+    104,
+    105
+  ],
+  "lensCount": 12,
+  "authoredAndArchiveContextLenses": 8,
+  "isolatedActualSourceEyeReaims": 4,
+  "lenses": [
+    {
+      "source": "golden/whole-city",
+      "changedPixels": 115,
+      "geometryPixels": 52,
+      "protectedPixels": 4223,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1018491,
+      "receiptFile": "whole-city-receipt.json"
+    },
+    {
+      "source": "golden/tea-hill",
+      "changedPixels": 26,
+      "geometryPixels": 43,
+      "protectedPixels": 1000,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1022727,
+      "receiptFile": "tea-hill-receipt.json"
+    },
+    {
+      "source": "golden/square-from-above",
+      "changedPixels": 13,
+      "geometryPixels": 94,
+      "protectedPixels": 965,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1022787,
+      "receiptFile": "square-from-above-receipt.json"
+    },
+    {
+      "source": "zone/goodnight-bridge",
+      "changedPixels": 38,
+      "geometryPixels": 143,
+      "protectedPixels": 1048,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1022517,
+      "receiptFile": "goodnight-bridge-receipt.json"
+    },
+    {
+      "source": "golden/masks",
+      "changedPixels": 38,
+      "geometryPixels": 18,
+      "protectedPixels": 517,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023205,
+      "receiptFile": "masks-receipt.json"
+    },
+    {
+      "source": "zone/mask-yard",
+      "changedPixels": 24,
+      "geometryPixels": 0,
+      "protectedPixels": 431,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023341,
+      "receiptFile": "mask-yard-receipt.json"
+    },
+    {
+      "source": "zone/still-pool",
+      "changedPixels": 23,
+      "geometryPixels": 45,
+      "protectedPixels": 438,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023421,
+      "receiptFile": "still-pool-receipt.json"
+    },
+    {
+      "source": "golden/carp-on-cables",
+      "changedPixels": 65,
+      "geometryPixels": 208,
+      "protectedPixels": 130,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1023515,
+      "receiptFile": "carp-on-cables-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-1889+1892+1895+1910",
+      "changedPixels": 63,
+      "geometryPixels": 48,
+      "protectedPixels": 4522,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1289479,
+      "receiptFile": "isolated-1889+1892+1895+1910-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-477+493+495+490+467+498",
+      "changedPixels": 99,
+      "geometryPixels": 64,
+      "protectedPixels": 2003,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1293373,
+      "receiptFile": "isolated-477+493+495+490+467+498-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-3764+3763+3762+3758+3752",
+      "changedPixels": 37,
+      "geometryPixels": 146,
+      "protectedPixels": 730,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1294907,
+      "receiptFile": "isolated-3764+3763+3762+3758+3752-receipt.json"
+    },
+    {
+      "source": "inspection/worker-a-2068+2061+2062+2066+2067",
+      "changedPixels": 1,
+      "geometryPixels": 5,
+      "protectedPixels": 1046,
+      "guardMismatch": 0,
+      "offTargetPixelsExact": 1294807,
+      "receiptFile": "isolated-2068+2061+2062+2066+2067-receipt.json"
+    }
+  ],
+  "exactSourceLensRederivation": [
+    {
+      "lens": "golden/whole-city",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": true,
+      "actualOriginalLens": "golden/whole-city"
+    },
+    {
+      "lens": "golden/tea-hill",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": true,
+      "actualOriginalLens": "golden/tea-hill"
+    },
+    {
+      "lens": "golden/square-from-above",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": true,
+      "actualOriginalLens": "golden/square-from-above"
+    },
+    {
+      "lens": "zone/goodnight-bridge",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": true,
+      "actualOriginalLens": "zone/goodnight-bridge"
+    },
+    {
+      "lens": "golden/masks",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": true,
+      "actualOriginalLens": "golden/masks"
+    },
+    {
+      "lens": "zone/mask-yard",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": true,
+      "actualOriginalLens": "zone/mask-yard"
+    },
+    {
+      "lens": "zone/still-pool",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": true,
+      "actualOriginalLens": "zone/still-pool"
+    },
+    {
+      "lens": "golden/carp-on-cables",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": true,
+      "actualOriginalLens": "golden/carp-on-cables"
+    },
+    {
+      "lens": "inspection/worker-a-1889+1892+1895+1910",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": false,
+      "actualOriginalLens": "golden/whole-city"
+    },
+    {
+      "lens": "inspection/worker-a-477+493+495+490+467+498",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": false,
+      "actualOriginalLens": "golden/whole-city"
+    },
+    {
+      "lens": "inspection/worker-a-3764+3763+3762+3758+3752",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": false,
+      "actualOriginalLens": "zone/goodnight-bridge"
+    },
+    {
+      "lens": "inspection/worker-a-2068+2061+2062+2066+2067",
+      "sourceEyeAndFOVExactlyRederived": true,
+      "targetExactlyRederived": false,
+      "actualOriginalLens": "golden/whole-city"
+    }
+  ],
+  "scope": "Selected authored current source cameras and source-eye isolated geometry QA; not full game. All protected native-position/material/lamp samples bit-exact or within original physical coordinate tolerance. Candidate world envelope is stock; no new placement. All screen and precision held face IDs retained stock."
+}

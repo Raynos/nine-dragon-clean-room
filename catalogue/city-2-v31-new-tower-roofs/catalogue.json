@@ -1,0 +1,1951 @@
+{
+  "sourcePin": "049726043ac62e634b1e81867733ae8253763554",
+  "currentRowsAt": "04354e3fa60338ec7eea738f8dc48cedbb977d62",
+  "geometrySourcePin": "878defec",
+  "sourceDataSha256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "currentRoofRowsSha256": "03092ae8376ad578b23a2a31f1060664ca4e8db30dedf40c183e7a3ac5ab8a12",
+  "scope": "Art-only candidate mid-distance asset group. Original native geometry/collision unchanged. Current exact rows matched by tuple; current exact card admission verified for target and region. Not live renderer or game integration.",
+  "assets": [
+    {
+      "design": "tank",
+      "file": "tank.glb",
+      "authoredSeed": 38,
+      "sourceIndex": 641,
+      "currentIndex": 637,
+      "triangles": 968,
+      "localBounds": [
+        [
+          -1.0980000495910645,
+          0,
+          -1.0980000495910645
+        ],
+        [
+          1.0980000495910645,
+          2.9181575775146484,
+          1.2456719875335693
+        ]
+      ]
+    },
+    {
+      "design": "pavilion",
+      "file": "pavilion.glb",
+      "authoredSeed": 368,
+      "sourceIndex": 648,
+      "currentIndex": 644,
+      "triangles": 2862,
+      "localBounds": [
+        [
+          -2.6579999923706055,
+          0,
+          -2.6579999923706055
+        ],
+        [
+          2.6579999923706055,
+          4.929999828338623,
+          2.6579999923706055
+        ]
+      ]
+    },
+    {
+      "design": "tanks",
+      "file": "tanks.glb",
+      "authoredSeed": 296,
+      "sourceIndex": 649,
+      "currentIndex": 645,
+      "triangles": 1116,
+      "localBounds": [
+        [
+          -2.0999999046325684,
+          0,
+          -0.9980000257492065
+        ],
+        [
+          2.0999999046325684,
+          2.0799999237060547,
+          1.090000033378601
+        ]
+      ]
+    },
+    {
+      "design": "hut",
+      "file": "hut.glb",
+      "authoredSeed": 157,
+      "sourceIndex": 656,
+      "currentIndex": 652,
+      "triangles": 538,
+      "localBounds": [
+        [
+          -2.3350000381469727,
+          0,
+          -1.9249999523162842
+        ],
+        [
+          2.3350000381469727,
+          3.549999952316284,
+          2.25
+        ]
+      ]
+    },
+    {
+      "design": "two huts",
+      "file": "two-huts.glb",
+      "authoredSeed": 792,
+      "sourceIndex": 668,
+      "currentIndex": 664,
+      "triangles": 1098,
+      "localBounds": [
+        [
+          -3.234999895095825,
+          0,
+          -2.325000047683716
+        ],
+        [
+          3.0450000762939453,
+          5.433730602264404,
+          2.325000047683716
+        ]
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "kind": "tank",
+      "sourceIndex": 641,
+      "currentIndex": 637,
+      "row": [
+        2,
+        93,
+        465,
+        134.6,
+        354,
+        38
+      ],
+      "localBounds": [
+        [
+          -1.0980000495910645,
+          0,
+          -1.0980000495910645
+        ],
+        [
+          1.0980000495910645,
+          2.9181575775146484,
+          1.2456719875335693
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -1.1449999809265137,
+          0,
+          -1.133345603942871
+        ],
+        [
+          1.8202377557754517,
+          3.066162347793579,
+          1.4130356311798096
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -1,
+          0,
+          -1.0967991352081299
+        ],
+        [
+          1,
+          2.9100000858306885,
+          1.0967991352081299
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -1.1449999809265137,
+          0,
+          -1.133345603942871
+        ],
+        [
+          1.8202377557754517,
+          3.066162347793579,
+          1.4130356311798096
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 72,
+      "stockNearTriangles": 1670,
+      "modelTriangles": 968,
+      "candidateHash": "9bc8824a1d61edba2f05f658519d04c83dc09f07bbb99cb91ba1b909224fe186"
+    },
+    {
+      "kind": "pavilion",
+      "sourceIndex": 648,
+      "currentIndex": 644,
+      "row": [
+        8,
+        90.8,
+        465,
+        130.1,
+        253,
+        368
+      ],
+      "localBounds": [
+        [
+          -2.6579999923706055,
+          0,
+          -2.6579999923706055
+        ],
+        [
+          2.6579999923706055,
+          4.929999828338623,
+          2.6579999923706055
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -2.865962028503418,
+          0,
+          -2.865962028503418
+        ],
+        [
+          2.865962028503418,
+          5.21999979019165,
+          2.865962028503418
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -2.5999999046325684,
+          0,
+          -2.5999999046325684
+        ],
+        [
+          2.5999999046325684,
+          4.920000076293945,
+          2.5999999046325684
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -2.865962028503418,
+          0,
+          -2.865962028503418
+        ],
+        [
+          2.865962028503418,
+          5.21999979019165,
+          2.865962028503418
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 120,
+      "stockNearTriangles": 8764,
+      "modelTriangles": 2862,
+      "candidateHash": "76f8d4e96b8a0436945361ec8546f0b2fe15118c1ec894d9f993baa6b8a76215"
+    },
+    {
+      "kind": "tanks",
+      "sourceIndex": 649,
+      "currentIndex": 645,
+      "row": [
+        3,
+        85.9,
+        465,
+        129.2,
+        343,
+        296
+      ],
+      "localBounds": [
+        [
+          -2.0999999046325684,
+          0,
+          -0.9980000257492065
+        ],
+        [
+          2.0999999046325684,
+          2.0799999237060547,
+          1.090000033378601
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -2.130000114440918,
+          0,
+          -1.024999976158142
+        ],
+        [
+          2.130000114440918,
+          2.0980000495910645,
+          1.1216505765914917
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -2.0999999046325684,
+          0,
+          -0.981346607208252
+        ],
+        [
+          2.0999999046325684,
+          2.0399999618530273,
+          0.981346607208252
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -2.130000114440918,
+          0,
+          -1.024999976158142
+        ],
+        [
+          2.130000114440918,
+          2.0980000495910645,
+          1.1216505765914917
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 96,
+      "stockNearTriangles": 1242,
+      "modelTriangles": 1116,
+      "candidateHash": "8ce70c55b1bbe93da7bd9b64a15d1262c9e248f3ddd99f329244f43d9e5de16f"
+    },
+    {
+      "kind": "hut",
+      "sourceIndex": 656,
+      "currentIndex": 652,
+      "row": [
+        0,
+        91.7,
+        465,
+        124.9,
+        152,
+        157
+      ],
+      "localBounds": [
+        [
+          -2.3350000381469727,
+          0,
+          -1.9249999523162842
+        ],
+        [
+          2.3350000381469727,
+          3.549999952316284,
+          2.25
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -2.390000104904175,
+          -0.019999999552965164,
+          -1.9880774021148682
+        ],
+        [
+          2.390000104904175,
+          3.619999885559082,
+          2.3325917720794678
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -2.299999952316284,
+          0,
+          -1.9002546072006226
+        ],
+        [
+          2.299999952316284,
+          3.240000009536743,
+          2.25
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -2.390000104904175,
+          -0.019999999552965164,
+          -1.9880774021148682
+        ],
+        [
+          2.390000104904175,
+          3.619999885559082,
+          2.3325917720794678
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 48,
+      "stockNearTriangles": 2476,
+      "modelTriangles": 538,
+      "candidateHash": "558dcf4522a073881bd2189c0bdb8bbe27a913b3194e210223b64eb21271c63a"
+    },
+    {
+      "kind": "tanks",
+      "sourceIndex": 657,
+      "currentIndex": 653,
+      "row": [
+        3,
+        97,
+        465,
+        128.3,
+        242,
+        535
+      ],
+      "localBounds": [
+        [
+          -2.0999999046325684,
+          0,
+          -0.9980000257492065
+        ],
+        [
+          2.0999999046325684,
+          2.0799999237060547,
+          1.090000033378601
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -2.130000114440918,
+          0,
+          -1.024999976158142
+        ],
+        [
+          2.130000114440918,
+          2.0980000495910645,
+          1.1216505765914917
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -2.0999999046325684,
+          0,
+          -0.981346607208252
+        ],
+        [
+          2.0999999046325684,
+          2.0399999618530273,
+          0.981346607208252
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -2.130000114440918,
+          0,
+          -1.024999976158142
+        ],
+        [
+          2.130000114440918,
+          2.0980000495910645,
+          1.1216505765914917
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 96,
+      "stockNearTriangles": 1242,
+      "modelTriangles": 1116,
+      "candidateHash": "1a2a24979d0a5d5a8dfbe5fccc4ac5d61a494801c115aed80b6ddf4b2079ca46"
+    },
+    {
+      "kind": "tank",
+      "sourceIndex": 658,
+      "currentIndex": 654,
+      "row": [
+        2,
+        89.6,
+        465,
+        121.4,
+        332,
+        342
+      ],
+      "localBounds": [
+        [
+          -1.0980000495910645,
+          0,
+          -1.0980000495910645
+        ],
+        [
+          1.0980000495910645,
+          2.9181575775146484,
+          1.2456719875335693
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -1.1449999809265137,
+          0,
+          -1.133345603942871
+        ],
+        [
+          1.8202377557754517,
+          3.066162347793579,
+          1.4130356311798096
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -1,
+          0,
+          -1.0967991352081299
+        ],
+        [
+          1,
+          2.9100000858306885,
+          1.0967991352081299
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -1.1449999809265137,
+          0,
+          -1.133345603942871
+        ],
+        [
+          1.8202377557754517,
+          3.066162347793579,
+          1.4130356311798096
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 72,
+      "stockNearTriangles": 1670,
+      "modelTriangles": 968,
+      "candidateHash": "9bc8824a1d61edba2f05f658519d04c83dc09f07bbb99cb91ba1b909224fe186"
+    },
+    {
+      "kind": "two huts",
+      "sourceIndex": 668,
+      "currentIndex": 664,
+      "row": [
+        1,
+        97.6,
+        465,
+        122.7,
+        51,
+        792
+      ],
+      "localBounds": [
+        [
+          -3.234999895095825,
+          0,
+          -2.325000047683716
+        ],
+        [
+          3.0450000762939453,
+          5.433730602264404,
+          2.325000047683716
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -3.2899999618530273,
+          -0.019999999552965164,
+          -2.5
+        ],
+        [
+          3.0450000762939453,
+          5.6640424728393555,
+          2.52594256401062
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -3.200000047683716,
+          0,
+          -2.299999952316284
+        ],
+        [
+          3,
+          5.4378981590271,
+          2.299999952316284
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -3.2899999618530273,
+          -0.019999999552965164,
+          -2.5
+        ],
+        [
+          3.0450000762939453,
+          5.6640424728393555,
+          2.52594256401062
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 72,
+      "stockNearTriangles": 4965,
+      "modelTriangles": 1098,
+      "candidateHash": "4a45f3ad4e85643809f09d735fc9ac8bf2c12b6715f3b07d2c4b4aca6f735f0d"
+    },
+    {
+      "kind": "pavilion",
+      "sourceIndex": 1766,
+      "currentIndex": 1742,
+      "row": [
+        8,
+        99.9,
+        465,
+        115.8,
+        39,
+        3
+      ],
+      "localBounds": [
+        [
+          -2.6579999923706055,
+          0,
+          -2.6579999923706055
+        ],
+        [
+          2.6579999923706055,
+          4.929999828338623,
+          2.6579999923706055
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -2.865962028503418,
+          0,
+          -2.865962028503418
+        ],
+        [
+          2.865962028503418,
+          5.21999979019165,
+          2.865962028503418
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -2.5999999046325684,
+          0,
+          -2.5999999046325684
+        ],
+        [
+          2.5999999046325684,
+          4.920000076293945,
+          2.5999999046325684
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -2.865962028503418,
+          0,
+          -2.865962028503418
+        ],
+        [
+          2.865962028503418,
+          5.21999979019165,
+          2.865962028503418
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 120,
+      "stockNearTriangles": 8764,
+      "modelTriangles": 2862,
+      "candidateHash": "6cd6b5a8f8f43fa97f03a659b3be7b24023995ab96bff9fb5d4bbaa1cd6f50bc"
+    },
+    {
+      "kind": "two huts",
+      "sourceIndex": 680,
+      "currentIndex": 676,
+      "row": [
+        1,
+        103.2,
+        465,
+        110.3,
+        118,
+        501
+      ],
+      "localBounds": [
+        [
+          -3.234999895095825,
+          0,
+          -2.325000047683716
+        ],
+        [
+          3.0450000762939453,
+          5.433730602264404,
+          2.325000047683716
+        ]
+      ],
+      "nativeNearBounds": [
+        [
+          -3.2899999618530273,
+          -0.019999999552965164,
+          -2.5
+        ],
+        [
+          3.0450000762939453,
+          5.664038181304932,
+          2.525618314743042
+        ]
+      ],
+      "nativeCoarseBounds": [
+        [
+          -3.200000047683716,
+          0,
+          -2.299999952316284
+        ],
+        [
+          3,
+          5.4378981590271,
+          2.299999952316284
+        ]
+      ],
+      "combinedEnvelope": [
+        [
+          -3.2899999618530273,
+          -0.019999999552965164,
+          -2.5
+        ],
+        [
+          3.0450000762939453,
+          5.664038181304932,
+          2.525618314743042
+        ]
+      ],
+      "envelopeOverhangM": 0,
+      "stockCoarseTriangles": 72,
+      "stockNearTriangles": 4753,
+      "modelTriangles": 1098,
+      "candidateHash": "826a480747d43d568cda541d34960ff7ca2a865f017dc0bc1646b1403e319505"
+    }
+  ],
+  "context": {
+    "region": {
+      "x": [
+        75,
+        117
+      ],
+      "y": [
+        450,
+        480
+      ],
+      "z": [
+        98,
+        146
+      ]
+    },
+    "origin": [
+      94,
+      465,
+      127
+    ],
+    "baseSolids": 123,
+    "stockRoofRows": 33,
+    "selectedInstances": 9,
+    "stockRoofTriangles": 1272,
+    "unchangedRoofTriangles": 624,
+    "upgradedRoofTriangles": 13250,
+    "owners": [
+      "2700",
+      "2751",
+      "2752",
+      "2753"
+    ],
+    "footholds": [
+      {
+        "row": 637,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22696,
+            "xyz": [
+              85.666,
+              459.292,
+              136.618
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22714,
+            "xyz": [
+              86.986,
+              459.292,
+              129.985
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22732,
+            "xyz": [
+              89.574,
+              459.292,
+              123.737
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          }
+        ]
+      },
+      {
+        "row": 644,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22696,
+            "xyz": [
+              85.666,
+              459.292,
+              136.618
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22714,
+            "xyz": [
+              86.986,
+              459.292,
+              129.985
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22732,
+            "xyz": [
+              89.574,
+              459.292,
+              123.737
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          }
+        ]
+      },
+      {
+        "row": 645,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22696,
+            "xyz": [
+              85.666,
+              459.292,
+              136.618
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22714,
+            "xyz": [
+              86.986,
+              459.292,
+              129.985
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22732,
+            "xyz": [
+              89.574,
+              459.292,
+              123.737
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22750,
+            "xyz": [
+              93.331,
+              459.292,
+              118.113
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          }
+        ]
+      },
+      {
+        "row": 652,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22714,
+            "xyz": [
+              86.986,
+              459.292,
+              129.985
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22732,
+            "xyz": [
+              89.574,
+              459.292,
+              123.737
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22750,
+            "xyz": [
+              93.331,
+              459.292,
+              118.113
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          }
+        ]
+      },
+      {
+        "row": 653,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22696,
+            "xyz": [
+              85.666,
+              459.292,
+              136.618
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22714,
+            "xyz": [
+              86.986,
+              459.292,
+              129.985
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22732,
+            "xyz": [
+              89.574,
+              459.292,
+              123.737
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22750,
+            "xyz": [
+              93.331,
+              459.292,
+              118.113
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          }
+        ]
+      },
+      {
+        "row": 654,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22714,
+            "xyz": [
+              86.986,
+              459.292,
+              129.985
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22732,
+            "xyz": [
+              89.574,
+              459.292,
+              123.737
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22750,
+            "xyz": [
+              93.331,
+              459.292,
+              118.113
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          }
+        ]
+      },
+      {
+        "row": 664,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22714,
+            "xyz": [
+              86.986,
+              459.292,
+              129.985
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22732,
+            "xyz": [
+              89.574,
+              459.292,
+              123.737
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22750,
+            "xyz": [
+              93.331,
+              459.292,
+              118.113
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 23361,
+            "xyz": [
+              100.968,
+              459.292,
+              116.81
+            ],
+            "half": [
+              4.44,
+              5.7085,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "row": 1742,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22732,
+            "xyz": [
+              89.574,
+              459.292,
+              123.737
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 22750,
+            "xyz": [
+              93.331,
+              459.292,
+              118.113
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 23361,
+            "xyz": [
+              100.968,
+              459.292,
+              116.81
+            ],
+            "half": [
+              4.44,
+              5.7085,
+              6
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 23409,
+            "xyz": [
+              103.737,
+              459.292,
+              109.574
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 23427,
+            "xyz": [
+              109.985,
+              459.292,
+              106.986
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          }
+        ]
+      },
+      {
+        "row": 676,
+        "possible": [
+          {
+            "of": "2700",
+            "piece": 22750,
+            "xyz": [
+              93.331,
+              459.292,
+              118.113
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 23361,
+            "xyz": [
+              100.968,
+              459.292,
+              116.81
+            ],
+            "half": [
+              4.44,
+              5.7085,
+              6
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 23409,
+            "xyz": [
+              103.737,
+              459.292,
+              109.574
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          },
+          {
+            "of": "2700",
+            "piece": 23427,
+            "xyz": [
+              109.985,
+              459.292,
+              106.986
+            ],
+            "half": [
+              4.441,
+              5.7085,
+              10.5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "currentRows": 4283,
+  "validatedCounts": {
+    "distinctModelDesigns": 5,
+    "standaloneGLBs": 5,
+    "selectedCurrentAdmittedExistingPlacements": 9,
+    "potentialReuseExistingRowsByFamily": {
+      "tank": 317,
+      "tanks": 56,
+      "hut": 164,
+      "two huts": 39,
+      "pavilion": 5
+    },
+    "potentialReuseCountNotTested": 581,
+    "selectedStockNativeNearTriangles": 35546,
+    "selectedCandidateTriangles": 12626,
+    "selectedMaximumAABBOverhangM": 0,
+    "sourceAndDestinationCardVerification": 9
+  },
+  "inspectionViews": {
+    "roof-overview": {
+      "eyeWorldXYZ": [
+        119,
+        484,
+        160
+      ],
+      "lookAtWorldXYZ": [
+        94,
+        465.4,
+        125
+      ],
+      "eyeToTargetMeters": 46.861,
+      "lensMm": 43,
+      "resolution": [
+        1200,
+        768
+      ],
+      "scope": "offline model inspection lens, not a gameplay camera or fit test",
+      "projectedCandidates": [
+        {
+          "currentIndex": 637,
+          "kind": "tank",
+          "projectedAABBpx": [
+            123.7,
+            145.7
+          ],
+          "screenBox": [
+            [
+              304.7,
+              382.0
+            ],
+            [
+              428.4,
+              527.7
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 644,
+          "kind": "pavilion",
+          "projectedAABBpx": [
+            247.5,
+            241.3
+          ],
+          "screenBox": [
+            [
+              293.1,
+              237.9
+            ],
+            [
+              540.6,
+              479.2
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 645,
+          "kind": "tanks",
+          "projectedAABBpx": [
+            120.3,
+            109.9
+          ],
+          "screenBox": [
+            [
+              268.4,
+              298.3
+            ],
+            [
+              388.7,
+              408.3
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 652,
+          "kind": "hut",
+          "projectedAABBpx": [
+            175.3,
+            165.5
+          ],
+          "screenBox": [
+            [
+              463.4,
+              249.1
+            ],
+            [
+              638.8,
+              414.6
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 653,
+          "kind": "tanks",
+          "projectedAABBpx": [
+            159.4,
+            116.7
+          ],
+          "screenBox": [
+            [
+              537.4,
+              366.3
+            ],
+            [
+              696.8,
+              483.0
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 654,
+          "kind": "tank",
+          "projectedAABBpx": [
+            86.0,
+            105.2
+          ],
+          "screenBox": [
+            [
+              513.6,
+              244.8
+            ],
+            [
+              599.6,
+              350.0
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 664,
+          "kind": "two huts",
+          "projectedAABBpx": [
+            242.8,
+            228.5
+          ],
+          "screenBox": [
+            [
+              615.8,
+              210.5
+            ],
+            [
+              858.6,
+              439.0
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 1742,
+          "kind": "pavilion",
+          "projectedAABBpx": [
+            201.3,
+            188.3
+          ],
+          "screenBox": [
+            [
+              798.2,
+              191.9
+            ],
+            [
+              999.6,
+              380.2
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 676,
+          "kind": "two huts",
+          "projectedAABBpx": [
+            177.5,
+            202.6
+          ],
+          "screenBox": [
+            [
+              960.6,
+              156.6
+            ],
+            [
+              1138.1,
+              359.2
+            ]
+          ],
+          "inFrame": true
+        }
+      ]
+    },
+    "roof-crossview": {
+      "eyeWorldXYZ": [
+        67,
+        478,
+        157
+      ],
+      "lookAtWorldXYZ": [
+        93,
+        465.65,
+        124
+      ],
+      "eyeToTargetMeters": 43.79,
+      "lensMm": 43,
+      "resolution": [
+        1200,
+        768
+      ],
+      "scope": "offline model inspection lens, not a gameplay camera or fit test",
+      "projectedCandidates": [
+        {
+          "currentIndex": 637,
+          "kind": "tank",
+          "projectedAABBpx": [
+            137.5,
+            153.0
+          ],
+          "screenBox": [
+            [
+              799.2,
+              374.0
+            ],
+            [
+              936.7,
+              527.0
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 644,
+          "kind": "pavilion",
+          "projectedAABBpx": [
+            275.6,
+            257.0
+          ],
+          "screenBox": [
+            [
+              547.6,
+              264.2
+            ],
+            [
+              823.3,
+              521.2
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 645,
+          "kind": "tanks",
+          "projectedAABBpx": [
+            189.1,
+            126.6
+          ],
+          "screenBox": [
+            [
+              410.7,
+              405.1
+            ],
+            [
+              599.7,
+              531.6
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 652,
+          "kind": "hut",
+          "projectedAABBpx": [
+            182.6,
+            161.3
+          ],
+          "screenBox": [
+            [
+              495.2,
+              283.2
+            ],
+            [
+              677.8,
+              444.5
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 653,
+          "kind": "tanks",
+          "projectedAABBpx": [
+            113.0,
+            109.2
+          ],
+          "screenBox": [
+            [
+              739.1,
+              327.8
+            ],
+            [
+              852.0,
+              437.1
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 654,
+          "kind": "tank",
+          "projectedAABBpx": [
+            81.8,
+            116.6
+          ],
+          "screenBox": [
+            [
+              418.8,
+              302.5
+            ],
+            [
+              500.6,
+              419.1
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 664,
+          "kind": "two huts",
+          "projectedAABBpx": [
+            155.4,
+            205.7
+          ],
+          "screenBox": [
+            [
+              614.2,
+              192.9
+            ],
+            [
+              769.6,
+              398.6
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 1742,
+          "kind": "pavilion",
+          "projectedAABBpx": [
+            172.0,
+            163.7
+          ],
+          "screenBox": [
+            [
+              520.2,
+              178.3
+            ],
+            [
+              692.2,
+              342.0
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 676,
+          "kind": "two huts",
+          "projectedAABBpx": [
+            186.1,
+            158.2
+          ],
+          "screenBox": [
+            [
+              496.4,
+              144.9
+            ],
+            [
+              682.5,
+              303.0
+            ]
+          ],
+          "inFrame": true
+        }
+      ]
+    },
+    "roof-far": {
+      "eyeWorldXYZ": [
+        162,
+        497,
+        202
+      ],
+      "lookAtWorldXYZ": [
+        95,
+        464,
+        123
+      ],
+      "eyeToTargetMeters": 108.715,
+      "lensMm": 29,
+      "resolution": [
+        1200,
+        768
+      ],
+      "scope": "offline model inspection lens, not a gameplay camera or fit test",
+      "projectedCandidates": [
+        {
+          "currentIndex": 637,
+          "kind": "tank",
+          "projectedAABBpx": [
+            31.6,
+            36.0
+          ],
+          "screenBox": [
+            [
+              497.0,
+              365.8
+            ],
+            [
+              528.6,
+              401.9
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 644,
+          "kind": "pavilion",
+          "projectedAABBpx": [
+            67.5,
+            62.6
+          ],
+          "screenBox": [
+            [
+              494.5,
+              330.7
+            ],
+            [
+              562.1,
+              393.3
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 645,
+          "kind": "tanks",
+          "projectedAABBpx": [
+            34.2,
+            29.4
+          ],
+          "screenBox": [
+            [
+              485.7,
+              349.3
+            ],
+            [
+              519.9,
+              378.7
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 652,
+          "kind": "hut",
+          "projectedAABBpx": [
+            49.4,
+            45.0
+          ],
+          "screenBox": [
+            [
+              543.5,
+              336.4
+            ],
+            [
+              592.9,
+              381.4
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 653,
+          "kind": "tanks",
+          "projectedAABBpx": [
+            43.9,
+            28.5
+          ],
+          "screenBox": [
+            [
+              560.0,
+              366.8
+            ],
+            [
+              603.9,
+              395.3
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 654,
+          "kind": "tank",
+          "projectedAABBpx": [
+            25.6,
+            31.0
+          ],
+          "screenBox": [
+            [
+              560.1,
+              336.3
+            ],
+            [
+              585.7,
+              367.2
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 664,
+          "kind": "two huts",
+          "projectedAABBpx": [
+            65.1,
+            62.0
+          ],
+          "screenBox": [
+            [
+              587.0,
+              325.4
+            ],
+            [
+              652.2,
+              387.4
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 1742,
+          "kind": "pavilion",
+          "projectedAABBpx": [
+            50.2,
+            54.7
+          ],
+          "screenBox": [
+            [
+              649.5,
+              321.9
+            ],
+            [
+              699.7,
+              376.5
+            ]
+          ],
+          "inFrame": true
+        },
+        {
+          "currentIndex": 676,
+          "kind": "two huts",
+          "projectedAABBpx": [
+            47.3,
+            61.6
+          ],
+          "screenBox": [
+            [
+              701.1,
+              312.0
+            ],
+            [
+              748.4,
+              373.6
+            ]
+          ],
+          "inFrame": true
+        }
+      ]
+    }
+  },
+  "offlineInputHashes": {
+    "context.json": "8cc196585f2f3b3cc3a4a1f916f0a0017587a62d7f5c9242ebc06a0387173126",
+    "stock.json": "7f2f3860ecfebb231886be30f58742e2d459b64a8c94f14f2eaecfd030aee058",
+    "unchanged.json": "0a721bc0f89dd0c7f437899cbb007347d5b0d914924dc387dd184b18e015bb00",
+    "upgrades.json": "f9f4e5eb3dae8df85ee5c89ccbb323630bb0a51a4bf2685619566110743cb909"
+  },
+  "supportRayReceipt": [
+    {
+      "currentIndex": 637,
+      "rowAnchorWorldXYZ": [
+        93,
+        465,
+        134.6
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.0006649484774,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    },
+    {
+      "currentIndex": 644,
+      "rowAnchorWorldXYZ": [
+        90.8,
+        465,
+        130.1
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.00058247425056,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    },
+    {
+      "currentIndex": 645,
+      "rowAnchorWorldXYZ": [
+        85.9,
+        465,
+        129.2
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.00058247425056,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    },
+    {
+      "currentIndex": 652,
+      "rowAnchorWorldXYZ": [
+        91.7,
+        465,
+        124.9
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.0078402062093,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    },
+    {
+      "currentIndex": 653,
+      "rowAnchorWorldXYZ": [
+        97,
+        465,
+        128.3
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.0078402062093,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    },
+    {
+      "currentIndex": 654,
+      "rowAnchorWorldXYZ": [
+        89.6,
+        465,
+        121.4
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.0078402062093,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    },
+    {
+      "currentIndex": 664,
+      "rowAnchorWorldXYZ": [
+        97.6,
+        465,
+        122.7
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.00676804126084,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    },
+    {
+      "currentIndex": 1742,
+      "rowAnchorWorldXYZ": [
+        99.9,
+        465,
+        115.8
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.001654639199,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    },
+    {
+      "currentIndex": 676,
+      "rowAnchorWorldXYZ": [
+        103.2,
+        465,
+        110.3
+      ],
+      "coarseRoofSurfaceHeightWorldM": 465.0063556701268,
+      "within2cm": true,
+      "scope": "native coarse source mesh, with preview-only coplanar draw offset <8 mm"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "Independently sampled exact existing native face phase, geometry, source PCG facade windows/fixtures, four derivative width controls, overestimated hung envelope, gap omitted (actual shader gate only more conservative); validates guard/multiplier arithmetic and original bytes only, not actual rendered pixels or shader parity. Distances use face centre; no raster.",
+  "results": [
+    {
+      "name": "zone-coffin-row exact authored route source eye, original aim and FOV archived; source mesh and owner rejoined fresh",
+      "counts": {
+        "candidatePixelsSynthetic": 125386,
+        "protectedSynthetic": 149614,
+        "guardedSynthetic": 170822,
+        "protectedViolation": 0,
+        "phaseChanges": 0,
+        "nearChanged": 0,
+        "stockZeroAmountChanged": 0,
+        "offOwnerChanged": 0,
+        "negativeControls": 888624,
+        "minMultiplier": 0.57,
+        "maxMultiplier": 1.1881754617910636,
+        "faces": 68,
+        "opaqueFaces": 16,
+        "housingFaces": 52,
+        "sourceTrianglesTagged": 136,
+        "sourceVertexBytes": 1301409
+      },
+      "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5"
+    },
+    {
+      "name": "zone-hanging-village exact authored route source eye, original aim and FOV archived; source mesh and owner rejoined fresh",
+      "counts": {
+        "candidatePixelsSynthetic": 614074,
+        "protectedSynthetic": 1694574,
+        "guardedSynthetic": 1955966,
+        "protectedViolation": 0,
+        "phaseChanges": 0,
+        "nearChanged": 0,
+        "stockZeroAmountChanged": 0,
+        "offOwnerChanged": 0,
+        "negativeControls": 7710120,
+        "minMultiplier": 0.5993055842741264,
+        "maxMultiplier": 1.1438772506699417,
+        "faces": 590,
+        "opaqueFaces": 2,
+        "housingFaces": 588,
+        "sourceTrianglesTagged": 1180,
+        "sourceVertexBytes": 912000
+      },
+      "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5"
+    },
+    {
+      "name": "zone-mask-yard exact authored route source eye, original aim and FOV archived; source mesh and owner rejoined fresh",
+      "counts": {
+        "candidatePixelsSynthetic": 498187,
+        "protectedSynthetic": 687196,
+        "guardedSynthetic": 790224,
+        "protectedViolation": 0,
+        "phaseChanges": 0,
+        "nearChanged": 0,
+        "stockZeroAmountChanged": 0,
+        "offOwnerChanged": 0,
+        "negativeControls": 3868128,
+        "minMultiplier": 0.57,
+        "maxMultiplier": 1.2167999999999999,
+        "faces": 296,
+        "opaqueFaces": 60,
+        "housingFaces": 236,
+        "sourceTrianglesTagged": 592,
+        "sourceVertexBytes": 1920474
+      },
+      "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5"
+    }
+  ]
+}

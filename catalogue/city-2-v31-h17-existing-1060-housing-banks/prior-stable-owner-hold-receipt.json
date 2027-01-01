@@ -1,0 +1,8 @@
+{
+  "selected": 36,
+  "priorStableHoldCount": 7771,
+  "priorStableHoldSHA256": "e0540fd9a657b56b92e2e5f496aa841501db7ea6c6017494bd7537dd1be1d3e4",
+  "priorCoverageSHA256": "8d70cbea7f9d2669f6f491d7f2a343cbc6b5e401cff290e9155f1bdb3900a70a",
+  "stableOverlaps": 0,
+  "priorGeometryOrMaterialOrHeldStableOverlaps": 0
+}

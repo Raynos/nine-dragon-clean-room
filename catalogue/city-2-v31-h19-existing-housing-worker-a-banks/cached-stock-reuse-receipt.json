@@ -1,0 +1,103 @@
+{
+  "source": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "byteExactStockCacheVerified": {
+    "bridges": {
+      "sceneStockSHA256": "c40326b3203f10b17967208f84c152e517978f8d805b5c2521a000ea84c70072",
+      "stockRasterSHA256": "50fee80e6a1b860a8ac1621754c7faa6994a3505a74b12a9be822d466c5e3985",
+      "sceneStockBytes": 35467137,
+      "stockRasterBytes": 49152000
+    },
+    "from-the-temple": {
+      "sceneStockSHA256": "550a35282b91a4b45b5d6f925f0175ee975d46b9173d6e31a7b667ef21a5ae42",
+      "stockRasterSHA256": "65a0f1e963c8560b25647d47a55c287daa88d30f92738f66d8ea39a28ad121bc",
+      "sceneStockBytes": 37000836,
+      "stockRasterBytes": 49152000
+    },
+    "golden-carp": {
+      "sceneStockSHA256": "fe3f30e449a6c4d8c634e823bb5d2a85b453d1e8f35ffb9967ab1ff33d67e704",
+      "stockRasterSHA256": "909d16963a2b8298329ea7a29fbd246ac21f23d000daf326e7f75f18a88286be",
+      "sceneStockBytes": 19628508,
+      "stockRasterBytes": 49152000
+    },
+    "low-bridge": {
+      "sceneStockSHA256": "200abb6586d5ee5dbe9325eeeff581a0dff098567ef5ce5541f42527e4e53c7f",
+      "stockRasterSHA256": "a61fa4d3e0b5601ee584ee50e5309f9a1da9a099165b9cb8e1a4995eed4f7e3c",
+      "sceneStockBytes": 39980952,
+      "stockRasterBytes": 49152000
+    },
+    "mask-yard": {
+      "sceneStockSHA256": "b866d32acc899df6adb5f7c752513b891032cce5cc7b709960478c97448e9613",
+      "stockRasterSHA256": "de688410f16b4414efbfc31af18d78c45c47f24d7eacc9075c06d7fea96a4116",
+      "sceneStockBytes": 42816504,
+      "stockRasterBytes": 49152000
+    },
+    "own-window": {
+      "sceneStockSHA256": "aa772af78ab0c27c30349fc05f613a0a480737fd5d65e0b5f3d3693c4e3c6ad8",
+      "stockRasterSHA256": "c34e05f8227e2cde64d6d4dcaf39278017dde55804c79466a22c1c71e4f862e9",
+      "sceneStockBytes": 57442026,
+      "stockRasterBytes": 49152000
+    },
+    "square-from-above": {
+      "sceneStockSHA256": "31c9352c4431f6d3209636ab5fe8351ec5612402222d651d829114699fdb7e5d",
+      "stockRasterSHA256": "ed185a17bcf7f9cc75ad7781809c82b0a3c17801082e1abc1f2e0728cc3f48e1",
+      "sceneStockBytes": 23758101,
+      "stockRasterBytes": 49152000
+    },
+    "tea-hill": {
+      "sceneStockSHA256": "4e6ab96638fba576f87f316f93e3fdde4deef6888f6a9f1f59f79b44b4276e73",
+      "stockRasterSHA256": "bef75a673e83e2e16aaf30519dcee8469422e1be02b59822859d1e29dbd87b3b",
+      "sceneStockBytes": 27756606,
+      "stockRasterBytes": 49152000
+    },
+    "train-bridge": {
+      "sceneStockSHA256": "783abfcdb9dc6d9d841e7dcc7babe960b5d0979914bef8b2dbf4e5795111a1f1",
+      "stockRasterSHA256": "86508250fe7918a8326c52130cfca3c56dec2a0218eaaf8b41565dee6a90fb01",
+      "sceneStockBytes": 30237978,
+      "stockRasterBytes": 49152000
+    },
+    "whole-city": {
+      "sceneStockSHA256": "7798015ddbdabde6a100ed725f50545c859d1d996d7bff6e5ba1fac9f7e60092",
+      "stockRasterSHA256": "32f333d480d4cbbfa9113ce83a54489da162352f46f9f3efa5315e74d4f6e948",
+      "sceneStockBytes": 87873051,
+      "stockRasterBytes": 49152000
+    },
+    "worker-a-1668": {
+      "sceneStockSHA256": "8d13d7d91a5ba63dd17380df3fc3813796db7c4e0b441978e702bf1a7d16be4c",
+      "stockRasterSHA256": "eef2b759f90e8c4a56f2f7894729b5236ef223fd55cd3b5e753518c46fde5fd1",
+      "sceneStockBytes": 226248,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-1891+1893+1899+1896": {
+      "sceneStockSHA256": "40cb47709b68f6636dd261e8d0f357acd10ba5e762fdde7e25b767b1a0f172bc",
+      "stockRasterSHA256": "48d3237b8891b59884e7422557e1992cc5974774ad9c16f92e8d8d2a4f50684e",
+      "sceneStockBytes": 23712,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-2614": {
+      "sceneStockSHA256": "ada75eb07544015ea406e108dbf9635952b0ba072a422cfbd51b876c5bec82ec",
+      "stockRasterSHA256": "0329b3ccc4dc8d62e0983acfa832ed23c3acf76ba750fb4004c9ba8990f1027b",
+      "sceneStockBytes": 22296,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-2671": {
+      "sceneStockSHA256": "72eb353cd595dea88f4b13baebea41cfadba73362f8fa6a2efa86bacaaf1e88d",
+      "stockRasterSHA256": "ad3c996f4bcef853076f929fb64e71720c8608cbc2fe430ba2f9531a5b5990af",
+      "sceneStockBytes": 1416,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-5045": {
+      "sceneStockSHA256": "440e493e6f215835ce0d4c3f6c732f933437df59ad5dbf9ba72115bfa8c33372",
+      "stockRasterSHA256": "cfb18f038dce2b6c5bc27de3accc1a0cfae0338e3a2a518d75f0f6855ebc926b",
+      "sceneStockBytes": 521328,
+      "stockRasterBytes": 62208000
+    },
+    "worker-a-895": {
+      "sceneStockSHA256": "23ef9cdda7fd62530078949acef9a9505538a65faf4aeb934663ece9914dee5f",
+      "stockRasterSHA256": "70f5beebd0be147cbebfc9df2562d5b6dbd14376617ab164e4386a3b919017c7",
+      "sceneStockBytes": 265224,
+      "stockRasterBytes": 62208000
+    }
+  },
+  "freshReextract": [],
+  "scope": "Byte-exact original native stock meshes and raster reused for 16/16 matched final candidate rerenders after global holds. Stock and trial CPU render inputs excluded from published art assets."
+}

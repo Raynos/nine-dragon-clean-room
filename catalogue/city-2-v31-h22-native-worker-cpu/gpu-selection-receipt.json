@@ -1,0 +1,157 @@
+{
+  "scope": "Exact current all-lens physical ranks rejoined, focus on Whole-city and Goodnight Bridge/Tea source eyes; native Painted ready-cover owners held stock. No full game.",
+  "fullOwnerCount": 77,
+  "fullCells": 32,
+  "selectedOwnerCount": 34,
+  "selectedCells": [
+    "7,4,5",
+    "6,1,7",
+    "5,1,7",
+    "0,6,0",
+    "7,5,5",
+    "7,5,6",
+    "3,3,7",
+    "0,3,5",
+    "4,3,7",
+    "0,3,7"
+  ],
+  "scores": {
+    "2,1,2": 0,
+    "0,3,7": 607,
+    "3,3,7": 891,
+    "7,4,5": 708,
+    "6,1,7": 1146,
+    "5,1,7": 1740,
+    "0,6,0": 184,
+    "7,5,5": 1108,
+    "7,5,6": 593,
+    "1,2,5": 222,
+    "4,3,6": 141,
+    "0,2,6": 124,
+    "0,3,6": 254,
+    "0,3,5": 849,
+    "4,3,7": 633,
+    "7,2,7": 597,
+    "4,2,7": 423,
+    "3,2,7": 123,
+    "0,5,3": 162,
+    "0,6,2": 97,
+    "0,4,5": 247
+  },
+  "byLens": {
+    "2,1,2": {},
+    "0,3,7": {
+      "golden/whole-city": 91,
+      "golden/tea-hill": 167
+    },
+    "3,3,7": {
+      "golden/whole-city": 151,
+      "golden/square-from-above": 438
+    },
+    "7,4,5": {
+      "golden/whole-city": 62,
+      "zone/goodnight-bridge": 161,
+      "golden/own-window": 39
+    },
+    "6,1,7": {
+      "golden/whole-city": 382
+    },
+    "5,1,7": {
+      "golden/whole-city": 580
+    },
+    "0,6,0": {
+      "golden/tea-hill": 73,
+      "golden/carp-on-cables": 38
+    },
+    "7,5,5": {
+      "golden/whole-city": 137,
+      "zone/goodnight-bridge": 205,
+      "golden/own-window": 82
+    },
+    "7,5,6": {
+      "golden/whole-city": 32,
+      "zone/goodnight-bridge": 160,
+      "golden/own-window": 17
+    },
+    "1,2,5": {
+      "golden/tea-hill": 111
+    },
+    "4,3,6": {
+      "golden/whole-city": 47
+    },
+    "0,2,6": {
+      "golden/tea-hill": 62
+    },
+    "0,3,6": {
+      "golden/whole-city": 48,
+      "golden/tea-hill": 55
+    },
+    "0,3,5": {
+      "golden/whole-city": 4,
+      "golden/tea-hill": 418,
+      "golden/own-window": 1
+    },
+    "4,3,7": {
+      "golden/whole-city": 211
+    },
+    "7,2,7": {
+      "golden/whole-city": 199
+    },
+    "4,2,7": {
+      "golden/whole-city": 141
+    },
+    "3,2,7": {
+      "golden/whole-city": 41
+    },
+    "0,5,3": {
+      "golden/whole-city": 14,
+      "golden/tea-hill": 60
+    },
+    "0,6,2": {
+      "golden/whole-city": 9,
+      "golden/tea-hill": 35
+    },
+    "0,4,5": {
+      "golden/whole-city": 31,
+      "golden/tea-hill": 77
+    }
+  },
+  "possibleReadyCoverOwnersHeldStock": [
+    "16576",
+    "17005",
+    "17020",
+    "17052",
+    "19429",
+    "19431",
+    "19433",
+    "19443",
+    "19445",
+    "19484",
+    "21043",
+    "21344",
+    "21442",
+    "21444",
+    "22284",
+    "22286",
+    "22524",
+    "25144",
+    "27841",
+    "3403",
+    "3410",
+    "3413",
+    "3429",
+    "3433"
+  ],
+  "selectedNativeKinds": {
+    "68": 14,
+    "66": 4,
+    "69": 1,
+    "72": 4,
+    "70": 5,
+    "64": 1,
+    "65": 1,
+    "74": 1,
+    "73": 3
+  },
+  "selectedDataSHA256": "10ee98a682a67ea7900b1d34897f8055b0ce8f5fc2e97c4e42a74cbd541a0454"
+}

@@ -1,0 +1,10 @@
+{
+  "2668": {
+    "count": 324,
+    "faces": 101,
+    "nonOverlappingAreaM2": 1303.086,
+    "checkedPairs": 8884,
+    "conflicts": 0,
+    "scope": "rectangular stock worker apertures, cut bands, walking bays, fixtures, nominal protected masks and accepted peer rectangles; independent of renderer visibility"
+  }
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "lens": 1,
+    "camera": "inspection/goodnight-bridge-3752-3764 current exact authored source eye, re-aimed inspection; current H23 selected source FAR cells only",
+    "admittedExactPhysicalOwners": 34,
+    "stockAndCandidateNativeTriangles": 13440,
+    "projectedTriangles": 2248,
+    "possibleOwnerScreenUnion": 47397,
+    "dilatedPossibleOwnerScreenUnion": 51657,
+    "candidateVsStockSignificantChangedPixels": 2165,
+    "significantChangedOutsideOwnerScreenUnion": 0,
+    "allChangedOutsideOwnerScreenUnion": 0,
+    "maxOutsideChannelDelta": 0
+  }
+]

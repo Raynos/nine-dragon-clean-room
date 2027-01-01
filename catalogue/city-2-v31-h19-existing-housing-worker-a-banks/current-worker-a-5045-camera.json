@@ -1,0 +1,82 @@
+{
+  "source": "inspection/worker-a-5045",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "tea-terraces/stop",
+    "feet": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "headingDegrees": -90,
+    "requestedPitch": -4,
+    "zoom": 1.7,
+    "actualPitch": -0.06981317007977318,
+    "actualYaw": 1.5707963267948966,
+    "eyes": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "arm": 7.452893596519277,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "7,6,3",
+      "7,6,4"
+    ],
+    "stockSolids": 1332,
+    "fov": 52,
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "id": "inspection/worker-a-5045",
+    "target": [
+      -174.2755,
+      379.325,
+      -177.82275
+    ],
+    "scope": "Actual source eye from golden/tea-hill reaimed towards exact source group; no gameplay",
+    "originalLens": "golden/tea-hill"
+  },
+  "eye": [
+    244.08955572888217,
+    424.0698875764834,
+    -15.463199626680547
+  ],
+  "at": [
+    -174.2755,
+    379.325,
+    -177.82275
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1440,
+  "H": 900,
+  "triangles": 8988,
+  "vertices": 17976,
+  "cells": 2,
+  "nearTarget": 0,
+  "farTarget": 16,
+  "nativeInfo": {
+    "source": "76438c94347052e73e1384f053cf29a1f3a42646",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored golden/tea-hill source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

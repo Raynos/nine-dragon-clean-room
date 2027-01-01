@@ -1,0 +1,62 @@
+{
+  "source": "golden/own-window",
+  "exactSourceCamera": [
+    -12.768281661312445,
+    250.92835267769757,
+    -240.74162568167876
+  ],
+  "target": [
+    -11.677046413549323,
+    253.01892194305066,
+    -220.88114417239
+  ],
+  "fov": 52,
+  "sourceTriangles": 942882,
+  "contextCells": 192,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 1314,
+  "trialTargetVisiblePixels": 1293,
+  "stockVisibleOwnerFaces": 5,
+  "trialVisibleOwnerFaces": 5,
+  "exactGuardScreenPixels": 1031,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 1031,
+  "fullFrameSignificantChangePixels": 40,
+  "fullFrameSignificantChangePercent": 0.006944444444444444,
+  "recessGeomPixels": 14,
+  "visibleGeomPixelsByDesign": {
+    "01-still-pool-lower-core-deep-bay": 0,
+    "11-sky-housing-phase71-short-collar": 0,
+    "09-upper-city-phase68-terrace-spandrel": 0,
+    "08-upper-city-phase64-pier-bay": 0,
+    "07-low-bridge-phase68-gallery-face": 0,
+    "12-carp-cables-phase68-short-facade": 0,
+    "10-upper-city-phase64-wide-panel": 0,
+    "02-still-pool-lower-core-slim-plinth": 0,
+    "04-still-pool-phase72-spandrel-belt": 0,
+    "03-still-pool-phase71-jamb-rebates": 0,
+    "05-harbour-phase68-tall-narrow-cassettes": 10,
+    "06-harbour-phase68-tall-wide-cassettes": 4
+  },
+  "visibleStockOwnerPixelCounts": {
+    "28": 24,
+    "30": 940,
+    "89": 61,
+    "91": 205,
+    "95": 84
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "28": 24,
+    "30": 940,
+    "89": 61,
+    "91": 190,
+    "95": 78
+  },
+  "occlusionTransitionPixels": 21,
+  "offTargetNativePositionAndRGBBitExactPixels": 574686,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact prior authored source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

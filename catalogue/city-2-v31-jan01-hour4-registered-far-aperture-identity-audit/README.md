@@ -1,0 +1,3 @@
+# Original registered far-aperture identity evidence
+
+A separate physically registered distant facade optical study is tied to the actual original source facade and aperture semantics rather than arbitrary synthetic distant windows. Independently rejoined every original aperture identity in the new study to the existing canonical register, including type and physical dimensions, and removed overlap with prior preservation evidence. This counts verified identities, not visually remodeled or installed windows. The optical study is not yet native game accepted. Exact address records, source implementation and private visuals are not included.

@@ -1,0 +1,19 @@
+{
+  "sourceMatchedCPUViews": 5,
+  "sourceNoNewGeometry": true,
+  "newModels": 0,
+  "strictAllOriginalSourcePositionsFirstHitsAndLampExact": true,
+  "originalSameStockRGBByteExactEarlierBroad": true,
+  "aggregatePriorBroadSignificantPixels": 2164,
+  "aggregateMacroAlternativeSignificantPixels": 3985,
+  "aggregateGuardedSourceSamplesExact": 53030,
+  "aggregateSourceOffTargetExact": 5052102,
+  "scope": "Private actual original source CPU proof, original Day noon light grid, source haze unchanged. Source owner overlap by design (zero new models and placements). No WebGPU/full-game validation or integration. Relative color response higher than previous on selected views; not dramatic whole view because original source Day wash.",
+  "actualSourceOwnersReused": 2113,
+  "originalUprightFaces": 8452,
+  "sourceExistingBuildingGroupFamilies": 940,
+  "normalPositiveOriginalUprightFaces": 3817,
+  "changedOpaqueTexels": 691304,
+  "guardTexelsExact": 2274158,
+  "opaqueAreaM2": 12829.158242070385
+}

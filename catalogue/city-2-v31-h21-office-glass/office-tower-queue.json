@@ -1,0 +1,4212 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "sourceNativeLedgerSHA256": "b7864eda53848f80add4ac6e23045d2707e2aa26a3cca36641ed6464a7e71368",
+  "sourceRankSHA256": "cf6d7fa0e2f55de62bcf6c11dc9c60158943987fadaca180aaa6031d678d8536",
+  "currentNativePaint25Rows": 39,
+  "selectedDistinctWholeUprightOwners": 25,
+  "distinctUprightSourceM2": 46186.5256,
+  "primary": [
+    {
+      "lens": "zone/golden-carp",
+      "rankFile": "zone-golden-carp.json",
+      "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "camera": {
+        "id": "zone/golden-carp",
+        "id0": "zone-golden-carp",
+        "source": {
+          "id": "zone/golden-carp",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "mark": "golden-carp/stop",
+          "feet": {
+            "x": -166,
+            "y": 372.05,
+            "z": -90.4
+          },
+          "headingDegrees": 135,
+          "requestedPitch": -8,
+          "zoom": 1.35,
+          "actualPitch": -0.13962634015954636,
+          "actualYaw": 5.497787143782138,
+          "eyes": [
+            -169.7853166495336,
+            374.38948499891103,
+            -85.7378709417951
+          ],
+          "target": [
+            -155.78081131754018,
+            371.60602297970973,
+            -99.74237627378851
+          ],
+          "arm": 6.031948653295326,
+          "heroShown": true,
+          "near": 0.1,
+          "localCells": [
+            "1,5,2",
+            "1,6,2"
+          ],
+          "stockSolids": 4118,
+          "fov": 52
+        },
+        "eye": [
+          -169.7853166495336,
+          374.38948499891103,
+          -85.7378709417951
+        ],
+        "at": [
+          -155.78081131754018,
+          371.60602297970973,
+          -99.74237627378851
+        ],
+        "hero": {
+          "x": -166,
+          "y": 372.05,
+          "z": -90.4
+        },
+        "W": 960,
+        "H": 600,
+        "phone": false,
+        "triangles": 327852,
+        "vertices": 682332,
+        "cells": 54,
+        "raster": "327852 triangles, 39927 raster candidates; 159617 backface culled"
+      },
+      "selectedTargetCells": [
+        "3,5,2",
+        "6,5,0",
+        "6,5,1",
+        "6,5,2",
+        "6,6,0",
+        "6,6,1",
+        "6,6,2",
+        "6,7,1"
+      ],
+      "owners": [
+        {
+          "cell": "6,6,1",
+          "row": 259875,
+          "piece": "21278",
+          "pieceIndex": 21142,
+          "group": "2581",
+          "center": [
+            141.277,
+            397,
+            -184.72
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "b2ef2c04da9e578210dbd9a81adf64aead0203fdd7adbaa1cc58ccdfda318a5f",
+          "wallPixels": 9450,
+          "distance": 327.21317531677164,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259830,
+          "piece": "21229",
+          "pieceIndex": 21097,
+          "group": "2576",
+          "center": [
+            151.8,
+            399,
+            -153.524
+          ],
+          "half": [
+            12,
+            17,
+            10.4
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "f39d2f95764152ce3308e7882d562cf7c1ddd0cf0581c2930b0eac1a014363dc",
+          "wallPixels": 6090,
+          "distance": 329.5720750092387,
+          "uprightArea": 3046.3999999999996
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259840,
+          "piece": "21239",
+          "pieceIndex": 21107,
+          "group": "2576",
+          "center": [
+            153.2,
+            437.3,
+            -153.524
+          ],
+          "half": [
+            10,
+            15.7,
+            8.5
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "019a1d729b451a810e942f34afb3c75cfaf8dd68d0b7a625ae4d00db4ac647ef",
+          "wallPixels": 4986,
+          "distance": 335.9645918271706,
+          "uprightArea": 2323.6
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259920,
+          "piece": "21327",
+          "pieceIndex": 21187,
+          "group": "2586",
+          "center": [
+            150.645,
+            389.5,
+            -222.188
+          ],
+          "half": [
+            11.7,
+            15.5,
+            11.7
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7129e82d9c136e06161e80613bd5a0fe21ba56f1152cc849400137ae4da3a291",
+          "wallPixels": 3824,
+          "distance": 348.60085084766973,
+          "uprightArea": 2901.6
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259921,
+          "piece": "21328",
+          "pieceIndex": 21188,
+          "group": "2586",
+          "center": [
+            150.645,
+            419,
+            -222.188
+          ],
+          "half": [
+            10.3,
+            14,
+            10.3
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "163ea01297733d244bda779abcedf701d53c6560a4a1861930d6629ad4ea159c",
+          "wallPixels": 3442,
+          "distance": 351.118674520145,
+          "uprightArea": 2307.2000000000003
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259922,
+          "piece": "21329",
+          "pieceIndex": 21189,
+          "group": "2586",
+          "center": [
+            150.645,
+            443,
+            -222.188
+          ],
+          "half": [
+            8.8,
+            10,
+            8.8
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0fc29a26cf94339c692a281b489eb2622b407b3f22ac7426dd1b17a1a5299394",
+          "wallPixels": 2138,
+          "distance": 354.9670806100698,
+          "uprightArea": 1408.0
+        },
+        {
+          "cell": "6,7,1",
+          "row": 259877,
+          "piece": "21280",
+          "pieceIndex": 21144,
+          "group": "2581",
+          "center": [
+            157.072,
+            448.5,
+            -184.318
+          ],
+          "half": [
+            13,
+            8.5,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "d81b108ef1e03455c534b476e2479d63bd1dbe40809b5e0ecb0ed325e0d201f1",
+          "wallPixels": 2099,
+          "distance": 349.35099216431666,
+          "uprightArea": 1230.8000000000002
+        },
+        {
+          "cell": "6,6,2",
+          "row": 259693,
+          "piece": "21096",
+          "pieceIndex": 20960,
+          "group": "2571",
+          "center": [
+            149.2,
+            386.6,
+            -123.769
+          ],
+          "half": [
+            12,
+            13.4,
+            12
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "1fca877187feaba09cf955849960c1eda3ec9f9ace151a4b0f1bd364cab43790",
+          "wallPixels": 2047,
+          "distance": 321.4764310055045,
+          "uprightArea": 2572.8
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259826,
+          "piece": "21228.1",
+          "pieceIndex": 21093,
+          "group": "2576",
+          "center": [
+            149.2,
+            363.5,
+            -153.524
+          ],
+          "half": [
+            12,
+            18.5,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7c9df9ae784c68216a3884baf7cf63cfc81396f0dbc95cd50e76f9a0123d24b6",
+          "wallPixels": 1879,
+          "distance": 326.2900127405685,
+          "uprightArea": 3700.0
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259876,
+          "piece": "21279",
+          "pieceIndex": 21143,
+          "group": "2581",
+          "center": [
+            157.072,
+            397,
+            -184.318
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0bc97a991237745ec11995d99469e95fa78272eb2fdc500b0ebc0f4175aaeb81",
+          "wallPixels": 1286,
+          "distance": 342.14760364655524,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,2",
+          "row": 259679,
+          "piece": "21082",
+          "pieceIndex": 20946,
+          "group": "2571",
+          "center": [
+            149.2,
+            354,
+            -123.769
+          ],
+          "half": [
+            13,
+            14,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "13806821774253329753d1ceaec2e072ca21f8b8267296dd8782f9fbea8b7df3",
+          "wallPixels": 1103,
+          "distance": 321.89086677625056,
+          "uprightArea": 2912
+        },
+        {
+          "cell": "3,5,2",
+          "row": 327989,
+          "piece": "58477",
+          "pieceIndex": 58210,
+          "group": "6486",
+          "center": [
+            -11.021,
+            369.608,
+            -113.392
+          ],
+          "half": [
+            3.7415,
+            3.5,
+            2.2
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.19509032201612825,
+            "z": 0,
+            "w": 0.9807852804032304
+          },
+          "paint": {
+            "as": 25,
+            "tint": 77
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "00a90b520106c132eed45df01dafe42d76b4686725166b71a3a5c4c67d2cffb5",
+          "wallPixels": 888,
+          "distance": 161.22568558997057,
+          "uprightArea": 166.362
+        },
+        {
+          "cell": "6,6,2",
+          "row": 259787,
+          "piece": "21190",
+          "pieceIndex": 21054,
+          "group": "2571",
+          "center": [
+            149.2,
+            434.45,
+            -123.769
+          ],
+          "half": [
+            9.5,
+            11.55,
+            9.5
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "400d7aa60d987467ac29ca374ac454b0e8ce6cadc30a21a2feac33553f0decd1",
+          "wallPixels": 477,
+          "distance": 326.81074718809526,
+          "uprightArea": 1755.6000000000001
+        },
+        {
+          "cell": "3,5,2",
+          "row": 327985,
+          "piece": "58473",
+          "pieceIndex": 58206,
+          "group": "6486",
+          "center": [
+            -3.759,
+            368.65,
+            -111.446
+          ],
+          "half": [
+            3.7415,
+            3.5,
+            2.2
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.06540312923014306,
+            "z": 0,
+            "w": 0.9978589232386035
+          },
+          "paint": {
+            "as": 25,
+            "tint": 77
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "bffd91fc585259c14562089e0080699ea801cdd605b5d93430df09069d3606cc",
+          "wallPixels": 467,
+          "distance": 168.1029071965659,
+          "uprightArea": 166.362
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259883,
+          "piece": "21286",
+          "pieceIndex": 21150,
+          "group": "2581",
+          "center": [
+            148.958,
+            424.8,
+            -176.022
+          ],
+          "half": [
+            4.4,
+            3.8,
+            2.83
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 194
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "5f37fa4dfeaac6bd49944b4d81baf178bc26699543c183b5b719672d26312c3f",
+          "wallPixels": 68,
+          "distance": 335.09662172456837,
+          "uprightArea": 219.792
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259879,
+          "piece": "21282",
+          "pieceIndex": 21146,
+          "group": "2581",
+          "center": [
+            148.958,
+            375.8,
+            -176.022
+          ],
+          "half": [
+            4.4,
+            3.8,
+            2.83
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 194
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "18b9ace2a0734dd8aed5ff795262206848967c8e392b1fd4281d418e94cd74eb",
+          "wallPixels": 44,
+          "distance": 331.28615337969035,
+          "uprightArea": 219.792
+        },
+        {
+          "cell": "6,5,0",
+          "row": 259919,
+          "piece": "21326",
+          "pieceIndex": 21186,
+          "group": "2586",
+          "center": [
+            150.645,
+            357,
+            -222.188
+          ],
+          "half": [
+            13,
+            17,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "27c9e7dc86a3176206e74cc2798a14536adfa5748761a8306f4ce7bd128273e6",
+          "wallPixels": 33,
+          "distance": 348.7070686645863,
+          "uprightArea": 3536
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259881,
+          "piece": "21284",
+          "pieceIndex": 21148,
+          "group": "2581",
+          "center": [
+            148.958,
+            399.8,
+            -176.022
+          ],
+          "half": [
+            4.4,
+            3.8,
+            2.83
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 194
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "9cd9af0061188014fa7e942cabc5ffe6df59697e5bd91a2165e033debe4688e9",
+          "wallPixels": 20,
+          "distance": 332.25625673742246,
+          "uprightArea": 219.792
+        }
+      ],
+      "wallSamples": 40341,
+      "held": []
+    },
+    {
+      "lens": "zone/goodnight-bridge",
+      "rankFile": "zone-goodnight-bridge.json",
+      "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "camera": {
+        "id": "zone/goodnight-bridge",
+        "id0": "zone-goodnight-bridge",
+        "source": {
+          "id": "zone/goodnight-bridge",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "mark": [
+            -44,
+            337.85,
+            -63.6,
+            90
+          ],
+          "feet": {
+            "x": -44,
+            "y": 337.85,
+            "z": -63.6
+          },
+          "headingDegrees": 90,
+          "requestedPitch": -8,
+          "zoom": 1.35,
+          "actualPitch": -0.13962634015954636,
+          "actualYaw": 4.71238898038469,
+          "eyes": [
+            -49.97324614364708,
+            340.18948499891104,
+            -62.980000000000004
+          ],
+          "target": [
+            -30.167884768815675,
+            337.40602297970975,
+            -62.98
+          ],
+          "arm": 6.031948653295326,
+          "heroShown": true,
+          "near": 0.1,
+          "localCells": [
+            "3,4,2",
+            "3,4,3",
+            "3,5,2",
+            "3,5,3"
+          ],
+          "stockSolids": 1268,
+          "fov": 52
+        },
+        "eye": [
+          -49.97324614364708,
+          340.18948499891104,
+          -62.980000000000004
+        ],
+        "at": [
+          -30.167884768815675,
+          337.40602297970975,
+          -62.98
+        ],
+        "hero": {
+          "x": -44,
+          "y": 337.85,
+          "z": -63.6
+        },
+        "W": 960,
+        "H": 600,
+        "phone": false,
+        "triangles": 352410,
+        "vertices": 748110,
+        "cells": 72,
+        "raster": "352410 triangles, 70619 raster candidates; 166698 backface culled"
+      },
+      "selectedTargetCells": [
+        "6,5,1",
+        "6,5,2",
+        "6,6,0",
+        "6,6,1",
+        "6,6,2"
+      ],
+      "owners": [
+        {
+          "cell": "6,6,1",
+          "row": 259875,
+          "piece": "21278",
+          "pieceIndex": 21142,
+          "group": "2581",
+          "center": [
+            141.277,
+            397,
+            -184.72
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "b2ef2c04da9e578210dbd9a81adf64aead0203fdd7adbaa1cc58ccdfda318a5f",
+          "wallPixels": 16188,
+          "distance": 233.7193164132878,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259826,
+          "piece": "21228.1",
+          "pieceIndex": 21093,
+          "group": "2576",
+          "center": [
+            149.2,
+            363.5,
+            -153.524
+          ],
+          "half": [
+            12,
+            18.5,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7c9df9ae784c68216a3884baf7cf63cfc81396f0dbc95cd50e76f9a0123d24b6",
+          "wallPixels": 8486,
+          "distance": 220.0263121197413,
+          "uprightArea": 3700.0
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259830,
+          "piece": "21229",
+          "pieceIndex": 21097,
+          "group": "2576",
+          "center": [
+            151.8,
+            399,
+            -153.524
+          ],
+          "half": [
+            12,
+            17,
+            10.4
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "f39d2f95764152ce3308e7882d562cf7c1ddd0cf0581c2930b0eac1a014363dc",
+          "wallPixels": 4020,
+          "distance": 228.8434737326763,
+          "uprightArea": 3046.3999999999996
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259920,
+          "piece": "21327",
+          "pieceIndex": 21187,
+          "group": "2586",
+          "center": [
+            150.645,
+            389.5,
+            -222.188
+          ],
+          "half": [
+            11.7,
+            15.5,
+            11.7
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7129e82d9c136e06161e80613bd5a0fe21ba56f1152cc849400137ae4da3a291",
+          "wallPixels": 992,
+          "distance": 260.81870109220614,
+          "uprightArea": 2901.6
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259876,
+          "piece": "21279",
+          "pieceIndex": 21143,
+          "group": "2581",
+          "center": [
+            157.072,
+            397,
+            -184.318
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0bc97a991237745ec11995d99469e95fa78272eb2fdc500b0ebc0f4175aaeb81",
+          "wallPixels": 478,
+          "distance": 246.613217020849,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259874,
+          "piece": "21277",
+          "pieceIndex": 21141,
+          "group": "2581",
+          "center": [
+            149.174,
+            347,
+            -184.519
+          ],
+          "half": [
+            13,
+            7,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "c7a50d3de67540d4b4bd95a93ae400e5d43b6413da5c64df76e6088375205814",
+          "wallPixels": 455,
+          "distance": 233.40466422541436,
+          "uprightArea": 1456
+        },
+        {
+          "cell": "6,5,2",
+          "row": 259679,
+          "piece": "21082",
+          "pieceIndex": 20946,
+          "group": "2571",
+          "center": [
+            149.2,
+            354,
+            -123.769
+          ],
+          "half": [
+            13,
+            14,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "13806821774253329753d1ceaec2e072ca21f8b8267296dd8782f9fbea8b7df3",
+          "wallPixels": 215,
+          "distance": 208.7007782088824,
+          "uprightArea": 2912
+        },
+        {
+          "cell": "6,6,2",
+          "row": 259693,
+          "piece": "21096",
+          "pieceIndex": 20960,
+          "group": "2571",
+          "center": [
+            149.2,
+            386.6,
+            -123.769
+          ],
+          "half": [
+            12,
+            13.4,
+            12
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "1fca877187feaba09cf955849960c1eda3ec9f9ace151a4b0f1bd364cab43790",
+          "wallPixels": 204,
+          "distance": 213.3523386397818,
+          "uprightArea": 2572.8
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259879,
+          "piece": "21282",
+          "pieceIndex": 21146,
+          "group": "2581",
+          "center": [
+            148.958,
+            375.8,
+            -176.022
+          ],
+          "half": [
+            4.4,
+            3.8,
+            2.83
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 194
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "18b9ace2a0734dd8aed5ff795262206848967c8e392b1fd4281d418e94cd74eb",
+          "wallPixels": 56,
+          "distance": 231.5604526574153,
+          "uprightArea": 219.792
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259881,
+          "piece": "21284",
+          "pieceIndex": 21148,
+          "group": "2581",
+          "center": [
+            148.958,
+            399.8,
+            -176.022
+          ],
+          "half": [
+            4.4,
+            3.8,
+            2.83
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 194
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "9cd9af0061188014fa7e942cabc5ffe6df59697e5bd91a2165e033debe4688e9",
+          "wallPixels": 28,
+          "distance": 236.44354073427203,
+          "uprightArea": 219.792
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259921,
+          "piece": "21328",
+          "pieceIndex": 21188,
+          "group": "2586",
+          "center": [
+            150.645,
+            419,
+            -222.188
+          ],
+          "half": [
+            10.3,
+            14,
+            10.3
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "163ea01297733d244bda779abcedf701d53c6560a4a1861930d6629ad4ea159c",
+          "wallPixels": 22,
+          "distance": 267.9663509183379,
+          "uprightArea": 2307.2000000000003
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259827,
+          "piece": "21228.2",
+          "pieceIndex": 21094,
+          "group": "2576",
+          "center": [
+            153.75,
+            342.65,
+            -153.524
+          ],
+          "half": [
+            12,
+            2.35,
+            8.45
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "ca706ef1e0a08e6b27eb244d90d9f5419a02cf292601e5513f03819c3bda4baf",
+          "wallPixels": 9,
+          "distance": 222.95163396883999,
+          "uprightArea": 384.46
+        }
+      ],
+      "wallSamples": 31153,
+      "held": []
+    },
+    {
+      "lens": "harbour/wide-3000ms",
+      "rankFile": "harbour-wide-3000ms.json",
+      "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+      "camera": {
+        "id": "harbour/wide-3000ms",
+        "id0": "harbour-wide-3000ms",
+        "source": {
+          "id": "harbour/wide-3000ms",
+          "eye": [
+            3.5083,
+            258.98181,
+            118.24858
+          ],
+          "target": [
+            7.268604861008178,
+            265.152752695181,
+            89.13192542559756
+          ],
+          "hero": {
+            "x": 3.54886,
+            "y": 258.29795,
+            "z": 112.85049
+          },
+          "fov": 52,
+          "trace": {
+            "view": "wide",
+            "elapsed_ms": "2979.53875",
+            "simulation_s": "12.81667",
+            "x": "3.54886",
+            "y": "258.29795",
+            "z": "112.85049",
+            "state": "glide",
+            "grounded": "False",
+            "facing": "2.74486",
+            "yaw": "6.14542",
+            "hands_off": "14.9661",
+            "eye_x": "3.5083",
+            "eye_y": "258.98181",
+            "eye_z": "118.24858",
+            "qx": "-0.10319",
+            "qy": "0.06383",
+            "qz": "-0.00664",
+            "qw": "-0.99259",
+            "fov": "52",
+            "hp": "100",
+            "pitch": "",
+            "vy": "",
+            "opened": "",
+            "spray_quads": "",
+            "scarf_dx": "",
+            "scarf_dy": "",
+            "scarf_dz": ""
+          },
+          "quat": [
+            -0.10318992556397406,
+            0.06382995395627933,
+            -0.006639995210241183,
+            -0.9925892839959783
+          ],
+          "up": [
+            -0.026354792577940753,
+            0.9786154994514189,
+            0.20400276748520743
+          ],
+          "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+        },
+        "eye": [
+          3.5083,
+          258.98181,
+          118.24858
+        ],
+        "at": [
+          7.268604861008178,
+          265.152752695181,
+          89.13192542559756
+        ],
+        "hero": {
+          "x": 3.54886,
+          "y": 258.29795,
+          "z": 112.85049
+        },
+        "W": 960,
+        "H": 600,
+        "phone": false,
+        "triangles": 501912,
+        "vertices": 1057584,
+        "cells": 112,
+        "raster": "501912 triangles, 82290 raster candidates; 249803 backface culled"
+      },
+      "selectedTargetCells": [
+        "6,5,0",
+        "6,5,1",
+        "6,5,2",
+        "6,6,0",
+        "6,6,1",
+        "6,6,2",
+        "6,7,1"
+      ],
+      "owners": [
+        {
+          "cell": "6,6,2",
+          "row": 259693,
+          "piece": "21096",
+          "pieceIndex": 20960,
+          "group": "2571",
+          "center": [
+            149.2,
+            386.6,
+            -123.769
+          ],
+          "half": [
+            12,
+            13.4,
+            12
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "1fca877187feaba09cf955849960c1eda3ec9f9ace151a4b0f1bd364cab43790",
+          "wallPixels": 2832,
+          "distance": 309.9757779195376,
+          "uprightArea": 2572.8
+        },
+        {
+          "cell": "6,6,2",
+          "row": 259787,
+          "piece": "21190",
+          "pieceIndex": 21054,
+          "group": "2571",
+          "center": [
+            149.2,
+            434.45,
+            -123.769
+          ],
+          "half": [
+            9.5,
+            11.55,
+            9.5
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "400d7aa60d987467ac29ca374ac454b0e8ce6cadc30a21a2feac33553f0decd1",
+          "wallPixels": 2045,
+          "distance": 332.54723901999625,
+          "uprightArea": 1755.6000000000001
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259875,
+          "piece": "21278",
+          "pieceIndex": 21142,
+          "group": "2581",
+          "center": [
+            141.277,
+            397,
+            -184.72
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "b2ef2c04da9e578210dbd9a81adf64aead0203fdd7adbaa1cc58ccdfda318a5f",
+          "wallPixels": 1865,
+          "distance": 360.3043101848526,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,2",
+          "row": 259679,
+          "piece": "21082",
+          "pieceIndex": 20946,
+          "group": "2571",
+          "center": [
+            149.2,
+            354,
+            -123.769
+          ],
+          "half": [
+            13,
+            14,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "13806821774253329753d1ceaec2e072ca21f8b8267296dd8782f9fbea8b7df3",
+          "wallPixels": 1426,
+          "distance": 298.03865002516454,
+          "uprightArea": 2912
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259826,
+          "piece": "21228.1",
+          "pieceIndex": 21093,
+          "group": "2576",
+          "center": [
+            149.2,
+            363.5,
+            -153.524
+          ],
+          "half": [
+            12,
+            18.5,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7c9df9ae784c68216a3884baf7cf63cfc81396f0dbc95cd50e76f9a0123d24b6",
+          "wallPixels": 1081,
+          "distance": 325.59247339215705,
+          "uprightArea": 3700.0
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259840,
+          "piece": "21239",
+          "pieceIndex": 21107,
+          "group": "2576",
+          "center": [
+            153.2,
+            437.3,
+            -153.524
+          ],
+          "half": [
+            10,
+            15.7,
+            8.5
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "019a1d729b451a810e942f34afb3c75cfaf8dd68d0b7a625ae4d00db4ac647ef",
+          "wallPixels": 780,
+          "distance": 357.86214828285836,
+          "uprightArea": 2323.6
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259830,
+          "piece": "21229",
+          "pieceIndex": 21097,
+          "group": "2576",
+          "center": [
+            151.8,
+            399,
+            -153.524
+          ],
+          "half": [
+            12,
+            17,
+            10.4
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "f39d2f95764152ce3308e7882d562cf7c1ddd0cf0581c2930b0eac1a014363dc",
+          "wallPixels": 637,
+          "distance": 339.7879589679754,
+          "uprightArea": 3046.3999999999996
+        },
+        {
+          "cell": "6,5,0",
+          "row": 259919,
+          "piece": "21326",
+          "pieceIndex": 21186,
+          "group": "2586",
+          "center": [
+            150.645,
+            357,
+            -222.188
+          ],
+          "half": [
+            13,
+            17,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "27c9e7dc86a3176206e74cc2798a14536adfa5748761a8306f4ce7bd128273e6",
+          "wallPixels": 516,
+          "distance": 383.60635951436274,
+          "uprightArea": 3536
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259920,
+          "piece": "21327",
+          "pieceIndex": 21187,
+          "group": "2586",
+          "center": [
+            150.645,
+            389.5,
+            -222.188
+          ],
+          "half": [
+            11.7,
+            15.5,
+            11.7
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7129e82d9c136e06161e80613bd5a0fe21ba56f1152cc849400137ae4da3a291",
+          "wallPixels": 269,
+          "distance": 393.16824822188084,
+          "uprightArea": 2901.6
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259922,
+          "piece": "21329",
+          "pieceIndex": 21189,
+          "group": "2586",
+          "center": [
+            150.645,
+            443,
+            -222.188
+          ],
+          "half": [
+            8.8,
+            10,
+            8.8
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0fc29a26cf94339c692a281b489eb2622b407b3f22ac7426dd1b17a1a5299394",
+          "wallPixels": 210,
+          "distance": 414.0156612253485,
+          "uprightArea": 1408.0
+        },
+        {
+          "cell": "6,7,1",
+          "row": 259877,
+          "piece": "21280",
+          "pieceIndex": 21144,
+          "group": "2581",
+          "center": [
+            157.072,
+            448.5,
+            -184.318
+          ],
+          "half": [
+            13,
+            8.5,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "d81b108ef1e03455c534b476e2479d63bd1dbe40809b5e0ecb0ed325e0d201f1",
+          "wallPixels": 189,
+          "distance": 388.6457122257526,
+          "uprightArea": 1230.8000000000002
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259874,
+          "piece": "21277",
+          "pieceIndex": 21141,
+          "group": "2581",
+          "center": [
+            149.174,
+            347,
+            -184.519
+          ],
+          "half": [
+            13,
+            7,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "c7a50d3de67540d4b4bd95a93ae400e5d43b6413da5c64df76e6088375205814",
+          "wallPixels": 102,
+          "distance": 347.32392003203944,
+          "uprightArea": 1456
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259883,
+          "piece": "21286",
+          "pieceIndex": 21150,
+          "group": "2581",
+          "center": [
+            148.958,
+            424.8,
+            -176.022
+          ],
+          "half": [
+            4.4,
+            3.8,
+            2.83
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 194
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "5f37fa4dfeaac6bd49944b4d81baf178bc26699543c183b5b719672d26312c3f",
+          "wallPixels": 48,
+          "distance": 367.7587002621454,
+          "uprightArea": 219.792
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259876,
+          "piece": "21279",
+          "pieceIndex": 21143,
+          "group": "2581",
+          "center": [
+            157.072,
+            397,
+            -184.318
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0bc97a991237745ec11995d99469e95fa78272eb2fdc500b0ebc0f4175aaeb81",
+          "wallPixels": 26,
+          "distance": 366.30228781903963,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259828,
+          "piece": "21228.3",
+          "pieceIndex": 21095,
+          "group": "2576",
+          "center": [
+            140.75,
+            342.65,
+            -165.012
+          ],
+          "half": [
+            0.512,
+            2.35,
+            4.55
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "320ff6da2838911ef996abba11c183883dc9944d5527f8aaad6478d8589d9f59",
+          "wallPixels": 13,
+          "distance": 325.68728317007174,
+          "uprightArea": 95.1656
+        }
+      ],
+      "wallSamples": 12039,
+      "held": [
+        {
+          "piece": "21228.0",
+          "wallPixels": 3,
+          "reason": "whole/vertical/shape guard"
+        }
+      ]
+    },
+    {
+      "lens": "archive/wide-2000ms",
+      "rankFile": "archive-wide-2000ms.json",
+      "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "camera": {
+        "id": "archive/wide-2000ms",
+        "id0": "archive-wide-2000ms",
+        "source": {
+          "id": "archive/wide-2000ms",
+          "eye": [
+            -2.85676,
+            256.35975,
+            119.03657
+          ],
+          "target": [
+            17.972792081499566,
+            259.282358813216,
+            97.64526060087695
+          ],
+          "hero": {
+            "x": 0.59213,
+            "y": 255.09753,
+            "z": 114.57376
+          },
+          "fov": 52,
+          "trace": {
+            "view": "wide",
+            "elapsed_ms": "2037.13742",
+            "simulation_s": "11.81667",
+            "x": "0.59213",
+            "y": "255.09753",
+            "z": "114.57376",
+            "state": "glide",
+            "grounded": "False",
+            "facing": "2.22481",
+            "yaw": "5.50323",
+            "hands_off": "14.21596",
+            "eye_x": "-2.85676",
+            "eye_y": "256.35975",
+            "eye_z": "119.03657",
+            "qx": "-0.04518",
+            "qy": "0.37608",
+            "qz": "-0.01836",
+            "qw": "-0.9253",
+            "fov": "52",
+            "hp": "100",
+            "pitch": "",
+            "vy": "",
+            "opened": "",
+            "spray_quads": "",
+            "scarf_dx": "",
+            "scarf_dy": "",
+            "scarf_dz": ""
+          },
+          "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+          "quat": [
+            -0.045180122474442,
+            0.37608101948180944,
+            -0.018360049770490376,
+            -0.9253025083134393
+          ],
+          "up": [
+            -0.06795997325179098,
+            0.9952433302112391,
+            0.06980082883217359
+          ]
+        },
+        "eye": [
+          -2.85676,
+          256.35975,
+          119.03657
+        ],
+        "at": [
+          17.972792081499566,
+          259.282358813216,
+          97.64526060087695
+        ],
+        "hero": {
+          "x": 0.59213,
+          "y": 255.09753,
+          "z": 114.57376
+        },
+        "W": 960,
+        "H": 600,
+        "phone": false,
+        "triangles": 427018,
+        "vertices": 901530,
+        "cells": 88,
+        "raster": "427018 triangles, 66491 raster candidates; 209604 backface culled"
+      },
+      "selectedTargetCells": [
+        "6,5,0",
+        "6,5,1",
+        "6,5,2",
+        "6,6,0",
+        "6,6,1",
+        "6,6,2",
+        "6,7,1"
+      ],
+      "owners": [
+        {
+          "cell": "6,6,2",
+          "row": 259693,
+          "piece": "21096",
+          "pieceIndex": 20960,
+          "group": "2571",
+          "center": [
+            149.2,
+            386.6,
+            -123.769
+          ],
+          "half": [
+            12,
+            13.4,
+            12
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "1fca877187feaba09cf955849960c1eda3ec9f9ace151a4b0f1bd364cab43790",
+          "wallPixels": 2519,
+          "distance": 314.70355225955905,
+          "uprightArea": 2572.8
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259875,
+          "piece": "21278",
+          "pieceIndex": 21142,
+          "group": "2581",
+          "center": [
+            141.277,
+            397,
+            -184.72
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "b2ef2c04da9e578210dbd9a81adf64aead0203fdd7adbaa1cc58ccdfda318a5f",
+          "wallPixels": 1801,
+          "distance": 364.4479036981349,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,2",
+          "row": 259679,
+          "piece": "21082",
+          "pieceIndex": 20946,
+          "group": "2571",
+          "center": [
+            149.2,
+            354,
+            -123.769
+          ],
+          "half": [
+            13,
+            14,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "13806821774253329753d1ceaec2e072ca21f8b8267296dd8782f9fbea8b7df3",
+          "wallPixels": 1369,
+          "distance": 302.6704833722393,
+          "uprightArea": 2912
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259826,
+          "piece": "21228.1",
+          "pieceIndex": 21093,
+          "group": "2576",
+          "center": [
+            149.2,
+            363.5,
+            -153.524
+          ],
+          "half": [
+            12,
+            18.5,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7c9df9ae784c68216a3884baf7cf63cfc81396f0dbc95cd50e76f9a0123d24b6",
+          "wallPixels": 1027,
+          "distance": 329.98417500008236,
+          "uprightArea": 3700.0
+        },
+        {
+          "cell": "6,5,0",
+          "row": 259919,
+          "piece": "21326",
+          "pieceIndex": 21186,
+          "group": "2586",
+          "center": [
+            150.645,
+            357,
+            -222.188
+          ],
+          "half": [
+            13,
+            17,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "27c9e7dc86a3176206e74cc2798a14536adfa5748761a8306f4ce7bd128273e6",
+          "wallPixels": 740,
+          "distance": 387.4602655948671,
+          "uprightArea": 3536
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259830,
+          "piece": "21229",
+          "pieceIndex": 21097,
+          "group": "2576",
+          "center": [
+            151.8,
+            399,
+            -153.524
+          ],
+          "half": [
+            12,
+            17,
+            10.4
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "f39d2f95764152ce3308e7882d562cf7c1ddd0cf0581c2930b0eac1a014363dc",
+          "wallPixels": 597,
+          "distance": 344.3170321847076,
+          "uprightArea": 3046.3999999999996
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259920,
+          "piece": "21327",
+          "pieceIndex": 21187,
+          "group": "2586",
+          "center": [
+            150.645,
+            389.5,
+            -222.188
+          ],
+          "half": [
+            11.7,
+            15.5,
+            11.7
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7129e82d9c136e06161e80613bd5a0fe21ba56f1152cc849400137ae4da3a291",
+          "wallPixels": 571,
+          "distance": 397.1439583637714,
+          "uprightArea": 2901.6
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259840,
+          "piece": "21239",
+          "pieceIndex": 21107,
+          "group": "2576",
+          "center": [
+            153.2,
+            437.3,
+            -153.524
+          ],
+          "half": [
+            10,
+            15.7,
+            8.5
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "019a1d729b451a810e942f34afb3c75cfaf8dd68d0b7a625ae4d00db4ac647ef",
+          "wallPixels": 415,
+          "distance": 362.46703399134793,
+          "uprightArea": 2323.6
+        },
+        {
+          "cell": "6,7,1",
+          "row": 259877,
+          "piece": "21280",
+          "pieceIndex": 21144,
+          "group": "2581",
+          "center": [
+            157.072,
+            448.5,
+            -184.318
+          ],
+          "half": [
+            13,
+            8.5,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "d81b108ef1e03455c534b476e2479d63bd1dbe40809b5e0ecb0ed325e0d201f1",
+          "wallPixels": 194,
+          "distance": 393.08914902994337,
+          "uprightArea": 1230.8000000000002
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259922,
+          "piece": "21329",
+          "pieceIndex": 21189,
+          "group": "2586",
+          "center": [
+            150.645,
+            443,
+            -222.188
+          ],
+          "half": [
+            8.8,
+            10,
+            8.8
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0fc29a26cf94339c692a281b489eb2622b407b3f22ac7426dd1b17a1a5299394",
+          "wallPixels": 172,
+          "distance": 418.1286649045303,
+          "uprightArea": 1408.0
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259874,
+          "piece": "21277",
+          "pieceIndex": 21141,
+          "group": "2581",
+          "center": [
+            149.174,
+            347,
+            -184.519
+          ],
+          "half": [
+            13,
+            7,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "c7a50d3de67540d4b4bd95a93ae400e5d43b6413da5c64df76e6088375205814",
+          "wallPixels": 165,
+          "distance": 351.390083787612,
+          "uprightArea": 1456
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259883,
+          "piece": "21286",
+          "pieceIndex": 21150,
+          "group": "2581",
+          "center": [
+            148.958,
+            424.8,
+            -176.022
+          ],
+          "half": [
+            4.4,
+            3.8,
+            2.83
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 194
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "5f37fa4dfeaac6bd49944b4d81baf178bc26699543c183b5b719672d26312c3f",
+          "wallPixels": 53,
+          "distance": 372.12820224267466,
+          "uprightArea": 219.792
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259876,
+          "piece": "21279",
+          "pieceIndex": 21143,
+          "group": "2581",
+          "center": [
+            157.072,
+            397,
+            -184.318
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0bc97a991237745ec11995d99469e95fa78272eb2fdc500b0ebc0f4175aaeb81",
+          "wallPixels": 36,
+          "distance": 370.6492726757804,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259828,
+          "piece": "21228.3",
+          "pieceIndex": 21095,
+          "group": "2576",
+          "center": [
+            140.75,
+            342.65,
+            -165.012
+          ],
+          "half": [
+            0.512,
+            2.35,
+            4.55
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "320ff6da2838911ef996abba11c183883dc9944d5527f8aaad6478d8589d9f59",
+          "wallPixels": 3,
+          "distance": 329.7764377298733,
+          "uprightArea": 95.1656
+        }
+      ],
+      "wallSamples": 9662,
+      "held": [
+        {
+          "piece": "21228.0",
+          "wallPixels": 2,
+          "reason": "whole/vertical/shape guard"
+        }
+      ]
+    },
+    {
+      "lens": "golden/whole-city",
+      "rankFile": "golden-whole-city.json",
+      "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+      "camera": {
+        "id": "golden/whole-city",
+        "id0": "golden-whole-city",
+        "source": {
+          "id": "golden/whole-city",
+          "kind": "authored fixed source lens",
+          "hero": {
+            "x": 520,
+            "y": 327,
+            "z": 560
+          },
+          "eye": [
+            520,
+            330,
+            560
+          ],
+          "target": [
+            0,
+            235,
+            0
+          ],
+          "fov": 46
+        },
+        "eye": [
+          520,
+          330,
+          560
+        ],
+        "at": [
+          0,
+          235,
+          0
+        ],
+        "hero": {
+          "x": 520,
+          "y": 327,
+          "z": 560
+        },
+        "W": 960,
+        "H": 600,
+        "phone": false,
+        "triangles": 1425187,
+        "vertices": 3076821,
+        "cells": 327,
+        "raster": "1425187 triangles, 291206 raster candidates; 659130 backface culled"
+      },
+      "selectedTargetCells": [
+        "3,5,2",
+        "6,5,0",
+        "6,5,1",
+        "6,5,2",
+        "6,6,0",
+        "6,6,1",
+        "6,6,2",
+        "6,7,1",
+        "7,6,0",
+        "7,6,1"
+      ],
+      "owners": [
+        {
+          "cell": "6,6,2",
+          "row": 259787,
+          "piece": "21190",
+          "pieceIndex": 21054,
+          "group": "2571",
+          "center": [
+            149.2,
+            434.45,
+            -123.769
+          ],
+          "half": [
+            9.5,
+            11.55,
+            9.5
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "400d7aa60d987467ac29ca374ac454b0e8ce6cadc30a21a2feac33553f0decd1",
+          "wallPixels": 559,
+          "distance": 784.8200353335789,
+          "uprightArea": 1755.6000000000001
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259840,
+          "piece": "21239",
+          "pieceIndex": 21107,
+          "group": "2576",
+          "center": [
+            153.2,
+            437.3,
+            -153.524
+          ],
+          "half": [
+            10,
+            15.7,
+            8.5
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "019a1d729b451a810e942f34afb3c75cfaf8dd68d0b7a625ae4d00db4ac647ef",
+          "wallPixels": 453,
+          "distance": 809.4269754437395,
+          "uprightArea": 2323.6
+        },
+        {
+          "cell": "6,6,2",
+          "row": 259693,
+          "piece": "21096",
+          "pieceIndex": 20960,
+          "group": "2571",
+          "center": [
+            149.2,
+            386.6,
+            -123.769
+          ],
+          "half": [
+            12,
+            13.4,
+            12
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "1fca877187feaba09cf955849960c1eda3ec9f9ace151a4b0f1bd364cab43790",
+          "wallPixels": 302,
+          "distance": 779.8950220132194,
+          "uprightArea": 2572.8
+        },
+        {
+          "cell": "7,6,1",
+          "row": 260225,
+          "piece": "21583",
+          "pieceIndex": 21440,
+          "group": "2633",
+          "center": [
+            241,
+            405.3,
+            -146
+          ],
+          "half": [
+            6,
+            9.5,
+            5
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 113
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "5eba5ed209a9ee327bb1c58be5e31e20b2e1b2a4aa82b008df9998466464a8a9",
+          "wallPixels": 298,
+          "distance": 762.8545667425739,
+          "uprightArea": 836.0
+        },
+        {
+          "cell": "6,7,1",
+          "row": 259877,
+          "piece": "21280",
+          "pieceIndex": 21144,
+          "group": "2581",
+          "center": [
+            157.072,
+            448.5,
+            -184.318
+          ],
+          "half": [
+            13,
+            8.5,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "d81b108ef1e03455c534b476e2479d63bd1dbe40809b5e0ecb0ed325e0d201f1",
+          "wallPixels": 157,
+          "distance": 836.5215288968957,
+          "uprightArea": 1230.8000000000002
+        },
+        {
+          "cell": "7,6,1",
+          "row": 260217,
+          "piece": "21575",
+          "pieceIndex": 21432,
+          "group": "2629",
+          "center": [
+            240,
+            402.8,
+            -192
+          ],
+          "half": [
+            7,
+            7,
+            6
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.7313537016191705,
+            "z": 0,
+            "w": 0.6819983600624985
+          },
+          "paint": {
+            "as": 25,
+            "tint": 113
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "011686acdff4bf584f9aa4d37c8dacc04396a0ed416315d306a60cd62609112f",
+          "wallPixels": 144,
+          "distance": 805.7318660696001,
+          "uprightArea": 728
+        },
+        {
+          "cell": "6,5,0",
+          "row": 259919,
+          "piece": "21326",
+          "pieceIndex": 21186,
+          "group": "2586",
+          "center": [
+            150.645,
+            357,
+            -222.188
+          ],
+          "half": [
+            13,
+            17,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "27c9e7dc86a3176206e74cc2798a14536adfa5748761a8306f4ce7bd128273e6",
+          "wallPixels": 99,
+          "distance": 865.4306346374618,
+          "uprightArea": 3536
+        },
+        {
+          "cell": "7,6,1",
+          "row": 260221,
+          "piece": "21579",
+          "pieceIndex": 21436,
+          "group": "2631",
+          "center": [
+            240,
+            400.8,
+            -166
+          ],
+          "half": [
+            6.5,
+            5,
+            7
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.6819983600624985,
+            "z": 0,
+            "w": 0.7313537016191705
+          },
+          "paint": {
+            "as": 25,
+            "tint": 113
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "ecf184856b9a0241e909df3da8bab659b12e28eb361d3edf3f80c7aeab5014f8",
+          "wallPixels": 84,
+          "distance": 781.3377246748041,
+          "uprightArea": 540.0
+        },
+        {
+          "cell": "7,6,0",
+          "row": 260213,
+          "piece": "21571",
+          "pieceIndex": 21428,
+          "group": "2627",
+          "center": [
+            238,
+            404.8,
+            -222
+          ],
+          "half": [
+            6.5,
+            9,
+            7.5
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 113
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "8dcd16d5deb3b4548e4e7ff564b68f6afd11b5a37c844aecc512b9d1bf7178ad",
+          "wallPixels": 56,
+          "distance": 834.6514482105689,
+          "uprightArea": 1008.0
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259874,
+          "piece": "21277",
+          "pieceIndex": 21141,
+          "group": "2581",
+          "center": [
+            149.174,
+            347,
+            -184.519
+          ],
+          "half": [
+            13,
+            7,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "c7a50d3de67540d4b4bd95a93ae400e5d43b6413da5c64df76e6088375205814",
+          "wallPixels": 38,
+          "distance": 831.9311652035882,
+          "uprightArea": 1456
+        },
+        {
+          "cell": "3,5,2",
+          "row": 327985,
+          "piece": "58473",
+          "pieceIndex": 58206,
+          "group": "6486",
+          "center": [
+            -3.759,
+            368.65,
+            -111.446
+          ],
+          "half": [
+            3.7415,
+            3.5,
+            2.2
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.06540312923014306,
+            "z": 0,
+            "w": 0.9978589232386035
+          },
+          "paint": {
+            "as": 25,
+            "tint": 77
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "bffd91fc585259c14562089e0080699ea801cdd605b5d93430df09069d3606cc",
+          "wallPixels": 32,
+          "distance": 852.4418123819362,
+          "uprightArea": 166.362
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259876,
+          "piece": "21279",
+          "pieceIndex": 21143,
+          "group": "2581",
+          "center": [
+            157.072,
+            397,
+            -184.318
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0bc97a991237745ec11995d99469e95fa78272eb2fdc500b0ebc0f4175aaeb81",
+          "wallPixels": 20,
+          "distance": 830.7918020226247,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "3,5,2",
+          "row": 327989,
+          "piece": "58477",
+          "pieceIndex": 58210,
+          "group": "6486",
+          "center": [
+            -11.021,
+            369.608,
+            -113.392
+          ],
+          "half": [
+            3.7415,
+            3.5,
+            2.2
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.19509032201612825,
+            "z": 0,
+            "w": 0.9807852804032304
+          },
+          "paint": {
+            "as": 25,
+            "tint": 77
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "00a90b520106c132eed45df01dafe42d76b4686725166b71a3a5c4c67d2cffb5",
+          "wallPixels": 18,
+          "distance": 858.4922141574727,
+          "uprightArea": 166.362
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259922,
+          "piece": "21329",
+          "pieceIndex": 21189,
+          "group": "2586",
+          "center": [
+            150.645,
+            443,
+            -222.188
+          ],
+          "half": [
+            8.8,
+            10,
+            8.8
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "0fc29a26cf94339c692a281b489eb2622b407b3f22ac7426dd1b17a1a5299394",
+          "wallPixels": 16,
+          "distance": 872.3589762070429,
+          "uprightArea": 1408.0
+        },
+        {
+          "cell": "6,5,2",
+          "row": 259679,
+          "piece": "21082",
+          "pieceIndex": 20946,
+          "group": "2571",
+          "center": [
+            149.2,
+            354,
+            -123.769
+          ],
+          "half": [
+            13,
+            14,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "13806821774253329753d1ceaec2e072ca21f8b8267296dd8782f9fbea8b7df3",
+          "wallPixels": 11,
+          "distance": 778.2086387087977,
+          "uprightArea": 2912
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259830,
+          "piece": "21229",
+          "pieceIndex": 21097,
+          "group": "2576",
+          "center": [
+            151.8,
+            399,
+            -153.524
+          ],
+          "half": [
+            12,
+            17,
+            10.4
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "f39d2f95764152ce3308e7882d562cf7c1ddd0cf0581c2930b0eac1a014363dc",
+          "wallPixels": 2,
+          "distance": 805.8838244908505,
+          "uprightArea": 3046.3999999999996
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259920,
+          "piece": "21327",
+          "pieceIndex": 21187,
+          "group": "2586",
+          "center": [
+            150.645,
+            389.5,
+            -222.188
+          ],
+          "half": [
+            11.7,
+            15.5,
+            11.7
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7129e82d9c136e06161e80613bd5a0fe21ba56f1152cc849400137ae4da3a291",
+          "wallPixels": 1,
+          "distance": 867.0533048025363,
+          "uprightArea": 2901.6
+        }
+      ],
+      "wallSamples": 2290,
+      "held": []
+    },
+    {
+      "lens": "harbour/wide-1500ms",
+      "rankFile": "harbour-wide-1500ms.json",
+      "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "camera": {
+        "id": "harbour/wide-1500ms",
+        "id0": "harbour-wide-1500ms",
+        "source": {
+          "id": "harbour/wide-1500ms",
+          "eye": [
+            -5.26224,
+            255.17439,
+            118.58041
+          ],
+          "target": [
+            20.025391362294002,
+            255.50761895278998,
+            102.44273177326157
+          ],
+          "hero": {
+            "x": -1.10273,
+            "y": 253.46042,
+            "z": 115.18183
+          },
+          "fov": 52,
+          "trace": {
+            "view": "wide",
+            "elapsed_ms": "1502.40496",
+            "simulation_s": "11.36667",
+            "x": "-1.10273",
+            "y": "253.46042",
+            "z": "115.18183",
+            "state": "glide",
+            "grounded": "False",
+            "facing": "2.13525",
+            "yaw": "5.27709",
+            "hands_off": "13.5161",
+            "eye_x": "-5.26224",
+            "eye_y": "255.17439",
+            "eye_z": "118.58041",
+            "qx": "-0.00487",
+            "qy": "0.48064",
+            "qz": "-0.00267",
+            "qw": "-0.8769",
+            "fov": "52",
+            "hp": "100",
+            "pitch": "",
+            "vy": "",
+            "opened": "",
+            "spray_quads": "",
+            "scarf_dx": "",
+            "scarf_dy": "",
+            "scarf_dz": ""
+          },
+          "quat": [
+            -0.004870001788751986,
+            0.4806401765391693,
+            -0.0026700009806915406,
+            -0.8769003220855475
+          ],
+          "up": [
+            -0.00936408647885793,
+            0.9999383083546813,
+            0.005974392788788944
+          ],
+          "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+        },
+        "eye": [
+          -5.26224,
+          255.17439,
+          118.58041
+        ],
+        "at": [
+          20.025391362294002,
+          255.50761895278998,
+          102.44273177326157
+        ],
+        "hero": {
+          "x": -1.10273,
+          "y": 253.46042,
+          "z": 115.18183
+        },
+        "W": 960,
+        "H": 600,
+        "phone": false,
+        "triangles": 474470,
+        "vertices": 1000590,
+        "cells": 89,
+        "raster": "474470 triangles, 73458 raster candidates; 232225 backface culled"
+      },
+      "selectedTargetCells": [
+        "6,5,0",
+        "6,5,1",
+        "6,5,2",
+        "6,6,0",
+        "6,6,1",
+        "6,6,2"
+      ],
+      "owners": [
+        {
+          "cell": "6,5,2",
+          "row": 259679,
+          "piece": "21082",
+          "pieceIndex": 20946,
+          "group": "2571",
+          "center": [
+            149.2,
+            354,
+            -123.769
+          ],
+          "half": [
+            13,
+            14,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "13806821774253329753d1ceaec2e072ca21f8b8267296dd8782f9fbea8b7df3",
+          "wallPixels": 1926,
+          "distance": 303.90511891878,
+          "uprightArea": 2912
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259826,
+          "piece": "21228.1",
+          "pieceIndex": 21093,
+          "group": "2576",
+          "center": [
+            149.2,
+            363.5,
+            -153.524
+          ],
+          "half": [
+            12,
+            18.5,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7c9df9ae784c68216a3884baf7cf63cfc81396f0dbc95cd50e76f9a0123d24b6",
+          "wallPixels": 1302,
+          "distance": 331.109998805741,
+          "uprightArea": 3700.0
+        },
+        {
+          "cell": "6,5,0",
+          "row": 259919,
+          "piece": "21326",
+          "pieceIndex": 21186,
+          "group": "2586",
+          "center": [
+            150.645,
+            357,
+            -222.188
+          ],
+          "half": [
+            13,
+            17,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "27c9e7dc86a3176206e74cc2798a14536adfa5748761a8306f4ce7bd128273e6",
+          "wallPixels": 1173,
+          "distance": 388.3279948577205,
+          "uprightArea": 3536
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259920,
+          "piece": "21327",
+          "pieceIndex": 21187,
+          "group": "2586",
+          "center": [
+            150.645,
+            389.5,
+            -222.188
+          ],
+          "half": [
+            11.7,
+            15.5,
+            11.7
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7129e82d9c136e06161e80613bd5a0fe21ba56f1152cc849400137ae4da3a291",
+          "wallPixels": 1069,
+          "distance": 398.0873600608512,
+          "uprightArea": 2901.6
+        },
+        {
+          "cell": "6,6,1",
+          "row": 259875,
+          "piece": "21278",
+          "pieceIndex": 21142,
+          "group": "2581",
+          "center": [
+            141.277,
+            397,
+            -184.72
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "b2ef2c04da9e578210dbd9a81adf64aead0203fdd7adbaa1cc58ccdfda318a5f",
+          "wallPixels": 519,
+          "distance": 365.48514500293686,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259874,
+          "piece": "21277",
+          "pieceIndex": 21141,
+          "group": "2581",
+          "center": [
+            149.174,
+            347,
+            -184.519
+          ],
+          "half": [
+            13,
+            7,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "c7a50d3de67540d4b4bd95a93ae400e5d43b6413da5c64df76e6088375205814",
+          "wallPixels": 182,
+          "distance": 352.35173792612096,
+          "uprightArea": 1456
+        },
+        {
+          "cell": "6,6,2",
+          "row": 259693,
+          "piece": "21096",
+          "pieceIndex": 20960,
+          "group": "2571",
+          "center": [
+            149.2,
+            386.6,
+            -123.769
+          ],
+          "half": [
+            12,
+            13.4,
+            12
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7082289509391513,
+            "z": 0,
+            "w": 0.705982827731404
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "1fca877187feaba09cf955849960c1eda3ec9f9ace151a4b0f1bd364cab43790",
+          "wallPixels": 83,
+          "distance": 316.01346660710175,
+          "uprightArea": 2572.8
+        }
+      ],
+      "wallSamples": 6254,
+      "held": []
+    },
+    {
+      "lens": "golden/train-bridge",
+      "rankFile": "golden-train-bridge.json",
+      "rankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "camera": {
+        "id": "golden/train-bridge",
+        "id0": "golden-train-bridge",
+        "source": {
+          "id": "golden/train-bridge",
+          "kind": "authored fixed source lens",
+          "hero": null,
+          "eye": [
+            70,
+            290,
+            60
+          ],
+          "target": [
+            0,
+            270,
+            -120
+          ],
+          "fov": 54
+        },
+        "eye": [
+          70,
+          290,
+          60
+        ],
+        "at": [
+          0,
+          270,
+          -120
+        ],
+        "hero": {
+          "x": 70,
+          "y": 287,
+          "z": 60
+        },
+        "W": 960,
+        "H": 600,
+        "phone": false,
+        "triangles": 498214,
+        "vertices": 1054698,
+        "cells": 113,
+        "raster": "498214 triangles, 93187 raster candidates; 240372 backface culled"
+      },
+      "selectedTargetCells": [
+        "6,5,0",
+        "6,5,1",
+        "6,6,0",
+        "6,6,1"
+      ],
+      "owners": [
+        {
+          "cell": "6,6,1",
+          "row": 259875,
+          "piece": "21278",
+          "pieceIndex": 21142,
+          "group": "2581",
+          "center": [
+            141.277,
+            397,
+            -184.72
+          ],
+          "half": [
+            13,
+            43,
+            5.1
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "b2ef2c04da9e578210dbd9a81adf64aead0203fdd7adbaa1cc58ccdfda318a5f",
+          "wallPixels": 1093,
+          "distance": 276.4367723892753,
+          "uprightArea": 6226.400000000001
+        },
+        {
+          "cell": "6,5,0",
+          "row": 259919,
+          "piece": "21326",
+          "pieceIndex": 21186,
+          "group": "2586",
+          "center": [
+            150.645,
+            357,
+            -222.188
+          ],
+          "half": [
+            13,
+            17,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "27c9e7dc86a3176206e74cc2798a14536adfa5748761a8306f4ce7bd128273e6",
+          "wallPixels": 409,
+          "distance": 301.0360167305567,
+          "uprightArea": 3536
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259826,
+          "piece": "21228.1",
+          "pieceIndex": 21093,
+          "group": "2576",
+          "center": [
+            149.2,
+            363.5,
+            -153.524
+          ],
+          "half": [
+            12,
+            18.5,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0,
+            "w": 0.7071067811865476
+          },
+          "paint": {
+            "as": 25,
+            "tint": 140
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7c9df9ae784c68216a3884baf7cf63cfc81396f0dbc95cd50e76f9a0123d24b6",
+          "wallPixels": 150,
+          "distance": 239.30605628775882,
+          "uprightArea": 3700.0
+        },
+        {
+          "cell": "6,5,1",
+          "row": 259874,
+          "piece": "21277",
+          "pieceIndex": 21141,
+          "group": "2581",
+          "center": [
+            149.174,
+            347,
+            -184.519
+          ],
+          "half": [
+            13,
+            7,
+            13
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6980467026329249,
+            "z": 0,
+            "w": 0.716052233390345
+          },
+          "paint": {
+            "as": 25,
+            "tint": 123
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "c7a50d3de67540d4b4bd95a93ae400e5d43b6413da5c64df76e6088375205814",
+          "wallPixels": 73,
+          "distance": 263.26234754898013,
+          "uprightArea": 1456
+        },
+        {
+          "cell": "6,6,0",
+          "row": 259920,
+          "piece": "21327",
+          "pieceIndex": 21187,
+          "group": "2586",
+          "center": [
+            150.645,
+            389.5,
+            -222.188
+          ],
+          "half": [
+            11.7,
+            15.5,
+            11.7
+          ],
+          "rot": {
+            "x": 0,
+            "y": 0.6542327688711171,
+            "z": 0,
+            "w": 0.7562932527368147
+          },
+          "paint": {
+            "as": 25,
+            "tint": 244
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "7129e82d9c136e06161e80613bd5a0fe21ba56f1152cc849400137ae4da3a291",
+          "wallPixels": 68,
+          "distance": 309.89342259718904,
+          "uprightArea": 2901.6
+        }
+      ],
+      "wallSamples": 1793,
+      "held": []
+    },
+    {
+      "lens": "golden/tea-hill",
+      "rankFile": "golden-tea-hill.json",
+      "rankPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+      "camera": {
+        "id": "golden/tea-hill",
+        "id0": "golden-tea-hill",
+        "source": {
+          "id": "golden/tea-hill",
+          "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+          "mark": "tea-terraces/stop",
+          "feet": {
+            "x": 236.6548170065829,
+            "y": 422.05,
+            "z": -14.843199626680548
+          },
+          "headingDegrees": -90,
+          "requestedPitch": -4,
+          "zoom": 1.7,
+          "actualPitch": -0.06981317007977318,
+          "actualYaw": 1.5707963267948966,
+          "eyes": [
+            244.08955572888217,
+            424.0698875764834,
+            -15.463199626680547
+          ],
+          "target": [
+            224.1382747236857,
+            422.6747581016009,
+            -15.463199626680549
+          ],
+          "arm": 7.452893596519277,
+          "heroShown": true,
+          "near": 0.1,
+          "localCells": [
+            "7,6,3",
+            "7,6,4"
+          ],
+          "stockSolids": 1332,
+          "fov": 52,
+          "eye": [
+            244.08955572888217,
+            424.0698875764834,
+            -15.463199626680547
+          ],
+          "hero": {
+            "x": 236.6548170065829,
+            "y": 422.05,
+            "z": -14.843199626680548
+          }
+        },
+        "eye": [
+          244.08955572888217,
+          424.0698875764834,
+          -15.463199626680547
+        ],
+        "at": [
+          224.1382747236857,
+          422.6747581016009,
+          -15.463199626680549
+        ],
+        "hero": {
+          "x": 236.6548170065829,
+          "y": 422.05,
+          "z": -14.843199626680548
+        },
+        "W": 960,
+        "H": 600,
+        "phone": false,
+        "triangles": 456414,
+        "vertices": 968622,
+        "cells": 111,
+        "raster": "456414 triangles, 85916 raster candidates; 208405 backface culled"
+      },
+      "selectedTargetCells": [
+        "3,5,2"
+      ],
+      "owners": [
+        {
+          "cell": "3,5,2",
+          "row": 327985,
+          "piece": "58473",
+          "pieceIndex": 58206,
+          "group": "6486",
+          "center": [
+            -3.759,
+            368.65,
+            -111.446
+          ],
+          "half": [
+            3.7415,
+            3.5,
+            2.2
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.06540312923014306,
+            "z": 0,
+            "w": 0.9978589232386035
+          },
+          "paint": {
+            "as": 25,
+            "tint": 77
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "bffd91fc585259c14562089e0080699ea801cdd605b5d93430df09069d3606cc",
+          "wallPixels": 115,
+          "distance": 271.50132317060144,
+          "uprightArea": 166.362
+        },
+        {
+          "cell": "3,5,2",
+          "row": 327989,
+          "piece": "58477",
+          "pieceIndex": 58210,
+          "group": "6486",
+          "center": [
+            -11.021,
+            369.608,
+            -113.392
+          ],
+          "half": [
+            3.7415,
+            3.5,
+            2.2
+          ],
+          "rot": {
+            "x": 0,
+            "y": -0.19509032201612825,
+            "z": 0,
+            "w": 0.9807852804032304
+          },
+          "paint": {
+            "as": 25,
+            "tint": 77
+          },
+          "was": null,
+          "near": false,
+          "inside": false,
+          "hull": false,
+          "since": null,
+          "far": true,
+          "phone": true,
+          "staticSkyline": false,
+          "nativeMeshHash": "00a90b520106c132eed45df01dafe42d76b4686725166b71a3a5c4c67d2cffb5",
+          "wallPixels": 33,
+          "distance": 278.6351427678319,
+          "uprightArea": 166.362
+        }
+      ],
+      "wallSamples": 148,
+      "held": []
+    }
+  ],
+  "scope": "Existing source office-pane material code 25. Current physical row and exact historical first-hit camera mesh/cover rejoin. Office bands have their own procedural storey/room/illuminated desk path, NOT residential address ledger; no invented windows or physical openings. Source-only queue for H21 actual renderer tests."
+}

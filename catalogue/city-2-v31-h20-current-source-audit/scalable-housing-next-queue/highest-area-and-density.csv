@@ -1,0 +1,301 @@
+rankType,rank,sourceGroup,owners,sourceUprightM2,rawClosedAddresses,authoredClearWallSamples,exactDimensionPhaseSignatures,sourceLocationCounts
+authored-screen,1,477,1,237.6,9,298,1,{'radio-lane': 1}
+authored-screen,2,2538,1,172.92,4,278,1,{'unassigned': 1}
+authored-screen,3,493,1,345.6,29,258,1,{'radio-lane': 1}
+authored-screen,4,3764,1,133.06,6,248,1,{'unassigned': 1}
+authored-screen,5,1889,1,2056.19,169,246,1,{'drowned-market': 1}
+authored-screen,6,3762,1,123.7,10,240,1,{'unassigned': 1}
+authored-screen,7,1370,3,236.94,17,226,3,{'unassigned': 3}
+authored-screen,8,1895,1,1936.62,166,224,1,{'unassigned': 1}
+authored-screen,9,2068,1,654.74,58,218,1,{'yard-stair': 1}
+authored-screen,10,3763,1,124.05,12,213,1,{'unassigned': 1}
+authored-screen,11,2696,1,273.69,15,210,1,{'engine-row': 1}
+authored-screen,12,498,1,349.44,21,198,1,{'lantern-terrace': 1}
+authored-screen,13,2779,1,427.28,48,196,1,{'dragon-gate': 1}
+authored-screen,14,2074,1,289.55,23,193,1,{'sign-yard': 1}
+authored-screen,15,495,1,669.6,63,191,1,{'lantern-terrace': 1}
+authored-screen,16,1910,1,2021.63,168,189,1,{'unassigned': 1}
+authored-screen,17,490,1,677.04,50,185,1,{'lantern-terrace': 1}
+authored-screen,18,1366,3,277.18,19,181,3,{'unassigned': 3}
+authored-screen,19,260,1,83.52,8,176,1,{'unassigned': 1}
+authored-screen,20,2592,1,1830.4,98,165,1,{'four-towers': 1}
+authored-screen,21,474,1,345.6,21,157,1,{'radio-lane': 1}
+authored-screen,22,2659,2,255.24,15,154,2,{'unassigned': 2}
+authored-screen,23,3487,1,123.44,10,143,1,{'engine-row': 1}
+authored-screen,24,259,1,83.52,8,141,1,{'unassigned': 1}
+authored-screen,25,2561,1,143.0,14,138,1,{'engine-row': 1}
+authored-screen,26,3758,1,68.71,5,137,1,{'unassigned': 1}
+authored-screen,27,3752,1,68.6,8,135,1,{'unassigned': 1}
+authored-screen,28,2564,1,143.0,8,133,1,{'engine-row': 1}
+authored-screen,29,1665,8,1341.52,42,123,4,{'riverside': 8}
+authored-screen,30,2666,1,1997.46,146,118,1,{'station-road': 1}
+authored-screen,31,1365,3,277.18,18,114,3,{'unassigned': 3}
+authored-screen,32,1892,1,1685.98,157,110,1,{'unassigned': 1}
+authored-screen,33,467,1,677.04,49,110,1,{'dragon-gate': 1}
+authored-screen,34,2061,1,655.24,54,105,1,{'yard-stair': 1}
+authored-screen,35,1369,3,275.16,17,102,2,{'unassigned': 3}
+authored-screen,36,2062,1,543.6,49,101,1,{'yard-stair': 1}
+authored-screen,37,2066,1,497.76,44,99,1,{'yard-stair': 1}
+authored-screen,38,1268,3,238.08,20,98,2,{'rope-street': 3}
+authored-screen,39,1260,3,271.65,20,97,2,{'rope-street': 3}
+authored-screen,40,1205,3,242.55,20,96,3,{'rope-street': 3}
+authored-screen,41,1265,3,247.58,19,92,2,{'rope-street': 3}
+authored-screen,42,1269,3,242.83,17,92,3,{'rope-street': 3}
+authored-screen,43,2067,1,396.6,34,91,1,{'yard-stair': 1}
+authored-screen,44,249,1,153.12,8,90,1,{'under-market': 1}
+authored-screen,45,1243,3,282.71,19,88,2,{'west-market': 3}
+authored-screen,46,1262,3,277.18,19,88,3,{'rope-street': 3}
+authored-screen,47,2101,1,278.35,27,84,1,{'goodnight-bridge-west': 1}
+authored-screen,48,1258,3,271.65,20,84,2,{'rope-street': 3}
+authored-screen,49,1266,3,242.83,20,82,3,{'rope-street': 3}
+authored-screen,50,497,1,237.6,16,81,1,{'radio-lane': 1}
+authored-screen,51,896,3,270.96,19,80,2,{'unassigned': 3}
+authored-screen,52,3794,1,75.29,8,79,1,{'unassigned': 1}
+authored-screen,53,5051,34,1815.28,123,74,34,{'unassigned': 34}
+authored-screen,54,1722,1,230.48,17,74,1,{'yard-stair': 1}
+authored-screen,55,3782,1,124.31,10,70,1,{'unassigned': 1}
+authored-screen,56,1229,3,242.83,18,67,3,{'west-market': 3}
+authored-screen,57,3795,1,75.35,10,65,1,{'unassigned': 1}
+authored-screen,58,1232,3,277.18,19,64,3,{'unassigned': 3}
+authored-screen,59,1255,3,271.65,14,64,2,{'unassigned': 3}
+authored-screen,60,1721,1,230.48,18,62,1,{'yard-stair': 1}
+authored-screen,61,1179,3,281.42,16,62,2,{'unassigned': 3}
+authored-screen,62,1429,3,277.18,12,62,3,{'unassigned': 3}
+authored-screen,63,2605,1,226.8,12,62,1,{'kite-roofs': 1}
+authored-screen,64,1702,1,230.48,24,61,1,{'foundry-rolls': 1}
+authored-screen,65,1246,3,282.71,18,61,2,{'unassigned': 3}
+authored-screen,66,1063,3,273.43,18,61,2,{'unassigned': 3}
+authored-screen,67,1245,3,277.18,17,61,3,{'unassigned': 3}
+authored-screen,68,250,1,153.12,8,61,1,{'under-market': 1}
+authored-screen,69,1231,3,282.71,16,60,2,{'unassigned': 3}
+authored-screen,70,1238,3,282.71,16,60,2,{'unassigned': 3}
+authored-screen,71,3746,1,68.49,3,60,1,{'unassigned': 1}
+authored-screen,72,1228,3,242.83,20,59,3,{'west-market': 3}
+authored-screen,73,3798,1,146.01,15,59,1,{'unassigned': 1}
+authored-screen,74,3134,1,75.61,8,59,1,{'west-market': 1}
+authored-screen,75,2606,1,498.0,48,57,1,{'kite-roofs': 1}
+authored-screen,76,1098,3,282.71,19,57,2,{'unassigned': 3}
+authored-screen,77,2098,1,236.55,22,56,1,{'goodnight-bridge-west': 1}
+authored-screen,78,906,3,281.98,18,56,2,{'unassigned': 3}
+authored-screen,79,903,3,271.03,17,56,2,{'unassigned': 3}
+authored-screen,80,3135,1,72.11,6,55,1,{'west-market': 1}
+authored-screen,81,3132,1,74.66,4,55,1,{'west-market': 1}
+authored-screen,82,1101,3,276.54,12,54,3,{'unassigned': 3}
+authored-screen,83,1187,3,281.75,20,53,2,{'unassigned': 3}
+authored-screen,84,1147,3,277.18,19,52,3,{'unassigned': 3}
+authored-screen,85,938,3,241.9,17,52,3,{'unassigned': 3}
+authored-screen,86,1230,3,282.71,13,52,2,{'unassigned': 3}
+authored-screen,87,1096,3,280.37,20,51,2,{'unassigned': 3}
+authored-screen,88,1065,3,270.51,14,51,2,{'unassigned': 3}
+authored-screen,89,1723,1,230.48,19,50,1,{'yard-stair': 1}
+authored-screen,90,3797,1,75.46,8,50,1,{'unassigned': 1}
+authored-screen,91,1720,1,155.44,6,50,1,{'yard-stair': 1}
+authored-screen,92,1428,3,247.58,19,49,2,{'unassigned': 3}
+authored-screen,93,3144,1,71.47,5,49,1,{'west-market': 1}
+authored-screen,94,1112,3,276.09,20,48,3,{'unassigned': 3}
+authored-screen,95,905,3,278.41,18,48,2,{'unassigned': 3}
+authored-screen,96,907,3,242.14,20,47,3,{'unassigned': 3}
+authored-screen,97,3783,1,111.75,11,47,1,{'unassigned': 1}
+authored-screen,98,1099,3,271.23,20,45,2,{'unassigned': 3}
+authored-screen,99,941,3,276.54,18,45,3,{'unassigned': 3}
+authored-screen,100,1070,3,274.18,14,45,3,{'unassigned': 3}
+surface-area,1,627,334,90056.99,4505,0,65,"{'unassigned': 290, 'drowned-market': 44}"
+surface-area,2,445,305,77250.26,3899,0,78,"{'unassigned': 145, 'tower-lift': 23, 'the-well': 123, 'low-bridge': 14}"
+surface-area,3,4972,213,45496.25,2434,0,51,"{'round-tower': 179, 'unassigned': 11, 'scrap-yard': 22, 'return-flue': 1}"
+surface-area,4,4931,203,39432.81,1946,0,203,"{'white-wards': 33, 'ring-below': 58, 'ring-foot': 33, 'unassigned': 74, 'ring-above': 5}"
+surface-area,5,1059,107,10641.22,553,0,44,{'unassigned': 107}
+surface-area,6,895,82,9118.92,554,0,42,{'drowned-market': 82}
+surface-area,7,1425,77,9108.22,537,0,49,"{'unassigned': 54, 'slag-road': 23}"
+surface-area,8,1951,71,8562.82,287,0,45,{'unassigned': 71}
+surface-area,9,1427,66,7907.75,424,0,30,"{'unassigned': 60, 'temple-yard': 6}"
+surface-area,10,5043,88,5628.14,362,0,88,"{'unassigned': 57, 'boat-yards': 6, 'gorge-stairs': 25}"
+surface-area,11,806,53,5227.34,121,0,22,"{'unassigned': 31, 'stair-below-red-door': 15, 'painters-yard': 7}"
+surface-area,12,5061,85,5104.0,329,0,85,"{'east-stairs': 46, 'bird-market': 15, 'drowned-market': 7, 'sparrow-town-steps': 17}"
+surface-area,13,1668,44,4942.25,145,0,30,{'unassigned': 44}
+surface-area,14,5052,131,4711.65,433,0,131,"{'the-arches': 47, 'rope-street': 49, 'foundry-stair': 35}"
+surface-area,15,1273,60,4618.57,245,0,21,{'unassigned': 60}
+surface-area,16,1426,38,4135.56,69,0,19,"{'low-bridge': 8, 'temple-stair': 4, 'temple-street': 16, 'temple-stair-low': 2, 'unassigned': 8}"
+surface-area,17,807,34,3895.89,119,0,16,"{'red-door': 4, 'unassigned': 30}"
+surface-area,18,5053,99,3533.74,321,0,98,"{'hum-stair': 14, 'noodle-yard': 7, 'unassigned': 76, 'hum-street': 2}"
+surface-area,19,805,38,3513.49,90,0,15,{'drowned-market': 38}
+surface-area,20,1443,48,3382.7,139,0,21,{'unassigned': 48}
+surface-area,21,1060,34,3312.22,170,0,15,{'unassigned': 34}
+surface-area,22,5048,30,2974.12,145,0,30,"{'temple-stair': 9, 'temple-stair-low': 12, 'unassigned': 8, 'riverside-street': 1}"
+surface-area,23,894,34,2869.58,206,0,18,"{'sparrow-town': 18, 'unassigned': 16}"
+surface-area,24,5058,38,2547.75,133,0,38,{'stair-to-red-door': 38}
+surface-area,25,5044,57,2462.49,197,0,57,{'gold-street': 57}
+surface-area,26,5056,11,2334.15,97,0,11,{'stair-below-red-door': 11}
+surface-area,27,1162,21,2309.19,123,0,9,{'foundry-stair': 21}
+surface-area,28,1908,1,2297.93,191,0,1,{'drowned-market': 1}
+surface-area,29,5057,13,2285.63,113,0,13,"{'stair-below-red-door': 12, 'red-door': 1}"
+surface-area,30,1161,24,2204.7,136,6,10,{'unassigned': 24}
+surface-area,31,5047,24,2163.96,118,0,24,{'riverside-street': 24}
+surface-area,32,1889,1,2056.19,169,246,1,{'drowned-market': 1}
+surface-area,33,1909,1,2044.53,174,0,1,{'drowned-market': 1}
+surface-area,34,1910,1,2021.63,168,189,1,{'unassigned': 1}
+surface-area,35,2666,1,1997.46,146,118,1,{'station-road': 1}
+surface-area,36,1895,1,1936.62,166,224,1,{'unassigned': 1}
+surface-area,37,5045,43,1907.78,137,0,43,"{'unassigned': 35, 'last-stair': 8}"
+surface-area,38,2592,1,1830.4,98,165,1,{'four-towers': 1}
+surface-area,39,5051,34,1815.28,123,74,34,{'unassigned': 34}
+surface-area,40,2667,1,1709.76,163,42,1,{'station-road': 1}
+surface-area,41,1892,1,1685.98,157,110,1,{'unassigned': 1}
+surface-area,42,5059,39,1683.47,126,0,39,"{'station-road': 19, 'kite-lift': 11, 'unassigned': 9}"
+surface-area,43,1905,1,1628.03,141,0,1,{'unassigned': 1}
+surface-area,44,1902,1,1577.68,126,0,1,{'unassigned': 1}
+surface-area,45,1898,1,1536.84,116,0,1,{'unassigned': 1}
+surface-area,46,1897,1,1443.04,138,31,1,{'unassigned': 1}
+surface-area,47,1665,8,1341.52,42,123,4,{'riverside': 8}
+surface-area,48,1904,1,1312.36,106,0,1,{'drowned-market': 1}
+surface-area,49,2678,1,1230.64,109,0,1,{'unassigned': 1}
+surface-area,50,5054,32,1200.49,107,0,32,{'station-road-north': 32}
+surface-area,51,5055,20,1135.61,73,0,20,{'kite-stair': 20}
+surface-area,52,5060,33,1094.07,106,0,33,"{'kite-fall': 5, 'unassigned': 28}"
+surface-area,53,1894,1,1054.21,88,0,1,{'unassigned': 1}
+surface-area,54,5049,22,1051.8,73,0,22,{'coffin-stair': 22}
+surface-area,55,1900,1,1038.9,97,0,1,{'drowned-market': 1}
+surface-area,56,1669,8,985.04,27,0,4,{'riverside-street': 8}
+surface-area,57,1444,11,958.58,55,0,7,{'unassigned': 11}
+surface-area,58,2630,1,918.0,100,0,1,{'unassigned': 1}
+surface-area,59,1664,5,903.55,27,0,3,{'riverside': 5}
+surface-area,60,5046,26,892.31,84,0,26,{'last-stair': 26}
+surface-area,61,1826,1,871.75,72,0,1,{'drowned-market': 1}
+surface-area,62,1847,1,847.92,62,0,1,{'unassigned': 1}
+surface-area,63,1886,1,822.02,84,0,1,{'unassigned': 1}
+surface-area,64,1888,1,810.43,76,0,1,{'drowned-market': 1}
+surface-area,65,1817,1,806.65,72,0,1,{'carousel-yard': 1}
+surface-area,66,1887,1,791.48,79,0,1,{'unassigned': 1}
+surface-area,67,1829,1,789.1,74,0,1,{'unassigned': 1}
+surface-area,68,2596,1,753.66,65,0,1,{'unassigned': 1}
+surface-area,69,1834,1,750.56,66,22,1,{'drowned-market': 1}
+surface-area,70,1792,1,750.32,68,0,1,{'lantern-yard': 1}
+surface-area,71,2661,4,739.64,59,0,4,{'unassigned': 4}
+surface-area,72,2595,1,727.82,70,0,1,{'kite-makers': 1}
+surface-area,73,1836,1,723.36,67,0,1,{'carousel-yard': 1}
+surface-area,74,1859,1,722.56,52,0,1,{'unassigned': 1}
+surface-area,75,2626,1,702.0,72,0,1,{'unassigned': 1}
+surface-area,76,1883,1,697.86,53,0,1,{'unassigned': 1}
+surface-area,77,490,1,677.04,50,185,1,{'lantern-terrace': 1}
+surface-area,78,467,1,677.04,49,110,1,{'dragon-gate': 1}
+surface-area,79,495,1,669.6,63,191,1,{'lantern-terrace': 1}
+surface-area,80,2061,1,655.24,54,105,1,{'yard-stair': 1}
+surface-area,81,2068,1,654.74,58,218,1,{'yard-stair': 1}
+surface-area,82,1870,1,642.17,67,0,1,{'lantern-yard': 1}
+surface-area,83,1815,1,630.65,50,0,1,{'low-road': 1}
+surface-area,84,2073,1,630.29,50,0,1,{'unassigned': 1}
+surface-area,85,2069,1,605.47,54,0,1,{'unassigned': 1}
+surface-area,86,1868,1,602.51,41,0,1,{'riverside': 1}
+surface-area,87,1837,1,600.88,53,0,1,{'unassigned': 1}
+surface-area,88,2060,1,596.41,50,42,1,{'unassigned': 1}
+surface-area,89,1866,1,588.17,59,0,1,{'lantern-yard': 1}
+surface-area,90,1880,1,583.17,55,0,1,{'floating-market': 1}
+surface-area,91,487,1,561.6,45,12,1,{'lantern-terrace': 1}
+surface-area,92,1845,1,560.83,67,0,1,{'unassigned': 1}
+surface-area,93,1833,1,559.38,46,0,1,{'noodle-yard': 1}
+surface-area,94,1856,1,557.61,46,0,1,{'sail-yard': 1}
+surface-area,95,1864,1,547.54,57,0,1,{'unassigned': 1}
+surface-area,96,2054,1,544.53,43,0,1,{'foundry-stair': 1}
+surface-area,97,1842,1,544.14,52,0,1,{'shadow-yard': 1}
+surface-area,98,2062,1,543.6,49,101,1,{'yard-stair': 1}
+surface-area,99,2056,1,539.14,31,0,1,{'foundry-homes': 1}
+surface-area,100,1816,1,536.01,35,0,1,{'low-road': 1}
+raw-closed-density,1,627,334,90056.99,4505,0,65,"{'unassigned': 290, 'drowned-market': 44}"
+raw-closed-density,2,445,305,77250.26,3899,0,78,"{'unassigned': 145, 'tower-lift': 23, 'the-well': 123, 'low-bridge': 14}"
+raw-closed-density,3,4972,213,45496.25,2434,0,51,"{'round-tower': 179, 'unassigned': 11, 'scrap-yard': 22, 'return-flue': 1}"
+raw-closed-density,4,4931,203,39432.81,1946,0,203,"{'white-wards': 33, 'ring-below': 58, 'ring-foot': 33, 'unassigned': 74, 'ring-above': 5}"
+raw-closed-density,5,895,82,9118.92,554,0,42,{'drowned-market': 82}
+raw-closed-density,6,1059,107,10641.22,553,0,44,{'unassigned': 107}
+raw-closed-density,7,1425,77,9108.22,537,0,49,"{'unassigned': 54, 'slag-road': 23}"
+raw-closed-density,8,5052,131,4711.65,433,0,131,"{'the-arches': 47, 'rope-street': 49, 'foundry-stair': 35}"
+raw-closed-density,9,1427,66,7907.75,424,0,30,"{'unassigned': 60, 'temple-yard': 6}"
+raw-closed-density,10,5043,88,5628.14,362,0,88,"{'unassigned': 57, 'boat-yards': 6, 'gorge-stairs': 25}"
+raw-closed-density,11,5061,85,5104.0,329,0,85,"{'east-stairs': 46, 'bird-market': 15, 'drowned-market': 7, 'sparrow-town-steps': 17}"
+raw-closed-density,12,5053,99,3533.74,321,0,98,"{'hum-stair': 14, 'noodle-yard': 7, 'unassigned': 76, 'hum-street': 2}"
+raw-closed-density,13,1951,71,8562.82,287,0,45,{'unassigned': 71}
+raw-closed-density,14,1273,60,4618.57,245,0,21,{'unassigned': 60}
+raw-closed-density,15,894,34,2869.58,206,0,18,"{'sparrow-town': 18, 'unassigned': 16}"
+raw-closed-density,16,5044,57,2462.49,197,0,57,{'gold-street': 57}
+raw-closed-density,17,1908,1,2297.93,191,0,1,{'drowned-market': 1}
+raw-closed-density,18,1909,1,2044.53,174,0,1,{'drowned-market': 1}
+raw-closed-density,19,1060,34,3312.22,170,0,15,{'unassigned': 34}
+raw-closed-density,20,1889,1,2056.19,169,246,1,{'drowned-market': 1}
+raw-closed-density,21,1910,1,2021.63,168,189,1,{'unassigned': 1}
+raw-closed-density,22,1895,1,1936.62,166,224,1,{'unassigned': 1}
+raw-closed-density,23,2667,1,1709.76,163,42,1,{'station-road': 1}
+raw-closed-density,24,1892,1,1685.98,157,110,1,{'unassigned': 1}
+raw-closed-density,25,2666,1,1997.46,146,118,1,{'station-road': 1}
+raw-closed-density,26,1668,44,4942.25,145,0,30,{'unassigned': 44}
+raw-closed-density,27,5048,30,2974.12,145,0,30,"{'temple-stair': 9, 'temple-stair-low': 12, 'unassigned': 8, 'riverside-street': 1}"
+raw-closed-density,28,1905,1,1628.03,141,0,1,{'unassigned': 1}
+raw-closed-density,29,1443,48,3382.7,139,0,21,{'unassigned': 48}
+raw-closed-density,30,1897,1,1443.04,138,31,1,{'unassigned': 1}
+raw-closed-density,31,5045,43,1907.78,137,0,43,"{'unassigned': 35, 'last-stair': 8}"
+raw-closed-density,32,1161,24,2204.7,136,6,10,{'unassigned': 24}
+raw-closed-density,33,5058,38,2547.75,133,0,38,{'stair-to-red-door': 38}
+raw-closed-density,34,5059,39,1683.47,126,0,39,"{'station-road': 19, 'kite-lift': 11, 'unassigned': 9}"
+raw-closed-density,35,1902,1,1577.68,126,0,1,{'unassigned': 1}
+raw-closed-density,36,1162,21,2309.19,123,0,9,{'foundry-stair': 21}
+raw-closed-density,37,5051,34,1815.28,123,74,34,{'unassigned': 34}
+raw-closed-density,38,806,53,5227.34,121,0,22,"{'unassigned': 31, 'stair-below-red-door': 15, 'painters-yard': 7}"
+raw-closed-density,39,807,34,3895.89,119,0,16,"{'red-door': 4, 'unassigned': 30}"
+raw-closed-density,40,5047,24,2163.96,118,0,24,{'riverside-street': 24}
+raw-closed-density,41,1898,1,1536.84,116,0,1,{'unassigned': 1}
+raw-closed-density,42,5057,13,2285.63,113,0,13,"{'stair-below-red-door': 12, 'red-door': 1}"
+raw-closed-density,43,2678,1,1230.64,109,0,1,{'unassigned': 1}
+raw-closed-density,44,5054,32,1200.49,107,0,32,{'station-road-north': 32}
+raw-closed-density,45,1904,1,1312.36,106,0,1,{'drowned-market': 1}
+raw-closed-density,46,5060,33,1094.07,106,0,33,"{'kite-fall': 5, 'unassigned': 28}"
+raw-closed-density,47,2630,1,918.0,100,0,1,{'unassigned': 1}
+raw-closed-density,48,2592,1,1830.4,98,165,1,{'four-towers': 1}
+raw-closed-density,49,5056,11,2334.15,97,0,11,{'stair-below-red-door': 11}
+raw-closed-density,50,1900,1,1038.9,97,0,1,{'drowned-market': 1}
+raw-closed-density,51,805,38,3513.49,90,0,15,{'drowned-market': 38}
+raw-closed-density,52,1894,1,1054.21,88,0,1,{'unassigned': 1}
+raw-closed-density,53,5046,26,892.31,84,0,26,{'last-stair': 26}
+raw-closed-density,54,1886,1,822.02,84,0,1,{'unassigned': 1}
+raw-closed-density,55,1887,1,791.48,79,0,1,{'unassigned': 1}
+raw-closed-density,56,1888,1,810.43,76,0,1,{'drowned-market': 1}
+raw-closed-density,57,1829,1,789.1,74,0,1,{'unassigned': 1}
+raw-closed-density,58,5055,20,1135.61,73,0,20,{'kite-stair': 20}
+raw-closed-density,59,5049,22,1051.8,73,0,22,{'coffin-stair': 22}
+raw-closed-density,60,1826,1,871.75,72,0,1,{'drowned-market': 1}
+raw-closed-density,61,1817,1,806.65,72,0,1,{'carousel-yard': 1}
+raw-closed-density,62,2626,1,702.0,72,0,1,{'unassigned': 1}
+raw-closed-density,63,2595,1,727.82,70,0,1,{'kite-makers': 1}
+raw-closed-density,64,1426,38,4135.56,69,0,19,"{'low-bridge': 8, 'temple-stair': 4, 'temple-street': 16, 'temple-stair-low': 2, 'unassigned': 8}"
+raw-closed-density,65,1792,1,750.32,68,0,1,{'lantern-yard': 1}
+raw-closed-density,66,1836,1,723.36,67,0,1,{'carousel-yard': 1}
+raw-closed-density,67,1870,1,642.17,67,0,1,{'lantern-yard': 1}
+raw-closed-density,68,1845,1,560.83,67,0,1,{'unassigned': 1}
+raw-closed-density,69,1834,1,750.56,66,22,1,{'drowned-market': 1}
+raw-closed-density,70,2596,1,753.66,65,0,1,{'unassigned': 1}
+raw-closed-density,71,495,1,669.6,63,191,1,{'lantern-terrace': 1}
+raw-closed-density,72,1847,1,847.92,62,0,1,{'unassigned': 1}
+raw-closed-density,73,2661,4,739.64,59,0,4,{'unassigned': 4}
+raw-closed-density,74,1866,1,588.17,59,0,1,{'lantern-yard': 1}
+raw-closed-density,75,2068,1,654.74,58,218,1,{'yard-stair': 1}
+raw-closed-density,76,1864,1,547.54,57,0,1,{'unassigned': 1}
+raw-closed-density,77,1444,11,958.58,55,0,7,{'unassigned': 11}
+raw-closed-density,78,1880,1,583.17,55,0,1,{'floating-market': 1}
+raw-closed-density,79,1813,1,443.58,55,0,1,{'floating-market': 1}
+raw-closed-density,80,2061,1,655.24,54,105,1,{'yard-stair': 1}
+raw-closed-density,81,2069,1,605.47,54,0,1,{'unassigned': 1}
+raw-closed-density,82,1883,1,697.86,53,0,1,{'unassigned': 1}
+raw-closed-density,83,1837,1,600.88,53,0,1,{'unassigned': 1}
+raw-closed-density,84,1859,1,722.56,52,0,1,{'unassigned': 1}
+raw-closed-density,85,1842,1,544.14,52,0,1,{'shadow-yard': 1}
+raw-closed-density,86,2065,1,477.06,52,0,1,{'unassigned': 1}
+raw-closed-density,87,490,1,677.04,50,185,1,{'lantern-terrace': 1}
+raw-closed-density,88,1815,1,630.65,50,0,1,{'low-road': 1}
+raw-closed-density,89,2073,1,630.29,50,0,1,{'unassigned': 1}
+raw-closed-density,90,2060,1,596.41,50,42,1,{'unassigned': 1}
+raw-closed-density,91,1855,1,533.79,50,0,1,{'wash-steps': 1}
+raw-closed-density,92,467,1,677.04,49,110,1,{'dragon-gate': 1}
+raw-closed-density,93,2062,1,543.6,49,101,1,{'yard-stair': 1}
+raw-closed-density,94,2064,1,514.38,49,0,1,{'unassigned': 1}
+raw-closed-density,95,1821,1,496.43,49,0,1,{'wash-steps': 1}
+raw-closed-density,96,2606,1,498.0,48,57,1,{'kite-roofs': 1}
+raw-closed-density,97,2059,1,487.41,48,0,1,{'unassigned': 1}
+raw-closed-density,98,2628,1,486.0,48,0,1,{'unassigned': 1}
+raw-closed-density,99,2779,1,427.28,48,196,1,{'dragon-gate': 1}
+raw-closed-density,100,1833,1,559.38,46,0,1,{'noodle-yard': 1}

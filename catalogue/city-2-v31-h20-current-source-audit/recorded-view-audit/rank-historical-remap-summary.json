@@ -1,0 +1,12 @@
+{
+  "currentPin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "inputRefs": 737,
+  "matchedRefs": 737,
+  "heldRefs": 0,
+  "freshRerasterRefs": 0,
+  "historicalExactMeshAndCoverRefs": 737,
+  "changedNativeNthRefs": 646,
+  "physicalExtractedNativeRows": 599,
+  "matchedNativeRows": 599,
+  "scope": "Fresh native physical extraction and immutable historical native mesh/physical/flag/cover proof. Fresh current reraster refs exact row. Unjoined refs withheld."
+}

@@ -1,0 +1,156 @@
+{
+  "source": {
+    "source": "1b237f686e71caf396917d14fcdac81e65257424",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 5,
+  "GLBs": 5,
+  "sourceOwners": 5,
+  "sourceFaces": 44,
+  "sourceOutwardFaces": 8,
+  "recallRawSourceFaces": 44,
+  "workerMatchedFaces": 12,
+  "actualGuardHoleAddresses": 318,
+  "actualGuardFixtures": 224,
+  "walkBays": 11,
+  "nominalProtectedTexels": 83487,
+  "actualProtectedTexels": 82665,
+  "unionProtectedTexels": 109514,
+  "changedOpaqueTexels": 24726,
+  "opaqueSurfaceM2": 585.4811762454626,
+  "nonPlanarTrianglesSafe": 1496,
+  "stockOutwardTriangles": 88,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Current phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate exact existing group1966 source-fitted far opaque and guarded phase replacement surfaces. No new construction. Five exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "05-east-transfer-reed": {
+      "sourceFaces": 6,
+      "changedFaces": 6,
+      "pockets": 10,
+      "candidateTriangles": 460,
+      "surfaceM2": 79.59577173617436,
+      "pocketAreaM2": 41.62714200991974,
+      "heldNoWorker": 0
+    },
+    "01-east-ward-banded-apron": {
+      "sourceFaces": 12,
+      "changedFaces": 8,
+      "pockets": 19,
+      "candidateTriangles": 958,
+      "surfaceM2": 1504.8002319335938,
+      "pocketAreaM2": 41.69089918790243,
+      "heldNoWorker": 0
+    },
+    "03-crown-tier-stepped-cornice": {
+      "sourceFaces": 8,
+      "changedFaces": 3,
+      "pockets": 8,
+      "candidateTriangles": 484,
+      "surfaceM2": 465.60003662109375,
+      "pocketAreaM2": 11.541158181214941,
+      "heldNoWorker": 0
+    },
+    "04-west-transfer-keystone": {
+      "sourceFaces": 6,
+      "changedFaces": 6,
+      "pockets": 6,
+      "candidateTriangles": 372,
+      "surfaceM2": 62.71181481174426,
+      "pocketAreaM2": 35.26912465012498,
+      "heldNoWorker": 0
+    },
+    "02-west-ward-gabled-cassette": {
+      "sourceFaces": 12,
+      "changedFaces": 3,
+      "pockets": 13,
+      "candidateTriangles": 842,
+      "surfaceM2": 1231.2002029418945,
+      "pocketAreaM2": 20.575911617105966,
+      "heldNoWorker": 0
+    }
+  },
+  "initialStripAddedTriangles": 3028,
+  "designs": {
+    "05-east-transfer-reed": {
+      "sourceFaces": 6,
+      "sourceAreaM2": 79.59577173617436,
+      "initialConstrainedTriangles": 364,
+      "initialGeometryCandidates": 6,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 6,
+      "retainedPockets": 10,
+      "retainedPocketM2": 41.62714200991974,
+      "finalTriangles": 364,
+      "finalAddedTriangles": 352
+    },
+    "01-east-ward-banded-apron": {
+      "sourceFaces": 12,
+      "sourceAreaM2": 1504.8002319335938,
+      "initialConstrainedTriangles": 590,
+      "initialGeometryCandidates": 8,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 8,
+      "retainedPockets": 19,
+      "retainedPocketM2": 41.690899187902424,
+      "finalTriangles": 590,
+      "finalAddedTriangles": 566
+    },
+    "03-crown-tier-stepped-cornice": {
+      "sourceFaces": 8,
+      "sourceAreaM2": 465.60003662109375,
+      "initialConstrainedTriangles": 286,
+      "initialGeometryCandidates": 3,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 3,
+      "retainedPockets": 8,
+      "retainedPocketM2": 11.541158181214941,
+      "finalTriangles": 286,
+      "finalAddedTriangles": 270
+    },
+    "04-west-transfer-keystone": {
+      "sourceFaces": 6,
+      "sourceAreaM2": 62.71181481174426,
+      "initialConstrainedTriangles": 156,
+      "initialGeometryCandidates": 6,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 6,
+      "retainedPockets": 6,
+      "retainedPocketM2": 35.26912465012498,
+      "finalTriangles": 156,
+      "finalAddedTriangles": 144
+    },
+    "02-west-ward-gabled-cassette": {
+      "sourceFaces": 12,
+      "sourceAreaM2": 1231.2002029418945,
+      "initialConstrainedTriangles": 284,
+      "initialGeometryCandidates": 3,
+      "screenHolds": 1,
+      "retainedGeometryFaces": 2,
+      "retainedPockets": 9,
+      "retainedPocketM2": 14.97669623456287,
+      "finalTriangles": 204,
+      "finalAddedTriangles": 180
+    }
+  },
+  "screenGeometryHolds": 1,
+  "retainedGeometryFaces": 25,
+  "retainedPockets": 52,
+  "retainedPocketM2": 145.10502026372495,
+  "addedOutwardTriangles": 1512,
+  "finalOutwardTriangles": 1600,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus five distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane",
+  "selectedMaterial": "Old celadon east ward, limestone west ward, aged cap, cool and warm structural transfer webs, opacity and source apertures preserved. Candidate visual proof, not live game.",
+  "materialReceipt": {
+    "phaseCorrectAndActualWorkerProtectedTexels": 109514,
+    "twoSourceLensGuardMismatchCount": 0,
+    "sourceScreens": "recorded archive flight poses"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "currentPin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "routeLens": "Current native actual source fixed cameras, and own-window SpringCamera local Physics source re-solve used for context rank",
+  "priorEyesAndAimsExact": true,
+  "priorCameraHashes": [
+    "c642afe8d9d8dfd97a025d79b062eeca7eafc61c8b5d00466fcb482060f8cd02",
+    "15cd4cc4fb1cddac0849945021745ec62d4b4eeac316a748d9560cd2ceb76e4c",
+    "908c490c6e01b766fa79f420fce4f878d70008cd4d9f75bdfe335048cfe77803"
+  ],
+  "rankHashes": {
+    "golden-whole-city.json": "7bbe34514b1f18426dea6a4af4447c75bc48294972215809b73a425cfb1b2934",
+    "golden-square-from-above.json": "7c3af093e3c4eeb266cd5e0dec40bfc2066c08634679539c907e8779e17df3db",
+    "golden-own-window.json": "8b16a68e8e6d0c37ba373646e607498efd9d2eadce72d94155cf1ee69292f740"
+  },
+  "lenses": [
+    "inspection/whole-city-1891-1893-1896-1899",
+    "golden/whole-city",
+    "golden/square-from-above",
+    "inspection/square-from-above-476-481"
+  ],
+  "contextCells": [
+    "6,5,6",
+    "6,4,6",
+    "5,3,5",
+    "5,4,5",
+    "5,4,2",
+    "2,4,2"
+  ]
+}

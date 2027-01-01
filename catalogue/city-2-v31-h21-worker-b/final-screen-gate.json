@@ -1,0 +1,78 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "testedExactAuthoredRoutes": 9,
+  "allProtectedSampleGeometryLampRGBExact": true,
+  "allOffTargetNativePositionRGBExact": true,
+  "sumAcrossSeparateFrames": {
+    "stockTargetVisiblePixels": 3777,
+    "exactGuardScreenPixels": 2775,
+    "recessGeomPixels": 118,
+    "fullFrameSignificantChangePixels": 149
+  },
+  "finalEvidence": [
+    {
+      "source": "golden/carp-on-cables",
+      "stockTargetVisiblePixels": 68,
+      "exactGuardScreenPixels": 60,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 0
+    },
+    {
+      "source": "zone/golden-carp",
+      "stockTargetVisiblePixels": 119,
+      "exactGuardScreenPixels": 106,
+      "recessGeomPixels": 3,
+      "fullFrameSignificantChangePixels": 1
+    },
+    {
+      "source": "zone/goodnight-bridge",
+      "stockTargetVisiblePixels": 43,
+      "exactGuardScreenPixels": 42,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 0
+    },
+    {
+      "source": "zone/mask-yard",
+      "stockTargetVisiblePixels": 22,
+      "exactGuardScreenPixels": 22,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 0
+    },
+    {
+      "source": "golden/masks",
+      "stockTargetVisiblePixels": 53,
+      "exactGuardScreenPixels": 45,
+      "recessGeomPixels": 6,
+      "fullFrameSignificantChangePixels": 5
+    },
+    {
+      "source": "golden/own-window",
+      "stockTargetVisiblePixels": 241,
+      "exactGuardScreenPixels": 190,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 7
+    },
+    {
+      "source": "zone/still-pool",
+      "stockTargetVisiblePixels": 49,
+      "exactGuardScreenPixels": 40,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 1
+    },
+    {
+      "source": "golden/tea-hill",
+      "stockTargetVisiblePixels": 1221,
+      "exactGuardScreenPixels": 812,
+      "recessGeomPixels": 46,
+      "fullFrameSignificantChangePixels": 27
+    },
+    {
+      "source": "golden/whole-city",
+      "stockTargetVisiblePixels": 1961,
+      "exactGuardScreenPixels": 1458,
+      "recessGeomPixels": 63,
+      "fullFrameSignificantChangePixels": 108
+    }
+  ],
+  "scope": "Offline CPU source stock base mesh and shader proxy, no live gameplay or integration."
+}

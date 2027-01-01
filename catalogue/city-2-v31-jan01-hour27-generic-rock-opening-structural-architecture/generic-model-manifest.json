@@ -1,0 +1,1610 @@
+{
+  "scope": "Five independently authored source-neutral structural art kits, each with generic independently dimensioned empty opening/fixture/approach envelopes. No original source geometry, source positions or source IDs; no actual original opening created, no stock suppression, geometry install, route/collision/near/emission/physics change. Adapt ONLY to an independently proven pre-existing physical opening and fixture/route authority.",
+  "modelCount": 5,
+  "actualTotalModelBytes": 7181212,
+  "actualTotalInstanceTriangles": 78056,
+  "models": [
+    {
+      "model": "tiered-mineral-rock-opening-bank.glb",
+      "description": "Broad stratified mineral retaining opening bank with actual deeply irregular layered rock, carved stone support returns and an empty physical opening/fixture envelope. Generic source-fit requirement, no windows/doors/fixtures or stock geometry.",
+      "sha256": "e6a5f1808d6206f9716b1a0187ede2c24d82a97852188ba6ada619bc1a1c9df9",
+      "bytes": 1352688,
+      "actualInstanceTriangleCount": 16692,
+      "uniqueMeshTriangleCount": 2052,
+      "closedComponents": 136,
+      "styleCounts": {
+        "warm-sandstone-a": 10,
+        "mica-slate-a": 9,
+        "lime-face-b": 5,
+        "dark-shale-b": 6,
+        "warm-sandstone-b": 7,
+        "ochre-mineral-a": 4,
+        "hewn-chalk-lintel": 61,
+        "moss-rock-a": 11,
+        "moss-rock-b": 7,
+        "battered-stone-ochre": 6,
+        "hewn-repaired-lintel": 10
+      },
+      "bounds": [
+        [
+          -6.359999999999999,
+          -0.10800000000000004,
+          -1.7855541000000001
+        ],
+        [
+          6.359999999999999,
+          9.25,
+          1.1572824
+        ]
+      ],
+      "styleMeshQA": {
+        "warm-sandstone-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7779437000803405,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mica-slate-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7680288433705242,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lime-face-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7738085358445517,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-shale-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7757485864453403,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "warm-sandstone-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7710484165091319,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-mineral-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7628959307352106,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-chalk-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.778651266385198,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7758921493560568,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "battered-stone-ochre": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.85,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-repaired-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "role": "through-opening",
+          "min": [
+            -1.5,
+            2.55,
+            -3.0
+          ],
+          "max": [
+            1.5,
+            5.1,
+            4.0
+          ]
+        },
+        {
+          "role": "original-fixture-clear-volume-placeholder",
+          "min": [
+            -2.24,
+            1.9,
+            0.03
+          ],
+          "max": [
+            2.24,
+            5.72,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "side-anchored-rock-opening-service-ledge.glb",
+      "description": "Large heavy side-anchored mineral service ledge art frame with bracket-supported flanks, layered relief and laced gallery support; central pre-existing route/physical opening and fixture clearances remain empty. Existing route only, not a new landing.",
+      "sha256": "4d641d13c6833a919523c81c9ff9c1fdc03b3c5d16dce3cb7c9c38c295c189e6",
+      "bytes": 1556876,
+      "actualInstanceTriangleCount": 12644,
+      "uniqueMeshTriangleCount": 2368,
+      "closedComponents": 163,
+      "styleCounts": {
+        "mica-slate-a": 7,
+        "lime-face-a": 6,
+        "warm-sandstone-b": 4,
+        "mica-slate-b": 5,
+        "dark-shale-a": 2,
+        "hewn-repaired-lintel": 12,
+        "lime-face-b": 2,
+        "mineral-deep-console": 6,
+        "russet-rolled-beam": 14,
+        "battered-stone-ochre": 6,
+        "hewn-chalk-lintel": 31,
+        "brass-handrail": 4,
+        "teal-rolled-beam": 30,
+        "stiffener-plate": 20,
+        "ochre-ceramic-course": 8,
+        "moss-rock-b": 4,
+        "moss-rock-a": 2
+      },
+      "bounds": [
+        [
+          -6.6,
+          -0.26098025,
+          -1.8655541000000002
+        ],
+        [
+          6.6,
+          7.65,
+          2.55
+        ]
+      ],
+      "styleMeshQA": {
+        "mica-slate-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7680288433705242,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lime-face-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7762676429124605,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "warm-sandstone-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7710484165091319,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mica-slate-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7651231329390776,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-shale-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7776961951626654,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-repaired-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lime-face-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7738085358445517,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mineral-deep-console": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5800000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "russet-rolled-beam": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "battered-stone-ochre": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.85,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-chalk-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brass-handrail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "teal-rolled-beam": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stiffener-plate": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9712,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-ceramic-course": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9987499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7758921493560568,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.778651266385198,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "role": "through-opening",
+          "min": [
+            -1.52,
+            2.25,
+            -3.0
+          ],
+          "max": [
+            1.52,
+            4.85,
+            4.3
+          ]
+        },
+        {
+          "role": "source-window-fixture-placeholder",
+          "min": [
+            -2.22,
+            1.62,
+            0.04
+          ],
+          "max": [
+            2.22,
+            5.45,
+            4.3
+          ]
+        },
+        {
+          "role": "already-existing-route-must-remain-clear",
+          "min": [
+            -1.12,
+            0.2,
+            -0.03
+          ],
+          "max": [
+            1.12,
+            2.2,
+            4.3
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cut-face-terrace-bearing-rock-relief.glb",
+      "description": "Irregular dark broad cut-face stratum, elevated original generic terrace bearing lintels and masonry consoles, entirely empty existing opening reservation. No source roof or landing added.",
+      "sha256": "6fc79aa177ffe2b3be148e2885222ffa7b37bf56a0ae517648b0bcd1b8056c7e",
+      "bytes": 1461588,
+      "actualInstanceTriangleCount": 18472,
+      "uniqueMeshTriangleCount": 2108,
+      "closedComponents": 176,
+      "styleCounts": {
+        "dark-shale-a": 10,
+        "ochre-mineral-b": 8,
+        "warm-sandstone-a": 8,
+        "dark-shale-b": 6,
+        "lime-face-a": 6,
+        "mica-slate-b": 6,
+        "hewn-chalk-lintel": 63,
+        "hewn-repaired-lintel": 33,
+        "mineral-deep-console-light": 6,
+        "russet-rolled-beam": 6,
+        "battered-stone-ochre": 6,
+        "moss-rock-a": 10,
+        "moss-rock-b": 8
+      },
+      "bounds": [
+        [
+          -7.3999999999999995,
+          -0.30800000000000005,
+          -2.3455541
+        ],
+        [
+          7.3999999999999995,
+          10.23,
+          2.237596
+        ]
+      ],
+      "styleMeshQA": {
+        "dark-shale-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7776961951626654,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-mineral-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.766786429572322,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "warm-sandstone-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7779437000803405,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-shale-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7757485864453403,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lime-face-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7762676429124605,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mica-slate-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7651231329390776,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-chalk-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-repaired-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mineral-deep-console-light": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5800000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "russet-rolled-beam": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "battered-stone-ochre": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.85,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.778651266385198,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7758921493560568,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "role": "through-opening",
+          "min": [
+            -1.58,
+            2.15,
+            -3.2
+          ],
+          "max": [
+            1.58,
+            5.16,
+            4.2
+          ]
+        },
+        {
+          "role": "source-frame-fixture-clearance-placeholder",
+          "min": [
+            -2.32,
+            1.5,
+            0.045
+          ],
+          "max": [
+            2.32,
+            5.82,
+            4.2
+          ]
+        }
+      ]
+    },
+    {
+      "model": "tall-paired-rock-home-retaining-frame.glb",
+      "description": "Tall mineral flanking paired structural piers with real fluted relief, heavy layered lintels and one uninterrupted broad open source-fit reservation for actual physical existing aperture authority. No invented multiple windows or rooms.",
+      "sha256": "375acb25e1d2944c2f5f833d472c37d4f6e74bfe2973b64b96d611e202f8cee8",
+      "bytes": 1315284,
+      "actualInstanceTriangleCount": 15856,
+      "uniqueMeshTriangleCount": 1816,
+      "closedComponents": 150,
+      "styleCounts": {
+        "ochre-mineral-a": 11,
+        "mica-slate-a": 11,
+        "dark-shale-b": 8,
+        "warm-sandstone-b": 9,
+        "lime-face-a": 9,
+        "battered-stone-ochre": 2,
+        "hewn-repaired-lintel": 54,
+        "hewn-chalk-lintel": 28,
+        "mineral-deep-console-light": 12,
+        "moss-rock-a": 4,
+        "moss-rock-b": 2
+      },
+      "bounds": [
+        [
+          -5.82,
+          -0.18800000000000006,
+          -1.97775305
+        ],
+        [
+          5.82,
+          11.39,
+          1.84
+        ]
+      ],
+      "styleMeshQA": {
+        "ochre-mineral-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7628959307352106,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mica-slate-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7680288433705242,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-shale-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7757485864453403,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "warm-sandstone-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7710484165091319,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lime-face-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7762676429124605,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "battered-stone-ochre": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.85,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-repaired-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-chalk-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mineral-deep-console-light": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5800000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.778651266385198,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7758921493560568,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "role": "continuous-reserved-existing-opening-band",
+          "min": [
+            -1.83,
+            2.1,
+            -3.2
+          ],
+          "max": [
+            1.83,
+            8.6,
+            4.5
+          ]
+        },
+        {
+          "role": "source-existing-fixtures-along-band-placeholder",
+          "min": [
+            -2.56,
+            1.45,
+            0.04
+          ],
+          "max": [
+            2.56,
+            9.3,
+            4.5
+          ]
+        }
+      ]
+    },
+    {
+      "model": "rock-home-entry-rain-canopy-drain-frame.glb",
+      "description": "Large generic weathered stone entrance canopy support with real sloping ribbed rain sheet, side drainage and empty original-door/fixture/approach envelopes. No new door, lamp, sill or unsupported platform.",
+      "sha256": "db2db2572146e7eedd69391c3bb8aa0cd7b9036da87f25542b849875b8a02162",
+      "bytes": 1494776,
+      "actualInstanceTriangleCount": 14392,
+      "uniqueMeshTriangleCount": 2864,
+      "closedComponents": 133,
+      "styleCounts": {
+        "warm-sandstone-b": 5,
+        "mica-slate-b": 7,
+        "lime-face-a": 7,
+        "dark-shale-a": 4,
+        "ochre-mineral-b": 6,
+        "hewn-chalk-lintel": 47,
+        "battered-stone-ochre": 6,
+        "mineral-deep-console-light": 4,
+        "russet-rolled-beam": 13,
+        "teal-rolled-beam": 5,
+        "zinc-pipe": 4,
+        "rusted-pipe-collar": 8,
+        "moss-rock-a": 4,
+        "moss-rock-b": 2,
+        "oxide-ribbed-roof": 1,
+        "zinc-rain-channel": 1,
+        "hewn-repaired-lintel": 9
+      },
+      "bounds": [
+        [
+          -4.76,
+          -0.14800005,
+          -1.8755541
+        ],
+        [
+          4.76,
+          5.99,
+          2.96
+        ]
+      ],
+      "styleMeshQA": {
+        "warm-sandstone-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7710484165091319,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mica-slate-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7651231329390776,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lime-face-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7762676429124605,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-shale-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7776961951626654,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-mineral-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.766786429572322,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-chalk-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "battered-stone-ochre": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.85,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mineral-deep-console-light": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5800000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "russet-rolled-beam": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "teal-rolled-beam": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "zinc-pipe": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rusted-pipe-collar": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-a": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.778651266385198,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "moss-rock-b": {
+          "triangles": 248,
+          "weldedVertices": 126,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7758921493560568,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxide-ribbed-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "zinc-rain-channel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.503,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "hewn-repaired-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9630499999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "role": "through-existing-door-opening",
+          "min": [
+            -1.08,
+            0.05,
+            -3.0
+          ],
+          "max": [
+            1.08,
+            2.82,
+            4.5
+          ]
+        },
+        {
+          "role": "existing-lamp-fixture-and-approach-placeholder",
+          "min": [
+            -1.92,
+            0.03,
+            0.025
+          ],
+          "max": [
+            1.92,
+            3.54,
+            4.5
+          ]
+        },
+        {
+          "role": "existing-route-clearance-not-new-floor",
+          "min": [
+            -1.24,
+            0.03,
+            -0.1
+          ],
+          "max": [
+            1.24,
+            2.85,
+            4.5
+          ]
+        }
+      ]
+    }
+  ]
+}

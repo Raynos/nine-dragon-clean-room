@@ -1,0 +1,16 @@
+{
+  "source": "zone/station-road",
+  "pin": "1b237f686e71caf396917d14fcdac81e65257424",
+  "heldOwners": [],
+  "eligibleOwners": [
+    "21881",
+    "22480",
+    "22516",
+    "22496",
+    "21880",
+    "22479",
+    "22495",
+    "22515"
+  ],
+  "scope": "Current conservative whole stable owner guard; possible card cover 130m, native source near CellStream and FAR+phone; stock otherwise"
+}

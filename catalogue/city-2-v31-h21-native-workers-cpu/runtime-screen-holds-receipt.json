@@ -1,0 +1,30 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "originalMergedH20PlacementsSHA256": "86dafd3a7cc2bdb90fe56b054c409f276b075598a4d2f0a50289b72d0476d834",
+  "effectiveRuntimeOnlyPlacementsSHA256": "5bf00e24fa68aeee7c6888433f1ab6f39ee3b646d382315bbaeda7b1f3ceebcc",
+  "screenReceipts": [
+    {
+      "file": "preliminary-native-screen-guard-receipt.json",
+      "sha256": "911a008100e979bc6680ddca817902e627062d9d052cd2008aea59af59e5c576",
+      "failedExactFaces": [
+        [
+          "601",
+          "7,1,6",
+          4
+        ]
+      ]
+    }
+  ],
+  "heldPhysicalFaces": 1,
+  "priorPhysicalPocketsHeld": 3,
+  "holds": [
+    {
+      "piece": "601",
+      "cell": "7,1,6",
+      "face": 4,
+      "priorPhysicalPockets": 3,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    }
+  ],
+  "scope": "Optional H21 native runtime-only adapter complete original stock face fallback at current selected subset CPU guard sample failures. H20 frozen models/placements not modified, no new GLBs."
+}

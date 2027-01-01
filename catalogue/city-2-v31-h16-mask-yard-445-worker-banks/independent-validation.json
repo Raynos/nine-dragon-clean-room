@@ -1,0 +1,114 @@
+{
+  "independentPocketRectangleChecks": 8683,
+  "inwardTriangles": 3698,
+  "exactProtectedTexels": 393896,
+  "sourceFaces": 112,
+  "sourceCornerByteComparisons": 896,
+  "verifiedCandidateTriangles": 4888,
+  "candidateRecessPockets": 161,
+  "nativeFractionalCoordCount": 2332,
+  "retainedGeometryFaces": 46,
+  "retainedGeometryPockets": 161,
+  "retainedGeometryAddedTriangles": 4664,
+  "screenHeldFaces": 1,
+  "models": {
+    "10-mask-yard-upper-crown-house": {
+      "hash": "8978e29cb979ea5c58e00e589192833fadc190eb6fc670783ce42ca86fa9894e",
+      "triangles": 34,
+      "vertices": 102,
+      "texture": [
+        35,
+        109
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 1,
+      "screenHeld": false
+    },
+    "05-mask-yard-radial-gallery-pier": {
+      "hash": "dc44a7327ac4af02f8140b8f7f3e61f0b6eb043f602ecd59b601fe9012b89e65",
+      "triangles": 50,
+      "vertices": 150,
+      "texture": [
+        75,
+        49
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 28,
+      "screenHeld": false
+    },
+    "06-mask-yard-radial-crown-pier": {
+      "hash": "7499ed44ab76e27ea9e2bff31adc93773d39a34e69f868deaabb36aaadbec736",
+      "triangles": 226,
+      "vertices": 678,
+      "texture": [
+        75,
+        109
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 32,
+      "screenHeld": false
+    },
+    "02-mask-yard-arc-lower-rainscreen": {
+      "hash": "d02adfeb5e65af2b2e5e95cfe3372700e40ea9005cdb7c35d321726c95603f52",
+      "triangles": 194,
+      "vertices": 582,
+      "texture": [
+        87,
+        126
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 79,
+      "screenHeld": false
+    },
+    "03-mask-yard-arc-gallery-fascia": {
+      "hash": "4c4a935823ab7ae5455dcf34d9aeb9dda6674aa7f97135a3012e55eaa0e92adb",
+      "triangles": 130,
+      "vertices": 390,
+      "texture": [
+        87,
+        49
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 95,
+      "screenHeld": false
+    },
+    "04-mask-yard-arc-upper-crown": {
+      "hash": "c150a9cd12dced86a9c872ede0a1fcd0e630064273af38b11b959c7c169d2f85",
+      "triangles": 170,
+      "vertices": 510,
+      "texture": [
+        87,
+        109
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 99,
+      "screenHeld": false
+    },
+    "01-mask-yard-arc-foundation-plinth": {
+      "hash": "995683f704621337e47a3f12c4d39122cf90f939738aa603102831e6c9f1d6eb",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        87,
+        49
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 74,
+      "screenHeld": false
+    },
+    "08-mask-yard-bridge-house-jambs": {
+      "hash": "12bf5f87df3ab82ec88d9ff4a4c94f127d75578687c7ebdbac9edfaabd35bfb3",
+      "triangles": 26,
+      "vertices": 78,
+      "texture": [
+        58,
+        115
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 111,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 28,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

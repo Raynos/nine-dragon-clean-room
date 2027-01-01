@@ -1,0 +1,132 @@
+{
+  "source": {
+    "source": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "results": {
+    "lower-faces": {
+      "declared": 210,
+      "matched": 210,
+      "ambiguous": 0,
+      "far": 210,
+      "phone": 210,
+      "distinctExactKeys": 210,
+      "held": [],
+      "heldCount": 0
+    },
+    "lower-placements": {
+      "declared": 210,
+      "matched": 210,
+      "ambiguous": 0,
+      "far": 210,
+      "phone": 210,
+      "distinctExactKeys": 210,
+      "held": [],
+      "heldCount": 0
+    },
+    "middle-faces": {
+      "declared": 210,
+      "matched": 210,
+      "ambiguous": 0,
+      "far": 210,
+      "phone": 210,
+      "distinctExactKeys": 210,
+      "held": [],
+      "heldCount": 0
+    },
+    "middle-placements": {
+      "declared": 210,
+      "matched": 210,
+      "ambiguous": 0,
+      "far": 210,
+      "phone": 210,
+      "distinctExactKeys": 210,
+      "held": [],
+      "heldCount": 0
+    },
+    "upper-faces": {
+      "declared": 468,
+      "matched": 468,
+      "ambiguous": 0,
+      "far": 468,
+      "phone": 468,
+      "distinctExactKeys": 156,
+      "held": [],
+      "heldCount": 0
+    },
+    "upper-placements": {
+      "declared": 282,
+      "matched": 282,
+      "ambiguous": 0,
+      "far": 282,
+      "phone": 282,
+      "distinctExactKeys": 156,
+      "held": [],
+      "heldCount": 0
+    },
+    "white-faces": {
+      "declared": 228,
+      "matched": 228,
+      "ambiguous": 0,
+      "far": 228,
+      "phone": 228,
+      "distinctExactKeys": 114,
+      "held": [],
+      "heldCount": 0
+    },
+    "white-placements": {
+      "declared": 228,
+      "matched": 228,
+      "ambiguous": 0,
+      "far": 228,
+      "phone": 228,
+      "distinctExactKeys": 114,
+      "held": [],
+      "heldCount": 0
+    },
+    "infra": {
+      "declared": 28,
+      "matched": 28,
+      "ambiguous": 0,
+      "far": 28,
+      "phone": 28,
+      "distinctExactKeys": 28,
+      "held": [],
+      "heldCount": 0
+    },
+    "infraSource": {
+      "declared": 34,
+      "matched": 34,
+      "ambiguous": 0,
+      "far": 34,
+      "phone": 34,
+      "distinctExactKeys": 34,
+      "held": [],
+      "heldCount": 0
+    },
+    "carriers": {
+      "declared": 576,
+      "matched": 576,
+      "ambiguous": 0,
+      "far": 576,
+      "phone": 576,
+      "distinctExactKeys": 576,
+      "held": [],
+      "heldCount": 0
+    }
+  },
+  "declaredReferenceCount": 2684,
+  "matchedReferenceCount": 2684,
+  "candidateHousingSectorOwners": {
+    "lower": 210,
+    "middle": 210,
+    "upper": 156,
+    "union": 576,
+    "carrier": 576
+  },
+  "scope": "Native current stock exact source identity only; does not verify live render, exact transferred native geometry or installation."
+}

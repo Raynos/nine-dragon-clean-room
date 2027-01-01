@@ -1,0 +1,149 @@
+[
+  {
+    "id": "01-spliced-plinth-pockets",
+    "description": "Low compression pier: two deep inset compression bay pockets per cast band, with thick corner piers and transverse web.",
+    "representativePiece": "271",
+    "nativeCenter": [
+      50.1,
+      224.9,
+      -7.3
+    ],
+    "nativeHalf": [
+      1.4965,
+      8.9,
+      1.4965
+    ],
+    "GLB": "01-spliced-plinth-pockets.glb",
+    "SHA256": "f685487720863069236a20305e44fbb480429381477fe0ef362674ebc6aab37e",
+    "normalizedGeometrySHA256": "91221b95cf14ab0c8f9871a0b8046f44e1bf68e9cef8adb77dfb1eff51875477",
+    "triangles": 476,
+    "modelVertices": 1428,
+    "worldAlignedOrigin": "representative stock center; no extra quaternion on exported GLB; regenerate native face frame per mapping for different sizes"
+  },
+  {
+    "id": "02-split-tapered-pier",
+    "description": "Intermediate shaft: two asymmetric tapered slots and a nested cast joint, split across long upper/lower courses.",
+    "representativePiece": "272",
+    "nativeCenter": [
+      50.1,
+      242.7,
+      -7.3
+    ],
+    "nativeHalf": [
+      1.378,
+      8.9,
+      1.378
+    ],
+    "GLB": "02-split-tapered-pier.glb",
+    "SHA256": "f529a95301b50636028eadc06b830d8ebd1ac9fea577917b38439baf966f50e4",
+    "normalizedGeometrySHA256": "85f81cf701c230394f9161d0aa2e281fe00a8099c323df9ef2aef582b35afe7d",
+    "triangles": 332,
+    "modelVertices": 996,
+    "worldAlignedOrigin": "representative stock center; no extra quaternion on exported GLB; regenerate native face frame per mapping for different sizes"
+  },
+  {
+    "id": "03-fluted-crown-pier",
+    "description": "Upper single shaft: three fine continuous flutes and a double upper/lower collar, long tapered pocket bottoms.",
+    "representativePiece": "273",
+    "nativeCenter": [
+      50.1,
+      260.5,
+      -7.3
+    ],
+    "nativeHalf": [
+      1.2595,
+      8.9,
+      1.2595
+    ],
+    "GLB": "03-fluted-crown-pier.glb",
+    "SHA256": "38dda1573255d887232ba9518a00a93c12221fd300140e56426ebb7faf7ac121",
+    "normalizedGeometrySHA256": "80897c75b9de0a6c65c31ef652e643436b0425abde81cff4443ed0e19ebed963",
+    "triangles": 588,
+    "modelVertices": 1764,
+    "worldAlignedOrigin": "representative stock center; no extra quaternion on exported GLB; regenerate native face frame per mapping for different sizes"
+  },
+  {
+    "id": "04-heavy-twin-pier",
+    "description": "Paired lower shafts: broad four-storey recessed spandrel bays flanked by independent load-bearing corner piers.",
+    "representativePiece": "721",
+    "nativeCenter": [
+      91,
+      259.38,
+      -145.98
+    ],
+    "nativeHalf": [
+      2.0225,
+      10.23,
+      2.0225
+    ],
+    "GLB": "04-heavy-twin-pier.glb",
+    "SHA256": "9f7a97361caae319a84d6f36d3ec3bd1848ab577be1a868a57d71650fa3b4639",
+    "normalizedGeometrySHA256": "65703149fb27aa51a799ae26d61c098ee0ca085a6200f1048fdc734d45bfdc01",
+    "triangles": 348,
+    "modelVertices": 1044,
+    "worldAlignedOrigin": "representative stock center; no extra quaternion on exported GLB; regenerate native face frame per mapping for different sizes"
+  },
+  {
+    "id": "05-stepped-middle-twin",
+    "description": "Paired midshafts: stacked double pockets and inset narrow service slots with alternating stepped ends.",
+    "representativePiece": "722",
+    "nativeCenter": [
+      91,
+      278.416,
+      -145.98
+    ],
+    "nativeHalf": [
+      1.902,
+      8.805,
+      1.902
+    ],
+    "GLB": "05-stepped-middle-twin.glb",
+    "SHA256": "bc1ece7a908dfbc3615c781905f9876c1049ecf6ee2307c88057a9c1c322b003",
+    "normalizedGeometrySHA256": "c5f89f5b052b1280ee7cc95d91d1dca50aaed1c7004d40f74cc20fc9791552b6",
+    "triangles": 540,
+    "modelVertices": 1620,
+    "worldAlignedOrigin": "representative stock center; no extra quaternion on exported GLB; regenerate native face frame per mapping for different sizes"
+  },
+  {
+    "id": "06-narrow-upper-twin",
+    "description": "Paired upper shafts: three taper-sided central vertical cassettes and an uninterrupted shoulder collar.",
+    "representativePiece": "724",
+    "nativeCenter": [
+      91,
+      313.636,
+      -145.98
+    ],
+    "nativeHalf": [
+      1.6605,
+      8.805,
+      1.6605
+    ],
+    "GLB": "06-narrow-upper-twin.glb",
+    "SHA256": "649f822bb4e17cbfbf92245739d898c182834900b9e36efe5a646a1aad7a7e4c",
+    "normalizedGeometrySHA256": "e8d28c0b236441a652736b4c7df653b4124459db2a599c00e3aa8240ad4a52b4",
+    "triangles": 268,
+    "modelVertices": 804,
+    "worldAlignedOrigin": "representative stock center; no extra quaternion on exported GLB; regenerate native face frame per mapping for different sizes"
+  },
+  {
+    "id": "07-closed-crown-tie",
+    "description": "Original crown ties: sealed flanged web recessed between eight raised transverse stiffeners. No holes or new bridge.",
+    "representativePiece": "730",
+    "nativeCenter": [
+      90.1,
+      323.492,
+      -151.98
+    ],
+    "nativeHalf": [
+      7.7,
+      1.05,
+      0.87
+    ],
+    "GLB": "07-closed-crown-tie.glb",
+    "SHA256": "4887f1be5c13d8c0d360ec0ad7123c95aa7ac0065ca1f8b1f4fb4ec1d863c4db",
+    "normalizedGeometrySHA256": "b3b9797062d1f8678bb481da44932340b7af125bd69dc8bf81312e06f67fd0a9",
+    "triangles": 380,
+    "modelVertices": 1140,
+    "worldAlignedOrigin": "representative stock center; no extra quaternion on exported GLB; regenerate native face frame per mapping for different sizes"
+  }
+]

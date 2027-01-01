@@ -1,0 +1,262 @@
+{
+  "scope": "Original current authoritative source native CPU triangles and actual authored source camera, exact original native stock/near arrays, replacements only for verified original FAR owner exact admitted row. Light and material independently approximated, no gameplay, no installed art. Candidate pixels placed from actual GLB binary triangle geometry, not from AI concept or material proxy alone. Strict no pixels or native values changed outside original selected first-hit source owner mask. Local original top plane and exact local AABB independent export verification.",
+  "lenses": [
+    {
+      "name": "golden-square-from-above",
+      "status": "PASS",
+      "sourceCamera": {
+        "id": "golden/square-from-above",
+        "kind": "authored fixed current source lens; no supplied hero uses eye-3m diagnostic stream anchor",
+        "hero": {
+          "x": -26,
+          "y": 279,
+          "z": 60
+        },
+        "eye": [
+          -26,
+          282,
+          60
+        ],
+        "target": [
+          6,
+          250,
+          112
+        ],
+        "fov": 54
+      },
+      "stockTriangles": 1406635,
+      "candidateTriangleExportsAdmitted": 12904,
+      "sourceSelected": 16,
+      "originalVisibleOwners": [
+        2309,
+        2322
+      ],
+      "originalTargetPixels": 3889,
+      "candidateFirstHitPixels": 3889,
+      "selectedChangedRaw": 3889,
+      "offOriginalTargetRaw": 0,
+      "offOriginalTargetRGB": 0,
+      "newCandidateOutsideOriginalTarget": 0,
+      "significantChangedRGB": 3840,
+      "selectedOwnerVisibilityLoss": 0,
+      "ownerLocalTopProjectionLostCounts": {},
+      "stockRGBSHA256": "1ff34ada2ede3ac96ae0af7547d3e069a1a6ed661544f67d9fc49cc6b7ee71cf",
+      "candidateRGBSHA256": "f8693e669a3f50bc0d7e13aa22581e102308ee98839ff0dc726d427cd7de5db3",
+      "sourceCellReceiptSHA256": "ed2ef2eff9e5a38cb67a2cc6314457eb03e60424f2ae20541c610baee7c916d4",
+      "stockRawSHA256": "59545b3dca152ffd75eed3c80bc2fcf162ade19a8fab7fad9efeeebea4cb8f4a",
+      "candidateRawSHA256": "449abb50d2ef076c597fcbd6073625571317d008c16743eb0789e8d13b0d8db1"
+    },
+    {
+      "name": "golden-train-bridge",
+      "status": "PASS",
+      "sourceCamera": {
+        "id": "golden/train-bridge",
+        "kind": "authored fixed current source lens; no supplied hero uses eye-3m diagnostic stream anchor",
+        "hero": {
+          "x": 70,
+          "y": 287,
+          "z": 60
+        },
+        "eye": [
+          70,
+          290,
+          60
+        ],
+        "target": [
+          0,
+          270,
+          -120
+        ],
+        "fov": 54
+      },
+      "stockTriangles": 1391095,
+      "candidateTriangleExportsAdmitted": 12904,
+      "sourceSelected": 16,
+      "originalVisibleOwners": [
+        2555
+      ],
+      "originalTargetPixels": 327,
+      "candidateFirstHitPixels": 309,
+      "selectedChangedRaw": 327,
+      "offOriginalTargetRaw": 0,
+      "offOriginalTargetRGB": 0,
+      "newCandidateOutsideOriginalTarget": 0,
+      "significantChangedRGB": 314,
+      "selectedOwnerVisibilityLoss": 18,
+      "ownerLocalTopProjectionLostCounts": {},
+      "stockRGBSHA256": "758c5b74bf8495a8875f7c14ebdb87267e5b0e40b6ef9f138313ec5a9daa056e",
+      "candidateRGBSHA256": "3156e2cc0347004b5f178437357c1d79da803378804c042e02a621fda54a3926",
+      "sourceCellReceiptSHA256": "7a2e90d750365d1c93510fa1ed607a36d9b35f178b49b0c5c6704b0ae242bd64",
+      "stockRawSHA256": "c2fa6d313f8c25c114490ca2652519d2f20a2023321a235e836aacec7ee8d269",
+      "candidateRawSHA256": "d566c9655c0c81b6db296c452228fde6050e0ea1170434b101fe63273e6b0603"
+    },
+    {
+      "name": "zone-foundry",
+      "status": "PASS",
+      "sourceCamera": {
+        "id": "zone/foundry",
+        "kind": "authored route mark and current source stock collision SpringCamera",
+        "mark": "foundry/stop",
+        "hero": {
+          "x": -62.2859847857728,
+          "y": 65.08,
+          "z": 109.65240849123951
+        },
+        "eye": [
+          -62.905984785772795,
+          67.419484998911,
+          103.67916234759244
+        ],
+        "target": [
+          -62.905984785772795,
+          64.6360229797097,
+          123.48452372242384
+        ],
+        "fov": 52,
+        "near": 0.1,
+        "localCells": [
+          "2,0,5",
+          "2,1,5",
+          "3,0,5",
+          "3,1,5"
+        ]
+      },
+      "stockTriangles": 1464739,
+      "candidateTriangleExportsAdmitted": 12904,
+      "sourceSelected": 16,
+      "originalVisibleOwners": [
+        10831
+      ],
+      "originalTargetPixels": 328,
+      "candidateFirstHitPixels": 328,
+      "selectedChangedRaw": 328,
+      "offOriginalTargetRaw": 0,
+      "offOriginalTargetRGB": 0,
+      "newCandidateOutsideOriginalTarget": 0,
+      "significantChangedRGB": 297,
+      "selectedOwnerVisibilityLoss": 0,
+      "ownerLocalTopProjectionLostCounts": {},
+      "stockRGBSHA256": "553fb1f7619031754a76f29f95a5f8dae4846f7f7bbf27052540ef3ddbff4a19",
+      "candidateRGBSHA256": "cfedac56cf91b5045b81233ec0e0d7ed253ac6353f9fbffd4ffb2400e78431fa",
+      "sourceCellReceiptSHA256": "039b448b160e4e8dc0a57cc4d6e4488c7d0ddc10321897c210cc5d3166793a38",
+      "stockRawSHA256": "dd8c8cb7aa5e89ac7eb6d1463d3a525109caec42b2d8d997af37a717e85a3523",
+      "candidateRawSHA256": "a1fdcad3a8797264b52725d281d91a72f8d3fa6495caae225a4fa61e116a4848"
+    },
+    {
+      "name": "zone-low-bridge",
+      "status": "PASS",
+      "sourceCamera": {
+        "id": "zone/low-bridge",
+        "kind": "authored route mark and current source stock collision SpringCamera",
+        "mark": "low-bridge/stop",
+        "hero": {
+          "x": -91.6,
+          "y": 160.10000000000002,
+          "z": -2.6
+        },
+        "eye": [
+          -97.57324614364707,
+          162.439484998911,
+          -1.980000000000001
+        ],
+        "target": [
+          -77.76788476881566,
+          159.65602297970972,
+          -1.9799999999999975
+        ],
+        "fov": 52,
+        "near": 0.1,
+        "localCells": [
+          "2,2,3",
+          "2,2,4"
+        ]
+      },
+      "stockTriangles": 1554583,
+      "candidateTriangleExportsAdmitted": 12904,
+      "sourceSelected": 16,
+      "originalVisibleOwners": [
+        5383,
+        43028
+      ],
+      "originalTargetPixels": 375,
+      "candidateFirstHitPixels": 341,
+      "selectedChangedRaw": 375,
+      "offOriginalTargetRaw": 0,
+      "offOriginalTargetRGB": 0,
+      "newCandidateOutsideOriginalTarget": 0,
+      "significantChangedRGB": 348,
+      "selectedOwnerVisibilityLoss": 34,
+      "ownerLocalTopProjectionLostCounts": {},
+      "stockRGBSHA256": "90ec45d4b21fa692ddac4f0e997f607dc3687ccf68d13fab7e1410ce03d06adb",
+      "candidateRGBSHA256": "37a65c954d2be2e9472459b1fa1f82bb14ed4a5deeae54037cbb3b363b738c34",
+      "sourceCellReceiptSHA256": "9384cc15a31153a77a7efd4d56a1c40dfc3603140d71d26239f597e105bbed9c",
+      "stockRawSHA256": "1f3e78d62ee943fd5d6feece928f48c39308821df471d2f3272c2e866003bd0f",
+      "candidateRawSHA256": "223bff807f8aa4dc44fea594667922d7c83d11462141bfcc5f1df2ab4f1343f1"
+    },
+    {
+      "name": "zone-tea-terraces",
+      "status": "PASS",
+      "sourceCamera": {
+        "id": "zone/tea-terraces",
+        "kind": "authored route mark and current source stock collision SpringCamera",
+        "mark": "tea-terraces/stop",
+        "hero": {
+          "x": 236.6548170065829,
+          "y": 422.05,
+          "z": -14.843199626680548
+        },
+        "eye": [
+          236.0348170065829,
+          424.38948499891103,
+          -20.816445770327626
+        ],
+        "target": [
+          236.0348170065829,
+          421.60602297970973,
+          -1.0110843954962192
+        ],
+        "fov": 52,
+        "near": 0.1,
+        "localCells": [
+          "7,6,3",
+          "7,6,4"
+        ]
+      },
+      "stockTriangles": 1466071,
+      "candidateTriangleExportsAdmitted": 12904,
+      "sourceSelected": 16,
+      "originalVisibleOwners": [
+        59171,
+        59172,
+        59173,
+        59217,
+        59218,
+        59219,
+        59316,
+        59322,
+        59328,
+        59401
+      ],
+      "originalTargetPixels": 6100,
+      "candidateFirstHitPixels": 5952,
+      "selectedChangedRaw": 6100,
+      "offOriginalTargetRaw": 0,
+      "offOriginalTargetRGB": 0,
+      "newCandidateOutsideOriginalTarget": 0,
+      "significantChangedRGB": 5995,
+      "selectedOwnerVisibilityLoss": 159,
+      "ownerLocalTopProjectionLostCounts": {
+        "59173": 13,
+        "59219": 10,
+        "59401": 8,
+        "59322": 2
+      },
+      "stockRGBSHA256": "432d83b096ce74277e311ee22b91853c8b35197694687d8ee3564ece40415487",
+      "candidateRGBSHA256": "b3375afb1559c49c1d130521cc1768a02bd81ae8c2063cbd8821678f3a075a1b",
+      "sourceCellReceiptSHA256": "9c24a512ac3eb98a9b8de73b8bc3a95b2878c488a99e476281bf591d7905f7f7",
+      "stockRawSHA256": "baddbc1d10d8eeab183db7ac55c6ba92c77b8856dca4909162fa869cf9371846",
+      "candidateRawSHA256": "fe358543916e0197d1059828de01ee2eeaf1544e96934b561077f28b8c1f24fa"
+    }
+  ],
+  "allPass": true
+}

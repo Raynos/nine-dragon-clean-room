@@ -1,0 +1,135 @@
+{
+  "baseline": "049726043ac62e634b1e81867733ae8253763554",
+  "mainCompatibilityVerified": "04354e3fa60338ec7eea738f8dc48cedbb977d62",
+  "source": "src/zone/rooms/things-to-do.ts#pours",
+  "implementation": "opt-in native Shape patch; not standalone GLBs, not integrated",
+  "flag": "teaService=porcelain",
+  "uniqueDesigns": [
+    {
+      "id": "city2.tea-service.lacquer-tray",
+      "nativePart": "tray",
+      "perInteraction": 1
+    },
+    {
+      "id": "city2.tea-service.cobalt-cup",
+      "nativePart": "tray",
+      "perInteraction": 3
+    },
+    {
+      "id": "city2.tea-service.clay-pot",
+      "nativePart": "pot",
+      "perInteraction": 1
+    }
+  ],
+  "counts": {
+    "uniqueDesigns": 3,
+    "changedNamedParts": 2,
+    "authoredUses": 6,
+    "propInstancesWhenEachUseIsOpen": 30,
+    "runtimeGLBs": 0
+  },
+  "placements": [
+    {
+      "room": "bird-market/five-minutes",
+      "source": "src/districts/bird-market/indoors.ts",
+      "localXYZ": [
+        -0.7000000000000002,
+        1,
+        -0.65
+      ],
+      "worldMount": {
+        "x": 205.39325232509717,
+        "y": 128.36,
+        "z": 214.33985403432632
+      },
+      "yawRad": -1.547544703984435,
+      "admission": "public-door",
+      "interaction": "Pour the tea"
+    },
+    {
+      "room": "goodnight-bridge/neither-bank",
+      "source": "src/districts/goodnight-bridge/indoors.ts",
+      "localXYZ": [
+        -0.7000000000000002,
+        1,
+        -0.65
+      ],
+      "worldMount": {
+        "x": -95.835,
+        "y": 342.05,
+        "z": -66.83000000000001
+      },
+      "yawRad": 0.0,
+      "admission": "public-door",
+      "interaction": "Pour the tea"
+    },
+    {
+      "room": "kitchen-line/second-pour",
+      "source": "src/districts/kitchen-line/indoors.ts",
+      "localXYZ": [
+        0.7000000000000002,
+        1,
+        -0.65
+      ],
+      "worldMount": {
+        "x": -195.53099640716903,
+        "y": 254.4,
+        "z": 26.529930467924327
+      },
+      "yawRad": 1.1939451202884739,
+      "admission": "public-door",
+      "interaction": "Pour the tea"
+    },
+    {
+      "room": "kite-makers/while-it-dries",
+      "source": "src/districts/kite-makers/indoors.ts",
+      "localXYZ": [
+        0.7000000000000002,
+        1,
+        -0.65
+      ],
+      "worldMount": {
+        "x": 199.71667316143126,
+        "y": 399.43,
+        "z": -189.22725735647964
+      },
+      "yawRad": -1.6074482410867792,
+      "admission": "public-door",
+      "interaction": "Pour the tea"
+    },
+    {
+      "room": "porters-row/tasting",
+      "source": "src/districts/porters-row/indoors.ts",
+      "localXYZ": [
+        0,
+        0.75,
+        -0.2
+      ],
+      "worldMount": {
+        "x": -237.18351643269295,
+        "y": 254.35,
+        "z": 235.4153892689367
+      },
+      "yawRad": 1.5603243512829321,
+      "admission": "public-door",
+      "interaction": "Pour for him"
+    },
+    {
+      "room": "temple-street/last-cup",
+      "source": "src/districts/temple-street/indoors.ts",
+      "localXYZ": [
+        -0.7000000000000002,
+        1,
+        -0.65
+      ],
+      "worldMount": {
+        "x": -136.12418270058473,
+        "y": 114.3,
+        "z": 17.449382993017103
+      },
+      "yawRad": 2.5946064660147705,
+      "admission": "public-door",
+      "interaction": "Pour the tea"
+    }
+  ]
+}

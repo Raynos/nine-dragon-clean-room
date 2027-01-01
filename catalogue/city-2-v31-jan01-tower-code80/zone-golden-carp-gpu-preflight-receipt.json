@@ -1,0 +1,615 @@
+{
+  "nativeInfo": {
+    "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "lens": "zone/golden-carp",
+  "sourceCells": 54,
+  "sourceTriangles": 327852,
+  "nearSourceCells": 5,
+  "taggedOutwardOwners": 442,
+  "atlasSHA256": "a0508bb3ba42aca41ee77f0cdc8081a3c982e796aa5c439233dbf86a4a4f4370",
+  "geometryBytes": 16898532,
+  "optionalUVBytes": 5458656,
+  "rows": [
+    {
+      "id": "5,2,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 1800,
+        "indices": 2316
+      },
+      "stockSHA256": "a89cf85c78e50e3554c4b5b824b1dc910b838b3f519a423b514f0e0b253f543d",
+      "uvSHA256": "611843969e7819707d22259fa7803661f7b7a99ceb7bc9b20c8c15a74db45068",
+      "tagCount": 0
+    },
+    {
+      "id": "4,2,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 336,
+        "indices": 504
+      },
+      "stockSHA256": "e3ae8c8322126cd7085fd906b32782eebf017e356a5eeaae29be42ef6a0616f3",
+      "uvSHA256": "eff1eb43be516bfbbf12a65d55be510bd7e1349e76b0040e973cd4efa104c16d",
+      "tagCount": 0
+    },
+    {
+      "id": "5,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 8763,
+        "indices": 10503
+      },
+      "stockSHA256": "e01d752eb0508814c1db344dba5f030adc03816ceb3df3e959db463feec0a500",
+      "uvSHA256": "529d684883869e29217037f0523b182ad87eee42025a65373082318f3fc3303c",
+      "tagCount": 0
+    },
+    {
+      "id": "4,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 384,
+        "indices": 576
+      },
+      "stockSHA256": "bc139ae954a9de24c351b8476fe9c4a10851a754d6de1b19cafc4fd164a62e6d",
+      "uvSHA256": "27da4f6f60ea0ceb7a6e3d3ccc60f5e30eee2647101fd412e9e1990de8f8647f",
+      "tagCount": 0
+    },
+    {
+      "id": "3,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 384,
+        "indices": 576
+      },
+      "stockSHA256": "8607ab93b96dd24c29ffe39bc834e396adc743a2fbff91874952625872dbd1ec",
+      "uvSHA256": "27da4f6f60ea0ceb7a6e3d3ccc60f5e30eee2647101fd412e9e1990de8f8647f",
+      "tagCount": 0
+    },
+    {
+      "id": "2,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 5559,
+        "indices": 6567
+      },
+      "stockSHA256": "8d963d788ee95f4d719d0a6de78062eaa86362760ac84e4301d40490f24829e2",
+      "uvSHA256": "0148c363f8b17f1fd8dbc43ab943dd6cfd8ff186a3db434f5a3353d113f73942",
+      "tagCount": 0
+    },
+    {
+      "id": "3,3,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 10224,
+        "indices": 15336
+      },
+      "stockSHA256": "6aaf3526b2365885817cd253d48dcb50397f20cf94050a15e8607348b94016c7",
+      "uvSHA256": "568dd695b53795597e4e408e362736102a72136be46bf25459a357a769279b6e",
+      "tagCount": 48
+    },
+    {
+      "id": "5,2,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 6039,
+        "indices": 8751
+      },
+      "stockSHA256": "041895d9163a95e081cc89bec5d942088d39635cbb413febbcf0943f2a1d09f7",
+      "uvSHA256": "46b486ae555532d01529ddc7fef918bd31b2a2e44e7cd4d37f85d122daa1df5c",
+      "tagCount": 0
+    },
+    {
+      "id": "5,3,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 12408,
+        "indices": 15840
+      },
+      "stockSHA256": "f3ab959e1f35a07fc9a71664de947aa28d449b95a130b7b99953bf37e4fbfee6",
+      "uvSHA256": "690d963cd626fef290a89e098b6bb9605952531bcdcfdf9f98a81238a9d457ba",
+      "tagCount": 0
+    },
+    {
+      "id": "4,3,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 9048,
+        "indices": 13572
+      },
+      "stockSHA256": "e3b007a2b1fb58de7e2d5fe2079ecf7a2adb9a847bff3afb56ea14b4834f2781",
+      "uvSHA256": "cc015a47af97a46f4b1e73e48b57bf531d5bf1247670b765f890ad4441a5e3be",
+      "tagCount": 47
+    },
+    {
+      "id": "2,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 6552,
+        "indices": 9828
+      },
+      "stockSHA256": "233e9b3f974056cf94f358d2c71ae95dc5571e74609c98609f547615b15076b5",
+      "uvSHA256": "776ea5bcb360e390f18f12cd7a17db88ce0fba626dbf6a71cc151d08aa07bdaf",
+      "tagCount": 0
+    },
+    {
+      "id": "1,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 26169,
+        "indices": 38829
+      },
+      "stockSHA256": "91d67c1c7d9608f17cfd0ca34b01289b059ec7162e71a8771c91440a02a19a91",
+      "uvSHA256": "e2465ce7106b591fb7dbfc0958613f5bd7255199d60a99ddd831eb384c7f3dce",
+      "tagCount": 0
+    },
+    {
+      "id": "1,5,1",
+      "near": true,
+      "stockRoom": {
+        "vertices": 105420,
+        "indices": 155472
+      },
+      "stockSHA256": "ef91156ee291ebdfc86466d3d8634b4822f0477f5fbd00b794aaa4a92915d134",
+      "uvSHA256": "0a8cf69dcdc415d75d5a6e1737bd6c136405ddff8ac4522e5dbdda52c9e876a2",
+      "tagCount": 0
+    },
+    {
+      "id": "3,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 7440,
+        "indices": 11160
+      },
+      "stockSHA256": "a89365917b27b43ceb01b59741a30d11b4f1323bbd20bfcf0680b86c48b88bd3",
+      "uvSHA256": "22d6e27ccdaae552ae4c2e17edaf01561dfdcef50ff49c8e0cf16f5ffc4af0d1",
+      "tagCount": 56
+    },
+    {
+      "id": "5,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 22428,
+        "indices": 33192
+      },
+      "stockSHA256": "563184313b680575b2136af6d2d6625614e62b11ce20d2b57f93c051de9aa462",
+      "uvSHA256": "ccd5a65d165e610dfc01d3121f57aef7b27507eeb5770b759b511895e3c1478b",
+      "tagCount": 0
+    },
+    {
+      "id": "5,5,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 3273,
+        "indices": 4581
+      },
+      "stockSHA256": "39658e77e5ab6ead075ac4c69a25cdeb4870d9670c29795e7e072175cbd51ce1",
+      "uvSHA256": "1fd1710e2ffa2b31d7a121670390c93ad02fac9c539bb32e5d42247c16439559",
+      "tagCount": 0
+    },
+    {
+      "id": "6,5,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 12129,
+        "indices": 16077
+      },
+      "stockSHA256": "c91d9655607af8891655f388bb3b143674e84f8d8d45c88f31a454adeef1dabf",
+      "uvSHA256": "3402690fdc9f17ee30c1756102edd94da5ee19af57e6b8a3c6a48622cca63a52",
+      "tagCount": 0
+    },
+    {
+      "id": "4,5,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 6672,
+        "indices": 10008
+      },
+      "stockSHA256": "589bfa5f12582a7ce5fb29aa22530e44b95a8a31ee9819bec851d4fd3fade47b",
+      "uvSHA256": "02b5a872875f6d50d10159a0d238423a7b45ac2e798606564ca14f7c4c578268",
+      "tagCount": 55
+    },
+    {
+      "id": "2,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 840,
+        "indices": 1260
+      },
+      "stockSHA256": "d8554145b827426d503aff9b9fbdc8707fee89a53b3f75debbdd688dd4419242",
+      "uvSHA256": "5b8f68f90f4707bd59f0baa65815b5f0b9a2e4a8e1c61314081924605c6b4279",
+      "tagCount": 0
+    },
+    {
+      "id": "3,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 4200,
+        "indices": 6300
+      },
+      "stockSHA256": "03f8f1f09f73bbe740d5cef8f1037696de3909f1411dab7d7d5612624b4080bc",
+      "uvSHA256": "5bdb6097791b79ce389bcab65327d21baae7e79d90bbfb1d8ad63141672d201c",
+      "tagCount": 28
+    },
+    {
+      "id": "3,5,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 8208,
+        "indices": 12312
+      },
+      "stockSHA256": "d9f6a75ee7c2c1a0627991b0cdbc5471589d3564a8b80dc8200d9a773a20936f",
+      "uvSHA256": "1a753f3ee65b11f2265f5288504e9c9fc8f2e4dd8d3337e0b469896890e8e26d",
+      "tagCount": 22
+    },
+    {
+      "id": "4,5,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 3792,
+        "indices": 5688
+      },
+      "stockSHA256": "b3366d95a799fbcd621fe58bb69513c105d434fe6838f57271fc96f6c5903f5a",
+      "uvSHA256": "384e5e9bd507c566b0aa6382bb4944ddd164a5dbf90bd76bd58398cdd2f5acca",
+      "tagCount": 24
+    },
+    {
+      "id": "4,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 4296,
+        "indices": 6444
+      },
+      "stockSHA256": "2fe70fd28aaf205d483ad84c34dce085744004c5c4b55ee4fdc734b6902ab09b",
+      "uvSHA256": "636016c51352e2cfcfc35dc533834cbda087a8bc25b0ac1749cadf3289af7cc2",
+      "tagCount": 28
+    },
+    {
+      "id": "5,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 18225,
+        "indices": 27081
+      },
+      "stockSHA256": "1f9cc390cdba1a39471eaa89819d6b5ddb697ae9ea7ef570d2d8a8e78787a363",
+      "uvSHA256": "a5ded5526f12ab6e92be2c0f87bb64aeab47a0918bdbe6a6e7bfec3c1611a8b5",
+      "tagCount": 0
+    },
+    {
+      "id": "5,3,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 22092,
+        "indices": 30072
+      },
+      "stockSHA256": "563d8f758b6f627cc785293eb321fc958cd0634ab43bcd294b53d75af8e937d8",
+      "uvSHA256": "f804e7c5ee53ef1e0322a9c28d3842cf6cdb6656a750ba3d94c69df5faa7a98e",
+      "tagCount": 0
+    },
+    {
+      "id": "1,4,2",
+      "near": true,
+      "stockRoom": {
+        "vertices": 41511,
+        "indices": 61779
+      },
+      "stockSHA256": "b8138db4091248544b6eca1c3b0e2b5fe242f4e25d09f3a53cdc4b5dca7a988d",
+      "uvSHA256": "c972d14269d1ba5cb204ac6722a348b298f4aafd0520b0550671af0b3fb0aa19",
+      "tagCount": 0
+    },
+    {
+      "id": "1,5,2",
+      "near": true,
+      "stockRoom": {
+        "vertices": 87873,
+        "indices": 129345
+      },
+      "stockSHA256": "f64baad1076648adc56ff5036bd57e9f24dd00493065159164be041364670dba",
+      "uvSHA256": "e93d709f4e30323de98fee28eda066d72e63157d12eb64175caa6a1d087c2c9d",
+      "tagCount": 0
+    },
+    {
+      "id": "5,5,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 5022,
+        "indices": 7362
+      },
+      "stockSHA256": "cec79b33396f361df03e6febaedcb2cd0df4c11c72473b083b9a2bec55c7b13a",
+      "uvSHA256": "d54176fe16f3298ecd68313e4bd52a8b821543720e563e04c10996a94b5ee3d0",
+      "tagCount": 0
+    },
+    {
+      "id": "6,4,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 6126,
+        "indices": 8766
+      },
+      "stockSHA256": "7f8c02347481f7c849bfe919fc4a982553efeba28a12736e86615022255ec90f",
+      "uvSHA256": "1069dd066e85c2ceb4ea49edc629c79477c7e67f5b24a45cb7f1fa3fdd7c54a4",
+      "tagCount": 0
+    },
+    {
+      "id": "6,5,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 25737,
+        "indices": 35853
+      },
+      "stockSHA256": "2de0f79bcf87d554d4be466611495e92f14712f0ec81a44af34a72bb2a553be4",
+      "uvSHA256": "025b6a9f226f1febc9d625caebff4791f0b7be24f5347ee007eb7ebef9ea331f",
+      "tagCount": 0
+    },
+    {
+      "id": "3,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 216,
+        "indices": 324
+      },
+      "stockSHA256": "53415683435a5da814481e32c853d5165a35274ffac435926b00397e34c97143",
+      "uvSHA256": "06505292d1a1c8d5a1d933351786882e6ced7b1b1b2c5af632d65bcd30368d0f",
+      "tagCount": 0
+    },
+    {
+      "id": "4,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 120,
+        "indices": 180
+      },
+      "stockSHA256": "7f1c6c6ae56c295be00ccf78bfecf8a5609caad696a0266e8be3b0ecea00eeaf",
+      "uvSHA256": "d8be429bff4bd5d1ef7a1fa7be307a6d0d04d59faa07d80aa80b7972656821af",
+      "tagCount": 0
+    },
+    {
+      "id": "1,5,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 20709,
+        "indices": 28389
+      },
+      "stockSHA256": "3c6c22b3e84afb2e34ddc67e474c20419f66ec0bbaa9367ff8948ccb7b63e678",
+      "uvSHA256": "7bce3664441925707a9aa82cf0f48c3ecb05495e7e98d7aea51ff2c9cedab173",
+      "tagCount": 0
+    },
+    {
+      "id": "6,5,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 32511,
+        "indices": 46443
+      },
+      "stockSHA256": "6bbaa68366bbebd47b7bf360372c3ee14094a54f5acd26526e05e6a8947fd623",
+      "uvSHA256": "d9f6e72992f1d651891b4a610c1b4b5e99727df1333ae79fc6caa05b6e0f2cc0",
+      "tagCount": 0
+    },
+    {
+      "id": "1,6,1",
+      "near": true,
+      "stockRoom": {
+        "vertices": 31374,
+        "indices": 46098
+      },
+      "stockSHA256": "0206defcc8c8429f70d4a2409598b74e6568363e476b80b6163186e2efdfc1d0",
+      "uvSHA256": "dcd3de52b29e837f87201e7830ce36b3e53530b52c9618518a9e42dd1ded6378",
+      "tagCount": 0
+    },
+    {
+      "id": "6,6,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 7224,
+        "indices": 10044
+      },
+      "stockSHA256": "d7e5e4ded961307556b5ec4a727a3a8100746348cae7cb2149c31f169578da41",
+      "uvSHA256": "5296399296ff90887007e4af33f1ea05b8b66c7f23c9de4e7e3613612ff2248b",
+      "tagCount": 0
+    },
+    {
+      "id": "6,6,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 10365,
+        "indices": 13989
+      },
+      "stockSHA256": "9a21000293c4bf69a2bc173ae6118db40f9836ef829544f1906c5a2cf33ffa90",
+      "uvSHA256": "d1dc9b5cd1f73d2beb4becfd4677f85013e31a0e2d98a5d324a6b3fd7165ab73",
+      "tagCount": 0
+    },
+    {
+      "id": "6,6,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 5286,
+        "indices": 6822
+      },
+      "stockSHA256": "58ecd64a103fede6d03cee106a6b51599804685ddaaa863e48d52c83d2483fb6",
+      "uvSHA256": "50c4ed5d152170e7876fc530f1b4c127c4fe1f99dcc2c074ab1b9e1765cab4bf",
+      "tagCount": 0
+    },
+    {
+      "id": "1,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 26385,
+        "indices": 39129
+      },
+      "stockSHA256": "b79590b755dd60ec8d34b1bc1230350dd986cdda58ba42561c3052d3ff2bb013",
+      "uvSHA256": "9473e3896d6c45ed936aa19f9c75bd7d66cf14dc0fa078a1ce3918480899737c",
+      "tagCount": 0
+    },
+    {
+      "id": "6,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 432,
+        "indices": 648
+      },
+      "stockSHA256": "9e54606c1aca8068b40a809b21fb4f43dd19e8f6c510a16ad3a5a1f7a607a238",
+      "uvSHA256": "2a942623a0b1be0ce45d24614fa5f3f8f9ad2a46f8d767e7a73d88f10e17356b",
+      "tagCount": 0
+    },
+    {
+      "id": "6,7,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 360,
+        "indices": 540
+      },
+      "stockSHA256": "42f817837b666a668a3204f01e4d1aaaef92853fa2aa4d59e9a726fab32e9d78",
+      "uvSHA256": "1593cb72ff90af93d46d706f040c9c2d7dff008da882086efada21ecf14c92c7",
+      "tagCount": 0
+    },
+    {
+      "id": "6,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 1752,
+        "indices": 2544
+      },
+      "stockSHA256": "1a41e12ae0f1a06a98294556c441d923a756a1887954eaf5094bf99a361d204e",
+      "uvSHA256": "c49ee01b1a163810cc19bfcbd706a79f53bdeebaf324967bafb7ad115e31facb",
+      "tagCount": 0
+    },
+    {
+      "id": "6,7,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 144,
+        "indices": 216
+      },
+      "stockSHA256": "ddb838cd68b98804cc5d8641db477b79ad8d84d9a034a76c4b76f5bb21d9af69",
+      "uvSHA256": "db2c65b94db1f968d7299d6fadad2a59f4273f3f67c5c15da31918bbb121971e",
+      "tagCount": 0
+    },
+    {
+      "id": "7,6,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 17016,
+        "indices": 23064
+      },
+      "stockSHA256": "12854ba236e8eb74b928990101ccb3db90ccacc8b447c7a2f0adc542c4707852",
+      "uvSHA256": "053df69464cfcdb9bb889ab1c913959ce94cd3f19fff29ba7b899530aa3381c4",
+      "tagCount": 0
+    },
+    {
+      "id": "7,6,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 9072,
+        "indices": 10824
+      },
+      "stockSHA256": "334f79141143a679a3e467611b3fe9c008438718518f5dc67516a42804eefbf6",
+      "uvSHA256": "d5fea14b44a9c0a42f014f57cad6c33975d60463fcb85fe3a72d30b397c45496",
+      "tagCount": 0
+    },
+    {
+      "id": "2,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 672,
+        "indices": 1008
+      },
+      "stockSHA256": "54f20afb01ef49ecbba098377968609ba447163c7c3f5803d51f950bda5c3259",
+      "uvSHA256": "f077cc4e0c863bf4c04ab73740e9881074c0abf7a0ec9eb520191741bb426c57",
+      "tagCount": 0
+    },
+    {
+      "id": "5,4,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 21381,
+        "indices": 31737
+      },
+      "stockSHA256": "4832278c2ff7b7cd43e7abc71b92400865566ef4fcd08843a15acfc7229b696a",
+      "uvSHA256": "22d1e603a1f243c7095278b5c78daf35ea4f6cbf18f6ab8aa2dd4df1389047db",
+      "tagCount": 0
+    },
+    {
+      "id": "5,5,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 1698,
+        "indices": 2298
+      },
+      "stockSHA256": "8446e4047cf94803b75fd1179df121f1abd92bcc81077bd05a7e00bd47e48ac5",
+      "uvSHA256": "adc6fa35b03f631db2834e2ce950ae0375c5a160931b3f9f93fa5be56ed3a2df",
+      "tagCount": 0
+    },
+    {
+      "id": "6,3,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 69,
+        "indices": 81
+      },
+      "stockSHA256": "b6bd863bd8b21d72b39e3fbf74ef3449914e1fc4f2857809d71aa2db7419d923",
+      "uvSHA256": "6a297de0d7440bd5cf43c3c4f6a8b79f1a47e73a6ed96523204f8a26ac704a1d",
+      "tagCount": 0
+    },
+    {
+      "id": "4,4,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 8016,
+        "indices": 12024
+      },
+      "stockSHA256": "76e6f0b565e403a260d81d7cced41d8329f1085a5054d3e35176293fdd222139",
+      "uvSHA256": "cdda5698f52d77990caea200b1a7ffe21b1087b2f209463d0481ea31c3335063",
+      "tagCount": 56
+    },
+    {
+      "id": "4,3,2",
+      "near": false,
+      "stockRoom": {
+        "vertices": 4800,
+        "indices": 7200
+      },
+      "stockSHA256": "b4b6d8fc9a00defb567cddf8bb4b6f621b95aea65d87a501d04b412634498e01",
+      "uvSHA256": "eabdcba5e0d134600bbbb540d9c7f9c5ade34eb1cfdc3cb114efd179fa805833",
+      "tagCount": 24
+    },
+    {
+      "id": "3,5,1",
+      "near": false,
+      "stockRoom": {
+        "vertices": 5928,
+        "indices": 8892
+      },
+      "stockSHA256": "0ca8854242eadf02a2576106e98a47e8048461ec5d2f68b416357e0a12febb03",
+      "uvSHA256": "548eaf01056eecda381affb4670e5e22e2e7e65dcbedbfd6309e16bfbac5b482",
+      "tagCount": 54
+    },
+    {
+      "id": "2,5,1",
+      "near": true,
+      "stockRoom": {
+        "vertices": 2376,
+        "indices": 3564
+      },
+      "stockSHA256": "0cce6d731df91803c36837d9fdadb46328296557f51817554bf8abf141f8b330",
+      "uvSHA256": "6be60c2e353b59e3ee2a62ecf04b4ea3b065aa744e2b79c4c79b4b3936f678e0",
+      "tagCount": 0
+    },
+    {
+      "id": "7,7,0",
+      "near": false,
+      "stockRoom": {
+        "vertices": 1476,
+        "indices": 1548
+      },
+      "stockSHA256": "79449bcde14e0587a718df55c2bfe56d34ed3d0d10ec2d894a314784a67bbccd",
+      "uvSHA256": "ef61db54d987999fa042e528382aad3cd686419747223f9a5599a96515efc77b",
+      "tagCount": 0
+    }
+  ],
+  "scope": "Independently fresh exact native source cell re-extraction; stock pos/nrm/index/paint byte hashes match earlier source. New UV mask attribute only, no native geometry changes."
+}

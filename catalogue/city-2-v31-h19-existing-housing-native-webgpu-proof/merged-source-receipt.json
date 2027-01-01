@@ -1,0 +1,26 @@
+[
+  {
+    "package": "nd2-v31-hour18-worker-a",
+    "hashes": {
+      "placements.json.gz": "f3074d8672d3b5c4cf2926652ec50032a84fecc7f328d0da457d68e104ef94a8",
+      "worker-guards.json.gz": "ebbed4cc6d2bc0d0a5bba24d48c3530d875bf02dbf1145bdde1e1f908fe56a7b",
+      "guarded-closed-addresses.json.gz": "c439a2a18dfca58ba65686018a9de01947510bd396d9de6a9412389854b5e7f1",
+      "source-owner-queue.json.gz": "b64cac118fa6a605f4a2d71f7321fd881a1a4667663fa3aea7f06cc44f89850d"
+    },
+    "faces": 236,
+    "closed": 739,
+    "owners": 59
+  },
+  {
+    "package": "nd2-v31-hour18-worker-b",
+    "hashes": {
+      "placements.json.gz": "a839bbb4c4792903249c7d4c8d3efe5c0ba1486c4902defba088f8b2fe9ba739",
+      "worker-guards.json.gz": "821924c81e4bdac0520768b1d0c758ca86989b1596c6af9bedda8f42f0a88dfd",
+      "guarded-closed-addresses.json.gz": "bed8928ebc3ac90a31594171fcd41991c2f1818e0fd0052af9c4ed66210fdcb2",
+      "source-owner-queue.json.gz": "5374ea21715f58cb7e99b815ccaa2593b001875ccca5359aad97ee7a249647c3"
+    },
+    "faces": 84,
+    "closed": 803,
+    "owners": 21
+  }
+]

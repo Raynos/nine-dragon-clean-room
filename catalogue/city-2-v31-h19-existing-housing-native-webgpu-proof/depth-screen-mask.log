@@ -1,0 +1,54 @@
+[
+  {
+    "lens": 0,
+    "camera": "inspection/own-window-2102-2103 current exact authored source eye, re-aimed inspection; current H19 selected source FAR cells only",
+    "taggedTrianglesTotal": 8620,
+    "projectedPossibleTriangles": 398,
+    "unionProjectedPossiblePixels": 8847,
+    "dilated2PxSupportPixels": 11187,
+    "depthOnlyChangedPixels": 1615,
+    "depthOnlySignificantPixels": 30,
+    "colorChangedBeyond2PxProjectedTagSupport": 0,
+    "significantChangedBeyond2PxProjectedTagSupport": 0,
+    "maxOutsideChannelDelta": 0
+  },
+  {
+    "lens": 1,
+    "camera": "golden/own-window verified current authored route eye/aim; current H19 selected source FAR cells only",
+    "taggedTrianglesTotal": 8620,
+    "projectedPossibleTriangles": 5100,
+    "unionProjectedPossiblePixels": 2070,
+    "dilated2PxSupportPixels": 4167,
+    "depthOnlyChangedPixels": 430,
+    "depthOnlySignificantPixels": 107,
+    "colorChangedBeyond2PxProjectedTagSupport": 0,
+    "significantChangedBeyond2PxProjectedTagSupport": 0,
+    "maxOutsideChannelDelta": 0
+  },
+  {
+    "lens": 2,
+    "camera": "golden/train-bridge verified current authored route eye/aim; current H19 selected source FAR cells only",
+    "taggedTrianglesTotal": 8620,
+    "projectedPossibleTriangles": 2962,
+    "unionProjectedPossiblePixels": 2891,
+    "dilated2PxSupportPixels": 5055,
+    "depthOnlyChangedPixels": 436,
+    "depthOnlySignificantPixels": 197,
+    "colorChangedBeyond2PxProjectedTagSupport": 0,
+    "significantChangedBeyond2PxProjectedTagSupport": 0,
+    "maxOutsideChannelDelta": 0
+  },
+  {
+    "lens": 3,
+    "camera": "inspection/whole-city-1059 current exact authored source eye, re-aimed inspection; current H19 selected source FAR cells only",
+    "taggedTrianglesTotal": 8620,
+    "projectedPossibleTriangles": 3250,
+    "unionProjectedPossiblePixels": 11733,
+    "dilated2PxSupportPixels": 17711,
+    "depthOnlyChangedPixels": 726,
+    "depthOnlySignificantPixels": 111,
+    "colorChangedBeyond2PxProjectedTagSupport": 0,
+    "significantChangedBeyond2PxProjectedTagSupport": 0,
+    "maxOutsideChannelDelta": 0
+  }
+]

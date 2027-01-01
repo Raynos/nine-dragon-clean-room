@@ -1,0 +1,69 @@
+{
+  "currentActualModels": 7,
+  "priorUniqueNormalizedShapesChecked": 412,
+  "priorUniqueBinaryHashesChecked": 418,
+  "priorBinaryOverlap": 0,
+  "priorNormalizedShapeOverlap": 0,
+  "priorReceiptInputs": [
+    {
+      "file": "nd2-v31-hour10-root/art-prior/nine-dragon-catalogue/city-2-v31-hour6-review/glb-independent.json",
+      "sha256": "44dae18dd8807571b43f02d182c4d3e8038300ebef056e037869877ef1b9b06f",
+      "rows": 51
+    },
+    {
+      "file": "nd2-v31-hour10-root/art-prior/nine-dragon-catalogue/city-2-v31-hour3-review/glb-independent.json",
+      "sha256": "02dbaacdb3e2bddd4259e4b99cc14a64aeec20311026aac2a73d234af18c343f",
+      "rows": 49
+    },
+    {
+      "file": "nd2-v31-hour10-root/art-prior/nine-dragon-catalogue/city-2-v31-hour4-review/glb-independent.json",
+      "sha256": "720a769a872818f14b413c326d6fc5dfb6cc8501b935009ed5a00bd1980e4c4d",
+      "rows": 30
+    },
+    {
+      "file": "nd2-v31-hour10-root/art-prior/nine-dragon-catalogue/city-2-v31-hour7-review/glb-independent.json",
+      "sha256": "21e49e8daf1ccbcede9b383d6953c1d7f8a16467e7f660a92486abb4991cf9b2",
+      "rows": 25
+    },
+    {
+      "file": "nd2-v31-hour10-root/art-prior/nine-dragon-catalogue/city-2-v31-hour9-review/glb-independent.json",
+      "sha256": "568e905de189267006fb05ff2188f8d9cbb34a4b882508c40f01613396bfaa3e",
+      "rows": 40
+    },
+    {
+      "file": "nd2-v31-hour10-root/art-prior/nine-dragon-catalogue/city-2-v31-hour8-review/glb-independent.json",
+      "sha256": "18d164ee47654ffe91a22c2a6b5a3b59f0e53587183905dc362973fb12544390",
+      "rows": 31
+    },
+    {
+      "file": "nd2-v31-hour10-root/art-prior/nine-dragon-catalogue/city-2-v31-hour5-review/glb-independent.json",
+      "sha256": "0ffc184315d4c24db0c7db0f141d47d1a79533a3d0cde063ba7dbdaea1eab727",
+      "rows": 33
+    },
+    {
+      "file": "nd2-v31-hour10-root/art-prior/nine-dragon-catalogue/city-2-v31-hour2-review/glb-independent.json",
+      "sha256": "c08fc5ecf677fd1bec6400ce72b2f6681725cc1213661f5baf91892796882580",
+      "rows": 0
+    },
+    {
+      "file": "nd2-v31-hour10-root/publish/glb-independent.json",
+      "sha256": "670f8cafb72df5ae2a6b4400ebaf8a18d0fb20240d31713bd7c90502710fbc19",
+      "rows": 33
+    },
+    {
+      "file": "nd2-v31-hour11-root/publish/glb-independent.json",
+      "sha256": "5006645c666f6f66a6781262f699f95cd4b455ff82bc224af544fb7ed5c76900",
+      "rows": 38
+    },
+    {
+      "file": "nd2-v31-hour12-root/publish/glb-independent.json",
+      "sha256": "37850d72753c8c9ad437b1dd7bf8139c74c8248b172f2a910c619195d9f6ab4c",
+      "rows": 48
+    },
+    {
+      "file": "nd2-v31-hour13-root/publish/glb-independent.json",
+      "sha256": "b068d27c32f3d4cc2498d344b8321586fcbd6f501e415aa558ebde26b5eb8626",
+      "rows": 40
+    }
+  ]
+}

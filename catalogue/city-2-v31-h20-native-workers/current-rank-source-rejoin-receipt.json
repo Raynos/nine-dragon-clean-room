@@ -1,0 +1,592 @@
+{
+  "currentPin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "currentSourceRankHashes": {
+    "golden-whole-city.json": "7bbe34514b1f18426dea6a4af4447c75bc48294972215809b73a425cfb1b2934",
+    "golden-square-from-above.json": "7c3af093e3c4eeb266cd5e0dec40bfc2066c08634679539c907e8779e17df3db",
+    "golden-own-window.json": "8b16a68e8e6d0c37ba373646e607498efd9d2eadce72d94155cf1ee69292f740",
+    "zone-mask-yard.json": "2a2fca9a6d66bbb28e2f06b707b2cc3a0dc9750f95eba8a57eeb559f702c9fae"
+  },
+  "rows": [
+    {
+      "lens": "golden/whole-city",
+      "actualCurrentAdmittedNativeOwners": 33,
+      "allCurrentAdmittedClearFARWallPixels": 4414,
+      "actualCurrentSelectedOwners": 16,
+      "actualCurrentSelectedClearFARWallPixels": 3807,
+      "previousVsCurrentScoreChanges": [],
+      "currentRows": [
+        {
+          "piece": "22315",
+          "cell": "7,3,7",
+          "archivedRankRow": 260999,
+          "currentNativeNth": 260999,
+          "group": "2668",
+          "wallPixels": 40,
+          "selected": false
+        },
+        {
+          "piece": "22299",
+          "cell": "7,4,7",
+          "archivedRankRow": 260983,
+          "currentNativeNth": 260983,
+          "group": "2668",
+          "wallPixels": 50,
+          "selected": false
+        },
+        {
+          "piece": "22302",
+          "cell": "7,4,7",
+          "archivedRankRow": 260986,
+          "currentNativeNth": 260986,
+          "group": "2668",
+          "wallPixels": 71,
+          "selected": false
+        },
+        {
+          "piece": "22308",
+          "cell": "7,4,7",
+          "archivedRankRow": 260992,
+          "currentNativeNth": 260992,
+          "group": "2668",
+          "wallPixels": 41,
+          "selected": false
+        },
+        {
+          "piece": "17625",
+          "cell": "5,1,7",
+          "archivedRankRow": 254221,
+          "currentNativeNth": 254221,
+          "group": "1891",
+          "wallPixels": 901,
+          "selected": true
+        },
+        {
+          "piece": "17629",
+          "cell": "5,1,7",
+          "archivedRankRow": 254225,
+          "currentNativeNth": 254225,
+          "group": "1893",
+          "wallPixels": 667,
+          "selected": true
+        },
+        {
+          "piece": "17641",
+          "cell": "6,1,7",
+          "archivedRankRow": 254237,
+          "currentNativeNth": 254237,
+          "group": "1899",
+          "wallPixels": 643,
+          "selected": true
+        },
+        {
+          "piece": "21465",
+          "cell": "7,6,1",
+          "archivedRankRow": 260053,
+          "currentNativeNth": 260053,
+          "group": "2614",
+          "wallPixels": 75,
+          "selected": false
+        },
+        {
+          "piece": "21477",
+          "cell": "7,6,1",
+          "archivedRankRow": 260067,
+          "currentNativeNth": 260067,
+          "group": "2614",
+          "wallPixels": 75,
+          "selected": false
+        },
+        {
+          "piece": "17635",
+          "cell": "5,1,7",
+          "archivedRankRow": 254231,
+          "currentNativeNth": 254231,
+          "group": "1896",
+          "wallPixels": 512,
+          "selected": true
+        },
+        {
+          "piece": "18740",
+          "cell": "6,3,4",
+          "archivedRankRow": 256430,
+          "currentNativeNth": 256430,
+          "group": "1960",
+          "wallPixels": 363,
+          "selected": true
+        },
+        {
+          "piece": "3417",
+          "cell": "4,4,7",
+          "archivedRankRow": 238213,
+          "currentNativeNth": 238213,
+          "group": "481",
+          "wallPixels": 220,
+          "selected": true
+        },
+        {
+          "piece": "23814",
+          "cell": "4,3,6",
+          "archivedRankRow": 263957,
+          "currentNativeNth": 263957,
+          "group": "2778",
+          "wallPixels": 128,
+          "selected": true
+        },
+        {
+          "piece": "22429",
+          "cell": "7,4,5",
+          "archivedRankRow": 261113,
+          "currentNativeNth": 261113,
+          "group": "2671",
+          "wallPixels": 138,
+          "selected": true
+        },
+        {
+          "piece": "22009",
+          "cell": "0,6,2",
+          "archivedRankRow": 260693,
+          "currentNativeNth": 260693,
+          "group": "2661",
+          "wallPixels": 21,
+          "selected": false
+        },
+        {
+          "piece": "22011",
+          "cell": "0,6,2",
+          "archivedRankRow": 260695,
+          "currentNativeNth": 260695,
+          "group": "2661",
+          "wallPixels": 8,
+          "selected": false
+        },
+        {
+          "piece": "22014",
+          "cell": "0,6,2",
+          "archivedRankRow": 260698,
+          "currentNativeNth": 260698,
+          "group": "2661",
+          "wallPixels": 46,
+          "selected": false
+        },
+        {
+          "piece": "22016",
+          "cell": "0,6,2",
+          "archivedRankRow": 260700,
+          "currentNativeNth": 260700,
+          "group": "2661",
+          "wallPixels": 10,
+          "selected": false
+        },
+        {
+          "piece": "18818",
+          "cell": "1,4,3",
+          "archivedRankRow": 256508,
+          "currentNativeNth": 256508,
+          "group": "1965",
+          "wallPixels": 4,
+          "selected": true
+        },
+        {
+          "piece": "8978",
+          "cell": "4,3,6",
+          "archivedRankRow": 244134,
+          "currentNativeNth": 244134,
+          "group": "1118",
+          "wallPixels": 48,
+          "selected": true
+        },
+        {
+          "piece": "21348",
+          "cell": "6,5,0",
+          "archivedRankRow": 259936,
+          "currentNativeNth": 259936,
+          "group": "2594",
+          "wallPixels": 57,
+          "selected": false
+        },
+        {
+          "piece": "8522",
+          "cell": "4,3,6",
+          "archivedRankRow": 243678,
+          "currentNativeNth": 243678,
+          "group": "1061",
+          "wallPixels": 39,
+          "selected": true
+        },
+        {
+          "piece": "3432",
+          "cell": "4,4,7",
+          "archivedRankRow": 238227,
+          "currentNativeNth": 238227,
+          "group": "496",
+          "wallPixels": 29,
+          "selected": true
+        },
+        {
+          "piece": "25306",
+          "cell": "0,5,5",
+          "archivedRankRow": 268071,
+          "currentNativeNth": 268071,
+          "group": "3156",
+          "wallPixels": 35,
+          "selected": true
+        },
+        {
+          "piece": "25611",
+          "cell": "0,5,5",
+          "archivedRankRow": 268376,
+          "currentNativeNth": 268376,
+          "group": "3203",
+          "wallPixels": 30,
+          "selected": true
+        },
+        {
+          "piece": "25625",
+          "cell": "0,5,6",
+          "archivedRankRow": 268390,
+          "currentNativeNth": 268390,
+          "group": "3205",
+          "wallPixels": 30,
+          "selected": false
+        },
+        {
+          "piece": "25604",
+          "cell": "0,5,5",
+          "archivedRankRow": 268369,
+          "currentNativeNth": 268369,
+          "group": "3202",
+          "wallPixels": 25,
+          "selected": true
+        },
+        {
+          "piece": "25618",
+          "cell": "0,5,5",
+          "archivedRankRow": 268383,
+          "currentNativeNth": 268383,
+          "group": "3204",
+          "wallPixels": 25,
+          "selected": true
+        },
+        {
+          "piece": "25264",
+          "cell": "0,4,5",
+          "archivedRankRow": 268029,
+          "currentNativeNth": 268029,
+          "group": "3150",
+          "wallPixels": 14,
+          "selected": false
+        },
+        {
+          "piece": "25285",
+          "cell": "0,4,5",
+          "archivedRankRow": 268050,
+          "currentNativeNth": 268050,
+          "group": "3153",
+          "wallPixels": 21,
+          "selected": false
+        },
+        {
+          "piece": "25292",
+          "cell": "0,4,5",
+          "archivedRankRow": 268057,
+          "currentNativeNth": 268057,
+          "group": "3154",
+          "wallPixels": 21,
+          "selected": false
+        },
+        {
+          "piece": "19458",
+          "cell": "1,5,3",
+          "archivedRankRow": 257146,
+          "currentNativeNth": 257146,
+          "group": "2075",
+          "wallPixels": 15,
+          "selected": false
+        },
+        {
+          "piece": "25278",
+          "cell": "0,4,5",
+          "archivedRankRow": 268043,
+          "currentNativeNth": 268043,
+          "group": "3152",
+          "wallPixels": 12,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "lens": "golden/square-from-above",
+      "actualCurrentAdmittedNativeOwners": 10,
+      "allCurrentAdmittedClearFARWallPixels": 2236,
+      "actualCurrentSelectedOwners": 10,
+      "actualCurrentSelectedClearFARWallPixels": 2236,
+      "previousVsCurrentScoreChanges": [],
+      "currentRows": [
+        {
+          "piece": "6137",
+          "cell": "6,1,5",
+          "archivedRankRow": 241158,
+          "currentNativeNth": 241158,
+          "group": "895",
+          "wallPixels": 50,
+          "selected": true
+        },
+        {
+          "piece": "6152",
+          "cell": "6,1,5",
+          "archivedRankRow": 241173,
+          "currentNativeNth": 241173,
+          "group": "895",
+          "wallPixels": 70,
+          "selected": true
+        },
+        {
+          "piece": "6153",
+          "cell": "6,1,5",
+          "archivedRankRow": 241174,
+          "currentNativeNth": 241174,
+          "group": "895",
+          "wallPixels": 83,
+          "selected": true
+        },
+        {
+          "piece": "6208",
+          "cell": "6,1,5",
+          "archivedRankRow": 241229,
+          "currentNativeNth": 241229,
+          "group": "895",
+          "wallPixels": 4,
+          "selected": true
+        },
+        {
+          "piece": "6223",
+          "cell": "6,1,5",
+          "archivedRankRow": 241244,
+          "currentNativeNth": 241244,
+          "group": "895",
+          "wallPixels": 75,
+          "selected": true
+        },
+        {
+          "piece": "6224",
+          "cell": "6,1,5",
+          "archivedRankRow": 241245,
+          "currentNativeNth": 241245,
+          "group": "895",
+          "wallPixels": 66,
+          "selected": true
+        },
+        {
+          "piece": "3432",
+          "cell": "4,4,7",
+          "archivedRankRow": 238227,
+          "currentNativeNth": 238227,
+          "group": "496",
+          "wallPixels": 664,
+          "selected": true
+        },
+        {
+          "piece": "12034",
+          "cell": "3,3,6",
+          "archivedRankRow": 247676,
+          "currentNativeNth": 247676,
+          "group": "1409",
+          "wallPixels": 368,
+          "selected": true
+        },
+        {
+          "piece": "12018",
+          "cell": "3,3,6",
+          "archivedRankRow": 247660,
+          "currentNativeNth": 247660,
+          "group": "1407",
+          "wallPixels": 436,
+          "selected": true
+        },
+        {
+          "piece": "3412",
+          "cell": "4,3,6",
+          "archivedRankRow": 238208,
+          "currentNativeNth": 238208,
+          "group": "476",
+          "wallPixels": 420,
+          "selected": true
+        }
+      ]
+    },
+    {
+      "lens": "golden/own-window",
+      "actualCurrentAdmittedNativeOwners": 13,
+      "allCurrentAdmittedClearFARWallPixels": 2311,
+      "actualCurrentSelectedOwners": 8,
+      "actualCurrentSelectedClearFARWallPixels": 2249,
+      "previousVsCurrentScoreChanges": [],
+      "currentRows": [
+        {
+          "piece": "5336",
+          "cell": "5,3,2",
+          "archivedRankRow": 240357,
+          "currentNativeNth": 240357,
+          "group": "865",
+          "wallPixels": 881,
+          "selected": true
+        },
+        {
+          "piece": "18818",
+          "cell": "1,4,3",
+          "archivedRankRow": 256508,
+          "currentNativeNth": 256508,
+          "group": "1965",
+          "wallPixels": 387,
+          "selected": true
+        },
+        {
+          "piece": "19490",
+          "cell": "2,5,2",
+          "archivedRankRow": 257175,
+          "currentNativeNth": 257175,
+          "group": "2107",
+          "wallPixels": 484,
+          "selected": true
+        },
+        {
+          "piece": "22429",
+          "cell": "7,4,5",
+          "archivedRankRow": 261113,
+          "currentNativeNth": 261113,
+          "group": "2671",
+          "wallPixels": 391,
+          "selected": true
+        },
+        {
+          "piece": "25306",
+          "cell": "0,5,5",
+          "archivedRankRow": 268071,
+          "currentNativeNth": 268071,
+          "group": "3156",
+          "wallPixels": 29,
+          "selected": true
+        },
+        {
+          "piece": "25618",
+          "cell": "0,5,5",
+          "archivedRankRow": 268383,
+          "currentNativeNth": 268383,
+          "group": "3204",
+          "wallPixels": 29,
+          "selected": true
+        },
+        {
+          "piece": "25625",
+          "cell": "0,5,6",
+          "archivedRankRow": 268390,
+          "currentNativeNth": 268390,
+          "group": "3205",
+          "wallPixels": 28,
+          "selected": false
+        },
+        {
+          "piece": "25611",
+          "cell": "0,5,5",
+          "archivedRankRow": 268376,
+          "currentNativeNth": 268376,
+          "group": "3203",
+          "wallPixels": 26,
+          "selected": true
+        },
+        {
+          "piece": "25604",
+          "cell": "0,5,5",
+          "archivedRankRow": 268369,
+          "currentNativeNth": 268369,
+          "group": "3202",
+          "wallPixels": 22,
+          "selected": true
+        },
+        {
+          "piece": "25292",
+          "cell": "0,4,5",
+          "archivedRankRow": 268057,
+          "currentNativeNth": 268057,
+          "group": "3154",
+          "wallPixels": 10,
+          "selected": false
+        },
+        {
+          "piece": "25264",
+          "cell": "0,4,5",
+          "archivedRankRow": 268029,
+          "currentNativeNth": 268029,
+          "group": "3150",
+          "wallPixels": 10,
+          "selected": false
+        },
+        {
+          "piece": "25278",
+          "cell": "0,4,5",
+          "archivedRankRow": 268043,
+          "currentNativeNth": 268043,
+          "group": "3152",
+          "wallPixels": 9,
+          "selected": false
+        },
+        {
+          "piece": "25285",
+          "cell": "0,4,5",
+          "archivedRankRow": 268050,
+          "currentNativeNth": 268050,
+          "group": "3153",
+          "wallPixels": 5,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "lens": "zone/mask-yard",
+      "actualCurrentAdmittedNativeOwners": 4,
+      "allCurrentAdmittedClearFARWallPixels": 1227,
+      "actualCurrentSelectedOwners": 4,
+      "actualCurrentSelectedClearFARWallPixels": 1227,
+      "previousVsCurrentScoreChanges": [],
+      "currentRows": [
+        {
+          "piece": "23814",
+          "cell": "4,3,6",
+          "archivedRankRow": 263957,
+          "currentNativeNth": 263957,
+          "group": "2778",
+          "wallPixels": 456,
+          "selected": true
+        },
+        {
+          "piece": "8522",
+          "cell": "4,3,6",
+          "archivedRankRow": 243678,
+          "currentNativeNth": 243678,
+          "group": "1061",
+          "wallPixels": 251,
+          "selected": true
+        },
+        {
+          "piece": "3417",
+          "cell": "4,4,7",
+          "archivedRankRow": 238213,
+          "currentNativeNth": 238213,
+          "group": "481",
+          "wallPixels": 283,
+          "selected": true
+        },
+        {
+          "piece": "8978",
+          "cell": "4,3,6",
+          "archivedRankRow": 244134,
+          "currentNativeNth": 244134,
+          "group": "1118",
+          "wallPixels": 237,
+          "selected": true
+        }
+      ]
+    }
+  ],
+  "scope": "Actual current geometry-proven source rank crosswalk; exact physical identity/center/half/paint rejoined, archived rank ordinal explicitly separate from current native nth, no claim of full renderer visibility in selected subset."
+}

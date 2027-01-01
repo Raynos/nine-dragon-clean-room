@@ -1,0 +1,635 @@
+{
+  "scope": "Actual generic independent binary GLB decode and mesh topology/UV/embedded map/transform checks; no source or game integration claim.",
+  "models": [
+    {
+      "model": "multi-tier-rooftop-water-service-plant.glb",
+      "sha256": "6eaf552fe6209156358d5658fa635e446a16e6a4adfcf7db00d8ac6cc6b45616",
+      "actualBinaryBytes": 1059828,
+      "actualUniqueReusableMeshes": 20,
+      "actualClosedComponentNodes": 396,
+      "actualInstancedTriangles": 34256,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 30,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -7.54,
+          -0.44,
+          -4.64
+        ],
+        [
+          7.54,
+          8.2,
+          4.64
+        ]
+      ]
+    },
+    {
+      "model": "deep-exterior-corner-return-arcade.glb",
+      "sha256": "21de812f03e82ab3f792d3a253ca7f26644ac2356876683eece4c4d7301baf10",
+      "actualBinaryBytes": 671548,
+      "actualUniqueReusableMeshes": 13,
+      "actualClosedComponentNodes": 885,
+      "actualInstancedTriangles": 22508,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 20,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -9.21,
+          -0.36,
+          -3.2
+        ],
+        [
+          9.21,
+          13.81,
+          3.5200000000000005
+        ]
+      ]
+    },
+    {
+      "model": "three-storey-industrial-ventilation-block.glb",
+      "sha256": "ad7694a72048c0f203566ed423a79dcdc544d7363d4f33de23b011e0f33cf6bd",
+      "actualBinaryBytes": 763452,
+      "actualUniqueReusableMeshes": 13,
+      "actualClosedComponentNodes": 585,
+      "actualInstancedTriangles": 21164,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 24,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -6.9799999999999995,
+          -0.32,
+          -3.58
+        ],
+        [
+          6.9799999999999995,
+          14.219999999999999,
+          4.34
+        ]
+      ]
+    },
+    {
+      "model": "multispan-covered-market-roof-hall.glb",
+      "sha256": "854863159d58203e887b1b5d6799d0b10a5e66c2f3b383499925f2351c83d848",
+      "actualBinaryBytes": 650796,
+      "actualUniqueReusableMeshes": 14,
+      "actualClosedComponentNodes": 291,
+      "actualInstancedTriangles": 52044,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 20,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -11.4,
+          -0.15,
+          -7.01
+        ],
+        [
+          11.4,
+          6.805,
+          6.935657900156365
+        ]
+      ]
+    },
+    {
+      "model": "stacked-building-service-annex-volume.glb",
+      "sha256": "aa7d2ab991e265c9c7352f18beec1369850d392c97e8d6ed4cd72bc4ad42dbf4",
+      "actualBinaryBytes": 908384,
+      "actualUniqueReusableMeshes": 17,
+      "actualClosedComponentNodes": 543,
+      "actualInstancedTriangles": 24648,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualEmbeddedPNGTextureCount": 30,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -5.140000000000001,
+          -0.35,
+          -4.02
+        ],
+        [
+          5.140000000000001,
+          12.719999999999999,
+          3.98
+        ]
+      ]
+    }
+  ],
+  "uniqueDesigns": 5,
+  "actualTotalTriangles": 154620,
+  "actualTotalClosedComponents": 2700,
+  "actualTotalGLBBytes": 4054008
+}

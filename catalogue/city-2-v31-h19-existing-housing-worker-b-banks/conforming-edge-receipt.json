@@ -1,0 +1,102 @@
+{
+  "sourceFaces": 132,
+  "facesWithStitchedAlignedEdges": 19,
+  "trianglesAddedByConforming": 48,
+  "finalOutwardTriangles": 5744,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "08-compact-deep-phase66-spandrel": {
+      "faces": 8,
+      "finalTriangles": 336,
+      "trianglesAddedByConforming": 0
+    },
+    "04-radio-lane-low-plinth-break": {
+      "faces": 4,
+      "finalTriangles": 680,
+      "trianglesAddedByConforming": 0
+    },
+    "07-compact-phase68-sill-water-table": {
+      "faces": 4,
+      "finalTriangles": 88,
+      "trianglesAddedByConforming": 0
+    },
+    "05-compact-deep-phase74-eave-drainage": {
+      "faces": 8,
+      "finalTriangles": 624,
+      "trianglesAddedByConforming": 0
+    },
+    "14-west-market-narrow-wing-plinth": {
+      "faces": 24,
+      "finalTriangles": 1232,
+      "trianglesAddedByConforming": 16
+    },
+    "17-gold-street-wide-corner-support": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "09-compact-shallow-phase66-rebate": {
+      "faces": 4,
+      "finalTriangles": 136,
+      "trianglesAddedByConforming": 0
+    },
+    "06-compact-shallow-phase74-apron": {
+      "faces": 4,
+      "finalTriangles": 104,
+      "trianglesAddedByConforming": 0
+    },
+    "01-radio-lane-mid-rise-drainage-ribs": {
+      "faces": 8,
+      "finalTriangles": 432,
+      "trianglesAddedByConforming": 10
+    },
+    "03-radio-lane-five-floor-cassettes": {
+      "faces": 8,
+      "finalTriangles": 536,
+      "trianglesAddedByConforming": 10
+    },
+    "02-radio-lane-tall-bearing-gallery": {
+      "faces": 8,
+      "finalTriangles": 656,
+      "trianglesAddedByConforming": 0
+    },
+    "16-gold-street-compact-corner-bay": {
+      "faces": 4,
+      "finalTriangles": 72,
+      "trianglesAddedByConforming": 2
+    },
+    "18-wheel-makers-short-workshop-reveal": {
+      "faces": 8,
+      "finalTriangles": 272,
+      "trianglesAddedByConforming": 4
+    },
+    "10-west-market-single-floor-deep-sill": {
+      "faces": 12,
+      "finalTriangles": 152,
+      "trianglesAddedByConforming": 0
+    },
+    "11-west-market-single-floor-shallow-weathercap": {
+      "faces": 12,
+      "finalTriangles": 264,
+      "trianglesAddedByConforming": 6
+    },
+    "12-west-market-two-floor-deep-pilasters": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "13-west-market-two-floor-shallow-fascia": {
+      "faces": 4,
+      "finalTriangles": 136,
+      "trianglesAddedByConforming": 0
+    },
+    "15-west-market-wide-wing-drains": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

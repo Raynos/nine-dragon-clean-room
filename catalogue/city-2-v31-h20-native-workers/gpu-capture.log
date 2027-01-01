@@ -1,0 +1,76 @@
+29 undefined undefined undefined
+2141 start undefined undefined
+5995 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+10307 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+11675 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+12761 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+13772 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+14794 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+16047 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+17084 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+18119 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+19230 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+20382 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+21440 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+22500 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+23745 rendering stock-depth WebGPU undefined
+24795 rendering stock-depth WebGPU undefined
+25799 rendering stock-depth WebGPU undefined
+27148 rendering stock-depth WebGPU undefined
+28420 ready stock-depth WebGPU undefined
+render 0 original-shader
+capture 0 original-shader
+render 0 phase-stock
+capture 0 phase-stock
+render 0 phase-stock-repeat
+capture 0 phase-stock-repeat
+render 0 phase-candidate-no-depth
+capture 0 phase-candidate-no-depth
+render 0 phase-candidate
+capture 0 phase-candidate
+render 0 phase-candidate-repeat
+capture 0 phase-candidate-repeat
+render 0 phase-stock-restored
+capture 0 phase-stock-restored
+render 3 original-shader
+capture 3 original-shader
+render 3 phase-stock
+capture 3 phase-stock
+render 3 phase-stock-repeat
+capture 3 phase-stock-repeat
+render 3 phase-candidate-no-depth
+capture 3 phase-candidate-no-depth
+render 3 phase-candidate
+capture 3 phase-candidate
+render 3 phase-candidate-repeat
+capture 3 phase-candidate-repeat
+render 3 phase-stock-restored
+capture 3 phase-stock-restored
+render 1 original-shader
+capture 1 original-shader
+render 1 phase-stock
+capture 1 phase-stock
+render 1 phase-stock-repeat
+capture 1 phase-stock-repeat
+render 1 phase-candidate-no-depth
+capture 1 phase-candidate-no-depth
+render 1 phase-candidate
+capture 1 phase-candidate
+render 1 phase-candidate-repeat
+capture 1 phase-candidate-repeat
+render 1 phase-stock-restored
+capture 1 phase-stock-restored
+render 2 original-shader
+capture 2 original-shader
+render 2 phase-stock
+capture 2 phase-stock
+render 2 phase-stock-repeat
+capture 2 phase-stock-repeat
+render 2 phase-candidate-no-depth
+capture 2 phase-candidate-no-depth
+render 2 phase-candidate
+capture 2 phase-candidate
+render 2 phase-candidate-repeat
+capture 2 phase-candidate-repeat
+render 2 phase-stock-restored
+capture 2 phase-stock-restored

@@ -1,0 +1,504 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "sets": [
+    {
+      "mode": "service",
+      "file": "mask-service.json.gz",
+      "packedSHA256": "b8f0c5236f123b5cb68fadf81f906bc6742d303197d6fd08dd10bf46c9e80765",
+      "jsonSHA256": "ffff68a902f3f254a0e43a306e5dc63fe3c97e816a1fa5dfbe388364a01b15da",
+      "selectedNativeOwners": 7,
+      "rows": [
+        {
+          "id": "6,6,0",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 2274
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 2274
+            }
+          ],
+          "stockTriangles": 2274,
+          "candidateTriangles": 2274
+        },
+        {
+          "id": "6,6,1",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 4663
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 4663
+            }
+          ],
+          "stockTriangles": 4663,
+          "candidateTriangles": 4663
+        },
+        {
+          "id": "7,6,0",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [
+                {
+                  "piece": "21572",
+                  "group": "2628",
+                  "vertexStart": 384,
+                  "vertexCount": 24,
+                  "indexStart": 576,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21570",
+                  "group": "2627",
+                  "vertexStart": 336,
+                  "vertexCount": 24,
+                  "indexStart": 504,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21568",
+                  "group": "2626",
+                  "vertexStart": 288,
+                  "vertexCount": 24,
+                  "indexStart": 432,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                }
+              ],
+              "sideTriangles": 24,
+              "lowerTriangles": 6,
+              "topExcludedTriangles": 6,
+              "contextTriangles": 7652
+            },
+            {
+              "version": "candidate",
+              "owners": [
+                {
+                  "piece": "21572",
+                  "group": "2628",
+                  "vertexStart": 12162,
+                  "vertexCount": 8462,
+                  "indexStart": 16692,
+                  "indexCount": 11316,
+                  "sourceSideTriangles": 2358,
+                  "sourceLowerTriangles": 1412,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21570",
+                  "group": "2627",
+                  "vertexStart": 6196,
+                  "vertexCount": 5942,
+                  "indexStart": 8562,
+                  "indexCount": 8094,
+                  "sourceSideTriangles": 1762,
+                  "sourceLowerTriangles": 934,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21568",
+                  "group": "2626",
+                  "vertexStart": 288,
+                  "vertexCount": 5884,
+                  "indexStart": 432,
+                  "indexCount": 8094,
+                  "sourceSideTriangles": 1689,
+                  "sourceLowerTriangles": 1007,
+                  "exactTopExcludedTriangles": 2
+                }
+              ],
+              "sideTriangles": 5809,
+              "lowerTriangles": 3353,
+              "topExcludedTriangles": 6,
+              "contextTriangles": 7652
+            }
+          ],
+          "stockTriangles": 7688,
+          "candidateTriangles": 16820
+        },
+        {
+          "id": "7,6,1",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [
+                {
+                  "piece": "21578",
+                  "group": "2631",
+                  "vertexStart": 2016,
+                  "vertexCount": 24,
+                  "indexStart": 3024,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21574",
+                  "group": "2629",
+                  "vertexStart": 1920,
+                  "vertexCount": 24,
+                  "indexStart": 2880,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21582",
+                  "group": "2633",
+                  "vertexStart": 2112,
+                  "vertexCount": 24,
+                  "indexStart": 3168,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21576",
+                  "group": "2630",
+                  "vertexStart": 1968,
+                  "vertexCount": 24,
+                  "indexStart": 2952,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                }
+              ],
+              "sideTriangles": 32,
+              "lowerTriangles": 8,
+              "topExcludedTriangles": 8,
+              "contextTriangles": 3560
+            },
+            {
+              "version": "candidate",
+              "owners": [
+                {
+                  "piece": "21578",
+                  "group": "2631",
+                  "vertexStart": 13712,
+                  "vertexCount": 8453,
+                  "indexStart": 19140,
+                  "indexCount": 11316,
+                  "sourceSideTriangles": 2358,
+                  "sourceLowerTriangles": 1412,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21574",
+                  "group": "2629",
+                  "vertexStart": 1920,
+                  "vertexCount": 5872,
+                  "indexStart": 2880,
+                  "indexCount": 8094,
+                  "sourceSideTriangles": 1689,
+                  "sourceLowerTriangles": 1007,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21582",
+                  "group": "2633",
+                  "vertexStart": 22237,
+                  "vertexCount": 4548,
+                  "indexStart": 30564,
+                  "indexCount": 6270,
+                  "sourceSideTriangles": 1420,
+                  "sourceLowerTriangles": 668,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "21576",
+                  "group": "2630",
+                  "vertexStart": 7816,
+                  "vertexCount": 5872,
+                  "indexStart": 11010,
+                  "indexCount": 8094,
+                  "sourceSideTriangles": 1689,
+                  "sourceLowerTriangles": 1007,
+                  "exactTopExcludedTriangles": 2
+                }
+              ],
+              "sideTriangles": 7156,
+              "lowerTriangles": 4094,
+              "topExcludedTriangles": 8,
+              "contextTriangles": 3560
+            }
+          ],
+          "stockTriangles": 3608,
+          "candidateTriangles": 14818
+        },
+        {
+          "id": "7,7,0",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 516
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 516
+            }
+          ],
+          "stockTriangles": 516,
+          "candidateTriangles": 516
+        },
+        {
+          "id": "7,6,2",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 4138
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 4138
+            }
+          ],
+          "stockTriangles": 4138,
+          "candidateTriangles": 4138
+        }
+      ]
+    },
+    {
+      "mode": "tower",
+      "file": "mask-tower.json.gz",
+      "packedSHA256": "4fa82188466ff8fc445f0918b3162a7709957935ef5667bdfbbce83631988943",
+      "jsonSHA256": "532d9ff31f3da9f83e2b1fe2f993bdc3cff48e7754e0a13ffb770f9cb90d817a",
+      "selectedNativeOwners": 2,
+      "rows": [
+        {
+          "id": "7,5,3",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 8080
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 8080
+            }
+          ],
+          "stockTriangles": 8080,
+          "candidateTriangles": 8080
+        },
+        {
+          "id": "6,5,4",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 96
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 96
+            }
+          ],
+          "stockTriangles": 96,
+          "candidateTriangles": 96
+        },
+        {
+          "id": "7,4,4",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 8623
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 8623
+            }
+          ],
+          "stockTriangles": 8623,
+          "candidateTriangles": 8623
+        },
+        {
+          "id": "7,5,4",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [
+                {
+                  "piece": "22497",
+                  "group": "2683",
+                  "vertexStart": 72,
+                  "vertexCount": 24,
+                  "indexStart": 108,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "59469",
+                  "group": "6827",
+                  "vertexStart": 7056,
+                  "vertexCount": 24,
+                  "indexStart": 10584,
+                  "indexCount": 36,
+                  "sourceSideTriangles": 8,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                }
+              ],
+              "sideTriangles": 16,
+              "lowerTriangles": 4,
+              "topExcludedTriangles": 4,
+              "contextTriangles": 5154
+            },
+            {
+              "version": "candidate",
+              "owners": [
+                {
+                  "piece": "22497",
+                  "group": "2683",
+                  "vertexStart": 72,
+                  "vertexCount": 6804,
+                  "indexStart": 108,
+                  "indexCount": 8778,
+                  "sourceSideTriangles": 1643,
+                  "sourceLowerTriangles": 1281,
+                  "exactTopExcludedTriangles": 2
+                },
+                {
+                  "piece": "59469",
+                  "group": "6827",
+                  "vertexStart": 13836,
+                  "vertexCount": 2310,
+                  "indexStart": 19326,
+                  "indexCount": 2916,
+                  "sourceSideTriangles": 968,
+                  "sourceLowerTriangles": 2,
+                  "exactTopExcludedTriangles": 2
+                }
+              ],
+              "sideTriangles": 2611,
+              "lowerTriangles": 1283,
+              "topExcludedTriangles": 4,
+              "contextTriangles": 5154
+            }
+          ],
+          "stockTriangles": 5178,
+          "candidateTriangles": 9052
+        },
+        {
+          "id": "7,5,5",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 3845
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 3845
+            }
+          ],
+          "stockTriangles": 3845,
+          "candidateTriangles": 3845
+        },
+        {
+          "id": "7,6,4",
+          "sourceOwnerRanges": [
+            {
+              "version": "stock",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 2585
+            },
+            {
+              "version": "candidate",
+              "owners": [],
+              "sideTriangles": 0,
+              "lowerTriangles": 0,
+              "topExcludedTriangles": 0,
+              "contextTriangles": 2585
+            }
+          ],
+          "stockTriangles": 2585,
+          "candidateTriangles": 2585
+        }
+      ]
+    }
+  ],
+  "scope": "Exact selected native source byte spans/indices on both stock and candidate data. Mask classes original side/lower and exact upper cap excluded; separate GPU projection proof still required."
+}

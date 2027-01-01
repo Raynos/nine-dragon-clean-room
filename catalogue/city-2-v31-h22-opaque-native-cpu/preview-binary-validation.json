@@ -1,0 +1,140 @@
+{
+  "scope": "Independent native preview decoded buffer hashes, native indices/attribute lengths/capacity, unchanged stock context and exact planned native candidate triangle delta/cameras. GPU-ready input only; no GPU or live gameplay capture.",
+  "sets": [
+    {
+      "file": "whole-preview-city-service-decks.json.gz",
+      "packedSHA256": "6c7362ae53876417122a43901a4b4f15413877f14ebe5328fb54af18ad64db2a",
+      "rawJSONSHA256": "7ff77cbbc575b492c7a31cecb5c2f5af53852ded1ed3b20a7714552c5678f57f",
+      "groups": [
+        "2626",
+        "2627",
+        "2628",
+        "2629",
+        "2630",
+        "2631",
+        "2633"
+      ],
+      "sourceLens": "golden/whole-city",
+      "sameEyeReaim": "inspection-golden-whole-city-2633-015",
+      "admittedOwners": 7,
+      "heldOwners": 0,
+      "changedNativeCells": 2,
+      "unchangedContextCells": 4,
+      "exactNativeBufferRows": [
+        {
+          "cell": "6,6,0",
+          "changed": false,
+          "stockTriangles": 2274,
+          "candidateTriangles": 2274,
+          "stockHash": "650713c2b08499463a1d183258d425b8aa51b1bd4cfea5fee5e0dc7ff9d8ce27",
+          "candidateHash": "650713c2b08499463a1d183258d425b8aa51b1bd4cfea5fee5e0dc7ff9d8ce27"
+        },
+        {
+          "cell": "6,6,1",
+          "changed": false,
+          "stockTriangles": 4663,
+          "candidateTriangles": 4663,
+          "stockHash": "d731ad6d2e6b5e71a23584d0415db366474ef4d87b1f6c6f9af62d499e1f5d06",
+          "candidateHash": "d731ad6d2e6b5e71a23584d0415db366474ef4d87b1f6c6f9af62d499e1f5d06"
+        },
+        {
+          "cell": "7,6,0",
+          "changed": true,
+          "stockTriangles": 7688,
+          "candidateTriangles": 16820,
+          "stockHash": "8d20343617de71152d83b694c13ac9c54b123fe5358f7f19aa8ebed041b4503e",
+          "candidateHash": "1b6756300d0f91e0cdd1ad6a217c2fb8566b56f8dcaef85ac0200c2d002b22bb"
+        },
+        {
+          "cell": "7,6,1",
+          "changed": true,
+          "stockTriangles": 3608,
+          "candidateTriangles": 14818,
+          "stockHash": "c53d23fa5735afe78aac2c23a2f7805d37e85accee656c356b0e1df607f00c6c",
+          "candidateHash": "de44963205feb82699733f03a3e43cd3244b35aaad1458ae926b37b71984faee"
+        },
+        {
+          "cell": "7,7,0",
+          "changed": false,
+          "stockTriangles": 516,
+          "candidateTriangles": 516,
+          "stockHash": "f0c3289feb7a8ff42b0e9c4996f6df41337e36ac1624c98afa395d0bf3707e77",
+          "candidateHash": "f0c3289feb7a8ff42b0e9c4996f6df41337e36ac1624c98afa395d0bf3707e77"
+        },
+        {
+          "cell": "7,6,2",
+          "changed": false,
+          "stockTriangles": 4138,
+          "candidateTriangles": 4138,
+          "stockHash": "0eb550f5104783a4fbc50b89529e16289e8225be53bee5097d2c6cf0a9a4d47b",
+          "candidateHash": "0eb550f5104783a4fbc50b89529e16289e8225be53bee5097d2c6cf0a9a4d47b"
+        }
+      ]
+    },
+    {
+      "file": "whole-preview-city-tower-edge-support.json.gz",
+      "packedSHA256": "8f1e1f4be50684a584fba91569c7e4b5ba529a89c14686629d68450b1b3c6b05",
+      "rawJSONSHA256": "d4c7aeeb64ad9bdef544e1320a5887ddf12309da8a89fad42023bedb1df5ee9e",
+      "groups": [
+        "6827",
+        "2683"
+      ],
+      "sourceLens": "golden/whole-city",
+      "sameEyeReaim": "inspection-golden-whole-city-6827-035",
+      "admittedOwners": 2,
+      "heldOwners": 0,
+      "changedNativeCells": 1,
+      "unchangedContextCells": 5,
+      "exactNativeBufferRows": [
+        {
+          "cell": "7,5,3",
+          "changed": false,
+          "stockTriangles": 8080,
+          "candidateTriangles": 8080,
+          "stockHash": "73e2b0235ed8135535a9b5b485da0744ed7da900621b84c5dbc357d7c11d535e",
+          "candidateHash": "73e2b0235ed8135535a9b5b485da0744ed7da900621b84c5dbc357d7c11d535e"
+        },
+        {
+          "cell": "6,5,4",
+          "changed": false,
+          "stockTriangles": 96,
+          "candidateTriangles": 96,
+          "stockHash": "ec1a0f57a640c1e6bb943160f70f9cd462b9cd560ad5a2100a1106f36c516651",
+          "candidateHash": "ec1a0f57a640c1e6bb943160f70f9cd462b9cd560ad5a2100a1106f36c516651"
+        },
+        {
+          "cell": "7,4,4",
+          "changed": false,
+          "stockTriangles": 8623,
+          "candidateTriangles": 8623,
+          "stockHash": "a712dcfb21bfaa2a01207ded9a0f8258151543c3a54adfb1b371d79df91cf3ef",
+          "candidateHash": "a712dcfb21bfaa2a01207ded9a0f8258151543c3a54adfb1b371d79df91cf3ef"
+        },
+        {
+          "cell": "7,5,4",
+          "changed": true,
+          "stockTriangles": 5178,
+          "candidateTriangles": 9052,
+          "stockHash": "e0d32f26d28e767e6544ebdbfeba4988fdae52349651ddfe969a4956423040bf",
+          "candidateHash": "a98eaee53465852b1f6dca0278fe048fa55d3fe28ad55be153edf1ff9cbe05b4"
+        },
+        {
+          "cell": "7,5,5",
+          "changed": false,
+          "stockTriangles": 3845,
+          "candidateTriangles": 3845,
+          "stockHash": "89b9fb9731a38aefed567b7dc98f4760f9483fef8a64ae5c417855fd11163b27",
+          "candidateHash": "89b9fb9731a38aefed567b7dc98f4760f9483fef8a64ae5c417855fd11163b27"
+        },
+        {
+          "cell": "7,6,4",
+          "changed": false,
+          "stockTriangles": 2585,
+          "candidateTriangles": 2585,
+          "stockHash": "83735e25cd318c213c8698e17cc65597e5865e9defe7bce7d2ed94e82b4f9d77",
+          "candidateHash": "83735e25cd318c213c8698e17cc65597e5865e9defe7bce7d2ed94e82b4f9d77"
+        }
+      ]
+    }
+  ]
+}

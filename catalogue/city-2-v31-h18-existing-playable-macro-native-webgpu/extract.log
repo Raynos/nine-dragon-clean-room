@@ -1,0 +1,5 @@
+zone-mask-yard candidates 214 admitted 74 cells 5 faces 296 old screen rank 81647 held 23
+zone-coffin-row candidates 21 admitted 17 cells 5 faces 68 old screen rank 14626 held 1
+zone-hanging-village candidates 225 admitted 148 cells 5 faces 590 old screen rank 35893 held 2
+(node:6) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

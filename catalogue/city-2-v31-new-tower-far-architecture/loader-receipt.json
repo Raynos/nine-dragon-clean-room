@@ -1,0 +1,56 @@
+{
+  "loader": "Three GLTFLoader native import (no renderer)",
+  "count": 10,
+  "models": [
+    {
+      "file": "04-foot-ledge-far.glb",
+      "triangles": 16,
+      "meshes": 3
+    },
+    {
+      "file": "04-foot-ledge-phone.glb",
+      "triangles": 10,
+      "meshes": 1
+    },
+    {
+      "file": "05-light-slit-far.glb",
+      "triangles": 10,
+      "meshes": 2
+    },
+    {
+      "file": "05-light-slit-phone.glb",
+      "triangles": 10,
+      "meshes": 1
+    },
+    {
+      "file": "02-floor-course-far.glb",
+      "triangles": 16,
+      "meshes": 3
+    },
+    {
+      "file": "02-floor-course-phone.glb",
+      "triangles": 10,
+      "meshes": 1
+    },
+    {
+      "file": "01-blade-rib-far.glb",
+      "triangles": 20,
+      "meshes": 3
+    },
+    {
+      "file": "01-blade-rib-phone.glb",
+      "triangles": 10,
+      "meshes": 1
+    },
+    {
+      "file": "03-capital-far.glb",
+      "triangles": 16,
+      "meshes": 3
+    },
+    {
+      "file": "03-capital-phone.glb",
+      "triangles": 10,
+      "meshes": 1
+    }
+  ]
+}

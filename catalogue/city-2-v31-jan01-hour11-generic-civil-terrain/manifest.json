@@ -1,0 +1,105 @@
+{
+  "format": "glTF 2.0 binary",
+  "category": "Standalone environment art",
+  "units": "metres",
+  "models": [
+    {
+      "file": "timber-marine-ramp.glb",
+      "sha256": "4563df19ac44a851eafa59c9958f72a78c26bfdcb89e309e32228e2aa1c8edb9",
+      "triangles": 780,
+      "bytes": 93872,
+      "localBounds": [
+        [
+          -0.5,
+          -2.733159065246582,
+          -2.2699999809265137
+        ],
+        [
+          10.034358024597168,
+          0.20000000298023224,
+          2.2699999809265137
+        ]
+      ],
+      "materials": 5
+    },
+    {
+      "file": "masonry-arched-footbridge.glb",
+      "sha256": "624c452ef0483077f5b89f367e49629336563b4efd3a93417a685600b75ba26b",
+      "triangles": 1168,
+      "bytes": 122528,
+      "localBounds": [
+        [
+          -4.572000026702881,
+          0.0,
+          -2.3299999237060547
+        ],
+        [
+          22.57200050354004,
+          3.8299999237060547,
+          2.3299999237060547
+        ]
+      ],
+      "materials": 4
+    },
+    {
+      "file": "granite-river-landing.glb",
+      "sha256": "a466256b0802bf84a77be34b3e8a339f81ea07ce58142cc6ac92e1f0167b7c5e",
+      "triangles": 1224,
+      "bytes": 119236,
+      "localBounds": [
+        [
+          -5.019999980926514,
+          -2.450000047683716,
+          -3.734999895095825
+        ],
+        [
+          1.2000000476837158,
+          0.2800000011920929,
+          3.734999895095825
+        ]
+      ],
+      "materials": 3
+    },
+    {
+      "file": "cross-braced-timber-wharf.glb",
+      "sha256": "218effbabd62209f4b4e9ed356f3bc5bda43d157f037411541e33c49a123a399",
+      "triangles": 1088,
+      "bytes": 103136,
+      "localBounds": [
+        [
+          -0.11999999731779099,
+          -5.449999809265137,
+          -2.4000000953674316
+        ],
+        [
+          9.319999694824219,
+          0.0,
+          2.4000000953674316
+        ]
+      ],
+      "materials": 4
+    },
+    {
+      "file": "weathered-stratified-rock-module.glb",
+      "sha256": "45e16dce65f8a8ba696c888e93c1480f257028c7878ffd2a669a163bf06a20e8",
+      "triangles": 3180,
+      "bytes": 689672,
+      "localBounds": [
+        [
+          0.0,
+          0.0,
+          -0.15000000596046448
+        ],
+        [
+          12.0,
+          24.2915096282959,
+          1.2169530391693115
+        ]
+      ],
+      "materials": 3
+    }
+  ],
+  "designCount": 5,
+  "triangleTotal": 7440,
+  "bytes": 1128444
+}

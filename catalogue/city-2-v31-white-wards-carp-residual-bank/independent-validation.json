@@ -1,0 +1,90 @@
+{
+  "exactProtectedTexels": 1318776,
+  "sourceFaces": 620,
+  "sourceCornerByteComparisons": 4960,
+  "verifiedCandidateTriangles": 16316,
+  "candidateRecessPockets": 582,
+  "nativeFractionalCoordCount": 7526,
+  "independentPocketRectangleChecks": 18319,
+  "inwardTriangles": 11584,
+  "retainedGeometryFaces": 283,
+  "retainedGeometryPockets": 582,
+  "retainedGeometryAddedTriangles": 15076,
+  "screenHeldFaces": 8,
+  "models": {
+    "04-ward-upper-terrace-spandrel": {
+      "hash": "2aa120395ae16f454885604f1d935f04f205c4087af4b188f91e85575ca6c6d3",
+      "triangles": 86,
+      "vertices": 258,
+      "texture": [
+        69,
+        80
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 54,
+      "screenHeld": false
+    },
+    "06-ward-house-bay-lozenge": {
+      "hash": "a9a5640ef1388a6f05ede6bdb2c0942e1cc1b8fdbc6dcb1c23db264f9a5c90df",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        26,
+        200
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 104,
+      "screenHeld": false
+    },
+    "02-ward-pier-chevron-web": {
+      "hash": "8c33b241d28fa9e5af871fff2961c0a1d1bea84cab23af13688415d66b513de9",
+      "triangles": 22,
+      "vertices": 66,
+      "texture": [
+        71,
+        44
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 362,
+      "screenHeld": false
+    },
+    "03-ward-partywall-long-flute": {
+      "hash": "9b9f47a8533a107479c79f5199937afdfc71a649b2a478f8b9c8a3dc7bce5be4",
+      "triangles": 50,
+      "vertices": 150,
+      "texture": [
+        57,
+        61
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 261,
+      "screenHeld": false
+    },
+    "05-ward-lower-plinth-courses": {
+      "hash": "842ef4fa80fbef1d7334bbabc50c3792f7c96b22cadac8ef446b7bdcb6265a2f",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        69,
+        59
+      ],
+      "minimumNormalAlignment": 0.9999998211860657,
+      "faceId": 399,
+      "screenHeld": false
+    },
+    "01-ward-cambered-deck-edge": {
+      "hash": "84b68668e695c7bbbdabdfc36878187d86b642c3741cb7de55c87e8b75921118",
+      "triangles": 114,
+      "vertices": 342,
+      "texture": [
+        95,
+        24
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 612,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 155,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

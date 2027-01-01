@@ -1,0 +1,10 @@
+{
+  "unchangedCompletePackedOwners": 99,
+  "changedOwner": [
+    "15"
+  ],
+  "changedOwnerSourceStockSignatureExact": true,
+  "heldFace": 5,
+  "preliminaryDataSHA256": "a3c0384f16c8261345b9c892209c04965b02f05e78aa2a9898811ca0d8d5c8ad",
+  "effectiveDataSHA256": "0a4e1db67d7d7314ec5a5671f8068cfc93546c6a1c1a92f0a729eecd01c86a05"
+}

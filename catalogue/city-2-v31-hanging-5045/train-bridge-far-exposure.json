@@ -1,0 +1,241 @@
+{
+  "pin": "c7cd286cee4e531283634407392ca300b0b25588",
+  "sourceCamera": {
+    "id": "golden/train-bridge",
+    "source": {
+      "id": "golden/train-bridge",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        70,
+        290,
+        60
+      ],
+      "target": [
+        0,
+        270,
+        -120
+      ],
+      "fov": 54
+    },
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "at": [
+      0,
+      270,
+      -120
+    ],
+    "hero": {
+      "x": 70,
+      "y": 287,
+      "z": 60
+    },
+    "W": 960,
+    "H": 600,
+    "triangles": 498214,
+    "vertices": 1054698,
+    "cells": 113,
+    "raster": "498214 triangles, 178606 raster candidates"
+  },
+  "wholeGroupClearPixels": 337,
+  "matchedFarRows": 5,
+  "matchedFarNativeSourcePixels": 316,
+  "sourceFrameFraction": 0.0005486111111111112,
+  "heldSourcePixels": 21,
+  "matchRows": [
+    {
+      "row": {
+        "cell": "1,5,1",
+        "row": 295995,
+        "piece": "44806",
+        "group": "5045",
+        "kind": "",
+        "paint": 80,
+        "center": [
+          -174.254,
+          371.875,
+          -187.155
+        ],
+        "half": [
+          0.5,
+          9.375,
+          4
+        ],
+        "nearCell": false,
+        "possibleCards130": [],
+        "possibleCards90": [],
+        "skyline": false,
+        "pixels": 6,
+        "wallPixels": 6
+      },
+      "design": "hh-01-deep-ledger-courses",
+      "stockGeometryHash": "67719a8ac33963570e6b7f4fd1f1c06b42e81327ef02186e6a08ced03e3819ca"
+    },
+    {
+      "row": {
+        "cell": "1,5,1",
+        "row": 296014,
+        "piece": "44825",
+        "group": "5045",
+        "kind": "",
+        "paint": 80,
+        "center": [
+          -172.941,
+          353.125,
+          -175.525
+        ],
+        "half": [
+          0.5,
+          9.375,
+          3.625
+        ],
+        "nearCell": false,
+        "possibleCards130": [],
+        "possibleCards90": [],
+        "skyline": false,
+        "pixels": 64,
+        "wallPixels": 64
+      },
+      "design": "hh-03-faceted-stone-cassette",
+      "stockGeometryHash": "0b29de9c6903d67f00e7dea1e5f2d8543e76c06cba63e724a751f47a075efd43"
+    },
+    {
+      "row": {
+        "cell": "1,5,1",
+        "row": 296015,
+        "piece": "44826",
+        "group": "5045",
+        "kind": "",
+        "paint": 80,
+        "center": [
+          -172.941,
+          371.875,
+          -175.525
+        ],
+        "half": [
+          0.5,
+          9.375,
+          3.625
+        ],
+        "nearCell": false,
+        "possibleCards130": [],
+        "possibleCards90": [],
+        "skyline": false,
+        "pixels": 107,
+        "wallPixels": 107
+      },
+      "design": "hh-03-faceted-stone-cassette",
+      "stockGeometryHash": "c22c8b421054bf486c84d8c8b76f18c4676349b87e5b3b48da23a7a910159405"
+    },
+    {
+      "row": {
+        "cell": "1,5,1",
+        "row": 296019,
+        "piece": "44830",
+        "group": "5045",
+        "kind": "",
+        "paint": 16,
+        "center": [
+          -178.418,
+          353.125,
+          -175.083
+        ],
+        "half": [
+          0.5,
+          9.375,
+          1.88
+        ],
+        "nearCell": false,
+        "possibleCards130": [],
+        "possibleCards90": [],
+        "skyline": false,
+        "pixels": 70,
+        "wallPixels": 70
+      },
+      "design": "hh-05-opaque-braced-shear-blade",
+      "stockGeometryHash": "2c18ee25c3bcd451d5b2d7a0f94530f68aeaabe24135d98278c6c0976eefccce"
+    },
+    {
+      "row": {
+        "cell": "1,5,1",
+        "row": 296020,
+        "piece": "44831",
+        "group": "5045",
+        "kind": "",
+        "paint": 80,
+        "center": [
+          -179.041,
+          371.875,
+          -175.033
+        ],
+        "half": [
+          0.5,
+          9.375,
+          2.505
+        ],
+        "nearCell": false,
+        "possibleCards130": [],
+        "possibleCards90": [],
+        "skyline": false,
+        "pixels": 69,
+        "wallPixels": 69
+      },
+      "design": "hh-04-stepped-transfer-register",
+      "stockGeometryHash": "65c6c1e96e95d9313d5c2ec4a1d24bc77d6e48824ee2d6512b223a18e2b489e6"
+    }
+  ],
+  "heldRows": [
+    {
+      "cell": "1,5,1",
+      "row": 296047,
+      "piece": "44858",
+      "group": "5045",
+      "kind": "slab",
+      "paint": 18,
+      "center": [
+        -167.558,
+        362.25,
+        -184.986
+      ],
+      "half": [
+        3.2,
+        0.25,
+        2.5
+      ],
+      "nearCell": false,
+      "possibleCards130": [],
+      "possibleCards90": [],
+      "skyline": false,
+      "pixels": 18,
+      "wallPixels": 8
+    },
+    {
+      "cell": "1,5,1",
+      "row": 296712,
+      "piece": "45115",
+      "group": "5045",
+      "kind": "shell",
+      "paint": 74,
+      "center": [
+        -174.15,
+        371.45,
+        -178.085
+      ],
+      "half": [
+        2.159,
+        8.95,
+        4.275
+      ],
+      "nearCell": false,
+      "possibleCards130": [],
+      "possibleCards90": [],
+      "skyline": false,
+      "pixels": 3,
+      "wallPixels": 3
+    }
+  ],
+  "scope": "Exact current independent stock first-hit area ranking, real fixed Train Bridge lens at >=90m, verified far cell and possible district/skyline covers clear. Not live game. Fitted candidates are not rendered here; strict far gate is feasible for these five rows only in this source raster. Pixel count is stock surface, not changed candidate pixels."
+}

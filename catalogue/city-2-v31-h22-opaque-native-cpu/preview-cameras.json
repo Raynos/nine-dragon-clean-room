@@ -1,0 +1,687 @@
+[
+  {
+    "id": "golden/whole-city",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 46,
+    "source": {
+      "id": "golden/whole-city",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        520,
+        330,
+        560
+      ],
+      "target": [
+        0,
+        235,
+        0
+      ],
+      "fov": 46
+    },
+    "scope": "Actual previous source camera eye/target/FOV/hero; matched current native geometry CPU, not gameplay."
+  },
+  {
+    "id": "archive/dive-9000ms",
+    "eye": [
+      7.99467,
+      268.94534,
+      109.7749
+    ],
+    "target": [
+      -20.088576213978136,
+      271.18284207555234,
+      99.46350501450064
+    ],
+    "hero": {
+      "x": 2.45794,
+      "y": 267.63067,
+      "z": 108.39786
+    },
+    "fov": 52,
+    "source": {
+      "id": "archive/dive-9000ms",
+      "eye": [
+        7.99467,
+        268.94534,
+        109.7749
+      ],
+      "target": [
+        -20.088576213978136,
+        271.18284207555234,
+        99.46350501450064
+      ],
+      "hero": {
+        "x": 2.45794,
+        "y": 267.63067,
+        "z": 108.39786
+      },
+      "fov": 52,
+      "trace": {
+        "view": "dive",
+        "elapsed_ms": "8982.61558",
+        "simulation_s": "19.01667",
+        "x": "2.45794",
+        "y": "267.63067",
+        "z": "108.39786",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "4.1085",
+        "yaw": "7.49274",
+        "hands_off": "21.2992",
+        "eye_x": "7.99467",
+        "eye_y": "268.94534",
+        "eye_z": "109.7749",
+        "qx": "-0.0306",
+        "qy": "-0.57202",
+        "qz": "0.02136",
+        "qw": "-0.81939",
+        "fov": "52.0",
+        "hp": "100",
+        "pitch": "-0.03865",
+        "vy": "-2.14373",
+        "opened": "1",
+        "spray_quads": "11",
+        "scarf_dx": "0.21437",
+        "scarf_dy": "-0.00638",
+        "scarf_dz": "0.06755"
+      },
+      "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+      "quat": [
+        -0.03060000822987332,
+        -0.5720201538448411,
+        0.02136000574477432,
+        -0.8193902203750294
+      ],
+      "up": [
+        0.07001200245945613,
+        0.9972147793018298,
+        0.025709987429402233
+      ]
+    },
+    "scope": "Actual previous source camera eye/target/FOV/hero; matched current native geometry CPU, not gameplay.",
+    "quat": [
+      -0.03060000822987332,
+      -0.5720201538448411,
+      0.02136000574477432,
+      -0.8193902203750294
+    ],
+    "up": [
+      0.07001200245945613,
+      0.9972147793018298,
+      0.025709987429402233
+    ]
+  },
+  {
+    "id": "harbour/wide-6000ms",
+    "eye": [
+      5.72952,
+      264.76604,
+      108.59476
+    ],
+    "target": [
+      -23.236309228698264,
+      257.91468955522845,
+      104.84779667260824
+    ],
+    "hero": {
+      "x": -0.10735,
+      "y": 261.66345,
+      "z": 108.45469
+    },
+    "fov": 52,
+    "source": {
+      "id": "harbour/wide-6000ms",
+      "eye": [
+        5.72952,
+        264.76604,
+        108.59476
+      ],
+      "target": [
+        -23.236309228698264,
+        257.91468955522845,
+        104.84779667260824
+      ],
+      "hero": {
+        "x": -0.10735,
+        "y": 261.66345,
+        "z": 108.45469
+      },
+      "fov": 52,
+      "trace": {
+        "view": "wide",
+        "elapsed_ms": "5978.854",
+        "simulation_s": "15.83333",
+        "x": "-0.10735",
+        "y": "261.66345",
+        "z": "108.45469",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "4.46969",
+        "yaw": "7.72328",
+        "hands_off": "17.9826",
+        "eye_x": "5.72952",
+        "eye_y": "264.76604",
+        "eye_z": "108.59476",
+        "qx": "0.08634",
+        "qy": "-0.65582",
+        "qz": "-0.07589",
+        "qw": "-0.74612",
+        "fov": "52",
+        "hp": "100",
+        "pitch": "",
+        "vy": "",
+        "opened": "",
+        "spray_quads": "",
+        "scarf_dx": "",
+        "scarf_dy": "",
+        "scarf_dz": ""
+      },
+      "quat": [
+        0.08633961948055056,
+        -0.6558171096564127,
+        -0.07588966553600861,
+        -0.7461167116843687
+      ],
+      "up": [
+        -0.22649109479424495,
+        0.973572457545573,
+        -0.029299383740581997
+      ],
+      "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+    },
+    "scope": "Actual previous source camera eye/target/FOV/hero; matched current native geometry CPU, not gameplay.",
+    "quat": [
+      0.08633961948055056,
+      -0.6558171096564127,
+      -0.07588966553600861,
+      -0.7461167116843687
+    ],
+    "up": [
+      -0.22649109479424495,
+      0.973572457545573,
+      -0.029299383740581997
+    ]
+  },
+  {
+    "id": "golden/train-bridge",
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      0,
+      270,
+      -120
+    ],
+    "hero": {
+      "x": 70,
+      "y": 287,
+      "z": 60
+    },
+    "fov": 54,
+    "source": {
+      "id": "golden/train-bridge",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        70,
+        290,
+        60
+      ],
+      "target": [
+        0,
+        270,
+        -120
+      ],
+      "fov": 54
+    },
+    "scope": "Actual previous source camera eye/target/FOV/hero; matched current native geometry CPU, not gameplay."
+  },
+  {
+    "id": "harbour/wide-1500ms",
+    "eye": [
+      -5.26224,
+      255.17439,
+      118.58041
+    ],
+    "target": [
+      20.025391362294002,
+      255.50761895278998,
+      102.44273177326157
+    ],
+    "hero": {
+      "x": -1.10273,
+      "y": 253.46042,
+      "z": 115.18183
+    },
+    "fov": 52,
+    "source": {
+      "id": "harbour/wide-1500ms",
+      "eye": [
+        -5.26224,
+        255.17439,
+        118.58041
+      ],
+      "target": [
+        20.025391362294002,
+        255.50761895278998,
+        102.44273177326157
+      ],
+      "hero": {
+        "x": -1.10273,
+        "y": 253.46042,
+        "z": 115.18183
+      },
+      "fov": 52,
+      "trace": {
+        "view": "wide",
+        "elapsed_ms": "1502.40496",
+        "simulation_s": "11.36667",
+        "x": "-1.10273",
+        "y": "253.46042",
+        "z": "115.18183",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "2.13525",
+        "yaw": "5.27709",
+        "hands_off": "13.5161",
+        "eye_x": "-5.26224",
+        "eye_y": "255.17439",
+        "eye_z": "118.58041",
+        "qx": "-0.00487",
+        "qy": "0.48064",
+        "qz": "-0.00267",
+        "qw": "-0.8769",
+        "fov": "52",
+        "hp": "100",
+        "pitch": "",
+        "vy": "",
+        "opened": "",
+        "spray_quads": "",
+        "scarf_dx": "",
+        "scarf_dy": "",
+        "scarf_dz": ""
+      },
+      "quat": [
+        -0.004870001788751986,
+        0.4806401765391693,
+        -0.0026700009806915406,
+        -0.8769003220855475
+      ],
+      "up": [
+        -0.00936408647885793,
+        0.9999383083546813,
+        0.005974392788788944
+      ],
+      "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+    },
+    "scope": "Actual previous source camera eye/target/FOV/hero; matched current native geometry CPU, not gameplay.",
+    "quat": [
+      -0.004870001788751986,
+      0.4806401765391693,
+      -0.0026700009806915406,
+      -0.8769003220855475
+    ],
+    "up": [
+      -0.00936408647885793,
+      0.9999383083546813,
+      0.005974392788788944
+    ]
+  },
+  {
+    "id": "golden/tea-hill",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      224.1382747236857,
+      422.6747581016009,
+      -15.463199626680549
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "fov": 52,
+    "source": {
+      "id": "golden/tea-hill",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "tea-terraces/stop",
+      "feet": {
+        "x": 236.6548170065829,
+        "y": 422.05,
+        "z": -14.843199626680548
+      },
+      "headingDegrees": -90,
+      "requestedPitch": -4,
+      "zoom": 1.7,
+      "actualPitch": -0.06981317007977318,
+      "actualYaw": 1.5707963267948966,
+      "eyes": [
+        244.08955572888217,
+        424.0698875764834,
+        -15.463199626680547
+      ],
+      "target": [
+        224.1382747236857,
+        422.6747581016009,
+        -15.463199626680549
+      ],
+      "arm": 7.452893596519277,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "7,6,3",
+        "7,6,4"
+      ],
+      "stockSolids": 1332,
+      "fov": 52
+    },
+    "scope": "Actual previous source camera eye/target/FOV/hero; matched current native geometry CPU, not gameplay."
+  },
+  {
+    "id": "inspection-golden-whole-city-2633-015",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      241,
+      393.9,
+      -146
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 2.2505859051628745,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-2633-015",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-2626-037",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      219,
+      393.9,
+      -232
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 2.4092878357869876,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-2626-037",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-2670-057",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      230.3,
+      248.905,
+      152.505
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 2.9730654666932024,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-2670-057",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-harbour-wide-1500ms-2635-022",
+    "eye": [
+      -5.26224,
+      255.17439,
+      118.58041
+    ],
+    "target": [
+      177.709,
+      331.6,
+      -73.967
+    ],
+    "hero": {
+      "x": -1.10273,
+      "y": 253.46042,
+      "z": 115.18183
+    },
+    "fov": 3.1501955214265163,
+    "sourceEyeLens": "harbour/wide-1500ms",
+    "stockReceipt": "stock-2635-022",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-6176-012",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      198.99,
+      265.025,
+      10.8
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 4.193814693084107,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-6176-012",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-tea-hill-5051-023",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      -206.948,
+      353.125,
+      -66.505
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "fov": 3.9301029931880063,
+    "sourceEyeLens": "golden/tea-hill",
+    "stockReceipt": "stock-5051-023",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-2685-063",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      239.284,
+      393.905,
+      -76.962
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 2.0885870622072207,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-2685-063",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-6827-035",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      217.33,
+      322.3,
+      38.519
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 1.6235134370066244,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-6827-035",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-1957-039",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      172.666,
+      191.4,
+      38.865
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 4.232848438009158,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-1957-039",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-1797-049",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      45,
+      64.5,
+      -196
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 1.1730652470687328,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-1797-049",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-6849-006",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      193.621,
+      227.579,
+      68.253
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 5.4555914551952,
+    "sourceEyeLens": "golden/whole-city",
+    "stockReceipt": "stock-6849-006",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+    "eye": [
+      -2.85676,
+      256.35975,
+      119.03657
+    ],
+    "target": [
+      76.62,
+      222.25,
+      -180.877
+    ],
+    "hero": {
+      "x": 0.59213,
+      "y": 255.09753,
+      "z": 114.57376
+    },
+    "fov": 3.408270439418274,
+    "sourceEyeLens": "archive/wide-2000ms",
+    "stockReceipt": "stock-low-bridge-decks-067",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  },
+  {
+    "id": "inspection-archive-dive-9000ms-tin-cluster-066",
+    "eye": [
+      7.99467,
+      268.94534,
+      109.7749
+    ],
+    "target": [
+      -243.738,
+      302.975,
+      160.041
+    ],
+    "hero": {
+      "x": 2.45794,
+      "y": 267.63067,
+      "z": 108.39786
+    },
+    "fov": 2.9638447032997184,
+    "sourceEyeLens": "archive/dive-9000ms",
+    "stockReceipt": "stock-tin-cluster-066",
+    "scope": "Exact previous source eye/hero with current stock first-hit validated reaim/narrowed FOV, not gameplay or original composition."
+  }
+]

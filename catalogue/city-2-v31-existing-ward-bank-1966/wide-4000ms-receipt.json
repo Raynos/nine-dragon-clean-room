@@ -1,0 +1,62 @@
+{
+  "source": "archive/wide-4000ms",
+  "exactSourceCamera": [
+    7.29333,
+    262.50717,
+    114.73529
+  ],
+  "target": [
+    -5.540940756897808,
+    269.2507799959303,
+    88.47114679369255
+  ],
+  "fov": 52,
+  "sourceTriangles": 363696,
+  "contextCells": 93,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 7811,
+  "trialTargetVisiblePixels": 7785,
+  "stockVisibleOwnerFaces": 10,
+  "trialVisibleOwnerFaces": 10,
+  "exactGuardScreenPixels": 6507,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 6507,
+  "fullFrameSignificantChangePixels": 1131,
+  "fullFrameSignificantChangePercent": 0.1963541666666667,
+  "recessGeomPixels": 213,
+  "visibleGeomPixelsByDesign": {
+    "05-east-transfer-reed": 0,
+    "01-east-ward-banded-apron": 107,
+    "03-crown-tier-stepped-cornice": 106,
+    "04-west-transfer-keystone": 0,
+    "02-west-ward-gabled-cassette": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "6": 3557,
+    "7": 661,
+    "9": 1205,
+    "10": 194,
+    "17": 673,
+    "18": 258,
+    "20": 843,
+    "23": 160,
+    "28": 144,
+    "31": 116
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "6": 3551,
+    "7": 660,
+    "9": 1193,
+    "10": 194,
+    "17": 673,
+    "18": 258,
+    "20": 836,
+    "23": 160,
+    "28": 144,
+    "31": 116
+  },
+  "occlusionTransitionPixels": 26,
+  "scope": "FrontSide current stock native source frustum and candidate outward face replacement triangles, software z-buffered same recorded flight camera pose incl quaternion roll, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

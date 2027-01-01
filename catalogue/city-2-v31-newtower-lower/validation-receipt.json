@@ -1,0 +1,58 @@
+{
+  "uniqueGLBs": 5,
+  "uniqueNormalizedGeometry": 5,
+  "zeroDegenerateTriangles": true,
+  "allFaceVerticesInsideOriginalSourceBounds": true,
+  "representatives": {
+    "01-plinth-buttress-relief": {
+      "file": "01-plinth-buttress-relief.glb",
+      "sha256": "b479886b7168a30c04ecb656cea4500b94cebdcf937e6eced48296e49ea98f0f",
+      "normalizedShapeSHA256": "6fd441cb616fc1062c006b28f41c97262b877487cf9812b7dc895877d3dfa910",
+      "vertices": 294,
+      "triangles": 98,
+      "minTriangleArea": 0.028799932450056076,
+      "normalUnit": true
+    },
+    "02-transfer-spandrel": {
+      "file": "02-transfer-spandrel.glb",
+      "sha256": "dc190e267d1c1b0b27ff7baa2b13897e1d94460367185d5d26587d25884e1225",
+      "normalizedShapeSHA256": "c55de8c0331fd27b44e58ff55235bc11a399bff061dc7322cf7500571080fd18",
+      "vertices": 306,
+      "triangles": 102,
+      "minTriangleArea": 0.028799938037991524,
+      "normalUnit": true
+    },
+    "03-ashlar-coffer-field": {
+      "file": "03-ashlar-coffer-field.glb",
+      "sha256": "9bef6eee3e42a71629c5e3704873f678e5ecc57a413c6b6d6260ce9485c75538",
+      "normalizedShapeSHA256": "86e0522cd94dbfaf55612bddd9697eeff50eb80a2fd2206781773125e7653225",
+      "vertices": 186,
+      "triangles": 62,
+      "minTriangleArea": 0.02880006656050682,
+      "normalUnit": true
+    },
+    "04-terracotta-bay-fold": {
+      "file": "04-terracotta-bay-fold.glb",
+      "sha256": "aee38404c301be9c9784909e4f5fec4813b8688a0ceab7c3588da40e6072b2ed",
+      "normalizedShapeSHA256": "4022646a40d9b4240f1cfd9ca71dd2adb338d32f58ebc2093e1476c4592410b5",
+      "vertices": 672,
+      "triangles": 224,
+      "minTriangleArea": 0.010331441648304462,
+      "normalUnit": true
+    },
+    "05-splay-transition-casing": {
+      "file": "05-splay-transition-casing.glb",
+      "sha256": "5be9f47b02b8bd003af5624f828919a2dd1b343af94a25d18b759950163e4ff7",
+      "normalizedShapeSHA256": "b8a6281955fa3bad853b7dc7c190a057373d34ad0d1e8c69baf55b954418ce2e",
+      "vertices": 582,
+      "triangles": 194,
+      "minTriangleArea": 0.02879989892244339,
+      "normalUnit": true
+    }
+  },
+  "scope": "Binary structural validation; no native game mount.",
+  "blenderImport": {
+    "version": "4.3.2",
+    "allFiveGLBsImported": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "browser": "Chrome for Testing headless shell",
+  "version": "144.0.7559.133",
+  "archiveURL": "https://storage.googleapis.com/chrome-for-testing-public/144.0.7559.133/linux64/chrome-headless-shell-linux64.zip",
+  "archiveSHA256": "b0c120c9c3989823656f75514721d6715590524747e26feeacc18d34ef78225e",
+  "downloadedBinaryIncluded": false,
+  "preinstalledBrowserUnavailable": "Installed chromium launcher could not resolve its own binary; used downloaded official public distribution without replacing preinstalled files."
+}

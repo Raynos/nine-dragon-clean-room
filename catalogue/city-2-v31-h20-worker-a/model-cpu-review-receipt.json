@@ -1,0 +1,325 @@
+{
+  "models": [
+    {
+      "file": "14-village-tall-broad-occupied-shaft.glb",
+      "orthographicSourceNormalDirection": [
+        -0.4329515871594197,
+        0.18935332971898758,
+        0.8813048506053236
+      ],
+      "extentM": [
+        20.961090391961562,
+        36.26647300935502
+      ],
+      "stock": {
+        "binarySHA256": "500340e80c3ae52cce6cd14f27911dc57489f75ac80894b92198de3bba19240e",
+        "modelVisiblePixels": 68164
+      },
+      "candidate": {
+        "binarySHA256": "56898022467f54c4dbb1d4c36157e6ac8bbb931efb449806d6e2ab29ab53984a",
+        "modelVisiblePixels": 68164
+      }
+    },
+    {
+      "file": "13-village-tall-thin-occupied-spine.glb",
+      "orthographicSourceNormalDirection": [
+        0.4329516042707477,
+        0.18935332971898758,
+        -0.8813048421991782
+      ],
+      "extentM": [
+        13.35640683333337,
+        34.63368426520938
+      ],
+      "stock": {
+        "binarySHA256": "16e00b9b2fcab4151dd1979fd85c7aa30a58f52c99c08ade87017f26080a40f3",
+        "modelVisiblePixels": 46286
+      },
+      "candidate": {
+        "binarySHA256": "d58d90dd40ca2ee2c94c23dbcfed36d890768a42d54257ffd767d9cf41c0cbac",
+        "modelVisiblePixels": 46286
+      }
+    },
+    {
+      "file": "01-bridge-thin-deep-backwall-ribs.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8295933461983618,
+        0.18935332971898755,
+        -0.5252810642577339
+      ],
+      "extentM": [
+        15.85496858383632,
+        22.351343417362898
+      ],
+      "stock": {
+        "binarySHA256": "e6f42541ffdd769d015f52a537386e3d35f26e2755910ea7f840a4cc13b1de99",
+        "modelVisiblePixels": 81518
+      },
+      "candidate": {
+        "binarySHA256": "2da1346753aeddb597949a3a62997aa00ab57e5181456b0ffbd60dc2c60ca0ba",
+        "modelVisiblePixels": 81516
+      }
+    },
+    {
+      "file": "11-compact-narrow-multi-storey-house.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5875260830135914,
+        0.18935332971898755,
+        -0.7867391043433896
+      ],
+      "extentM": [
+        5.345078159717368,
+        9.423185873093189
+      ],
+      "stock": {
+        "binarySHA256": "b54dbb74bb4f49cb142364702533822994516d152719bace88806b59baaf980b",
+        "modelVisiblePixels": 66912
+      },
+      "candidate": {
+        "binarySHA256": "24d047bf005871d9a0989b0b071d999fe2b7eaeb05677d8d72bd790bbc0fbda5",
+        "modelVisiblePixels": 66912
+      }
+    },
+    {
+      "file": "15-compact-6m-harbour-terrace.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5349566696957476,
+        0.18935332971898755,
+        -0.8233873195965354
+      ],
+      "extentM": [
+        9.252225470512835,
+        8.160302512136012
+      ],
+      "stock": {
+        "binarySHA256": "69051e05ff839d8ec5e1c4916ced31406d5440e21c90546dbdc2de843081bdce",
+        "modelVisiblePixels": 126854
+      },
+      "candidate": {
+        "binarySHA256": "8370ff2e46f229a0b4a86aac8085467c9aad9f150dc00e8b90f2ee7a35230add",
+        "modelVisiblePixels": 126854
+      }
+    },
+    {
+      "file": "16-broad-6m-harbour-terrace.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351289752927909,
+        0.18935332971898755,
+        -0.8232753466042937
+      ],
+      "extentM": [
+        10.069707831770653,
+        8.398445561943507
+      ],
+      "stock": {
+        "binarySHA256": "0c07d1620f0369165ff96919863c52159de608ab30b6eabcbcb7bffd2efcddd6",
+        "modelVisiblePixels": 132420
+      },
+      "candidate": {
+        "binarySHA256": "965b797477c803a990787cb6e4ef16b597cb53cc6f4f83d05a78d8f01b9ab162",
+        "modelVisiblePixels": 132420
+      }
+    },
+    {
+      "file": "04-narrow-phase80-tall-backwall-spine.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5251469768579198,
+        0.18935332971898758,
+        -0.8296782323415024
+      ],
+      "extentM": [
+        10.522467464540144,
+        34.43808597692461
+      ],
+      "stock": {
+        "binarySHA256": "270f27519d9ab712932e34d212b8266e8d86633f8f21dee11be04de357c7c79d",
+        "modelVisiblePixels": 37004
+      },
+      "candidate": {
+        "binarySHA256": "7a443ab41d196ada3a190910fb4c0bc49ddad461ec1a80c868c58cef3aeb3eca",
+        "modelVisiblePixels": 37004
+      }
+    },
+    {
+      "file": "09-short-courtyard-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8232753466042937,
+        0.18935332971898755,
+        0.5351289752927909
+      ],
+      "extentM": [
+        8.023905407997105,
+        5.054225665461774
+      ],
+      "stock": {
+        "binarySHA256": "16fb9acd0ef3ea2ee751fc68976f850d12c7ac64f549cf36ec6fcb1bd39fa742",
+        "modelVisiblePixels": 168860
+      },
+      "candidate": {
+        "binarySHA256": "ccaf673890c7005c56bc5de4fc9e32746434ff790ffa2c3e2be93ec8fce80b4b",
+        "modelVisiblePixels": 168860
+      }
+    },
+    {
+      "file": "10-tall-courtyard-cassette.glb",
+      "orthographicSourceNormalDirection": [
+        0.8232753466042937,
+        0.18935332971898755,
+        -0.5351289752927909
+      ],
+      "extentM": [
+        8.023905407997105,
+        7.999952714717865
+      ],
+      "stock": {
+        "binarySHA256": "ca3fcc79c4cf80e43e33a5685740acb171c362604fd88bba9e1499c9c7af3b57",
+        "modelVisiblePixels": 113330
+      },
+      "candidate": {
+        "binarySHA256": "73c00c9ebb462c54fb0dd11a4361e5b514b393aeeb2dfe9e09422983251deceb",
+        "modelVisiblePixels": 113330
+      }
+    },
+    {
+      "file": "06-square-9m-home-plinth.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351289752927909,
+        0.18935332971898755,
+        -0.8232753466042937
+      ],
+      "extentM": [
+        12.559885372183546,
+        11.815696020068218
+      ],
+      "stock": {
+        "binarySHA256": "ed23720845342e19bcf0fe1e44c8eff087a192b20bb98eb1dcf26d8ade389462",
+        "modelVisiblePixels": 119000
+      },
+      "candidate": {
+        "binarySHA256": "e2f6fb27d084fed6f4c65273e196cf6001e2ef1d27b4fa31156c1dfbabcbf126",
+        "modelVisiblePixels": 119000
+      }
+    },
+    {
+      "file": "07-square-tall-court-jambs.glb",
+      "orthographicSourceNormalDirection": [
+        0.5351289752927909,
+        0.18935332971898755,
+        0.8232753466042937
+      ],
+      "extentM": [
+        12.559885372183544,
+        26.54433126634867
+      ],
+      "stock": {
+        "binarySHA256": "2c469cdb9a3ecf41defebc7deb69c3e2e4d9b5f753962f2800bc24e37f4f2196",
+        "modelVisiblePixels": 55956
+      },
+      "candidate": {
+        "binarySHA256": "38d110097986653d259e78698b19cf4c4d7127851ab8bca1b72957d6f11d3be8",
+        "modelVisiblePixels": 55956
+      }
+    },
+    {
+      "file": "05-high-square-occupied-piers.glb",
+      "orthographicSourceNormalDirection": [
+        -0.562580073508551,
+        0.18935332971898755,
+        -0.8047664117092896
+      ],
+      "extentM": [
+        13.691825846435513,
+        60.52522478265817
+      ],
+      "stock": {
+        "binarySHA256": "19052be30b4c4059f9a4881b3eff591e8df7c9da7e00e8c6578a4ea9de48ed62",
+        "modelVisiblePixels": 27596
+      },
+      "candidate": {
+        "binarySHA256": "8ae93a2791fb1e076b618fa09c5076c4889cdc68981ccb2ee85a4330b65de89e",
+        "modelVisiblePixels": 27596
+      }
+    },
+    {
+      "file": "08-bridge-mid-housing-cassette.glb",
+      "orthographicSourceNormalDirection": [
+        -0.7497694618823866,
+        0.18935332971898755,
+        0.6340276575615047
+      ],
+      "extentM": [
+        11.81752739474909,
+        16.18729301518309
+      ],
+      "stock": {
+        "binarySHA256": "df9d7f32eed32d657e55cd845bb670d2231765ef6be6c7600beffd9aef191fe5",
+        "modelVisiblePixels": 84478
+      },
+      "candidate": {
+        "binarySHA256": "dff3c7c84479312b6959aa9f7a6b17a506a0006eb581bc767f616bec55992fe4",
+        "modelVisiblePixels": 84478
+      }
+    },
+    {
+      "file": "02-low-broad-backwall-recess.glb",
+      "orthographicSourceNormalDirection": [
+        0.8232753466042937,
+        0.18935332971898755,
+        -0.5351289752927909
+      ],
+      "extentM": [
+        22.386444555227015,
+        9.537598074980961
+      ],
+      "stock": {
+        "binarySHA256": "f2baeae582700ef456d7fc5fda54d9964390f4e4cac7b7754da321ae0c88ff82",
+        "modelVisiblePixels": 132758
+      },
+      "candidate": {
+        "binarySHA256": "bd9bee5f5cc9c0eb68a76b0c5c1bed02847e053dbdf0aee449f7ad8b488dfa74",
+        "modelVisiblePixels": 132758
+      }
+    },
+    {
+      "file": "03-wide-coffered-backwall-bank.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351289752927909,
+        0.18935332971898755,
+        -0.8232753466042937
+      ],
+      "extentM": [
+        32.56238319318296,
+        16.45454483511161
+      ],
+      "stock": {
+        "binarySHA256": "44011f365fdd9c5fb0798fb5d37798ebea618521cd8842f75ee148820661181c",
+        "modelVisiblePixels": 160642
+      },
+      "candidate": {
+        "binarySHA256": "66fbe3e5322a63b06ec1ac9d16a0091017ca291042288d161e4b2e1c339a5a20",
+        "modelVisiblePixels": 160642
+      }
+    },
+    {
+      "file": "12-short-stair-side-house.glb",
+      "orthographicSourceNormalDirection": [
+        -0.6418702433254226,
+        0.18935332971898758,
+        -0.7430665564118031
+      ],
+      "extentM": [
+        7.002387574451096,
+        7.156636101027925
+      ],
+      "stock": {
+        "binarySHA256": "ec2a59ae22b2b6e48667f3bc5d3ba21e58711994dfd82775fd4c10e40319e264",
+        "modelVisiblePixels": 108700
+      },
+      "candidate": {
+        "binarySHA256": "022598650fc688ea5b3e92c14eae23358e884dcd70c2c2152d4da403ed574ad6",
+        "modelVisiblePixels": 108700
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

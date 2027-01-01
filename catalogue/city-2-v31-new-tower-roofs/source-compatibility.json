@@ -1,0 +1,44 @@
+[
+  {
+    "path": "pages/city/now.json",
+    "pinGitBlob": "7eb2bf049fe66bbf8c8bfa693791cd72e2197fed",
+    "mainGitBlob": "7eb2bf049fe66bbf8c8bfa693791cd72e2197fed",
+    "identical": true
+  },
+  {
+    "path": "src/zone/city/roofs.ts",
+    "pinGitBlob": "cbbf8791c27a1558daba42b204521a03bae09e4a",
+    "mainGitBlob": "0a659cc46645459386fffd3ea40e09a41dd7efa1",
+    "identical": false
+  },
+  {
+    "path": "src/zone/city/roof-shapes.ts",
+    "pinGitBlob": "7deaa2c8e6a6ed9b47f334a2b54b6eca8a528d63",
+    "mainGitBlob": "7deaa2c8e6a6ed9b47f334a2b54b6eca8a528d63",
+    "identical": true
+  },
+  {
+    "path": "src/zone/city/roofs/878defec.json",
+    "pinGitBlob": "e6c4cf4f0b94c48c5b13e549cf68bf568e7a9b88",
+    "mainGitBlob": "d454d18964a485f42951b1a635cad6bcd0667d18",
+    "identical": false
+  },
+  {
+    "path": "src/page/cells.ts",
+    "pinGitBlob": "4ecfe6d804b3c3c944c2d81d7e3314e538f367f8",
+    "mainGitBlob": "4ecfe6d804b3c3c944c2d81d7e3314e538f367f8",
+    "identical": true
+  },
+  {
+    "path": "src/look/parts/shape.ts",
+    "pinGitBlob": "96cfbbf999ea0d0b88b26bca938be96cbab08241",
+    "mainGitBlob": "96cfbbf999ea0d0b88b26bca938be96cbab08241",
+    "identical": true
+  },
+  {
+    "path": "src/look/things/make.ts",
+    "pinGitBlob": "1dc1c77e795989f57c68dfd6c11bb5a82b881410",
+    "mainGitBlob": "1dc1c77e795989f57c68dfd6c11bb5a82b881410",
+    "identical": true
+  }
+]

@@ -1,0 +1,153 @@
+{
+  "new": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "9ead1fcf4e4f82ec669181e8a094a519f62312229d3a4222faefd4186c1b3fa3",
+        "file": "01-tin-awning-lapped-dripline.glb",
+        "bytes": 358404,
+        "sha256": "2fda9032f60e4aca27cfb22a6bf05bba35dc8947229b9abbf344cc5dea990145",
+        "triangles": 4224,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0018069324395497688
+      },
+      {
+        "normalized_geometry_sha256": "0bb0f5a8e2017a225df3f8a788dcd7174cd1e97421a61a28971f5fa5f0c3ed12",
+        "file": "02-span-closed-diamond-web.glb",
+        "bytes": 318180,
+        "sha256": "fd7ffc199b2e3d363d38eb8a47c73116763f42b39c11d2d087dbceaabcde6dd5",
+        "triangles": 3744,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.027271329451195925
+      },
+      {
+        "normalized_geometry_sha256": "beb9999c8fc14820b1d6ca284a557280a5c6a34eb9c9b82991db9bc6fada1de5",
+        "file": "03-long-span-chevron-box-web.glb",
+        "bytes": 382540,
+        "sha256": "c6b2e3b12a6d39a7b8e809788fb023a26571f25e2eb50dbfdd6ba385fcb72f01",
+        "triangles": 4512,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05250001907347723
+      },
+      {
+        "normalized_geometry_sha256": "e6a207c5ffb615cfcc3af0a3e8a09a961f2357752a352b5d7a5dc53225bdc09d",
+        "file": "04-housing-ledge-folded-bracket.glb",
+        "bytes": 265632,
+        "sha256": "20ac76e4c7199597ba1c3db55abe0635b69a00270dd2108396fb458dda44ba18",
+        "triangles": 3120,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.004042495503227883
+      },
+      {
+        "normalized_geometry_sha256": "f5a2f482f8217340da1bd9b98610354840279d01f4e89bca63ec2c01e4d5d3c1",
+        "file": "05-long-balcony-double-rib.glb",
+        "bytes": 322220,
+        "sha256": "97fe8a5493b16b47a02678b61dc15a998a0a7321c592ebe4ac16ce8e611ec138",
+        "triangles": 3792,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.007454713135985003
+      },
+      {
+        "normalized_geometry_sha256": "06553844b60233878fe34a3ef7f56b79d07eef431d394228253863c07e8b9f91",
+        "file": "06-return-balcony-radial-bays.glb",
+        "bytes": 185064,
+        "sha256": "46477e2f6f07c802233ba1cc3935047372af1f76d18802a52134ba84591e14de",
+        "triangles": 2160,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.007223998881340066
+      },
+      {
+        "normalized_geometry_sha256": "5e734732b548a9c126569c8b5a4d1f601ac74e6c4255b390c6c743fdde5aa2cf",
+        "file": "07-slab-low-profile-cantilever.glb",
+        "bytes": 301996,
+        "sha256": "26b509c63a43e9a299b8537183f8f8d8b6a9229acb30ffc77d6cfd6833b5eb8d",
+        "triangles": 3552,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.007807193945694735
+      },
+      {
+        "normalized_geometry_sha256": "5ca957ff8d671d1f09e555c1e0ed748565c5ba2e5b5ed82b23c3b9cd245fca05",
+        "file": "08-slab-deep-transfer-grillage.glb",
+        "bytes": 273996,
+        "sha256": "6c16b9e16253853ab180d097390d31ecf944f14434417083e813721ec8c1ab08",
+        "triangles": 3218,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.003511617063288952
+      },
+      {
+        "normalized_geometry_sha256": "d92a79a41eb05e8068e1b3fa6c65cf4d3f9783302892a7a3c6b11e0b81b6ac81",
+        "file": "09-apartment-opaque-service-band.glb",
+        "bytes": 236664,
+        "sha256": "d075d174db437e1364d25ae8fb7fb702bf84d95c641d2bf49bc7948834a3c4d6",
+        "triangles": 2784,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.027360083678615865
+      },
+      {
+        "normalized_geometry_sha256": "13a4f4ebf46e7a5a5ec318f9e5beb0592c749e579d86e1e73b3a651f1df27c09",
+        "file": "10-blade-pier-step-collars.glb",
+        "bytes": 153264,
+        "sha256": "b8599a685ee1d550bfb4283710787ac1dba54303f9ff8e46742fe83d94e9c008",
+        "triangles": 1792,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.020067051331238872
+      },
+      {
+        "normalized_geometry_sha256": "31cf56492ff4809a79d8e2d90e790dab0245bd4de89a8cf972f5dcbabe9ff2ab",
+        "file": "11-mezzanine-edge-bearing.glb",
+        "bytes": 273860,
+        "sha256": "bb41b4664b8350d9597c3c722ab81de70723ba77f4bbad30579b84cb5cad3155",
+        "triangles": 3218,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0021499995872378275
+      },
+      {
+        "normalized_geometry_sha256": "bbaec8110f348cecdd01f3760351e1c42478c0baa2e277ebf638da9b5e61ed0b",
+        "file": "12-platform-paired-compression-bays.glb",
+        "bytes": 348560,
+        "sha256": "64a2f98d8f15a59836e1ba1f6deb32135008cdd61f39646e275e840099a037f8",
+        "triangles": 4118,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0065920001344679235
+      },
+      {
+        "normalized_geometry_sha256": "31dd0140d6683e6b10033ffb39fef06695e234b22ee39d345689b59b7b925598",
+        "file": "13-service-podium-cast-parapet.glb",
+        "bytes": 188292,
+        "sha256": "0bebfee66ee61c5f16cae3314dbfbec62d6793e6f5927737af96615d58a30879",
+        "triangles": 2208,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00863668626887204
+      },
+      {
+        "normalized_geometry_sha256": "7cfadda668755b335a8fcee090f6337fcd8dc69fc17f15763e8cf21b93fb4b48",
+        "file": "14-upright-stair-support-plinth.glb",
+        "bytes": 209716,
+        "sha256": "f4683a3c402c988657341ced2e552f9d7dd29afe88a223b1670c49a9af1da3c8",
+        "triangles": 2464,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02992528169124853
+      }
+    ],
+    "glb_count": 14,
+    "triangles_sum_across_exports": 44906,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 14
+  },
+  "priorRows": 339,
+  "binaryOverlap": [],
+  "geometryOverlap": []
+}

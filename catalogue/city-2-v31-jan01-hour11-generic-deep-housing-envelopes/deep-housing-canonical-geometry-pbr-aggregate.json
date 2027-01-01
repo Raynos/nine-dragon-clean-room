@@ -1,0 +1,130 @@
+{
+  "scope": "Five distinct generic large deep structural housing envelope GLBs with self-contained source-neutral authored procedural PBR albedo/normal/ORM maps with actual open through-holes, opaque closed manifold surrounds and authored mineral relief only. No original source addresses, scene or placement data, no original game integration. Exact source fit separate private.",
+  "models": [
+    {
+      "dimensionsM": [
+        10.8,
+        18.0,
+        0.72
+      ],
+      "realClearThroughApertures": 18,
+      "sourceApertureCoordinateFloat32DeviationM": 4.196166987213701e-07,
+      "opaqueProjectedWallAreaM2": 140.75004767477267,
+      "nonzeroInwardReliefProjectedAreaM2": 138.63505409371217,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 7770,
+      "positiveVolumeM3": 84.96483157680673,
+      "vertices": 2556,
+      "triangles": 5180,
+      "frontTriangles": 2090,
+      "maxFrontInwardDepthM": 0.432,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "01-arched-lintel-tenement.glb",
+      "sha256": "9b19287ee48c70e3a882a12e6f567f22b0db69c3f3ca3dfb336a3b7bc62feaf7",
+      "bytes": 380780,
+      "sourceNeutralGenericGeometry": true
+    },
+    {
+      "dimensionsM": [
+        10.8,
+        18.0,
+        0.72
+      ],
+      "realClearThroughApertures": 18,
+      "sourceApertureCoordinateFloat32DeviationM": 4.196166987213701e-07,
+      "opaqueProjectedWallAreaM2": 138.708007579565,
+      "nonzeroInwardReliefProjectedAreaM2": 110.09988112909755,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 7644,
+      "positiveVolumeM3": 90.57168192920682,
+      "vertices": 2514,
+      "triangles": 5096,
+      "frontTriangles": 2036,
+      "maxFrontInwardDepthM": 0.4364465817154793,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "02-tapered-cast-pier-block.glb",
+      "sha256": "7657556d7061b5890fd5eb97529592b4e142bd1f024ff0966d357aef1728c5ef",
+      "bytes": 373732,
+      "sourceNeutralGenericGeometry": true
+    },
+    {
+      "dimensionsM": [
+        10.8,
+        18.0,
+        0.72
+      ],
+      "realClearThroughApertures": 18,
+      "sourceApertureCoordinateFloat32DeviationM": 4.196166987213701e-07,
+      "opaqueProjectedWallAreaM2": 126.25041190943709,
+      "nonzeroInwardReliefProjectedAreaM2": 126.25041190943709,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 9048,
+      "positiveVolumeM3": 71.1848667455578,
+      "vertices": 2982,
+      "triangles": 6032,
+      "frontTriangles": 2456,
+      "maxFrontInwardDepthM": 0.45385555229445795,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "03-recessed-gallery-housing.glb",
+      "sha256": "3b9c6bae6a115cb431160699e60aea5415abab5313b23db9abfb8195a93b3836",
+      "bytes": 398900,
+      "sourceNeutralGenericGeometry": true
+    },
+    {
+      "dimensionsM": [
+        10.8,
+        18.0,
+        0.72
+      ],
+      "realClearThroughApertures": 18,
+      "sourceApertureCoordinateFloat32DeviationM": 4.196166987213701e-07,
+      "opaqueProjectedWallAreaM2": 139.9320075552463,
+      "nonzeroInwardReliefProjectedAreaM2": 139.9320075552463,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 7896,
+      "positiveVolumeM3": 86.6855526943368,
+      "vertices": 2598,
+      "triangles": 5264,
+      "frontTriangles": 2144,
+      "maxFrontInwardDepthM": 0.4224,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "04-cross-braced-service-envelope.glb",
+      "sha256": "fd996b7707290fbf86182276506ab3a9960b0cbf0ceae8af3312b6dc05b22917",
+      "bytes": 382332,
+      "sourceNeutralGenericGeometry": true
+    },
+    {
+      "dimensionsM": [
+        10.8,
+        18.0,
+        0.72
+      ],
+      "realClearThroughApertures": 15,
+      "sourceApertureCoordinateFloat32DeviationM": 4.196166987213701e-07,
+      "opaqueProjectedWallAreaM2": 147.58200493860244,
+      "nonzeroInwardReliefProjectedAreaM2": 147.58200493860244,
+      "guardFlatOriginalPlaneCellCount": 0,
+      "closedManifoldEdges": 7986,
+      "positiveVolumeM3": 82.49101527931546,
+      "vertices": 2634,
+      "triangles": 5324,
+      "frontTriangles": 2216,
+      "maxFrontInwardDepthM": 0.44159999999999994,
+      "allPhysicalOpeningInteriorClear": true,
+      "zeroExteriorGeometryDisplacement": true,
+      "allProtectedGuardCellsFlatOriginalPlane": true,
+      "model": "05-staggered-terrace-window-stack.glb",
+      "sha256": "5753d0eb0c6bd9e2037a9a539dd84fdd27fb0a54697cadd589266be054325c1e",
+      "bytes": 368112,
+      "sourceNeutralGenericGeometry": true
+    }
+  ]
+}

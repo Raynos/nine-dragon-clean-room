@@ -1,0 +1,310 @@
+[
+  {
+    "file": "01-market-low-return-cassette.glb",
+    "faceId": 59,
+    "source": {
+      "piece": "40494",
+      "row": 289132,
+      "activePieceIndex": 40321,
+      "group": "627",
+      "cell": "5,2,6",
+      "center": [
+        124.281,
+        140.5,
+        183.47
+      ],
+      "half": [
+        4.516,
+        9.5,
+        2.08
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.049067674327418015,
+        "z": 0,
+        "w": 0.9987954562051724
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "019c9aeeefe4dc565790ca6667286c6292088b8b94cf15f9e7dbb7943cb3908c",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 215
+    },
+    "design": "01-market-low-return-cassette",
+    "triangles": 236,
+    "vertices": 708,
+    "sha256": "657960e600e323064fed51a277c3c7811f9e097e4bfbb14929d610bf9c4b3556"
+  },
+  {
+    "file": "03-market-lower-twin-fold.glb",
+    "faceId": 286,
+    "source": {
+      "piece": "39816",
+      "row": 288454,
+      "activePieceIndex": 39643,
+      "group": "627",
+      "cell": "6,2,6",
+      "center": [
+        163.325,
+        180.25,
+        144.267
+      ],
+      "half": [
+        4.4875,
+        5.25,
+        1.935
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6715589548470184,
+        "z": 0,
+        "w": 0.7409511253549591
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "7deb42cb831465a87d37ae8c970bdf12752f39265a46cfb51caa91545c99690f",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 69
+    },
+    "design": "03-market-lower-twin-fold",
+    "triangles": 130,
+    "vertices": 390,
+    "sha256": "5b9cc421b32f3ca534053cdddd144757238d8c6f44bfac229ea0048a47498e4b"
+  },
+  {
+    "file": "05-market-upper-octagonal-coffer.glb",
+    "faceId": 11,
+    "source": {
+      "piece": "39944",
+      "row": 288582,
+      "activePieceIndex": 39771,
+      "group": "627",
+      "cell": "6,3,6",
+      "center": [
+        161.569,
+        206.25,
+        152.61
+      ],
+      "half": [
+        4.4685,
+        5.25,
+        1.84
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.5956993044924334,
+        "z": 0,
+        "w": 0.8032075314806449
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "d58c7ca50194ab5e915f975ac3604abdc7abd609001dbeb2daa64af609bde5ce",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 237
+    },
+    "design": "05-market-upper-octagonal-coffer",
+    "triangles": 138,
+    "vertices": 414,
+    "sha256": "273d05ea3786b30c0af8539f70409ef920a2aa7898d4ed16b567792d053c8c8d"
+  },
+  {
+    "file": "07-market-crown-diamond-web.glb",
+    "faceId": 31,
+    "source": {
+      "piece": "40269",
+      "row": 288907,
+      "activePieceIndex": 40096,
+      "group": "627",
+      "cell": "6,3,6",
+      "center": [
+        147.49,
+        235.75,
+        173.496
+      ],
+      "half": [
+        4.4475,
+        8.75,
+        1.732
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.33688985339222005,
+        "z": 0,
+        "w": 0.9415440651830208
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "6890f8bbbb628f247a474e869268e42786415c703e769b634e896abc3e3ae0fa",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 90
+    },
+    "design": "07-market-crown-diamond-web",
+    "triangles": 132,
+    "vertices": 396,
+    "sha256": "3841a9ce4ea7f970fc2de9e0d21fa51cce54c702571eb6b5d082ddaa39eab038"
+  },
+  {
+    "file": "06-market-top-drain-chamber.glb",
+    "faceId": 262,
+    "source": {
+      "piece": "42038",
+      "row": 290721,
+      "activePieceIndex": 41865,
+      "group": "627",
+      "cell": "5,3,5",
+      "center": [
+        107.401,
+        216.75,
+        98.467
+      ],
+      "half": [
+        4.461,
+        5.25,
+        1.8015
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.989176509964781,
+        "z": 0,
+        "w": 0.14673047445536175
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "20463a457b1635ca7b5a9984cc1b0c4ab0ad3303e038362613a5533330940cd9",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 102
+    },
+    "design": "06-market-top-drain-chamber",
+    "triangles": 146,
+    "vertices": 438,
+    "sha256": "abb912adf68badca143ec6b95d13721f8dcbcbcefce80a72d177c7115e0c55e8"
+  },
+  {
+    "file": "02-market-service-stack-spine.glb",
+    "faceId": 326,
+    "source": {
+      "piece": "40223",
+      "row": 288861,
+      "activePieceIndex": 40050,
+      "group": "627",
+      "cell": "6,2,6",
+      "center": [
+        147.659,
+        162.5,
+        173.703
+      ],
+      "half": [
+        4.5,
+        7.5,
+        1.9995
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.33688985339222005,
+        "z": 0,
+        "w": 0.9415440651830208
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "dbac1154bbe63150e2929f1cf859a3e2423c80f744e500219aa53e3913019e7a",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 173
+    },
+    "design": "02-market-service-stack-spine",
+    "triangles": 156,
+    "vertices": 468,
+    "sha256": "6a00eab9e77252ef5e67e26ae71e2c68647d97c5e5951569a77b563301342576"
+  },
+  {
+    "file": "04-market-bridge-spandrel-trough.glb",
+    "faceId": 366,
+    "source": {
+      "piece": "42911",
+      "row": 291612,
+      "activePieceIndex": 42738,
+      "group": "627",
+      "cell": "6,2,6",
+      "center": [
+        163.287,
+        190.75,
+        135.737
+      ],
+      "half": [
+        4.4795,
+        5.25,
+        1.8965
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.740951125354959,
+        "z": 0,
+        "w": -0.6715589548470184
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "9d24550b5a7469ce821298c7416f25166cadab2ff3e5ee4f2ef889cd3473e6bf",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 182
+    },
+    "design": "04-market-bridge-spandrel-trough",
+    "triangles": 182,
+    "vertices": 546,
+    "sha256": "d723edfad5248735f1c20a417b4b4fd7c6d8cdac7dadbc8301a7294e342f8a5e"
+  }
+]

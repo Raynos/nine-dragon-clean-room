@@ -1,0 +1,18 @@
+{
+  "cameraEye": [
+    -4.2,
+    108.3,
+    7.1
+  ],
+  "cameraLookAt": [
+    17,
+    135,
+    -32
+  ],
+  "horizontalFovDeg": 85,
+  "sourceRouteReference": "tower-lift/where.ts FOOT/KNEE exact source x/z at y105, eye raised 3.3m; not actual game camera",
+  "nativeRowsInRender": 3975,
+  "candidateRowsInRender": 938,
+  "closedWindowProxyPlanesInRender": 12661,
+  "note": "Window count counts window/door assembly records before trim quads, not visible pixels. Same stock/candidate geometry except candidate source rows, same camera and proxy lighting."
+}

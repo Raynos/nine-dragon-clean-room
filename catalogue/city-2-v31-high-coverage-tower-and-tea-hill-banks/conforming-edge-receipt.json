@@ -1,0 +1,62 @@
+{
+  "sourceFaces": 104,
+  "facesWithStitchedAlignedEdges": 30,
+  "trianglesAddedByConforming": 118,
+  "finalOutwardTriangles": 20410,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "07-whole-city-broad-backed-buttress": {
+      "faces": 52,
+      "finalTriangles": 8264,
+      "trianglesAddedByConforming": 46
+    },
+    "05-station-tower-stepped-rebates": {
+      "faces": 12,
+      "finalTriangles": 5656,
+      "trianglesAddedByConforming": 43
+    },
+    "01-mask-tower-split-reed": {
+      "faces": 8,
+      "finalTriangles": 3040,
+      "trianglesAddedByConforming": 20
+    },
+    "02-mask-tower-coped-deck": {
+      "faces": 4,
+      "finalTriangles": 136,
+      "trianglesAddedByConforming": 0
+    },
+    "08-own-window-standing-lap-shell": {
+      "faces": 4,
+      "finalTriangles": 232,
+      "trianglesAddedByConforming": 0
+    },
+    "06-own-window-sill-cassette": {
+      "faces": 4,
+      "finalTriangles": 178,
+      "trianglesAddedByConforming": 0
+    },
+    "11-tea-hill-stone-plinth-coursing": {
+      "faces": 8,
+      "finalTriangles": 208,
+      "trianglesAddedByConforming": 0
+    },
+    "03-square-crown-splayed-supports": {
+      "faces": 4,
+      "finalTriangles": 184,
+      "trianglesAddedByConforming": 0
+    },
+    "09-tea-hill-faceted-lintel-bank": {
+      "faces": 4,
+      "finalTriangles": 1184,
+      "trianglesAddedByConforming": 0
+    },
+    "10-tea-hill-tall-pier-bank": {
+      "faces": 4,
+      "finalTriangles": 1328,
+      "trianglesAddedByConforming": 9
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

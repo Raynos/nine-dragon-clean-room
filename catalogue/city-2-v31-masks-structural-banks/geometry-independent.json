@@ -1,0 +1,85 @@
+{
+  "validModels": 6,
+  "selectedNativeRows": 75,
+  "independentBinaryChecks": [
+    {
+      "file": "01-battered-socket-column.glb",
+      "sha256": "e8d3dbd74fc1a8e0698da9e3fc8ce85b62746c37c246d13d367907943a966a5f",
+      "normalizedGeometrySHA256": "da15f3e7b455c98bec3acbddbf7ef4f473d1ba1219bcff6c9ebafc4ef8fe2caa",
+      "triangles": 416,
+      "weldedVertices": 210,
+      "weldedEdges": 624,
+      "closedManifold": true,
+      "minTriangleAreaM2": 0.1191767557688924,
+      "minNormalDot": 0.9999999711526024,
+      "topExactCoverageAreaM2": 7.491168937355042,
+      "signedVolumeM3": 94.56550755421675
+    },
+    {
+      "file": "02-fluted-needle-column.glb",
+      "sha256": "56984aa7ddc1d6cf20b06f6bf58328e25266f1821261030c4e2f97a55208e1f1",
+      "normalizedGeometrySHA256": "7b90ac9898d35e76046f43f4d8221acacf3175d17c91783782bcd792caced085",
+      "triangles": 624,
+      "weldedVertices": 314,
+      "weldedEdges": 936,
+      "closedManifold": true,
+      "minTriangleAreaM2": 0.043620212043293104,
+      "minNormalDot": 0.9999999702708642,
+      "topExactCoverageAreaM2": 2.184484132495882,
+      "signedVolumeM3": 34.096429455320106
+    },
+    {
+      "file": "03-collar-splice-pier.glb",
+      "sha256": "780d4b9e372dddcb342e5315cb87e2a4720374f16c4880c6599b1900b132abd9",
+      "normalizedGeometrySHA256": "27c4034c935309b254836ac08d48fa0f35754131f40e1473847ad8b79a53f3eb",
+      "triangles": 1024,
+      "weldedVertices": 514,
+      "weldedEdges": 1536,
+      "closedManifold": true,
+      "minTriangleAreaM2": 0.036931020175260884,
+      "minNormalDot": 0.9999999688664506,
+      "topExactCoverageAreaM2": 5.861241018470764,
+      "signedVolumeM3": 69.2000923996788
+    },
+    {
+      "file": "04-coffered-transfer-deck.glb",
+      "sha256": "c4b5e6bc2143366668225f92d83fd1207d8958a1051b0c3a0c7f94f281164cbe",
+      "normalizedGeometrySHA256": "4731f31bf0ffb9eca7204fca21a7c40fe40d3b977937dc48b9fab24a536c3d19",
+      "triangles": 624,
+      "weldedVertices": 314,
+      "weldedEdges": 936,
+      "closedManifold": true,
+      "minTriangleAreaM2": 0.04752385873929157,
+      "minNormalDot": 0.9999999754399375,
+      "topExactCoverageAreaM2": 125.4399957275391,
+      "signedVolumeM3": 105.95196954119724
+    },
+    {
+      "file": "05-directional-rib-edge-deck.glb",
+      "sha256": "77e2038a4125d538f13adb7a930e0707c7a145b90fc1eda879e25835b7fabea7",
+      "normalizedGeometrySHA256": "673397ed12775984700f1fed9562a7fbf45a264f06fc6a3109d2468ef3b42eff",
+      "triangles": 720,
+      "weldedVertices": 362,
+      "weldedEdges": 1080,
+      "closedManifold": true,
+      "minTriangleAreaM2": 0.03733832808601292,
+      "minNormalDot": 0.999999971847071,
+      "topExactCoverageAreaM2": 111.99999809265137,
+      "signedVolumeM3": 84.53619279612393
+    },
+    {
+      "file": "06-radial-bearing-infill-deck.glb",
+      "sha256": "99927939ec62f9cd2d20797368b6ff14f2a18ba453e340f1a675d4d234b20a0c",
+      "normalizedGeometrySHA256": "3d5b90ba4981622de3de207a6cfd60fc4468f4c465ac7daf88e4f510ab717d07",
+      "triangles": 624,
+      "weldedVertices": 314,
+      "weldedEdges": 936,
+      "closedManifold": true,
+      "minTriangleAreaM2": 0.0667516786381592,
+      "minNormalDot": 0.9999999751577776,
+      "topExactCoverageAreaM2": 100.0,
+      "signedVolumeM3": 73.46280619243028
+    }
+  ],
+  "scope": "Independent GLB decode, exact geometric manifold after welding, unit normal orientation, original exposed top area, current native exact provenance."
+}

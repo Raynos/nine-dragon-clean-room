@@ -1,0 +1,104 @@
+{
+  "format": "GLB/glTF2 local metres",
+  "status": "independently authored generic environmental art; not site-fitted or integrated",
+  "distinctDesignFamilies": 5,
+  "triangles": 18168,
+  "bytes": 1459168,
+  "models": [
+    {
+      "file": "cantilever-cliff-walkway-underframe.glb",
+      "sha256": "09d67901a1dd1cf28de454778aae0e66d9f8db371c4ae24efd4b916ae1735a85",
+      "triangles": 2100,
+      "bytes": 179896,
+      "localBounds": [
+        [
+          -4.670000076293945,
+          -4.550000190734863,
+          -2.8299999237060547
+        ],
+        [
+          4.670000076293945,
+          0.0,
+          2.890000104904175
+        ]
+      ],
+      "materials": 5
+    },
+    {
+      "file": "timber-lookout-cargo-hoist.glb",
+      "sha256": "c7a4c80505a9264cc60b233bbc506dd872b03bc6c24685fb406c97caf34a9c8e",
+      "triangles": 2416,
+      "bytes": 201380,
+      "localBounds": [
+        [
+          -1.8250000476837158,
+          0.0,
+          -1.7999999523162842
+        ],
+        [
+          4.372743129730225,
+          7.618660926818848,
+          1.8250000476837158
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "masonry-timber-passage-surround.glb",
+      "sha256": "6a79e7f961ca2a3f8914fcd5c2ebe5510c9b185503ad4083cf5eee7501c49a8c",
+      "triangles": 1088,
+      "bytes": 142844,
+      "localBounds": [
+        [
+          -2.2149999141693115,
+          -0.05999999865889549,
+          -0.824999988079071
+        ],
+        [
+          2.2149999141693115,
+          4.28000020980835,
+          0.9142500162124634
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "heritage-lantern-street-arch.glb",
+      "sha256": "f28032b70ad9a7e46e028c23b77556541c8a34a906df9d74d4c54640c4811734",
+      "triangles": 9292,
+      "bytes": 654252,
+      "localBounds": [
+        [
+          -4.400000095367432,
+          0.0,
+          -0.36000001430511475
+        ],
+        [
+          4.400000095367432,
+          5.360000133514404,
+          0.37024998664855957
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "reclaimed-timber-sheet-site-screen.glb",
+      "sha256": "711c1362781b8a8adffbb333f4f94eb42971b6abcd728f6c3f1c608da037cb44",
+      "triangles": 3272,
+      "bytes": 280796,
+      "localBounds": [
+        [
+          -6.559999942779541,
+          -0.09000000357627869,
+          -0.3050000071525574
+        ],
+        [
+          6.559999942779541,
+          2.740000009536743,
+          0.18000000715255737
+        ]
+      ],
+      "materials": 9
+    }
+  ]
+}

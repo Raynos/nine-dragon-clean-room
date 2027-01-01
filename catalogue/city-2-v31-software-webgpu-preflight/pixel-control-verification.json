@@ -1,0 +1,32 @@
+{
+  "actualBrowserCaptureDimensions": [
+    320,
+    200
+  ],
+  "webgpuRenderReadbackRGBA": [
+    46,
+    181,
+    92,
+    255
+  ],
+  "webgpuActualScreenshotRGBA": [
+    46,
+    181,
+    92,
+    255
+  ],
+  "webgl2ReadbackRGBA": [
+    79,
+    43,
+    214,
+    255
+  ],
+  "webgl2ActualScreenshotRGBA": [
+    79,
+    43,
+    214,
+    255
+  ],
+  "matchBoth": true,
+  "scope": "Rendered positive control, not game screenshot."
+}

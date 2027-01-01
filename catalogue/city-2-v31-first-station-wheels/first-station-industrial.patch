@@ -1,0 +1,135 @@
+--- a/src/districts/first-station-wheels/nave.ts
++++ b/src/districts/first-station-wheels/nave.ts
+@@ -15,6 +15,12 @@
+ const GOLD = [1, 0.66, 0.3] as const, BLOCK: Paint = { scan: 'concrete-cast', tint: [0.86, 0.74, 0.58], wet: 0.2, grime: 0.75 }, FOOT: Paint = { ...BLOCK, tint: [0.4, 0.36, 0.3], wet: 0.5, grime: 1 }, ROCK: Paint = { scan: 'concrete-dark', tint: [0.5, 0.45, 0.38], wet: 0.45, grime: 0.9 };
+ const PLATE: Paint = { scan: 'metal-sheet', tint: [0.42, 0.4, 0.38], wet: 0.6, grime: 0.6 }, GRATE: Paint = { scan: 'metal-flaking', tint: [0.2, 0.19, 0.18], wet: 0.7, grime: 0.9 }, EDGE: Paint = { scan: 'plain', tint: [0.72, 0.42, 0.06], wet: 0.3 }, BULB: Paint = { scan: 'plain', tint: [1, 0.72, 0.38], glow: 0.8 };
+ 
++// Art candidate: five coordinated visual replacements; all Set4 solids and original motion remain.
++const OXIDE: Paint = { scan: 'plain', tint: [.22,.085,.038], metal: .66, wet: .34, grime: .82 },
++  RIM: Paint = { scan: 'metal-flaking', tint: [.53,.51,.45], wet: .62, grime: .69 },
++  MACH: Paint = { scan: 'plain', tint: [.17,.22,.20], metal: .75, wet: .5, grime: .5 },
++  STRIPE: Paint = { scan: 'plain', tint: [.74,.41,.09], wet: .25, grime: .7 },
++  CAST: Paint = { scan:'concrete-boards', tint:[.92,.86,.75], wet:.3, grime:.8 };
+ const IRON: Paint = { scan: 'metal-flaking', tint: [0.52, 0.42, 0.34], wet: 0.6, grime: 0.8 }, DARK: Paint = { scan: 'metal-sheet', tint: [0.3, 0.27, 0.25], wet: 0.7, grime: 0.7 };
+ /** One great wheel round its own middle, its axle along z: two rims with the buckets between them, and the hub */
+ export function wheel(): Shape {
+@@ -23,7 +29,31 @@
+   // (its inner ring stays clear of the walkway's edge: only the arms come through)
+   for (const z of [-0.5, 0.5]) { ring(r + 0.75, z, 0.17); ring(r - 0.2, z, 0.12); }
+   for (let k = 0; k < arms * 4; k++) { const a = ((k + 0.5) / (arms * 4)) * Math.PI * 2, c = Math.cos(a), d = Math.sin(a), i = r - 0.2, q = r + 0.7, x = c * q - d * 0.42, y = d * q + c * 0.42; s.quad([c * i, d * i, -0.5], [c * i, d * i, 0.5], [x, y, 0.5], [x, y, -0.5], DARK); s.quad([x, y, -0.5], [x, y, 0.5], [c * i, d * i, 0.5], [c * i, d * i, -0.5], DARK); }
+-  s.tube([[0, 0, -1.5], [0, 0, 1.5]], 0.62, IRON, 20, true); s.tube([[0, 0, -0.62], [0, 0, 0.62]], 1.1, DARK, 24, true); return s;
++  s.tube([[0, 0, -1.5], [0, 0, 1.5]], 0.62, IRON, 20, true); s.tube([[0, 0, -0.62], [0, 0, 0.62]], 1.1, DARK, 24, true);
++  // 48 forged side-web segments. Open wheel interior, original arms, outer radius and slot clearance retained.
++  const polar = (a:number, rr:number, z:number): V3 => [Math.cos(a)*rr,Math.sin(a)*rr,z];
++  for(let k=0;k<arms*4;k++) {
++    const a=k*Math.PI*2/(arms*4)+.006, b=(k+1)*Math.PI*2/(arms*4)-.006, mid=(a+b)/2;
++    for(const e of [-1,1]) {
++      const z=e*.52, face= k%4===0 ? OXIDE:RIM;
++      const q=[polar(a,r-.16,z),polar(a,r+.71,z),polar(b,r+.71,z),polar(b,r-.16,z)] as const;
++      if(e>0)s.quad(...q,face); else s.quad(q[3],q[2],q[1],q[0],face);
++      // Deep ribs on each removable bucket cheek, and broad rivet heads visible at distance.
++      if(k%2===0) {
++        s.tube([polar(mid,r-.13,e*.54),polar(mid,r+.68,e*.54)],.043,OXIDE,5);
++        s.tube([polar(mid,r+.53,e*.53),polar(mid,r+.53,e*.60)],.056,IRON,6,true);
++      }
++      const a2=mid+.018;
++      if(e>0 && k%2===0)s.tube([polar(a2,r+.61,-.46),polar(a2,r+.61,.46)],.044,RIM,5);
++    }
++  }
++  // Axial bosses and flange fasteners remain inside the original axle envelope.
++  for(const e of [-1,1]) {
++    s.tube([[0,0,e*.61],[0,0,e*.74]],1.06,RIM,32,true);
++    s.tube([[0,0,e*.75],[0,0,e*1.02]],.81,MACH,24,true);
++    for(let k=0;k<12;k++){const a=k*Math.PI*2/12; s.tube([polar(a,.91,e*.74),polar(a,.91,e*.82)],.07,OXIDE,6,true);}
++  }
++  return s;
+ }
+ /** Its arms, two rods and a lattice each, so that the light comes through. They go out in a fine grain where they would stand between the lens and her
+  *  (clearWay, captain.ts), so they have an iron of their own */
+@@ -53,14 +83,43 @@
+     const to = z === null ? END : z + slot; s.floor(-hx, hx, 0, to, from, PLATE, 0.12, { wet: true }); for (let y = to + 0.4; y < from - 0.4; y += 1.9) shape.box([-hx, 0.001, y], [hx, 0.012, y + 0.04], P.black);
+     if (z === null) break; s.floor(-hx, hx, 0, z - slot, z + slot, GRATE, 0.05, { unseen: true }); for (let x = -hx + 0.06; x < hx; x += 0.16) shape.box([x, -0.05, z - slot], [x + 0.03, -0.004, z + slot], GRATE); for (const e of [-1, 1]) shape.box([-hx, -0.1, z + e * slot - 0.05], [hx, 0.014, z + e * slot + 0.05], EDGE); from = z - slot;
+   }
+-  for (const x of [-hx + 0.25, hx - 0.25]) shape.box([x - 0.12, -0.75, END], [x + 0.12, -0.12, near + 1], P.iron);
++  for (const x of [-hx + 0.25, hx - 0.25]) {
++    // Rolled deep I-section with bolted stiffener plates, inside the former solid beam envelope.
++    shape.box([x-.12,-.75,END],[x+.12,-.64,near+1],P.iron,{bevel:.012});
++    shape.box([x-.12,-.23,END],[x+.12,-.12,near+1],P.iron,{bevel:.012});
++    shape.box([x-.045,-.64,END],[x+.045,-.23,near+1],MACH);
++    for(let z=END+.5;z<near+.8;z+=2.1) {
++      shape.box([x-.105,-.64,z-.045],[x+.105,-.23,z+.045],RIM);
++    }
++  }
++  // Painted edge runners stop at every wheel slot; the .012m top matches existing seam strips.
++  for(const side of [-1,1]) {
++    let begin=END;
++    for(const end of [...cuts.slice().reverse().map(c=>c-slot),near+1]){
++      for(let z=begin+.16;z<end-.12;z+=.45) {
++        const lo=side>0?hx-.22:-hx+.10;
++        shape.box([lo,.002,z],[lo+.12,.012,Math.min(end-.05,z+.28)],STRIPE,{skip:'y'});
++      }
++      begin=end+slot*2;
++    }
++  }
+   // (the rail is open where an arm comes through; over it stands a wall nobody sees, so that no blow of hers throws him into the race)
+   for (const side of [-1, 1]) {
+     const x = side * (hx - 0.05), ends = [near + 1, ...cuts.flatMap((c) => [c + slot, c - slot]), END]; for (let i = 0; i < ends.length; i += 2) { for (const y of [0.55, 1.05]) shape.tube([[x, y, ends[i]], [x, y, ends[i + 1]]], 0.028, P.iron, 6, true); for (let z = ends[i]; z > ends[i + 1] - 0.01; z -= (ends[i] - ends[i + 1]) / Math.max(1, Math.round((ends[i] - ends[i + 1]) / 1.4))) shape.tube([[x, 0, z], [x, 1.05, z]], 0.024, P.iron, 5); }
+     s.box(Math.min(x, x + side * 0.4), Math.max(x, x + side * 0.4), 0, roof, END, near + 1, P.iron, { unseen: true, clear: true });
+   }
+   // the piers: two rows beside the walkway, and one further out on each side. They are solid already, the city's own; those that stand in the wooden wall it draws itself
+-  const rows = piers.slice(0, 3); for (const x of [hx + h + 0.4, -hx - h - 0.4, WEST - h, EAST + h]) for (const z of rows) { s.box(x - h, x + h, water - 2, roof, z - h, z + h, BLOCK, { bevel: 0.12, ghost: true }); shape.box([x - h - 0.18, water - 2, z - h - 0.18], [x + h + 0.18, 0.35, z + h + 0.18], FOOT, { bevel: 0.08 }); for (const y of [7.5, 16, 25]) shape.box([x - h - 0.1, y, z - h - 0.1], [x + h + 0.1, y + 0.5, z + h + 0.1], FOOT, { bevel: 0.05 }); }
++  const rows = piers.slice(0, 3); for (const x of [hx + h + 0.4, -hx - h - 0.4, WEST - h, EAST + h]) for (const z of rows) { s.box(x - h, x + h, water - 2, roof, z - h, z + h, BLOCK, { bevel: 0.12, ghost: true }); shape.box([x - h - 0.18, water - 2, z - h - 0.18], [x + h + 0.18, 0.35, z + h + 0.18], FOOT, { bevel: 0.08 }); for (const y of [7.5, 16, 25]) shape.box([x - h - 0.1, y, z - h - 0.1], [x + h + 0.1, y + 0.5, z + h + 0.1], FOOT, { bevel: 0.05 });
++    // Board-formed relief bands. No extra concrete entering walkway; stop within original foot/collar profiles.
++    for(const turn of [0,90,180,270]) shape.at([x,0,z],turn,()=>{
++      for(const [low,high] of [[.35,7.5],[8,16],[16.5,25],[25.5,roof-.12]] as const) {
++        for(const u of [-1.05,1.05]) shape.box([u-.23,low+.22,h-.001],[u+.23,high-.17,h+.074],CAST,{skip:'z'});
++        for(let yy=low+.76;yy<high-.32;yy+=1.54) shape.quad([-h+.18,yy,h+.006],[h-.18,yy,h+.006],[h-.18,yy+.045,h+.006],[-h+.18,yy+.045,h+.006],FOOT);
++        // Thin structural iron angle faces run between cast panels; deeper collars stay stock.
++        shape.box([-.085,low+.22,h-.001],[.085,high-.17,h+.07],MACH,{skip:'z'});
++      }
++    });
++  }
+   // the roof under the river: beams from row to row
+   shape.box([EAST - 1, roof, END], [WEST + 1, roof + 1, near + 3], ROCK); for (const z of rows) shape.box([EAST, roof - 1.6, z - 1.1], [WEST, roof, z + 1.1], BLOCK);
+   // rock at both sides and behind him, and in it the warm wall's door, one person wide
+@@ -82,6 +141,16 @@
+   // the grating over the wheels' tops, with a rail, and the two handwheels of the water gate at its ends
+   const { x: gx, half: gh, y: gy, near: gn, far: gf } = GANTRY; s.floor(gx - gh, gx + gh, gy, gf, gn, GRATE, 0.12); for (const x of [gx - gh, gx + gh]) { for (const y of [0.55, 1.05]) shape.tube([[x, gy + y, gf], [x, gy + y, gn]], 0.026, P.iron, 6, true); for (let z = gf; z <= gn + 0.01; z += (gn - gf) / 20) shape.tube([[x, gy, z], [x, gy + 1.05, z]], 0.022, P.iron, 5); s.box(Math.min(x, x + Math.sign(x - gx) * 0.3), Math.max(x, x + Math.sign(x - gx) * 0.3), gy, gy + 4, gf, gn, P.iron, { unseen: true, clear: true }); }
+   for (const z of [gf - 0.3, gn]) s.box(gx - gh, gx + gh, gy, gy + 4, z, z + 0.3, P.iron, { unseen: true, clear: true }); for (let z = gf + 1; z < gn; z += 5.4) shape.box([gx - gh, gy - 0.45, z - 0.1], [gx + gh, gy - 0.1, z + 0.1], P.iron);
++  // Catwalk's exposed 28.4m long underframe, a triangulated pair of channels supported by the same crossbeams.
++  // The wheels end below this box: gy-.45 stays above the original wheel swept radius at up=3.
++  for(const x of [gx-gh+.11,gx+gh-.11]) {
++    for(const y of [gy-.41,gy-.15]) shape.box([x-.075,y-.03,gf],[x+.075,y+.03,gn],MACH);
++    for(let z=gf;z<gn-.25;z+=1.55) {
++      const end=Math.min(gn,z+1.55);
++      shape.tube([[x,gy-.38,z],[x,gy-.18,end]],.039,RIM,6,true);
++      shape.tube([[x,gy-.38,z],[x,gy-.18,z]],.041,IRON,6,true);
++    }
++  }
+   for (const z of [GANTRY.mine, GANTRY.hers]) { s.box(gx - 0.28, gx + 0.1, gy, gy + 0.95, z - 0.2, z + 0.2, P.iron, { bevel: 0.03 }); shape.lamp({ at: [gx + 0.9, gy + 2.6, z], colour: GOLD, power: 26, reach: 10, kind: 'lamp' }); }
+   // the row of pumps, each a motor on its foot with a pipe down into the race; and the dust and paper that they blow away
+   shape.box([PUMPS.x - PUMPS.half, water - 1, PUMPS.to - 2.2], [PUMPS.x + PUMPS.half, PUMPS.y, PUMPS.from + 2.2], BLOCK, { bevel: 0.06 }); shape.lamp({ at: [PUMPS.x - 1.6, 3.4, (PUMPS.from + PUMPS.to) / 2 + 3], colour: GOLD, power: 60, reach: 13, kind: 'lamp' });
+@@ -91,7 +160,22 @@
+   const r = dice(77), { x: gx, y: gy } = GANTRY;
+   const ring = new THREE.TorusGeometry(0.42, 0.032, 10, 36).rotateY(Math.PI / 2), spoke = new THREE.CylinderGeometry(0.02, 0.02, 0.84, 8), rusty = new THREE.MeshStandardNodeMaterial({ color: 0x6d3a20, roughness: 0.75, metalness: 0.4 });
+   const hand = [GANTRY.mine, GANTRY.hers].map((z) => { const g = new THREE.Group(); g.add(new THREE.Mesh(ring, rusty), ...[0, 1, 2].map((i) => { const m = new THREE.Mesh(spoke, rusty); m.rotation.x = (i * Math.PI) / 3; return m; })); for (const m of g.children) m.castShadow = true; g.position.set(gx + 0.3, gy + 1.05, z); g.name = 'a handwheel'; return g; });
+-  const GREEN: Paint = { scan: 'metal-flaking', tint: [0.2, 0.42, 0.3], wet: 0.5, grime: 0.7 }, pump = (): Shape => { const l = new Shape(); l.box([-0.45, 0, -0.55], [0.45, 0.16, 0.55], P.iron, { bevel: 0.03 }); l.tube([[0, 0.16, 0.1], [0, 1.02, 0.1]], 0.36, GREEN, 20, true); l.tube([[0, 1.02, 0.1], [0, 1.5, 0.1]], 0.25, GREEN, 18, true); l.tube([[0, 1.5, 0.1], [0, 1.58, 0.1]], 0.29, P.iron, 18, true); for (const y of [0.34, 0.86]) l.tube([[0, y - 0.03, 0.1], [0, y + 0.03, 0.1]], 0.42, GREEN, 20, true); l.tube([[0, 0.5, 0.1], [-0.62, 0.5, 0.1], [-0.86, 0.3, 0.1], [-0.86, -1.6, 0.1]], 0.13, GREEN, 10); l.box([0.3, 0.55, -0.42], [0.42, 0.9, -0.14], P.brass, { bevel: 0.02 }); return l; };
++  const GREEN: Paint = { scan: 'metal-flaking', tint: [0.2, 0.42, 0.3], wet: 0.5, grime: 0.7 }, pump = (): Shape => { const l = new Shape(); l.box([-0.45, 0, -0.55], [0.45, 0.16, 0.55], P.iron, { bevel: 0.03 }); l.tube([[0, 0.16, 0.1], [0, 1.02, 0.1]], 0.36, GREEN, 20, true); l.tube([[0, 1.02, 0.1], [0, 1.5, 0.1]], 0.25, GREEN, 18, true); l.tube([[0, 1.5, 0.1], [0, 1.58, 0.1]], 0.29, P.iron, 18, true); for (const y of [0.34, 0.86]) l.tube([[0, y - 0.03, 0.1], [0, y + 0.03, 0.1]], 0.42, GREEN, 20, true); l.tube([[0, 0.5, 0.1], [-0.62, 0.5, 0.1], [-0.86, 0.3, 0.1], [-0.86, -1.6, 0.1]], 0.13, GREEN, 10); l.box([0.3, 0.55, -0.42], [0.42, 0.9, -0.14], P.brass, { bevel: 0.02 });
++    // Ribbed upper motor jacket around the original shaft and enclosure; cast green iron, black flange steps and brass name plate.
++    for(let i=0;i<12;i++) {
++      const a=i*Math.PI*2/12, x=Math.cos(a), z=Math.sin(a);
++      l.tube([[x*.254,1.05,.1+z*.254],[x*.287,1.09,.1+z*.287],[x*.287,1.46,.1+z*.287],[x*.253,1.49,.1+z*.253]],.014,IRON,6,true);
++    }
++    for(const y of [.23,.98,1.52]){const r=y>1.5?.285:.38; l.tube([[0,y-.025,.1],[0,y+.025,.1]],r,MACH,20,true);}
++    for(const y of [.34,.86])for(let i=0;i<8;i++){
++      const a=i*Math.PI/4, rr=.385, x=Math.cos(a)*rr,z=.1+Math.sin(a)*rr;
++      l.tube([[x,y+.028,z],[x,y+.075,z]],.029,IRON,6,true);
++    }
++    for(const x of [-.34,.34]) for(const z of [-.44,.44]) l.tube([[x,.14,z],[x,.21,z]],.046,IRON,6,true);
++    l.box([-.22,.57,-.276],[.22,.79,-.256],MACH,{bevel:.016});
++    l.box([-.14,.625,-.286],[.14,.735,-.276],P.brass,{bevel:.004});
++    for(const y of [-1.27,-.36]) l.tube([[-.86,y-.045,.1],[-.86,y+.045,.1]],.123,IRON,12,true);
++    return l; };
+   const pumps = Array.from({ length: PUMPS.n }, (_, i) => ({ shape: pump(), at: (t: number, m: THREE.Matrix4): void => { const k = RUNS.pumps * (0.6 + 0.4 * Math.sin(t * 7 + i * 2)); m.makeRotationZ(0.012 * k * Math.sin(t * 61 + i)); m.setPosition(PUMPS.x + 0.1 + 0.012 * k * Math.sin(t * 53 + i * 1.7), PUMPS.y + 0.01 * k * Math.abs(Math.sin(t * 47 + i)), PUMPS.from + ((PUMPS.to - PUMPS.from) * i) / (PUMPS.n - 1)); } }));
+   const sheets = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.24, 0.33), new THREE.MeshStandardNodeMaterial({ color: 0xb9ad92, roughness: 0.95, side: THREE.DoubleSide }), 26), lot = Array.from({ length: 26 }, () => [r(), r(), r(), r()] as const), sm = new THREE.Matrix4(), sq = new THREE.Quaternion(), se = new THREE.Euler(), sp = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1); let blown = 0; sheets.name = 'the paper'; sheets.frustumCulled = false;
+   // (both it and the river are drawn from the first picture on, where nobody sees them: what is asked for only when it is needed has no shader yet and is left out)

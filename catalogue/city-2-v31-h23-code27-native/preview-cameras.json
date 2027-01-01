@@ -1,0 +1,200 @@
+[
+  {
+    "id": "archive/dive-9000ms",
+    "eye": [
+      7.99467,
+      268.94534,
+      109.7749
+    ],
+    "target": [
+      -20.088576213978136,
+      271.18284207555234,
+      99.46350501450064
+    ],
+    "hero": {
+      "x": 2.45794,
+      "y": 267.63067,
+      "z": 108.39786
+    },
+    "fov": 52,
+    "up": [
+      0.07001200245945613,
+      0.9972147793018298,
+      0.025709987429402233
+    ],
+    "scope": "Previously verified original source composition, physical current stock rejoin",
+    "historicalStockWallSamples": 53
+  },
+  {
+    "id": "archive/wide-4000ms",
+    "eye": [
+      7.29333,
+      262.50717,
+      114.73529
+    ],
+    "target": [
+      -5.540940756897808,
+      269.2507799959303,
+      88.47114679369255
+    ],
+    "hero": {
+      "x": 4.39693,
+      "y": 261.9218,
+      "z": 110.2431
+    },
+    "fov": 52,
+    "up": [
+      0.09869600517798954,
+      0.9744079251881529,
+      0.20196111975433595
+    ],
+    "scope": "Previously verified original source composition, physical current stock rejoin",
+    "historicalStockWallSamples": 261
+  },
+  {
+    "id": "golden/from-the-temple",
+    "eye": [
+      14.1,
+      260.8,
+      142.1
+    ],
+    "target": [
+      3.552196569138051,
+      258.848342004817,
+      125.21998596405396
+    ],
+    "hero": {
+      "x": 10,
+      "y": 256.5,
+      "z": 132
+    },
+    "fov": 52,
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "scope": "Previously verified original source composition, physical current stock rejoin",
+    "historicalStockWallSamples": 178
+  },
+  {
+    "id": "golden/tea-hill",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      224.1382747236857,
+      422.6747581016009,
+      -15.463199626680549
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "fov": 52,
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "scope": "Previously verified original source composition, physical current stock rejoin",
+    "historicalStockWallSamples": 347
+  },
+  {
+    "id": "golden/train-bridge",
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      0,
+      270,
+      -120
+    ],
+    "hero": {
+      "x": 70,
+      "y": 287,
+      "z": 60
+    },
+    "fov": 54,
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "scope": "Previously verified original source composition, physical current stock rejoin",
+    "historicalStockWallSamples": 209
+  },
+  {
+    "id": "harbour/wide-3000ms",
+    "eye": [
+      3.5083,
+      258.98181,
+      118.24858
+    ],
+    "target": [
+      7.268604861008178,
+      265.152752695181,
+      89.13192542559756
+    ],
+    "hero": {
+      "x": 3.54886,
+      "y": 258.29795,
+      "z": 112.85049
+    },
+    "fov": 52,
+    "up": [
+      -0.026354792577940753,
+      0.9786154994514189,
+      0.20400276748520743
+    ],
+    "scope": "Previously verified original source composition, physical current stock rejoin",
+    "historicalStockWallSamples": 370
+  },
+  {
+    "id": "inspection-golden/tea-hill",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      -159.019,
+      337.15,
+      -164.369
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "fov": 6.396337923862197,
+    "scope": "Fresh actual stock same source eye reaim",
+    "freshCurrentStockWallPixels": 21708
+  },
+  {
+    "id": "inspection-harbour/wide-3000ms",
+    "eye": [
+      3.5083,
+      258.98181,
+      118.24858
+    ],
+    "target": [
+      -159.019,
+      337.15,
+      -164.369
+    ],
+    "hero": {
+      "x": 3.54886,
+      "y": 258.29795,
+      "z": 112.85049
+    },
+    "fov": 8.362550070890162,
+    "scope": "Fresh actual stock same source eye reaim",
+    "freshCurrentStockWallPixels": 8701
+  }
+]

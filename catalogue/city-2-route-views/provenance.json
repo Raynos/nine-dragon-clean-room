@@ -1,0 +1,20 @@
+{
+  "snapshot": "e3247f04eaf35ae6a52e064511e696ecbb8e21d0",
+  "inputs_sha256": {
+    "outside.csv": "b6724ff4fd8968f8c8800e0c54b6893ad003b0468d8327ce89ccc62a55726f0c",
+    "approaches.csv": "e8f67db01498859e043dff2cbbe97416b2007a000254fe50dc51dc5fcfdcee18"
+  },
+  "archive_counts": {
+    "mixed": 6,
+    "distant-priority": 9,
+    "close-control": 7,
+    "near-housing-control": 7,
+    "lens-blocked": 3
+  },
+  "historical_exterior_route_destination_counts": {
+    "2": 367,
+    "0": 6,
+    "1": 2
+  },
+  "exact_shot_to_route_origins": 8
+}

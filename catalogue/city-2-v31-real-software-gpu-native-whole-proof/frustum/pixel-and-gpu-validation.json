@@ -1,0 +1,25 @@
+{
+  "scope": "full-frustum",
+  "width": 640,
+  "height": 400,
+  "pixels": 256000,
+  "stockRepeatChanged": 0,
+  "candidateRepeatChanged": 0,
+  "restoredStockChanged": 0,
+  "candidateChanged": 1940,
+  "candidateRGBAtLeast8": 1197,
+  "nativeWholeGPUBufferBytes": 8582680,
+  "actualCPUBytesRetired": 8582680,
+  "gpuInitialBytesDisagreeWithCPU": 0,
+  "candidateGPUChangedBytes": 641618,
+  "candidateGPUBytesOutsideTargetSlots": 0,
+  "candidateGPUBytesDisagreeWithIndependentExpected": 0,
+  "restoredActualGPUHashesIdenticalToInitial": true,
+  "actualNativeGPUFrames": 6,
+  "sourceCells": 42,
+  "actualChangedSourceSlots": [
+    "3,3,1",
+    "4,3,1"
+  ],
+  "nativeSource": "Actual current Three WebGPU Whole/Joined BatchedMesh + cityWalls core shader, actual stock/opt-in source meshes, software GPU. Full-frustum source-only snapshot or four-cell native subset; no gameplay or live district dressing."
+}

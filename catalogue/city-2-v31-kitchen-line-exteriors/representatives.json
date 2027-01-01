@@ -1,0 +1,77 @@
+[
+  {
+    "design": "01-roof-cornice",
+    "sourcePiece": "18825",
+    "sourceRow": 256530,
+    "front": "-191.10 291.00 1.10 x-",
+    "cell": "0,4,4",
+    "stockSeed": 27,
+    "sourceSeed": 126,
+    "origin": [
+      17.049090909090907,
+      5.675,
+      0
+    ],
+    "triangles": 30
+  },
+  {
+    "design": "02-floor-belt",
+    "sourcePiece": "18825",
+    "sourceRow": 256530,
+    "front": "-191.10 291.00 1.10 x+",
+    "cell": "1,4,4",
+    "stockSeed": 76,
+    "sourceSeed": 126,
+    "origin": [
+      2.9581818181818185,
+      2.66,
+      0
+    ],
+    "triangles": 20
+  },
+  {
+    "design": "03-pier-rib",
+    "sourcePiece": "18824",
+    "sourceRow": 256529,
+    "front": "-191.10 269.00 10.60 z+",
+    "cell": "1,4,4",
+    "stockSeed": 153,
+    "sourceSeed": 21,
+    "origin": [
+      5.080000127156575,
+      23.88,
+      0
+    ],
+    "triangles": 30
+  },
+  {
+    "design": "04-blind-panel",
+    "sourcePiece": "18825",
+    "sourceRow": 256530,
+    "front": "-191.10 291.00 1.10 x+",
+    "cell": "1,4,3",
+    "stockSeed": 0,
+    "sourceSeed": 126,
+    "origin": [
+      25.503636363636364,
+      0.18,
+      0
+    ],
+    "triangles": 40
+  },
+  {
+    "design": "05-foundation",
+    "sourcePiece": "18823",
+    "sourceRow": 256528,
+    "front": "concrete-18823-east",
+    "cell": "1,3,4",
+    "stockSeed": 237,
+    "sourceSeed": null,
+    "origin": [
+      0.035000381469725145,
+      0.115,
+      0
+    ],
+    "triangles": 40
+  }
+]

@@ -1,0 +1,467 @@
+{
+  "status": "rendered",
+  "images": [
+    {
+      "name": "initial-ready.png",
+      "sha256": "5bbd0250854dc87f35e6fa1375f422237de0375a758d76b345f313a8a985a069",
+      "bytes": 388878
+    },
+    {
+      "name": "stock-a.png",
+      "sha256": "a7f88886adfac54cd11e73445f7bf9ff7021a8b85590ce223fc20354a0f6be33",
+      "bytes": 388879
+    },
+    {
+      "name": "noop.png",
+      "sha256": "9cb8926b81437fbac5c868520deab5024a74687391f48709c7543fb920c9bc40",
+      "bytes": 388881
+    },
+    {
+      "name": "candidate-a.png",
+      "sha256": "be4d6e10c08f5f2357f1b98ba39b2abdf7320ef116a69491e2c99ad7a09ad98f",
+      "bytes": 388819
+    },
+    {
+      "name": "candidate-b.png",
+      "sha256": "30c2b1979f1a056725259d01931e7dc76d7b448583f16168b7ff8ea3b69f4504",
+      "bytes": 388817
+    },
+    {
+      "name": "restored.png",
+      "sha256": "6a7b56b406c268ad87d24fef1acdd8a0d4b94efcd37e125b7070cf870919f58f",
+      "bytes": 388880
+    }
+  ],
+  "events": [],
+  "scope": "Actual current source original Whole/Joined/BatchedMesh single-sample WebGPU baseline, full original authored source projection; exact source geometry, current source cityWalls; selectable fixed diagnostic illumination or original packed-light Day context. No gameplay.",
+  "state": {
+    "stage": "ready",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "actual": {
+          "index": {
+            "bytes": 5349816,
+            "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+          },
+          "position": {
+            "bytes": 11369160,
+            "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+          },
+          "normal": {
+            "bytes": 3789720,
+            "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+          },
+          "tone": {
+            "bytes": 3789720,
+            "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+          },
+          "retainingLand": {
+            "bytes": 3789720,
+            "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+          }
+        },
+        "draws": 1,
+        "retired": true,
+        "actualPipelineSamples": [
+          1,
+          4,
+          4,
+          1,
+          4,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          4,
+          1
+        ]
+      }
+    ],
+    "sourceRoofAtlas": "exact compressed public source atlas",
+    "sourceWater": 38,
+    "sourceStairLamps": 38,
+    "sourceTier": "phone",
+    "lightingProfile": "Exact public release packed light cells, original Day.look source ambient/sun/fog/horizon/background, original source Dark postprocess, original hour setting. Original source water and stair lamps included; source roof atlas when supported. No live district dressing/characters, no-near source material; not gameplay.",
+    "adapterInfo": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": true
+    },
+    "pipelineSamples": [
+      1,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1
+    ],
+    "geometryCells": 111,
+    "geometryTriangles": 445818,
+    "camera": {
+      "eye": [
+        244.08955572888217,
+        424.0698875764834,
+        -15.463199626680547
+      ],
+      "target": [
+        224.1382747236857,
+        422.6747581016009,
+        -15.463199626680549
+      ],
+      "fov": 52,
+      "near": 0.1,
+      "scope": "current authored golden/tea-hill conservative source FAR subset geometry, near context unchanged; not full game"
+    },
+    "pin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "light": "source-day",
+    "sourcePostprocess": true,
+    "firstNativeFrameCompleted": true,
+    "filmControl": "stock exposure held via source Dark.hold(1), fixed source grain phase, fixed camera. Desktop source temporal accumulation/phone source FXAA remain live; not strict pixel mask proof.",
+    "gpuInitial": {
+      "index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "cpuInitial": {
+      "index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "retired": true,
+    "lens": "golden-tea-hill-retaining",
+    "backend": "WebGPU",
+    "fixedScale": 1,
+    "outerRendererHardwareMSAA": false,
+    "sourcePostprocessSamplePolicy": "source phone scenePass MSAA4 + FXAA",
+    "displayVirtualHeight": 400,
+    "nativeRenderWidth": 640,
+    "nativeRenderHeight": 400,
+    "scope": "current authored golden/tea-hill conservative source FAR subset geometry, near context unchanged; not full game",
+    "retaining": true,
+    "matched": true,
+    "exactSourceLight": true
+  },
+  "initial-ready": {
+    "mode": "stock",
+    "actual": {
+      "index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "draws": 1,
+    "retired": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1
+    ]
+  },
+  "stock-a": {
+    "mode": "stock",
+    "actual": {
+      "index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "draws": 1,
+    "retired": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1
+    ]
+  },
+  "noop": {
+    "mode": "retaining-noop",
+    "actual": {
+      "index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "draws": 1,
+    "retired": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1
+    ]
+  },
+  "candidate-a": {
+    "mode": "retaining-b",
+    "actual": {
+      "index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "draws": 1,
+    "retired": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1
+    ]
+  },
+  "candidate-b": {
+    "mode": "retaining-b",
+    "actual": {
+      "index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "draws": 1,
+    "retired": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1
+    ]
+  },
+  "restored": {
+    "mode": "stock",
+    "actual": {
+      "index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "draws": 1,
+    "retired": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1
+    ]
+  }
+}

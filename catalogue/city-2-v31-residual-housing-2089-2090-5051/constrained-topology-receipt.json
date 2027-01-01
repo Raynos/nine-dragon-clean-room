@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 416,
+  "sourceFaces": 104,
+  "oldFullStripCandidateTriangles": 16004,
+  "newConstrainedCandidateTriangles": 6400,
+  "actualNonPlanarGuardRectangleChecks": 257154,
+  "designs": {
+    "05-gabled-spandrel-cassettes": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 53,
+      "candidateTriangles": 966,
+      "candidateVertices": 509,
+      "pocketM2": 77.78578009577151
+    },
+    "03-dogleg-buttress-web": {
+      "sourceFaces": 40,
+      "geometryCandidates": 18,
+      "pockets": 128,
+      "candidateTriangles": 3624,
+      "candidateVertices": 1952,
+      "pocketM2": 367.71919516826586
+    },
+    "02-vee-drainage-fascia": {
+      "sourceFaces": 36,
+      "geometryCandidates": 36,
+      "pockets": 36,
+      "candidateTriangles": 792,
+      "candidateVertices": 504,
+      "pocketM2": 97.833901391806
+    },
+    "04-canted-apse-cassettes": {
+      "sourceFaces": 16,
+      "geometryCandidates": 8,
+      "pockets": 23,
+      "candidateTriangles": 626,
+      "candidateVertices": 363,
+      "pocketM2": 71.47424746417714
+    },
+    "01-faceted-raked-stanchion": {
+      "sourceFaces": 4,
+      "geometryCandidates": 2,
+      "pockets": 12,
+      "candidateTriangles": 392,
+      "candidateVertices": 208,
+      "pocketM2": 139.67731318018562
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

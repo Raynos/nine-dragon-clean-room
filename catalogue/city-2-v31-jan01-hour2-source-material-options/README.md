@@ -1,0 +1,19 @@
+# Existing city material readability: two independent CPU proposals
+
+These are optional source-code drafts for the existing city and its existing low-city harbour ground. They do not create buildings, models, new placements, sky scenery, or change the default source look. No native GPU or in-game visual proof, no production integration, no model count. Prior far-haze source visual experiment remains strict HOLD; neither draft composes with it or other material/geometry candidates yet.
+
+## A. Existing city wall optical hierarchy
+
+Opt-in far-only source material patch. It preserves the existing authored palette rather than inventing district colors, and adjusts only original broad, upright, eligible non-housing source masonry. Neutral authored tints do not gain color; original warm tints retain their own hue, and source weather/value contrast is bounded. Roof, indoor, original source emissive, terrain, housing, office and near (up to 130 m) are excluded. Requires an independently verified original native FAR mask and exact source material baseline; default stock is unchanged.
+
+CPU review: 1,893 existing source piece owners in the union of tested source view contexts. Largest context covers 4,958 original broad upright faces / 9,916 original triangles. Most qualifying source material is neutral concrete; no evidence of a separate ceramic or brick class on these surfaces. 54,060 analytical identity checks and 616 neutral no-hue-gain samples passed. Static Vite compilation passed. These are existing source-owner and triangle counts, not new assets or actual changed screen pixels.
+
+## B. Existing low-city ground material hierarchy
+
+Prior native harbour experiments already covered the existing ground building facades, roof filters, upper wings and elevated structures. The remaining never-selected podiums have relatively tiny projected area compared with the central city, so no new podium treatment is claimed. This draft instead improves the existing original ring-road asphalt and stone loading apron contrast, not its original geometry or layout. It adds no hue, road, lamp, vehicle, line, texture, draw, geometry or source lot. Original road marking and vehicle/beam footprints, waterline, inland transition, near, unresolved distant ground and night source behavior remain stock. Source daytime contribution is bounded and fades with distance and footprint; original shade/spill and traffic composition remain source-native.
+
+CPU review: the original bank lot generation, native geometry/index/attributes/draw behavior and original pavement data match original stock exactly on desktop and phone. 30,903,264 analytical zero/protected scalar identity checks passed; strong material scalar in the numerical test remained bounded between 0.73 and 1.252 times source. Static Vite compilation passed. In current source-native CPU projection, the best reviewed context has ~7,443 eligible original ground rays after static bank and native central source first-hit occlusion; other contexts are smaller or entirely hidden. No live gameplay, district replacement, mountains, dynamic occlusion, or actual changed display pixels measured. This is a secondary potential material improvement, not a solution for city-wide grey architecture.
+
+## Verification before any promotion
+
+Use the exact current original source renderer and same authored view/lighting for stock, repeat, zero strength, moderate, strong, repeated candidate, restoration and an independent native source eligibility audit. Exact original GPU source geometry and material guard parity must pass; hold on any strict mismatch, never relax for promotion. Separate production integrations for each opt-in, leave defaults and original near scene unchanged, and do not combine unproven treatments. Full private source extraction and analytical evidence retained separately for review.

@@ -1,0 +1,66 @@
+{
+  "sourceCommit": "1ff66fe307719e5b73676a0d892389c37bbbfe28",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "originReceiptSHA256": "a19c01d2effd58ed7521b517b87456d0100ac85cd5e9d9439115005acc9e206f",
+  "origin": "Current independent native Cells/joinMesh census; nightMarketReference; complete citywide receipt delivered separately in root package.",
+  "nightMarketReference": [
+    {
+      "cell": "1,2,4",
+      "row": 256491,
+      "piece": "18786",
+      "group": "1963",
+      "frontRow": 6080,
+      "stockOwner": 211,
+      "workerOwner": 123,
+      "trialOwner": 123,
+      "seedMismatch": true,
+      "phaseMismatch": false,
+      "worldCenter": [
+        -162.6,
+        186.5,
+        10.6
+      ],
+      "size": [
+        20.8,
+        11,
+        12.6
+      ],
+      "expectedCenter": [
+        -162.60000610351562,
+        215.14999389648438,
+        10.600000381469727
+      ],
+      "paint": 68,
+      "phone": true
+    },
+    {
+      "cell": "1,3,4",
+      "row": 256491,
+      "piece": "18786",
+      "group": "1963",
+      "frontRow": 6080,
+      "stockOwner": 82,
+      "workerOwner": 123,
+      "trialOwner": 123,
+      "seedMismatch": true,
+      "phaseMismatch": false,
+      "worldCenter": [
+        -162.6,
+        220.65,
+        10.6
+      ],
+      "size": [
+        20.8,
+        57.3,
+        12.6
+      ],
+      "expectedCenter": [
+        -162.60000610351562,
+        215.14999389648438,
+        10.600000381469727
+      ],
+      "paint": 68,
+      "phone": true
+    }
+  ]
+}

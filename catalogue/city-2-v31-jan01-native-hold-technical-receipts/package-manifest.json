@@ -1,0 +1,38 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "status": "HOLD",
+  "files": {
+    "shader-capture-receipt.json": {
+      "sha256": "aa551cb626dc3dafa8aaaf4e85f53b831ee16dfb335adb508ff9125fcf5c200b",
+      "bytes": 13612
+    },
+    "README.md": {
+      "sha256": "3cf773bdb7c1cf04d7bf61606a6dbdf86fb9172feedbbe392f029f70a301bb77",
+      "bytes": 837
+    },
+    "strict-native-proof.json": {
+      "sha256": "7769b033be747f52775529609366f771952efd6d0725b263f7c4bc28d54fe0c0",
+      "bytes": 1876
+    },
+    "validate.py": {
+      "sha256": "12399abe572634c1b278e9227e39bb68e48286322ceb7a9f2b6af84e86078267",
+      "bytes": 3971
+    },
+    "roof/shader-capture-receipt.json": {
+      "sha256": "a54e42789dc72cec88b9bead290cdb73357885fd3a48707708b177ce0344f0ed",
+      "bytes": 1417
+    },
+    "roof/README.md": {
+      "sha256": "fb45b666c77bbfdca63d299eccdf3de12329dcb5a4dc3f9775aedd4126b7f969",
+      "bytes": 1646
+    },
+    "roof/validation.log": {
+      "sha256": "460bab27128abd0c63c3cac2dfa24734291ecc3f0652fb7ec109ffaa031e3590",
+      "bytes": 228
+    },
+    "roof/run.log": {
+      "sha256": "8fb4770d63bfe160c218dacc40365f265e12c1a05f924acf8a20472459871cb6",
+      "bytes": 264
+    }
+  }
+}

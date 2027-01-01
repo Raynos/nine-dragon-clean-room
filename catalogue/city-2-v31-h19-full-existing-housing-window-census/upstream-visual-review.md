@@ -1,0 +1,10 @@
+# Actual upstream visual evidence (H19 review, not Dot-created results)
+
+Current source commit 76438c contains the actual game media under docs/night/avenues. The public before-and-after frames from north, portNear and slope show upstream roadway lamp/vehicle and pavement shadow improvements at night. The upstream noon frame still shows broad cool-grey flat tower facades, monotonous roof planes and conspicuously empty gaps between buildings. The source README explicitly identifies that daytime gap. H19's matched native stock/candidate pictures are separate from these upstream images.
+
+- [Actual upstream night comparison, stock game media](https://github.com/Raynos/nine-dragon-clean-room/blob/76438c94347052e73e1384f053cf29a1f3a42646/docs/night/avenues/README.md)
+- [Actual upstream noon game image](https://github.com/Raynos/nine-dragon-clean-room/blob/76438c94347052e73e1384f053cf29a1f3a42646/docs/night/avenues/noon.jpg)
+
+The later main 854c5ef introduces existing waterfront PODIUM and FLATS source composition and different original pavement inputs. H19 native proof was captured before that change. Next art should operate on original current upper-flat owners while holding new retail podium/canopies and upstream new frontage light, rederive source lot identity and exact current stock, and compare noon, night and wet same-view. Do not add distant standalone buildings or overwrite upstream frontage/pavement. In the actual playable district bank, stronger high-coverage facade response, existing broad roof courses and housing window material/LOD legibility should be investigated under current source and protected exact existing household/aperture identities. Keep ground layout and collision unchanged.
+
+The source's own measured visibility pass reduced submitted desktop far-bank triangles 56,832 to 42,972; performance results are upstream only and not a performance claim for our material candidates. Current H19 actual software WebGPU proof validates output/source bytes, not PS5-class frame time.

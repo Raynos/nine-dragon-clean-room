@@ -1,0 +1,46 @@
+{
+  "note": "Extra triangle/index count only, no vertex memory or frame-time claim",
+  "cells": {
+    "1,2,4": {
+      "rows": 75,
+      "stockTriangles": 900,
+      "farTriangles": 3684,
+      "nearTriangles": 4524,
+      "extraFarTriangles": 2784,
+      "extraFarIndexBytesU32": 33408
+    },
+    "1,3,4": {
+      "rows": 198,
+      "stockTriangles": 2376,
+      "farTriangles": 11128,
+      "nearTriangles": 14272,
+      "extraFarTriangles": 8752,
+      "extraFarIndexBytesU32": 105024
+    },
+    "1,2,5": {
+      "rows": 5,
+      "stockTriangles": 60,
+      "farTriangles": 236,
+      "nearTriangles": 276,
+      "extraFarTriangles": 176,
+      "extraFarIndexBytesU32": 2112
+    },
+    "0,3,4": {
+      "rows": 1,
+      "stockTriangles": 12,
+      "farTriangles": 36,
+      "nearTriangles": 44,
+      "extraFarTriangles": 24,
+      "extraFarIndexBytesU32": 288
+    },
+    "1,3,5": {
+      "rows": 9,
+      "stockTriangles": 108,
+      "farTriangles": 468,
+      "nearTriangles": 540,
+      "extraFarTriangles": 360,
+      "extraFarIndexBytesU32": 4320
+    }
+  },
+  "maxExtraFarTrianglesPerCell": 8752
+}

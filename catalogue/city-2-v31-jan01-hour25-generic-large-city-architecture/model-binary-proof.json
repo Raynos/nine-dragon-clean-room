@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent source-neutral visual architectural model studies, local metres, not installed gameplay or a fitted level layout.",
+  "designFamilies": 5,
+  "triangles": 68216,
+  "binaryBytes": 5165944,
+  "localOpeningClearanceRays": 1730,
+  "models": [
+    {
+      "file": "curved-five-storey-mineral-apartment-open-envelope.glb",
+      "sha256": "809ce0d27233c8646abc9219e9aba2387a30fb8ee35367d4a39b94b34717ae8c",
+      "bytes": 1875932,
+      "triangles": 25820,
+      "boundsM": [
+        [
+          -10.203640937805176,
+          -0.20000000298023224,
+          -0.3582768440246582
+        ],
+        [
+          9.92549991607666,
+          18.139999389648438,
+          3.4162659645080566
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.00033947048359550536,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 16,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 25820,
+      "genericOpeningClearanceRayChecks": 750,
+      "genericOpeningBlockedRays": 0,
+      "actualStudioCpuSamples": 96
+    },
+    {
+      "file": "recessed-three-mouth-foundry-refractory-headframe.glb",
+      "sha256": "24d81df2efa99443a5b9a9dcf4eabead8667acdc1610fd68a5665136b3186d84",
+      "bytes": 604272,
+      "triangles": 7304,
+      "boundsM": [
+        [
+          -8.4399995803833,
+          0.0,
+          -0.6850000023841858
+        ],
+        [
+          8.4399995803833,
+          10.100000381469727,
+          1.315000057220459
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0005864014383405447,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 12,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 7304,
+      "genericOpeningClearanceRayChecks": 330,
+      "genericOpeningBlockedRays": 0,
+      "actualStudioCpuSamples": 96
+    },
+    {
+      "file": "raised-garden-mineral-blind-arch-retaining-facade.glb",
+      "sha256": "d8827ef781b9e05e277f6013463bf1a098a051f24968e8c4723a26a6ba33bbc0",
+      "bytes": 852664,
+      "triangles": 12944,
+      "boundsM": [
+        [
+          -11.8100004196167,
+          0.0,
+          -0.7450000047683716
+        ],
+        [
+          11.8100004196167,
+          9.4399995803833,
+          0.9750000238418579
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0021217497996985912,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 12,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 12944,
+      "genericOpeningClearanceRayChecks": 150,
+      "genericOpeningBlockedRays": 0,
+      "actualStudioCpuSamples": 96
+    },
+    {
+      "file": "three-storey-open-street-return-flue-envelope-bank.glb",
+      "sha256": "75e9246a9fea5259e9ad348797e82bcd25d0d99c8e8f2d4ce5bdb6d513569eaf",
+      "bytes": 1059176,
+      "triangles": 13844,
+      "boundsM": [
+        [
+          -8.140000343322754,
+          -0.10000000149011612,
+          -0.3799999952316284
+        ],
+        [
+          8.140000343322754,
+          12.779999732971191,
+          1.1799999475479126
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.00033947997144423425,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 20,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 13844,
+      "genericOpeningClearanceRayChecks": 300,
+      "genericOpeningBlockedRays": 0,
+      "actualStudioCpuSamples": 96
+    },
+    {
+      "file": "tall-open-repair-hall-vented-service-elevation.glb",
+      "sha256": "6637b5805a6fb5a2a2a2a89bdff9df62b2ac4c2dd2742a69dddd57a79d764fa7",
+      "bytes": 773900,
+      "triangles": 8304,
+      "boundsM": [
+        [
+          -9.5600004196167,
+          0.0,
+          -0.2800000011920929
+        ],
+        [
+          9.5600004196167,
+          12.78427791595459,
+          1.4450000524520874
+        ]
+      ],
+      "geometryNormalError": 5.960464477539063e-08,
+      "minimumTriangleDoubleArea": 0.0009976309956982732,
+      "oddBoundaryEdgeCount": 0,
+      "embeddedOriginalProceduralPNGCount": 16,
+      "externallyReferencedFiles": 0,
+      "actualImportedTriangles": 8304,
+      "genericOpeningClearanceRayChecks": 200,
+      "genericOpeningBlockedRays": 0,
+      "actualStudioCpuSamples": 96
+    }
+  ]
+}

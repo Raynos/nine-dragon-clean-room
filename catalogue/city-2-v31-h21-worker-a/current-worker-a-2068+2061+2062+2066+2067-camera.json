@@ -1,0 +1,53 @@
+{
+  "source": "inspection/worker-a-2068+2061+2062+2066+2067",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/worker-a-2068+2061+2062+2066+2067",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      -152.1236,
+      72.4,
+      226.98139999999998
+    ],
+    "fov": 46,
+    "originalLens": "golden/whole-city"
+  },
+  "eye": [
+    520,
+    330,
+    560
+  ],
+  "at": [
+    -152.1236,
+    72.4,
+    226.98139999999998
+  ],
+  "fov": 46,
+  "aspect": 1.6,
+  "W": 1440,
+  "H": 900,
+  "triangles": 120,
+  "vertices": 240,
+  "cells": 2,
+  "nearTarget": 0,
+  "farTarget": 20,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored golden/whole-city source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

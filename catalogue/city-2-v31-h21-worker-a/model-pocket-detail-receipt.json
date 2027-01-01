@@ -1,0 +1,106 @@
+[
+  {
+    "file": "05-detail-01-radio-low-recessed-facade.jpg",
+    "model": "01-radio-low-recessed-facade.glb",
+    "stockSHA256": "edaa2e0e084bcd839e3da9d3491eb4cc809d3381d29baf87a462bd1b761df88a",
+    "candidateSHA256": "953dbf8f7f98307b690c91aa95145fdae4699f813cfa99a2048b58a1f1b10a33",
+    "sourcePiece": "3413",
+    "faceId": 12,
+    "orthographicSourceNormalDirection": [
+      0.20433662369944652,
+      0.10703346955685294,
+      0.973031541425936
+    ],
+    "centerRelativeToSourceOwnerM": [
+      -0.27199324324324436,
+      1.4666710747612797,
+      4.500006103515631
+    ],
+    "extentM": [
+      8.0,
+      6.4
+    ],
+    "visibleStockPixels": 658552,
+    "visibleCandidatePixels": 658552,
+    "changedRGBPixelsGE8": 88799,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-05-dragon-slim-phase66-shaft.jpg",
+    "model": "05-dragon-slim-phase66-shaft.glb",
+    "stockSHA256": "f9a77512b241e90bee03be5813244409b31c5ebb513edaa0ca63c583bfea81ea",
+    "candidateSHA256": "c2d5faeb6ddeaee0b0d89384a43141bba764db8c60dd4aeb1d5c665735054911",
+    "sourcePiece": "11714",
+    "faceId": 68,
+    "orthographicSourceNormalDirection": [
+      -0.1772762837380673,
+      0.10703346955685294,
+      -0.9783235434244862
+    ],
+    "centerRelativeToSourceOwnerM": [
+      1.6155703196806073,
+      0.3685695103236526,
+      -1.7058530919692032
+    ],
+    "extentM": [
+      4.099999667458271,
+      6.4
+    ],
+    "visibleStockPixels": 411200,
+    "visibleCandidatePixels": 411200,
+    "changedRGBPixelsGE8": 23319,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-14-still-pool-compact-deep-terraces.jpg",
+    "model": "14-still-pool-compact-deep-terraces.glb",
+    "stockSHA256": "6f68d91234a6b1df72c6cda6aee52f8f3124a1205657f79b673dfcc796b5bc7a",
+    "candidateSHA256": "bf3fbbe5953ac1099a305316dccb5eb55283fbad57869da2992dd3566710f353",
+    "sourcePiece": "21043",
+    "faceId": 163,
+    "orthographicSourceNormalDirection": [
+      0.9768202940021133,
+      0.10703346955685294,
+      -0.18538055351154514
+    ],
+    "centerRelativeToSourceOwnerM": [
+      2.4668655395507812,
+      6.1035156022626325e-06,
+      1.728287597656248
+    ],
+    "extentM": [
+      6.00000495799069,
+      6.4
+    ],
+    "visibleStockPixels": 481350,
+    "visibleCandidatePixels": 481350,
+    "changedRGBPixelsGE8": 22881,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-03-bridge-mid-terrace-cassette.jpg",
+    "model": "03-bridge-mid-terrace-cassette.glb",
+    "stockSHA256": "03a8280863f3816eb2449b129e0d8cb03e3fa4be61f341c3ff4418dab5814483",
+    "candidateSHA256": "3f8040cb781a494aefb13f325a14df25425636a764dc3ed89fad9f46068ad208",
+    "sourcePiece": "27679",
+    "faceId": 169,
+    "orthographicSourceNormalDirection": [
+      0.40644053301425936,
+      0.10703346955685294,
+      0.9073863176826653
+    ],
+    "centerRelativeToSourceOwnerM": [
+      -0.13059862603418537,
+      -0.8458376566568973,
+      3.7969768858704924
+    ],
+    "extentM": [
+      4.2539718548212875,
+      6.124992370605469
+    ],
+    "visibleStockPixels": 389477,
+    "visibleCandidatePixels": 389477,
+    "changedRGBPixelsGE8": 100365,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  }
+]

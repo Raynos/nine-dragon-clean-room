@@ -1,0 +1,78 @@
+{
+  "scope": "Independent actual binary GLB triangle/winding/normal/closed shell/UV validation, standalone generic assets, no source binding or installed scene.",
+  "modelDesigns": 5,
+  "triangles": 48944,
+  "bytes": 3016476,
+  "models": [
+    {
+      "file": "carved-elliptical-stone-arch.glb",
+      "triangles": 4368,
+      "bytes": 245888,
+      "sha256": "f2e3ac4218d592f47ca56ef3c81655bc41882ad0fb7fff5e7c48bde106fc18e3",
+      "geometrysha256": "9aff86fcd49677546de756f7be1c45c983a90bd34857bb004ca4d3c633fb6c4d",
+      "closedPositiveVolumeShells": 34,
+      "smallestClosedShellVolume": 1.6450410082202884,
+      "minActualNormalDot": 0.9999846440577659,
+      "minimumDoubledTriangleArea": 0.0006098026906483326,
+      "genericRoleCount": 5,
+      "normalizedCoreUVColor": true,
+      "sourceFreeResources": true
+    },
+    {
+      "file": "four-deck-suspension-bracket-bank.glb",
+      "triangles": 3776,
+      "bytes": 238092,
+      "sha256": "6f5455e896c0722190d279a59f19fa5cff1c7be9399703caa422f774cbcfd899",
+      "geometrysha256": "eb981b00cf2470d2bc163d19ae5c2c00811a60fe33dfc24e86ec7616b42393c0",
+      "closedPositiveVolumeShells": 28,
+      "smallestClosedShellVolume": 0.1811392075100173,
+      "minActualNormalDot": 0.9999850146666655,
+      "minimumDoubledTriangleArea": 9.020908686917553e-05,
+      "genericRoleCount": 6,
+      "normalizedCoreUVColor": true,
+      "sourceFreeResources": true
+    },
+    {
+      "file": "riveted-industrial-hall-frame.glb",
+      "triangles": 22624,
+      "bytes": 1438428,
+      "sha256": "cfbb660756383d920412b991205b50778b22e8e01a3052ea8bbf22dec733d817",
+      "geometrysha256": "6b1b08328eca577457c343a3c016e38791d38230644291d67534cdbe41a825f1",
+      "closedPositiveVolumeShells": 104,
+      "smallestClosedShellVolume": 0.056841321427798484,
+      "minActualNormalDot": 0.9999867385934964,
+      "minimumDoubledTriangleArea": 2.828357819161358e-05,
+      "genericRoleCount": 6,
+      "normalizedCoreUVColor": true,
+      "sourceFreeResources": true
+    },
+    {
+      "file": "stone-ribbed-bridge-fascia-bank.glb",
+      "triangles": 6944,
+      "bytes": 438128,
+      "sha256": "eb8d391473b213980b4ee60d15167cab99d8b58ca1afaf9456e889e486ff8cc7",
+      "geometrysha256": "b7f596434c0c2edc70e930b8475d4cb39781ee1556ea4a87cbed7125bd9081cf",
+      "closedPositiveVolumeShells": 22,
+      "smallestClosedShellVolume": 1.8039498833625782,
+      "minActualNormalDot": 0.9999803347755274,
+      "minimumDoubledTriangleArea": 0.00029227837068989814,
+      "genericRoleCount": 4,
+      "normalizedCoreUVColor": true,
+      "sourceFreeResources": true
+    },
+    {
+      "file": "tapered-four-leg-oxide-mast.glb",
+      "triangles": 11232,
+      "bytes": 655940,
+      "sha256": "373a506f0f5f4db411559eefea761a9620be84a16a63f61933d9e62eb6c1e0fd",
+      "geometrysha256": "27e8d080f8b468eae67d94d51a02de6b4e1e4a22040da99dfedcf2df1a11948f",
+      "closedPositiveVolumeShells": 104,
+      "smallestClosedShellVolume": 0.10209010252440558,
+      "minActualNormalDot": 0.9999827031075609,
+      "minimumDoubledTriangleArea": 0.0011691196766152152,
+      "genericRoleCount": 4,
+      "normalizedCoreUVColor": true,
+      "sourceFreeResources": true
+    }
+  ]
+}

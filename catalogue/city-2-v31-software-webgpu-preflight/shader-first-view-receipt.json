@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+  "command": "CI=1 SHADERS=1 TABS=1 PROFILE=1 PATIENCE=105000 CHROME=<verified-Chrome-for-Testing-binary> node tools/open-saves.mjs dist-site night-market",
+  "backend": "WebGPU",
+  "stockNightMarketOpened": true,
+  "sourceInitialShaderGatePassed": true,
+  "shadersMade": 60,
+  "shadersAsked": 97,
+  "nominalPicturesWithoutDraws": 11,
+  "shaderPollingSeconds": 15,
+  "thingsToDraw": 443,
+  "missingShaders": 0,
+  "refusedShaders": 0,
+  "actualGameDrawsSuppressedByRepoNO_PICTURE": true,
+  "actualVisibleGameScreenshot": false,
+  "allDistrictsAndSavedPositionFullResult": "Not completed. After positive initial first-view shader gate, interrupted long every-district sweep (exit 130) before next hourly work to avoid resource contention. No claim of full save test pass."
+}

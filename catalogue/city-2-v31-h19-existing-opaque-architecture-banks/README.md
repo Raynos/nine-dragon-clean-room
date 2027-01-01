@@ -1,0 +1,27 @@
+# H19 — existing structural spans, tall piers and opaque service cores
+
+Current main pinned 76438c94347052e73e1384f053cf29a1f3a42646. Source-bound optional FAR-only art for existing original architecture, not installed in game. No new city massing/buildings, layout, collision, near geometry, roofs or playable walk changes.
+
+## Delivery
+
+19 distinct complete reusable GLBs, 54,870 representative triangles with source material tints. Fitted to all 39 original planned whole owner identities in H19 A/B/C opaque queue. Eight existing structural spans (14–58m), 11 group5 existing piers/transfer elements, and 20 extant vertical service cores, structural bays and transfer components. Geometry families include raking compression-web panels, enclosed box-girder flanges, crossed/twin underside channels, tall staged square pier collars, deep inset service bands and broad compression capitals. Different architectural profiles/topology and closed relief, not recolor variants or per-owner dimension counts.
+
+106,028 fitted geometry triangles versus 468 stock box triangles. Exact original native upper planes total 2,266.592755m², 967.705527m² nominal original lower surface gains closed inward sculpting; original lower perimeter and source upper/walk planes exact. Entire geometry in original emitted native OBBs. Three original bar members (59487,59481,59478) have actual emitted source yaw different from authored metadata; their real current emitted native quaternion, not authored yaw, drives fitting. Independent native-world local fit validates source upper/lower corners with maximum original lower corner error 15.2 micrometres, exact upper corners; original source footprint and cap preserved. No new holes/windows, layout or collision changes.
+
+## Exact native source and topology validation
+
+39 planned whole original source owners independently exact current native physical hash/center/half/quaternion/paint/current nth rejoin against current root ledger. No stable owner prior exact/physical/held overlap. All 117 independent actual Cells.make source local corner, normal and paint byte checks across full/desktop/phone passed. Current front plus all 22 closed-address register shards byte-identical H18; zero selected owner links to actual worker frontage or registered closed views. No actual source split/squeeze/skyline/near/hull override. Current source quaternion numeric signed-zero is canonicalized by JSON; actual native emitted mesh hashes and typed-array source bytes independently match.
+
+19 actual Three GLTFLoader passed. Welded positive closed-volume and manifold edge validation, 229 independent simple binary mesh cross-sections, full source top projected coverage, zero degenerate/duplicate oriented triangles and independent OBB/soffit proof. 19 unique normalized mesh geometry and binary hashes, no overlap with 379 independent prior model artifacts H10–H18. All are closed render shells, not geometry for gameplay/collision.
+
+Provisional native packing: 30 exact current source candidate ranges. Nine owners deliberately kept stock for native material contract (eight code38 structural spans plus one original code16 homes shell owner23741; its material/height phase must be separately proven). Prior code16 short concrete policy retained. No actual native renderer data or GPU integration performed.
+
+## Actual matched source geometry captures
+
+Fifteen current native source CPU geometry comparisons at 1280×800. Five original previously verified exact authored/recorded camera poses; ten exact same-source-eye narrowed/re-aimed inspection views. Render-only CPU source geometry uses simplified stock palette and conservative actual FAR near/possible cover/card/skyline gating. Every view has zero RGB changes outside selected source owner-mask union. Original exact camera compositions show 136–311 RGB≥8 changed pixels. Highest diagnostic reaims: existing group632 transfer cassette 11,563 changed, group2777 tin service base 9,375, group2754 opaque service shell/base 8,991, group2619 existing tower support and adjacent span 6,630, group2668 opaque housing level 6,157. Existing span group4895 at Still Pool 3,641, own-window span6829 2,034, long girder6845 1,345. These are local source-matched visual improvements, not a whole city remaster proof. Raw same-eye source diagnostics and seven individual model boards are labeled as CPU geometry/model proof, not live WebGPU or gameplay.
+
+Recommended photos: matched-inspection-harbour-wide-3000ms-2619.jpg (large support/adjacent spans); matched-inspection-golden-whole-city-2668.jpg (existing housing service level), matched-inspection-golden-whole-city-2754.jpg (existing opaque service bands), matched-inspection-zone-still-pool-4895.jpg (existing span), and model-board-01.jpg.
+
+## Reproduction
+
+Exact current source/release, prior H18 residual/hold queue and H19 actual current native ledger and front register. Node24 transforms and matching native game Three. extract.mjs rebinds fixed planned whole H19 owner IDs against current source; build.py generates closed geometry using actual native emitted quaternion. Run independent provenance/geometry/native tier/cross-section/soffit/loader/nonduplicate checks. make-routes.py derives previously verified original cameras and explicitly marked same-eye reaim. Compile raster.cpp C++17, run render-native.mjs and compose.py to produce privately reviewed source CPU comparison images. Native candidate material/packing/actual GPU proof separate; never install game or change collision automatically.

@@ -1,0 +1,56 @@
+{
+  "changedOutsideTargetUnionAnyRGB": 0,
+  "source": "zone/station-road",
+  "exactSourceCamera": [
+    181.3378709417951,
+    252.509484998911,
+    27.214683350466416
+  ],
+  "target": [
+    195.34237627378852,
+    249.7260229797097,
+    41.21918868245983
+  ],
+  "fov": 52,
+  "sourceTriangles": 213782,
+  "contextCells": 18,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 2549,
+  "trialTargetVisiblePixels": 2549,
+  "stockVisibleOwnerFaces": 3,
+  "trialVisibleOwnerFaces": 3,
+  "exactGuardScreenPixels": 1748,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 1748,
+  "fullFrameSignificantChangePixels": 666,
+  "fullFrameSignificantChangePercent": 0.06503906250000001,
+  "recessGeomPixels": 193,
+  "visibleGeomPixelsByDesign": {
+    "08-hanging-bank-landing-edge": 0,
+    "09-hanging-bank-housing": 0,
+    "06-station-backwall-deep-web": 0,
+    "07-station-occupied-sidewall": 193,
+    "01-harbour-north-stack-ribs": 0,
+    "02-harbour-terrace-edge": 0,
+    "03-inner-terrace-occupied": 0,
+    "04-upper-harbour-stack-flare": 0,
+    "05-upper-harbour-bearing": 0,
+    "12-south-housing-heavy-plinth": 0,
+    "10-south-housing-backwall": 0,
+    "11-south-housing-transfer-slab": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "196": 282,
+    "208": 2183,
+    "211": 84
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "196": 282,
+    "208": 2183,
+    "211": 84
+  },
+  "occlusionTransitionPixels": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

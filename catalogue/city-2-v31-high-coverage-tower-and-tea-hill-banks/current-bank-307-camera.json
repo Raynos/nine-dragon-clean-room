@@ -1,0 +1,52 @@
+{
+  "source": "inspection/residual-307",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/residual-307",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      202.52599999999998,
+      167.5803674028107,
+      134.46500000000003
+    ],
+    "fov": 26.203664566811533
+  },
+  "eye": [
+    520,
+    330,
+    560
+  ],
+  "at": [
+    202.52599999999998,
+    167.5803674028107,
+    134.46500000000003
+  ],
+  "fov": 26.203664566811533,
+  "aspect": 1.6,
+  "W": 1200,
+  "H": 750,
+  "triangles": 48,
+  "vertices": 96,
+  "cells": 3,
+  "nearTarget": 0,
+  "farTarget": 12,
+  "nativeInfo": {
+    "source": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual ranked source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

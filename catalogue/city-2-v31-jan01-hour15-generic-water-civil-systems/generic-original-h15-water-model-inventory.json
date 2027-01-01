@@ -1,0 +1,91 @@
+{
+  "scope": "Source-independent canonical GLB inventory, measured directly from standard embedded GLB bytes. No source world IDs, placements, original physical or runtime data, source screenshots, collision/gameplay or hardware acceptance. No size or LOD variants counted.",
+  "canonicalDesigns": 2,
+  "standardGLBFiles": 2,
+  "canonicalUniqueMeshTriangles": 22156,
+  "canonicalSceneNodeInstanceTriangles": 22156,
+  "standardGLBBytes": 1689344,
+  "distinctFileSHAs": 2,
+  "distinctGeometrySHAs": 2,
+  "distinctNormalizedPerPrimitiveShapeSHAs": 2,
+  "olderH7ToH17ExactFileGeometryOrShapeOverlap": 0,
+  "models": [
+    {
+      "bank": "city-2-v31-jan01-hour15-generic-water-civil-systems",
+      "path": "city-2-v31-jan01-hour15-generic-water-civil-systems/models/layered-harbour-breakwater-armour.glb",
+      "canonicalDesignKey": "water-civil-systems/layered-harbour-breakwater-armour",
+      "role": "canonical-design",
+      "sha256": "2be73fa73b3972d794de2e9ccb8b7facd7616d5f48a78b2bc4866b8778d046c7",
+      "geometrySHA256": "747da1d3809d3ee379b5277d9301e7dab408c51daf5206ee29a9f6ad5dfc5e52",
+      "normalizedPerPrimitiveShapeSHA256": "b0d37783cc3894f68a51168818da19f7581ec22c8869c165223b5e4936b84a58",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 1067440,
+      "indexedTriangles": 13520,
+      "sceneNodeInstanceTriangles": 13520,
+      "meshLocalBoundsM": [
+        [
+          -9.516938209533691,
+          -0.28356504440307617,
+          -5.599999904632568
+        ],
+        [
+          9.383477210998535,
+          7.610000133514404,
+          4.625054359436035
+        ]
+      ],
+      "materialNames": [
+        "wet_masonry",
+        "masonry_shadow",
+        "dressed_masonry",
+        "riprap_slate",
+        "riprap_ochre",
+        "riprap_warmgray",
+        "cast_armour_aged",
+        "cast_armour_wet",
+        "cast_armour_pale",
+        "wave_cap"
+      ],
+      "embeddedImageCount": 20,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour15-generic-water-civil-systems",
+      "path": "city-2-v31-jan01-hour15-generic-water-civil-systems/models/timber-wheel-masonry-millrace.glb",
+      "canonicalDesignKey": "water-civil-systems/timber-wheel-masonry-millrace",
+      "role": "canonical-design",
+      "sha256": "60227e944b3f163d00dbf83a18f982a8f6fba263c265ada149b28d2cc787bb27",
+      "geometrySHA256": "87edcaa5b402966b57d2ef21aa1b25907cf900f9960ecdf8c8e1f5b1d7b2fca9",
+      "normalizedPerPrimitiveShapeSHA256": "754e72d86bcfe61f54143c06c943ee8d0b8360f9caf79289ffb3fe93a4d349b2",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 621904,
+      "indexedTriangles": 8636,
+      "sceneNodeInstanceTriangles": 8636,
+      "meshLocalBoundsM": [
+        [
+          -7.349999904632568,
+          -0.550000011920929,
+          -2.930000066757202
+        ],
+        [
+          7.349999904632568,
+          6.655572891235352,
+          3.5999999046325684
+        ]
+      ],
+      "materialNames": [
+        "wet_masonry",
+        "masonry_shadow",
+        "dressed_masonry",
+        "black_iron",
+        "bronze_axle",
+        "oak_weathered",
+        "wet_timber",
+        "rusted_iron",
+        "oak_honey"
+      ],
+      "embeddedImageCount": 18,
+      "externalResourceURI": false
+    }
+  ]
+}

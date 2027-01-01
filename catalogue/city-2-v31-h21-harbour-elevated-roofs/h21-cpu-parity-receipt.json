@@ -1,0 +1,238 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "scope": "CPU only exact current native source stock vs H20 actual candidate vs H21 default/off/zero/on/isolated and disabled phone. Exact source parent classes, stale partial rejection, original current source pavement preserved. No GPU or gameplay proof.",
+  "results": [
+    {
+      "tier": "desktop",
+      "currentSourceInstanceCount": 7721,
+      "sourceIndexCount": 18,
+      "sourceTriangles": 46326,
+      "sourceH20SelectedCount": 4702,
+      "elevatedSelectedCount": 1597,
+      "elevatedClassCounts": {
+        "1": 1507,
+        "2": 36,
+        "3": 54
+      },
+      "physicalHipCrowns": 27,
+      "selectedOriginalHipReturnFaces": 27,
+      "parentContactProofExact": true,
+      "maximumParentContactError": 0.00001621246337890625,
+      "raisedAndHipRowsRootBandProofCount": 90,
+      "minRootHeight": 149.60000610351562,
+      "parentFamilyOfficeMatchesOriginalH20TallRoot": true,
+      "sourceNativePartToleranceExact": true,
+      "partialAndWrongOrdinalRejected": true,
+      "originalDrawContract": {
+        "material": "MeshBasicNodeMaterial",
+        "depthWrite": false,
+        "depthTest": true,
+        "renderOrder": 1000,
+        "frustumCulled": false
+      },
+      "attributeParity": [
+        {
+          "name": "position",
+          "bytes": 288,
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "itemSize": 3,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "normal",
+          "bytes": 288,
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "itemSize": 3,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iHarbour",
+          "bytes": 123536,
+          "sha256": "d4e7991dade8f281267940b5b3b6232fc6820e5b0fe695e33a2ce301332947be",
+          "itemSize": 4,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iPlot",
+          "bytes": 123536,
+          "sha256": "fcf0bf0e7ec4e4d48eca254d4662f389be343f5ad77e3346e07aa436a885bfff",
+          "itemSize": 4,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iTurn",
+          "bytes": 123536,
+          "sha256": "a4374bc2c6462167877faa2ccc742a2e05973ed7d0e8ccbe2f0aa9508255579c",
+          "itemSize": 4,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iEast",
+          "bytes": 30884,
+          "sha256": "4eba65e1d1f864fa94ef2ce799542953c3b631f59cc18670bc0bdf7cd1e85687",
+          "itemSize": 4,
+          "normalized": true,
+          "type": "Uint8Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iWest",
+          "bytes": 30884,
+          "sha256": "aed93a6fdb8e62dcb19f00c92cdc88d654820f7e8ac18109e24a895c99ca0837",
+          "itemSize": 4,
+          "normalized": true,
+          "type": "Uint8Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iReturn",
+          "bytes": 30884,
+          "sha256": "6ea114c2d6623bc0ae3c5d5434a4489b808e610d519503002345c92f3bb943c3",
+          "itemSize": 1,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "index",
+          "bytes": 36,
+          "sha256": "cbfe08bcb2f991cba9a1341d6dc2506c56d122cefce0cde7bef8f7107fcd4ce8",
+          "itemSize": 1,
+          "normalized": false,
+          "type": "Uint16Array",
+          "allCurrentStockH20H21VariantsExact": true
+        }
+      ],
+      "currentOriginalPavementSHA256": "9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760",
+      "currentOriginalPavementBytes": 4194304,
+      "currentOriginalSharedLotsHash": "30e41e65b7255ca9ef6538a4d6a7746af44a18b3f8bb6369d9590aba63eb85cd",
+      "currentOriginalSourceRegisterMatchesH20": true
+    },
+    {
+      "tier": "phone",
+      "currentSourceInstanceCount": 4554,
+      "sourceIndexCount": 18,
+      "sourceTriangles": 27324,
+      "sourceH20SelectedCount": 2654,
+      "elevatedSelectedCount": 478,
+      "elevatedClassCounts": {
+        "1": 388,
+        "2": 36,
+        "3": 54
+      },
+      "physicalHipCrowns": 27,
+      "selectedOriginalHipReturnFaces": 27,
+      "parentContactProofExact": true,
+      "maximumParentContactError": 0.00001621246337890625,
+      "raisedAndHipRowsRootBandProofCount": 90,
+      "minRootHeight": 149.60000610351562,
+      "parentFamilyOfficeMatchesOriginalH20TallRoot": true,
+      "sourceNativePartToleranceExact": true,
+      "partialAndWrongOrdinalRejected": true,
+      "originalDrawContract": {
+        "material": "MeshBasicNodeMaterial",
+        "depthWrite": false,
+        "depthTest": true,
+        "renderOrder": 1000,
+        "frustumCulled": false
+      },
+      "attributeParity": [
+        {
+          "name": "position",
+          "bytes": 288,
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "itemSize": 3,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "normal",
+          "bytes": 288,
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "itemSize": 3,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iHarbour",
+          "bytes": 72864,
+          "sha256": "6f56a4dc3918492ce5a73fad2bfaabf260af640f89af635938be0f9d110d0aee",
+          "itemSize": 4,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iPlot",
+          "bytes": 72864,
+          "sha256": "fc32a3e43f4632d967f4ba5d5d5734bd0d4542f000258003979f642d5b8c0797",
+          "itemSize": 4,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iTurn",
+          "bytes": 72864,
+          "sha256": "0240bcc233e045f8baa9ab79d88b131abf30f43221ccc99858874606b13c1747",
+          "itemSize": 4,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iEast",
+          "bytes": 18216,
+          "sha256": "380584d2ead2c7849606e14dd21da28e7034ac952d0b74f0ff0b2ddd6dc59cb6",
+          "itemSize": 4,
+          "normalized": true,
+          "type": "Uint8Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iWest",
+          "bytes": 18216,
+          "sha256": "be2fa404930f372db325b98fd0076650a768f8ad825cc055da5a4cf0a43e0ce4",
+          "itemSize": 4,
+          "normalized": true,
+          "type": "Uint8Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "iReturn",
+          "bytes": 18216,
+          "sha256": "0572ad31378cdfdceb05749a10fb44868b94f98489aa5562d4173dcd93713c7a",
+          "itemSize": 1,
+          "normalized": false,
+          "type": "Float32Array",
+          "allCurrentStockH20H21VariantsExact": true
+        },
+        {
+          "name": "index",
+          "bytes": 36,
+          "sha256": "cbfe08bcb2f991cba9a1341d6dc2506c56d122cefce0cde7bef8f7107fcd4ce8",
+          "itemSize": 1,
+          "normalized": false,
+          "type": "Uint16Array",
+          "allCurrentStockH20H21VariantsExact": true
+        }
+      ],
+      "currentOriginalPavementSHA256": "3159825abaeecc49afc6f64b908ea783de0d3f9173a5bdff4b0bfa60f3dcbc1b",
+      "currentOriginalPavementBytes": 1982464,
+      "currentOriginalSharedLotsHash": "be896d9041e0cae55aff642620037b6c01d07b27eba4bd5bbf4f44798bd6b22b",
+      "currentOriginalSourceRegisterMatchesH20": true
+    }
+  ]
+}

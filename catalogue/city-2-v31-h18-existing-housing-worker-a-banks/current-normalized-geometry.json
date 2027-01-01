@@ -1,0 +1,159 @@
+{
+  "worker-a": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "4a3ef8d1c9d0c6a138482cbaa9e85b3929bffb42fde068ceae1c3946f2a73107",
+        "file": "01-harbour-dive-broad-house.glb",
+        "bytes": 84568,
+        "sha256": "940f19bb2f381133b308934760aff175c739d0c63440e6530482f30364da1813",
+        "triangles": 684,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.025195052426122005
+      },
+      {
+        "normalized_geometry_sha256": "47dab8f63866131572827590edae56ce69e51341c771f25fc156488d58d3f37b",
+        "file": "02-harbour-dive-compact-house.glb",
+        "bytes": 31192,
+        "sha256": "f2768c3843eb38455c0d782ce6303430b391bbc4de3de745538a311cd53f5016",
+        "triangles": 204,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.028347696489088726
+      },
+      {
+        "normalized_geometry_sha256": "ed6591f0be493c2541dc9ce38781361664253d41287d9c7c46602eb7d0d0cfc5",
+        "file": "03-harbour-dive-lower-support.glb",
+        "bytes": 103012,
+        "sha256": "a292c5c62f1b5362370637f4f611ba7448d8899ce0831321e742336bc220f642",
+        "triangles": 812,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.012108529051822685
+      },
+      {
+        "normalized_geometry_sha256": "97d11e4b81117017940dae0f04b5a5e658091fe1dd5e432b4efacc86a9b6995a",
+        "file": "04-wholecity-thin-tall-bearing.glb",
+        "bytes": 26104,
+        "sha256": "e62eaa9a8e988249fdb510c1e9030cca1a0824a658d438e44a2c9cb549ad8be5",
+        "triangles": 156,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.015811968753315107
+      },
+      {
+        "normalized_geometry_sha256": "2e6d2aa752ee4173c5006fa96ce70632ecfe2a571a60e5c55b1a074004a2288f",
+        "file": "05-wholecity-deeper-tall-bearing.glb",
+        "bytes": 26520,
+        "sha256": "35e6ca979c27808e045f4e23c3bfb3b97aab7d3fa3ded85c5e816750cc848060",
+        "triangles": 156,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.024888260621251268
+      },
+      {
+        "normalized_geometry_sha256": "a4280182dfa7457ca2b1efaaef0584a11e0370d3a60697588cd9f412ebf913f0",
+        "file": "06-wholecity-short-bearing.glb",
+        "bytes": 45200,
+        "sha256": "44e1b9f6746fab4b2fb6aa84b432d77dfce6893c5e59f38c6014d63d79ebc6dd",
+        "triangles": 332,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.007109421826868979
+      },
+      {
+        "normalized_geometry_sha256": "8d66233fd30e275cd43d55a3670786ff88a9db6dc059bcf9f8f2890ff042d101",
+        "file": "07-wholecity-narrow-occupied.glb",
+        "bytes": 57472,
+        "sha256": "4cc12c46dfd75604811e0493596768f3d6c9a597fbcf3592aa993c2107f67abc",
+        "triangles": 428,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.014843504696808915
+      },
+      {
+        "normalized_geometry_sha256": "02884567b200cc770d894bba91cc01651080a117666a233845c808ac0f3dde1f",
+        "file": "08-wholecity-low-occupied.glb",
+        "bytes": 47720,
+        "sha256": "bfb940e56774d502e61b9d392551d94dd19478cb567af32792678d71bcd08e79",
+        "triangles": 348,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.03778516572709397
+      },
+      {
+        "normalized_geometry_sha256": "be5e50293023df01205a46877b8b932f9ec2742d8a9fd62382bb68032e1c72d8",
+        "file": "09-teahill-tall-structural.glb",
+        "bytes": 61312,
+        "sha256": "340a615c1cee0135ab1efee7fe471ed6f3ae4fa4937121a7aceb591b54146614",
+        "triangles": 460,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.011256572465780079
+      },
+      {
+        "normalized_geometry_sha256": "6eca845de7e96be919f4ac89b8f91f4a524a916d888592bc00c64f28ae938c11",
+        "file": "10-teahill-phase69-occupied.glb",
+        "bytes": 18844,
+        "sha256": "1e15d8253846b987d5a10839f0caa0d869ec719b44b6f7d5ba2870c4339dcba3",
+        "triangles": 84,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.03144769945457624
+      },
+      {
+        "normalized_geometry_sha256": "7148fe8c95a68ca1c0adb4bbb24f35ae910b44b9c4886230756de5aafc5b5a6e",
+        "file": "11-teahill-phase75-occupied.glb",
+        "bytes": 32628,
+        "sha256": "1df6766eaf94df9b222b6cb5bcb2d76d7a8118ed81dd1d269aec6002d76f01f9",
+        "triangles": 204,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05881510370338008
+      },
+      {
+        "normalized_geometry_sha256": "686aa4ab755af79799827bd8df43ce1524bc3bfc19fbce2cb38edbcc1cf01ed8",
+        "file": "13-mills-phase64-upper-tower.glb",
+        "bytes": 83964,
+        "sha256": "4c8c58ba907b20b6b747a2c7fd44fe9624ecad8a1705e4b63e2d80b6c4b3b8df",
+        "triangles": 652,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.024304407643298217
+      },
+      {
+        "normalized_geometry_sha256": "43dff1594e8c30c1f1bcd1b57eac13d59f6e6d8550c408cb3ac753eed93ee9e0",
+        "file": "14-upper-phase72-tall-housing.glb",
+        "bytes": 54740,
+        "sha256": "f02f6197b94ad7fc1546c10ca6ccc4b9b8285ad101a6a5d0a698c142bc8c7237",
+        "triangles": 276,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.03209953519382111
+      },
+      {
+        "normalized_geometry_sha256": "089482eb39fb46ddfd67f5622891f245eb9eb1e332d362567346410951a4583a",
+        "file": "15-masks-phase68-court-house.glb",
+        "bytes": 22608,
+        "sha256": "76b5cc4ac119b908c8459c8c56bd63e1446e6b3bbe438b9a9514b2b99e421983",
+        "triangles": 92,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.01083560011255973
+      }
+    ],
+    "glb_count": 14,
+    "triangles_sum_across_exports": 4888,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 14
+  },
+  "_audit": {
+    "glb_count": 14,
+    "distinct_binary_sha256": 14,
+    "repeated_binary": {},
+    "repeated_normalized_geometry": {},
+    "triangles_across_exports": 4888,
+    "zero_area_triangles": 0,
+    "repeated_index_triangles": 0
+  }
+}

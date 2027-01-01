@@ -1,0 +1,38 @@
+{
+  "initialCameraFaceHoldIDs": {
+    "bad-context-carp-on-cables": [],
+    "bad-context-own-window": [],
+    "bad-context-secondary-295": [
+      47,
+      51
+    ],
+    "bad-context-tea-hill": [
+      22,
+      47
+    ],
+    "bad-context-whole-city": [
+      60,
+      62
+    ],
+    "bad-context-wide-3000ms": []
+  },
+  "rejectedIDs": [
+    22,
+    47,
+    50,
+    51,
+    60,
+    62
+  ],
+  "scope": "Original and first conformed camera guard checks, globally restore entire faces on any discrepancy.",
+  "conformedFirstPassAdditionalCameraHoldIDs": {
+    "bad-context-carp-on-cables": [],
+    "bad-context-own-window": [],
+    "bad-context-secondary-295": [],
+    "bad-context-tea-hill": [],
+    "bad-context-whole-city": [
+      50
+    ],
+    "bad-context-wide-3000ms": []
+  }
+}

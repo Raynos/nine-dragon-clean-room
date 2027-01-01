@@ -1,0 +1,38 @@
+{
+  "scope": "Corrected floating-point std::abs triangle determinant; exact frozen original 3 ring architectural belt GLBs unchanged, same original source route-mark/stock/candidate inputs. New stock+candidate source-native CPU reraster, source Day exact packed light numerical/film proxy strict within original selected raw/RGB and original top projected ownership. Not actual native source renderer or gameplay.",
+  "correctedRasterSourceSHA256": "31ac444385df961632f105f1ae542e50ce683b9589dc53e5d520670db7990242",
+  "supersededUnqualifiedAbsRasterSHA256": "8be678d985b70238b6979281b43b4be0e4a91e97fbf0d8c383383697368d7bfd",
+  "affectedPriorPublicPackageManifest": "ae193fd0db43c8de55861e571b7ae8403980a3d309017d86ea683df175b4e240",
+  "immutableModelBinaryHashes": [
+    {
+      "file": "01-deep-ring-transfer-belt.glb",
+      "sha256": "0ec6a32b64598a69293272b1c58ffa326df15548336a8bdd49052e861a846f83"
+    },
+    {
+      "file": "02-gallery-fascia-bank.glb",
+      "sha256": "767b8328911fc22b9c4d069a7c123061f56a290a0df8684d692adc8c9c9f6558"
+    },
+    {
+      "file": "03-thin-balcony-splice.glb",
+      "sha256": "620079759be649cdf964b86f06b8ea2ee69d62986516b7ab9cf962c3da74ea14"
+    }
+  ],
+  "newModelCount": 0,
+  "validatedExistingModelFamilies": 3,
+  "strictActiveOriginalFitsRetained": 11,
+  "previousHeldOwnersRemainHeld": 23,
+  "additionalHoldsRequired": 0,
+  "originalTargetPixelsOld": 3079,
+  "originalTargetPixelsCorrected": 3074,
+  "correctedStockAndCandidateStrictRawOutsideMask": 0,
+  "correctedOriginalProjectedTopOwnerLoss": 0,
+  "correctedRGBOutsideMask": 0,
+  "correctedSignificantRGBByHour": {
+    "noon": 2255,
+    "evening": 1963
+  },
+  "oldSubpixelLimitedSignificantRGBByHour": {
+    "noon": 2246,
+    "evening": 1957
+  }
+}

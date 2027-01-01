@@ -1,0 +1,95 @@
+{
+  "scope": "Pinhole projection and rays against other tea service parts only, not live pixels/HUD or room obstructions",
+  "rows": [
+    {
+      "w": 1440,
+      "h": 900,
+      "eye": [
+        0.02,
+        0.38,
+        0.6
+      ],
+      "target": [
+        0,
+        0.12,
+        0
+      ],
+      "fov": 44.03793596616891,
+      "ticks": 488,
+      "rays": 5952,
+      "hitDigest": "e618670a602cad8586b6c3550b8baa56062054b0e90168da5b0e972f68083476",
+      "occluded": {
+        "stream": 155,
+        "tea 0": 1290,
+        "tea 1": 783,
+        "tea 2": 634
+      },
+      "margins": {
+        "stream": 337.2,
+        "tea 0": 311.8,
+        "tea 1": 302.5,
+        "tea 2": 298.5
+      }
+    },
+    {
+      "w": 874,
+      "h": 402,
+      "eye": [
+        0.02,
+        0.38,
+        0.6
+      ],
+      "target": [
+        0,
+        0.12,
+        0
+      ],
+      "fov": 40,
+      "ticks": 488,
+      "rays": 5952,
+      "hitDigest": "e618670a602cad8586b6c3550b8baa56062054b0e90168da5b0e972f68083476",
+      "occluded": {
+        "stream": 155,
+        "tea 0": 1290,
+        "tea 1": 783,
+        "tea 2": 634
+      },
+      "margins": {
+        "stream": 145,
+        "tea 0": 132.4,
+        "tea 1": 127.8,
+        "tea 2": 125.8
+      }
+    },
+    {
+      "w": 402,
+      "h": 874,
+      "eye": [
+        0.021386697400795497,
+        0.39802706621034145,
+        0.6416009220238649
+      ],
+      "target": [
+        0,
+        0.12,
+        0
+      ],
+      "fov": 80,
+      "ticks": 488,
+      "rays": 5952,
+      "hitDigest": "8fc14ca30da4025430bf4d1497c8226664682b9fc2a72be9e72c546d45de2034",
+      "occluded": {
+        "stream": 159,
+        "tea 0": 1293,
+        "tea 1": 789,
+        "tea 2": 638
+      },
+      "margins": {
+        "stream": 84.7,
+        "tea 0": 89.4,
+        "tea 1": 189.1,
+        "tea 2": 87.9
+      }
+    }
+  ]
+}

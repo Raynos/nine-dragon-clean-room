@@ -1,0 +1,97 @@
+[
+  {
+    "file": "hut.glb",
+    "triangle_count": 538,
+    "bounds": [
+      [
+        -2.3350000381469727,
+        0.0,
+        -1.9249999523162842
+      ],
+      [
+        2.3350000381469727,
+        3.549999952316284,
+        2.25
+      ]
+    ],
+    "mesh_objects": 1,
+    "native_mesh_min_triangle_area_m2": 0.00034763889331654145,
+    "native_mesh_zero_area_triangles": 0
+  },
+  {
+    "file": "pavilion.glb",
+    "triangle_count": 2862,
+    "bounds": [
+      [
+        -2.6579999923706055,
+        0.0,
+        -2.6579999923706055
+      ],
+      [
+        2.6579999923706055,
+        4.929999828338623,
+        2.6579999923706055
+      ]
+    ],
+    "mesh_objects": 1,
+    "native_mesh_min_triangle_area_m2": 0.0003594867269285971,
+    "native_mesh_zero_area_triangles": 0
+  },
+  {
+    "file": "tank.glb",
+    "triangle_count": 968,
+    "bounds": [
+      [
+        -1.0980000495910645,
+        0.0,
+        -1.0980000495910645
+      ],
+      [
+        1.0980000495910645,
+        2.9181575775146484,
+        1.2456719875335693
+      ]
+    ],
+    "mesh_objects": 1,
+    "native_mesh_min_triangle_area_m2": 0.00023723366886940767,
+    "native_mesh_zero_area_triangles": 0
+  },
+  {
+    "file": "tanks.glb",
+    "triangle_count": 1116,
+    "bounds": [
+      [
+        -2.0999999046325684,
+        0.0,
+        -0.9980000257492065
+      ],
+      [
+        2.0999999046325684,
+        2.0799999237060547,
+        1.090000033378601
+      ]
+    ],
+    "mesh_objects": 1,
+    "native_mesh_min_triangle_area_m2": 0.0005412634738518964,
+    "native_mesh_zero_area_triangles": 0
+  },
+  {
+    "file": "two-huts.glb",
+    "triangle_count": 1098,
+    "bounds": [
+      [
+        -3.234999895095825,
+        0.0,
+        -2.325000047683716
+      ],
+      [
+        3.0450000762939453,
+        5.433730602264404,
+        2.325000047683716
+      ]
+    ],
+    "mesh_objects": 1,
+    "native_mesh_min_triangle_area_m2": 0.00026286396979458004,
+    "native_mesh_zero_area_triangles": 0
+  }
+]

@@ -1,0 +1,45 @@
+--- a/pages/city/facade.ts
++++ b/pages/city/facade.ts
+@@ -9,6 +9,7 @@
+ // Cost: arithmetic only, no picture is read. It stands in the place of two older ones, for homes and for back walls, that were both reckoned at every dot.
+ import { Fn, If, cos, abs, dot, float, floor, fract, fwidth, hash, max, min, mix, select as pick, smoothstep, step, vec2, vec3, vec4 } from 'three/tsl';
+ import { throughGlass } from './tenement';
++import { wardSurface } from './ward-surface';
+ 
+ /* eslint-disable @typescript-eslint/no-explicit-any */
+ type N = any;
+@@ -19,6 +20,7 @@
+   /** the wall's own number */ own: N; /** how much of `across`, and of a metre, one dot covers */ side: N; soft: N;
+   /** the wall's paint as its designer gave it */ base: N; /** where the plaster has come off, and where the rain has left its stains, 0 to 1 */ patch: N; stain: N;
+   /** m over the ground of the cube */ y: N; /** m along the wall */ along: N; /** 1 right before one's eyes, 0 from 40 m on */ near: N;
++  /** opt-in exact outward White Wards tag / source guard atlas, absent in stock */ ward?: { at: N; opacity: N; distance: N; footprint:N; amount:N; style: 1 | 2 };
+   /** its place on the ground, a little inside the wall, in pieces of 26 m: from afar what stands on one of them is one house, however many boxes its wall is made of */ plot: N;
+ }
+ /** the grounds by which houses are told apart from afar: pale plaster, brick, washed blue-green, bare concrete */
+@@ -85,7 +87,7 @@
+   return all;
+ }
+ 
+-export function facade({ no, across, storey, high, tall, own, side, soft, base, patch, stain, y, along, near, plot }: Front): { colour: N; shine: N; /** 1 where only the far form is left */ far: N } {
++export function facade({ no, across, storey, high, tall, own, side, soft, base, patch, stain, y, along, near, plot, ward }: Front): { colour: N; shine: N; /** 1 where only the far form is left */ far: N; wardEligible?:N } {
+   // from far off, where a window is a few dots wide: 0 up to some 200 m, 1 from some 500 m. There a cell's own colours are only noise, as rust is: so each house has one paint from its foot to its roof, its storeys show as
+   // lines, its windows are dark alike, and the lamps burn in groups in the colours of lamps
+   const far: N = smoothstep(.07, .17, side).toVar(), here: N = far.oneMinus();
+@@ -157,7 +159,16 @@
+     If(far.greaterThan(0), () => { sum.assign(lampsAfar({ along: a.x, y: a.y, high: a.z, soft: a.w, front: g.x, blur: g.y, hole: g.z, flat: g.w, B: own2.x }).mul(own2.y.oneMinus())); }); return sum;
+   })();
+   q = mix(q, q.mul(.09), gap);
+-  return { colour: min(q, .9), shine: mix(shine, shineAfar, far), far };
++  let wardEligible: N | undefined;
++  if (ward) {
++    // All original panes, rims, shutter wings, slabs, rails, balcony shadow,
++    // washing, coolers, their drip, awnings, pipes, weep, gap and sill bounce
++    // remain source-exact. Derivatives are evaluated before this optional guard.
++    const protectedSurface = [hole, rim, wing, rail, slab, hung, over, cooler, drip, hood, pipes, wept, gap, bounce].reduce((a,b)=>max(a,b),float(0));
++    const trial=wardSurface(q, ward.at, ward.opacity, protectedSurface, ward.distance, ward.footprint, ward.amount, ward.style);
++    q=trial.colour; wardEligible=trial.eligible;
++  }
++  return { colour: min(q, .9), shine: mix(shine, shineAfar, far), far, ...(wardEligible!==undefined && { wardEligible }) };
+ }
+ 
+ /** The top of a house, for whoever flies over it: rolls of felt laid side by side and mended, or a coat of red, green or blue against the rain, worn pale where people walk */

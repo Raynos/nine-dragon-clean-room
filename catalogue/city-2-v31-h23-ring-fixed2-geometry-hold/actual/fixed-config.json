@@ -1,0 +1,28 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "lens": "desktop-river",
+  "scale": 2,
+  "rawSize": [
+    1120,
+    700
+  ],
+  "derivedSize": [
+    560,
+    350
+  ],
+  "viewOffset": {
+    "virtualWidth": 960,
+    "virtualHeight": 600,
+    "x": 233,
+    "y": 0,
+    "width": 560,
+    "height": 350,
+    "selectionScore": 62470.0
+  },
+  "inputRawSourceSHA256": "8ff7cb80ea2e0df3429f6907faf0e63381722dabd92bf97c737918dbdd3ee981",
+  "selectedOwnerCount": 12,
+  "rawFixtureMaskSHA256": "79e55e00951d5d1813c2250d4d4e4a1a461974fc224b3afdc93cee23b5548eba",
+  "derivedFixtureMaskSHA256": "19e0f65599306cbf7307dff885f51a840b62453b2986d69a7fd8705280be97ee",
+  "rawFixtureInteriorPixels": 47199,
+  "derivedFixtureInteriorPixels": 10291
+}

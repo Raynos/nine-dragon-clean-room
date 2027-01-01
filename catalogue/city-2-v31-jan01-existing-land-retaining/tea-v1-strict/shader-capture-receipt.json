@@ -1,0 +1,651 @@
+{
+  "status": "rendered",
+  "images": [
+    {
+      "name": "stock-a.png",
+      "sha256": "2a093db2bed003e4057de7f67696650efce60146920f31ecb5a92fb9a3b11b70",
+      "bytes": 904421
+    },
+    {
+      "name": "stock-b.png",
+      "sha256": "2a093db2bed003e4057de7f67696650efce60146920f31ecb5a92fb9a3b11b70",
+      "bytes": 904421
+    },
+    {
+      "name": "retaining-noop.png",
+      "sha256": "2a093db2bed003e4057de7f67696650efce60146920f31ecb5a92fb9a3b11b70",
+      "bytes": 904421
+    },
+    {
+      "name": "guard-a.png",
+      "sha256": "73f019726cfb765ae3cf8f39b276f438b496168500d4807813031a8dcc9c6bba",
+      "bytes": 64041
+    },
+    {
+      "name": "retaining-a.png",
+      "sha256": "6b60d9e73cb15336b7d1c47544436d2468d1f4cceb62cd66ab36ce7f182d1905",
+      "bytes": 893012
+    },
+    {
+      "name": "retaining-a-repeat.png",
+      "sha256": "6b60d9e73cb15336b7d1c47544436d2468d1f4cceb62cd66ab36ce7f182d1905",
+      "bytes": 893012
+    },
+    {
+      "name": "retaining-b.png",
+      "sha256": "9ee5bdbc06e4cd24d2aa11a7d220c670c1bae66d80849b86c0a16d3571df2a44",
+      "bytes": 895738
+    },
+    {
+      "name": "retaining-b-repeat.png",
+      "sha256": "9ee5bdbc06e4cd24d2aa11a7d220c670c1bae66d80849b86c0a16d3571df2a44",
+      "bytes": 895738
+    },
+    {
+      "name": "guard-b.png",
+      "sha256": "73f019726cfb765ae3cf8f39b276f438b496168500d4807813031a8dcc9c6bba",
+      "bytes": 64041
+    },
+    {
+      "name": "restored-a.png",
+      "sha256": "2a093db2bed003e4057de7f67696650efce60146920f31ecb5a92fb9a3b11b70",
+      "bytes": 904421
+    },
+    {
+      "name": "restored-b.png",
+      "sha256": "2a093db2bed003e4057de7f67696650efce60146920f31ecb5a92fb9a3b11b70",
+      "bytes": 904421
+    }
+  ],
+  "events": [],
+  "scope": "Actual current source native Whole/Joined/BatchedMesh single-sample WebGPU, exact authored source projection at fixed sample scale, same-render RGBA16F and deterministic derived box resolve. Simplified private lighting, no gameplay.",
+  "state": {
+    "stage": "ready",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "linear": {
+          "format": "rgba16float",
+          "bytes": 8192000,
+          "sha256": "b217e0fef31cf2f8e70d5b4548beb9a968ad8552e572ffcf8ff6ae59e42ac3dd",
+          "resolve": {
+            "scale": 2,
+            "displayWidth": 640,
+            "displayHeight": 400,
+            "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+            "linearSha256": "dcc91e6cb2b0cb933a171459c01fceec041a0db90ea7230a7651cbcb86c69a08",
+            "rgbSha256": "b6adf0142c843b1762ff3ccdd6c6f666a0f74a09ca15cc4d1ee0178461f45f5b"
+          }
+        },
+        "actual": {
+          "original-source/index": {
+            "bytes": 5349816,
+            "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+          },
+          "original-source/position": {
+            "bytes": 11369160,
+            "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+          },
+          "original-source/normal": {
+            "bytes": 3789720,
+            "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+          },
+          "original-source/tone": {
+            "bytes": 3789720,
+            "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+          },
+          "original-source/retainingLand": {
+            "bytes": 3789720,
+            "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+          }
+        },
+        "targetDraws": 1,
+        "retired": true
+      }
+    ],
+    "pipelineSamples": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "gpuInitial": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "cpuInitial": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "retired": true,
+    "lens": "golden-tea-hill",
+    "pin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "admitted": 66,
+    "targetCells": 66,
+    "contextCells": 45,
+    "camera": {
+      "eye": [
+        244.08955572888217,
+        424.0698875764834,
+        -15.463199626680547
+      ],
+      "target": [
+        224.1382747236857,
+        422.6747581016009,
+        -15.463199626680549
+      ],
+      "fov": 52,
+      "near": 0.1,
+      "scope": "current authored golden/tea-hill conservative source FAR subset geometry, near context unchanged; not full game"
+    },
+    "backend": "WebGPU",
+    "fixedScale": 2,
+    "hardwareMSAA": false,
+    "displayVirtualHeight": 400,
+    "nativeRenderWidth": 1280,
+    "nativeRenderHeight": 800,
+    "sampleLayout": "fixed center of each single-sample actual high-res pixel; 2x2 equal coverage grid per display pixel when scale=2"
+  },
+  "stock-a": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "b217e0fef31cf2f8e70d5b4548beb9a968ad8552e572ffcf8ff6ae59e42ac3dd",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "dcc91e6cb2b0cb933a171459c01fceec041a0db90ea7230a7651cbcb86c69a08",
+        "rgbSha256": "b6adf0142c843b1762ff3ccdd6c6f666a0f74a09ca15cc4d1ee0178461f45f5b",
+        "rgbFile": "stock-a.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "stock-b": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "b217e0fef31cf2f8e70d5b4548beb9a968ad8552e572ffcf8ff6ae59e42ac3dd",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "dcc91e6cb2b0cb933a171459c01fceec041a0db90ea7230a7651cbcb86c69a08",
+        "rgbSha256": "b6adf0142c843b1762ff3ccdd6c6f666a0f74a09ca15cc4d1ee0178461f45f5b",
+        "rgbFile": "stock-b.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "retaining-noop": {
+    "mode": "retaining-noop",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "b217e0fef31cf2f8e70d5b4548beb9a968ad8552e572ffcf8ff6ae59e42ac3dd",
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "dcc91e6cb2b0cb933a171459c01fceec041a0db90ea7230a7651cbcb86c69a08",
+        "rgbSha256": "b6adf0142c843b1762ff3ccdd6c6f666a0f74a09ca15cc4d1ee0178461f45f5b",
+        "rgbFile": "retaining-noop.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "guard-a": {
+    "mode": "guard",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "9eaadeabc60bda9bba85be56edc71007ee86aa9837373ce3d6befa6667fdd4e0",
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "118a8a45e7b3b683198443a05018e8d45ea5974660878b9ca17a2b1da7513adc",
+        "rgbSha256": "7471c7806f55318b77c05b15ae5ab2967f4c87f1fd37a98f4036ac6e165c7b05",
+        "rgbFile": "guard-a.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "retaining-a": {
+    "mode": "retaining-a",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "4bf85f429b67cefb77059a9ea62efb7f2947f7c0b419d9a0b266e0c072c00a5a",
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "c903d17870b457f313c4084959b459db72534d86790c041c468c5b70b7e96f6a",
+        "rgbSha256": "7415417888d729484a4fcb5a7191c23622f4aec1feeefb2ed016bb5e84f8e539",
+        "rgbFile": "retaining-a.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "retaining-a-repeat": {
+    "mode": "retaining-a",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "4bf85f429b67cefb77059a9ea62efb7f2947f7c0b419d9a0b266e0c072c00a5a",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "c903d17870b457f313c4084959b459db72534d86790c041c468c5b70b7e96f6a",
+        "rgbSha256": "7415417888d729484a4fcb5a7191c23622f4aec1feeefb2ed016bb5e84f8e539",
+        "rgbFile": "retaining-a-repeat.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "retaining-b": {
+    "mode": "retaining-b",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "cc5a82a4861c124552860b1cd6ec440439d0d48084f717f003499a0502b99bea",
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "26ed1ccebb3064ddab633d4774199bb8a2150f845515952df5947352228eac01",
+        "rgbSha256": "5935edab2b42b94d4671ffa27559281c872361bd37d55b1ab713b9dd08f526d2",
+        "rgbFile": "retaining-b.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "retaining-b-repeat": {
+    "mode": "retaining-b",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "cc5a82a4861c124552860b1cd6ec440439d0d48084f717f003499a0502b99bea",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "26ed1ccebb3064ddab633d4774199bb8a2150f845515952df5947352228eac01",
+        "rgbSha256": "5935edab2b42b94d4671ffa27559281c872361bd37d55b1ab713b9dd08f526d2",
+        "rgbFile": "retaining-b-repeat.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "guard-b": {
+    "mode": "guard",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "9eaadeabc60bda9bba85be56edc71007ee86aa9837373ce3d6befa6667fdd4e0",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "118a8a45e7b3b683198443a05018e8d45ea5974660878b9ca17a2b1da7513adc",
+        "rgbSha256": "7471c7806f55318b77c05b15ae5ab2967f4c87f1fd37a98f4036ac6e165c7b05",
+        "rgbFile": "guard-b.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "restored-a": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "b217e0fef31cf2f8e70d5b4548beb9a968ad8552e572ffcf8ff6ae59e42ac3dd",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "dcc91e6cb2b0cb933a171459c01fceec041a0db90ea7230a7651cbcb86c69a08",
+        "rgbSha256": "b6adf0142c843b1762ff3ccdd6c6f666a0f74a09ca15cc4d1ee0178461f45f5b",
+        "rgbFile": "restored-a.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "restored-b": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "b217e0fef31cf2f8e70d5b4548beb9a968ad8552e572ffcf8ff6ae59e42ac3dd",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "dcc91e6cb2b0cb933a171459c01fceec041a0db90ea7230a7651cbcb86c69a08",
+        "rgbSha256": "b6adf0142c843b1762ff3ccdd6c6f666a0f74a09ca15cc4d1ee0178461f45f5b",
+        "rgbFile": "restored-b.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5349816,
+        "sha256": "e0443f454ed233764a945253dc8480af6b1c16a11e0074dac2c03683784ee9f0"
+      },
+      "original-source/position": {
+        "bytes": 11369160,
+        "sha256": "8191779c25f6053c339478438c23665bdf6c0660e4842e3e152b61607167086c"
+      },
+      "original-source/normal": {
+        "bytes": 3789720,
+        "sha256": "c9b21b452e9421bec2769c0700c62955bd2f6723e867ea5aaad8885452d52119"
+      },
+      "original-source/tone": {
+        "bytes": 3789720,
+        "sha256": "45ee6f84e040916170761e642c43d574ffdafac195b77c8087614c4879f8dc1f"
+      },
+      "original-source/retainingLand": {
+        "bytes": 3789720,
+        "sha256": "50acbe45cbe95913e67112583b8887573d9ecd1e3c2475dd9b63bf704ef4bd94"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  }
+}

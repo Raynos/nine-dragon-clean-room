@@ -1,0 +1,10 @@
+{
+  "source": "inspection/residual-1",
+  "sourceOwnerVisiblePixels": 10479,
+  "candidateOwnerVisiblePixels": 10404,
+  "protectedPixelCount": 7542,
+  "guardChanged": 0,
+  "changedPixels": 1222,
+  "geometryPixels": 130,
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual ranked source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

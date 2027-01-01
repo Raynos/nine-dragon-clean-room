@@ -1,0 +1,75 @@
+{
+  "status": "HOLD strict guard/no-op/repeat failure",
+  "checks": {
+    "stock-b": {
+      "changed": 3,
+      "max": 13,
+      "linearExact": false
+    },
+    "noop-a": {
+      "changed": 2,
+      "max": 5,
+      "linearExact": false
+    },
+    "noop-b": {
+      "changed": 2,
+      "max": 2,
+      "linearExact": false
+    },
+    "restored-a": {
+      "changed": 2,
+      "max": 12,
+      "linearExact": false
+    },
+    "candidateRepeat": {
+      "changed": 817,
+      "max": 34,
+      "linearExact": false
+    },
+    "auditRepeat": {
+      "changed": 0,
+      "max": 0,
+      "linearExact": true
+    }
+  },
+  "drift": {
+    "changed": 33429,
+    "significant": 29065,
+    "peak": 104,
+    "admittedGreen": 29843,
+    "taggedProtectedRed": 16015,
+    "offGreen": 3586,
+    "offGreenSignificant": 785,
+    "protectedRed": 1230
+  },
+  "source_pin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "gpuInitial": {
+    "index": {
+      "bytes": 3934224,
+      "sha256": "d8a5d4099d4944783d16c945443701887ce276c57c2363053878469389cea3a2"
+    },
+    "position": {
+      "bytes": 8187984,
+      "sha256": "86d756f4fd31d11c3aa2908a7013d8f352c386cd0286b55548f7f7cab1eecfa1"
+    },
+    "normal": {
+      "bytes": 2729328,
+      "sha256": "73972f696445d5453312e9782471c59a0851e822eab2d3e4c4d3157acda83100"
+    },
+    "tone": {
+      "bytes": 2729328,
+      "sha256": "aaa83790d6f75c5488627e3ec209847aaef5d28aff483db2f49c093ea4eafe54"
+    },
+    "wardUV": {
+      "bytes": 5458656,
+      "sha256": "778776f2d2cf0b70fbe6ad0f2de2de4ad607aa423979669d1fd8080a0aa5b50e"
+    }
+  },
+  "atlas": {
+    "status": "exact",
+    "sha256": "a0508bb3ba42aca41ee77f0cdc8081a3c982e796aa5c439233dbf86a4a4f4370",
+    "bytes": 5120000,
+    "format": "r8unorm"
+  },
+  "scope": "Exact current original native source cityWalls Whole/Joined, unchanged geometry, simplified directional lighting, no gameplay"
+}

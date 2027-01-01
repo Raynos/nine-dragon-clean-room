@@ -1,0 +1,13 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "imageAndVideoPaths": 2194,
+  "classes": {
+    "other project media; not presumed in-game": 832,
+    "other archived game media; verify capture context": 410,
+    "archived game media; source evidence, not fresh capture": 210,
+    "concept/mockup; do not treat as actual gameplay": 553,
+    "V3.1 plan field/evidence media; each proof context must be checked": 118,
+    "historical research/reference; verify source before any gameplay claim": 71
+  },
+  "scope": "Public repo documentation media index from verified source tree; not a claim all images were read or all are current gameplay. Actual 9 selected archived game media reviewed separately."
+}

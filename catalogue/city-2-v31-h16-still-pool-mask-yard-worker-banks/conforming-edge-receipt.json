@@ -1,0 +1,72 @@
+{
+  "sourceFaces": 116,
+  "facesWithStitchedAlignedEdges": 21,
+  "trianglesAddedByConforming": 72,
+  "finalOutwardTriangles": 8152,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "09-mask-yard-upper-service-panel": {
+      "faces": 24,
+      "finalTriangles": 848,
+      "trianglesAddedByConforming": 2
+    },
+    "07-mask-yard-lower-core-bays": {
+      "faces": 24,
+      "finalTriangles": 1104,
+      "trianglesAddedByConforming": 26
+    },
+    "08-mask-yard-mid-core-returns": {
+      "faces": 12,
+      "finalTriangles": 648,
+      "trianglesAddedByConforming": 0
+    },
+    "11-sky-housing-2076-jamb-field": {
+      "faces": 4,
+      "finalTriangles": 464,
+      "trianglesAddedByConforming": 0
+    },
+    "12-sky-housing-2094-crown-panel": {
+      "faces": 4,
+      "finalTriangles": 328,
+      "trianglesAddedByConforming": 8
+    },
+    "06-still-pool-narrow-plinth-collar": {
+      "faces": 12,
+      "finalTriangles": 432,
+      "trianglesAddedByConforming": 6
+    },
+    "04-still-pool-short-stack-cassette": {
+      "faces": 8,
+      "finalTriangles": 1360,
+      "trianglesAddedByConforming": 24
+    },
+    "05-still-pool-wide-bearing-podium": {
+      "faces": 8,
+      "finalTriangles": 496,
+      "trianglesAddedByConforming": 0
+    },
+    "03-still-pool-narrow-rainscreen": {
+      "faces": 4,
+      "finalTriangles": 712,
+      "trianglesAddedByConforming": 0
+    },
+    "02-still-pool-wide-stack-spandrels": {
+      "faces": 8,
+      "finalTriangles": 880,
+      "trianglesAddedByConforming": 4
+    },
+    "01-still-pool-high-stack-jambs": {
+      "faces": 4,
+      "finalTriangles": 872,
+      "trianglesAddedByConforming": 2
+    },
+    "10-mask-yard-thin-occupied-gallery": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

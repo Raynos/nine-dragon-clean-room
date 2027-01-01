@@ -1,0 +1,79 @@
+{
+  "source": "golden/mills",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "golden/mills",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "mill-roofs/gorge",
+    "feet": {
+      "x": 150.45761783788262,
+      "y": 466.25,
+      "z": -153.85963881450775
+    },
+    "headingDegrees": 0,
+    "requestedPitch": 0,
+    "zoom": 1.4,
+    "actualPitch": 0,
+    "actualYaw": 3.141592653589793,
+    "eyes": [
+      149.83761783788262,
+      467.75,
+      -159.87963881450776
+    ],
+    "target": [
+      149.83761783788262,
+      467.75,
+      -139.87963881450776
+    ],
+    "arm": 6.02,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,7,1"
+    ],
+    "stockSolids": 87,
+    "fov": 52,
+    "eye": [
+      149.83761783788262,
+      467.75,
+      -159.87963881450776
+    ],
+    "hero": {
+      "x": 150.45761783788262,
+      "y": 466.25,
+      "z": -153.85963881450775
+    }
+  },
+  "eye": [
+    149.83761783788262,
+    467.75,
+    -159.87963881450776
+  ],
+  "at": [
+    149.83761783788262,
+    467.75,
+    -139.87963881450776
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 116835,
+  "vertices": 243489,
+  "cells": 34,
+  "nearTarget": 4,
+  "farTarget": 8,
+  "nativeInfo": {
+    "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

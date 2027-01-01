@@ -1,0 +1,71 @@
+{
+  "sourcePin": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "latestMainObserved": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "changedPaths": [
+    "docs/night/contacts/README.md",
+    "docs/night/contacts/counter.jpg",
+    "docs/night/contacts/jump.jpg",
+    "docs/night/contacts/running.jpg",
+    "docs/night/contacts/steel.jpg",
+    "docs/night/contacts/tea.jpg",
+    "pages/one/game.ts",
+    "src/film/cast.ts",
+    "src/film/one.ts",
+    "src/film/rolling.ts",
+    "src/film/straighten.ts",
+    "src/foes/clips/first-week.ts",
+    "src/foes/m1.ts",
+    "src/hero/inside.ts",
+    "src/look/light/harbour.ts",
+    "src/look/light/kowloon/pavement.ts",
+    "src/look/light/kowloon/podium.ts",
+    "src/news/street.ts",
+    "src/one/rescue-sound.ts",
+    "src/zone/aside/aside.ts",
+    "src/zone/open.ts",
+    "src/zone/open/news.ts",
+    "src/zone/open/roosts.ts",
+    "src/zone/roosts/drift.ts",
+    "src/zone/roosts/vanes.ts",
+    "src/zone/roosts/view.ts",
+    "src/zone/roosts/welcome.ts",
+    "src/zone/shops/serving.ts",
+    "tests/duel/rescue-sound.test.ts",
+    "tests/duel/straighten.test.ts",
+    "tests/hero/inside.test.ts",
+    "tests/look/light/frontage.test.ts",
+    "tests/look/light/podium.test.ts",
+    "tests/v3/first-week.test.ts",
+    "tests/zone/aside.test.ts",
+    "tests/zone/news.test.ts",
+    "tests/zone/perch-drift.test.ts",
+    "tests/zone/sipping.test.ts"
+  ],
+  "sourceDependencySets": {
+    "nd2-v31-hour19-root/current-native-receipt.json": {
+      "count": 650,
+      "changedPaths": []
+    },
+    "nd2-v31-hour19-root/area/collected/source-receipt.json": {
+      "count": 651,
+      "changedPaths": []
+    },
+    "nd2-v31-hour19-worker-b/publish/source-receipt.json": {
+      "count": 655,
+      "changedPaths": []
+    },
+    "nd2-v31-hour19-opaque-banks/publish/source-native-receipt.json": {
+      "count": 651,
+      "changedPaths": []
+    },
+    "nd2-v31-hour19-playable-macro/publish/macro-extraction-receipt.json": {
+      "count": 672,
+      "changedPaths": []
+    },
+    "nd2-v31-hour19-window-glazing/publish/compiled-source-parity.json": {
+      "count": 39,
+      "changedPaths": []
+    }
+  },
+  "harbourGate": "Later main changes src/look/light/harbour.ts and kowloon/pavement.ts, adds podium.ts; H19 native harbour evidence belongs to exact pin, not current later waterfront composition. Rebase only optional macro/roof filter onto new original upper FLATS and hold PODIUM retail components, rederive exact stock identity/pavement/returns before new GPU proof. Source geometry/worker/foreground rank path sets unchanged at this observed main."
+}

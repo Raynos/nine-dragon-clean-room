@@ -1,0 +1,56 @@
+{
+  "oldPin": "049726043ac62e634b1e81867733ae8253763554",
+  "upstreamPin": "fa780640215bcf7d58a961e221a6572767f646ae",
+  "sources": {
+    "pages/city/look.ts": {
+      "upstreamSha256": "97ef66912035fe7bc0bc27860115990b337c9817dceab998548805de5bb30ea3",
+      "oldPinSha256": "97ef66912035fe7bc0bc27860115990b337c9817dceab998548805de5bb30ea3",
+      "same": true
+    },
+    "pages/city/now.json": {
+      "upstreamSha256": "2eccc27e64e4066b67b1b5e65e0a5ae631ece52fd43c3fd60025427bf2bda23d",
+      "oldPinSha256": "2eccc27e64e4066b67b1b5e65e0a5ae631ece52fd43c3fd60025427bf2bda23d",
+      "same": true
+    },
+    "src/zone/city/held-back.ts": {
+      "upstreamSha256": "c043a0ac573299ec35e71c52a1526a55b7082cc9e668af3856e19648dc941dd1",
+      "oldPinSha256": "c043a0ac573299ec35e71c52a1526a55b7082cc9e668af3856e19648dc941dd1",
+      "same": true
+    },
+    "src/zone/city/painters/fronts.ts": {
+      "upstreamSha256": "a40bace2f0cfcd8e5fd2e850096301d629814a7ba143236ba02d5167af3aeb4d",
+      "oldPinSha256": "b519096b9a0032f2a71afa4b2058678bfb22f63aa6213b6a6b6bf603eacf38ca",
+      "same": false
+    },
+    "src/zone/public/shifts.ts": {
+      "upstreamSha256": "7a0eb8a9cfa6aacc7315c2fea4b3afade961cc6de1e1619e6e2760d54d1a14c6",
+      "oldPinSha256": null,
+      "same": false
+    },
+    "tests/fronts/painter.test.ts": {
+      "upstreamSha256": "de31facfc9001b3ef17fdf9eb11d200572bff98a147adb15673391b56c1fb2c4",
+      "oldPinSha256": null,
+      "same": false
+    },
+    "tools/media/adapter.js": {
+      "upstreamSha256": "46b70ce75cbcaf587e5cc509d10b6814b721e5d8a8220e660c41b677a7b40bfe",
+      "oldPinSha256": "46b70ce75cbcaf587e5cc509d10b6814b721e5d8a8220e660c41b677a7b40bfe",
+      "same": true
+    },
+    "tools/media/shoot.mjs": {
+      "upstreamSha256": "84d939e50347548edc0dc6971f4bd981ebcf204f81162f66ed425020a1748a83",
+      "oldPinSha256": "84d939e50347548edc0dc6971f4bd981ebcf204f81162f66ed425020a1748a83",
+      "same": true
+    },
+    "tools/media/shots/v3.js": {
+      "upstreamSha256": "9cd010d5d27dc535ef35b3012a2a221a93fe96dd81b37cc97f9c47f383dc569b",
+      "oldPinSha256": "9cd010d5d27dc535ef35b3012a2a221a93fe96dd81b37cc97f9c47f383dc569b",
+      "same": true
+    },
+    "tools/media/v3.mjs": {
+      "upstreamSha256": "93f601346a7f450df05a02a78da775c62f80a1ad0cc263a97ae69649a503d694",
+      "oldPinSha256": "93f601346a7f450df05a02a78da775c62f80a1ad0cc263a97ae69649a503d694",
+      "same": true
+    }
+  }
+}

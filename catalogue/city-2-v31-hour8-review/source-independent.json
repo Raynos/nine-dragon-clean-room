@@ -1,0 +1,85 @@
+{
+  "2664": {
+    "declared": 624,
+    "matchedGit": 624,
+    "checkedSparseWorkingFileBytes": 568,
+    "matchedSparseWorkingFileBytes": 568,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "2640-2665": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "5062": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "major": {
+    "declared": 617,
+    "matchedGit": 617,
+    "checkedSparseWorkingFileBytes": 563,
+    "matchedSparseWorkingFileBytes": 563,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "major-column": {
+    "declared": 617,
+    "matchedGit": 617,
+    "checkedSparseWorkingFileBytes": 563,
+    "matchedSparseWorkingFileBytes": 563,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "flight-towers": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "flight-banks": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "haze": {
+    "declared": 642,
+    "matchedGit": 642,
+    "checkedSparseWorkingFileBytes": 588,
+    "matchedSparseWorkingFileBytes": 588,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "offshore": {
+    "declared": 624,
+    "matchedGit": 624,
+    "checkedSparseWorkingFileBytes": 570,
+    "matchedSparseWorkingFileBytes": 570,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "remainder-audit": {
+    "declared": 642,
+    "matchedGit": 642,
+    "checkedSparseWorkingFileBytes": 587,
+    "matchedSparseWorkingFileBytes": 587,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "sourcePin": "5d502e81f370f7e6b195d766661a28ebf1cf45f9",
+  "globalDeclarationCount": 6246,
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c"
+}

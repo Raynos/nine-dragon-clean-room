@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 480,
+  "sourceFaces": 120,
+  "oldFullStripCandidateTriangles": 11768,
+  "newConstrainedCandidateTriangles": 4974,
+  "actualNonPlanarGuardRectangleChecks": 648916,
+  "designs": {
+    "03-altitude-backwall-lattice": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 62,
+      "candidateTriangles": 1624,
+      "candidateVertices": 838,
+      "pocketM2": 318.3815364371156
+    },
+    "02-ribbed-drip-edge": {
+      "sourceFaces": 20,
+      "geometryCandidates": 16,
+      "pockets": 16,
+      "candidateTriangles": 488,
+      "candidateVertices": 304,
+      "pocketM2": 33.94559944347937
+    },
+    "04-stacked-spandrel-cassette": {
+      "sourceFaces": 56,
+      "geometryCandidates": 22,
+      "pockets": 68,
+      "candidateTriangles": 1586,
+      "candidateVertices": 972,
+      "pocketM2": 199.01476064624475
+    },
+    "01-tapered-loadbearing-pier": {
+      "sourceFaces": 20,
+      "geometryCandidates": 10,
+      "pockets": 40,
+      "candidateTriangles": 920,
+      "candidateVertices": 520,
+      "pocketM2": 451.80031787698226
+    },
+    "05-splayed-window-bank": {
+      "sourceFaces": 16,
+      "geometryCandidates": 4,
+      "pockets": 9,
+      "candidateTriangles": 356,
+      "candidateVertices": 226,
+      "pocketM2": 21.002124927777267
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

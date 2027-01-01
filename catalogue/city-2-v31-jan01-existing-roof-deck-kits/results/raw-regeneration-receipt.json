@@ -1,0 +1,47 @@
+[
+  {
+    "name": "golden-edge-of-the-city.raw",
+    "byteLength": 29952000,
+    "sha256": "10a1eb36574ea34302fdeaa9e1f102e55bb960c20119dc4809e81bdfa02b87f8"
+  },
+  {
+    "name": "golden-mills.raw",
+    "byteLength": 29952000,
+    "sha256": "23157013e5b634b2f23b9e579918bcd07e315b13bfc9f39e9dc59e5344d53ef7"
+  },
+  {
+    "name": "golden-spiral-down.raw",
+    "byteLength": 29952000,
+    "sha256": "80954c8e74648b3c5d2fd56c2a6bb699671379bdd88218e621def612e130aa2f"
+  },
+  {
+    "name": "golden-carp-on-cables.raw",
+    "byteLength": 29952000,
+    "sha256": "28f30abdcd3f9d828fb5e7026482ae9fa5388ede487492158ccb7a68f5c93625"
+  },
+  {
+    "name": "golden-hanging-houses.raw",
+    "byteLength": 29952000,
+    "sha256": "6d0523ed05ddde1936a127d0cd5ea6b959c7afbc877ac25e27ec53c0b04e09ea"
+  },
+  {
+    "name": "golden-train-bridge.raw",
+    "byteLength": 29952000,
+    "sha256": "f6e8e30b1f8acf6b0bc5679806286b7683d793ad1ee2dac52ff74b5d4e7e3734"
+  },
+  {
+    "name": "golden-tea-hill.raw",
+    "byteLength": 29952000,
+    "sha256": "36ca65fd84d9426e0bd48b043a31b01f9f989a9e3e00b45d154c496c066bcfb5"
+  },
+  {
+    "name": "golden-whole-city.raw",
+    "byteLength": 29952000,
+    "sha256": "68cdd4a77e1451b996e9abd45efcb4643ed393b26280a414d7f02639875372d3"
+  },
+  {
+    "name": "golden-square-from-above.raw",
+    "byteLength": 29952000,
+    "sha256": "f83eb6ef4a35e386f39b06e6bf5a9f9db7ae40afd44b0138e76423b8312098ba"
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "file": "03-cruciform-service-web.glb",
+    "faceId": 22,
+    "source": {
+      "piece": "701",
+      "row": 235560,
+      "activePieceIndex": 689,
+      "group": "185",
+      "cell": "1,3,1",
+      "center": [
+        -133.3955,
+        252.74975,
+        -156.114
+      ],
+      "half": [
+        5.395499999999998,
+        3.2502500000000083,
+        1.5999999999999943
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "67d5567987348e1c398154443fd0e81bbf5b59f77ca0c8078aea7db3377080ff",
+      "phase": 0,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 160
+    },
+    "design": "03-cruciform-service-web",
+    "triangles": 28,
+    "vertices": 84,
+    "sha256": "a9c7558061246125d3c38d1feb9b70d55d81e1289ae5073b068d0ca12308de00"
+  },
+  {
+    "file": "02-double-lip-deck-fascia.glb",
+    "faceId": 40,
+    "source": {
+      "piece": "704",
+      "row": 235563,
+      "activePieceIndex": 692,
+      "group": "185",
+      "cell": "1,5,1",
+      "center": [
+        -132.426,
+        320.05,
+        -156.114
+      ],
+      "half": [
+        4,
+        0.45,
+        6.365
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 0,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "76ed0488fb5155666676b13644752c9ae2777728ab44512b7e6942e0be87158a",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 229
+    },
+    "design": "02-double-lip-deck-fascia",
+    "triangles": 30,
+    "vertices": 90,
+    "sha256": "db1ae0b702f94333599bfff83458af4ceac8be16eeff1edd7c4fc98211161cd5"
+  },
+  {
+    "file": "01-buttressed-pedestal-reveal.glb",
+    "faceId": 44,
+    "source": {
+      "piece": "20703",
+      "row": 258711,
+      "activePieceIndex": 20508,
+      "group": "2148",
+      "cell": "1,5,0",
+      "center": [
+        -161.564,
+        323.905,
+        -224.035
+      ],
+      "half": [
+        3.9,
+        1.105,
+        5.007
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.650860349675394,
+        "z": 0,
+        "w": 0.7591974744560364
+      },
+      "face": 0,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "21dd9f57a9d82ee982a9d39fcbfbec2e0118f170213eab9fb01048c56a79aca4",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 208
+    },
+    "design": "01-buttressed-pedestal-reveal",
+    "triangles": 28,
+    "vertices": 84,
+    "sha256": "1c62517785dd22db5506f099a15742dabd9f56f812d0807fa1c880bff1cc60b2"
+  },
+  {
+    "file": "04-faceted-terrace-cassette.glb",
+    "faceId": 49,
+    "source": {
+      "piece": "20704",
+      "row": 258712,
+      "activePieceIndex": 20509,
+      "group": "2148",
+      "cell": "1,5,0",
+      "center": [
+        -161.564,
+        337.15,
+        -224.035
+      ],
+      "half": [
+        3.9,
+        12.15,
+        5.007
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.650860349675394,
+        "z": 0,
+        "w": 0.7591974744560364
+      },
+      "face": 1,
+      "paint": {
+        "as": 68,
+        "tint": 147,
+        "pitch": 2.9
+      },
+      "meshHash": "82fa9a8a2c7e743ca30dcb035cfb2987d0e611bdcb4ac424df0666c73556cd48",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 30
+    },
+    "design": "04-faceted-terrace-cassette",
+    "triangles": 122,
+    "vertices": 366,
+    "sha256": "743bc59e93ab263a43b97acad0d74dd6ed449d1b2d389220976de5ee3d51bb43"
+  },
+  {
+    "file": "05-deep-loggia-spandrel.glb",
+    "faceId": 53,
+    "source": {
+      "piece": "21911",
+      "row": 260596,
+      "activePieceIndex": 21765,
+      "group": "2658",
+      "cell": "0,6,0",
+      "center": [
+        -215.848,
+        417.85,
+        -206.025
+      ],
+      "half": [
+        3.9,
+        17.85,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.672670353094142,
+        "z": 0,
+        "w": 0.7399422923905636
+      },
+      "face": 1,
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "56b39e1a519866960ed70f1e91d302417ef23751541154a59218dffbbec28a18",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 233
+    },
+    "design": "05-deep-loggia-spandrel",
+    "triangles": 172,
+    "vertices": 516,
+    "sha256": "433a38c32d8921c832d439bbaa812163cde61f926803495b144ec8cdde4f9f5f"
+  }
+]

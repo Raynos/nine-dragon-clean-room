@@ -1,0 +1,110 @@
+{
+  "scope": "Five freely authored complete volumetric apartment-tier assemblies, original front apertures, side returns, actual structural room partitions/floor slabs and exterior/interior procedural PBR maps. Generic source-free architecture model data only. Not game integration.",
+  "models": [
+    {
+      "genericDimsM": [
+        9.6,
+        12.4,
+        2.75
+      ],
+      "frontStructuralWallThicknessM": 0.605,
+      "actualFrontApertures": 12,
+      "frontWallTriangles": 4012,
+      "deepShellInteriorStructureTriangles": 336,
+      "completeWatertightAssemblyTriangles": 4348,
+      "completePositiveVolumeM3": 72.46576574283974,
+      "entireModuleGeometryWeldedClosedEdges": 6522,
+      "authoredApartmentStoreys": 4,
+      "authoredApartmentBayColumns": 3,
+      "genericOpenRearModule": true,
+      "genericSourceFree": true,
+      "model": "01-cantilevered-loggia-carcass.glb",
+      "sha256": "e15d85fd9d8057dc3461d4a4ac2bcd83d543a85951cf0db2e96466a58a68bcb4",
+      "bytes": 407184
+    },
+    {
+      "genericDimsM": [
+        11.8,
+        15.0,
+        3.25
+      ],
+      "frontStructuralWallThicknessM": 0.64,
+      "actualFrontApertures": 20,
+      "frontWallTriangles": 5284,
+      "deepShellInteriorStructureTriangles": 672,
+      "completeWatertightAssemblyTriangles": 5956,
+      "completePositiveVolumeM3": 174.35225085192866,
+      "entireModuleGeometryWeldedClosedEdges": 8934,
+      "authoredApartmentStoreys": 5,
+      "authoredApartmentBayColumns": 4,
+      "genericOpenRearModule": false,
+      "genericSourceFree": true,
+      "model": "02-paired-bow-bay-masonry.glb",
+      "sha256": "29f7a1dc6bf49dc2185f15ee40cd7afe504707e33248c9ee1601926d8ae8487d",
+      "bytes": 470900
+    },
+    {
+      "genericDimsM": [
+        12.6,
+        16.6,
+        3.55
+      ],
+      "frontStructuralWallThicknessM": 0.64,
+      "actualFrontApertures": 20,
+      "frontWallTriangles": 5956,
+      "deepShellInteriorStructureTriangles": 672,
+      "completeWatertightAssemblyTriangles": 6628,
+      "completePositiveVolumeM3": 236.56934248205445,
+      "entireModuleGeometryWeldedClosedEdges": 9942,
+      "authoredApartmentStoreys": 5,
+      "authoredApartmentBayColumns": 4,
+      "genericOpenRearModule": false,
+      "genericSourceFree": true,
+      "model": "03-offset-concrete-lattice-tier.glb",
+      "sha256": "0723af4b9c68d2ed1436e52e299c6182fc4bd696b1e37231b1227c249dfd70d2",
+      "bytes": 502000
+    },
+    {
+      "genericDimsM": [
+        10.1,
+        13.2,
+        3.0
+      ],
+      "frontStructuralWallThicknessM": 0.64,
+      "actualFrontApertures": 10,
+      "frontWallTriangles": 4096,
+      "deepShellInteriorStructureTriangles": 392,
+      "completeWatertightAssemblyTriangles": 4488,
+      "completePositiveVolumeM3": 114.27735158311177,
+      "entireModuleGeometryWeldedClosedEdges": 6732,
+      "authoredApartmentStoreys": 4,
+      "authoredApartmentBayColumns": 3,
+      "genericOpenRearModule": false,
+      "genericSourceFree": true,
+      "model": "04-reentrant-courtyard-shell.glb",
+      "sha256": "5b0ccca32f69cc042eb651586ba55fdc6a8d790ff63d8bc343fe9071b684ed6f",
+      "bytes": 410096
+    },
+    {
+      "genericDimsM": [
+        15.2,
+        20.4,
+        4.15
+      ],
+      "frontStructuralWallThicknessM": 0.64,
+      "actualFrontApertures": 21,
+      "frontWallTriangles": 8740,
+      "deepShellInteriorStructureTriangles": 784,
+      "completeWatertightAssemblyTriangles": 9524,
+      "completePositiveVolumeM3": 339.8391570484998,
+      "entireModuleGeometryWeldedClosedEdges": 14286,
+      "authoredApartmentStoreys": 6,
+      "authoredApartmentBayColumns": 4,
+      "genericOpenRearModule": false,
+      "genericSourceFree": true,
+      "model": "05-asymmetric-tiled-tower-tier.glb",
+      "sha256": "b3f2bfad7650ec93b9d14ba43917807955211b8a61b488d139a548935a3343da",
+      "bytes": 573964
+    }
+  ]
+}

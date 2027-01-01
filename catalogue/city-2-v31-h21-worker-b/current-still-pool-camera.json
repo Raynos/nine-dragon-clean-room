@@ -1,0 +1,69 @@
+{
+  "source": "zone/still-pool",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "zone/still-pool",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "cloud-gardens/pool",
+    "feet": {
+      "x": 237.1,
+      "y": 422.05,
+      "z": -45.35
+    },
+    "headingDegrees": 225,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 7.0685834705770345,
+    "eyes": [
+      241.7621290582049,
+      424.38948499891103,
+      -41.56468335046641
+    ],
+    "target": [
+      227.75762372621148,
+      421.60602297970973,
+      -55.569188682459824
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "7,6,3"
+    ],
+    "stockSolids": 868,
+    "fov": 52
+  },
+  "eye": [
+    241.7621290582049,
+    424.38948499891103,
+    -41.56468335046641
+  ],
+  "at": [
+    227.75762372621148,
+    421.60602297970973,
+    -55.569188682459824
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 398917,
+  "vertices": 839439,
+  "cells": 83,
+  "nearTarget": 8,
+  "farTarget": 20,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

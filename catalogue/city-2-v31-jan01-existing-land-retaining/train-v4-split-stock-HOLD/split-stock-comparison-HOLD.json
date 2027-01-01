@@ -1,0 +1,11 @@
+{
+  "scope": "V4 context split original stock vs V3 one native bank original stock, exact same current source frustum/camera, same fixed sampling. Different bank order fails strict original stock parity so stopped before candidate/no-op; no promotion.",
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "rawChanged": 136,
+  "rawSignificant8": 108,
+  "rawPeak": 128,
+  "oneBankOriginalStockSHA256": "07b7002e96521daf4e3ef2367c3a89e68ad927581031c2feb27eff2d8823319a",
+  "splitOriginalStockSHA256": "0d7523618d2aa4cbef850db8e2a4dd948b0c48e57a8407a4c3401f01e880ee43",
+  "strictPass": false,
+  "abortedEarly": true
+}

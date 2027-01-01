@@ -1,0 +1,56 @@
+diff --git a/src/zone/rooms/things-to-do.ts b/src/zone/rooms/things-to-do.ts
+index 10d15ed..860c0ea 100644
+--- a/src/zone/rooms/things-to-do.ts
++++ b/src/zone/rooms/things-to-do.ts
+@@ -13,13 +13,48 @@ class Steps { private was = 0; private t = 0; constructor(private readonly again
+ 
+ // ---- a steelyard: the weight goes out along the beam until it lies level
+ const LONG = 0.34, HIGH = 0.4;
++const dressedScale = (): boolean => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('gateScale') === 'brass';
++const scaleOxide = plain([0.135, 0.10, 0.047], { metal: 0.65, wet: 0.35 });
++const scaleIron = plain([0.067, 0.077, 0.08], { metal: 0.7, wet: 0.25 });
+ export const weighs: Hands = {
+   from: [0.14, 0.42, 1.22], to: [0.09, 0.28, 0], fov: 36, half: 0.4, keys: 'Move the weight until the beam lies level', glass: 'Slide a finger to move the weight',
+   parts: {
+     stand: (s) => { s.box([-0.12, 0, -0.08], [0.12, 0.025, 0.08], WOOD, { bevel: 0.006 }); turned(s, [0, 0.025, 0], [[0.03, 0], [0.028, 0.02], [0.012, 0.04], [0.011, 0.36], [0.02, 0.375], [0.012, 0.4], [0, 0.402]], BRASS, 20); s.box([-0.014, 0.35, 0.012], [0.014, 0.44, 0.016], BRASS); /* (level is where the needle meets this) */ s.box([-0.002, 0.44, 0.0165], [0.002, 0.475, 0.0175], plain([0.5, 0.04, 0.03])); },
+-    beam: (s) => { s.tube([[-0.1, 0, 0.022], [LONG + 0.03, 0, 0.022]], 0.006, BRASS, 12, true); for (let i = 0; i <= 10; i++) s.box([0.04 + i * 0.03 - 0.0008, 0.004, 0.024], [0.04 + i * 0.03 + 0.0008, i % 5 ? 0.01 : 0.016, 0.028], BLACK); s.box([-0.0015, 0, 0.02], [0.0015, 0.07, 0.024], STEEL); s.tube([[-0.095, 0, 0.022], [-0.095, -0.02, 0.022]], 0.002, STEEL, 6); },
+-    pan: (s) => { for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5; s.tube([[0, 0, 0], [Math.cos(a) * 0.075, -0.17, Math.sin(a) * 0.075]], 0.0015, STEEL, 4); } turned(s, [0, -0.185, 0], [[0, 0], [0.05, 0.002], [0.08, 0.018], [0.079, 0.02], [0.05, 0.005], [0, 0.003]], BRASS, 28); },
+-    weight: (s) => { s.tube([[0, 0.008, 0], [0, -0.03, 0]], 0.002, STEEL, 6); turned(s, [0, -0.085, 0], [[0, 0], [0.02, 0.002], [0.024, 0.02], [0.018, 0.045], [0.006, 0.055], [0, 0.056]], DARK, 20); },
++    beam: (s) => {
++      if (dressedScale()) {
++        s.tube([[-0.1, 0, 0.022], [LONG + 0.03, 0, 0.022]], 0.006, BRASS, 12, true);
++        // Front face engravings sit directly above the travel path of the poise.
++        s.box([0.033, 0.004, 0.024], [0.356, 0.020, 0.0285], scaleOxide, { bevel: 0.0007 });
++        const inlay = plain([0.74, 0.53, 0.26], { metal: 0.45, wet: 0.26 });
++        for (let i = 0; i <= 20; i++) {
++          const x = 0.04 + i * 0.015, big = i % 5 === 0, w = big ? 0.0013 : 0.0006;
++          s.quad([x-w,0.007,0.0286],[x+w,0.007,0.0286],[x+w,big?0.017:0.012,0.0286],[x-w,big?0.017:0.012,0.0286],inlay);
++        }
++        // Keep the stock level pointer and pan suspension.
++        s.box([-0.0015, 0, 0.02], [0.0015, 0.07, 0.024], STEEL);
++        s.tube([[-0.095, 0, 0.022], [-0.095, -0.02, 0.022]], 0.002, STEEL, 6);
++        return;
++      }
++      s.tube([[-0.1, 0, 0.022], [LONG + 0.03, 0, 0.022]], 0.006, BRASS, 12, true); for (let i = 0; i <= 10; i++) s.box([0.04 + i * 0.03 - 0.0008, 0.004, 0.024], [0.04 + i * 0.03 + 0.0008, i % 5 ? 0.01 : 0.016, 0.028], BLACK); s.box([-0.0015, 0, 0.02], [0.0015, 0.07, 0.024], STEEL); s.tube([[-0.095, 0, 0.022], [-0.095, -0.02, 0.022]], 0.002, STEEL, 6); },
++    pan: (s) => { if (dressedScale()) {
++      const attach = (a: number, d: number, y: number): V3 => [Math.cos(a) * d, y, Math.sin(a) * d];
++      for (let i = 0; i < 3; i++) {
++        const a = i / 3 * Math.PI * 2 + 0.5;
++        s.tube([[0, 0, 0], attach(a, 0.075, -0.17)], 0.0015, STEEL, 4);
++        s.tube([attach(a, 0.075, -0.17), attach(a, 0.075, -0.1665)], 0.0034, scaleOxide, 8, true);
++      }
++      turned(s, [0, -0.185, 0], [[0,0],[0.046,0.001],[0.057,0.004],[0.073,0.012],[0.078,0.017]], scaleOxide, 36);
++      turned(s, [0, -0.185, 0], [[0.078,0.017],[0.08,0.018],[0.0797,0.020],[0.077,0.020],[0.075,0.017]], BRASS, 36);
++      turned(s, [0, -0.185, 0], [[0.075,0.017],[0.063,0.011],[0.049,0.006],[0,0.004]], plain([0.43,0.276,0.102],{metal:0.7,wet:0.43}), 36);
++      return;
++    } for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5; s.tube([[0, 0, 0], [Math.cos(a) * 0.075, -0.17, Math.sin(a) * 0.075]], 0.0015, STEEL, 4); } turned(s, [0, -0.185, 0], [[0, 0], [0.05, 0.002], [0.08, 0.018], [0.079, 0.02], [0.05, 0.005], [0, 0.003]], BRASS, 28); },
++    weight: (s) => { if (dressedScale()) {
++      s.tube([[0, 0.008, 0], [0, -0.032, 0]], 0.002, STEEL, 6);
++      turned(s, [0,-0.085,0], [[0,0],[0.018,0.0015],[0.023,0.006],[0.024,0.013],[0.024,0.030],[0.021,0.038],[0.020,0.044],[0.010,0.052],[0,0.056]], scaleIron, 24);
++      turned(s, [0,-0.085,0], [[0.023,0.006],[0.024,0.008],[0.024,0.012],[0.0239,0.013]], BRASS, 24);
++      turned(s, [0,-0.085,0], [[0.020,0.044],[0.021,0.045],[0.0174,0.047]], BRASS, 24);
++      return;
++    } s.tube([[0, 0.008, 0], [0, -0.03, 0]], 0.002, STEEL, 6); turned(s, [0, -0.085, 0], [[0, 0], [0.02, 0.002], [0.024, 0.02], [0.018, 0.045], [0.006, 0.055], [0, 0.056]], DARK, 20); },
+     ...Object.fromEntries([[0.05, 0.05, 0.06], [0.075, 0.045, 0.055], [0.055, 0.075, 0.05]].map(([w, h, d], i) => [`parcel ${i}`, (s: Shape): void => { s.box([-w! / 2, 0, -d! / 2], [w! / 2, h!, d! / 2], dye(PAPER, [1.1, 0.85, 0.8][i]!), { bevel: 0.006 }); s.box([-0.002, 0, -d! / 2 - 0.001], [0.002, h! + 0.001, d! / 2 + 0.001], plain([0.4, 0.05, 0.04])); s.box([-w! / 2 - 0.001, 0, -0.002], [w! / 2 + 0.001, h! + 0.001, 0.002], plain([0.4, 0.05, 0.04])); }])),
+   },
+   begins(r) {

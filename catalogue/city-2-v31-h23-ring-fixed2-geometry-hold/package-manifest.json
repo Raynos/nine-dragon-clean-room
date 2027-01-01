@@ -1,0 +1,276 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "scope": "Original current source fixed sample geometry diagnostic strict HOLD, no new model count, reproducible source preflight plus compact actual evidence.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f41d903fb7f6a70c8f39d2a8f95706bacbcc0aca41f4d3c55e20ec5ed2af1881",
+      "bytes": 1739
+    },
+    {
+      "path": "actual/README.md",
+      "sha256": "7a50f1c02899853154ec55d88ba8a4ffab27b2be5c20e513553ae9dac454f317",
+      "bytes": 2674
+    },
+    {
+      "path": "actual/SHA256SUMS",
+      "sha256": "1b44acd98211bb93192f64a1a5ee004a9e5e35dc19d9841a840990a9f3df9787",
+      "bytes": 784
+    },
+    {
+      "path": "actual/capture.log",
+      "sha256": "583296c7ba654916b23d6ab0f68e3dead9af2a4ea93d63dacfa6c1d65424c83d",
+      "bytes": 3080
+    },
+    {
+      "path": "actual/derived-display-HOLD.jpg",
+      "sha256": "ac61457dfbc076413e39881ce2db2010b73bbce06163a301a9e84ef025ad81cb",
+      "bytes": 236596
+    },
+    {
+      "path": "actual/fixed-config.json",
+      "sha256": "faeb654097444a3dae5a5e68ac29af030fac3beab7db32a759086c415fef20b3",
+      "bytes": 741
+    },
+    {
+      "path": "actual/gpu-validation.json",
+      "sha256": "9bd92d50bad2d9a32e7dd4d4d4901f018fefebae6bfabbc55c5ab33c84107366",
+      "bytes": 31346
+    },
+    {
+      "path": "actual/native-raw-HOLD.jpg",
+      "sha256": "7773aac8d62ed1c91b8e771bdcb2a29fbed25608290f2d9c377959b27c4445a2",
+      "bytes": 598745
+    },
+    {
+      "path": "actual/raw-evidence-index.json",
+      "sha256": "47647570d6c1e60b8e0ddc21e6bcfdfd0642810394f2a4b50da90de6c259e711",
+      "bytes": 12667
+    },
+    {
+      "path": "actual/shader-capture-receipt.json",
+      "sha256": "9d4ff9dc22a6f873b1508c694bcd72ffcefb882cc5efbc8cf6bea05cb6b4415c",
+      "bytes": 162996
+    },
+    {
+      "path": "actual/validation.log",
+      "sha256": "cae7d3bd094771c7a7d108cff3dd55826db9f2b526b5fb6ab8c6eca7343392c7",
+      "bytes": 7554
+    },
+    {
+      "path": "source-preflight/README.md",
+      "sha256": "0af44c9aaee8a52311bef749d0f34bfe3a936893a6f647da25ccd878b8f0a150",
+      "bytes": 5421
+    },
+    {
+      "path": "source-preflight/SHA256SUMS",
+      "sha256": "8ba416cfea4bddb7b16667b90bff9ecdea9f99576c3fbb39c9476173651e47a7",
+      "bytes": 4260
+    },
+    {
+      "path": "source-preflight/capture-fixed-webgpu.mjs",
+      "sha256": "6f7a75cee91c1cc272f1d5586e8bed371bb6df51e1fec71b486dcbc74dfa50dd",
+      "bytes": 8133
+    },
+    {
+      "path": "source-preflight/compiled-source-modules.json",
+      "sha256": "a5e2e20ff4651885c8b30efff18fb727fed6c6ed0d13199eeea6c055456b75c3",
+      "bytes": 918
+    },
+    {
+      "path": "source-preflight/desktop-river-fixed-source-receipt.json",
+      "sha256": "ae0f7d1a6d548427ba2004300dba25440690a7d2afedfdec09965bbb68d1f478",
+      "bytes": 9313
+    },
+    {
+      "path": "source-preflight/desktop-river-fixed1-derived-fixture-mask.raw.gz",
+      "sha256": "c2df739fda8599910bd230b749b02c446f8b722bd522238b79c4f85b0e75d787",
+      "bytes": 1425
+    },
+    {
+      "path": "source-preflight/desktop-river-fixed1-fixture-mask.raw.gz",
+      "sha256": "c2df739fda8599910bd230b749b02c446f8b722bd522238b79c4f85b0e75d787",
+      "bytes": 1425
+    },
+    {
+      "path": "source-preflight/desktop-river-fixed1-masks.npz",
+      "sha256": "01e99c562adcd22a53627c1b8a86add8a46628cfc64ef6acadc717640b768ed2",
+      "bytes": 22935
+    },
+    {
+      "path": "source-preflight/desktop-river-fixed2-cpu-mask-diagnostic.jpg",
+      "sha256": "db4141623448e8aeb0334fbb2d9f7d27987bbc5a1bdbdf7302f75b0a2989013e",
+      "bytes": 101097
+    },
+    {
+      "path": "source-preflight/desktop-river-fixed2-derived-fixture-mask.raw.gz",
+      "sha256": "3710654e5b16c583b2fc1e4582dbfa2184e0ef1b1684d1914505897fb70acd38",
+      "bytes": 1692
+    },
+    {
+      "path": "source-preflight/desktop-river-fixed2-fixture-mask.raw.gz",
+      "sha256": "b741d10e614ebcee7064607cfec2af22629c98af213b2e19f1156f6b05b26cdb",
+      "bytes": 3746
+    },
+    {
+      "path": "source-preflight/desktop-river-fixed2-masks.npz",
+      "sha256": "e8c86c27f5fd89bea02b6625f56040719ca49ea447c14911c83c95e569a19fc8",
+      "bytes": 44947
+    },
+    {
+      "path": "source-preflight/desktop-riverside-fixed-source-receipt.json",
+      "sha256": "71eb64ec324312cc4015fca0d036f05ed09b1af1cd78784f8a067d4edf6848f0",
+      "bytes": 9016
+    },
+    {
+      "path": "source-preflight/desktop-riverside-fixed1-derived-fixture-mask.raw.gz",
+      "sha256": "12fa7c8d2bb4ad94aa73c605ca22ca8e984e52a1a39d5f74ed6503939c0915c2",
+      "bytes": 1303
+    },
+    {
+      "path": "source-preflight/desktop-riverside-fixed1-fixture-mask.raw.gz",
+      "sha256": "12fa7c8d2bb4ad94aa73c605ca22ca8e984e52a1a39d5f74ed6503939c0915c2",
+      "bytes": 1303
+    },
+    {
+      "path": "source-preflight/desktop-riverside-fixed1-masks.npz",
+      "sha256": "b33a4ef17921509c2ff05d27347efb39808b44f6a601889d05da47dfc8e43f6d",
+      "bytes": 20556
+    },
+    {
+      "path": "source-preflight/desktop-riverside-fixed2-cpu-mask-diagnostic.jpg",
+      "sha256": "16f29c259e7d6022196a4688288c7536b903985d8bd5bfa886c2211fa58aee23",
+      "bytes": 87541
+    },
+    {
+      "path": "source-preflight/desktop-riverside-fixed2-derived-fixture-mask.raw.gz",
+      "sha256": "b9c4f29b3d84c3af3cf0053b3b2d6bd1f5f9429c39eb22be34ce2e111271d545",
+      "bytes": 1498
+    },
+    {
+      "path": "source-preflight/desktop-riverside-fixed2-fixture-mask.raw.gz",
+      "sha256": "ef95c39aa5fcb3ef20aaed3b81cf352859dcc653cb641d5ffa19b3ea8837350c",
+      "bytes": 3312
+    },
+    {
+      "path": "source-preflight/desktop-riverside-fixed2-masks.npz",
+      "sha256": "e89993e482f3cbb3bb852e259002fe3c4915350366f1acc9290fc5655ee46a5e",
+      "bytes": 39689
+    },
+    {
+      "path": "source-preflight/fixed-resolve-cpu-test.json",
+      "sha256": "8552257a2578a48e16feda0eeacc48a17118b7dccc3d4dcfe960429d36c113f0",
+      "bytes": 1379
+    },
+    {
+      "path": "source-preflight/fixed-resolve-source.mjs",
+      "sha256": "de36657b43701f81cb89683df7422f200f50f775464caa54f493f81598215aa4",
+      "bytes": 1496
+    },
+    {
+      "path": "source-preflight/fixed-source-contexts.json",
+      "sha256": "b3ddc73fd54e0bceb6103feda755dfbbce7124cd2b8d740d031e9a856a90dfa4",
+      "bytes": 31761
+    },
+    {
+      "path": "source-preflight/index.html",
+      "sha256": "4ea9ce3da7230332a702e9c9fe6bb274343e3f1e01aef47e58761a3ac43b39bb",
+      "bytes": 380
+    },
+    {
+      "path": "source-preflight/phone-river-fixed-source-receipt.json",
+      "sha256": "317f5ea183b97a7a387ff38a56ad4d1611b63e83f15faa8d889649f6e73b93b4",
+      "bytes": 9297
+    },
+    {
+      "path": "source-preflight/phone-river-fixed1-derived-fixture-mask.raw.gz",
+      "sha256": "c2df739fda8599910bd230b749b02c446f8b722bd522238b79c4f85b0e75d787",
+      "bytes": 1425
+    },
+    {
+      "path": "source-preflight/phone-river-fixed1-fixture-mask.raw.gz",
+      "sha256": "c2df739fda8599910bd230b749b02c446f8b722bd522238b79c4f85b0e75d787",
+      "bytes": 1425
+    },
+    {
+      "path": "source-preflight/phone-river-fixed1-masks.npz",
+      "sha256": "01e99c562adcd22a53627c1b8a86add8a46628cfc64ef6acadc717640b768ed2",
+      "bytes": 22935
+    },
+    {
+      "path": "source-preflight/phone-river-fixed2-cpu-mask-diagnostic.jpg",
+      "sha256": "e51666a5aab2ad6d6a063d598859cf551ee08ff0c571d78ee32cc8389ef5e267",
+      "bytes": 100786
+    },
+    {
+      "path": "source-preflight/phone-river-fixed2-derived-fixture-mask.raw.gz",
+      "sha256": "3710654e5b16c583b2fc1e4582dbfa2184e0ef1b1684d1914505897fb70acd38",
+      "bytes": 1692
+    },
+    {
+      "path": "source-preflight/phone-river-fixed2-fixture-mask.raw.gz",
+      "sha256": "b741d10e614ebcee7064607cfec2af22629c98af213b2e19f1156f6b05b26cdb",
+      "bytes": 3746
+    },
+    {
+      "path": "source-preflight/phone-river-fixed2-masks.npz",
+      "sha256": "e8c86c27f5fd89bea02b6625f56040719ca49ea447c14911c83c95e569a19fc8",
+      "bytes": 44947
+    },
+    {
+      "path": "source-preflight/prepare-fixed-gpu-input.py",
+      "sha256": "b4fe1b76295f4679a964522d99f8c8ad324504e766038820e493b3e3cc1531a8",
+      "bytes": 1927
+    },
+    {
+      "path": "source-preflight/prepare-fixed-source-guards.py",
+      "sha256": "58622e5fb44da1e26c46642cbc207563059c7da8a0e26e4409938e715b7e73a3",
+      "bytes": 15819
+    },
+    {
+      "path": "source-preflight/preview.mjs",
+      "sha256": "99f927052064f54ad103a9c0e3b630e7064c4cde6367766d50d8aa4b22648db2",
+      "bytes": 14791
+    },
+    {
+      "path": "source-preflight/raster-native-screen-guards.cpp",
+      "sha256": "9e39231054758d4625333a763f1708dd6b366984f92663af6c39f9e12afb89fd",
+      "bytes": 5938
+    },
+    {
+      "path": "source-preflight/rebuild-h23-vite.py",
+      "sha256": "eecbc8787e77361a3c6c1a221203bc342e9068387cbe69521e3212614ec118dd",
+      "bytes": 1562
+    },
+    {
+      "path": "source-preflight/run-h23-fixed-ring.sh",
+      "sha256": "14367f8e086a1f352054d2200296d15edaf63af58a2a9ae891a11557da50b39a",
+      "bytes": 1486
+    },
+    {
+      "path": "source-preflight/source-and-compiled-proof.json",
+      "sha256": "c7f91118b3e49f133927efe02355e2ed5f7bfd5e3c296d4c8d468277c82abdf1",
+      "bytes": 1479
+    },
+    {
+      "path": "source-preflight/test-fixed-resolve.mjs",
+      "sha256": "ce3214073006910fca4b1a9cfd20c22bb372813daa5dcd346555715a75d9163c",
+      "bytes": 1983
+    },
+    {
+      "path": "source-preflight/validate-fixed-ring.py",
+      "sha256": "229ad73aca70a72e8f998438d70552b250b91a56cc950ea85e4aa0d9ce726d92",
+      "bytes": 12565
+    },
+    {
+      "path": "source-preflight/vite-build.log",
+      "sha256": "e62da8ce76b9ae4704f39b171c225a1b54e567e72588aa5e244422e6f7692751",
+      "bytes": 875
+    },
+    {
+      "path": "source-preflight/vite.config.mjs",
+      "sha256": "37a94ca2e6b2964019806c6f6a4095dedc6f7fbfd848229e21a97cb61831ca5d",
+      "bytes": 4820
+    }
+  ]
+}

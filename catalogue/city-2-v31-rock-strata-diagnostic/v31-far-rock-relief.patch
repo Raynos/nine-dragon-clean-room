@@ -1,0 +1,40 @@
+--- a/pages/city/look.ts
++++ b/pages/city/look.ts
+@@ -40,6 +40,11 @@
+ /** `normal`: as a material's normalNode has it, in the eye's space. What is left out stays as it was */
+ export type NearLook = (dot: Dot) => { colour: THREE.Node; normal?: THREE.Node; rough?: THREE.Node; metal?: THREE.Node; /** standing water, 0–1 */ film?: THREE.Node; /** light it throws back, added to what shines */ shine?: THREE.Node };
+ /** `lit`: how strongly all that shines does so, 0 to 1 */
++/** Optional art review only: opaque distant native rock, not whole-city lighting. */
++export const farRockRelief = (search: string): number => {
++  const mode = new URLSearchParams(search).get('v31RockRelief');
++  return mode === 'moderate' ? .5 : mode === 'strong' ? 1 : 0;
++};
+ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook): THREE.MeshStandardNodeMaterial {
+   // (a hair further back than it is: whatever a district lays on the city's own floor, at the same height, lies on top. They fought for every pixel)
+   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), n = abs(normalWorldGeometry), p = positionWorld, t = attribute<'vec4'>('tone', 'vec4').mul(255);
+@@ -135,7 +140,24 @@
+   const bare = rough.mul(mix(float(1), grit.r.mul(0.4).add(grit.g.mul(0.35)).add(0.62), close)) as unknown as V, paved = oldPaving({ set, earth: bare, slow: big.r.mul(0.5).add(mid.r.mul(0.5)), grit: grit.r, close }), level = paved.w.mul(step(0.985, normalWorldGeometry.y)) as unknown as F;
+   // (and the rock breaks up close by: thin beds with a pale upper edge and shade below each, and cracks across them)
+   const bed = fract(p.y.mul(1.25).add(mid.r.mul(2.2)).add(grit.r.mul(0.5))) as unknown as F, lip = smoothstep(0.8, 0.95, bed).mul(smoothstep(0.95, 1, bed).oneMinus()), under = smoothstep(0.22, 0, bed), crack = smoothstep(0.035, 0, abs(texture(noise, vec2(along.mul(0.23).add(grit.g.mul(0.06)), p.y.mul(0.11))).g.sub(0.5))) as unknown as F;
+-  const hewn = face.mul(lip.mul(0.5).sub(under.mul(0.4)).sub(crack.mul(0.45)).mul(close).add(1)).mul(mix(float(1), fine.a.mul(0.6).add(0.7), by)) as unknown as V, built = mix(hewn.mul(cut.mul(0.6).oneMinus()).mul(gloom.oneMinus()).mul(brow.mul(0.7).add(1)), vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.5).add(0.75)), masonry) as unknown as V;
++  const hewn = face.mul(lip.mul(0.5).sub(under.mul(0.4)).sub(crack.mul(0.45)).mul(close).add(1)).mul(mix(float(1), fine.a.mul(0.6).add(0.7), by)) as unknown as V, stockBuilt = mix(hewn.mul(cut.mul(0.6).oneMinus()).mul(gloom.oneMinus()).mul(brow.mul(0.7).add(1)), vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.5).add(0.75)), masonry) as unknown as V;
++  const rockStrength = farRockRelief(typeof location === 'undefined' ? '' : location.search);
++  // No changes to apertures, ledges, lamp pools, emission, geometry, grass or near shading.
++  // World-space fault rhythm only; fade macro strata when unresolved.
++  let built = stockBuilt;
++  if (rockStrength) {
++    const course = p.y.mul(.042).add(along.mul(.031).sin().mul(.44)).add(along.mul(.089).add(p.y.mul(.011)).sin().mul(.16)) as unknown as F;
++    const f = fract(course), footprint = fwidth(course) as unknown as F;
++    const resolve = smoothstep(.18, .45, footprint).oneMinus();
++    const shelf0 = smoothstep(.58, .73, f).mul(smoothstep(.82, .76, f));
++    const seam0 = smoothstep(.75, .84, f).mul(smoothstep(1, .91, f));
++    const weight = smoothstep(90, 180, p.sub(cameraPosition as unknown as V).length())
++      .mul(resolve).mul(rockStrength).mul(steep);
++    const relief = shelf0.mul(.32).sub(seam0.mul(.38));
++    const safe = holes.equal(0).and(along0.equal(0)).and(moss.equal(0));
++    built = stockBuilt.mul(select(safe, weight.mul(relief).add(1), float(1))) as unknown as V;
++  }
++
+   c = select(as.equal(4), mix(mix(built.mul(wept.oneMinus()), mix(inHole, sides, reveal), mouth).mul(pores), mix(bare, (paved.xyz as unknown as V).mul(pores), level), moss), c) as unknown as V;
+   if (!near) { m.colorNode = c; return m; }
+   const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: t.z as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(max(mouth, masonry), wept).oneMinus()), float(0)) as unknown as F, slab: { own: set.one, joint: set.joint, lean: set.lean } as unknown as Dot['slab'], indoors });

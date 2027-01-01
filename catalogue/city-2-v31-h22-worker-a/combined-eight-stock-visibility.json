@@ -1,0 +1,71 @@
+{
+  "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "authoredSourceEye": "zone/swallow-walk",
+  "sourceOriginalTarget": [
+    197.38790756392817,
+    191.65602297970972,
+    176.23351641720348
+  ],
+  "mode": "same exact authored source eye/hero with weighted existing stock source cluster target",
+  "eye": [
+    195.66175658291897,
+    194.439484998911,
+    156.50352042180538
+  ],
+  "hero": {
+    "x": 196.8,
+    "y": 192.10000000000002,
+    "z": 162.4
+  },
+  "at": [
+    147.3262326795425,
+    83.066291052704,
+    208.89273570246058
+  ],
+  "fov": 52,
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "W": 960,
+  "H": 600,
+  "triangles": 399011,
+  "vertices": 832377,
+  "cells": 42,
+  "taggedOwners": [
+    "17637",
+    "17639",
+    "17643",
+    "17647",
+    "17651",
+    "17653",
+    "17631",
+    "19455"
+  ],
+  "sourceSeenOwners": [
+    "17637",
+    "17639",
+    "17643",
+    "17647",
+    "17651",
+    "17653",
+    "17631",
+    "19455"
+  ],
+  "gatedOwners": [],
+  "scope": "Actual source stock base near/FAR cell projection at exact current authored source eye/hero. Same-eye reaim modifies target only. Actual source card/skyline gates suppress labels; stock CPU first-hit proof only, no live dressed district or gameplay.",
+  "stockFirstHitWallOwners": 8,
+  "stockFirstHitWallPixels": 18286,
+  "stockFirstHitByOwner": {
+    "17637": 3498,
+    "17639": 532,
+    "17643": 2325,
+    "17647": 2003,
+    "17651": 1016,
+    "17653": 5070,
+    "17631": 2380,
+    "19455": 1462
+  },
+  "framePixels": 576000
+}

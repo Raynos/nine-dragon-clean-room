@@ -1,0 +1,164 @@
+{
+  "sourceCommit": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+  "actualUniqueCompleteModels": 14,
+  "wholeCityInstallationCount": 0,
+  "distinctSourceFitRows": 59,
+  "physicalGeometryRows": 50,
+  "guardedWindowAddresses": 739,
+  "models": [
+    {
+      "design": "06-wholecity-short-bearing",
+      "file": "06-wholecity-short-bearing.glb",
+      "sourcePiece": "7906",
+      "sourceGroup": "1059",
+      "exactSourceRow": 242927,
+      "cell": "4,1,6",
+      "triangles": 332,
+      "sha256": "44e1b9f6746fab4b2fb6aa84b432d77dfce6893c5e59f38c6014d63d79ebc6dd",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "05-wholecity-deeper-tall-bearing",
+      "file": "05-wholecity-deeper-tall-bearing.glb",
+      "sourcePiece": "8244",
+      "sourceGroup": "1059",
+      "exactSourceRow": 243265,
+      "cell": "5,1,7",
+      "triangles": 156,
+      "sha256": "35e6ca979c27808e045f4e23c3bfb3b97aab7d3fa3ded85c5e816750cc848060",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "04-wholecity-thin-tall-bearing",
+      "file": "04-wholecity-thin-tall-bearing.glb",
+      "sourcePiece": "8133",
+      "sourceGroup": "1059",
+      "exactSourceRow": 243154,
+      "cell": "5,1,7",
+      "triangles": 156,
+      "sha256": "e62eaa9a8e988249fdb510c1e9030cca1a0824a658d438e44a2c9cb549ad8be5",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "07-wholecity-narrow-occupied",
+      "file": "07-wholecity-narrow-occupied.glb",
+      "sourcePiece": "8008",
+      "sourceGroup": "1059",
+      "exactSourceRow": 243029,
+      "cell": "4,1,6",
+      "triangles": 428,
+      "sha256": "4cc12c46dfd75604811e0493596768f3d6c9a597fbcf3592aa993c2107f67abc",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "03-harbour-dive-lower-support",
+      "file": "03-harbour-dive-lower-support.glb",
+      "sourcePiece": "20700",
+      "sourceGroup": "2553",
+      "exactSourceRow": 258711,
+      "cell": "1,4,2",
+      "triangles": 812,
+      "sha256": "a292c5c62f1b5362370637f4f611ba7448d8899ce0831321e742336bc220f642",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "01-harbour-dive-broad-house",
+      "file": "01-harbour-dive-broad-house.glb",
+      "sourcePiece": "20701",
+      "sourceGroup": "2553",
+      "exactSourceRow": 258712,
+      "cell": "1,5,2",
+      "triangles": 684,
+      "sha256": "940f19bb2f381133b308934760aff175c739d0c63440e6530482f30364da1813",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "02-harbour-dive-compact-house",
+      "file": "02-harbour-dive-compact-house.glb",
+      "sourcePiece": "20651",
+      "sourceGroup": "2536",
+      "exactSourceRow": 258662,
+      "cell": "1,5,0",
+      "triangles": 204,
+      "sha256": "f2768c3843eb38455c0d782ce6303430b391bbc4de3de745538a311cd53f5016",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "14-upper-phase72-tall-housing",
+      "file": "14-upper-phase72-tall-housing.glb",
+      "sourcePiece": "22504",
+      "sourceGroup": "2686",
+      "exactSourceRow": 261188,
+      "cell": "7,6,2",
+      "triangles": 276,
+      "sha256": "f02f6197b94ad7fc1546c10ca6ccc4b9b8285ad101a6a5d0a698c142bc8c7237",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "15-masks-phase68-court-house",
+      "file": "15-masks-phase68-court-house.glb",
+      "sourcePiece": "3425",
+      "sourceGroup": "489",
+      "exactSourceRow": 238220,
+      "cell": "4,4,7",
+      "triangles": 92,
+      "sha256": "76b5cc4ac119b908c8459c8c56bd63e1446e6b3bbe438b9a9514b2b99e421983",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "08-wholecity-low-occupied",
+      "file": "08-wholecity-low-occupied.glb",
+      "sourcePiece": "8270",
+      "sourceGroup": "1059",
+      "exactSourceRow": 243291,
+      "cell": "4,1,7",
+      "triangles": 348,
+      "sha256": "bfb940e56774d502e61b9d392551d94dd19478cb567af32792678d71bcd08e79",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "09-teahill-tall-structural",
+      "file": "09-teahill-tall-structural.glb",
+      "sourcePiece": "45146",
+      "sourceGroup": "5046",
+      "exactSourceRow": 296728,
+      "cell": "0,6,1",
+      "triangles": 460,
+      "sha256": "340a615c1cee0135ab1efee7fe471ed6f3ae4fa4937121a7aceb591b54146614",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "11-teahill-phase75-occupied",
+      "file": "11-teahill-phase75-occupied.glb",
+      "sourcePiece": "45368",
+      "sourceGroup": "5046",
+      "exactSourceRow": 297220,
+      "cell": "0,6,1",
+      "triangles": 204,
+      "sha256": "1df6766eaf94df9b222b6cb5bcb2d76d7a8118ed81dd1d269aec6002d76f01f9",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "10-teahill-phase69-occupied",
+      "file": "10-teahill-phase69-occupied.glb",
+      "sourcePiece": "45377",
+      "sourceGroup": "5046",
+      "exactSourceRow": 297229,
+      "cell": "0,6,1",
+      "triangles": 84,
+      "sha256": "1e15d8253846b987d5a10839f0caa0d869ec719b44b6f7d5ba2870c4339dcba3",
+      "status": "Source-fitted closed candidate, not game installed"
+    },
+    {
+      "design": "13-mills-phase64-upper-tower",
+      "file": "13-mills-phase64-upper-tower.glb",
+      "sourcePiece": "22492",
+      "sourceGroup": "2680",
+      "exactSourceRow": 261176,
+      "cell": "7,5,5",
+      "triangles": 652,
+      "sha256": "4c8c58ba907b20b6b747a2c7fd44fe9624ecad8a1705e4b63e2d80b6c4b3b8df",
+      "status": "Source-fitted closed candidate, not game installed"
+    }
+  ]
+}

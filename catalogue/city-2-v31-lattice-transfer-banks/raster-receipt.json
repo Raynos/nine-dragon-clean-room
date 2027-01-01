@@ -1,0 +1,127 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide actual native scene geometry CPU depth raster, recorded source camera, current native desktop cell and conservative cover masking; no live shader or gameplay; actual GLBs isolated separately.",
+  "results": {
+    "archive-wide-2000ms": {
+      "sourceVisibleStockPixels": 3398,
+      "candidatePixels": 3377,
+      "stockPixelsRevealingExistingDepth": 21,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 951,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 625,
+        "4": 83,
+        "5": 240,
+        "6": 3
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "archive-wide-4000ms": {
+      "sourceVisibleStockPixels": 3039,
+      "candidatePixels": 2742,
+      "stockPixelsRevealingExistingDepth": 297,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1887,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 1887,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "harbour-wide-6000ms": {
+      "sourceVisibleStockPixels": 3447,
+      "candidatePixels": 3068,
+      "stockPixelsRevealingExistingDepth": 379,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 2083,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 317,
+        "2": 1766,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "harbour-dive-4500ms": {
+      "sourceVisibleStockPixels": 7651,
+      "candidatePixels": 6311,
+      "stockPixelsRevealingExistingDepth": 1340,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 3546,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 3546,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "matched-archive-wide-2000ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "538b920e7aa3735f109f6e29945f45cf4c84da7fdb5b1f11a0224df2712517af"
+    },
+    {
+      "file": "matched-archive-wide-4000ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "d641e3a29bcb6aac5eb04b1d56f7cbfbba82540140109d74a1d0023b558f400b"
+    },
+    {
+      "file": "matched-harbour-dive-4500ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "da1378da26032422127e453e023114413bb4118638307fcb1e5f450b63b24b43"
+    },
+    {
+      "file": "matched-harbour-wide-6000ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "f5d337fb487ff87ade6f94a79ff3875d2dd18384ebf6ff69154ca0b7dec87758"
+    },
+    {
+      "file": "model-board-01.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "aa7b5ba48590351c7eab0ece5186f962dddba7422e462f00f3b997c0939b3879"
+    },
+    {
+      "file": "model-board-02.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "29588c5a171d4bb045f322a68b8d87fadafbec2f29fc508d6db437d782d99c20"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "deltas": {
+    "wide": {
+      "pixels": 927200,
+      "changedAtLeast1Channel8bit": 12142,
+      "changedAtLeast8Channel8bit": 6634,
+      "changedAtLeast16Channel8bit": 5438,
+      "ratioAtLeast8": 0.007154874892148404
+    },
+    "detail": {
+      "pixels": 927200,
+      "changedAtLeast1Channel8bit": 29984,
+      "changedAtLeast8Channel8bit": 19799,
+      "changedAtLeast16Channel8bit": 16539,
+      "ratioAtLeast8": 0.021353537532355478
+    }
+  },
+  "scope": "Pixel change in exact matched CPU offline raster, not production live frame. Target projected coverage quite small; conservative guarding reduces material changes. Do not claim complete city backdrop fix."
+}

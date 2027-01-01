@@ -1,0 +1,69 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "scope": "Actual Vite compile of exact source cityWalls/facade with optional real-valued phase/parent normal and measured recess depth. No actual shader runtime or GPU proof.",
+  "compiledModules": [
+    "pages/city/facade.ts",
+    "pages/city/fronts.ts",
+    "pages/city/letters.ts",
+    "pages/city/look.ts",
+    "pages/city/tenement.ts",
+    "src/actors/camera.ts",
+    "src/actors/steady.ts",
+    "src/core/canvas-roof.ts",
+    "src/core/ends.ts",
+    "src/core/frees.ts",
+    "src/core/hook.ts",
+    "src/core/physics.ts",
+    "src/core/place.ts",
+    "src/core/rng.ts",
+    "src/core/space.ts",
+    "src/core/world-stamp.ts",
+    "src/draw/bounds.ts",
+    "src/draw/in-cube.ts",
+    "src/draw/indexed.ts",
+    "src/draw/one-build.ts",
+    "src/draw/shared.ts",
+    "src/draw/uploaded.ts",
+    "src/draw/wall-tiles.ts",
+    "src/draw/whole.ts",
+    "src/look/common.ts",
+    "src/look/letters/signs.css",
+    "src/look/light/reflections.ts",
+    "src/look/noise.ts",
+    "src/look/price.ts",
+    "src/look/signs.ts",
+    "src/look/tsl.ts",
+    "src/metrics.ts",
+    "src/page/cells.ts",
+    "src/page/draw.ts",
+    "src/page/land.ts",
+    "src/page/pieces.ts",
+    "src/page/rock.ts"
+  ],
+  "outputs": [
+    {
+      "path": "index.html",
+      "sha256": "7da6ebcb0d995ba6ab4670938eaa003fe293f4844e168a969aa6d26f8b100092"
+    },
+    {
+      "path": "source-modules.json",
+      "sha256": "a5e2e20ff4651885c8b30efff18fb727fed6c6ed0d13199eeea6c055456b75c3"
+    },
+    {
+      "path": "assets/song-B6EVntuw.woff2",
+      "sha256": "f21a71915a754fd3c9a840a4d7ab541a85516abe973952a46a8c46391ad425c8"
+    },
+    {
+      "path": "assets/signs-B8YP6-VA.css",
+      "sha256": "f9ed497b7ad9737d6a5680ff976307395e0856f1c77e9ba7d75e73c61a252fbf"
+    },
+    {
+      "path": "assets/kai-C4L5ZMfm.woff2",
+      "sha256": "76c91029a856e3a1b2c190291e3449c8ba63360082fe7ad290ca765b1b1c0ce7"
+    },
+    {
+      "path": "assets/index-BgxWgiW3.js",
+      "sha256": "5a6da53c8cbbf674a9622138df138408902555c007e10ef72bd8fd5afa3181ef"
+    }
+  ]
+}

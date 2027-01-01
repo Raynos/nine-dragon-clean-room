@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 160,
+  "sourceFaces": 40,
+  "oldFullStripCandidateTriangles": 5260,
+  "newConstrainedCandidateTriangles": 5264,
+  "actualNonPlanarGuardRectangleChecks": 1607472,
+  "designs": {
+    "05-double-well-ceramic-base": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 40,
+      "candidateTriangles": 1214,
+      "candidateVertices": 632,
+      "pocketM2": 275.23848174545225
+    },
+    "01-deep-fluted-terracotta-pilaster": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 40,
+      "candidateTriangles": 812,
+      "candidateVertices": 432,
+      "pocketM2": 266.8877012654564
+    },
+    "02-stepped-copper-sill-spandrel": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 40,
+      "candidateTriangles": 976,
+      "candidateVertices": 512,
+      "pocketM2": 141.35678528969828
+    },
+    "03-octagonal-limestone-ashlar": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 40,
+      "candidateTriangles": 1374,
+      "candidateVertices": 712,
+      "pocketM2": 257.6960311402761
+    },
+    "04-chevron-braced-panel": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 40,
+      "candidateTriangles": 888,
+      "candidateVertices": 472,
+      "pocketM2": 241.57881511642734
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}
