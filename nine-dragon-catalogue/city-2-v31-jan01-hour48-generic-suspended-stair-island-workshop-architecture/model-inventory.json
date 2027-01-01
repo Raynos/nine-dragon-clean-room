@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic suspended plank terrace, enclosed masonry stair and crossway, paired occupied island houses, upper gilded private hall and lower tiled workshop architectural assemblies. Standalone models only; local geometry checks do not imply gameplay, game placement or structural engineering.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 48016,
+  "closedPositiveConstructionComponents": 2902,
+  "localOpeningAndRouteChecks": 206,
+  "totalGLBBytes": 4918432,
+  "models": [
+    {
+      "file": "01-cliff-suspended-four-line-plank-terrace.glb",
+      "sha256": "4191bf4be5931fd795e96f8be9a92893b50f771936451aa00efe9a7d01a7f2d7",
+      "bytes": 506708,
+      "triangles": 3412,
+      "closedPositiveConstructionComponents": 119,
+      "genericLocalOpeningAndRouteChecks": 2,
+      "embeddedOriginalProceduralPBRMaps": 16,
+      "localBoundsM": [
+        [
+          -5.360000133514404,
+          0.0,
+          -6.210000038146973
+        ],
+        [
+          10.961920738220215,
+          13.567237854003906,
+          6.210000038146973
+        ]
+      ],
+      "actualGeometryDigest": "09cebecb8fb66f5556d46b8fe5654fe941695e13538b4ee4a046d9631feafff7",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-enclosed-warm-masonry-stair-tunnel-and-crossway.glb",
+      "sha256": "b000b1842c5cfaab848120d399b77d4fe06a0aa64ad2a9d52a9631ab54412014",
+      "bytes": 453576,
+      "triangles": 2908,
+      "closedPositiveConstructionComponents": 189,
+      "genericLocalOpeningAndRouteChecks": 37,
+      "embeddedOriginalProceduralPBRMaps": 16,
+      "localBoundsM": [
+        [
+          -9.664999961853027,
+          -0.04376250132918358,
+          -0.28999999165534973
+        ],
+        [
+          3.8299999237060547,
+          8.630000114440918,
+          32.36000061035156
+        ]
+      ],
+      "actualGeometryDigest": "b680bd03940a8bbf8796a6ccd9cb845153e86b1b17e925b016706e4cdce2a51b",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-paired-occupied-water-island-houses.glb",
+      "sha256": "4cd946e7e65e81a901d9a5be54385bf9cbb934ab09a1a75f8d5ad86bc366f7af",
+      "bytes": 2441996,
+      "triangles": 25800,
+      "closedPositiveConstructionComponents": 1746,
+      "genericLocalOpeningAndRouteChecks": 117,
+      "embeddedOriginalProceduralPBRMaps": 42,
+      "localBoundsM": [
+        [
+          -10.696008682250977,
+          0.0,
+          -6.843050956726074
+        ],
+        [
+          11.670512199401855,
+          12.994999885559082,
+          8.377975463867188
+        ]
+      ],
+      "actualGeometryDigest": "4a9b470ca3e8e4430e1f3d7b1630343a45b244a56fb0a708d73a8ac137414004",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-gilded-long-upper-private-hall-and-counting-rooms.glb",
+      "sha256": "cf5c2c4285691a09fd25bb3d0f97619d7ead5de5b1a2e0fc6c01351d075d64d2",
+      "bytes": 1060144,
+      "triangles": 12904,
+      "closedPositiveConstructionComponents": 750,
+      "genericLocalOpeningAndRouteChecks": 43,
+      "embeddedOriginalProceduralPBRMaps": 16,
+      "localBoundsM": [
+        [
+          -11.104999542236328,
+          0.009999999776482582,
+          -19.5049991607666
+        ],
+        [
+          11.104999542236328,
+          5.460000038146973,
+          19.5049991607666
+        ]
+      ],
+      "actualGeometryDigest": "c953de616ac35f1b8d8bfec601ced67d8dd8dd92dd04a146f3f49b09baed22ac",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-lower-tiled-workshop-bay-bank-and-overhead-chase.glb",
+      "sha256": "31168ecee6d1a715d049951ea167506d80be2a7f2be2821b15a90f5e989e5f41",
+      "bytes": 456008,
+      "triangles": 2992,
+      "closedPositiveConstructionComponents": 98,
+      "genericLocalOpeningAndRouteChecks": 7,
+      "embeddedOriginalProceduralPBRMaps": 16,
+      "localBoundsM": [
+        [
+          -11.350000381469727,
+          0.019999999552965164,
+          -7.0
+        ],
+        [
+          11.350000381469727,
+          6.0,
+          3.049999952316284
+        ]
+      ],
+      "actualGeometryDigest": "7273cacb73f5e56a7ca9598395106745a8afe2625eab095eb1f202c41d579710",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}
