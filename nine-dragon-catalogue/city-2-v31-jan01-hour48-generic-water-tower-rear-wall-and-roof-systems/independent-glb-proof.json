@@ -1,0 +1,122 @@
+[
+  {
+    "file": "weathered-cylindrical-water-tower-upper-enclosure-and-brick-structural-base.glb",
+    "sha256": "f24055804f555296076296d0a0ad9caf1bfe71592bae58ef1bc96b6b181ebb3e",
+    "triangles": 5204,
+    "bytes": 1421808,
+    "materialPrimitives": 6,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -3.7750000953674316,
+        0.0,
+        -3.3499999046325684
+      ],
+      [
+        3.7750000953674316,
+        12.460000038146973,
+        3.3499999046325684
+      ]
+    ]
+  },
+  {
+    "file": "four-separate-occupied-south-temple-terrace-house-frontage-and-mineral-plinth.glb",
+    "sha256": "b524a3d4a8afd78e587bbb3fa8ed6bf2e93002b8fb6e282403d98d08104fd198",
+    "triangles": 6732,
+    "bytes": 2126264,
+    "materialPrimitives": 13,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.449999809265137,
+        0.0,
+        -3.0450000762939453
+      ],
+      [
+        10.449999809265137,
+        14.960000038146973,
+        2.6449999809265137
+      ]
+    ]
+  },
+  {
+    "file": "monumental-dark-stone-gatehouse-rear-wall-with-occupied-upper-cassettes-and-open-passage.glb",
+    "sha256": "07b98c03bf76163f2d9c818fb7d392c5c3c171b078bc82eeb177563b98669520",
+    "triangles": 3248,
+    "bytes": 1593172,
+    "materialPrimitives": 10,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.604999542236328,
+        0.0,
+        -3.759999990463257
+      ],
+      [
+        9.604999542236328,
+        16.264999389648438,
+        3.6549999713897705
+      ]
+    ]
+  },
+  {
+    "file": "large-weathered-flat-roof-tar-and-parapet-structural-terrace-with-exposed-stair-hut.glb",
+    "sha256": "9946f9d92ae223be55c6f203a684c4a26c873f9edf186f971e50b5d1a50ac958",
+    "triangles": 1940,
+    "bytes": 1098816,
+    "materialPrimitives": 6,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999999403953552,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.364999771118164,
+        0.0,
+        -7.164999961853027
+      ],
+      [
+        12.364999771118164,
+        5.29655647277832,
+        7.164999961853027
+      ]
+    ]
+  },
+  {
+    "file": "monumental-red-timber-hall-divider-and-two-fixed-open-architectural-door-leaves.glb",
+    "sha256": "bbb2066c74b47b108dca0b7148dc30a62916be3c3e1437e67807c42d5de3e22a",
+    "triangles": 2688,
+    "bytes": 876932,
+    "materialPrimitives": 6,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.970000267028809,
+        0.0,
+        -2.075000047683716
+      ],
+      [
+        8.970000267028809,
+        8.595000267028809,
+        2.9049999713897705
+      ]
+    ]
+  }
+]

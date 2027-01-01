@@ -1,0 +1,57 @@
+{
+  "scope": "Independent actual generic standard GLB model-only QA, no project source, no installation",
+  "newDistinctDesignFamilies": 5,
+  "actualAngleCount": 10,
+  "actualCanonicalTriangleTotal": 54668,
+  "actualCanonicalGLBByteTotal": 8866152,
+  "groundChecks": 151,
+  "actualRoleChecks": 492,
+  "actualClosedComponentLocalContactWitnesses": 9,
+  "allGroundAndRoleChecksPassed": true,
+  "tenActualBinaryViewsIndependentlyReviewed": true,
+  "closedGeometricEdgeParity": true,
+  "actualEmbeddedPBRMapsVerified": true,
+  "nativeOrInstalled": false,
+  "models": [
+    {
+      "file": "raised-goods-depot-loading-frontage-and-offset-occupied-back-row.glb",
+      "modelSHA256": "3a46ee5c72abc35801092bcc1e3b02a9902000d1a4e1a320d2cfff9aaf974d9d",
+      "frontVisiblePixels": 162801,
+      "obliqueVisiblePixels": 149627,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "file": "train-pier-and-retaining-stair-landing-terrace.glb",
+      "modelSHA256": "e44361e31e2ce478926fa96a99f145be8880e647b4f8d8ec6bb005b1bebfc215",
+      "frontVisiblePixels": 312421,
+      "obliqueVisiblePixels": 244985,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "file": "three-offset-independent-rock-court-galleries.glb",
+      "modelSHA256": "89269884e8dbe49bb52e2853f2ccd5ac13e28d8df79229b5f7bdd759b21f9a80",
+      "frontVisiblePixels": 393656,
+      "obliqueVisiblePixels": 280128,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "file": "six-recessed-industrial-service-portals-and-open-cast-workcourt.glb",
+      "modelSHA256": "d2688b99581b490d4aa6a83f71b8cd53d4afc6e8cb6a1146d66d7df62863ec4c",
+      "frontVisiblePixels": 296027,
+      "obliqueVisiblePixels": 195986,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "file": "long-underdeck-occupied-cliff-street-and-six-blank-bay-backs.glb",
+      "modelSHA256": "d23a52b4c41f09deea16b968f9bc268538349e6f033e1a3a77d937278f514f6c",
+      "frontVisiblePixels": 96336,
+      "obliqueVisiblePixels": 96519,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    }
+  ]
+}

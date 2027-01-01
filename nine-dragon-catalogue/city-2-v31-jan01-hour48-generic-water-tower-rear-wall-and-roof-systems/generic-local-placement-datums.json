@@ -1,0 +1,10 @@
+{
+ "scope":"Independent generic art model-local metre datums, glTF Y-up, not source transforms/route/physical installation.",
+ "models":[
+ {"file":"weathered-cylindrical-water-tower-upper-enclosure-and-brick-structural-base.glb","front":"+Z","foundationY":0,"baseFloorY":0.68,"staticUpperEnclosureBottomY":6.81,"role":"Local brick service base supporting static sculptural upper enclosure; no fluid system"},
+ {"file":"four-separate-occupied-south-temple-terrace-house-frontage-and-mineral-plinth.glb","front":"+Z","foundationY":0,"firstFloorY":0.72,"role":"Four separate occupied stepped house frontage wings over deeper terrace plinth; alternate open and closed doors"},
+ {"file":"monumental-dark-stone-gatehouse-rear-wall-with-occupied-upper-cassettes-and-open-passage.glb","front":"+Z","foundationY":0,"passageFloorY":0.68,"role":"Large load-bearing gatehouse rear mineral wall with actual clear lower central passage and upper occupied façade"},
+ {"file":"large-weathered-flat-roof-tar-and-parapet-structural-terrace-with-exposed-stair-hut.glb","front":"+Z","roofMembraneSurfaceY":0.88,"localStairwellOpeningXZ":[2.0,-1.9,5.25,1.35],"role":"Weathered roof structural slab with real open stairwell and accessible hut, not an entire staircase or state change"},
+ {"file":"monumental-red-timber-hall-divider-and-two-fixed-open-architectural-door-leaves.glb","front":"+Z","foundationY":0,"thresholdFloorY":0.50,"role":"Fixed open-leaf architectural display and dividing wall, no dynamic mechanism"}
+ ]
+}

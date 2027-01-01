@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "full-gilded-lacquer-and-jade-dining-gallery.glb",
+      "SHA256": "152018444214ce05a442606a143547cf3ddf621c8e5136981329f02ab51b11c7",
+      "actualTriangles": 115840,
+      "sharedGeometryAccessorTuples": 21,
+      "actualPerNodeUVPrimitives": 2041,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336686157049641,
+        0.6618998053091135,
+        1.13200592046657
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "long-green-ribbed-open-wire-visitor-passage.glb",
+      "SHA256": "dba01f694cfad852db3a840add3f7f604b2453dc36475e922583c581fb852cd1",
+      "actualTriangles": 86648,
+      "sharedGeometryAccessorTuples": 18,
+      "actualPerNodeUVPrimitives": 1377,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.2017881702795978,
+        0.6520476639794596,
+        1.5626399911050566
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "retained-old-theatre-cleared-street-and-terrace.glb",
+      "SHA256": "c443b0de30693c77c36868f97cf5f08b37622fbe7d922f3653d48088d687d12c",
+      "actualTriangles": 39634,
+      "sharedGeometryAccessorTuples": 31,
+      "actualPerNodeUVPrimitives": 965,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12045832527231054,
+        0.5078348327971383,
+        1.1318301490944098
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "open-gated-market-water-service-courtyard.glb",
+      "SHA256": "3519f9914d5d80ecee10074ec8846b5029efad5d70fa742e3f0c11f7375d7d88",
+      "actualTriangles": 56356,
+      "sharedGeometryAccessorTuples": 27,
+      "actualPerNodeUVPrimitives": 736,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366822939034917,
+        0.6400000839166686,
+        1.131945598194656
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "plank-roof-stationary-anchor-and-net-service-terrace.glb",
+      "SHA256": "77a0ae6e72c5a042e9f05194424ed4b7b66025d8504dc9449bedafdd2230d9e1",
+      "actualTriangles": 73416,
+      "sharedGeometryAccessorTuples": 32,
+      "actualPerNodeUVPrimitives": 1111,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13925870733372292,
+        0.6718576121436747,
+        1.5625812561822583
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

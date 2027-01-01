@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "full-gilded-lacquer-and-jade-dining-gallery.glb",
+      "actualGLBSHA256": "152018444214ce05a442606a143547cf3ddf621c8e5136981329f02ab51b11c7",
+      "actualClosedComponentNodes": 2041,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "long-green-ribbed-open-wire-visitor-passage.glb",
+      "actualGLBSHA256": "dba01f694cfad852db3a840add3f7f604b2453dc36475e922583c581fb852cd1",
+      "actualClosedComponentNodes": 1377,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "retained-old-theatre-cleared-street-and-terrace.glb",
+      "actualGLBSHA256": "c443b0de30693c77c36868f97cf5f08b37622fbe7d922f3653d48088d687d12c",
+      "actualClosedComponentNodes": 965,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "open-gated-market-water-service-courtyard.glb",
+      "actualGLBSHA256": "3519f9914d5d80ecee10074ec8846b5029efad5d70fa742e3f0c11f7375d7d88",
+      "actualClosedComponentNodes": 736,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "plank-roof-stationary-anchor-and-net-service-terrace.glb",
+      "actualGLBSHA256": "77a0ae6e72c5a042e9f05194424ed4b7b66025d8504dc9449bedafdd2230d9e1",
+      "actualClosedComponentNodes": 1111,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

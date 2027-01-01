@@ -1,0 +1,5305 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "weathered-cylindrical-water-tower-upper-enclosure-and-brick-structural-base.glb",
+      "actualSHA256": "f24055804f555296076296d0a0ad9caf1bfe71592bae58ef1bc96b6b181ebb3e",
+      "tests": [
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            -0.58,
+            1.05,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            -0.6599999999999999,
+            0.9700000000000001,
+            1.25
+          ],
+          "localMax": [
+            -0.49999999999999994,
+            1.1300000000000001,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            -0.58,
+            2.34,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            -0.6599999999999999,
+            2.26,
+            1.25
+          ],
+          "localMax": [
+            -0.49999999999999994,
+            2.42,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            -0.58,
+            2.92,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            -0.6599999999999999,
+            2.84,
+            1.25
+          ],
+          "localMax": [
+            -0.49999999999999994,
+            3.0,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            -0.58,
+            1.15,
+            -1.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            -0.58,
+            1.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            -0.58,
+            1.15,
+            1.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            0.0,
+            1.05,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            -0.08,
+            0.9700000000000001,
+            1.25
+          ],
+          "localMax": [
+            0.08,
+            1.1300000000000001,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            0.0,
+            2.34,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            -0.08,
+            2.26,
+            1.25
+          ],
+          "localMax": [
+            0.08,
+            2.42,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            0.0,
+            2.92,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            -0.08,
+            2.84,
+            1.25
+          ],
+          "localMax": [
+            0.08,
+            3.0,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            0.0,
+            1.15,
+            -1.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            0.0,
+            1.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            0.0,
+            1.15,
+            1.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            0.58,
+            1.05,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            0.49999999999999994,
+            0.9700000000000001,
+            1.25
+          ],
+          "localMax": [
+            0.6599999999999999,
+            1.1300000000000001,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            0.58,
+            2.34,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            0.49999999999999994,
+            2.26,
+            1.25
+          ],
+          "localMax": [
+            0.6599999999999999,
+            2.42,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open lower weathered structural service entrance",
+          "localOrigin": [
+            0.58,
+            2.92,
+            3.35
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.9,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local base service clear interior portal volume",
+          "localMin": [
+            0.49999999999999994,
+            2.84,
+            1.25
+          ],
+          "localMax": [
+            0.6599999999999999,
+            3.0,
+            2.98
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            0.58,
+            1.15,
+            -1.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            0.58,
+            1.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous structural water tower base floor",
+          "localOrigin": [
+            0.58,
+            1.15,
+            1.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-weathered-mineral-footing",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            3.8,
+            7.55,
+            0.0
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            3.8,
+            9.35,
+            0.0
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            3.8,
+            11.1,
+            0.0
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.6870057685088806,
+            7.55,
+            2.68700576850888
+          ],
+          "localDirection": [
+            -0.7071067811865476,
+            0.0,
+            -0.7071067811865475
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.6870057685088806,
+            9.35,
+            2.68700576850888
+          ],
+          "localDirection": [
+            -0.7071067811865476,
+            0.0,
+            -0.7071067811865475
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.6870057685088806,
+            11.1,
+            2.68700576850888
+          ],
+          "localDirection": [
+            -0.7071067811865476,
+            0.0,
+            -0.7071067811865475
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.326828918379971e-16,
+            7.55,
+            3.8
+          ],
+          "localDirection": [
+            -6.123233995736766e-17,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.326828918379971e-16,
+            9.35,
+            3.8
+          ],
+          "localDirection": [
+            -6.123233995736766e-17,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.326828918379971e-16,
+            11.1,
+            3.8
+          ],
+          "localDirection": [
+            -6.123233995736766e-17,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -2.68700576850888,
+            7.55,
+            2.6870057685088806
+          ],
+          "localDirection": [
+            0.7071067811865475,
+            0.0,
+            -0.7071067811865476
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -2.68700576850888,
+            9.35,
+            2.6870057685088806
+          ],
+          "localDirection": [
+            0.7071067811865475,
+            0.0,
+            -0.7071067811865476
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -2.68700576850888,
+            11.1,
+            2.6870057685088806
+          ],
+          "localDirection": [
+            0.7071067811865475,
+            0.0,
+            -0.7071067811865476
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -3.8,
+            7.55,
+            4.653657836759942e-16
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            -1.2246467991473532e-16
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -3.8,
+            9.35,
+            4.653657836759942e-16
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            -1.2246467991473532e-16
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -3.8,
+            11.1,
+            4.653657836759942e-16
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            -1.2246467991473532e-16
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -2.687005768508881,
+            7.55,
+            -2.68700576850888
+          ],
+          "localDirection": [
+            0.7071067811865477,
+            0.0,
+            0.7071067811865475
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -2.687005768508881,
+            9.35,
+            -2.68700576850888
+          ],
+          "localDirection": [
+            0.7071067811865477,
+            0.0,
+            0.7071067811865475
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -2.687005768508881,
+            11.1,
+            -2.68700576850888
+          ],
+          "localDirection": [
+            0.7071067811865477,
+            0.0,
+            0.7071067811865475
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -6.980486755139912e-16,
+            7.55,
+            -3.8
+          ],
+          "localDirection": [
+            1.8369701987210297e-16,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -6.980486755139912e-16,
+            9.35,
+            -3.8
+          ],
+          "localDirection": [
+            1.8369701987210297e-16,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            -6.980486755139912e-16,
+            11.1,
+            -3.8
+          ],
+          "localDirection": [
+            1.8369701987210297e-16,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tower-old-green-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.6870057685088797,
+            7.55,
+            -2.687005768508881
+          ],
+          "localDirection": [
+            -0.7071067811865474,
+            0.0,
+            0.7071067811865477
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.6870057685088797,
+            9.35,
+            -2.687005768508881
+          ],
+          "localDirection": [
+            -0.7071067811865474,
+            0.0,
+            0.7071067811865477
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed static cylindrical upper shell original art surface",
+          "localOrigin": [
+            2.6870057685088797,
+            11.1,
+            -2.687005768508881
+          ],
+          "localDirection": [
+            -0.7071067811865474,
+            0.0,
+            0.7071067811865477
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tower-old-russet-tank-metal",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            -0.85,
+            13.1,
+            -0.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            -0.85,
+            13.1,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            -0.85,
+            13.1,
+            0.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            0.0,
+            13.1,
+            -0.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            0.0,
+            13.1,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            0.0,
+            13.1,
+            0.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            0.85,
+            13.1,
+            -0.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            0.85,
+            13.1,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual closed broad weather cap upper enclosure",
+          "localOrigin": [
+            0.85,
+            13.1,
+            0.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "tower-dull-tank-lid",
+          "passed": true
+        },
+        {
+          "test": "actual upper shell and support beam direct measured local interface contact",
+          "localX": -1.35,
+          "localZ": -1.8,
+          "actualBeamUpperHit": 6.820000171661377,
+          "actualShellLowerHit": 6.80999994277954,
+          "measuredGapMeters": -0.010000228881836826,
+          "passed": true
+        },
+        {
+          "test": "actual upper shell and support beam direct measured local interface contact",
+          "localX": -1.35,
+          "localZ": -0.42,
+          "actualBeamUpperHit": 6.820000171661377,
+          "actualShellLowerHit": 6.809999942779541,
+          "measuredGapMeters": -0.010000228881835938,
+          "passed": true
+        },
+        {
+          "test": "actual upper shell and support beam direct measured local interface contact",
+          "localX": -1.35,
+          "localZ": 0.42,
+          "actualBeamUpperHit": 6.820000171661377,
+          "actualShellLowerHit": 6.809999942779541,
+          "measuredGapMeters": -0.010000228881835938,
+          "passed": true
+        },
+        {
+          "test": "actual upper shell and support beam direct measured local interface contact",
+          "localX": -1.35,
+          "localZ": 1.8,
+          "actualBeamUpperHit": 6.820000171661377,
+          "actualShellLowerHit": 6.809999942779541,
+          "measuredGapMeters": -0.010000228881835938,
+          "passed": true
+        },
+        {
+          "test": "actual upper shell and support beam direct measured local interface contact",
+          "localX": 1.35,
+          "localZ": -1.8,
+          "actualBeamUpperHit": 6.820000171661377,
+          "actualShellLowerHit": 6.809999942779541,
+          "measuredGapMeters": -0.010000228881835938,
+          "passed": true
+        },
+        {
+          "test": "actual upper shell and support beam direct measured local interface contact",
+          "localX": 1.35,
+          "localZ": -0.42,
+          "actualBeamUpperHit": 6.820000171661377,
+          "actualShellLowerHit": 6.809999942779541,
+          "measuredGapMeters": -0.010000228881835938,
+          "passed": true
+        },
+        {
+          "test": "actual upper shell and support beam direct measured local interface contact",
+          "localX": 1.35,
+          "localZ": 0.42,
+          "actualBeamUpperHit": 6.820000171661377,
+          "actualShellLowerHit": 6.809999942779541,
+          "measuredGapMeters": -0.010000228881835938,
+          "passed": true
+        },
+        {
+          "test": "actual upper shell and support beam direct measured local interface contact",
+          "localX": 1.35,
+          "localZ": 1.8,
+          "actualBeamUpperHit": 6.820000171661377,
+          "actualShellLowerHit": 6.809999942779541,
+          "measuredGapMeters": -0.010000228881835938,
+          "passed": true
+        },
+        {
+          "test": "actual fixed transverse short supporting knee endpoint at upper foot or beam",
+          "localOrigin": [
+            -2.39,
+            7.15,
+            -2.06
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "tower-dull-iron-seam",
+          "passed": true
+        },
+        {
+          "test": "actual fixed transverse short supporting knee endpoint at upper foot or beam",
+          "localOrigin": [
+            -1.45,
+            7.15,
+            -2.06
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "tower-dull-iron-seam",
+          "passed": true
+        },
+        {
+          "test": "actual fixed transverse short supporting knee endpoint at upper foot or beam",
+          "localOrigin": [
+            -2.39,
+            7.15,
+            2.06
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "tower-dull-iron-seam",
+          "passed": true
+        },
+        {
+          "test": "actual fixed transverse short supporting knee endpoint at upper foot or beam",
+          "localOrigin": [
+            -1.45,
+            7.15,
+            2.06
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "tower-dull-iron-seam",
+          "passed": true
+        },
+        {
+          "test": "actual fixed transverse short supporting knee endpoint at upper foot or beam",
+          "localOrigin": [
+            2.39,
+            7.15,
+            -2.06
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "tower-dull-iron-seam",
+          "passed": true
+        },
+        {
+          "test": "actual fixed transverse short supporting knee endpoint at upper foot or beam",
+          "localOrigin": [
+            1.45,
+            7.15,
+            -2.06
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "tower-dull-iron-seam",
+          "passed": true
+        },
+        {
+          "test": "actual fixed transverse short supporting knee endpoint at upper foot or beam",
+          "localOrigin": [
+            2.39,
+            7.15,
+            2.06
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "tower-dull-iron-seam",
+          "passed": true
+        },
+        {
+          "test": "actual fixed transverse short supporting knee endpoint at upper foot or beam",
+          "localOrigin": [
+            1.45,
+            7.15,
+            2.06
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "tower-dull-iron-seam",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "four-separate-occupied-south-temple-terrace-house-frontage-and-mineral-plinth.glb",
+      "actualSHA256": "b524a3d4a8afd78e587bbb3fa8ed6bf2e93002b8fb6e282403d98d08104fd198",
+      "tests": [
+        {
+          "test": "actual separate open lower occupied house door",
+          "localOrigin": [
+            -9.075,
+            1.2,
+            2.3200000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate open lower occupied house door",
+          "localOrigin": [
+            -9.075,
+            2.3,
+            2.3200000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate open lower occupied house door",
+          "localOrigin": [
+            -8.524999999999999,
+            1.2,
+            2.3200000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate open lower occupied house door",
+          "localOrigin": [
+            -8.524999999999999,
+            2.3,
+            2.3200000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            -9.024999999999999,
+            7.712,
+            2.4000000000000004
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            -6.725,
+            7.712,
+            2.4000000000000004
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual connected deep occupied frontage floor plate",
+          "localOrigin": [
+            -8.625,
+            1.1,
+            -0.78
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous independent vernacular roof enclosure",
+          "localOrigin": [
+            -8.625,
+            9.76,
+            -0.76
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual connected deep occupied frontage floor plate",
+          "localOrigin": [
+            -7.0249999999999995,
+            1.1,
+            -0.78
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous independent vernacular roof enclosure",
+          "localOrigin": [
+            -7.0249999999999995,
+            9.76,
+            -0.76
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual intentionally closed lower occupied house door",
+          "localOrigin": [
+            -3.912499999999999,
+            1.2,
+            2.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual intentionally closed lower occupied house door",
+          "localOrigin": [
+            -3.912499999999999,
+            2.3,
+            2.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual intentionally closed lower occupied house door",
+          "localOrigin": [
+            -3.2909999999999995,
+            1.2,
+            2.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual intentionally closed lower occupied house door",
+          "localOrigin": [
+            -3.2909999999999995,
+            2.3,
+            2.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            -3.855999999999999,
+            6.8759999999999994,
+            3.02
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            -1.256999999999999,
+            6.8759999999999994,
+            3.02
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            -3.855999999999999,
+            10.926,
+            3.02
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            -1.256999999999999,
+            10.926,
+            3.02
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual connected deep occupied frontage floor plate",
+          "localOrigin": [
+            -3.299999999999999,
+            1.1,
+            -0.15999999999999998
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous independent vernacular roof enclosure",
+          "localOrigin": [
+            -3.299999999999999,
+            12.71,
+            -0.13999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual connected deep occupied frontage floor plate",
+          "localOrigin": [
+            -1.699999999999999,
+            1.1,
+            -0.15999999999999998
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous independent vernacular roof enclosure",
+          "localOrigin": [
+            -1.699999999999999,
+            12.71,
+            -0.13999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual separate open lower occupied house door",
+          "localOrigin": [
+            1.525000000000001,
+            1.2,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate open lower occupied house door",
+          "localOrigin": [
+            1.525000000000001,
+            2.3,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate open lower occupied house door",
+          "localOrigin": [
+            2.053000000000001,
+            1.2,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual separate open lower occupied house door",
+          "localOrigin": [
+            2.053000000000001,
+            2.3,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            1.573000000000001,
+            8.206,
+            2.26
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            3.781000000000001,
+            8.206,
+            2.26
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual connected deep occupied frontage floor plate",
+          "localOrigin": [
+            1.925000000000001,
+            1.1,
+            -0.9199999999999999
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous independent vernacular roof enclosure",
+          "localOrigin": [
+            1.925000000000001,
+            10.41,
+            -0.8999999999999999
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual connected deep occupied frontage floor plate",
+          "localOrigin": [
+            3.5250000000000012,
+            1.1,
+            -0.9199999999999999
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous independent vernacular roof enclosure",
+          "localOrigin": [
+            3.5250000000000012,
+            10.41,
+            -0.8999999999999999
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual intentionally closed lower occupied house door",
+          "localOrigin": [
+            6.425000000000002,
+            1.2,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual intentionally closed lower occupied house door",
+          "localOrigin": [
+            6.425000000000002,
+            2.3,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual intentionally closed lower occupied house door",
+          "localOrigin": [
+            6.997000000000002,
+            1.2,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual intentionally closed lower occupied house door",
+          "localOrigin": [
+            6.997000000000002,
+            2.3,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            6.477000000000001,
+            6.384533333333333,
+            2.73
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            8.869000000000002,
+            6.384533333333333,
+            2.73
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            6.477000000000001,
+            10.1112,
+            2.73
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper occupied house aperture or physical frame",
+          "localOrigin": [
+            8.869000000000002,
+            10.1112,
+            2.73
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-jade-wood",
+          "passed": true
+        },
+        {
+          "test": "actual connected deep occupied frontage floor plate",
+          "localOrigin": [
+            6.925000000000002,
+            1.1,
+            -0.44999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous independent vernacular roof enclosure",
+          "localOrigin": [
+            6.925000000000002,
+            11.74,
+            -0.42999999999999994
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual connected deep occupied frontage floor plate",
+          "localOrigin": [
+            8.525000000000002,
+            1.1,
+            -0.44999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous independent vernacular roof enclosure",
+          "localOrigin": [
+            8.525000000000002,
+            11.74,
+            -0.42999999999999994
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "south-terrace-damp-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "monumental-dark-stone-gatehouse-rear-wall-with-occupied-upper-cassettes-and-open-passage.glb",
+      "actualSHA256": "07b98c03bf76163f2d9c818fb7d392c5c3c171b078bc82eeb177563b98669520",
+      "tests": [
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            -1.75,
+            1.18,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -1.85,
+            1.0799999999999998,
+            -2.6
+          ],
+          "localMax": [
+            -1.65,
+            1.28,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            -1.75,
+            2.55,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -1.85,
+            2.4499999999999997,
+            -2.6
+          ],
+          "localMax": [
+            -1.65,
+            2.65,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            -1.75,
+            4.15,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -1.85,
+            4.050000000000001,
+            -2.6
+          ],
+          "localMax": [
+            -1.65,
+            4.25,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous passage floor support",
+          "localOrigin": [
+            -1.75,
+            1.2,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rear-gate-dark-aged-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            -0.85,
+            1.18,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -0.95,
+            1.0799999999999998,
+            -2.6
+          ],
+          "localMax": [
+            -0.75,
+            1.28,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            -0.85,
+            2.55,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -0.95,
+            2.4499999999999997,
+            -2.6
+          ],
+          "localMax": [
+            -0.75,
+            2.65,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            -0.85,
+            4.15,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -0.95,
+            4.050000000000001,
+            -2.6
+          ],
+          "localMax": [
+            -0.75,
+            4.25,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous passage floor support",
+          "localOrigin": [
+            -0.85,
+            1.2,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rear-gate-dark-aged-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            0.0,
+            1.18,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -0.1,
+            1.0799999999999998,
+            -2.6
+          ],
+          "localMax": [
+            0.1,
+            1.28,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            0.0,
+            2.55,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -0.1,
+            2.4499999999999997,
+            -2.6
+          ],
+          "localMax": [
+            0.1,
+            2.65,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            0.0,
+            4.15,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            -0.1,
+            4.050000000000001,
+            -2.6
+          ],
+          "localMax": [
+            0.1,
+            4.25,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous passage floor support",
+          "localOrigin": [
+            0.0,
+            1.2,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rear-gate-dark-aged-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            0.85,
+            1.18,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            0.75,
+            1.0799999999999998,
+            -2.6
+          ],
+          "localMax": [
+            0.95,
+            1.28,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            0.85,
+            2.55,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            0.75,
+            2.4499999999999997,
+            -2.6
+          ],
+          "localMax": [
+            0.95,
+            2.65,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            0.85,
+            4.15,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            0.75,
+            4.050000000000001,
+            -2.6
+          ],
+          "localMax": [
+            0.95,
+            4.25,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous passage floor support",
+          "localOrigin": [
+            0.85,
+            1.2,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rear-gate-dark-aged-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            1.75,
+            1.18,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            1.65,
+            1.0799999999999998,
+            -2.6
+          ],
+          "localMax": [
+            1.85,
+            1.28,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            1.75,
+            2.55,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            1.65,
+            2.4499999999999997,
+            -2.6
+          ],
+          "localMax": [
+            1.85,
+            2.65,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully open deep lower gatehouse central passage",
+          "localOrigin": [
+            1.75,
+            4.15,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume",
+          "localMin": [
+            1.65,
+            4.050000000000001,
+            -2.6
+          ],
+          "localMax": [
+            1.85,
+            4.25,
+            2.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous passage floor support",
+          "localOrigin": [
+            1.75,
+            1.2,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rear-gate-dark-aged-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            -6.75,
+            8.55,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            -6.05,
+            8.55,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            -2.45,
+            8.55,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            -1.75,
+            8.55,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            1.75,
+            8.55,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            2.45,
+            8.55,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            6.05,
+            8.55,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            6.75,
+            8.55,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual free interior chamber behind upper rear wall",
+          "localMin": [
+            -4.1,
+            7.47,
+            -0.45
+          ],
+          "localMax": [
+            -3.9,
+            10.13,
+            -0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual free interior chamber behind upper rear wall",
+          "localMin": [
+            -0.1,
+            7.47,
+            -0.45
+          ],
+          "localMax": [
+            0.1,
+            10.13,
+            -0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual free interior chamber behind upper rear wall",
+          "localMin": [
+            3.9,
+            7.47,
+            -0.45
+          ],
+          "localMax": [
+            4.1,
+            10.13,
+            -0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            -6.75,
+            13.45,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            -6.05,
+            13.45,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            -2.45,
+            13.45,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            -1.75,
+            13.45,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            1.75,
+            13.45,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            2.45,
+            13.45,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            6.05,
+            13.45,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate occupied window panel or separate trim",
+          "localOrigin": [
+            6.75,
+            13.45,
+            3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual free interior chamber behind upper rear wall",
+          "localMin": [
+            -4.1,
+            12.299999999999999,
+            -0.45
+          ],
+          "localMax": [
+            -3.9,
+            15.100000000000001,
+            -0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual free interior chamber behind upper rear wall",
+          "localMin": [
+            -0.1,
+            12.299999999999999,
+            -0.45
+          ],
+          "localMax": [
+            0.1,
+            15.100000000000001,
+            -0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual free interior chamber behind upper rear wall",
+          "localMin": [
+            3.9,
+            12.299999999999999,
+            -0.45
+          ],
+          "localMax": [
+            4.1,
+            15.100000000000001,
+            -0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            -5.05,
+            2.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "rear-gate-green-stained-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            -5.05,
+            3.3,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "rear-gate-green-stained-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            -5.05,
+            4.2,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "rear-gate-green-stained-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            -7.55,
+            2.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rear-gate-warm-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            -7.55,
+            3.3,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rear-gate-warm-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            -7.55,
+            4.2,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rear-gate-warm-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            5.05,
+            2.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "rear-gate-green-stained-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            5.05,
+            3.3,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "rear-gate-green-stained-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            5.05,
+            4.2,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "rear-gate-green-stained-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            7.55,
+            2.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rear-gate-warm-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            7.55,
+            3.3,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rear-gate-warm-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad chromatic solid lower gatehouse wing structural mineral facing",
+          "localOrigin": [
+            7.55,
+            4.2,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rear-gate-warm-damp-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "large-weathered-flat-roof-tar-and-parapet-structural-terrace-with-exposed-stair-hut.glb",
+      "actualSHA256": "9946f9d92ae223be55c6f203a684c4a26c873f9edf186f971e50b5d1a50ac958",
+      "tests": [
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            2.34,
+            2.05,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            2.28,
+            -0.08,
+            -1.61
+          ],
+          "localMax": [
+            2.4,
+            1.14,
+            -1.49
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            2.34,
+            2.05,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            2.28,
+            -0.08,
+            -0.6599999999999999
+          ],
+          "localMax": [
+            2.4,
+            1.14,
+            -0.54
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            2.34,
+            2.05,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            2.28,
+            -0.08,
+            0.6399999999999999
+          ],
+          "localMax": [
+            2.4,
+            1.14,
+            0.76
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            2.34,
+            2.05,
+            1.12
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            2.28,
+            -0.08,
+            1.06
+          ],
+          "localMax": [
+            2.4,
+            1.14,
+            1.1800000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            3.25,
+            2.05,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            3.19,
+            -0.08,
+            -1.61
+          ],
+          "localMax": [
+            3.31,
+            1.14,
+            -1.49
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            3.25,
+            2.05,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            3.19,
+            -0.08,
+            -0.6599999999999999
+          ],
+          "localMax": [
+            3.31,
+            1.14,
+            -0.54
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            3.25,
+            2.05,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            3.19,
+            -0.08,
+            0.6399999999999999
+          ],
+          "localMax": [
+            3.31,
+            1.14,
+            0.76
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            3.25,
+            2.05,
+            1.12
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            3.19,
+            -0.08,
+            1.06
+          ],
+          "localMax": [
+            3.31,
+            1.14,
+            1.1800000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            4.52,
+            2.05,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            4.46,
+            -0.08,
+            -1.61
+          ],
+          "localMax": [
+            4.579999999999999,
+            1.14,
+            -1.49
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            4.52,
+            2.05,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            4.46,
+            -0.08,
+            -0.6599999999999999
+          ],
+          "localMax": [
+            4.579999999999999,
+            1.14,
+            -0.54
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            4.52,
+            2.05,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            4.46,
+            -0.08,
+            0.6399999999999999
+          ],
+          "localMax": [
+            4.579999999999999,
+            1.14,
+            0.76
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            4.52,
+            2.05,
+            1.12
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            4.46,
+            -0.08,
+            1.06
+          ],
+          "localMax": [
+            4.579999999999999,
+            1.14,
+            1.1800000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            4.96,
+            2.05,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            4.9,
+            -0.08,
+            -1.61
+          ],
+          "localMax": [
+            5.02,
+            1.14,
+            -1.49
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            4.96,
+            2.05,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            4.9,
+            -0.08,
+            -0.6599999999999999
+          ],
+          "localMax": [
+            5.02,
+            1.14,
+            -0.54
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            4.96,
+            2.05,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            4.9,
+            -0.08,
+            0.6399999999999999
+          ],
+          "localMax": [
+            5.02,
+            1.14,
+            0.76
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual completely open structural roof stair aperture below hut",
+          "localOrigin": [
+            4.96,
+            2.05,
+            1.12
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.72,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear opening volume across roof plate thickness",
+          "localMin": [
+            4.9,
+            -0.08,
+            1.06
+          ],
+          "localMax": [
+            5.02,
+            1.14,
+            1.1800000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            3.17,
+            1.25,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            3.17,
+            2.45,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            3.17,
+            3.02,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            3.61,
+            1.25,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            3.61,
+            2.45,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            3.61,
+            3.02,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            4.06,
+            1.25,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            4.06,
+            2.45,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local stair hut entrance",
+          "localOrigin": [
+            4.06,
+            3.02,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -10.0,
+            1.28,
+            -5.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -10.0,
+            1.28,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -10.0,
+            1.28,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -10.0,
+            1.28,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -6.0,
+            1.28,
+            -5.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-faded-bituminous-patch",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -6.0,
+            1.28,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -6.0,
+            1.28,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -6.0,
+            1.28,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -2.0,
+            1.28,
+            -5.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-faded-bituminous-patch",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -2.0,
+            1.28,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -2.0,
+            1.28,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            -2.0,
+            1.28,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            0.0,
+            1.28,
+            -5.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            0.0,
+            1.28,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            0.0,
+            1.28,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            0.0,
+            1.28,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            6.5,
+            1.28,
+            -5.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            6.5,
+            1.28,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            6.5,
+            1.28,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            6.5,
+            1.28,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            9.5,
+            1.28,
+            -5.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            9.5,
+            1.28,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            9.5,
+            1.28,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual physical continuous tar roof structural surface",
+          "localOrigin": [
+            9.5,
+            1.28,
+            4.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "roof-worn-tar-dark",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            -10.0,
+            2.8,
+            -6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            -10.0,
+            2.8,
+            6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            -4.0,
+            2.8,
+            -6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            -4.0,
+            2.8,
+            6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            0.0,
+            2.8,
+            -6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            0.0,
+            2.8,
+            6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            4.0,
+            2.8,
+            -6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            4.0,
+            2.8,
+            6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            10.0,
+            2.8,
+            -6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        },
+        {
+          "test": "actual continuous low parapet coping",
+          "localOrigin": [
+            10.0,
+            2.8,
+            6.87
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "roof-damp-coping",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "monumental-red-timber-hall-divider-and-two-fixed-open-architectural-door-leaves.glb",
+      "actualSHA256": "bbb2066c74b47b108dca0b7148dc30a62916be3c3e1437e67807c42d5de3e22a",
+      "tests": [
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            -1.82,
+            1.1,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -1.94,
+            1.02,
+            -0.9
+          ],
+          "localMax": [
+            -1.7000000000000002,
+            1.1800000000000002,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            -1.82,
+            2.9,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -1.94,
+            2.82,
+            -0.9
+          ],
+          "localMax": [
+            -1.7000000000000002,
+            2.98,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            -1.82,
+            4.87,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -1.94,
+            4.79,
+            -0.9
+          ],
+          "localMax": [
+            -1.7000000000000002,
+            4.95,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous old hall doorway threshold floor",
+          "localOrigin": [
+            -1.82,
+            1.18,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "hall-damp-foundation",
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            -0.95,
+            1.1,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -1.0699999999999998,
+            1.02,
+            -0.9
+          ],
+          "localMax": [
+            -0.83,
+            1.1800000000000002,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            -0.95,
+            2.9,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -1.0699999999999998,
+            2.82,
+            -0.9
+          ],
+          "localMax": [
+            -0.83,
+            2.98,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            -0.95,
+            4.87,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -1.0699999999999998,
+            4.79,
+            -0.9
+          ],
+          "localMax": [
+            -0.83,
+            4.95,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous old hall doorway threshold floor",
+          "localOrigin": [
+            -0.95,
+            1.18,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "hall-damp-foundation",
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            0.0,
+            1.1,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -0.12,
+            1.02,
+            -0.9
+          ],
+          "localMax": [
+            0.12,
+            1.1800000000000002,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            0.0,
+            2.9,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -0.12,
+            2.82,
+            -0.9
+          ],
+          "localMax": [
+            0.12,
+            2.98,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            0.0,
+            4.87,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            -0.12,
+            4.79,
+            -0.9
+          ],
+          "localMax": [
+            0.12,
+            4.95,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous old hall doorway threshold floor",
+          "localOrigin": [
+            0.0,
+            1.18,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-damp-foundation",
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            0.95,
+            1.1,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            0.83,
+            1.02,
+            -0.9
+          ],
+          "localMax": [
+            1.0699999999999998,
+            1.1800000000000002,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            0.95,
+            2.9,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            0.83,
+            2.82,
+            -0.9
+          ],
+          "localMax": [
+            1.0699999999999998,
+            2.98,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            0.95,
+            4.87,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            0.83,
+            4.79,
+            -0.9
+          ],
+          "localMax": [
+            1.0699999999999998,
+            4.95,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous old hall doorway threshold floor",
+          "localOrigin": [
+            0.95,
+            1.18,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "hall-damp-foundation",
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            1.82,
+            1.1,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            1.7000000000000002,
+            1.02,
+            -0.9
+          ],
+          "localMax": [
+            1.94,
+            1.1800000000000002,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            1.82,
+            2.9,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            1.7000000000000002,
+            2.82,
+            -0.9
+          ],
+          "localMax": [
+            1.94,
+            2.98,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete open hall threshold with fixed open side leaves",
+          "localOrigin": [
+            1.82,
+            4.87,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.65,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed central passage volume between red leaves",
+          "localMin": [
+            1.7000000000000002,
+            4.79,
+            -0.9
+          ],
+          "localMax": [
+            1.94,
+            4.95,
+            2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous old hall doorway threshold floor",
+          "localOrigin": [
+            1.82,
+            1.18,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "hall-damp-foundation",
+          "passed": true
+        },
+        {
+          "test": "actual physical fixed red timber open leaf along original local side",
+          "localOrigin": [
+            -2.1100000000000003,
+            1.52,
+            1.7
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual physical fixed red timber open leaf along original local side",
+          "localOrigin": [
+            -2.1100000000000003,
+            3.36,
+            1.7
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual physical fixed red timber open leaf along original local side",
+          "localOrigin": [
+            -2.1100000000000003,
+            4.4,
+            1.7
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual physical fixed red timber open leaf along original local side",
+          "localOrigin": [
+            2.1100000000000003,
+            1.52,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual physical fixed red timber open leaf along original local side",
+          "localOrigin": [
+            2.1100000000000003,
+            3.36,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual physical fixed red timber open leaf along original local side",
+          "localOrigin": [
+            2.1100000000000003,
+            4.4,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-red-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            -7.0,
+            2.15,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            -7.0,
+            4.1,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            -7.0,
+            6.75,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            -3.7,
+            2.15,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            -3.7,
+            4.1,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            -3.7,
+            6.75,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hall-dark-iron-edge",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            3.7,
+            2.15,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            3.7,
+            4.1,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            3.7,
+            6.75,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "hall-dark-iron-edge",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            7.0,
+            2.15,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            7.0,
+            4.1,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        },
+        {
+          "test": "actual broad occupied timber divider field around portal",
+          "localOrigin": [
+            7.0,
+            6.75,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "hall-worn-dark-wood",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

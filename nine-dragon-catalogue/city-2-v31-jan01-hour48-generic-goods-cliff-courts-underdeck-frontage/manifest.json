@@ -1,0 +1,103 @@
+{
+  "scope": "Five original source-neutral large independent urban art assemblies in conventional local metres. No copied source dimensions, source geometry, IDs, placement or installed behavior; static art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 54668,
+  "bytes": 8866152,
+  "models": [
+    {
+      "file": "raised-goods-depot-loading-frontage-and-offset-occupied-back-row.glb",
+      "sha256": "3a46ee5c72abc35801092bcc1e3b02a9902000d1a4e1a320d2cfff9aaf974d9d",
+      "triangles": 8376,
+      "bytes": 1829888,
+      "localBounds": [
+        [
+          -19.399999618530273,
+          -0.30000001192092896,
+          -14.899999618530273
+        ],
+        [
+          19.399999618530273,
+          10.268876075744629,
+          11.199999809265137
+        ]
+      ],
+      "materials": 24
+    },
+    {
+      "file": "train-pier-and-retaining-stair-landing-terrace.glb",
+      "sha256": "e44361e31e2ce478926fa96a99f145be8880e647b4f8d8ec6bb005b1bebfc215",
+      "triangles": 20324,
+      "bytes": 2245496,
+      "localBounds": [
+        [
+          -15.600000381469727,
+          -0.30000001192092896,
+          -10.100000381469727
+        ],
+        [
+          15.600000381469727,
+          19.440000534057617,
+          10.100000381469727
+        ]
+      ],
+      "materials": 15
+    },
+    {
+      "file": "three-offset-independent-rock-court-galleries.glb",
+      "sha256": "89269884e8dbe49bb52e2853f2ccd5ac13e28d8df79229b5f7bdd759b21f9a80",
+      "triangles": 12496,
+      "bytes": 1915020,
+      "localBounds": [
+        [
+          -16.200000762939453,
+          -0.30000001192092896,
+          -9.399999618530273
+        ],
+        [
+          16.200000762939453,
+          21.16200065612793,
+          9.399999618530273
+        ]
+      ],
+      "materials": 20
+    },
+    {
+      "file": "six-recessed-industrial-service-portals-and-open-cast-workcourt.glb",
+      "sha256": "d2688b99581b490d4aa6a83f71b8cd53d4afc6e8cb6a1146d66d7df62863ec4c",
+      "triangles": 5436,
+      "bytes": 1286988,
+      "localBounds": [
+        [
+          -16.399999618530273,
+          -0.30000001192092896,
+          -13.899999618530273
+        ],
+        [
+          16.399999618530273,
+          6.53000020980835,
+          13.899999618530273
+        ]
+      ],
+      "materials": 17
+    },
+    {
+      "file": "long-underdeck-occupied-cliff-street-and-six-blank-bay-backs.glb",
+      "sha256": "d23a52b4c41f09deea16b968f9bc268538349e6f033e1a3a77d937278f514f6c",
+      "triangles": 8036,
+      "bytes": 1588760,
+      "localBounds": [
+        [
+          -22.700000762939453,
+          -0.30000001192092896,
+          -8.5
+        ],
+        [
+          22.700000762939453,
+          5.949999809265137,
+          8.5
+        ]
+      ],
+      "materials": 20
+    }
+  ]
+}

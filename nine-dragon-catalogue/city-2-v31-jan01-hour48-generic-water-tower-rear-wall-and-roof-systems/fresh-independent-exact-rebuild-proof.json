@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent deterministic fresh source-neutral GLB regenerations, exact bitwise binary correspondence after real physical architecture revisions. No source integration/performance.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "weathered-cylindrical-water-tower-upper-enclosure-and-brick-structural-base.glb",
+      "canonicalSHA256": "f24055804f555296076296d0a0ad9caf1bfe71592bae58ef1bc96b6b181ebb3e",
+      "independentFreshSHA256": "f24055804f555296076296d0a0ad9caf1bfe71592bae58ef1bc96b6b181ebb3e",
+      "bytes": 1421808,
+      "bitwiseExact": true
+    },
+    {
+      "file": "four-separate-occupied-south-temple-terrace-house-frontage-and-mineral-plinth.glb",
+      "canonicalSHA256": "b524a3d4a8afd78e587bbb3fa8ed6bf2e93002b8fb6e282403d98d08104fd198",
+      "independentFreshSHA256": "b524a3d4a8afd78e587bbb3fa8ed6bf2e93002b8fb6e282403d98d08104fd198",
+      "bytes": 2126264,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-dark-stone-gatehouse-rear-wall-with-occupied-upper-cassettes-and-open-passage.glb",
+      "canonicalSHA256": "07b98c03bf76163f2d9c818fb7d392c5c3c171b078bc82eeb177563b98669520",
+      "independentFreshSHA256": "07b98c03bf76163f2d9c818fb7d392c5c3c171b078bc82eeb177563b98669520",
+      "bytes": 1593172,
+      "bitwiseExact": true
+    },
+    {
+      "file": "large-weathered-flat-roof-tar-and-parapet-structural-terrace-with-exposed-stair-hut.glb",
+      "canonicalSHA256": "9946f9d92ae223be55c6f203a684c4a26c873f9edf186f971e50b5d1a50ac958",
+      "independentFreshSHA256": "9946f9d92ae223be55c6f203a684c4a26c873f9edf186f971e50b5d1a50ac958",
+      "bytes": 1098816,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-red-timber-hall-divider-and-two-fixed-open-architectural-door-leaves.glb",
+      "canonicalSHA256": "bbb2066c74b47b108dca0b7148dc30a62916be3c3e1437e67807c42d5de3e22a",
+      "independentFreshSHA256": "bbb2066c74b47b108dca0b7148dc30a62916be3c3e1437e67807c42d5de3e22a",
+      "bytes": 876932,
+      "bitwiseExact": true
+    }
+  ]
+}

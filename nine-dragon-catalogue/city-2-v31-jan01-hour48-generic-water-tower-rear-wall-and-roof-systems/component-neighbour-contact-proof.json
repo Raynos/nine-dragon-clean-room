@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "weathered-cylindrical-water-tower-upper-enclosure-and-brick-structural-base.glb",
+      "actualSHA256": "f24055804f555296076296d0a0ad9caf1bfe71592bae58ef1bc96b6b181ebb3e",
+      "positionWeldedActualMeshComponentCount": 129,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "four-separate-occupied-south-temple-terrace-house-frontage-and-mineral-plinth.glb",
+      "actualSHA256": "b524a3d4a8afd78e587bbb3fa8ed6bf2e93002b8fb6e282403d98d08104fd198",
+      "positionWeldedActualMeshComponentCount": 175,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-dark-stone-gatehouse-rear-wall-with-occupied-upper-cassettes-and-open-passage.glb",
+      "actualSHA256": "07b98c03bf76163f2d9c818fb7d392c5c3c171b078bc82eeb177563b98669520",
+      "positionWeldedActualMeshComponentCount": 90,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "large-weathered-flat-roof-tar-and-parapet-structural-terrace-with-exposed-stair-hut.glb",
+      "actualSHA256": "9946f9d92ae223be55c6f203a684c4a26c873f9edf186f971e50b5d1a50ac958",
+      "positionWeldedActualMeshComponentCount": 66,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-red-timber-hall-divider-and-two-fixed-open-architectural-door-leaves.glb",
+      "actualSHA256": "bbb2066c74b47b108dca0b7148dc30a62916be3c3e1437e67807c42d5de3e22a",
+      "positionWeldedActualMeshComponentCount": 94,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

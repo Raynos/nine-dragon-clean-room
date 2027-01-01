@@ -1,0 +1,1086 @@
+{
+  "scope": "Actual embedded original independent generic PBR map bytes, no source game assets. Mean texture SRGB and metallic-roughness pixel distributions; correlations descriptive not a native renderer or image-quality claim.",
+  "uniqueWeatheredMaterialCount": 45,
+  "materials": [
+    {
+      "material": "compound-glazed-ochre-coping",
+      "exactActualBaseColorPNG_SHA256": "872310593e5c6dfa153522892e872665b85b9b34b00bcc5648db1a0625ba5255",
+      "exactActualNormalPNG_SHA256": "a74ae55ec826bf6532d53dc221ff126a323edcaa3365008f2a0e0c15e1ef2ccf",
+      "exactActualMetalRoughPNG_SHA256": "0aace778306705b4913caf4b0a4f911a801e7a2108dea9ff8292920bd32c8eaa",
+      "actualBaseMeanSRGB255": [
+        149.7539520263672,
+        106.31855773925781,
+        53.1613883972168
+      ],
+      "actualMeanSRGBChroma255": 96.6113052368164,
+      "actualRoughnessRange": [
+        0.5411764979362488,
+        0.7399846315383911,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.01568627543747425,
+        0.018478214740753174,
+        0.0235294122248888
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "compound-grey-olive-planks",
+      "exactActualBaseColorPNG_SHA256": "a7bff48b1f081478cac8d412406d85862e829a7c57c1d467ffe801582c19643f",
+      "exactActualNormalPNG_SHA256": "8c892993738ab9a202b87207693c3769e53d2de3a4db93abab55242aa6436ac9",
+      "exactActualMetalRoughPNG_SHA256": "17fdf32afa349093f7dba5b4c6d0e69ea991923f626b71681cffccc08d8551bd",
+      "actualBaseMeanSRGB255": [
+        96.1824951171875,
+        109.561767578125,
+        87.17691040039062
+      ],
+      "actualMeanSRGBChroma255": 22.359649658203125,
+      "actualRoughnessRange": [
+        0.7098039388656616,
+        0.9149248003959656,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "compound-oxided-painted-gate-red",
+      "exactActualBaseColorPNG_SHA256": "5972f8441b2589b769f95d53b31cee47b04421339ee3aac3a96927b4c985411f",
+      "exactActualNormalPNG_SHA256": "f60147b226da2d914f38c5846d70dca88be8cd4a9826bf685ffbc6db4f918490",
+      "exactActualMetalRoughPNG_SHA256": "60697ee72c7a8783621b6149e448defcf0b8ecf070eb86f5b14bc814105336c5",
+      "actualBaseMeanSRGB255": [
+        104.67215728759766,
+        51.56991195678711,
+        33.69194030761719
+      ],
+      "actualMeanSRGBChroma255": 70.9195785522461,
+      "actualRoughnessRange": [
+        0.5215686559677124,
+        0.8211379051208496,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.21568627655506134,
+        0.41853106021881104,
+        0.5843137502670288
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "compound-waterline-dark-patina-tile",
+      "exactActualBaseColorPNG_SHA256": "3334a1883fef456d1ec45345f40b46c31529b8378207600ae3fcee58597547c3",
+      "exactActualNormalPNG_SHA256": "79d604ba48fcaeafff80fdf3e0087733a8589e9d14b935849656653c4727b4ed",
+      "exactActualMetalRoughPNG_SHA256": "3609baa6851abef72f5b6fea2729c53cee017217bb72f87e748b8bea73569aa5",
+      "actualBaseMeanSRGB255": [
+        43.48347091674805,
+        82.13362121582031,
+        72.46324157714844
+      ],
+      "actualMeanSRGBChroma255": 38.6463508605957,
+      "actualRoughnessRange": [
+        0.6313725709915161,
+        0.8198841214179993,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.007843137718737125,
+        0.008746577426791191,
+        0.0117647061124444
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "covered-passage-gray-green-tin",
+      "exactActualBaseColorPNG_SHA256": "13a540b9e771a39231d97f5bdff27ee83e787a4bf249e9fa548b36538eb16e51",
+      "exactActualNormalPNG_SHA256": "aa5ecd541bee4031d6e4e065bc3819ff9037a57c10c4460e2eaadcc0ebb95c11",
+      "exactActualMetalRoughPNG_SHA256": "c6bb25950fed3898d414cdcf2418da5536cc4951c1c5819b28d44faca8309a42",
+      "actualBaseMeanSRGB255": [
+        88.02577209472656,
+        88.55610656738281,
+        77.47223663330078
+      ],
+      "actualMeanSRGBChroma255": 14.502898216247559,
+      "actualRoughnessRange": [
+        0.6117647290229797,
+        0.8563675284385681,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.19607843458652496,
+        0.41379314661026,
+        0.6000000238418579
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "covered-passage-matte-weathered-wires",
+      "exactActualBaseColorPNG_SHA256": "e4426a78b1cda0b7ca50e7fba1a35c27847098f363d0257fbb7cfffcc827b15d",
+      "exactActualNormalPNG_SHA256": "8a393b367d8a1cc9d52da0e99429217a8dd74e641225949408411431c899e76c",
+      "exactActualMetalRoughPNG_SHA256": "698b80c83a285171ce335cf0e93e0c70a19c22a95e3c1109b60e921fa3c7d71f",
+      "actualBaseMeanSRGB255": [
+        106.09841918945312,
+        100.98259735107422,
+        84.77850341796875
+      ],
+      "actualMeanSRGBChroma255": 22.311981201171875,
+      "actualRoughnessRange": [
+        0.4627451002597809,
+        0.7558704018592834,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.20392157137393951,
+        0.39673900604248047,
+        0.5607843399047852
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "covered-passage-old-olive-green-steel",
+      "exactActualBaseColorPNG_SHA256": "663620d2cacc6440a91515b66e33d918951e5ecd561b0c2212a7966596a6a994",
+      "exactActualNormalPNG_SHA256": "915c956e223bef330f0544d1bdd52c77ae1114f0dd9daa3b4e17170ce54f739c",
+      "exactActualMetalRoughPNG_SHA256": "eff93006836fd79d0263d8b35a3474a987dc02be9e1658184f1ff18859798390",
+      "actualBaseMeanSRGB255": [
+        76.40462493896484,
+        89.05386352539062,
+        71.20359802246094
+      ],
+      "actualMeanSRGBChroma255": 21.64190673828125,
+      "actualRoughnessRange": [
+        0.48627451062202454,
+        0.8068931698799133,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.21568627655506134,
+        0.41192805767059326,
+        0.6039215922355652
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "covered-passage-sea-green-timber",
+      "exactActualBaseColorPNG_SHA256": "382a67b1f22901385b15e2e0479ae57212d945714dedc0df3681c20532e07cbe",
+      "exactActualNormalPNG_SHA256": "cc3f1cd937e92d0198fc6cd9d059cb3e88082fe89c8a030803c103d9a92f43a6",
+      "exactActualMetalRoughPNG_SHA256": "c57ca3e37122c44af0d51dc50b79e12774c776b5da8ee7ea450a02fce06a80b7",
+      "actualBaseMeanSRGB255": [
+        89.42822265625,
+        122.8792953491211,
+        102.79894256591797
+      ],
+      "actualMeanSRGBChroma255": 33.46076965332031,
+      "actualRoughnessRange": [
+        0.6980392336845398,
+        0.9209452271461487,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "covered-passage-warm-lamp-enamel",
+      "exactActualBaseColorPNG_SHA256": "741f06f5d2b0498c7aabf09f3481642ea5b124ea0042af35dd58d899ef3d08a8",
+      "exactActualNormalPNG_SHA256": "3fb561e4c9d8f6072b7bc03fc358e9aac3e91503dcef65a4809df7ca8f934b5f",
+      "exactActualMetalRoughPNG_SHA256": "e0265f2f9813d30bbc6b79cf489d40b0450a9cb4fe7454064c2880a1f3eed90e",
+      "actualBaseMeanSRGB255": [
+        186.07037353515625,
+        137.6676483154297,
+        77.2998275756836
+      ],
+      "actualMeanSRGBChroma255": 108.69087219238281,
+      "actualRoughnessRange": [
+        0.47843137383461,
+        0.6800020933151245,
+        0.929411768913269
+      ],
+      "actualMetalnessRange": [
+        0.01568627543747425,
+        0.018613150343298912,
+        0.0235294122248888
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "covered-passage-white-lamp-enamel",
+      "exactActualBaseColorPNG_SHA256": "5b4d39faa2ee088a685a45c9d58ded9b5a4b3708fc61aa38c520e4a609a410e5",
+      "exactActualNormalPNG_SHA256": "231a51c2388b8d7019dd2828617cc3d4c41c16224d9656f41c9a6f5b61af9288",
+      "exactActualMetalRoughPNG_SHA256": "9c6a3bac8e9f2fdfc2ae798d17b806bcbff1b08520e5821f8b8ee8fc4f51a7c7",
+      "actualBaseMeanSRGB255": [
+        183.6551513671875,
+        188.50498962402344,
+        176.3697509765625
+      ],
+      "actualMeanSRGBChroma255": 12.07703971862793,
+      "actualRoughnessRange": [
+        0.45098039507865906,
+        0.649994432926178,
+        0.8705882430076599
+      ],
+      "actualMetalnessRange": [
+        0.01568627543747425,
+        0.018455956131219864,
+        0.0235294122248888
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "gilded-dining-amber-window",
+      "exactActualBaseColorPNG_SHA256": "c0a68cadd18c2fbc9752ad412cb3ce9cc726313b1d686f9624387496051b2b71",
+      "exactActualNormalPNG_SHA256": "db37a3c6611dd0c75c545f4c867cd8ea230632f6168f4500af439c42e745abff",
+      "exactActualMetalRoughPNG_SHA256": "933ceda1ec79f63349bf58a14175a85ecd5eee737bbf718aa6ea4fcc22be6f59",
+      "actualBaseMeanSRGB255": [
+        153.46568298339844,
+        101.57780456542969,
+        47.24787139892578
+      ],
+      "actualMeanSRGBChroma255": 106.23963928222656,
+      "actualRoughnessRange": [
+        0.5882353186607361,
+        0.8099201321601868,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0117647061124444,
+        0.013683483935892582,
+        0.01568627543747425
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "gilded-dining-bone-porcelain",
+      "exactActualBaseColorPNG_SHA256": "1e511f4f707b687ceb7930fe10f4a1ad06f51670e6fb222d81bb4b09dcc9d79f",
+      "exactActualNormalPNG_SHA256": "a313929cc2bfa079a95a7bb42221f76424e564e75a503dc89cf9e0c7f8676c76",
+      "exactActualMetalRoughPNG_SHA256": "c73b06b1290cc1e938e7643112684f98ecb5f51f1b38a4657d02f08300509f1a",
+      "actualBaseMeanSRGB255": [
+        193.31515502929688,
+        183.64236450195312,
+        149.76663208007812
+      ],
+      "actualMeanSRGBChroma255": 43.47418212890625,
+      "actualRoughnessRange": [
+        0.3176470696926117,
+        0.49999934434890747,
+        0.7098039388656616
+      ],
+      "actualMetalnessRange": [
+        0.0117647061124444,
+        0.013812195509672165,
+        0.01568627543747425
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "gilded-dining-dark-lacquer",
+      "exactActualBaseColorPNG_SHA256": "e14efa8985c1de0ae2c6087b8953aeef3316f332fa055011bed439e463af8ea9",
+      "exactActualNormalPNG_SHA256": "ab7984d760074276e2a61e5bb6f9142618ae68bc43e4fa8881c71388875981ba",
+      "exactActualMetalRoughPNG_SHA256": "6f596e59b46ad2384bc6cceda2e3f3a4b7b22ef112d94379bf56cfebf603cadd",
+      "actualBaseMeanSRGB255": [
+        64.84510040283203,
+        42.511634826660156,
+        29.091310501098633
+      ],
+      "actualMeanSRGBChroma255": 35.76504898071289,
+      "actualRoughnessRange": [
+        0.5490196347236633,
+        0.7900025844573975,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.007843137718737125,
+        0.008792594075202942,
+        0.0117647061124444
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "gilded-dining-green-ceramic",
+      "exactActualBaseColorPNG_SHA256": "f215cdf9cbb0d9c0f2a06095447415b5e06e1b06ce454876e0f8d516b3d89f90",
+      "exactActualNormalPNG_SHA256": "6fdc1827676a190b84fcef611d2d06b9a308ceb8886266e5c9519af4bb58317f",
+      "exactActualMetalRoughPNG_SHA256": "4171f8c0da5331dc3c97e35383825619e02f649cf1106f5aa88b05abb6ee116a",
+      "actualBaseMeanSRGB255": [
+        48.3310432434082,
+        101.49195098876953,
+        79.71778106689453
+      ],
+      "actualMeanSRGBChroma255": 53.138187408447266,
+      "actualRoughnessRange": [
+        0.45098039507865906,
+        0.6500025987625122,
+        0.9176470637321472
+      ],
+      "actualMetalnessRange": [
+        0.01568627543747425,
+        0.01840084418654442,
+        0.0235294122248888
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "gilded-dining-muted-lantern-silk",
+      "exactActualBaseColorPNG_SHA256": "3ed342ddad2fb051591e31ce1d3da571183b07e4bc1937d27421a20a3adea41c",
+      "exactActualNormalPNG_SHA256": "e6c531b197589995b550b75fd5e22477c59944b83b2b9ed802f6e431fc42782f",
+      "exactActualMetalRoughPNG_SHA256": "c6720354cbf4d852786c6122bcca556960a787cb5d166fd3d0e65cf462bed46a",
+      "actualBaseMeanSRGB255": [
+        186.64056396484375,
+        70.83966064453125,
+        40.15108108520508
+      ],
+      "actualMeanSRGBChroma255": 146.40438842773438,
+      "actualRoughnessRange": [
+        0.6980392336845398,
+        0.9068297147750854,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "gilded-dining-oxblood-lacquer",
+      "exactActualBaseColorPNG_SHA256": "31197bb07749c08f894dec9d258986ee4cec4ceae6dc1cf4ba9792bc829d8428",
+      "exactActualNormalPNG_SHA256": "713452605c4da7c7311335595c0a98959fb2fe34aefc3430fe8a354555399396",
+      "exactActualMetalRoughPNG_SHA256": "a3559405d9a31f8ac415aeb2e34e312497b1fa6b885a4c3137e979ab585ad8e9",
+      "actualBaseMeanSRGB255": [
+        109.45506286621094,
+        32.43074417114258,
+        22.3734188079834
+      ],
+      "actualMeanSRGBChroma255": 87.04116821289062,
+      "actualRoughnessRange": [
+        0.5686274766921997,
+        0.7799828052520752,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.007843137718737125,
+        0.008940692991018295,
+        0.0117647061124444
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "gilded-dining-patina-gold",
+      "exactActualBaseColorPNG_SHA256": "a88d7321b8ba5678dc4c61199a242a266751a02293482ac11358647841a3ff24",
+      "exactActualNormalPNG_SHA256": "ead66e5bd2de8ad7ff47cdb177d447732bb571da15355de8194dc948101fa0bf",
+      "exactActualMetalRoughPNG_SHA256": "25e89d31e9bd273c75dd0b9b0e71cce0db86c1e11353ba6dd7cf62f5581f1630",
+      "actualBaseMeanSRGB255": [
+        134.51931762695312,
+        93.08512878417969,
+        45.327552795410156
+      ],
+      "actualMeanSRGBChroma255": 89.21166229248047,
+      "actualRoughnessRange": [
+        0.3294117748737335,
+        0.6058810353279114,
+        0.9098039269447327
+      ],
+      "actualMetalnessRange": [
+        0.22745098173618317,
+        0.44593238830566406,
+        0.6352941393852234
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "gilded-dining-red-embossed-fabric",
+      "exactActualBaseColorPNG_SHA256": "51c6222dcaa3b62c5bf0d61a826e1649c514572baa3046d5816164afc3413415",
+      "exactActualNormalPNG_SHA256": "a155fbc304d291efbac93e2c843e76a89a5e9718b96a50c7f22a2376ea96511c",
+      "exactActualMetalRoughPNG_SHA256": "6fe2aa0ea4205f313d3336e22a0b6a0c3969f99f08163a26f23ad4f2acf04fbf",
+      "actualBaseMeanSRGB255": [
+        96.90056610107422,
+        30.717628479003906,
+        33.07684326171875
+      ],
+      "actualMeanSRGBChroma255": 66.1495590209961,
+      "actualRoughnessRange": [
+        0.7333333492279053,
+        0.9332167506217957,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-ceramic-dark-teal",
+      "exactActualBaseColorPNG_SHA256": "3daab16e42babaf62a1c73f717d9c25b41a6a4ecf3dd912f30b4cea22bacc30b",
+      "exactActualNormalPNG_SHA256": "e5a9b54ca2f40443bfa914e6139e717f02ae9664c2cc25ff7ac2325f8dd2f1d1",
+      "exactActualMetalRoughPNG_SHA256": "0e7a3fe41c36608efe19278bc6f649e519dedec9e6767380f0c7a25c3051e9fd",
+      "actualBaseMeanSRGB255": [
+        57.983253479003906,
+        82.136474609375,
+        74.87704467773438
+      ],
+      "actualMeanSRGBChroma255": 24.156801223754883,
+      "actualRoughnessRange": [
+        0.5921568870544434,
+        0.8099460601806641,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0117647061124444,
+        0.013599410653114319,
+        0.01568627543747425
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-ceramic-muted-amber",
+      "exactActualBaseColorPNG_SHA256": "94ae32c0a6a37a5df42a06fd4520fb0cce8db88e02c9ffeb90078fbf16727e10",
+      "exactActualNormalPNG_SHA256": "cbf959f539a1a4ad2de30c0c67594bc4d2680f0f22bf0edecc57be1b6f957f4c",
+      "exactActualMetalRoughPNG_SHA256": "ef7da77bdef6eced66db90a3382f1afaf5f81aa3752bcd06ebfcdea0d69e2a13",
+      "actualBaseMeanSRGB255": [
+        135.25729370117188,
+        96.65705108642578,
+        57.98830032348633
+      ],
+      "actualMeanSRGBChroma255": 77.2887954711914,
+      "actualRoughnessRange": [
+        0.501960813999176,
+        0.7799981236457825,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0117647061124444,
+        0.018270934000611305,
+        0.0235294122248888
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-limestone-dark-damp",
+      "exactActualBaseColorPNG_SHA256": "d35db5dbd2a79683d1cb6f2f252e4f58427fbb8848a083ebb4ba9d5a8c2b4b9b",
+      "exactActualNormalPNG_SHA256": "0ac69213baffd0cad38e9bf8a3550534350c0cccfe108c41982e607ad503f2af",
+      "exactActualMetalRoughPNG_SHA256": "45d890ae08101aca6b8287b44b3ce062d4305071724da5e282d47f366db920be",
+      "actualBaseMeanSRGB255": [
+        85.14408111572266,
+        84.85273742675781,
+        75.1233139038086
+      ],
+      "actualMeanSRGBChroma255": 10.010391235351562,
+      "actualRoughnessRange": [
+        0.7176470756530762,
+        0.9375158548355103,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-limestone-pale-repair",
+      "exactActualBaseColorPNG_SHA256": "a7f9ff11e01823bd8cd78117e5a555904dd79d8ffdfd957541df8bb9379936cc",
+      "exactActualNormalPNG_SHA256": "c7d821ce3399a37ccd9dd7eecbf7fc204dc304ac91ed134b3f722fa902b46e84",
+      "exactActualMetalRoughPNG_SHA256": "b852fab49d3f362f32d5b076fb3c67cb4814b7ceebbee9faadabee893e1dc741",
+      "actualBaseMeanSRGB255": [
+        161.65480041503906,
+        150.61097717285156,
+        125.94636535644531
+      ],
+      "actualMeanSRGBChroma255": 35.69795227050781,
+      "actualRoughnessRange": [
+        0.7176470756530762,
+        0.9157136678695679,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-limestone-warm-course",
+      "exactActualBaseColorPNG_SHA256": "c552d85a6051dd45df2e87584f7bd795f1c30eaea1c0e672191cc5782e57a55e",
+      "exactActualNormalPNG_SHA256": "ab7962595d481d0898a1ebfd1534a28d39a8765105718273817ec2c45acafeb2",
+      "exactActualMetalRoughPNG_SHA256": "0a6972cbd908dfde29187a2b7277a6af3bbc9d4b92fa1ae1f58aeb63326a44bb",
+      "actualBaseMeanSRGB255": [
+        131.15118408203125,
+        122.31942749023438,
+        99.91506958007812
+      ],
+      "actualMeanSRGBChroma255": 31.293537139892578,
+      "actualRoughnessRange": [
+        0.6352941393852234,
+        0.9135981798171997,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-plaster-ivory-wash",
+      "exactActualBaseColorPNG_SHA256": "ffaaa6462f3e4aa9fe43fefa78f610a0b5723c237cefb9bc5d1e8d6a0360fa85",
+      "exactActualNormalPNG_SHA256": "1761af61c2c5fdd4f5428b99a30216eb6876628877e65fd4db311dc4675a6532",
+      "exactActualMetalRoughPNG_SHA256": "8e6649f847fe15df768bdc95adfa24c7128504b0ad5244a18c9663b7f651877c",
+      "actualBaseMeanSRGB255": [
+        156.6462860107422,
+        145.03468322753906,
+        117.39186096191406
+      ],
+      "actualMeanSRGBChroma255": 39.26030731201172,
+      "actualRoughnessRange": [
+        0.7215686440467834,
+        0.9288342595100403,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-plaster-lichen-sage",
+      "exactActualBaseColorPNG_SHA256": "50188088f77311177593bdde0b8764d144f20e919cff36212f354847ecc7cc6e",
+      "exactActualNormalPNG_SHA256": "bf27ca04b758a18bd2a4e0defbb2980c2d9012f18d42d9a168b11144f794d589",
+      "exactActualMetalRoughPNG_SHA256": "4f4303d08aacc3fd37e94bf430e909bce62fd4a2189bf2cfd0cc31b0fb86ae45",
+      "actualBaseMeanSRGB255": [
+        86.08228302001953,
+        99.37945556640625,
+        87.55105590820312
+      ],
+      "actualMeanSRGBChroma255": 13.737930297851562,
+      "actualRoughnessRange": [
+        0.6941176652908325,
+        0.9367322325706482,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-plaster-warm-ochre-wash",
+      "exactActualBaseColorPNG_SHA256": "a6c94ffed52fcb03981bec6c526cde6cf7872034a9650c0dce5efd590952cd7e",
+      "exactActualNormalPNG_SHA256": "9cd6ea958ef6d298a271f13bb6b144e06cd8c328ed5d6f41828856fa838b6fe3",
+      "exactActualMetalRoughPNG_SHA256": "de214f2243b43800820ab5345c35536fb309311542e23f1003e59df7b69a160b",
+      "actualBaseMeanSRGB255": [
+        131.23802185058594,
+        112.96485900878906,
+        80.87935638427734
+      ],
+      "actualMeanSRGBChroma255": 50.379276275634766,
+      "actualRoughnessRange": [
+        0.7372549176216125,
+        0.936958909034729,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-steel-oxide-brown",
+      "exactActualBaseColorPNG_SHA256": "cc74129f3ee7d7c37933ac3cf044a008b1973b66a38f0c7a46be613498849fcf",
+      "exactActualNormalPNG_SHA256": "543f1516e0338ea2c5f4e1b682644e54e240019d9c95167c23a6a1146e9e4bf5",
+      "exactActualMetalRoughPNG_SHA256": "086a53e312249bff412a49a0e272cf875a16ac38a5df7abb375f3734437e98a4",
+      "actualBaseMeanSRGB255": [
+        81.46851348876953,
+        63.50381088256836,
+        49.07037353515625
+      ],
+      "actualMeanSRGBChroma255": 32.4122200012207,
+      "actualRoughnessRange": [
+        0.5411764979362488,
+        0.7709522247314453,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.239215686917305,
+        0.47572746872901917,
+        0.6627451181411743
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": -0.9311509888935369,
+      "actualRedMinusBlueToRoughnessCorrelation": 0.9476682251010188
+    },
+    {
+      "material": "heritage-steel-oxide-graphite",
+      "exactActualBaseColorPNG_SHA256": "86c339b494d55b0d7af4898d19a649bb7686a03453a639a30e540e1cabc4e55d",
+      "exactActualNormalPNG_SHA256": "4334eaa8ef143d44703c113c9c16a26b904d935236e92949403f2645ffd681de",
+      "exactActualMetalRoughPNG_SHA256": "7040a65f43662a9f510685e5b7a266ad64789eef0af01efaa7db84caf2e3c828",
+      "actualBaseMeanSRGB255": [
+        59.6175651550293,
+        54.87982940673828,
+        48.74857711791992
+      ],
+      "actualMeanSRGBChroma255": 12.295974731445312,
+      "actualRoughnessRange": [
+        0.49803921580314636,
+        0.7445787191390991,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.25882354378700256,
+        0.5072234869003296,
+        0.7176470756530762
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": -0.9715150792791986,
+      "actualRedMinusBlueToRoughnessCorrelation": 0.9619447087308004
+    },
+    {
+      "material": "heritage-steel-oxide-green",
+      "exactActualBaseColorPNG_SHA256": "9f93b876a2193bc4171617aff4e8f95a1d9b507cd1d5b642e954dce5830fff28",
+      "exactActualNormalPNG_SHA256": "523c3dddcb6d7c7b516a2a853e5a11778eed4c702a42455d613a0f91562313fb",
+      "exactActualMetalRoughPNG_SHA256": "82ca1517889c022448474d5698dc033882f16d7e97213045ed57dd01b61bfcd0",
+      "actualBaseMeanSRGB255": [
+        68.17215728759766,
+        73.06916809082031,
+        58.53975296020508
+      ],
+      "actualMeanSRGBChroma255": 17.597000122070312,
+      "actualRoughnessRange": [
+        0.5372549295425415,
+        0.7949836254119873,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.22745098173618317,
+        0.43700388073921204,
+        0.6235294342041016
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": -0.9695681905478679,
+      "actualRedMinusBlueToRoughnessCorrelation": 0.9586356484395373
+    },
+    {
+      "material": "heritage-steel-oxide-red",
+      "exactActualBaseColorPNG_SHA256": "6a3d17a31c1a534b6dca2f94a93df92374e0faef00a2ddaac225f6b1b89baf04",
+      "exactActualNormalPNG_SHA256": "490137b67b96d139db5f870c157454ef157371e81decff120a541986171c371a",
+      "exactActualMetalRoughPNG_SHA256": "0cb72c4aa1d721632a5573241f541ec8d22b80655a43b4df82060c1c04e11dba",
+      "actualBaseMeanSRGB255": [
+        86.43080139160156,
+        49.913761138916016,
+        35.447349548339844
+      ],
+      "actualMeanSRGBChroma255": 50.966392517089844,
+      "actualRoughnessRange": [
+        0.5411764979362488,
+        0.8008362054824829,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.23137255012989044,
+        0.4484684467315674,
+        0.6470588445663452
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": -0.7653959974504402,
+      "actualRedMinusBlueToRoughnessCorrelation": 0.8293675564972833
+    },
+    {
+      "material": "heritage-terracotta-aged-masonry",
+      "exactActualBaseColorPNG_SHA256": "886f20dfa1c3c6bc90ec45d423c43675a78951980c86a08bae7d7155fe3385b9",
+      "exactActualNormalPNG_SHA256": "9002e4dae0a97cb7ba36f8ccd3b94dc9b584864b1beeb630c8f36c2fdbd4cc4e",
+      "exactActualMetalRoughPNG_SHA256": "3cf6cdd1389fd914efa2e9d3935908572e38f6c5f842833f3c4a80a025674d63",
+      "actualBaseMeanSRGB255": [
+        110.56592559814453,
+        66.57179260253906,
+        48.29368209838867
+      ],
+      "actualMeanSRGBChroma255": 62.256134033203125,
+      "actualRoughnessRange": [
+        0.6784313917160034,
+        0.9302287101745605,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-terracotta-smoked-course",
+      "exactActualBaseColorPNG_SHA256": "1faf6d9518273d3be5e347bc750ab918411a5340d0a63885c37b1fc1cc8ea06a",
+      "exactActualNormalPNG_SHA256": "b559850c74fe4ce3fff53cf06efccbbd6da05723e15259f3184208ae5bec97e3",
+      "exactActualMetalRoughPNG_SHA256": "faf6e95e3e9bad1f0d9c8d543bc3b83b88c92f52d64a63c5e817951831fe39bf",
+      "actualBaseMeanSRGB255": [
+        80.82508850097656,
+        56.17098617553711,
+        44.25872802734375
+      ],
+      "actualMeanSRGBChroma255": 36.562015533447266,
+      "actualRoughnessRange": [
+        0.6941176652908325,
+        0.9370276927947998,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-window-deep-cool",
+      "exactActualBaseColorPNG_SHA256": "0a274f9205fc34654a7353522d089c201c5bf598fbc33ad32194ee65f86a4c24",
+      "exactActualNormalPNG_SHA256": "c3cea921a9b845399c605ab748cd11560d636e00c5902719f3fb54556a088d5f",
+      "exactActualMetalRoughPNG_SHA256": "d05950f6b42a36289c8ecb911c8302889d91021aff7224df8a9d4c6a241d0d23",
+      "actualBaseMeanSRGB255": [
+        29.381412506103516,
+        46.5369758605957,
+        46.5369758605957
+      ],
+      "actualMeanSRGBChroma255": 17.136703491210938,
+      "actualRoughnessRange": [
+        0.23137255012989044,
+        0.5000016689300537,
+        0.6784313917160034
+      ],
+      "actualMetalnessRange": [
+        0.0117647061124444,
+        0.018465647473931313,
+        0.019607843831181526
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-wood-faded-ochre",
+      "exactActualBaseColorPNG_SHA256": "30d17c7b6252bc1b4c4592c53e666bbdb9088570ff98f3ea7b3fea8e87b7bc30",
+      "exactActualNormalPNG_SHA256": "081103cf9253b1cafb9556e373ced2d27d10a594eed9891f564b34303998fcf0",
+      "exactActualMetalRoughPNG_SHA256": "c4ea6404eba21077c7f793c958a7d1a5815b7cb21b1e8df70435b17899072e1a",
+      "actualBaseMeanSRGB255": [
+        109.63013458251953,
+        87.24104309082031,
+        60.3944206237793
+      ],
+      "actualMeanSRGBChroma255": 49.196231842041016,
+      "actualRoughnessRange": [
+        0.6823529601097107,
+        0.9043303728103638,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-wood-oiled-dark",
+      "exactActualBaseColorPNG_SHA256": "e297f7126f91bde667e19c3a2f2864540e6a8f4bfe84615899095cfc8ba02721",
+      "exactActualNormalPNG_SHA256": "4dea94fd9a7e30395bcb19cfb14b727c0c25fb9cc935df4001856b8fd6aed063",
+      "exactActualMetalRoughPNG_SHA256": "f2ea30de4e2bb47e2269d71f4199fc7a4fcd37c09e8f9cd1d3af70bf9676847f",
+      "actualBaseMeanSRGB255": [
+        67.11820220947266,
+        49.2542610168457,
+        33.564125061035156
+      ],
+      "actualMeanSRGBChroma255": 33.55552673339844,
+      "actualRoughnessRange": [
+        0.6901960968971252,
+        0.9250982403755188,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "heritage-wood-oxide-red",
+      "exactActualBaseColorPNG_SHA256": "7340cc0350bfe9652db89c04a522c6951c699a7dceeff075717abfb5bb764d23",
+      "exactActualNormalPNG_SHA256": "fb09ce7451ba1d92c46e7fec036d3a904c82865243b2e126612b53658b260cb5",
+      "exactActualMetalRoughPNG_SHA256": "673d94451da989fa4e41bea1da733e26c9b2d8f9d6a7ae076a8e5c9791c3f8e2",
+      "actualBaseMeanSRGB255": [
+        94.00714874267578,
+        58.20488357543945,
+        42.52637481689453
+      ],
+      "actualMeanSRGBChroma255": 51.447818756103516,
+      "actualRoughnessRange": [
+        0.7254902124404907,
+        0.905978798866272,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "retained-terrace-buff-weathered-rubble",
+      "exactActualBaseColorPNG_SHA256": "577ff65a146078c124081d09865cd02faa38051bc5768163776d7b776902d5a7",
+      "exactActualNormalPNG_SHA256": "49a4f3d4c217da9287c5fbdf03c768095c9a4ff7fba1d7a1118698c8d816727f",
+      "exactActualMetalRoughPNG_SHA256": "d3ab59cb801c1ec7161c7869b9d440914eee141f99acf651577252348ce7dcdc",
+      "actualBaseMeanSRGB255": [
+        140.6842498779297,
+        123.43690490722656,
+        94.84857940673828
+      ],
+      "actualMeanSRGBChroma255": 45.89395523071289,
+      "actualRoughnessRange": [
+        0.7960784435272217,
+        0.9572392106056213,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "retained-terrace-crumbled-aged-red-clay",
+      "exactActualBaseColorPNG_SHA256": "0c99b344ac08445595b91ced26a5f46242ffe859adbe7e00e0b0cef25c13f492",
+      "exactActualNormalPNG_SHA256": "b0b9a82284552a20f49fbd93b2ce46af8c5677d6e8cc57834348d6b37494287a",
+      "exactActualMetalRoughPNG_SHA256": "116fc20c24cafb78cb0c50d1b23958cc3b6d1c0bf222194ce504f878fd9edca0",
+      "actualBaseMeanSRGB255": [
+        111.3381576538086,
+        62.649009704589844,
+        44.226112365722656
+      ],
+      "actualMeanSRGBChroma255": 67.07766723632812,
+      "actualRoughnessRange": [
+        0.7450980544090271,
+        0.9499595165252686,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "retained-terrace-deep-slate-mortar",
+      "exactActualBaseColorPNG_SHA256": "8e3ae1f10f39257d857ccca95f0114913cebbd5c967f49e0ac70f5fa208b9059",
+      "exactActualNormalPNG_SHA256": "f333826d08729850bd4b04ae446e172c53aa4f47b371fbeac902b4801477fb96",
+      "exactActualMetalRoughPNG_SHA256": "dfa4d344cacdcdd552965a17719eab7b9ece2304cddb8660f6bda1b8d5f381d5",
+      "actualBaseMeanSRGB255": [
+        80.54325866699219,
+        84.57495880126953,
+        79.21505737304688
+      ],
+      "actualMeanSRGBChroma255": 5.367248058319092,
+      "actualRoughnessRange": [
+        0.7333333492279053,
+        0.9498109817504883,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "retained-terrace-muted-green-limewash",
+      "exactActualBaseColorPNG_SHA256": "22e640dc24db21b24dfa55525ff709385c34ef256f008a62f9a266325c37a40c",
+      "exactActualNormalPNG_SHA256": "57da1a914d9429a2e1ab72e67b2f566bafeb376564872931d88f37fe9e8aa310",
+      "exactActualMetalRoughPNG_SHA256": "86a11964df2e6168765620f1b93cd2f4125a94ff225df75d9d19cc7bfa6feaef",
+      "actualBaseMeanSRGB255": [
+        97.54736328125,
+        124.211669921875,
+        107.93406677246094
+      ],
+      "actualMeanSRGBChroma255": 26.741043090820312,
+      "actualRoughnessRange": [
+        0.7019608020782471,
+        0.930473804473877,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "retained-terrace-muted-rose-limewash",
+      "exactActualBaseColorPNG_SHA256": "e07cbe6e92239ea19dec6eca9661c571f3938c60c29cabfd8aa11d027726010e",
+      "exactActualNormalPNG_SHA256": "15eea5e8513db069af20ff7f35cc41361ba74c44701deff314d43c0fa39ebe4e",
+      "exactActualMetalRoughPNG_SHA256": "2d7b4ea948219867340a5fa7d9861ac95db6865c377d551b2ed55b46eafd8d0e",
+      "actualBaseMeanSRGB255": [
+        154.34864807128906,
+        108.78984069824219,
+        92.4189224243164
+      ],
+      "actualMeanSRGBChroma255": 61.92534637451172,
+      "actualRoughnessRange": [
+        0.7529411911964417,
+        0.9290487766265869,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "roof-amber-board-weathered-honey",
+      "exactActualBaseColorPNG_SHA256": "5b3aa8cc60bb414761e9621fd4b61635cd64781cef5866de8f3e0a6cfe0bbf43",
+      "exactActualNormalPNG_SHA256": "87bd00dcafa5f88ff4561cf02ff1c5d2f740ead963b7af49c9bd31fe0f917844",
+      "exactActualMetalRoughPNG_SHA256": "802fad6747c96c8116ae9c4506a275eab21d05082da11ff866f5c073ee9a1724",
+      "actualBaseMeanSRGB255": [
+        122.84737396240234,
+        89.3606185913086,
+        53.635807037353516
+      ],
+      "actualMeanSRGBChroma255": 69.22230529785156,
+      "actualRoughnessRange": [
+        0.7215686440467834,
+        0.9368540644645691,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "roof-oxidized-copper-red-worn",
+      "exactActualBaseColorPNG_SHA256": "f1858780abf43f2d66b83c6f889f5ef637f20c90cbfc230dffddb19e35de8c79",
+      "exactActualNormalPNG_SHA256": "5680031848f6bd13cece59ea237ce68115aa4a0337661b11962b06039035042c",
+      "exactActualMetalRoughPNG_SHA256": "22346a34ca4090d6455511063f3782273b4631628db87f29119df3f3b97def41",
+      "actualBaseMeanSRGB255": [
+        97.95191192626953,
+        56.46788024902344,
+        42.02507019042969
+      ],
+      "actualMeanSRGBChroma255": 55.8705940246582,
+      "actualRoughnessRange": [
+        0.529411792755127,
+        0.8113656044006348,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.24705882370471954,
+        0.48280683159828186,
+        0.686274528503418
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "roof-static-tension-cord-wrapped",
+      "exactActualBaseColorPNG_SHA256": "e701faf0c78167768a32f6cf634b96f3d2a65cd3e8776412cda817043998bcf3",
+      "exactActualNormalPNG_SHA256": "91c9e7c250292af384d4a8c1cc9e8dbed0ce2b1d653774c99503b17b373797ca",
+      "exactActualMetalRoughPNG_SHA256": "e511e6fdaeeb108aec9d44395082f0b7e538dc6d3640396c9e67da663db7a2a5",
+      "actualBaseMeanSRGB255": [
+        97.30570220947266,
+        81.44457244873047,
+        61.07668685913086
+      ],
+      "actualMeanSRGBChroma255": 36.19183349609375,
+      "actualRoughnessRange": [
+        0.6980392336845398,
+        0.9209393262863159,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    },
+    {
+      "material": "roof-utility-slate-green-tin",
+      "exactActualBaseColorPNG_SHA256": "41a72d9f8e27b94ad1bfb0d696a72523734874f8e188042613786464d36f5793",
+      "exactActualNormalPNG_SHA256": "e82583f23d3eba9edfc130faced0863c703e1ab9975e11ff3855440a34d2054e",
+      "exactActualMetalRoughPNG_SHA256": "7c46d79feb250c5a25a025c671d4e37ae48076312db44f500b8ecc0ae86f40d9",
+      "actualBaseMeanSRGB255": [
+        74.46287536621094,
+        81.76484680175781,
+        65.6491928100586
+      ],
+      "actualMeanSRGBChroma255": 18.151216506958008,
+      "actualRoughnessRange": [
+        0.6000000238418579,
+        0.831453800201416,
+        0.9882352948188782
+      ],
+      "actualMetalnessRange": [
+        0.20392157137393951,
+        0.4073542058467865,
+        0.5843137502670288
+      ],
+      "actualRedMinusBlueToMetalnessCorrelation": null,
+      "actualRedMinusBlueToRoughnessCorrelation": null
+    }
+  ]
+}

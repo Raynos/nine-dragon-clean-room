@@ -1,0 +1,202 @@
+[
+  {
+    "file": "weathered-cylindrical-water-tower-upper-enclosure-and-brick-structural-base.glb",
+    "sha256": "f24055804f555296076296d0a0ad9caf1bfe71592bae58ef1bc96b6b181ebb3e",
+    "components": 131,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5204,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -3.775,
+        0.0,
+        -3.35
+      ],
+      [
+        3.775,
+        12.46,
+        3.35
+      ]
+    ],
+    "bytes": 1421808,
+    "roles": {
+      "wide damp dressed mineral structural foundation plinth": 1,
+      "thick brick base side bearing wall enclosing local service shell": 2,
+      "actual massive rear base-wall structural surface": 1,
+      "actual sectioned facade wall": 3,
+      "true deep weathered iron service portal jamb": 2,
+      "actual permanent upper service portal head bracket": 1,
+      "actual fixed corner brick/metal bearing buttress": 4,
+      "full thick base roof plate bearing upper enclosure": 1,
+      "actual fixed raised external structural bearing foot under upper shell": 4,
+      "actual massive fixed supporting transverse upper tank structural beam web": 2,
+      "actual massive fixed supporting transverse upper tank structural beam flange": 4,
+      "actual fixed transverse upper support knee attached to both footwear and beam": 4,
+      "actual fixed cross-bearing upper enclosure transfer beam web": 2,
+      "actual fixed cross-bearing upper enclosure transfer beam flange": 4,
+      "actual exposed warm/cold stone horizontal base weathering structural belt": 2,
+      "actual side base weathered mineral structural belt": 2,
+      "actual closed patinated cylindrical upper enclosure shell body": 1,
+      "actual deep ringed weathered structural seam collar": 4,
+      "actual vertical tank-shaped architectural sheet seam band": 12,
+      "actual visible static architectural seam fastener": 72,
+      "actual tapered upper weather cap of stationary enclosure": 1,
+      "actual small closed upper cap ridge": 1,
+      "large aged teal decorative medallion fixed on upper shell": 1
+    }
+  },
+  {
+    "file": "four-separate-occupied-south-temple-terrace-house-frontage-and-mineral-plinth.glb",
+    "sha256": "b524a3d4a8afd78e587bbb3fa8ed6bf2e93002b8fb6e282403d98d08104fd198",
+    "components": 245,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6732,
+    "materialPrimitives": 13,
+    "bounds": [
+      [
+        -10.45,
+        0.0,
+        -3.045
+      ],
+      [
+        10.450000000000001,
+        14.96,
+        2.645
+      ]
+    ],
+    "bytes": 2126264,
+    "roles": {
+      "continuous deep dressed stone terrace basement support": 1,
+      "actual sectioned facade wall": 70,
+      "actual individual timber door structural jamb": 8,
+      "actual recessed opaque reflective pane": 16,
+      "actual separate window vertical frame": 48,
+      "actual separate window horizontal sill head trim": 32,
+      "actual projecting ceramic rain sill": 16,
+      "actual deep room floor structure behind house frontage": 10,
+      "actual narrow raised worn mineral facade floor band": 10,
+      "actual side return walls of separate house frontage": 8,
+      "full solid separate upper occupied roof bearing plate": 4,
+      "actual independently sloped vernacular roof on row-house wing pitched panel": 8,
+      "actual independently sloped vernacular roof on row-house wing continuous ridge coping": 4,
+      "actual faded red painted eave structure": 8,
+      "intentional closed dark painted timber door in lower frontage": 2
+    }
+  },
+  {
+    "file": "monumental-dark-stone-gatehouse-rear-wall-with-occupied-upper-cassettes-and-open-passage.glb",
+    "sha256": "07b98c03bf76163f2d9c818fb7d392c5c3c171b078bc82eeb177563b98669520",
+    "components": 116,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3248,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -9.604999999999999,
+        0.0,
+        -3.76
+      ],
+      [
+        9.604999999999999,
+        16.265,
+        3.6550000000000002
+      ]
+    ],
+    "bytes": 1593172,
+    "roles": {
+      "broad underlying mineral gatehouse foundation floor": 1,
+      "actual sectioned facade wall": 29,
+      "actual deep dark masonry gatehouse flank load bearing end wall": 2,
+      "actual giant dressed pale structural portal jamb": 2,
+      "broad weathered jamb foundation base at old passage": 2,
+      "actual deep aged mineral facing panel on solid lower wing": 4,
+      "actual high weathered dressed frontal stone pilaster at old opaque wing": 6,
+      "continuous damp jade mineral lower solid-wall plinth": 2,
+      "actual continuous massive dressed structural portal lintel": 1,
+      "broad dark gatehouse lower roof bearing slab": 1,
+      "actual recessed opaque reflective pane": 8,
+      "actual separate window vertical frame": 24,
+      "actual separate window horizontal sill head trim": 16,
+      "actual projecting ceramic rain sill": 8,
+      "actual thick upper occupied floor plate behind gatehouse rear wall": 2,
+      "actual deep raised mineral horizontal structural floor belt along rear": 2,
+      "wide old reddish painted timber sill line across rear facing": 2,
+      "deep full-height occupied upper side wall return": 2,
+      "real continuous heavy top crown/occupied house roof structural plate": 1,
+      "continuous painted weathered red rear roof edge structural band": 1
+    }
+  },
+  {
+    "file": "large-weathered-flat-roof-tar-and-parapet-structural-terrace-with-exposed-stair-hut.glb",
+    "sha256": "9946f9d92ae223be55c6f203a684c4a26c873f9edf186f971e50b5d1a50ac958",
+    "components": 75,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1940,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -12.365,
+        0.0,
+        -7.164999999999999
+      ],
+      [
+        12.365,
+        5.296556482168245,
+        7.164999999999999
+      ]
+    ],
+    "bytes": 1098816,
+    "roles": {
+      "actual closed roof structural bearing deck leaving open stairwell opening": 4,
+      "genuine individual weathered flat roof membrane repair field": 44,
+      "actual low weathered masonry parapet at long roof edge": 2,
+      "actual damp stone parapet coping long edge": 2,
+      "actual low masonry parapet side return": 2,
+      "actual stone parapet coping at short side": 2,
+      "actual stair-hut side masonry wall": 2,
+      "actual stair-hut back wall": 1,
+      "actual sectioned facade wall": 3,
+      "actual fixed dark green doorway jamb on stair access hut": 2,
+      "actual stair access lintel above true open hut doorway": 1,
+      "actual independently pitched standing-seam stair-hut roof": 1,
+      "actual fixed individual metal standing seam above weather hut roof": 9
+    }
+  },
+  {
+    "file": "monumental-red-timber-hall-divider-and-two-fixed-open-architectural-door-leaves.glb",
+    "sha256": "bbb2066c74b47b108dca0b7148dc30a62916be3c3e1437e67807c42d5de3e22a",
+    "components": 96,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2688,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -8.97,
+        0.0,
+        -2.075
+      ],
+      [
+        8.97,
+        8.595,
+        2.9050000000000002
+      ]
+    ],
+    "bytes": 876932,
+    "roles": {
+      "actual thick dressed old hall threshold and floor sill": 1,
+      "actual sectioned facade wall": 3,
+      "actual giant timber load-bearing doorway jamb": 2,
+      "actual dark heavy structural plinth on jamb": 2,
+      "actual separate static open heavy red timber door leaf along side wall": 2,
+      "actual outer inset tall leaf timber stile": 6,
+      "actual fixed structural dark wooden band across open leaf": 6,
+      "actual thick bronze accent/edge-relief at original static open leaf": 6,
+      "actual broad raised heavy vertical timber partition stiffening member": 6,
+      "wide dark timber partition bay cross bearer": 6,
+      "actual monumental continuous red timber door lintel": 1,
+      "wide long old dark timber architectural upper wall crown structural beam": 1,
+      "actual fixed recessed dark upper architectural ventilation-screen facing": 9,
+      "actual raised upper red timber ventilated panel strip": 45
+    }
+  }
+]
