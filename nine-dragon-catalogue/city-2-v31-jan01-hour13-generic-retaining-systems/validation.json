@@ -1,0 +1,362 @@
+{
+  "format": "glTF 2.0",
+  "designCount": 5,
+  "triangleTotal": 61048,
+  "byteTotal": 5544224,
+  "validStandardEmbeddedTextures": true,
+  "models": [
+    {
+      "file": "coursed-rubble-stepped-revetment.glb",
+      "sha256": "70dcb9eb9d31260bceec3ce1e095c3107c952b0ee7129c434f70f12d2353b3ef",
+      "triangles": 11316,
+      "vertices": 25758,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999514817834,
+      "bytes": 959200,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "woven-stone-gabion-terrace.glb",
+      "sha256": "b52626d1197057911e4f47972f8dbf74a65867d8d44daf5dfa520c236221f15a",
+      "triangles": 29784,
+      "vertices": 63888,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999570882165,
+      "bytes": 2290000,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "precast-open-cell-crib-retaining.glb",
+      "sha256": "eec4f6c833b58ecc2efc06528fe497bc08fe48d64ac97fdbc31141311379428a",
+      "triangles": 13440,
+      "vertices": 36480,
+      "textureDimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999579571903,
+      "bytes": 1338088,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "corrugated-interlock-river-revetment.glb",
+      "sha256": "6fc464ed325ed5a362a6d5d9fa47d88622ddad9fb634ab51c3fcd0204d6136e9",
+      "triangles": 3816,
+      "vertices": 5512,
+      "textureDimensions": [
+        [
+          384,
+          288
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.9999999714605494,
+      "bytes": 450780,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    },
+    {
+      "file": "cut-rock-drainage-berm-terrace.glb",
+      "sha256": "07315869859b4a8ccf5d12e36ddf12fc2fcfb45b8f8c878279ec91038a7557b8",
+      "triangles": 2692,
+      "vertices": 6886,
+      "textureDimensions": [
+        [
+          384,
+          288
+        ],
+        [
+          384,
+          288
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "normalMinimumFaceCornerDot": 0.999999960784381,
+      "bytes": 506156,
+      "validIndices": true,
+      "finiteAttributes": true,
+      "noEmbeddedExternalReferences": true
+    }
+  ]
+}

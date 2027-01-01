@@ -1,0 +1,137 @@
+{
+  "scope": "Five original generic residential architectural modules, complete roofed constructions with independent closed structural solids and actual recessed front apertures. No source data, placement or fit metadata. Not gameplay.",
+  "models": [
+    {
+      "name": "01-stepped-corner-walkup",
+      "sha256": "c74f93a5ca365a1cadbc92203cfdf0f213e4d5ecba6743e409f1b82380c58f1d",
+      "triangles": 7176,
+      "closedPositiveVolumeComponents": 598,
+      "totalComponentVolumeM3": 305.56795013874444,
+      "clearDeepFrontWindowRays": 162,
+      "realFrontApertures": 18,
+      "realSideRearApertures": 38,
+      "clearSideRearStructuralWindowRays": 342,
+      "boundsM": [
+        [
+          -5.650000095367432,
+          -0.07999999821186066,
+          -6.650000095367432
+        ],
+        [
+          5.650000095367432,
+          21.149999618530273,
+          1.0399999618530273
+        ]
+      ],
+      "distinctConstructionRoles": 27,
+      "embeddedSourceFreePBRMaps": 3,
+      "bytes": 1008988
+    },
+    {
+      "name": "02-sawtooth-terrace-residences",
+      "sha256": "2730596ba7b6ac5d7f36a0abd7fdab235242d9eecce2ef22f4c43d1eac51f7a0",
+      "triangles": 8496,
+      "closedPositiveVolumeComponents": 708,
+      "totalComponentVolumeM3": 333.30279375440637,
+      "clearDeepFrontWindowRays": 117,
+      "realFrontApertures": 13,
+      "realSideRearApertures": 40,
+      "clearSideRearStructuralWindowRays": 360,
+      "boundsM": [
+        [
+          -7.715000152587891,
+          -0.10000000149011612,
+          -6.449999809265137
+        ],
+        [
+          7.715000152587891,
+          16.280000686645508,
+          1.2300000190734863
+        ]
+      ],
+      "distinctConstructionRoles": 25,
+      "embeddedSourceFreePBRMaps": 3,
+      "bytes": 1151592
+    },
+    {
+      "name": "03-brick-arcade-tenement",
+      "sha256": "3b89864c1ae322dda1c6d62c0cd601431d8fe08afaf630cfe71730400b4b2af1",
+      "triangles": 8400,
+      "closedPositiveVolumeComponents": 700,
+      "totalComponentVolumeM3": 251.55896346420636,
+      "clearDeepFrontWindowRays": 180,
+      "realFrontApertures": 20,
+      "realSideRearApertures": 33,
+      "clearSideRearStructuralWindowRays": 297,
+      "boundsM": [
+        [
+          -6.449999809265137,
+          0.0,
+          -7.349999904632568
+        ],
+        [
+          6.449999809265137,
+          18.489999771118164,
+          0.3799999952316284
+        ]
+      ],
+      "distinctConstructionRoles": 28,
+      "embeddedSourceFreePBRMaps": 3,
+      "bytes": 1150888
+    },
+    {
+      "name": "04-rounded-balcony-residences",
+      "sha256": "6a8ff81360d1300d91ff73fd9ff1f8067b27643a596658190364592d2a902aa7",
+      "triangles": 8940,
+      "closedPositiveVolumeComponents": 737,
+      "totalComponentVolumeM3": 295.8037681010792,
+      "clearDeepFrontWindowRays": 162,
+      "realFrontApertures": 18,
+      "realSideRearApertures": 38,
+      "clearSideRearStructuralWindowRays": 342,
+      "boundsM": [
+        [
+          -6.199999809265137,
+          -0.09000000357627869,
+          -6.25
+        ],
+        [
+          6.199999809265137,
+          21.09000015258789,
+          1.2999999523162842
+        ]
+      ],
+      "distinctConstructionRoles": 27,
+      "embeddedSourceFreePBRMaps": 3,
+      "bytes": 1199724
+    },
+    {
+      "name": "05-tiled-rooftop-maisonettes",
+      "sha256": "53f01b948960c398ffb6fd84a603c72e5ce7b7aceb9040a7d0a20ecc127567f1",
+      "triangles": 6724,
+      "closedPositiveVolumeComponents": 561,
+      "totalComponentVolumeM3": 478.812398080999,
+      "clearDeepFrontWindowRays": 180,
+      "realFrontApertures": 20,
+      "realSideRearApertures": 33,
+      "clearSideRearStructuralWindowRays": 297,
+      "boundsM": [
+        [
+          -7.550000190734863,
+          0.0,
+          -8.649999618530273
+        ],
+        [
+          7.550000190734863,
+          18.3700008392334,
+          1.1200000047683716
+        ]
+      ],
+      "distinctConstructionRoles": 28,
+      "embeddedSourceFreePBRMaps": 3,
+      "bytes": 968228
+    }
+  ],
+  "totalTriangles": 39736,
+  "totalClearFrontWindowRays": 801
+}
