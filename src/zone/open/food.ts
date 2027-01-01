@@ -6,6 +6,7 @@ import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
 import { MEAL, Serving } from '../shops/serving';
 import { Broth } from '../shops/broth';
+import { Pastry } from '../shops/pastry';
 import { feed } from '../../life/fed';
 import { G_PLATFORM, G_VEIL, G_WORLD } from '../../core/physics';
 
@@ -19,11 +20,13 @@ import { counter, faces, ours, plain, type Counter, type Keeper } from '../shops
 const mat = (color: number, roughness = 0.6): THREE.Material => new THREE.MeshStandardNodeMaterial({ color, roughness });
 const FILLED: Readonly<Record<string, number>> = { 'beef-noodles': 0x8a5526, 'wonton-soup': 0xc99b52, 'rice-porridge': 0xe9e2d0, 'herbal-tea': 0x4a2412, 'roast-goose-rice': 0x9a4a1c, 'fish-balls': 0xe09a20, 'clay-pot-rice': 0x6b4a2a, 'stinky-tofu': 0xb08038, 'snake-soup': 0x8f6a2c };
 /** what he has in his hand: a bowl with something in it, a bun, a stick of dough. In metres, for a hand of somebody 1.75 m tall */
-function food(id: string, broth?: Broth): THREE.Group {
+function food(id: string, broth?: Broth, pastry?: Pastry): THREE.Group {
   const g = new THREE.Group(), put = (geo: THREE.BufferGeometry, m: THREE.Material, y = 0): void => { const mesh = new THREE.Mesh(geo, m); mesh.position.y = y; mesh.castShadow = true; g.add(mesh); };
-  if (id === 'steamed-buns') { put(new THREE.SphereGeometry(0.042, 20, 12).scale(1, 0.72, 1), mat(0xe9dfca, 0.8), 0.03); return g; }
-  if (id === 'egg-tart') { put(new THREE.CylinderGeometry(0.036, 0.026, 0.02, 20), mat(0xc98a44, 0.8), 0.03); put(new THREE.CylinderGeometry(0.029, 0.029, 0.003, 20), mat(0xf2b93c, 0.4), 0.041); return g; }
-  if (id === 'fried-dough') { put(new THREE.CapsuleGeometry(0.017, 0.2, 4, 12), mat(0xb87430, 0.7), 0.08); return g; }
+  if (pastry) {
+    const baked = new THREE.MeshStandardNodeMaterial({ vertexColors:true, roughness:id==='steamed-buns' ? .89 : .57 });
+    put(pastry,baked);
+    return g;
+  }
   put(new THREE.LatheGeometry([[0.028, 0], [0.03, 0.008], [0.05, 0.022], [0.066, 0.05], [0.07, 0.066], [0.066, 0.066], [0.05, 0.034], [0, 0.026]].map(([x, y]) => new THREE.Vector2(x, y)), 28), mat(0xe8ecea, 0.25));
   if (broth) {
     const cup = new THREE.Mesh(broth, mat(FILLED[id]!, .19));
@@ -90,7 +93,8 @@ export function alongShelf(cast: Cast, from: Counter, p: Vec, yaw: number): Vec 
 export function eats(o: Zone, id: string, from: Counter): Playing {
   const cook = from.by, given = from.stand?.tray?.getObjectByName('bowl');
   const broth = ['herbal-tea','wonton-soup','beef-noodles','rice-porridge','snake-soup'].includes(id) ? new Broth() : undefined;
-  const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id,broth), { him } = game;
+  const pastry = ['egg-tart','steamed-buns','fried-dough'].includes(id) ? new Pastry(id) : undefined;
+  const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id,broth,pastry), { him } = game;
   // A borrowed camera can refuse this meal. Sample the sword and
   // shoulders only once the player actually gives us a body frame.
   let meal: Serving | undefined;
@@ -110,7 +114,7 @@ export function eats(o: Zone, id: string, from: Counter): Playing {
     hands: 'none', skip() { t = MEAL; }, tick(dt) { t += dt; if (t < MEAL) return 'on'; const { fighter } = game.fight; if (fighter.alive) fighter.hp = fighter.maxHp; return 'done'; },
     stop() { if (given) given.visible = true; game.extras.delete(carries); thing.removeFromParent(); thing.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } }); },
     body() {
-      meal ??= new Serving(him,p,cook,thing,id in FILLED,broth,from.shelf);
+      meal ??= new Serving(him,p,cook,thing,broth,from.shelf,pastry);
       return meal.body(t);
     },
     // (upright on a phone there is only room for him; and in a corner the wall is what one would see beside him)
