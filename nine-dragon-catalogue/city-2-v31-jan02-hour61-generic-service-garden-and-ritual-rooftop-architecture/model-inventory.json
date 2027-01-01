@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic rooftop utility, cultivated garden and ritual architecture compounds, no original source data",
+  "newDesignFamilies": 5,
+  "triangleTotal": 41240,
+  "closedPositiveConstructionComponents": 1342,
+  "localOpeningAndRouteChecks": 26,
+  "totalGLBBytes": 5496916,
+  "models": [
+    {
+      "file": "01-tiered-irrigated-roof-crop-terraces-and-water-service-tower.glb",
+      "sha256": "28c1c8fee2a013582e573b68ddd4da3f25049b5d8d1f4058a80db46c58aa42af",
+      "bytes": 1080772,
+      "triangles": 8000,
+      "closedPositiveConstructionComponents": 222,
+      "genericLocalOpeningAndRouteChecks": 3,
+      "embeddedOriginalProceduralPBRMaps": 32,
+      "localBoundsM": [
+        [
+          -8.449999809265137,
+          0.11999999731779099,
+          -5.519999980926514
+        ],
+        [
+          8.449999809265137,
+          4.460000038146973,
+          5.519999980926514
+        ]
+      ],
+      "actualGeometryDigest": "97e204125942689641a47e5f828dff786c86682a16eea9e3fdf3b0d4c0c37979",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-planted-roof-pergola-promenade-and-arbour-court.glb",
+      "sha256": "3c9c49163da663f088bf74065610b532e433cc20f5d1d238fab5de9a11e0f25f",
+      "bytes": 1603604,
+      "triangles": 16480,
+      "closedPositiveConstructionComponents": 448,
+      "genericLocalOpeningAndRouteChecks": 4,
+      "embeddedOriginalProceduralPBRMaps": 24,
+      "localBoundsM": [
+        [
+          -8.5,
+          0.11999999731779099,
+          -5.820000171661377
+        ],
+        [
+          8.5,
+          4.630000114440918,
+          5.820000171661377
+        ]
+      ],
+      "actualGeometryDigest": "7ab51197a8b79333f75d60fa654c4b5598a08ade450246cb6e111d40b0ada593",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-industrial-twin-rooflight-monitors-and-productive-roof-garden.glb",
+      "sha256": "b6f5e30dda7f5409ad1a7cff208bea2ce81574d084481b1a13dc96e5ec426db6",
+      "bytes": 1211392,
+      "triangles": 10216,
+      "closedPositiveConstructionComponents": 310,
+      "genericLocalOpeningAndRouteChecks": 3,
+      "embeddedOriginalProceduralPBRMaps": 30,
+      "localBoundsM": [
+        [
+          -9.119999885559082,
+          0.11999999731779099,
+          -6.090000152587891
+        ],
+        [
+          9.119999885559082,
+          2.559999942779541,
+          6.090000152587891
+        ]
+      ],
+      "actualGeometryDigest": "5c947d6adb2e6b0254f0429fb106bb9d44940d24003214ac1b35a96825019313",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-enclosed-roof-stair-emergence-and-high-cistern-service-landing.glb",
+      "sha256": "abfc9bd30629c9b124fd44975e44272ab5fcca6e1740301ec859d98d71e58026",
+      "bytes": 683376,
+      "triangles": 3060,
+      "closedPositiveConstructionComponents": 133,
+      "genericLocalOpeningAndRouteChecks": 5,
+      "embeddedOriginalProceduralPBRMaps": 30,
+      "localBoundsM": [
+        [
+          -8.300000190734863,
+          0.11999999731779099,
+          -5.429999828338623
+        ],
+        [
+          8.300000190734863,
+          5.53000020980835,
+          5.429999828338623
+        ]
+      ],
+      "actualGeometryDigest": "b28021e6e8eb222ffc58235b4ca2fd9409ce55dcf25d796a9f5fd0f5cd0df1ff",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-occupied-caretaker-roof-house-and-ritual-pavilion-court.glb",
+      "sha256": "d0bd8ed76ba8e34e64e23e7aa054bdd868894677d68b076501dcef2cb4922890",
+      "bytes": 917772,
+      "triangles": 3484,
+      "closedPositiveConstructionComponents": 229,
+      "genericLocalOpeningAndRouteChecks": 11,
+      "embeddedOriginalProceduralPBRMaps": 44,
+      "localBoundsM": [
+        [
+          -8.75,
+          0.11999999731779099,
+          -5.869999885559082
+        ],
+        [
+          8.75,
+          5.380000114440918,
+          5.869999885559082
+        ]
+      ],
+      "actualGeometryDigest": "c3a7d09721debbd8c5c743ef44617dc9b8ad865a0bf840eb3003a2313019ae97",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}
