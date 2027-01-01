@@ -14,6 +14,12 @@ export const ROUND = Math.PI;
 /** the cuts (s): the hat, her point, her words, what she looks at, the question, his answer, her boot, the fall, the roof, black */
 export const T3 = { hat: 4, point: 7.6, words: 9.5, down: 13.6, ask: 17, wait: 3, cut: 20, near: 20.72, boot: 21.05, off: 21.11, fall: 21.78, ho: 26.6, black: 29, end: 32.4 } as const;
 const T = T3;
+/** The caption and voice cue of each line start together. Each take
+ * has its own pauses and can run past the end of the caption. */
+export const OFFER = [
+  { id: 'place', at: T.words + .35, voice: 'm1/defeat.place', text: 'I kept your place. Second post, next to mine.' },
+  { id: 'come-back', at: T.down + .85, voice: 'm1/defeat.come-back', text: 'You can still come back.' },
+] as const;
 /** the wrist turns, and the slice comes off */
 export const SLICE = T.hat + 0.42;
 /** he goes: over the edge, down, and onto his line, which brakes him; then the sign comes down with him */
@@ -43,10 +49,7 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
   },
   length: T.end,
 
-  lines: [
-    { id: 'place', at: T.words + 0.35, who: 'zhen', say: 'I kept your place. Second post, next to mine.' },
-    { id: 'come-back', at: T.down + 0.85, who: 'zhen', say: 'You can still come back.' },
-  ],
+  lines: OFFER.map(({ id, at, text }) => ({ id, at, who: 'zhen', say: text })),
   blows: {
     hero: [{ t: 0, clip: 'c3 push', parts: [0.001, T.hat - 0.05, 0.1] }, { t: T.hat, clip: 'c3 hangs', parts: [0.001, T.cut - 0.16 - T.hat, 0.001] }, { t: T.cut - 0.2, clip: 'cut', parts: [0.36, 0.12, 0.6] }],
     zhen: [
@@ -73,10 +76,42 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
   },
   looks: {
     hero: [{ t: 0, at: 'zhen:eyes' }, { t: SLICE + 0.1, at: [HE - 0.5, 1.45, Z + 0.3] }, { t: SLICE + 1.5, at: 'zhen:eyes' }],
-    zhen: [{ t: 0, at: 'hero:eyes' }, { t: T.words + 0.3, at: [LIP + 5, -9, Z + 2] }, { t: T.words + 2, at: 'hero:eyes' }, { t: T.words + 3.1, at: [LIP + 5, -9, Z + 2] }, { t: T.down + 0.7, at: 'hero:eyes' }, { t: T.cut + 0.3, at: [LIP + 3, -12, Z] }, { t: T.boot - 0.2, at: 'hero:chest' }, { t: T.off + 0.4, at: [6, -26, 1.2] }, { t: T.ho + 0.3, at: null }],
+    zhen: [{ t: 0, at: 'hero:eyes' }, // Only look away from him on “second post”. Hold his eyes on “mine”.
+      { t: T.words + 1.7, at: [LIP + 4, -.5, Z + 2.8] }, { t: T.words + 2.82, at: 'hero:eyes' }, { t: T.cut + 0.3, at: [LIP + 3, -12, Z] }, { t: T.boot - 0.2, at: 'hero:chest' }, { t: T.off + 0.4, at: [6, -26, 1.2] }, { t: T.ho + 0.3, at: null }],
     ho: [{ t: 0, at: 'hero:chest' }, { t: T.ho, at: STRAW }, { t: PICKS + 0.2, at: 'ho:handL' }],
   },
   gestures: {},
+  faces: {
+    hero: [
+      { t: 0, pose: { browDown: .45, squint: .24, press: .32 } },
+      { t: T.hat, pose: { browUpR: .46, jaw: .21, wideEyes: .2 } },
+      { t: SLICE - .06, pose: { shut: 1, squint: .45, browSad: .57, press: .52 } },
+      { t: SLICE + .075, pose: { wideEyes: .42, browUp: .21, browSad: .32, jaw: .26 } },
+      { t: SLICE + 1.4, pose: { browUpR: .25, browSad: .34, jaw: .09 } },
+      { t: T.point, pose: { browSad: .26, press: .33 } },
+      { t: T.down, pose: { browUpL: .15, browSad: .36, jaw: .08 } },
+      { t: T.ask - .37, pose: { press: .46, browDown: .25, squint: .21 } },
+      { t: T.cut, pose: { browDown: .64, upper: .22, jaw: .22 } },
+      { t: T.boot, pose: { shut: .92, browSad: .49, jaw: .39, round: .17 } },
+      { t: T.off + .35, pose: { wideEyes: .52, browUp: .39, jaw: .27 } },
+    ],
+    zhen: [
+      { t: 0, pose: { browDown: .32, squint: .21, press: .35 } },
+      { t: T.point, pose: { browUpR: .24, press: .18 } },
+      { t: T.words, pose: { browSad: .34, browUpL: .1 } },
+      { t: T.words + 1.76, pose: { browSad: .24, smileL: .15 } },
+      { t: T.words + 3.04, pose: { browSad: .4, squint: .11 } },
+      { t: T.down + .67, pose: { browUpR: .22, browSad: .34 } },
+      { t: T.ask, pose: { press: .32, browSad: .29 } },
+      { t: T.cut - .07, pose: { browDown: .46, press: .49, squint: .19 } },
+      { t: T.off + .4, pose: { jaw: .12, browSad: .33 } },
+    ],
+    ho: [
+      { t: T.boot, pose: { wideEyes: .48, browSad: .52, jaw: .25 } },
+      { t: T.ho, pose: { browSad: .52, squint: .18, press: .24 } },
+      { t: PICKS, pose: { browSad: .48, browUpR: .27, jaw: .16 } },
+    ],
+  },
   stances: {
     hero: [
       { t: 0, crouch: 0.05, bend: 0, over: 0 },
@@ -112,7 +147,7 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
   presses: [{ t: T.ask, button: 'attack', wait: T.wait }],
   sounds: [
     // (her two lines, as they are recorded: whoever plays the voices knows them by these names)
-    { t: T.words + 0.35, sound: 'm1/defeat.place', at: 'zhen:head' }, { t: T.down + 0.85, sound: 'm1/defeat.come-back', at: 'zhen:head' },
+    ...OFFER.map(({ at, voice }) => ({ t: at, sound: voice, at: 'zhen:head' as const })),
     { t: 0, sound: 'silence' }, { t: 0.5, sound: 'wind-back' }, { t: SLICE, sound: 'swing', at: 'zhen:handR' }, { t: T.ask, sound: 'hush' }, { t: T.cut + 0.02, sound: 'swing', at: 'hero:handR' }, { t: T.boot, sound: 'land', at: 'hero:chest' },
     { t: T.fall, sound: 'wind-drops' }, { t: T.off + OVER + 1.55, sound: 'reel' }, { t: BITES + 0.3, sound: 'sign-fall' }, { t: T.black, sound: 'silence' },
   ],
@@ -129,7 +164,7 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     { t: T.hat, name: 'the slice', frame: ['hero:eyes', 'hero:heart'], az: 312, el: -3, fov: 22, fill: 0.58, push: 0.92, lead: [-0.2, 0.12], track: 2, tall: { frame: ['hero:top', 'hero:heart'], fov: 34, fill: 0.42, lead: [0, 0], push: 1, track: 6 } },
     // 3. her point; her words; what she looks at
     { t: T.point, name: 'the point', frame: ['hero:top', 'hero:belt', 'zhen:top', 'zhen:belt'], az: 338, el: 3, fov: 26, fill: 0.84, push: 0.95, track: 2, tall: { frame: ['hero:head', 'zhen:head', 'zhen:hips'], fov: 40, fill: 0.92 } },
-    { t: T.words, name: 'second post', frame: ['zhen:eyes', 'zhen:heart'], az: 62, el: 2, fov: 20, fill: 0.56, push: 0.9, lead: [-0.1, 0.34], track: 2, tall: { fov: 28, fill: 0.4, lead: [0, 0.26] } },
+    { t: T.words, name: 'second post', frame: ['zhen:eyes', 'zhen:heart'], az: 58, el: 3, fov: 18, fill: .67, push: .94, lead: [-.11, .11], track: 2, tall: { fov: 28, fill: .43, lead: [0, .22] } },
     { t: T.down, name: 'you can still come back', frame: ['hero:top', 'hero:belt', 'zhen:top', 'zhen:heart'], az: 286, el: 16, fov: 34, fill: 0.8, push: 0.93, track: 2, tall: { fov: 50, fill: 0.8 } },
     // 4. she isn't where he cut
     { t: T.cut, name: 'the answer', frame: ['hero:top', 'hero:feet', 'zhen:top', 'zhen:feet', [LIP + 0.4, 0, Z]], az: 8, el: 5, fov: 32, fill: 0.84, track: 0, tall: { fov: 50, fill: 0.74 } },

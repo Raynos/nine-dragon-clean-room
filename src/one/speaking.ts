@@ -4,6 +4,7 @@ import { MOUTH, mouthAt, mouthPose, type MouthKey, type MouthTrack } from '../sc
 import type { Said } from '../talk/talk';
 import type { Voices } from '../talk/voice';
 
+type Utterance = Pick<Said, 'voice' | 'text' | 'han'>;
 type Stage = { line: () => Said | null; voices: Pick<Voices, 'mouth'> | null };
 const stages = new WeakMap<Object3D, Stage>();
 
@@ -40,7 +41,7 @@ function silent(text: string): MouthTrack {
 }
 
 export class Speaking {
-  private line: Said | null = null;
+  private line: Utterance | null = null;
   private time = 0;
   private readonly lips = mouthPose();
   private reading?: MouthTrack;
@@ -53,7 +54,20 @@ export class Speaking {
     for (let o: Object3D | null = scene; o && !stage; o = o.parent) stage = stages.get(o);
     const said = stage?.line();
     if (!said || (said.who === 'tao') !== hero) { this.line = null; this.progress = 0; return feel; }
-    if (said !== this.line) { this.line = said; this.reading = undefined; this.time = 0; }
+    const result = this.say(stage, said, this.line === said ? this.time : 0, feel);
+    this.time += dt;
+    return result;
+  }
+
+  /** A film can play a take directly on this stage, independently of
+   * the dialogue overlay. Its own clock still runs without speakers. */
+  film(scene: Object3D, said: Utterance, at: number, feel: FacePose): FacePose {
+    return this.say(stages.get(scene), said, at, feel);
+  }
+
+  private say(stage: Stage | undefined, said: Utterance, at: number, feel: FacePose | null): FacePose {
+    if (said !== this.line) { this.line = said; this.reading = undefined; }
+    this.time = at;
     const lips = this.lips;
     lips.funnel = lips.upper = lips.lower = 0;
     const heard = stage?.voices?.mouth(said.voice, lips);
@@ -68,7 +82,6 @@ export class Speaking {
       lips.funnel = Math.max(lips.funnel, .43 * lips.round);
       lips.upper = Math.max(lips.upper, .17 * lips.wide + .18 * lips.fv);
     }
-    this.time += dt;
     const out: FacePose = { ...feel };
     for (const key of MOUTH) {
       const rest = feel?.[key] ?? 0;
