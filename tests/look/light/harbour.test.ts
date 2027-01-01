@@ -1,5 +1,6 @@
 // The city behind the playable towers must stay put when the camera goes
 // round the block. It used to be drawn on the sky, always 250 m below us.
+import { readFileSync } from 'node:fs';
 import * as THREE from 'three/webgpu';
 import { positionWorldDirection } from 'three/tsl';
 import { expect, it } from 'vitest';
@@ -68,7 +69,28 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   // shader. It mustn't rotate every ferry again at each window pixel.
   expect(wall).not.toContain('sin(');
   expect(wall.includes('textureSample')).toBe(false);
-  bank.geometry.dispose(); bank.material.dispose(); day.dispose();
+  bank.geometry.dispose(); bank.material.dispose();
+
+  const sheet = new THREE.Texture();
+  const roofs = oppositeBank(day['way'],day['under'],day['far'],false,false,undefined,undefined,undefined,sheet);
+  scene.add(roofs);
+  const yard = r.backend.createNodeBuilder(roofs, r);
+  yard.scene = scene; yard.camera = camera; yard.material = roofs.material; yard.context.material = roofs.material;
+  yard.lightsNode = r.lighting.getNode(scene, camera);
+  yard.environmentNode = null; yard.fogNode = null; yard.clippingContext = null; yard.build();
+  const yards = yard.fragmentShader as string;
+  expect(yards.match(/textureSampleGrad\(/g)).toHaveLength(1);
+  const select = yards.lastIndexOf('if (', yards.indexOf('textureSampleGrad('));
+  expect(select).toBeGreaterThan(yards.lastIndexOf('dpdy('));
+  expect(yards).not.toMatch(/textureSample\(/);
+  roofs.geometry.dispose(); roofs.material.dispose(); sheet.dispose(); day.dispose();
+});
+
+it('keeps the roof yards in a single mipmapped sheet small enough for the opposite bank', () => {
+  const data = new Uint8Array(readFileSync(new URL('../../../src/look/painted/roofyards.ktx2',import.meta.url)));
+  const field = (at: number) => new DataView(data.buffer).getUint32(at,true);
+  expect([field(20),field(24),field(40)]).toEqual([512,512,10]);
+  expect(data.byteLength).toBeLessThan(80_000);
 });
 
 it('puts the cranes clear of both ferries with a landing for the load at each end', () => {

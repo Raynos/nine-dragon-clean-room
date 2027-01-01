@@ -119,7 +119,7 @@ export class Day {
   }
 
   /** the city's look in this light, for Page.open */
-  readonly look = (material: THREE.Material) => (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier): Look => {
+  readonly look = (material: THREE.Material, roofs?: THREE.Texture) => (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier): Look => {
     this.firelight.mount(scene);
     renderer.toneMapping = THREE.NoToneMapping; scene.background = null; scene.fog = null;
     const phone = tier.name === 'phone', all = new THREE.AmbientLight(0xffffff, 1), s = this.sun, c = s.shadow.camera;
@@ -140,7 +140,7 @@ export class Day {
     this.pavement = pavement(lots,phone,coast);
     this.dome = dome(direction => this.behind(direction), renderer.reversedDepthBuffer);
     this.dark.clear(this.dome.material); scene.add(this.dome);
-    this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide, this.horizon.lightning.source, lots); this.dark.clear(this.bank.material); scene.add(this.bank);
+    this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide, this.horizon.lightning.source, lots, roofs); this.dark.clear(this.bank.material); scene.add(this.bank);
     this.set(this.now);
     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => { const e = camera.matrixWorld.elements; this.outside.value = outsideOf([e[12]!, e[13]!, e[14]!], this.file); this.dark!.render(); } };
   };

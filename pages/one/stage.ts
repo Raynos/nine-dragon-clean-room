@@ -6,6 +6,7 @@ import { SharedMeshes } from '../../src/draw/shared';
 import { goodsMaterial, goodsSheets } from '../../src/look/green/goods';
 import { rockMaterial, rockSheets } from '../../src/look/green/cliff';
 import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../../src/look/green/leaf-material';
+import { roofPicture } from '../../src/look/light/kowloon/roofs';
 import { oneLight } from '../../src/look/light/one';
 import { SameLamps } from '../../src/look/light/same-lamps';
 import { Contact } from '../../src/yard/contact';
@@ -30,7 +31,7 @@ import { thinShadows } from '../../src/render/thin-shadows';
 
 export interface Scenery { /** the page's picture (src/look/dark.ts): what one sees through asks it to be left out of the slopes and speeds */ dark?: { clear(m: THREE.Material): void } | null; /** he is back in it (kept.ts) */ wakes?(): void; /** before its first picture, again and again: the light of its lamps is worked out for somebody who stands there */ lights?(at: { x: number; y: number; z: number }): void; /** the flash of steel on steel (src/yard/contact.ts), there from the start: a lamp that comes in with him would have every shader of the place written again */ flash?: THREE.PointLight; /** whoever is in it now belongs to it. And he leaves, and it stays for his next visit (kept.ts): everything stands as it did when that was said, and nobody who came later is in it */ settles?(/** and these don't: he himself, and what goes with him */ but?: readonly THREE.Object3D[]): void; rests?(): void; /** bodies that wait here for the next visit */ bodies?: unknown[]; /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; /** the shaders of the whole place, while another one is being played: what is there by the time he comes, he does not wait for (ahead.ts) */ prepares?(): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
 
-export interface Wear { readonly scans: Scans; readonly dirt: Awaited<ReturnType<typeof dirtPictures>>; readonly rooms: Awaited<ReturnType<typeof roomPictures>> }
+export interface Wear { readonly roofs?: THREE.Texture; readonly scans: Scans; readonly dirt: Awaited<ReturnType<typeof dirtPictures>>; readonly rooms: Awaited<ReturnType<typeof roomPictures>> }
 export class Screen {
   /** one after the other */ making: Promise<void> = Promise.resolve();
   readonly camera = new THREE.PerspectiveCamera(52, 1, 0.1, 900); pictures = 0;
@@ -38,11 +39,11 @@ export class Screen {
     addEventListener('resize', this.size); this.size();
   }
   static async open(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<Screen> {
-    const all = SCANS.map((s) => s.id), others = Promise.all([dirtPictures(), roomPictures()]); others.catch(() => undefined); /* (whoever waits below hears of it) */ scansAhead(all);
+    const all = SCANS.map((s) => s.id), others = Promise.all([dirtPictures(), roomPictures(), roofPicture()]); others.catch(() => undefined); /* (whoever waits below hears of it) */ scansAhead(all);
     const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
     renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); halfShapes(); await renderer.init(); const phone = matchMedia('(pointer: coarse)').matches; inPieces(renderer, phone); onePass(renderer); plainShadows(renderer); fits(renderer); oneWrite(renderer); const shaders = inBackground(renderer);
-    const [scans, [dirt, rooms]] = await Promise.all([Scans.begin(renderer, all, phone), others]);
-    const screen = new Screen(renderer, ask, shaders, { scans, dirt, rooms }); sendsWith(renderer, screen.camera); /* (whoever shows a picture waits for the last of them: page.ts) */ void scans.all.then(() => { scans.sharpen(); }, () => undefined); return screen;
+    const [scans, [dirt, rooms, roofs]] = await Promise.all([Scans.begin(renderer, all, phone), others]);
+    const screen = new Screen(renderer, ask, shaders, { scans, dirt, rooms, roofs }); sendsWith(renderer, screen.camera); /* (whoever shows a picture waits for the last of them: page.ts) */ void scans.all.then(() => { scans.sharpen(); }, () => undefined); return screen;
   }
   private readonly size = (): void => { const { renderer, camera, ask } = this, w = Number(ask.get('w')) || innerWidth, h = Number(ask.get('h')) || innerHeight; renderer.setPixelRatio(Number(ask.get('ratio')) || Math.min(devicePixelRatio, 1.5)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
 

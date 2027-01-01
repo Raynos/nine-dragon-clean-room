@@ -2,6 +2,7 @@
 // and the low city are now in metres, in the same place from every terrace.
 // The ground is part of the sky. The houses are one batch of solid shapes.
 import * as THREE from 'three/webgpu';
+import { roofFinish } from './kowloon/roofs';
 import { FLATS, PODIUM, podium } from './kowloon/podium';
 import { WATERFRONT } from './kowloon/pavement';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
@@ -412,7 +413,7 @@ function shadowLine(sun: N, p: N, world: N) {
  * projection. The 900 m camera still sees the far bank with true parallax.
  * Draw it last so a street or a ceiling rejects the hidden pixels before
  * lighting a single window. The depth buffer stays the playable city's. */
-export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0), lots = waterfront(phone)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
+export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0), lots = waterfront(phone), roofs?: THREE.Texture): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
   // Opposite sides of a rectangular building cannot both face the
   // eye. A high lens can see both sloping panels on a hipped roof,
   // and an approaching ferry shows both cheeks of its bow.
@@ -564,8 +565,9 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const painted = hash(dot(floor(p.xz.add(80).div(4)), vec2(1, 337)).add(at.w.mul(8191)));
   const runs = smoothstep(.11, .06, abs(fract(p.z.div(2.1)).sub(.5))).mul(smoothstep(2.2, .85, thick));
   const plate = painted.mul(.20).add(.22).sub(step(.935, painted).mul(.17)).sub(runs.mul(.09));
-  const top = under.mul(open.mul(.43).add(.33)).add(beam.mul(max(0,sun.y))).mul(pigment)
-    .mul(plate.mul(smoothstep(1, 3.6, rim).mul(.56).add(.41)).add(smoothstep(1, .2, rim).mul(.34)));
+  const plain = plate.mul(smoothstep(1, 3.6, rim).mul(.56).add(.41)).add(smoothstep(1, .2, rim).mul(.34));
+  const coat = roofs ? roofFinish(roofs,plain,roof,tank,turn.w,plot.xz,at.w,positionGeometry.xz) : plain;
+  const top = under.mul(open.mul(.43).add(.33)).add(beam.mul(max(0,sun.y))).mul(pigment).mul(coat);
   const quay = promenade(mix(body.add(window.mul(crown.mul(.92).oneMinus())), top, roof), plot, actual, at.y, under, lamps);
   const surface = terminalColour(quay, turn.w, at.w, actual, plot, sun, normal, under, lamps, tide);
   // The setting sun lights the haze on its own side of the harbour.
