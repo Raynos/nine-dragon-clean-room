@@ -1,6 +1,7 @@
 // The things in the film of the first defeat (scenes/c03.ts): the slice of straw, the market's three signs, his line, the glass.
 // All of it is worked out from the scene's own time, so any moment can be drawn by itself. In the scene's frame.
 import * as THREE from 'three/webgpu';
+import { throughBrim } from './brim';
 import type { Worn } from '../faces/worn';
 import type { Hero } from '../hero/hero';
 import type { P3 } from '../scene/data';
@@ -45,7 +46,9 @@ export class Defeat {
   private readonly signs: Sign[]; private readonly rope: THREE.Mesh; private readonly glass: THREE.InstancedMesh; private readonly fly: { p: THREE.Vector3; v: THREE.Vector3; w: THREE.Vector3 }[] = [];
   private readonly scarf: THREE.Mesh; private readonly bit = straw(); private readonly slice: THREE.Object3D; private cut = false; private readonly from = V(); private readonly was = new THREE.Quaternion(); private readonly lens = new THREE.Quaternion(); private readonly eye = V(); private readonly lamp = lamp();
 
-  constructor(private readonly him: Hero, /** his finished head, whose hat it is */ private readonly head: Worn | null, private readonly boy: Hero | null) {
+  private readonly shear?: (t: number) => void;
+
+  constructor(private readonly him: Hero, /** his finished head, whose hat it is */ private readonly head: Worn | null, private readonly boy: Hero | null, zhen: Hero) {
     const iron = new THREE.MeshStandardNodeMaterial({ color: 0x26282b, roughness: 0.6, metalness: 0.5 }), flat = new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0));
     this.signs = SIGNS.map((s) => {
       const at = new THREE.Group(), color = new THREE.Color(s.color), tubes = new THREE.MeshBasicNodeMaterial({ map: letters(s.han, s.w, s.h, s.color), transparent: true, depthWrite: false }), rim = new THREE.MeshBasicNodeMaterial({ color });
@@ -59,7 +62,9 @@ export class Defeat {
     });
     this.rope = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1, 6).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0xb9b2a4, roughness: 0.7 })); this.rope.frustumCulled = false; this.group.add(this.rope);
     // (there from the start, unseen, so that nothing is made ready in the picture it is cut in)
-    this.slice = head?.slice() ?? straw(); head?.hat(true); this.group.add(this.slice, this.bit); this.bit.castShadow = true; this.bit.onBeforeRender = (_r, _s, eye) => { if ((eye as THREE.PerspectiveCamera).isPerspectiveCamera) eye.getWorldQuaternion(this.lens); };
+    this.slice = head?.slice() ?? straw();
+    if (head) this.shear = throughBrim(him, zhen, this.slice.position);
+    head?.hat(true); this.group.add(this.slice, this.bit); this.bit.castShadow = true; this.bit.onBeforeRender = (_r, _s, eye) => { if ((eye as THREE.PerspectiveCamera).isPerspectiveCamera) eye.getWorldQuaternion(this.lens); };
     { const g = new THREE.BufferGeometry(), at = new THREE.BufferAttribute(new Float32Array(TAIL * 6), 3), idx: number[] = []; at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); for (let i = 0; i < TAIL - 1; i++) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); g.setIndex(idx); this.scarf = new THREE.Mesh(g, new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.85, 0.045, 0.03), side: THREE.DoubleSide })); this.group.add(this.scarf); }
     this.glass = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.07), new THREE.MeshBasicNodeMaterial({ color: 0xff5a3c }), SHARDS); this.glass.frustumCulled = false; this.group.add(this.glass, this.lamp);
     this.lamp.onBeforeRender = (_r, _s, eye) => { if ((eye as THREE.PerspectiveCamera).isPerspectiveCamera) { eye.getWorldQuaternion(this.lens); eye.getWorldPosition(this.eye); } };
@@ -72,6 +77,7 @@ export class Defeat {
   /** `t`: the scene's time; `base`: where the roof's middle is; `lit`: how far each sign is lit. After the bodies are drawn */
   draw(t: number, base: P3, lit: readonly number[]): void {
     this.group.position.set(base.x, base.y, base.z); this.group.updateMatrixWorld(true);
+    this.shear?.(t);
     this.straw(t); this.tail(t); const gone = t > T3.black;
     this.signs.forEach((s, i) => {
       s.at.visible = !gone; const k = lit[i], on = k <= 0 ? 0 : k < 1 ? (Math.sin(t * 190) > 0 ? k : 0.1) : 1;
