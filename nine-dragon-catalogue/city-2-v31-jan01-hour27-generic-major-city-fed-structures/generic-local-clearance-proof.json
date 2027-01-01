@@ -1,0 +1,1746 @@
+{
+  "scope": "Generic actual exported binary geometry, triangle-box SAT for design local route/headroom only. No actual original source role collision, interaction, navmesh or deployment claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "stacked-cliff-dwelling-landing-and-switchback-stair.glb",
+      "actualSHA256": "e8c6e28f8f81b2a2a5cc2959a6809385dd3e26481bb5a62d5269d9f4507e17e0",
+      "tests": [
+        {
+          "test": "open continuous dwelling gallery centre",
+          "genericLocalBox": [
+            [
+              -4.9,
+              0.055,
+              -0.38
+            ],
+            [
+              4.9,
+              1.9,
+              0.44
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "unblocked switchback turning side landing",
+          "genericLocalBox": [
+            [
+              -6.3,
+              0.05,
+              0.85
+            ],
+            [
+              -5.6,
+              1.96,
+              3.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "unblocked switchback turning side landing",
+          "genericLocalBox": [
+            [
+              5.6,
+              0.05,
+              0.85
+            ],
+            [
+              6.3,
+              1.96,
+              3.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "open continuous dwelling gallery centre",
+          "genericLocalBox": [
+            [
+              -4.9,
+              3.855,
+              -0.38
+            ],
+            [
+              4.9,
+              5.699999999999999,
+              0.44
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "unblocked switchback turning side landing",
+          "genericLocalBox": [
+            [
+              -6.3,
+              3.8499999999999996,
+              0.85
+            ],
+            [
+              -5.6,
+              5.76,
+              3.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "unblocked switchback turning side landing",
+          "genericLocalBox": [
+            [
+              5.6,
+              3.8499999999999996,
+              0.85
+            ],
+            [
+              6.3,
+              5.76,
+              3.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "open continuous dwelling gallery centre",
+          "genericLocalBox": [
+            [
+              -4.9,
+              7.654999999999999,
+              -0.38
+            ],
+            [
+              4.9,
+              9.5,
+              0.44
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "unblocked switchback turning side landing",
+          "genericLocalBox": [
+            [
+              -6.3,
+              7.6499999999999995,
+              0.85
+            ],
+            [
+              -5.6,
+              9.559999999999999,
+              3.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "unblocked switchback turning side landing",
+          "genericLocalBox": [
+            [
+              5.6,
+              7.6499999999999995,
+              0.85
+            ],
+            [
+              6.3,
+              9.559999999999999,
+              3.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "open continuous dwelling gallery centre",
+          "genericLocalBox": [
+            [
+              -4.9,
+              11.455,
+              -0.38
+            ],
+            [
+              4.9,
+              13.3,
+              0.44
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "unblocked switchback turning side landing",
+          "genericLocalBox": [
+            [
+              -6.3,
+              11.450000000000001,
+              0.85
+            ],
+            [
+              -5.6,
+              13.36,
+              3.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "unblocked switchback turning side landing",
+          "genericLocalBox": [
+            [
+              5.6,
+              11.450000000000001,
+              0.85
+            ],
+            [
+              6.3,
+              13.36,
+              3.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -5.194545454545454,
+              0.23872727272727273,
+              0.98
+            ],
+            [
+              -4.904545454545455,
+              2.112727272727273,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -4.713636363636363,
+              0.41145454545454546,
+              0.98
+            ],
+            [
+              -4.423636363636364,
+              2.285454545454545,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -4.2327272727272724,
+              0.5841818181818181,
+              0.98
+            ],
+            [
+              -3.942727272727273,
+              2.458181818181818,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -3.751818181818182,
+              0.756909090909091,
+              0.98
+            ],
+            [
+              -3.461818181818182,
+              2.630909090909091,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -3.270909090909091,
+              0.9296363636363636,
+              0.98
+            ],
+            [
+              -2.980909090909091,
+              2.8036363636363637,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -2.79,
+              1.1023636363636364,
+              0.98
+            ],
+            [
+              -2.5,
+              2.9763636363636365,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -2.309090909090909,
+              1.275090909090909,
+              0.98
+            ],
+            [
+              -2.019090909090909,
+              3.149090909090909,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -1.8281818181818181,
+              1.447818181818182,
+              0.98
+            ],
+            [
+              -1.538181818181818,
+              3.321818181818182,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -1.3472727272727272,
+              1.6205454545454547,
+              0.98
+            ],
+            [
+              -1.0572727272727271,
+              3.4945454545454546,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -0.8663636363636367,
+              1.7932727272727274,
+              0.98
+            ],
+            [
+              -0.5763636363636366,
+              3.667272727272727,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -0.38545454545454527,
+              1.966,
+              0.98
+            ],
+            [
+              -0.09545454545454526,
+              3.84,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              0.09545454545454526,
+              2.1387272727272726,
+              0.98
+            ],
+            [
+              0.38545454545454527,
+              4.012727272727273,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              0.5763636363636357,
+              2.3114545454545454,
+              0.98
+            ],
+            [
+              0.8663636363636358,
+              4.1854545454545455,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              1.0572727272727271,
+              2.484181818181818,
+              0.98
+            ],
+            [
+              1.3472727272727272,
+              4.3581818181818175,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              1.5381818181818177,
+              2.6569090909090907,
+              0.98
+            ],
+            [
+              1.8281818181818177,
+              4.530909090909091,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.019090909090909,
+              2.8296363636363635,
+              0.98
+            ],
+            [
+              2.309090909090909,
+              4.703636363636363,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.4999999999999996,
+              3.0023636363636363,
+              0.98
+            ],
+            [
+              2.7899999999999996,
+              4.876363636363637,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.980909090909091,
+              3.175090909090909,
+              0.98
+            ],
+            [
+              3.270909090909091,
+              5.049090909090909,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              3.4618181818181815,
+              3.3478181818181816,
+              0.98
+            ],
+            [
+              3.7518181818181815,
+              5.221818181818182,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 19,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              3.942727272727272,
+              3.5205454545454544,
+              0.98
+            ],
+            [
+              4.232727272727272,
+              5.3945454545454545,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 12,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              4.423636363636363,
+              3.6932727272727273,
+              0.98
+            ],
+            [
+              4.713636363636362,
+              5.567272727272727,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              4.904545454545455,
+              3.8659999999999997,
+              0.98
+            ],
+            [
+              5.194545454545454,
+              5.74,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              4.904545454545455,
+              4.0387272727272725,
+              2.48
+            ],
+            [
+              5.194545454545454,
+              5.912727272727272,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              4.423636363636364,
+              4.211454545454545,
+              2.48
+            ],
+            [
+              4.713636363636363,
+              6.085454545454546,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              3.942727272727273,
+              4.384181818181818,
+              2.48
+            ],
+            [
+              4.2327272727272724,
+              6.258181818181818,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              3.461818181818182,
+              4.55690909090909,
+              2.48
+            ],
+            [
+              3.751818181818182,
+              6.43090909090909,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.980909090909091,
+              4.729636363636363,
+              2.48
+            ],
+            [
+              3.270909090909091,
+              6.6036363636363635,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.5,
+              4.902363636363636,
+              2.48
+            ],
+            [
+              2.79,
+              6.7763636363636355,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.019090909090909,
+              5.075090909090909,
+              2.48
+            ],
+            [
+              2.309090909090909,
+              6.949090909090909,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              1.538181818181818,
+              5.2478181818181815,
+              2.48
+            ],
+            [
+              1.8281818181818181,
+              7.121818181818181,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              1.0572727272727271,
+              5.420545454545454,
+              2.48
+            ],
+            [
+              1.3472727272727272,
+              7.294545454545455,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              0.5763636363636366,
+              5.593272727272727,
+              2.48
+            ],
+            [
+              0.8663636363636367,
+              7.467272727272727,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              0.09545454545454526,
+              5.765999999999999,
+              2.48
+            ],
+            [
+              0.38545454545454527,
+              7.639999999999999,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -0.38545454545454527,
+              5.938727272727273,
+              2.48
+            ],
+            [
+              -0.09545454545454526,
+              7.8127272727272725,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -0.8663636363636358,
+              6.111454545454545,
+              2.48
+            ],
+            [
+              -0.5763636363636357,
+              7.9854545454545445,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -1.3472727272727272,
+              6.284181818181818,
+              2.48
+            ],
+            [
+              -1.0572727272727271,
+              8.158181818181818,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -1.8281818181818177,
+              6.4569090909090905,
+              2.48
+            ],
+            [
+              -1.5381818181818177,
+              8.33090909090909,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -2.309090909090909,
+              6.629636363636363,
+              2.48
+            ],
+            [
+              -2.019090909090909,
+              8.503636363636364,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -2.7899999999999996,
+              6.802363636363636,
+              2.48
+            ],
+            [
+              -2.4999999999999996,
+              8.676363636363636,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -3.270909090909091,
+              6.975090909090909,
+              2.48
+            ],
+            [
+              -2.980909090909091,
+              8.84909090909091,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -3.7518181818181815,
+              7.147818181818182,
+              2.48
+            ],
+            [
+              -3.4618181818181815,
+              9.021818181818182,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 19,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -4.232727272727272,
+              7.320545454545454,
+              2.48
+            ],
+            [
+              -3.942727272727272,
+              9.194545454545453,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 12,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -4.713636363636362,
+              7.4932727272727275,
+              2.48
+            ],
+            [
+              -4.423636363636363,
+              9.367272727272727,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -5.194545454545454,
+              7.6659999999999995,
+              2.48
+            ],
+            [
+              -4.904545454545455,
+              9.54,
+              3.3400000000000003
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -5.194545454545454,
+              7.838727272727272,
+              0.98
+            ],
+            [
+              -4.904545454545455,
+              9.712727272727273,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -4.713636363636363,
+              8.011454545454546,
+              0.98
+            ],
+            [
+              -4.423636363636364,
+              9.885454545454545,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -4.2327272727272724,
+              8.184181818181818,
+              0.98
+            ],
+            [
+              -3.942727272727273,
+              10.058181818181817,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -3.751818181818182,
+              8.356909090909092,
+              0.98
+            ],
+            [
+              -3.461818181818182,
+              10.23090909090909,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -3.270909090909091,
+              8.529636363636364,
+              0.98
+            ],
+            [
+              -2.980909090909091,
+              10.403636363636362,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -2.79,
+              8.702363636363637,
+              0.98
+            ],
+            [
+              -2.5,
+              10.576363636363636,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -2.309090909090909,
+              8.87509090909091,
+              0.98
+            ],
+            [
+              -2.019090909090909,
+              10.749090909090908,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -1.8281818181818181,
+              9.047818181818183,
+              0.98
+            ],
+            [
+              -1.538181818181818,
+              10.921818181818182,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -1.3472727272727272,
+              9.220545454545455,
+              0.98
+            ],
+            [
+              -1.0572727272727271,
+              11.094545454545454,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -0.8663636363636367,
+              9.393272727272729,
+              0.98
+            ],
+            [
+              -0.5763636363636366,
+              11.267272727272728,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              -0.38545454545454527,
+              9.566,
+              0.98
+            ],
+            [
+              -0.09545454545454526,
+              11.44,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              0.09545454545454526,
+              9.738727272727273,
+              0.98
+            ],
+            [
+              0.38545454545454527,
+              11.612727272727271,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              0.5763636363636357,
+              9.911454545454546,
+              0.98
+            ],
+            [
+              0.8663636363636358,
+              11.785454545454545,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              1.0572727272727271,
+              10.084181818181818,
+              0.98
+            ],
+            [
+              1.3472727272727272,
+              11.958181818181817,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              1.5381818181818177,
+              10.256909090909092,
+              0.98
+            ],
+            [
+              1.8281818181818177,
+              12.13090909090909,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.019090909090909,
+              10.429636363636364,
+              0.98
+            ],
+            [
+              2.309090909090909,
+              12.303636363636363,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.4999999999999996,
+              10.602363636363638,
+              0.98
+            ],
+            [
+              2.7899999999999996,
+              12.476363636363637,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              2.980909090909091,
+              10.77509090909091,
+              0.98
+            ],
+            [
+              3.270909090909091,
+              12.649090909090908,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 24,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              3.4618181818181815,
+              10.947818181818183,
+              0.98
+            ],
+            [
+              3.7518181818181815,
+              12.821818181818182,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 19,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              3.942727272727272,
+              11.120545454545455,
+              0.98
+            ],
+            [
+              4.232727272727272,
+              12.994545454545454,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 12,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              4.423636363636363,
+              11.293272727272727,
+              0.98
+            ],
+            [
+              4.713636363636362,
+              13.167272727272726,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stair tread central headroom (alternating physical lanes)",
+          "genericLocalBox": [
+            [
+              4.904545454545455,
+              11.466000000000001,
+              0.98
+            ],
+            [
+              5.194545454545454,
+              13.34,
+              1.8399999999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "three-tier-outward-riveted-ledgestreet-skeleton.glb",
+      "actualSHA256": "244173865853e3f8f674682e708eb1fadb3a0e419ea4454d4940bde65bc09d01",
+      "tests": [
+        {
+          "test": "open long ledge street centre and headroom",
+          "genericLocalBox": [
+            [
+              -9.55,
+              3.81,
+              -0.8
+            ],
+            [
+              9.55,
+              5.87,
+              1.53
+            ]
+          ],
+          "conservativeBroadCandidates": 100,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "open long ledge street centre and headroom",
+          "genericLocalBox": [
+            [
+              -9.55,
+              8.21,
+              -0.8
+            ],
+            [
+              9.55,
+              10.27,
+              1.53
+            ]
+          ],
+          "conservativeBroadCandidates": 100,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "open long ledge street centre and headroom",
+          "genericLocalBox": [
+            [
+              -9.55,
+              12.610000000000001,
+              -0.8
+            ],
+            [
+              9.55,
+              14.670000000000002,
+              1.53
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "elevated-open-service-hall-and-overhead-transfer-gantry.glb",
+      "actualSHA256": "3a2543395ccbc2b139112bf3ab88ecc4a933f2fa7e8d678920cc812464ac1aab",
+      "tests": [
+        {
+          "test": "open lower service underpass centre",
+          "genericLocalBox": [
+            [
+              -6.2,
+              0.07,
+              -1.42
+            ],
+            [
+              6.2,
+              3.1,
+              1.42
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "clear raised hall central transfer aisle beneath fixed overhead carriage",
+          "genericLocalBox": [
+            [
+              -7.5,
+              4.5,
+              -1.4
+            ],
+            [
+              7.5,
+              6.62,
+              1.4
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "chamfered-tower-foot-maintenance-promenade-corner.glb",
+      "actualSHA256": "67b070e7617e498d7137e5aa797bfbe19bea7f4b4e5c487e3800c9b9b89b221d",
+      "tests": [
+        {
+          "test": "straight long open promenade",
+          "genericLocalBox": [
+            [
+              -8.11,
+              7.4,
+              -2.6
+            ],
+            [
+              1.9,
+              9.25,
+              -0.48
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "return open promenade after curve",
+          "genericLocalBox": [
+            [
+              4.65,
+              7.4,
+              2.2
+            ],
+            [
+              6.55,
+              9.25,
+              9.94
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              1.89,
+              7.4,
+              -1.87
+            ],
+            [
+              2.57,
+              9.25,
+              -1.19
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              2.315,
+              7.4,
+              -1.44375
+            ],
+            [
+              2.9949999999999997,
+              9.25,
+              -0.7637499999999999
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              2.74,
+              7.4,
+              -1.0175
+            ],
+            [
+              3.42,
+              9.25,
+              -0.33749999999999997
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              3.165,
+              7.4,
+              -0.59125
+            ],
+            [
+              3.8449999999999998,
+              9.25,
+              0.08875000000000005
+            ]
+          ],
+          "conservativeBroadCandidates": 44,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              3.59,
+              7.4,
+              -0.16499999999999998
+            ],
+            [
+              4.27,
+              9.25,
+              0.5150000000000001
+            ]
+          ],
+          "conservativeBroadCandidates": 48,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              4.015000000000001,
+              7.4,
+              0.26125000000000004
+            ],
+            [
+              4.695,
+              9.25,
+              0.9412500000000001
+            ]
+          ],
+          "conservativeBroadCandidates": 36,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              4.4399999999999995,
+              7.4,
+              0.6875
+            ],
+            [
+              5.119999999999999,
+              9.25,
+              1.3675000000000002
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              4.865,
+              7.4,
+              1.11375
+            ],
+            [
+              5.545,
+              9.25,
+              1.7937500000000002
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        },
+        {
+          "test": "chamfered turn open local centre path",
+          "genericLocalBox": [
+            [
+              5.29,
+              7.4,
+              1.54
+            ],
+            [
+              5.97,
+              9.25,
+              2.22
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "buttressed-stone-quarryside-elevated-ledge-gallery.glb",
+      "actualSHA256": "0ba8580f745d5348c4d2faac6dd4085c8f21d6dbb2d4f995b5428c6356602bf9",
+      "tests": [
+        {
+          "test": "continuous thick stone elevated ledge public route clear central/outer deck",
+          "genericLocalBox": [
+            [
+              -9.25,
+              10.2,
+              -1.66
+            ],
+            [
+              9.25,
+              12.28,
+              3.03
+            ]
+          ],
+          "conservativeBroadCandidates": 0,
+          "actualTriangleSATIntersections": 0,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
