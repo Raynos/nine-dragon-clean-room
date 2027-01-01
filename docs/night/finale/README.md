@@ -2,7 +2,7 @@
 
 **[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)** · [Watch the 58-second film](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-you-can-still-come-back.mp4) · [English captions](homeward.vtt) · [All the films and controls](../README.md)
 
-[Three independent scorecards](review.md) · [Checks after the review](release-checks.md) · [Recording index](captures.csv)
+[Ten changes and the release checks](verification.md) · [Three independent scorecards](review.md) · [Checks after the review](release-checks.md) · [Recording index](captures.csv)
 
 For a wipe between views, open [compare.html](../compare.html) in a local copy of the repository. Drag the line or use the arrow keys. The first four scenes follow this walk. The other fifteen compare individual changes, from the rain on the paving to the family print. All nineteen load from disk. Use the [ and ] keys to move between scenes.
 
