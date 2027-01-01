@@ -22,9 +22,10 @@ const WET = 0.6, DARK: Paint = { scan: 'concrete-dark', tint: [1.1, 1.05, 1], gr
 const WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.62, 0.46], grime: 0.7, wet: 0.4 }, TIN: Paint = { scan: 'metal-sheet', tint: [0.42, 0.12, 0.09], wet: 0.8, grime: 0.8 }, RED: Paint = { scan: 'wood-planks', tint: [1.5, 0.09, 0.06], wet: 0.4, grime: 0.4 }, LIT: Paint = { scan: 'plain', tint: [1, 0.86, 0.62], glow: 1 }, SHEET: Paint = { scan: 'plaster-mossy', tint: [0.36, 0.42, 0.34], wet: 0.35, grime: 0.8 };
 const PAPERS: readonly Paint[] = ([['plaster-pink', 1.15, 0.86, 0.76], ['plaster-teal', 0.8, 1.05, 0.95], ['plaster-mossy', 1.1, 1.05, 0.8], ['concrete-plain', 1.25, 1.1, 0.82], ['tile-white', 0.85, 0.95, 0.95], ['plaster-pink', 1, 0.62, 0.5], ['plaster-teal', 0.62, 0.8, 1.05]] as const).map(([scan, a, b, c]) => ({ scan, tint: [a, b, c], grime: 0.6 }));
 
-/** Where they cleared it away: from this x to that one everything beyond z. The rail steps inwards towards the north, and so does the cut, 2 m before each step of the rail, or he
- *  could not get round its corners: about 2 m stay free before it */
-const CUTS = [{ x0: 5.75, x1: 11.75, z: 14.75 }, { x0: -2.25, x1: 5.75, z: 12.75 }, { x0: -10.25, x1: -2.25, z: 11.75 }, { x0: -26, x1: -10.25, z: 9.75 }] as const;
+/** Leave the old playbill stands and a turning lane between the
+ *  shoring and rail. Before the deeper cut, two gaps in this strip
+ *  sent the route to the theatre back through the mask yard. */
+const CUTS = [{ x0: 5.75, x1: 11.75, z: 12.8 }, { x0: -2.25, x1: 5.75, z: 11.4 }, { x0: -10.25, x1: -2.25, z: 10.15 }, { x0: -26, x1: -10.25, z: 9.75 }] as const;
 const till = (x: number): number => CUTS.find((c) => x > c.x0 && x < c.x1)?.z ?? Infinity;
 /** The way they cleared to the lane, which has no other way out: from the rail along the next house's slanting wall (from x -19.05, z 4.57 to x -16, z -9.39), and the
  *  lane itself, that begins behind the theatre and runs off to the north. How far a place is from it (m), below 0 in it */
@@ -33,7 +34,9 @@ const room = (x: number, z: number): number => { const side = x - wallAt(z) - LA
 const heapTop = (x: number, z: number): number | null => { const h = whole(x, z), free = room(x, z); return h === null || free < 0 ? null : Math.min(h, sloped(free)); };
 /** the treads up it, and the places where boards lie level: on the slope, on the top, and behind that */
 const TREADS = { x: 13.5, from: 16, to: 0, wide: 1.5 } as const, BOARDS = [{ x: 9, z: 9.8, y: 5.35, wide: 2.6, deep: 1.7 }, { x: 3, z: -2.5, y: 10.05, wide: 3.2, deep: 2.2 }, /* whoever digs up there has his own: the lens goes round the middle one, 4 m behind the hero */ { x: -0.9, z: -5.6, y: 9.7, wide: 1.7, deep: 1.4 }] as const;
-const LANTERNS = [[4.6, 15.05], [-3.4, 13.05], [-11.2, 12.05], [12.4, 10.6], [12.4, 4.6], [-15, 10.1], [-16.9, 6.2], [-15.6, -0.4], [-14.2, -6.8]] as const;
+// The warning lamps follow the shoring. Left on the old line they
+// stood in the middle of the newly cleared path.
+const LANTERNS = [[8.3, CUTS[0].z + .38], [2.25, CUTS[1].z + .38], [-6.4, CUTS[2].z + .38], [12.4, 10.6], [12.4, 4.6], [-15, 10.1], [-16.9, 6.2], [-15.6, -0.4], [-14.2, -6.8]] as const;
 
 const spotOf = (x: number, z: number): { x: number; z: number } => { const [a, , b] = spot(x + 11, z - 7.01); return { x: a, z: b }; };
 /** the heap in the city's own metres */
@@ -104,18 +107,27 @@ function lights(s: Shape): void {
   }
 }
 
-function heap(s: Shape): void {
-  drawHeap(s, { dark: DARK, old: OLD, brick: BRICK, iron: IRON }, 420, false, till, room);
-  // the boards that hold it back along the way: posts, planks with gaps, here and there somebody's door or a sheet of tin
+// Make a collider only where the working face actually has a board.
+// Keep its front at the outer edge of the posts. The cut through the
+// heap, the rail-side route and the gap into the lane must agree.
+function* shoring() {
   for (const [n, c] of CUTS.entries()) {
     const x0 = Math.max(c.x0, wallAt(9.75) + LANE_WAY), count = Math.round((c.x1 - x0) / 1.35), wide = (c.x1 - x0) / count;
     for (let i = 0; i < count; i++) {
       const a = x0 + i * wide, h = Math.min(...[a + 0.05, a + wide / 2, a + wide - 0.05].map((x) => heapTop(x, c.z - 0.05) ?? 0)) + 0.15, z = c.z + 0.05, d = hash2(i, n + 5); if (h < 0.5) continue;
-      s.box([a - 0.06, -0.02, z], [a + 0.06, h + 0.25, z + 0.12], WOOD, { bevel: 0.01 });
-      if (d < 0.22) s.box([a + 0.12, 0, z - 0.02], [a + wide - 0.1, Math.min(2.1, h + 0.1), z + 0.04], PAPERS[Math.floor(d * 30)]!, { bevel: 0.01 });
-      else if (d < 0.42) s.box([a, 0.04, z - 0.03], [a + wide, h, z], TIN);
-      else for (let y = 0.05, k = 0; y < h - 0.1; y += 0.3, k++) s.box([a - 0.04, y, z - 0.03], [a + wide + 0.04, y + 0.2 + 0.07 * hash2(k, i), z + 0.015 * (k % 2)], WOOD, { shift: i * 7 + k });
+      yield { i, a, h, wide, z, d };
     }
+  }
+}
+
+function heap(s: Shape): void {
+  drawHeap(s, { dark: DARK, old: OLD, brick: BRICK, iron: IRON }, 420, false, till, room);
+  // the boards that hold it back along the way: posts, planks with gaps, here and there somebody's door or a sheet of tin
+  for (const { i, a, h, wide, z, d } of shoring()) {
+    s.box([a - 0.06, -0.02, z], [a + 0.06, h + 0.25, z + 0.12], WOOD, { bevel: 0.01 });
+    if (d < 0.22) s.box([a + 0.12, 0, z - 0.02], [a + wide - 0.1, Math.min(2.1, h + 0.1), z + 0.04], PAPERS[Math.floor(d * 30)]!, { bevel: 0.01 });
+    else if (d < 0.42) s.box([a, 0.04, z - 0.03], [a + wide, h, z], TIN);
+    else for (let y = 0.05, k = 0; y < h - 0.1; y += 0.3, k++) s.box([a - 0.04, y, z - 0.03], [a + wide + 0.04, y + 0.2 + 0.07 * hash2(k, i), z + 0.015 * (k % 2)], WOOD, { shift: i * 7 + k });
   }
   // along the way to the lane: posts and planks on a slanting line, with lanterns for whoever goes home there
   for (let i = 0; i < 9; i++) {
@@ -171,6 +183,7 @@ export const fallen = (): { draw(b: Block): void; solids: Solid[]; begin(game: G
       treads.forEach((t, i) => { s.at([t.x, t.y, t.z], 0, () => s.box([-t.hx, -t.hy, -t.hz], [t.hx, t.hy, t.hz], i % 4 === 1 ? OLD : WOOD, { bevel: 0.015, shift: i }), new Quaternion(t.q.x, t.q.y, t.q.z, t.q.w)); });
     },
     solids: [...treads.map(({ q, ...t }): Solid => ({ ...t, rot: q, tone: 'floor' })), ...BOARDS.map(({ x, y, z, wide, deep }) => box(x - wide / 2, x + wide / 2, y - 0.12, y, z - deep / 2, z + deep / 2, 'floor')), ...inside(),
+      ...Array.from(shoring(), ({ a, h, wide, z, d }) => box(a, a + wide, 0, d < .22 ? Math.min(2.1, h + .1) : h, z - .03, z + .12, 'wall')),
       // (the theatre's raft was the floor of the way to the lane too, and it is gone with the theatre)
       box(-20, 12, -0.5, 0, -12.6, 9.6, 'floor')],
     begin(game) {
