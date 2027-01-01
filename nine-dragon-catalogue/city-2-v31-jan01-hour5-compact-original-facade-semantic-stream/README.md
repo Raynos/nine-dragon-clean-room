@@ -1,0 +1,5 @@
+# Scalable original facade semantic stream — CPU proof
+
+The earlier actual source original registered facade native candidate uses a unique prototype page for a limited subset. The larger city needs a compact stream of original physical face, aperture, fixture and household semantics instead of a city-wide set of large unique texture pages. This study independently packs and probes the actual original source semantic register, using bounded conservative per-cell spatial bins. The original source semantic identity remains authoritative.
+
+All deterministic test queries found the required conservative source records; candidate loop bound is 16. The full temporary stream is approximately 62 MB including exact metadata dictionaries, with less than 0.77 MB in the largest single cell, before potential further compression or dynamic runtime allocation. This is a measured CPU format/lookup study, not a native GPU runtime or performance claim, not gameplay, no new models. Exact private source contents are not included; only aggregate capacity and validation.
