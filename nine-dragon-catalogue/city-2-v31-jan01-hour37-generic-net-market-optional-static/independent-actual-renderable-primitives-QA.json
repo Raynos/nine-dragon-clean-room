@@ -1,0 +1,34 @@
+{
+  "scope": "Actual independent decoded standard indexed opaque GLB renderable mesh/primitive counts across current canonical and same-art ordered static variants. Without geometry instancing/culling or batching and assuming 1 indexed draw per opaque primitive in a single pass, these are potential draw submissions. Actual renderer draw calls, multipass/shadows, occlusion, shader sorting and FPS remain untested. No source or gameplay claim.",
+  "actualTriangleOccurrences": 45240,
+  "originalPrimitiveOccurrences": 826,
+  "staticPrimitiveOccurrences": 104,
+  "potentialReduction": 722,
+  "potentialReductionPercent": 87.40920096852301,
+  "models": [
+    {
+      "canonicalModel": "suspended-salvage-catchment-net-market-frame.glb",
+      "sameArtStaticVariant": "suspended-salvage-catchment-net-market-frame-static-ordered-material-runs.glb",
+      "canonical": {
+        "actualRenderableMeshOccurrences": 826,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 826,
+        "actualTriangleOccurrences": 45240,
+        "actualVertexOccurrences": 102032,
+        "distinctMaterialCount": 19,
+        "sameArtGLBBytes": 2926800,
+        "sameArtSHA256": "b9dfe9b72f769d3ce320c2227a2efc4ec6ef12633363909735034cf22dac2387"
+      },
+      "variant": {
+        "actualRenderableMeshOccurrences": 104,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 104,
+        "actualTriangleOccurrences": 45240,
+        "actualVertexOccurrences": 71168,
+        "distinctMaterialCount": 19,
+        "sameArtGLBBytes": 4453172,
+        "sameArtSHA256": "a7b781b8c48ba0cf696957e9520dbbf83dbc1ace9a767ad47330340d7c014a90"
+      },
+      "unbatchedSinglePassPotentialDrawReduction": 722,
+      "unbatchedSinglePassPotentialDrawReductionPercent": 87.40920096852301
+    }
+  ]
+}

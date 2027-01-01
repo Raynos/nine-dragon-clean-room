@@ -1,0 +1,50 @@
+{
+  "scope": "Same-art static only, derived unchanged generic route clearance inputs from canonical local authority",
+  "models": [
+    {
+      "model": "suspended-salvage-catchment-net-market-frame-static-ordered-material-runs.glb",
+      "sha256": "a7b781b8c48ba0cf696957e9520dbbf83dbc1ace9a767ad47330340d7c014a90",
+      "actualInstanceTriangleCount": 45240,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "unobstructed-long-market-center",
+          "localMin": [
+            -11.75,
+            0.075,
+            -1.93
+          ],
+          "localMax": [
+            11.75,
+            3.02,
+            1.93
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "public-cross-court",
+          "localMin": [
+            -2.58,
+            0.075,
+            -6.2
+          ],
+          "localMax": [
+            2.58,
+            3.02,
+            6.2
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "Actual generic source-neutral ordered same-art static glTF CPU loader. PNG-header bitmap shim only; no actual GPU or source integration claim.",
+  "rows": [
+    {
+      "model": "suspended-salvage-catchment-net-market-frame-static-ordered-material-runs.glb",
+      "SHA256": "a7b781b8c48ba0cf696957e9520dbbf83dbc1ace9a767ad47330340d7c014a90",
+      "actualLoadedMeshes": 104,
+      "actualLoadedTriangles": 45240,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 57,
+      "maxWorldMatrixElementDelta": 0
+    }
+  ],
+  "allPASS": true
+}

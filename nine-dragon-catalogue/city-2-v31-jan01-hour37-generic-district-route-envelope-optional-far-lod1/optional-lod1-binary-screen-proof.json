@@ -1,0 +1,429 @@
+{
+  "scope": "Source-neutral standalone optional LOD1 same-family variants only. No runtime, game or source fit. Exact original canonical generic assets retained.",
+  "canonicalDesignsAdded": 0,
+  "optionalSameFamilyVariantFiles": 5,
+  "canonicalRepresentativeTriangles": 101748,
+  "optionalLOD1Triangles": 64276,
+  "optionalLOD1Bytes": 5669856,
+  "allActualDesignedLocalClearanceRays": 8250,
+  "allUnexpectedClearanceHits": 0,
+  "worstIntendedSilhouetteIoU": 0.9975378121702427,
+  "worstIntendedUnionMeanMaxRGB": 1.3195083126989742,
+  "worstIntendedP95MaxRGB": 10.0,
+  "predeclaredContract": {
+    "scope": "Source-neutral actual final frozen canonical versus optional LOD1 matched CPU approximate PBR geometric-shadow diagnostic, same canonical projection/envelope and exact embedded material image/parameters, no source/game integration.",
+    "authorizedTargetModelProjectedPanelWidthsPx": [
+      96,
+      192
+    ],
+    "diagnosticOnlyWidthPx": 384,
+    "minTriangleReductionFraction": 0.15,
+    "requiredPerView": {
+      "minSilhouetteIoU": 0.985,
+      "maxForegroundUnionMeanMaxRGB": 5.0,
+      "maxForegroundUnionP95MaxRGB": 25,
+      "maxLocalBoundsDeviationM": 0.08,
+      "allOriginalLocalClearanceRaysZeroHits": true,
+      "allClosedGeometryEdgeParity": true,
+      "allEmbeddedMaterialImageBytesAndScalarParametersExact": true
+    },
+    "note": "Thresholds fixed before variant generation. Both intended widths and both original source-neutral studio views must pass; 384px is diagnostic only/no promotion at that width. Individual failing variant remains HOLD, canonical remains unchanged. No model count."
+  },
+  "models": [
+    {
+      "canonicalFile": "stepped-residential-street-and-gorge-facing-gallery.glb",
+      "lod1File": "stepped-residential-street-and-gorge-facing-gallery.lod1.glb",
+      "canonicalSHA256": "0d620d197cc88576cc25fc28b90a5667a0538131081508981102bab36f5fa520",
+      "lod1SHA256": "10e54e71f67042e7d6103f9a13a64a0e437a039651201497815d955d3ee80d6e",
+      "canonicalTriangles": 26368,
+      "lod1Triangles": 16224,
+      "reductionFraction": 0.38470873786407767,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.0041599273681640625,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 2900,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.9684672333424733,
+          "foregroundUnionP95MaxRGB": 6.0,
+          "silhouetteIoUAtHalfCoverage": 1.0,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.3162714412628989,
+          "foregroundUnionP95MaxRGB": 10.0,
+          "silhouetteIoUAtHalfCoverage": 0.9997949839404087,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.541811077132178,
+          "foregroundUnionP95MaxRGB": 12.0,
+          "silhouetteIoUAtHalfCoverage": 0.9998810737342847,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.8524332810047096,
+          "foregroundUnionP95MaxRGB": 4.0,
+          "silhouetteIoUAtHalfCoverage": 0.9988226059654631,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 0.9587245696400626,
+          "foregroundUnionP95MaxRGB": 6.0,
+          "silhouetteIoUAtHalfCoverage": 0.9990219092331768,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.150013368009139,
+          "foregroundUnionP95MaxRGB": 8.0,
+          "silhouetteIoUAtHalfCoverage": 0.9977882021242982,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0,
+      "lod1Bytes": 1414424
+    },
+    {
+      "canonicalFile": "boarded-wet-lane-enclosure-with-open-rain-slit.glb",
+      "lod1File": "boarded-wet-lane-enclosure-with-open-rain-slit.lod1.glb",
+      "canonicalSHA256": "58304f166e6d52d3668c6a4b2552c94db6d0f932500df5260cf0b80f33585950",
+      "lod1SHA256": "0b44be5421f9604e0fd4312314b647328133394cd394af15704f8f79617fd5dd",
+      "canonicalTriangles": 20556,
+      "lod1Triangles": 10340,
+      "reductionFraction": 0.4969838489978595,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.0,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 850,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.42467073562479923,
+          "foregroundUnionP95MaxRGB": 3.0,
+          "silhouetteIoUAtHalfCoverage": 0.9993575329264375,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 0.5120544653584301,
+          "foregroundUnionP95MaxRGB": 4.0,
+          "silhouetteIoUAtHalfCoverage": 0.9996796155386464,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 0.5775299726705101,
+          "foregroundUnionP95MaxRGB": 2.0,
+          "silhouetteIoUAtHalfCoverage": 0.9995611322787209,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.8545828437132785,
+          "foregroundUnionP95MaxRGB": 5.0,
+          "silhouetteIoUAtHalfCoverage": 0.9991186839012925,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 0.9644957365480741,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9994854454572185,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.0826158336373586,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9994892375045604,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0,
+      "lod1Bytes": 1061140
+    },
+    {
+      "canonicalFile": "three-wing-ventilated-public-training-court.glb",
+      "lod1File": "three-wing-ventilated-public-training-court.lod1.glb",
+      "canonicalSHA256": "faf695eb8caf517508ae929dcafc9f32f00328317bc0e33de9ade7a99d1b1f38",
+      "lod1SHA256": "2a4c07009a97f5cf640fdf0e6b7eb6973925ee4d00ef839e44ff842c2b7e3176",
+      "canonicalTriangles": 18572,
+      "lod1Triangles": 12596,
+      "reductionFraction": 0.3217747146241654,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.0041599273681640625,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 1300,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.3482864307606576,
+          "foregroundUnionP95MaxRGB": 2.0,
+          "silhouetteIoUAtHalfCoverage": 0.999442741710783,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 0.4179261125104954,
+          "foregroundUnionP95MaxRGB": 3.0,
+          "silhouetteIoUAtHalfCoverage": 0.9993003078645396,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 0.48301906448588394,
+          "foregroundUnionP95MaxRGB": 1.0,
+          "silhouetteIoUAtHalfCoverage": 0.9992707573705595,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.7593132491091675,
+          "foregroundUnionP95MaxRGB": 4.0,
+          "silhouetteIoUAtHalfCoverage": 0.9990281827016521,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 0.8584530476422368,
+          "foregroundUnionP95MaxRGB": 6.0,
+          "silhouetteIoUAtHalfCoverage": 0.999594188783378,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 0.9694693481948147,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9994144253291334,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0,
+      "lod1Bytes": 1074396
+    },
+    {
+      "canonicalFile": "tiered-baggage-retrieval-hall-and-covered-approach.glb",
+      "lod1File": "tiered-baggage-retrieval-hall-and-covered-approach.lod1.glb",
+      "canonicalSHA256": "9ad0ec6219ff8d18c3fbfcd1b034a76519e2234f4e9a03327822371b45ea1490",
+      "lod1SHA256": "20380ddc191952a5c3c510505b05836054a36373dd6ccba92fa9567356373804",
+      "canonicalTriangles": 22992,
+      "lod1Triangles": 14448,
+      "reductionFraction": 0.37160751565762007,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.0041599273681640625,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 2300,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 0.7812423873325213,
+          "foregroundUnionP95MaxRGB": 4.0,
+          "silhouetteIoUAtHalfCoverage": 0.9992691839220463,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 0.9770611499847885,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9993915424399148,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.1738879698905802,
+          "foregroundUnionP95MaxRGB": 8.0,
+          "silhouetteIoUAtHalfCoverage": 0.999666125385094,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 1.1562016702752862,
+          "foregroundUnionP95MaxRGB": 5.0,
+          "silhouetteIoUAtHalfCoverage": 0.9993813795236622,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.2811822965026307,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9990714948932219,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.4173481364607186,
+          "foregroundUnionP95MaxRGB": 10.0,
+          "silhouetteIoUAtHalfCoverage": 0.999384271997845,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0,
+      "lod1Bytes": 1177844
+    },
+    {
+      "canonicalFile": "elevated-paper-screen-promenade-and-civic-shop-gallery.glb",
+      "lod1File": "elevated-paper-screen-promenade-and-civic-shop-gallery.lod1.glb",
+      "canonicalSHA256": "865c46541ee5a17b5275fab07dbc8c96b24165d83f65baef8d6cf2215f6a9bda",
+      "lod1SHA256": "530a6809bc941f3e5485f41be51e95f432845c1214c135d4b73a0bc2528b37ec",
+      "canonicalTriangles": 13260,
+      "lod1Triangles": 10668,
+      "reductionFraction": 0.19547511312217192,
+      "maximumCanonicalVsLOD1EnvelopeDeviationM": 0.0,
+      "sameAllEmbeddedMaterialTexturesAndScalarPBR": true,
+      "originalLocalClearanceRays": 900,
+      "unexpectedLocalClearanceHits": 0,
+      "closedGeometryParity": true,
+      "fixedContractIntendedWidthPass": true,
+      "metrics": [
+        {
+          "view": 0,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 1.0785585585585586,
+          "foregroundUnionP95MaxRGB": 6.0,
+          "silhouetteIoUAtHalfCoverage": 0.9981981981981982,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.2388818297331639,
+          "foregroundUnionP95MaxRGB": 7.0,
+          "silhouetteIoUAtHalfCoverage": 0.9985478308222908,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 0,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.3491623260952896,
+          "foregroundUnionP95MaxRGB": 9.0,
+          "silhouetteIoUAtHalfCoverage": 0.9985794493675167,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 96,
+          "frameHeightPx": 74,
+          "foregroundUnionMeanMaxRGB": 1.2078790010552234,
+          "foregroundUnionP95MaxRGB": 6.0,
+          "silhouetteIoUAtHalfCoverage": 0.9975378121702427,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 192,
+          "frameHeightPx": 148,
+          "foregroundUnionMeanMaxRGB": 1.3195083126989742,
+          "foregroundUnionP95MaxRGB": 7.649999999999636,
+          "silhouetteIoUAtHalfCoverage": 0.9981429076759816,
+          "screenVisualPass": true,
+          "intendedWidth": true
+        },
+        {
+          "view": 1,
+          "frameWidthPx": 384,
+          "frameHeightPx": 297,
+          "foregroundUnionMeanMaxRGB": 1.5179525516149601,
+          "foregroundUnionP95MaxRGB": 10.0,
+          "silhouetteIoUAtHalfCoverage": 0.9974934588069744,
+          "screenVisualPass": true,
+          "intendedWidth": false
+        }
+      ],
+      "newCanonicalDesignCount": 0,
+      "lod1Bytes": 942052
+    }
+  ]
+}

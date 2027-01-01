@@ -1,0 +1,80 @@
+{
+  "scope": "Actual complete independent generic canonical GLB vs same-art ordered static GLB with identical fixed CPU analytical model raster cameras; all raw original final RGB exact. Not native gameplay.",
+  "allByteIdentical": true,
+  "matchedComparisonCount": 4,
+  "actualFrameCount": 8,
+  "pairs": [
+    {
+      "canonicalModel": "suspended-salvage-catchment-net-market-frame.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "b0304a41e1fdfdc4902bac7bce95e36e5efba3cec26cee08e1bf79976fb595de",
+      "variantRGBHash": "b0304a41e1fdfdc4902bac7bce95e36e5efba3cec26cee08e1bf79976fb595de",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "b9dfe9b72f769d3ce320c2227a2efc4ec6ef12633363909735034cf22dac2387",
+      "variantSHA256": "a7b781b8c48ba0cf696957e9520dbbf83dbc1ace9a767ad47330340d7c014a90"
+    },
+    {
+      "canonicalModel": "suspended-salvage-catchment-net-market-frame.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "0f95a70650dfa5c8b6ba6581e861fa23fc06578dbb7a6de02c0a60d06e56a60c",
+      "variantRGBHash": "0f95a70650dfa5c8b6ba6581e861fa23fc06578dbb7a6de02c0a60d06e56a60c",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "b9dfe9b72f769d3ce320c2227a2efc4ec6ef12633363909735034cf22dac2387",
+      "variantSHA256": "a7b781b8c48ba0cf696957e9520dbbf83dbc1ace9a767ad47330340d7c014a90"
+    },
+    {
+      "canonicalModel": "suspended-salvage-catchment-net-market-frame.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "10d19aa90fa89ee071eff80837b199f92ac69bfc29585e0dc7ef9084f7d85bef",
+      "variantRGBHash": "10d19aa90fa89ee071eff80837b199f92ac69bfc29585e0dc7ef9084f7d85bef",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "b9dfe9b72f769d3ce320c2227a2efc4ec6ef12633363909735034cf22dac2387",
+      "variantSHA256": "a7b781b8c48ba0cf696957e9520dbbf83dbc1ace9a767ad47330340d7c014a90"
+    },
+    {
+      "canonicalModel": "suspended-salvage-catchment-net-market-frame.glb",
+      "angle": "literal-perspective",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "c79761451fe03ed33e0037f31831b59b495d8fc2816d4ddab6ebd3d6689c7972",
+      "variantRGBHash": "c79761451fe03ed33e0037f31831b59b495d8fc2816d4ddab6ebd3d6689c7972",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "b9dfe9b72f769d3ce320c2227a2efc4ec6ef12633363909735034cf22dac2387",
+      "variantSHA256": "a7b781b8c48ba0cf696957e9520dbbf83dbc1ace9a767ad47330340d7c014a90"
+    }
+  ]
+}
