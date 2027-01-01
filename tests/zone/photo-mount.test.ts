@@ -85,6 +85,23 @@ it('the warm bulb shines through both sides of the print around the centre post'
   expect(top).toBeLessThan(4);
 });
 
+it('submits both materials without covering a pixel or revealing a photograph until the handover', () => {
+  const scene = new Group(), canvas = {width:640,height:360} as HTMLCanvasElement;
+  const print = new Mount(canvas,border(1440,900));
+  const parts = [...print.root.children];
+  print.proof(scene);
+  expect(scene.getObjectByName(print.root.name)).toBeUndefined();
+  expect(scene.children[0].children).toEqual(parts);
+  expect(scene.children[0].scale.lengthSq()).toBe(0);
+  expect(parts.every(p => !p.frustumCulled)).toBe(true);
+  print.unpack();
+  expect(scene.children).toHaveLength(0);
+  expect(print.root.children).toEqual(parts);
+  print.proof(scene);
+  print.stop();
+  expect(scene.children).toHaveLength(0);
+});
+
 it('hangs from the same anchor, damps the swing and releases the picture on departure', () => {
   const canvas = {width:640,height:360} as HTMLCanvasElement;
   const mount = new Mount(canvas,border(1440,900)), scene = new Group();

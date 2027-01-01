@@ -59,6 +59,72 @@ it('chooses the last lift from the line, then swaps the keeper when another is g
   prints.clear();
 });
 
+it('uses approach time to prepare the next gift once without hanging it or changing the roll', async () => {
+  const shelf = new Album(null), scene = new Group();
+  await shelf.keep(frame('pair')); await shelf.wash('pair',.71);
+  const make = vi.fn(async (p: Photograph) => clip(p)), prepare = vi.fn(async () => {});
+  const prints = new KitePrints(scene,shelf,vi.fn(),make,prepare);
+  await prints.step(.01,true);
+  expect(make).not.toHaveBeenCalled();
+  for (let i = 0; i < 8; i++) await prints.step(.1,true);
+  expect(prepare).toHaveBeenCalledOnce();
+  expect(scene.children).toHaveLength(0);
+  expect((await shelf.read())[0].paper?.given).toBeUndefined();
+  expect(await prints.give('pair')).toBe(true);
+  expect(make).toHaveBeenCalledOnce();
+  expect(prepare).toHaveBeenCalledOnce();
+  expect(scene.children[0].name).toBe('pair');
+  prints.clear();
+});
+
+it('releases the old stock on a second wash and on departure during preparation', async () => {
+  const shelf = new Album(null), scene = new Group(), stock: ReturnType<typeof clip>[] = [];
+  await shelf.keep(frame('pair')); await shelf.wash('pair',.58);
+  let finish!: () => void;
+  const hold = new Promise<void>(r => { finish = r; });
+  const prints = new KitePrints(scene,shelf,vi.fn(),async p => {
+    const card = clip(p); stock.push(card);
+    return card;
+  },async () => hold);
+  await prints.step(.01,true); await prints.step(.8,true);
+  await shelf.wash('pair',.67);
+  await prints.step(.01,true); await prints.step(.8,true);
+  expect(stock).toHaveLength(2);
+  await prints.step(.01,false);
+  finish();
+  await vi.waitFor(() => {
+    for (const card of stock) expect(card.stop).toHaveBeenCalledOnce();
+  });
+  expect(scene.children).toHaveLength(0);
+  expect(prints.waiting).toBeNull();
+});
+
+it('retires an unsubmitted proof even when the view never produces a colour draw', async () => {
+  const shelf = new Album(null), scene = new Group();
+  await shelf.keep(frame('pair')); await shelf.wash('pair',.71);
+  const card = { ...clip(frame('pair')), drawn:false, proof:vi.fn(), unpack:vi.fn() };
+  const prints = new KitePrints(scene,shelf,vi.fn(),async () => card);
+  await prints.step(.01,true); await prints.step(.4,true);
+  await vi.waitFor(() => expect(card.proof).toHaveBeenCalledOnce());
+  for (let i = 0; i < 50; i++) await prints.step(.1,true);
+  expect(card.unpack).toHaveBeenCalledOnce();
+  expect(scene.children).toHaveLength(0);
+  expect(prints.waiting).toBe('pair');
+  prints.clear();
+});
+
+it('retries an unsuccessful preview once when the player gives the print', async () => {
+  const shelf = new Album(null), scene = new Group();
+  await shelf.keep(frame('pair')); await shelf.wash('pair',.67);
+  const warm = vi.fn(async () => {}).mockRejectedValueOnce(new Error('workshop busy'));
+  const prints = new KitePrints(scene,shelf,vi.fn(),async p => clip(p),warm);
+  await prints.step(.01,true); await prints.step(.8,true);
+  expect(await prints.give('pair')).toBe(true);
+  expect(warm).toHaveBeenCalledTimes(2);
+  expect(scene.children).toHaveLength(1);
+  prints.clear();
+});
+
 it('waits for both materials to compile before framing the present', async () => {
   const shelf = new Album(null), scene = new Group();
   await shelf.keep(frame('gift'));

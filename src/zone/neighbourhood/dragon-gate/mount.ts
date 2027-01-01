@@ -174,6 +174,7 @@ export class Mount {
     vertexColors:true, roughness:.43, metalness:.68,
   }));
   private age = 0;
+  private flat?: THREE.Group;
 
   constructor(private readonly canvas: HTMLCanvasElement, box: Size) {
     this.root.name = 'The kite seller’s photograph';
@@ -193,6 +194,25 @@ export class Mount {
     this.step(0);
   }
 
+  /** Asking for compilation alone can leave both materials waiting for
+   * their first colour pass. Submit the actual pair at zero area while
+   * approaching the counter. No covered fragments, no visible gift. */
+  proof(scene: THREE.Object3D): void {
+    if (this.flat || this.drawn || this.root.parent) return;
+    const flat = this.flat = new THREE.Group();
+    flat.position.copy(location);
+    flat.scale.setScalar(0);
+    flat.add(this.sheet,this.clasp);
+    scene.add(flat);
+  }
+
+  unpack(): void {
+    if (!this.flat) return;
+    this.flat.removeFromParent();
+    this.flat = undefined;
+    this.root.add(this.sheet,this.clasp);
+  }
+
   /** Only a submitted colour draw restores ordinary culling. */
   get drawn(): boolean { return this.sheet.frustumCulled && this.clasp.frustumCulled; }
 
@@ -203,6 +223,7 @@ export class Mount {
   }
 
   stop(): void {
+    this.unpack();
     this.root.removeFromParent();
     this.sheet.material.lightMap?.dispose();
     this.sheet.material.dispose(); this.sheet.geometry.dispose();
