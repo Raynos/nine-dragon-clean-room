@@ -1,12 +1,231 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 210,
-  "optionalSameFamilyVariants": 127,
-  "standardGLBFilesInThisDeliveryIndex": 337,
-  "additionalGenericMaterialAndMethodReferences": 13,
-  "totalCanonicalBytes": 561026928,
-  "totalCanonicalSceneInstanceTriangles": 4745404,
+  "canonicalDesignFamilies": 235,
+  "optionalSameFamilyVariants": 138,
+  "standardGLBFilesInThisDeliveryIndex": 373,
+  "additionalGenericMaterialAndMethodReferences": 14,
+  "totalCanonicalBytes": 604352220,
+  "totalCanonicalSceneInstanceTriangles": 5213764,
   "models": [
+    {
+      "name": "covered-ceramic-tile-imprint-and-repair-workcourt",
+      "category": "civic-specialty-workcourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/models/covered-ceramic-tile-imprint-and-repair-workcourt.glb",
+      "gitBlobSHA": "9a3dbfe2324d7f214cacddeedc5100d3413a4d17",
+      "bytes": 2847492,
+      "indexedMeshTriangles": 38540,
+      "sceneInstanceTriangles": 38540,
+      "embeddedImageCount": 54,
+      "firstPublishedCommit": "3fc53394ae817cf7875cb456a4e875a4956e868b",
+      "variants": [
+        {
+          "kind": "ordered static batching",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-optional-static/models/covered-ceramic-tile-imprint-and-repair-workcourt-static-ordered-material-runs.glb",
+          "gitBlobSHA": "d4e965beb3722657fccc63766b3ab34b8af374b3",
+          "bytes": 4596696,
+          "firstPublishedCommit": "7da7c8167053d7af7d7b28d0d1ba58f81bb9bf42"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/README.md"
+    },
+    {
+      "name": "elevated-bowl-return-wash-and-drying-landing",
+      "category": "civic-specialty-workcourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/models/elevated-bowl-return-wash-and-drying-landing.glb",
+      "gitBlobSHA": "dc4833e5037311cf122553aa5ddb91085f4dea13",
+      "bytes": 3625352,
+      "indexedMeshTriangles": 93756,
+      "sceneInstanceTriangles": 93756,
+      "embeddedImageCount": 45,
+      "firstPublishedCommit": "3fc53394ae817cf7875cb456a4e875a4956e868b",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/README.md"
+    },
+    {
+      "name": "oversized-sign-salvage-repair-rack-hall",
+      "category": "civic-specialty-workcourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/models/oversized-sign-salvage-repair-rack-hall.glb",
+      "gitBlobSHA": "71db0adb6bce0fc2216a1b758db9b1e834dd8c65",
+      "bytes": 2497228,
+      "indexedMeshTriangles": 35884,
+      "sceneInstanceTriangles": 35884,
+      "embeddedImageCount": 54,
+      "firstPublishedCommit": "3fc53394ae817cf7875cb456a4e875a4956e868b",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/README.md"
+    },
+    {
+      "name": "stacked-reclaimed-metal-dust-house-sieve-gallery",
+      "category": "civic-specialty-workcourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/models/stacked-reclaimed-metal-dust-house-sieve-gallery.glb",
+      "gitBlobSHA": "9e193eecf87eed0e089c2a55bbff418af9f71a77",
+      "bytes": 3017424,
+      "indexedMeshTriangles": 48724,
+      "sceneInstanceTriangles": 48724,
+      "embeddedImageCount": 57,
+      "firstPublishedCommit": "3fc53394ae817cf7875cb456a4e875a4956e868b",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/README.md"
+    },
+    {
+      "name": "twin-shadow-screen-staged-public-theater-court",
+      "category": "civic-specialty-workcourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/models/twin-shadow-screen-staged-public-theater-court.glb",
+      "gitBlobSHA": "b79fd7226f3080f0bbc649e182b2091236295f8f",
+      "bytes": 2461804,
+      "indexedMeshTriangles": 29160,
+      "sceneInstanceTriangles": 29160,
+      "embeddedImageCount": 48,
+      "firstPublishedCommit": "3fc53394ae817cf7875cb456a4e875a4956e868b",
+      "variants": [
+        {
+          "kind": "ordered static batching",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-optional-static/models/twin-shadow-screen-staged-public-theater-court-static-ordered-material-runs.glb",
+          "gitBlobSHA": "c0008ec8aa3a078a27c15a95e8016aabbd3b3d47",
+          "bytes": 3503524,
+          "firstPublishedCommit": "7da7c8167053d7af7d7b28d0d1ba58f81bb9bf42"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/README.md"
+    },
+    {
+      "name": "comb-roof-covered-market-transfer-stop",
+      "category": "five-civic-trade-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/models/comb-roof-covered-market-transfer-stop.glb",
+      "gitBlobSHA": "cd0b269eec4861f4362de00f9e0d43c15dbbd524",
+      "bytes": 3151248,
+      "indexedMeshTriangles": 36492,
+      "sceneInstanceTriangles": 36492,
+      "embeddedImageCount": 39,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/README.md"
+    },
+    {
+      "name": "projecting-kite-launch-deck-and-drying-terraces",
+      "category": "five-civic-trade-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/models/projecting-kite-launch-deck-and-drying-terraces.glb",
+      "gitBlobSHA": "1aa345fc6ca53fd3610eebd164d3d946eff8d5df",
+      "bytes": 2089368,
+      "indexedMeshTriangles": 19240,
+      "sceneInstanceTriangles": 19240,
+      "embeddedImageCount": 33,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/README.md"
+    },
+    {
+      "name": "radial-dyed-textile-wheel-and-brick-bath-court",
+      "category": "five-civic-trade-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/models/radial-dyed-textile-wheel-and-brick-bath-court.glb",
+      "gitBlobSHA": "2260c13dbfeb1d4d62a1080e9525088f8db38bcc",
+      "bytes": 3088864,
+      "indexedMeshTriangles": 21864,
+      "sceneInstanceTriangles": 21864,
+      "embeddedImageCount": 51,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/README.md"
+    },
+    {
+      "name": "red-pillar-paper-kite-fabrication-hall",
+      "category": "five-civic-trade-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/models/red-pillar-paper-kite-fabrication-hall.glb",
+      "gitBlobSHA": "c41dfd9fecb376ec1993e1ec517a18a8483cd351",
+      "bytes": 3019020,
+      "indexedMeshTriangles": 26712,
+      "sceneInstanceTriangles": 26712,
+      "embeddedImageCount": 45,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/README.md"
+    },
+    {
+      "name": "winter-rink-frost-carp-monument-court",
+      "category": "five-civic-trade-landmark-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/models/winter-rink-frost-carp-monument-court.glb",
+      "gitBlobSHA": "cb98df25a3fa5829e48e0b5e525742b2548ef8ad",
+      "bytes": 2008628,
+      "indexedMeshTriangles": 16336,
+      "sceneInstanceTriangles": 16336,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-five-civic-trade-landmark-architecture/README.md"
+    },
+    {
+      "name": "adapted-masonry-chimney-and-elevated-window-bay-shell",
+      "category": "infrastructure-envelope-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/models/adapted-masonry-chimney-and-elevated-window-bay-shell.glb",
+      "gitBlobSHA": "0e621f29c27c80c0340d6b18ce13b53b79a43679",
+      "bytes": 1858324,
+      "indexedMeshTriangles": 7968,
+      "sceneInstanceTriangles": 7968,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "eb5a8659b73e51d6d461a07d8b070613951ae8be",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/README.md"
+    },
+    {
+      "name": "angular-bridge-end-abutment-parapet-and-shear-return-wing",
+      "category": "infrastructure-envelope-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/models/angular-bridge-end-abutment-parapet-and-shear-return-wing.glb",
+      "gitBlobSHA": "4cbd035da9b698dee9eddbfa10c93c3c46f3b118",
+      "bytes": 1160776,
+      "indexedMeshTriangles": 1124,
+      "sceneInstanceTriangles": 1124,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "eb5a8659b73e51d6d461a07d8b070613951ae8be",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/README.md"
+    },
+    {
+      "name": "deep-bridge-underdeck-service-conduit-and-bearing-frame",
+      "category": "infrastructure-envelope-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/models/deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+      "gitBlobSHA": "62944997c25143976d1a2ed55d07124fa23583af",
+      "bytes": 1292904,
+      "indexedMeshTriangles": 5704,
+      "sceneInstanceTriangles": 5704,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "eb5a8659b73e51d6d461a07d8b070613951ae8be",
+      "variants": [
+        {
+          "kind": "quality correction",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-same-family-revision-v4/models/deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+          "gitBlobSHA": "7a68567de429269ad2a4612dfc0f3b66d6ed0b40",
+          "bytes": 1292904,
+          "firstPublishedCommit": "f53fc9bf4649dd327cb3fc808b3795cb6cd766c1"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/README.md"
+    },
+    {
+      "name": "deep-ribbed-masonry-barrel-vault-open-nave-structure",
+      "category": "infrastructure-envelope-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/models/deep-ribbed-masonry-barrel-vault-open-nave-structure.glb",
+      "gitBlobSHA": "4e5b53022b096df88d13eaf30fc180b126661396",
+      "bytes": 1050904,
+      "indexedMeshTriangles": 2604,
+      "sceneInstanceTriangles": 2604,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "eb5a8659b73e51d6d461a07d8b070613951ae8be",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/README.md"
+    },
+    {
+      "name": "long-cliff-edge-roadway-leeward-slab-and-triangular-bearing-wings",
+      "category": "infrastructure-envelope-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/models/long-cliff-edge-roadway-leeward-slab-and-triangular-bearing-wings.glb",
+      "gitBlobSHA": "9fda1126da5093cd2e6c4c36c1aa23b423f0c799",
+      "bytes": 1268588,
+      "indexedMeshTriangles": 2300,
+      "sceneInstanceTriangles": 2300,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "eb5a8659b73e51d6d461a07d8b070613951ae8be",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-infrastructure-envelope-systems/README.md"
+    },
     {
       "name": "curved-five-storey-mineral-apartment-open-envelope",
       "category": "large-city-architecture",
@@ -789,6 +1008,71 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour33-generic-major-city-structural-interfaces/README.md"
+    },
+    {
+      "name": "arched-masonry-dispensary-and-wraparound-upper-balcony",
+      "category": "major-civic-exterior-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/models/arched-masonry-dispensary-and-wraparound-upper-balcony.glb",
+      "gitBlobSHA": "8be7c6334cf9ee19a0fbd8682e03da83fab32cf9",
+      "bytes": 924080,
+      "indexedMeshTriangles": 8444,
+      "sceneInstanceTriangles": 8444,
+      "embeddedImageCount": 34,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/README.md"
+    },
+    {
+      "name": "covered-stepped-spectator-gallery-and-twin-entry-pavilions",
+      "category": "major-civic-exterior-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/models/covered-stepped-spectator-gallery-and-twin-entry-pavilions.glb",
+      "gitBlobSHA": "321ba5f41c3384217caad12151a28522f590bd6a",
+      "bytes": 701636,
+      "indexedMeshTriangles": 6840,
+      "sceneInstanceTriangles": 6840,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/README.md"
+    },
+    {
+      "name": "open-mineral-drying-terrace-and-stepped-work-bays",
+      "category": "major-civic-exterior-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/models/open-mineral-drying-terrace-and-stepped-work-bays.glb",
+      "gitBlobSHA": "97dc3afd0309c8bc2a5fe7e620ce46da3c3e263c",
+      "bytes": 890280,
+      "indexedMeshTriangles": 8732,
+      "sceneInstanceTriangles": 8732,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/README.md"
+    },
+    {
+      "name": "split-switchback-stair-and-three-level-winding-gallery-frontage",
+      "category": "major-civic-exterior-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/models/split-switchback-stair-and-three-level-winding-gallery-frontage.glb",
+      "gitBlobSHA": "40e01730f2e8a402cc2fb92fb3b4947fdbe768c7",
+      "bytes": 1073024,
+      "indexedMeshTriangles": 12184,
+      "sceneInstanceTriangles": 12184,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/README.md"
+    },
+    {
+      "name": "tiled-postal-exchange-and-elevated-sorting-gallery",
+      "category": "major-civic-exterior-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/models/tiled-postal-exchange-and-elevated-sorting-gallery.glb",
+      "gitBlobSHA": "da94bcc0b03828c96803bb958cbb0eb4d38d6c87",
+      "bytes": 1126416,
+      "indexedMeshTriangles": 12124,
+      "sceneInstanceTriangles": 12124,
+      "embeddedImageCount": 32,
+      "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-civic-exterior-architecture/README.md"
     },
     {
       "name": "clinic-apothecary-waiting-corridor",
@@ -2077,6 +2361,111 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/README.md"
     },
     {
+      "name": "01-segmented-octagonal-mill-plinth-collar",
+      "category": "major-mill-hanging-roof-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/01-segmented-octagonal-mill-plinth-collar.glb",
+      "gitBlobSHA": "4c90ce50a5e8fb6068d748f7aad08055fc54fd4d",
+      "bytes": 555576,
+      "indexedMeshTriangles": 4384,
+      "sceneInstanceTriangles": 4384,
+      "embeddedImageCount": 14,
+      "firstPublishedCommit": "77ef1de8db7458522e21f2101b0c56da61f7498b",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems-far-lod1/01-segmented-octagonal-mill-plinth-collar.glb",
+          "gitBlobSHA": "3dc021402f73c27e8501e934c23695b8acc019c1",
+          "bytes": 422580,
+          "firstPublishedCommit": "b7914e033c4738d85ba5e4f4d26f6b07bac0167f"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/README.md"
+    },
+    {
+      "name": "02-linked-rooftop-double-workshop-and-high-aisle",
+      "category": "major-mill-hanging-roof-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/02-linked-rooftop-double-workshop-and-high-aisle.glb",
+      "gitBlobSHA": "466bc3440d15fe1adb1745f9650a6272ba19e9ca",
+      "bytes": 929512,
+      "indexedMeshTriangles": 7728,
+      "sceneInstanceTriangles": 7728,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "77ef1de8db7458522e21f2101b0c56da61f7498b",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems-far-lod1/02-linked-rooftop-double-workshop-and-high-aisle.glb",
+          "gitBlobSHA": "e1550cbee6c1a2dbf46beca301b79cb91456c321",
+          "bytes": 783756,
+          "firstPublishedCommit": "b7914e033c4738d85ba5e4f4d26f6b07bac0167f"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/README.md"
+    },
+    {
+      "name": "03-deep-cable-braced-suspended-roof-link",
+      "category": "major-mill-hanging-roof-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/03-deep-cable-braced-suspended-roof-link.glb",
+      "gitBlobSHA": "d4e2bb63367d91e32a9c210cc1c8de035593450a",
+      "bytes": 924852,
+      "indexedMeshTriangles": 8268,
+      "sceneInstanceTriangles": 8268,
+      "embeddedImageCount": 16,
+      "firstPublishedCommit": "77ef1de8db7458522e21f2101b0c56da61f7498b",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems-far-lod1/03-deep-cable-braced-suspended-roof-link.glb",
+          "gitBlobSHA": "410fff01151b6aeb3949c813a96ac41cef3a0976",
+          "bytes": 697712,
+          "firstPublishedCommit": "b7914e033c4738d85ba5e4f4d26f6b07bac0167f"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/README.md"
+    },
+    {
+      "name": "04-fixed-roof-water-service-bypass-gantry",
+      "category": "major-mill-hanging-roof-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/04-fixed-roof-water-service-bypass-gantry.glb",
+      "gitBlobSHA": "b4d4c9e874d119d62fd156f316c10c106b2958d0",
+      "bytes": 693500,
+      "indexedMeshTriangles": 4752,
+      "sceneInstanceTriangles": 4752,
+      "embeddedImageCount": 20,
+      "firstPublishedCommit": "77ef1de8db7458522e21f2101b0c56da61f7498b",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems-far-lod1/04-fixed-roof-water-service-bypass-gantry.glb",
+          "gitBlobSHA": "17c465ed476735af53c4a2ac0e8b2cf18d068aeb",
+          "bytes": 503920,
+          "firstPublishedCommit": "b7914e033c4738d85ba5e4f4d26f6b07bac0167f"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/README.md"
+    },
+    {
+      "name": "05-three-tier-cliff-rain-shelter-frontage",
+      "category": "major-mill-hanging-roof-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/05-three-tier-cliff-rain-shelter-frontage.glb",
+      "gitBlobSHA": "09ffcbac470da12ace3dd3d0a8dd1b480294b74e",
+      "bytes": 1068492,
+      "indexedMeshTriangles": 8496,
+      "sceneInstanceTriangles": 8496,
+      "embeddedImageCount": 28,
+      "firstPublishedCommit": "77ef1de8db7458522e21f2101b0c56da61f7498b",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems-far-lod1/05-three-tier-cliff-rain-shelter-frontage.glb",
+          "gitBlobSHA": "514966f9eb19b5c95403dc8601f6cdc99852dce7",
+          "bytes": 933688,
+          "firstPublishedCommit": "b7914e033c4738d85ba5e4f4d26f6b07bac0167f"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour36-generic-major-mill-hanging-roof-systems/README.md"
+    },
+    {
       "name": "covered-coffin-timber-fabrication-crane-workhall",
       "category": "major-public-craft-landmark-systems",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/models/covered-coffin-timber-fabrication-crane-workhall.glb",
@@ -3102,6 +3491,13 @@
           "gitBlobSHA": "0d25d21387cf1aa1559afaeeded6d4861b8b62e8",
           "bytes": 1207904,
           "firstPublishedCommit": "9eb1f145fd17330e472e6340aba87539de16fdff"
+        },
+        {
+          "kind": "grounded revision",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-architecture-grounded-same-family-revision-v7/models/enclosed-stair-house-upper-aperture-and-grille.glb",
+          "gitBlobSHA": "e9c74ff47600ad9293b1794ff0dd051bddd55514",
+          "bytes": 1422352,
+          "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4"
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
@@ -3165,6 +3561,13 @@
           "gitBlobSHA": "834ae2675a41b3190ee832dfb8b3ac1cb512a111",
           "bytes": 1928288,
           "firstPublishedCommit": "9eb1f145fd17330e472e6340aba87539de16fdff"
+        },
+        {
+          "kind": "grounded revision",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-architecture-grounded-same-family-revision-v7/models/outdoor-festival-proscenium-scenic-mask-rig.glb",
+          "gitBlobSHA": "ff1276bdd9de70ee3ecaed10169bb5c05b92f249",
+          "bytes": 3539316,
+          "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4"
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
@@ -3186,6 +3589,13 @@
           "gitBlobSHA": "8be0e9d441afa4ea984d84c9c6f295053f1e7535",
           "bytes": 1472864,
           "firstPublishedCommit": "9eb1f145fd17330e472e6340aba87539de16fdff"
+        },
+        {
+          "kind": "grounded revision",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-architecture-grounded-same-family-revision-v7/models/overstreet-roof-rehearsal-loft-and-structural-gate.glb",
+          "gitBlobSHA": "0312c88aa215079f4588c5e50030efefcfa92344",
+          "bytes": 2404820,
+          "firstPublishedCommit": "f71b6b9c3773cbac63f62de2ecb7b5dca11e28b4"
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
@@ -3814,6 +4224,12 @@
       "README": "nine-dragon-catalogue/city-2-v31-jan01-hour33-generic-wgsl-offline-validation-helper/README.md",
       "gitTreeSHA": "4252354ac6fc75ef8343c7517fd6468e3ba3fd56",
       "firstPublishedCommit": "7f05c68affc726dc18be70676f71eceedc0c0ecc"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan01-hour37-generic-analytic-altitude-transport",
+      "README": "nine-dragon-catalogue/city-2-v31-jan01-hour37-generic-analytic-altitude-transport/README.md",
+      "gitTreeSHA": "44a51bc3c24b495526f8fea7fc98d55fab7bb147",
+      "firstPublishedCommit": "77ef1de8db7458522e21f2101b0c56da61f7498b"
     }
   ]
 }
