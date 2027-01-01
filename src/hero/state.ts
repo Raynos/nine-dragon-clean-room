@@ -97,6 +97,8 @@ export interface ContactPoint extends Vec3Like {
 }
 
 export interface Contact {
+  /** Put the right hand on the scabbard axis while drawing or returning the blade. */
+  sheath?: { lift:number; weight:number };
   weight: number;
   /** Centre of a crouching stance, in world metres. Lets a performer
    * finish a last step onto the mark before putting weight on the hands. */

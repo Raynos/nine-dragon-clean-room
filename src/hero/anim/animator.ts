@@ -8,7 +8,7 @@ import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Flow } from './flow';
 import { Suspension } from './suspension';
-import { SASH, stow, type Scabbard } from './stow';
+import { inSheath, SASH, stow, type Scabbard } from './stow';
 import { SWORD } from '../jian';
 import { spread } from '../../move/canopy';
 import { BLOWS, MORE, hipsOf, poseBlow, type BlowName, type Blow, type Life, type Step } from './blows';
@@ -873,7 +873,12 @@ export class Animator {
       // (a blow of his own and one that lands on him are quick; anything else has a little longer)
       // The ordinary carry out of a jump lasts longer than a wall step.
       // Give the first boot half that time to meet the wall.
-      if (did !== this.did) this.flow.begin(cut && !this.did.includes(cut) ? BLEND.in
+      // The cut to the stall changes his facing. The previous guard
+      // would swing through the glass while blending to the scabbard.
+      if (did!==this.did && st.contact?.sheath && act?.name==='sheathe') this.flow.reset();
+      // On the way out the hand is already easing toward the hilt.
+      // Starting a second spring would put the steel outside its slot.
+      else if (did !== this.did && !st.contact?.sheath) this.flow.begin(cut && !this.did.includes(cut) ? BLEND.in
         : b && this.hits !== this.hit ? BLEND.hurt : m === 'wallrun' ? BLEND.over * .5 : BLEND.over);
       this.did = did; this.hit = this.hits;
     }
@@ -976,6 +981,12 @@ export class Animator {
       h.rot.premultiply(_turn); h.pole.applyQuaternion(_turn);
     }
     if (st.tied) this.bind(p);
+    if (st.contact?.sheath && this.sheath?.pos) {
+      S.trunk(p);
+      const {lift,weight}=st.contact.sheath;
+      inSheath(this.tmp,S,this.rig.id.hips,s,this.sheath.pos,this.sheath.q,lift);
+      p.handR.lerp(this.tmp.handR,weight);
+    }
     const blade = this.closing >= 0 && st.armed ? this.sheath : undefined;
     S.crook.R = this.divingGrip ? 1 : m==='glide' ? ss(.025,.102,this.reaching) : 0;
     S.crook.L = 0;

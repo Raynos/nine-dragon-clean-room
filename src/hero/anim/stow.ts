@@ -70,15 +70,21 @@ export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s:
     // Take the hilt before breaking it loose. Keep the edge in the
     // slot all the way out, then roll the point forward into guard.
     const take = ss(.384,SASH.hilt,t), lift = ss(SASH.lift,SASH.clear,t);
-    rotation.copy(S.wq[hip]).multiply(sword.q);
-    axis.set(0,1,0).applyQuaternion(rotation);
-    edge.set(0,0,-1).applyQuaternion(rotation);
-    at.copy(sword.pos).applyQuaternion(S.wq[hip]).add(S.wp[hip]);
-    at.addScaledVector(axis,seatedGrip(s) - (SWORD.blade*s + .018)*lift);
-    S.hold(q,'R',at,axis,edge);
-    q.handR.pole.set(-1,-.47,-.65);
-    q.handR.thumb = .93;
-    q.handR.curl = 1;
+    inSheath(q,S,hip,s,sword.pos,sword.q,lift);
     p.handR.lerp(q.handR,take*(1-ss(SASH.clear,SASH.free,t)));
   }
+}
+
+/** Seat the guard on the scabbard mouth, or draw the blade along
+ * that same axis. A lift of one clears the slot by eighteen mm. */
+export function inSheath(q: Pose, S: Solver, hip:number, s:number, pos:Vector3, turn:Quaternion, lift:number):void{
+  rotation.copy(S.wq[hip]).multiply(turn);
+  axis.set(0,1,0).applyQuaternion(rotation);
+  edge.set(0,0,-1).applyQuaternion(rotation);
+  at.copy(pos).applyQuaternion(S.wq[hip]).add(S.wp[hip]);
+  at.addScaledVector(axis,seatedGrip(s) - (SWORD.blade*s + .018)*lift);
+  S.hold(q,'R',at,axis,edge);
+  q.handR.pole.set(-1,-.47,-.65);
+  q.handR.thumb = .93;
+  q.handR.curl = 1;
 }

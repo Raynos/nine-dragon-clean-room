@@ -12,6 +12,7 @@ import type { HeadFile } from '../../src/faces/file';
 import { atCollar } from '../../src/faces/worn';
 import { LOOKS } from '../../src/faces/person';
 import { HAT } from '../../src/faces/hat';
+import { SWORD } from '../../src/hero/jian';
 import { card } from '../../src/districts/dragon-gate/card';
 import { PLAN } from '../../src/districts/dragon-gate/plan';
 import { dress } from '../../src/look/street/dress';
@@ -132,7 +133,8 @@ it.each([20,24,30,36,60])('takes three drinks from the actual rim after leaving 
     expect(eye.z).toBeGreaterThan(pos.z);
     expect(eye.z).toBeLessThan(shelf.at.z-.08);
     scene.add(body.group);
-    let bend=0, room=Infinity;
+    let bend=0, room=Infinity, tipRoom=Infinity, hiltRoom=Infinity, steelFrames=0;
+    let mouthGap=Infinity, speed=0, wristBend=0, offAxis=0, previous:Vector3|undefined;
     let high = 0, contacts = 0, up = false, last: Vector3 | undefined, peak = 0;
     for (let i=0;i<5*hz;i++) {
       if (drink.tick(dt)==='done') break;
@@ -148,6 +150,29 @@ it.each([20,24,30,36,60])('takes three drinks from the actual rim after leaving 
       if (last) peak = Math.max(peak,dish.position.distanceTo(last)/dt);
       last = dish.position.clone();
       const held = dish.position.y>shelf.at.y+1e-7;
+      if (body.anim.swordInHand) {
+        // The measured sword used to pass through the lip of the shelf
+        // on both halves of the meal, before and after the hand solve.
+        const hilt=body.sockets.gripR.matrixWorld;
+        const point=new Vector3(0,(SWORD.guard+SWORD.blade)*body.body.s,0).applyMatrix4(hilt);
+        tipRoom=Math.min(tipRoom,shelf.at.z-point.z);
+        hiltRoom=Math.min(hiltRoom,shelf.at.z-new Vector3().setFromMatrixPosition(hilt).z);
+        const a=new Vector3().setFromMatrixPosition(hilt);
+        const d=point.clone().sub(a);
+        const skull=body.mouth();
+        const near=a.clone().addScaledVector(d,Math.max(0,Math.min(1,d.dot(skull.clone().sub(a))/d.lengthSq())));
+        mouthGap=Math.min(mouthGap,near.distanceTo(skull));
+        const slot=body.sockets.sheath.getWorldPosition(new Vector3()).sub(a);
+        offAxis=Math.max(offAxis,slot.cross(d.normalize()).length());
+        if(previous)speed=Math.max(speed,point.distanceTo(previous)/dt);
+        previous=point;
+        const wrist=body.bones[body.rig.id.handR].matrixWorld;
+        const elbow=body.bones[body.rig.id.foreR].matrixWorld;
+        const from=new Vector3().setFromMatrixPosition(wrist).sub(new Vector3().setFromMatrixPosition(elbow));
+        wristBend=Math.max(wristBend,new Vector3(0,1,0).transformDirection(wrist).angleTo(from)*180/Math.PI);
+        steelFrames++;
+      }
+      else previous=undefined;
       if (hat && long) {
         const under=hat.clone().applyMatrix4(body.bones[body.rig.id.head].matrixWorld);
         room=Math.min(room,shelf.at.z+.09-(under.z+HAT.radius));
@@ -176,6 +201,14 @@ it.each([20,24,30,36,60])('takes three drinks from the actual rim after leaving 
     }
     expect(body.anim.swordInHand).toBe(true);
     // Wrist flexion and the mounted brim through the full pickup arc.
+    // Judge the visible axis and wrist as well as the terminal seating.
+    expect(mouthGap).toBeGreaterThan(.13);
+    expect(speed).toBeLessThan(4);
+    expect(wristBend).toBeLessThan(68);
+    expect(offAxis).toBeLessThan(.001);
+    expect(steelFrames).toBeGreaterThan(5);
+    expect(tipRoom).toBeGreaterThan(.042);
+    expect(hiltRoom).toBeGreaterThan(.059);
     expect(bend).toBeLessThan(55);
     if (long) expect(room).toBeGreaterThan(.025);
     expect(contacts).toBe(3);

@@ -31,6 +31,7 @@ export class Serving {
   private held = false;
   private eaten = 0;
   private drawn = 0;
+  private readonly travel?:number;
   private returnAt = RETURNS;
   private elapsed = 0;
 
@@ -43,6 +44,15 @@ export class Serving {
     this.cos = Math.cos(this.facing);
     this.scale = him.body.s;
     this.blade = him.anim.swordInHand;
+    if (shelf && this.blade) {
+      const { at, facing }=shelf;
+      const gap=(at.x-feet.x)*Math.sin(facing)+(at.z-feet.z)*Math.cos(facing);
+      if(gap>.23 && gap<1.46 && Math.cos(facing-this.facing)>.52) {
+        // The reverse shot starts part-way through putting the sword
+        // away. Keep the guard below his brim and behind the shelf.
+        this.travel=clamp((gap-.165)/.42,.14,.628);
+      }
+    }
     if (shelf && (!pastry || pastry.pinched)) {
       // Slide the pickup along the counter within the two uprights.
       // Outside arm's reach the dish still arrives in his hands.
@@ -153,13 +163,18 @@ export class Serving {
     const tray=smooth(.23,.62,t)*(1-smooth(pastry ? 3.44 : 3.96,4.25,t));
     const face={ x:this.cook.x,y:this.cook.y+1.51,z:this.cook.z };
     const draw = MEAL-ACTIONS.draw.dur;
+    // Keep the blade down its own scabbard while standing close to
+    // the glass. Reach for the hilt before its attachment changes.
+    const slide=t<1 ? 1-smooth(.045,ACTIONS.sheathe.strike,t) : smooth(draw+ACTIONS.draw.windup,MEAL,t);
+    const hold=t<1 ? 1-smooth(ACTIONS.sheathe.strike,.447,t) : smooth(draw-.027,draw+ACTIONS.draw.windup,t);
+    const sheath=this.travel && hold ? { lift:this.travel*slide, weight:hold } : undefined;
     return {
       pos:p, facing, vel:{x:0,y:0,z:0}, grounded:true, mode:'move', armed:false,
       action:!this.blade ? null : t<ACTIONS.sheathe.dur ? {name:'sheathe',t} : t>=draw ? {name:'draw',t:t-draw} : null,
       contact:weight>0 ? {
-        weight, steady:.94, lean, bow:.077+.065*sip, tilt:.09-.175*sip-.04*swallow,
+        weight, sheath, steady:.94, lean, bow:.077+.065*sip, tilt:.09-.175*sip-.04*swallow,
         right:palm(-1), left:palm(1),
-      }:undefined,
+      }:sheath ? {weight:0,sheath}:undefined,
       lookAt:face, gaze:{
         x:lerp(face.x,here.x+.238*s*lift,tray),
         y:lerp(face.y,here.y+.041*scale,tray),
