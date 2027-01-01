@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "scope": "Standalone source-independent generic GLB structure, actual original mesh geometry, unique design families, closed welded components, actual unit normals and positive triangle-facing normal dot, embedded valid PNG images and no external resources. Not a runtime performance, texture compression, game integration or collision validation.",
+  "modelCount": 5,
+  "distinctCompleteGeometryHashes": 5,
+  "models": [
+    {
+      "model": "grain-merchant-open-basket-counter.glb",
+      "designFamily": "grain",
+      "geometrySHA256": "3f13b28b697cb57265e68c10153dbeee8980918facce95aa4c8e245e0cf5d928",
+      "actualLocalBounds": [
+        [
+          -1.2100000381469727,
+          0.0,
+          -0.4620000123977661
+        ],
+        [
+          1.2100000381469727,
+          1.1482306718826294,
+          0.4620000123977661
+        ]
+      ],
+      "triangles": 11836,
+      "materials": 15,
+      "embeddedImages": 30,
+      "minNormalFaceDot": 0.8624563833910429,
+      "minimumTriangleAreaM2": 3.730406845647849e-07,
+      "maximumUnitNormalError": 3.822292249378023e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "1242fc81dd755fb35dd3604edefb3e6e56e1e0ee613b220c1bc2d1cf4b684751"
+    },
+    {
+      "model": "ceramic-merchant-glazed-vessel-counter.glb",
+      "designFamily": "pots",
+      "geometrySHA256": "db7f8b2c6cee25913fd5fad92a06b2769ac2e0a3c5d231c2802a1f92e3963d73",
+      "actualLocalBounds": [
+        [
+          -1.2100000381469727,
+          0.0,
+          -0.4620000123977661
+        ],
+        [
+          1.2100000381469727,
+          1.100000023841858,
+          0.4620000123977661
+        ]
+      ],
+      "triangles": 14056,
+      "materials": 13,
+      "embeddedImages": 26,
+      "minNormalFaceDot": 0.8604435054855547,
+      "minimumTriangleAreaM2": 5.371406000542756e-07,
+      "maximumUnitNormalError": 4.239213513557161e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "1fb6da88f7ea49ed776bee4a3b213857d37d22e4c561365fb4945e762a5eb0a6"
+    },
+    {
+      "model": "tea-merchant-tiered-tin-counter.glb",
+      "designFamily": "tea",
+      "geometrySHA256": "30a4e82c95450ffd475ab5f30b54c18c781db59339e0e2c8e01189aa5377fbb3",
+      "actualLocalBounds": [
+        [
+          -1.2100000381469727,
+          0.0,
+          -0.4620000123977661
+        ],
+        [
+          1.2100000381469727,
+          1.1670000553131104,
+          0.4650000035762787
+        ]
+      ],
+      "triangles": 9596,
+      "materials": 15,
+      "embeddedImages": 30,
+      "minNormalFaceDot": 0.9009207672252942,
+      "minimumTriangleAreaM2": 6.600740006973212e-07,
+      "maximumUnitNormalError": 3.909485479791641e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "f435c6bc2b83d04e24044e3a9fd3f8be097cd70c0be6969edc9a234bcd351152"
+    },
+    {
+      "model": "rope-merchant-wound-hemp-counter.glb",
+      "designFamily": "rope",
+      "geometrySHA256": "37aeb5c79e9fae8dcb74b6c550c0168af1b3b3f570405405848dd62ac15a4c6c",
+      "actualLocalBounds": [
+        [
+          -1.2100000381469727,
+          0.0,
+          -0.4620000123977661
+        ],
+        [
+          1.2100000381469727,
+          1.0800000429153442,
+          0.4620000123977661
+        ]
+      ],
+      "triangles": 16012,
+      "materials": 9,
+      "embeddedImages": 18,
+      "minNormalFaceDot": 0.8932605572287728,
+      "minimumTriangleAreaM2": 1.1735001428542115e-06,
+      "maximumUnitNormalError": 3.7243659489760716e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "1332f14c2d220b22836dc0441eb17ef3230b8b03c19ed13a08f43dfa2c280cdc"
+    },
+    {
+      "model": "fruit-merchant-produce-counter-v2.glb",
+      "designFamily": "fruit",
+      "geometrySHA256": "8bfb96d0d6b28b67a8747f78eb0ce6dfbbc6cf5395cf7ee3503ad3477b340aa6",
+      "actualLocalBounds": [
+        [
+          -1.2100000381469727,
+          0.0,
+          -0.4620000123977661
+        ],
+        [
+          1.2100000381469727,
+          1.1390000581741333,
+          0.4620000123977661
+        ]
+      ],
+      "triangles": 31464,
+      "materials": 20,
+      "embeddedImages": 40,
+      "minNormalFaceDot": 0.12177937048565468,
+      "minimumTriangleAreaM2": 4.4428593598251595e-08,
+      "maximumUnitNormalError": 4.2078510453791296e-08,
+      "allWeldedComponentBoundaryEdgesEven": true,
+      "sha256": "56185fa6c14ac1bd22ea847220be5ea0eb2edfc8af49d027d15efe626fec3451"
+    }
+  ]
+}

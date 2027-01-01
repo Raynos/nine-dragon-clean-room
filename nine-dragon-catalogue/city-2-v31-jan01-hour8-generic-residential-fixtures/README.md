@@ -1,0 +1,6 @@
+# Historic urban domestic furniture
+Five complete, independent, original period urban domestic furnishing designs: a tiled two-ring stove, a clay twin brazier with wok, tubular iron bed, low timber plank sleeping bed, and zippered canvas tube wardrobe. Each is standard glTF 2.0 binary, Y-up in metres, with embedded original procedural base-color and tangent-normal PNGs. Models are individual furnishings, not a scene, and no camera, source room or source placement data are included.
+
+The generic build script and shared primitive builder are self-contained (Python, NumPy, Pillow). The generic binary QA records exact model hashes, indexed triangle counts, measured local bounds, finite unit normals, embedded PNG validation, zero exact duplicate spatial triangles and zero welded boundary edges. Contacting independent furniture components are not asserted to be a single manifold. High-detail models require appropriate source fit, low-distance LOD, material and game-render validation before integration; no gameplay or production acceptance claim.
+
+All model design, generators and procedural embedded raster materials are original. Build: python tools/build-residential.py. Validation: python tools/verify-generic-models.py (creates a standalone proof folder; no game data needed).

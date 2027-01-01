@@ -1,0 +1,130 @@
+{
+  "scope": "Independent standard GLB binary validation: measured original model bounds, finite indexed triangles/normals, embedded PNG images, no external resources. Welded edge statistics separately reported; overlapping independent furniture components not asserted as a single manifold. No renderer/gameplay claim.",
+  "models": [
+    {
+      "file": "traditional-clay-twin-brazier-wok.glb",
+      "designFamily": "clay-stove",
+      "sha256": "617fc6ae365505fa8fc828c28c6f62838cb5f6a75d27b5f2efb5b8aacb1287ac",
+      "triangles": 5020,
+      "actualLocalBounds": [
+        [
+          -0.597000002861023,
+          0.0,
+          -0.27300000190734863
+        ],
+        [
+          0.597000002861023,
+          0.8980000019073486,
+          0.2709999978542328
+        ]
+      ],
+      "maxUnitNormalError": 5.960464477539063e-08,
+      "exactDuplicateSpatialTriangles": 0,
+      "weldedBoundaryEdges": 0,
+      "weldedNonmanifoldEdges": 0,
+      "embeddedPngImages": 14,
+      "materialCount": 7,
+      "externalResourceUri": false
+    },
+    {
+      "file": "painted-tubular-iron-domestic-bed.glb",
+      "designFamily": "iron-bed",
+      "sha256": "9804ea54402a9f8187da38d1524da3281f7393b9a8c7953af1537e4b3e39bd7f",
+      "triangles": 10756,
+      "actualLocalBounds": [
+        [
+          -0.9350000023841858,
+          0.0,
+          -0.6019999980926514
+        ],
+        [
+          0.9350000023841858,
+          0.8920000195503235,
+          0.6019999980926514
+        ]
+      ],
+      "maxUnitNormalError": 5.960464477539063e-08,
+      "exactDuplicateSpatialTriangles": 0,
+      "weldedBoundaryEdges": 0,
+      "weldedNonmanifoldEdges": 24,
+      "embeddedPngImages": 16,
+      "materialCount": 8,
+      "externalResourceUri": false
+    },
+    {
+      "file": "low-timber-plank-woven-sleeping-bed.glb",
+      "designFamily": "plank-bed",
+      "sha256": "afc9bb275a3b4977aae1f99b1fee73edf406d3a7f5e323fd3a68fede8305c499",
+      "triangles": 5180,
+      "actualLocalBounds": [
+        [
+          -0.9279999732971191,
+          0.0,
+          -0.5860000252723694
+        ],
+        [
+          0.9279999732971191,
+          0.4959999918937683,
+          0.5809999704360962
+        ]
+      ],
+      "maxUnitNormalError": 5.960464477539063e-08,
+      "exactDuplicateSpatialTriangles": 0,
+      "weldedBoundaryEdges": 0,
+      "weldedNonmanifoldEdges": 0,
+      "embeddedPngImages": 14,
+      "materialCount": 7,
+      "externalResourceUri": false
+    },
+    {
+      "file": "period-tiled-two-ring-stove.glb",
+      "designFamily": "tile-stove",
+      "sha256": "65556dbc883ee951290fc8ba415e0dacd469eafc1886b27b17d2e309387bce5c",
+      "triangles": 9808,
+      "actualLocalBounds": [
+        [
+          -0.597000002861023,
+          0.0,
+          -0.2702699899673462
+        ],
+        [
+          0.597000002861023,
+          0.9073633551597595,
+          0.2749258875846863
+        ]
+      ],
+      "maxUnitNormalError": 5.960464477539063e-08,
+      "exactDuplicateSpatialTriangles": 0,
+      "weldedBoundaryEdges": 0,
+      "weldedNonmanifoldEdges": 16,
+      "embeddedPngImages": 18,
+      "materialCount": 9,
+      "externalResourceUri": false
+    },
+    {
+      "file": "canvas-zippered-pipe-wardrobe.glb",
+      "designFamily": "cloth-wardrobe",
+      "sha256": "9e39d8fd0f73c5005cf175c11cb1cf9a8ed73c717f5905589b861764db66156f",
+      "triangles": 28430,
+      "actualLocalBounds": [
+        [
+          -0.4924513101577759,
+          0.0,
+          -0.26838716864585876
+        ],
+        [
+          0.4924513101577759,
+          1.8769999742507935,
+          0.27125999331474304
+        ]
+      ],
+      "maxUnitNormalError": 5.960464477539063e-08,
+      "exactDuplicateSpatialTriangles": 0,
+      "weldedBoundaryEdges": 0,
+      "weldedNonmanifoldEdges": 178,
+      "embeddedPngImages": 10,
+      "materialCount": 5,
+      "externalResourceUri": false
+    }
+  ]
+}

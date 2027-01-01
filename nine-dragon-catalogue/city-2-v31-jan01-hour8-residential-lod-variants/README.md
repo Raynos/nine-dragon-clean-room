@@ -1,0 +1,2 @@
+# Optional optimized geometry variants
+Five lower-triangle exports for the same five original generic residential furniture families (zero new designs). The complete high-detail family set uses 59,194 triangles and the optimized set uses 21,330 triangles, a 63.97% model geometry reduction. Original independently generated embedded materials retained. These are high-distance candidate options, not a runtime switch policy or proof of device performance. Review source fit and game rendering before use. No camera or scene/source attributes included.
