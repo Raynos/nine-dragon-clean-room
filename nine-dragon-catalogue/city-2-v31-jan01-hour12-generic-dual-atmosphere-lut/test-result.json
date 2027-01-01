@@ -1,0 +1,8 @@
+{
+  "checks": 228060,
+  "exactFallback": 10112,
+  "boundedFinite": true,
+  "exactNearNoOp": true,
+  "sourceData": false,
+  "nativeGpuVerified": false
+}
