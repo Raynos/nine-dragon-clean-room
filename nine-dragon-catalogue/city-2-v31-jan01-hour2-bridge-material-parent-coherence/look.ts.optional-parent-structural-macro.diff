@@ -1,0 +1,49 @@
+--- a/pages/city/look.ts
++++ b/pages/city/look.ts
+@@ -40,7 +40,7 @@
+ /** `normal`: as a material's normalNode has it, in the eye's space. What is left out stays as it was */
+ export type NearLook = (dot: Dot) => { colour: THREE.Node; normal?: THREE.Node; rough?: THREE.Node; metal?: THREE.Node; /** standing water, 0–1 */ film?: THREE.Node; /** light it throws back, added to what shines */ shine?: THREE.Node };
+ /** `lit`: how strongly all that shines does so, 0 to 1 */
+-export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook): THREE.MeshStandardNodeMaterial {
++export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook, structuralMacro: 0 | 1 | 2 = 0): THREE.MeshStandardNodeMaterial {
+   // (a hair further back than it is: whatever a district lays on the city's own floor, at the same height, lies on top. They fought for every pixel)
+   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), n = abs(normalWorldGeometry), p = positionWorld, t = attribute<'vec4'>('tone', 'vec4').mul(255);
+   // (the highest bit of the kind's byte is no part of the kind: it says that a corner lies at the high end of its face, src/page/cells.ts. Both are read at the corners: between two of them lies a mix)
+@@ -94,7 +94,36 @@
+     m.emissiveNode = shines.mul(lit as F) as unknown as V;
+     // metal rusts, the more the thinner its paint; lanterns and shop goods stay as they are
+     const metal = is(3).or(is(22)), rust = mix(vec3(0.17, 0.07, 0.03), vec3(0.26, 0.12, 0.05), mid.a), aged = worn(mix(q, rust, select(metal, patch.mul(0.45).add(runs.mul(0.3)), float(0))) as unknown as V), keeps = shop.or(is(13)).or(is(14));
+-    c = select(home.or(back), select(flat, worn(roofTop({ at: p.xz, own, base: paint, stain, trod: mid.r, y: p.y, soft: fwidth(p.x).add(fwidth(p.z)) }) as V), wall), select(as.greaterThan(15.5), select(keeps, q, aged), c)) as unknown as V;
++    // Optional FAR structure bank only. The adapter must provide one vec4 per original
++    // source vertex: axial metres in the RAW original parent, transverse fraction in that
++    // same parent, original parent axial length in metres, and exact selected side mask.
++    // Primary end caps, original upward contact faces, NearLook/covered/skyline/unadmitted
++    // rows carry zero tag. Do not infer tags from arbitrary world positions or group IDs.
++    // Modulation after original worn/rust, before actual Day fog/light, never touches lamps.
++    let steelAged = aged;
++    if (structuralMacro) {
++      const steel = varying(attribute<'vec4'>('steelMacroParent', 'vec4'));
++      const longitudinal = steel.x as unknown as F, cross = clamp(steel.y as unknown as F, 0, 1) as unknown as F;
++      const length = steel.z.max(1) as unknown as F, dt = max(fwidth(longitudinal), 0.025) as unknown as F, ds = max(fwidth(cross), 0.006) as unknown as F;
++      const crossFilter = smoothstep(0.16, 0.47, ds).oneMinus(), longFilter = smoothstep(1.32, 4.25, dt).oneMinus();
++      const edgeDistance = min(cross, cross.oneMinus()) as unknown as F;
++      const flange = smoothstep(float(0.10).sub(ds), ds.add(0.27), edgeDistance).oneMinus().mul(crossFilter);
++      const pitch = clamp(length.div(3), 6.25, 9.5) as unknown as F;
++      const phase = abs(fract(longitudinal.div(pitch).add(0.5)).sub(0.5)).mul(pitch) as unknown as F;
++      const joint = smoothstep(float(0.16).sub(dt.mul(0.5)), dt.mul(0.5).add(0.52), phase).oneMinus().mul(longFilter).mul(smoothstep(8, 16, length));
++      const joinShoulder = smoothstep(float(0.63).sub(dt.mul(0.5)), dt.mul(0.5).add(1.06), phase).oneMinus().mul(joint.oneMinus()).mul(longFilter).mul(smoothstep(8, 16, length));
++      const broadPhase = abs(fract(longitudinal.div(24)).sub(0.5)).mul(2) as unknown as F;
++      const broad = smoothstep(0.15, 0.85, broadPhase).mul(longFilter);
++      const webMix = mix(float(0.88), float(structuralMacro === 1 ? 0.73 : 0.52), crossFilter);
++      const multiplicative = webMix.add(flange.mul(structuralMacro === 1 ? 0.42 : 0.74)).sub(joint.mul(structuralMacro === 1 ? 0.30 : 0.45)).add(joinShoulder.mul(structuralMacro === 1 ? 0.13 : 0.27)).add(broad.mul(structuralMacro === 1 ? 0.10 : 0.20));
++      const rubbedSteel = vec3(0.026, 0.031, 0.036).mul(flange.mul(structuralMacro === 1 ? 0.65 : 1.1).add(joinShoulder.mul(0.25)));
++      const warmJoint = vec3(0.037, 0.024, 0.013).mul(broad.mul(structuralMacro === 1 ? 0.40 : 0.85));
++      const coating = aged.mul(multiplicative).add(rubbedSteel).add(warmJoint);
++      const permit = steel.w.greaterThan(0.999).and(metal).and(normalWorldGeometry.y.lessThanEqual(0.45));
++      const distanceWeight = smoothstep(64, 118, p.sub(cameraPosition as unknown as V).length()) as unknown as F;
++      steelAged = select(permit, mix(aged, coating, distanceWeight), aged) as unknown as V;
++    }
++    c = select(home.or(back), select(flat, worn(roofTop({ at: p.xz, own, base: paint, stain, trod: mid.r, y: p.y, soft: fwidth(p.x).add(fwidth(p.z)) }) as V), wall), select(as.greaterThan(15.5), select(keeps, q, steelAged), c)) as unknown as V;
+   } else { const a = select(flat, p.xz, vec2(along, p.y)); c = c.mul(max(line(a.x as unknown as F, 0.02), line(a.y as unknown as F, 0.02)).mul(0.28).oneMinus()) as unknown as V; }
+   // bare rock in layers, damp where water runs; where it is not steep earth, dry grass and scrub in patches
+   const layer = big.r.mul(3).add(p.y.mul(0.55)).add(mid.r.mul(0.9)) as unknown as F, stone = mix(vec3(0.115, 0.11, 0.1), vec3(0.235, 0.215, 0.18), abs(fract(layer).sub(0.5)).mul(2)).mul(mid.a.mul(0.5).add(0.7)).mul(runs.mul(0.25).oneMinus()).mul(stain.mul(0.35).oneMinus());
