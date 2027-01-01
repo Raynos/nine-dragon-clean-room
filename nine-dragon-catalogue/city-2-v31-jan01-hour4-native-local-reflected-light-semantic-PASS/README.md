@@ -1,0 +1,3 @@
+# Existing city reflected-light local native component validation
+
+Independent local current-source native 4xMSAA study, verified source normal output and exact original direct emission, lamp scatter, raw emissive, reflected and source fixture/household/identity components. Source geometry unchanged. No new models. This is an original reflected-only semantic scope: total positive-emission sample RGB may change reflected component only. Previous full-camera strict HOLD remains, native evening nonzero lamp contribution pending. No production integration or whole-game claim. Raw source geometry, images, camera data and native proof details retained privately.
