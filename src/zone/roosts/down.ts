@@ -59,14 +59,15 @@ export function coat(): THREE.MeshStandardNodeMaterial {
   patch.needsUpdate=true;
   const m=new THREE.MeshStandardNodeMaterial({vertexColors:true,side:THREE.DoubleSide});
   const surface=attribute('aQuill','vec4'), v=texture(patch,surface.xy);
-  const band=surface.z.mul(-1).max(0), down=surface.z.max(0), silk=surface.w;
+  const band=surface.z.mul(-1).max(0), down=surface.z.max(0), silk=surface.w.max(0);
+  const cornea=surface.w.mul(-1).max(0);
   const body=mix(mix(1,v.r.mul(1.43),down),v.a,band);
   const d=abs(dot(normalViewGeometry,positionViewDirection));
   const shine=mix(vec3(2.4,.52,1.85),vec3(.38,1.96,1.02),d.mul(d));
   m.colorNode=vec3(body).mul(mix(vec3(1),shine,silk));
   m.normalNode=bumpNormal(v.g.mul(down).mul(.00041));
   m.metalnessNode=band.mul(v.a).mul(.67);
-  m.roughnessNode=mix(.56,v.b.mul(.5).add(.43),down).sub(silk.mul(.30)).sub(band.mul(v.a).mul(.27));
+  m.roughnessNode=mix(.56,v.b.mul(.5).add(.43),down).sub(silk.mul(.30)).sub(band.mul(v.a).mul(.27)).sub(cornea.mul(.38));
   m.addEventListener('dispose',()=>patch.dispose());
   return m;
 }

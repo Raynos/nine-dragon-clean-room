@@ -90,11 +90,11 @@ export class LoftView {
       const upstroke = sin(phase), curl=upstroke*.24*stroke;
       for(const part of cut.parts) {
         const wing = part.joint==='left'||part.joint==='right';
-        const tail = part.joint==='tail';
-        const open=wing ? spread : tail ? b.fan : 0;
+        const tail = part.joint==='tail', eye=part.joint==='eye';
+        const open=wing ? spread : tail ? b.fan : eye ? b.blink ?? 0 : 0;
         const side=part.joint==='left'?-1:1;
         let frame=body;
-        if (part.joint==='head') frame=skull;
+        if (part.joint==='head' || eye) frame=skull;
         else if(part.joint==='feet') {
           // Draw up the toes under the body on takeoff, extend them
           // before contact. Standing legs keep their grip through a peck.

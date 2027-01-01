@@ -26,6 +26,10 @@ export interface Disturbance {
 export function ease(x: number): number {
   return x <= 0 ? 0 : x >= 1 ? 1 : x*x*(3-2*x);
 }
+export function blink(t:number):number {
+  const phase = (t+.27*Math.sin(t*1.69))%4.31;
+  return ease(phase/.043)*ease((.201-phase)/.093);
+}
 const { sin, cos, PI, abs, atan2, hypot } = Math;
 const turn = (from: number, to: number, t: number): number => from + atan2(sin(to-from),cos(to-from))*t;
 const length = (a: Vec, b: Vec): number => hypot(a.x-b.x,a.y-b.y,a.z-b.z);
@@ -45,6 +49,7 @@ export interface Pigeon {
   squat: number;
   /** head turns and downward reach */
   gaze: number;
+  blink?: number;
   peck: number;
   /** Foot offsets along a shelf and lift off it, in local metres. */
   walk?: {negative: {x:number; y:number}; positive: {x:number; y:number}};
@@ -73,6 +78,7 @@ export class Homing implements Pigeon {
   tuck = 0;
   squat = 0;
   gaze = 0;
+  blink = 0;
   peck = 0;
   throat = 0;
   state: State = 'rest';
@@ -120,6 +126,7 @@ export class Homing implements Pigeon {
   }
   private rest(dt: number, towards?: Vec): void {
     const t = this.count + this.offset;
+    this.blink=blink(t);
     const pulse = (sin(t*2.76)+1)*.5;
     const settled = this.state === 'start' ? 1 : ease(this.time/.43);
     this.squat = (1-settled)*.68 + .055*(sin(t*3.6)+1);
@@ -200,6 +207,7 @@ export class Homing implements Pigeon {
   }
   tick(dt: number, disturbance: Disturbance, hand?: Vec): void {
     this.time += dt; this.count += dt;
+    this.blink=0;
     const near = length(this.foot,disturbance.at) < 2.5;
     if (this.state === 'rest' || (this.state === 'start' && this.time < 0)) this.rest(dt,near ? disturbance.at : undefined);
     else if (this.state === 'start') {

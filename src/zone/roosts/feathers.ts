@@ -4,10 +4,10 @@ import {Vector3} from 'three/webgpu';
 
 export type Colour = readonly [number,number,number];
 type P = [number,number,number];
-type Joint = 'body' | 'head' | 'feet' | 'tail' | 'left' | 'right';
+type Joint = 'body' | 'head' | 'eye' | 'feet' | 'tail' | 'left' | 'right';
 const {cos,sin,PI} = Math;
 const dark: Colour = [.021,.022,.031], slate: Colour = [.10,.13,.16], ash: Colour = [.32,.35,.39];
-const blush: Colour = [.33,.092,.086], white: Colour = [.82,.78,.68], gold: Colour = [.80,.224,.018];
+const blush: Colour = [.33,.092,.086], white: Colour = [.82,.78,.68];
 const pale: Colour = [.48,.49,.47], bill: Colour = [.037,.032,.048];
 
 function tint(c:Colour,k:number): Colour { return [c[0]*k,c[1]*k,c[2]*k]; }
@@ -43,9 +43,9 @@ export class Cut {
       [.048,.006,.018,-.013],[.053,.028,.039,-.034],[.066,.040,.067,-.067],
       [.081,.049,.081,-.099],[.10,.054,.099,-.109],[.118,.053,.105,-.094],
       [.132,.049,.106,-.062],[.143,.044,.105,-.021],[.153,.039,.102,.003],
-      [.166,.033,.103,.026],[.179,.029,.106,.041],[.189,.029,.112,.047],
-      [.199,.030,.113,.052],[.208,.027,.109,.055],[.216,.020,.102,.060],
-      [.221,.012,.092,.067],[.222,.002,.083,.077],
+      [.166,.033,.099,.026],[.179,.029,.100,.041],[.189,.029,.110,.047],
+      [.199,.030,.114,.052],[.208,.027,.111,.055],[.216,.020,.102,.060],
+      [.221,.012,.092,.067],[.223,.0001,.0801,.0799],
     ];
     const count=15;
     for(let r=0;r<rings.length;r++) {
@@ -73,7 +73,11 @@ export class Cut {
         const x=cos(v)*cos(a), b=sin(v), z=cos(v)*sin(a);
         const n=new Vector3(x/r[0],b/r[1],z/r[2]).normalize();
         const i=this.vertex([p[0]+r[0]*x,p[1]+r[1]*b,p[2]+r[2]*z],[n.x,n.y,n.z],typeof colour==='function'?colour(a,b):colour);
-        if(y) { const j=k===w-1?i-w+1:i+1; this.cell(i-w,i,j,j-w); }
+        if(y) {
+          const j=k===w-1?i-w+1:i+1;
+          if(y<h) this.index.push(i-w,i,j);
+          if(y>1) this.index.push(j,j-w,i-w);
+        }
       }
     }
   }
@@ -144,6 +148,96 @@ export class Cut {
     }
   }
 
+  /** The upper bill hooks over the shorter lower mandible. A raised
+   * chalky cere sits astride the ridge on either side of the nostrils. */
+  private beak():void {
+    type Ring=readonly [number,number,number,number];
+    const arc=(path:readonly Ring[],sides:number,ink:Colour,soft=false)=>{
+      for(let j=0;j<path.length;j++){
+        const [z,y,w,h]=path[j]!;
+        const prev=path[Math.max(0,j-1)]!, next=path[Math.min(path.length-1,j+1)]!;
+        for(let i=0;i<sides;i++) {
+          const a=2*PI*i/sides, x=cos(a), up=sin(a);
+          const slope=((next[2]-prev[2])*x*x+(next[1]-prev[1]+(next[3]-prev[3])*up)*up*w/h)/(next[0]-prev[0]);
+          const normal=new Vector3(x,up*w/h,-slope).normalize();
+          const shade=soft?(.92+.12*up):(.64+.46*up+.16*x*x);
+          const k=this.vertex([x*w*.001,(y+h*up)*.001,z*.001],[normal.x,normal.y,normal.z],tint(ink,shade));
+          if(j) {
+            const m=i===sides-1?k-sides+1:k+1;
+            this.cell(k-sides,m-sides,m,k);
+          }
+        }
+      }
+    };
+    arc([[102,188,9.2,5.4],[113,187.3,7.4,5.4],[123,185.6,5.75,4.5],
+      [131,183.6,3.65,3.86],[135,180.8,2.32,2.63],[137.3,177.6,.3,.4]],8,[.062,.058,.071]);
+    arc([[101,181.6,8.22,3.9],[113,179.68,6.5,3.3],[124,179.66,4.9,2.2],
+      [133,178.6,.82,.49]],6,[.048,.042,.047]);
+    this.down=.26;
+    arc([[104,191,7.1,4.98],[113,191.3,7.3,5.53],[119,190.3,5.7,3.62],
+      [124,188.4,3.17,.52]],10,[.54,.53,.48],true);
+    this.down=0;
+    for(const e of [-1,1]) {
+      const k=this.vertex([e*.00739,.1913,.112],[e,0,.18],bill);
+      this.vertex([e*.00727,.1929,.114],[e,0,.18],bill);
+      this.vertex([e*.00626,.1914,.118],[e,0,.18],bill);
+      this.vertex([e*.00653,.1908,.117],[e,0,.18],bill);
+      this.cell(k,k+1,k+2,k+3,e<0);
+    }
+  }
+
+  /** Polar strips from the cheek to the pupil. Closing the lids stretches
+   * the skin around the eye and narrows the iris to a hairline. */
+  private orbit(side:number, sides:number):void {
+    const path: readonly [number,number,number,Colour][] = [
+      // radius, distance from midline and lid travel, in millimetres
+      [8.3,26.8,0,[.053,.058,.064]],
+      [6.0,28.93,0,[.082,.08,.082]],
+      [5.12,29.61,.21,[.26,.22,.176]],
+      [4.38,29.92,1,[.022,.011,.008]],
+      [3.78,30.21,1,[.46,.046,.006]],
+      [2.28,30.86,1,[.69,.181,.014]],
+      [1.92,31,1,[.002,.001,.003]],
+    ];
+    const centre:P=[side*.03133,.1957,.088];
+    const vertex=(y:number,z:number,x:number,travel:number,c:Colour,shine:number)=>{
+      const target=travel*(.52-.07*z-y*.986);
+      const p:P=[side*(x-.226*z)*.001,.1957+y*.001,.088+z*.001];
+      const closed:P=[side*((x+(31.3-x)*travel)-.226*z)*.001,p[1]+.001*target,p[2]];
+      const norm=new Vector3(side,y*.11,.226+z*.11).normalize();
+      const i=this.vertex(p,[norm.x,norm.y,norm.z],c,closed);
+      this.surface[i*4+3]=-shine;
+      return i;
+    };
+    for(let r=0;r<path.length;r++) {
+      const [radius,x,travel,c]=path[r]!;
+      for(let j=0;j<sides;j++){
+        const a=2*PI*j/sides, o=cos(a), u=sin(a);
+        const scale=r<3 ? 1+.046*sin(7*a) : 1;
+        const light=r===4||r===5 ? .87-.17*u+.32*cos(5*a+.47*r) : .91+.08*cos(6*a-r);
+        const k=vertex(radius*u*scale,radius*o*1.05*scale,x,travel,tint(c,light),r<4?0:1);
+        if(r>0) {
+          const j1=j===sides-1?k+1-sides:k+1;
+          this.cell(k-sides,j1-sides,j1,k,side>0);
+        }
+      }
+    }
+    const end=this.vertex(centre,[side,.04,.226],[.003,.003,.005],[side*.03133,.19622,.088]);
+    this.surface[end*4+3]=-1;
+    for(let k=0;k<sides;k++) {
+      const first=end-sides+k, next=k===sides-1?end-sides:first+1;
+      if(side<0) this.index.push(first,next,end);
+      else this.index.push(next,first,end);
+    }
+    // The pale slit of sky seen in the dome of the cornea.
+    const rim:readonly [number,number,number][]=[
+      [1.4,-.03,31.35],[2.22,.17,31.24],[2.02,1.24,31.23],[1.45,1.83,31.25],[1.15,.59,31.42],
+    ];
+    const first=this.pos.length/3;
+    for(const [y,z,x] of rim) vertex(y,z,x,1,[.49,.52,.61],1);
+    for(let i=1;i<4;i++) this.index.push(first,first+i,first+i+1);
+  }
+
   constructor(variant: number, ring: boolean) {
     const red=variant===3, chalk=variant===6, charcoal=variant===5;
     const bar=red?[.21,.069,.031] as const:chalk?[.55,.57,.59] as const:dark;
@@ -156,17 +250,11 @@ export class Cut {
     });
     this.part('head',()=>{
       this.down=0;
-      // White cere over the dark bill, orange iris and corneal catchlight.
-      this.quill([0,.189,.104],[0,.178,.137],.008,.0016,bill,8);
-      this.quill([0,.184,.107],[0,.177,.132],.006,.001,[.075,.066,.063],7);
-      this.ellipsoid([0,.192,.113],[.008,.005,.009],pale,8,4);
-      for(const e of [-1,1]) {
-        this.ellipsoid([e*.0066,.193,.115],[.001,.001,.002],bill,5,3);
-        this.ellipsoid([e*.028,.196,.084],[.004,.006,.0065],slate,8,4);
-        this.ellipsoid([e*.030,.196,.084],[.003,.0051,.0051],gold,8,4);
-        this.ellipsoid([e*.032,.196,.084],[.002,.0031,.0031],[.004,.004,.006],7,4);
-        this.ellipsoid([e*.034,.1976,.085],[.0007,.0007,.0007],white,4,2);
-      }
+      this.beak();
+    });
+    this.part('eye',()=>{
+      this.orbit(-1,ring ? 15 : 12);
+      this.orbit(1,ring ? 15 : 12);
     });
     this.part('feet',()=>{
       for(const e of [-1,1]) {

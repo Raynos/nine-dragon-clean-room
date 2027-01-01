@@ -1,7 +1,7 @@
 // The scoop, count and game still belong to the room. The pigeon follows
 // its seed with a side step and aims the point of her bill into the bowl.
 import type { Object3D } from 'three/webgpu';
-import { ease, type Pigeon } from './flight';
+import { blink, ease, type Pigeon } from './flight';
 import { LoftView } from './view';
 
 const shelf = {x:0,y:0,z:0};
@@ -76,6 +76,7 @@ export class Meal {
     b.at.z=-.075;
     b.pitch=-.71*bow;
     b.peck=1.31*bow;
+    b.blink=Math.max(blink(t+1.8),ease((bow-.81)/.19));
     b.squat=.61*bow;
     b.gaze=bow*Math.asin(seek)+(1-bow)*(.59*seek+.21*Math.sin(t*4.1));
     b.throat=.4*(1-bow)*(.5+.5*Math.cos(t*7));
