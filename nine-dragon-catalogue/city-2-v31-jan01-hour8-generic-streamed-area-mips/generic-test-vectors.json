@@ -1,0 +1,558 @@
+{
+  "format": "generic-streamed-area-mips-vectors-v1",
+  "caseDescription": "Synthetic xorshift32 finite signed exact float32 fractions, zeros, odd dimensions, one-dimensional and singleton inputs, full-size and independent arbitrary downsampler outputs. No source data.",
+  "cases": [
+    {
+      "name": "synthetic-1",
+      "width": 1,
+      "height": 1,
+      "channels": 1,
+      "seed": 116478877,
+      "inputFloat32SHA256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "mips": [
+        {
+          "level": 0,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "float16SHA256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        },
+        {
+          "level": 1,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "float16SHA256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        },
+        {
+          "level": 2,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "float16SHA256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        },
+        {
+          "level": 3,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "float16SHA256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        },
+        {
+          "level": 4,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "float16SHA256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        },
+        {
+          "level": 5,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "float16SHA256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-2",
+      "width": 1,
+      "height": 7,
+      "channels": 4,
+      "seed": 116544686,
+      "inputFloat32SHA256": "5026d21fe5aced65cacbc08dfe76335d99a8651a7e87225bb234ebf64761500b",
+      "mips": [
+        {
+          "level": 0,
+          "width": 1,
+          "height": 7,
+          "float32SHA256": "5026d21fe5aced65cacbc08dfe76335d99a8651a7e87225bb234ebf64761500b",
+          "float16SHA256": "57740001c0cdebb6c04380cd71c9692faac1bc46c8a40dd321a22229390e905e"
+        },
+        {
+          "level": 1,
+          "width": 1,
+          "height": 4,
+          "float32SHA256": "299e822b5325c5fed47452ab9dd4144daf2002c4b70ef2daf5399aabe5ad9c79",
+          "float16SHA256": "16f2d79a2c4583176358a21d82ebbeecca2ab8ec59b376e3ae8fb716ef6046ed"
+        },
+        {
+          "level": 2,
+          "width": 1,
+          "height": 2,
+          "float32SHA256": "9e5c40ff44f5087fafeb087cf2866b7be8139373f2783cdf21c6aa1745c3d738",
+          "float16SHA256": "7fe31db0bdcc4874326483b6b5e7d0dd4bf075926829cacfc3e180dc8c0931e6"
+        },
+        {
+          "level": 3,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "1d7443e94ce29548ee89ec5027a71cfc7da0523ea64b0ae274efa3e14d9afbb5",
+          "float16SHA256": "03d0ccffa9e174c6f7a192eff3d17859c2dbebb1262d5ce0eb7325e0f3c512b2"
+        },
+        {
+          "level": 4,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "1d7443e94ce29548ee89ec5027a71cfc7da0523ea64b0ae274efa3e14d9afbb5",
+          "float16SHA256": "03d0ccffa9e174c6f7a192eff3d17859c2dbebb1262d5ce0eb7325e0f3c512b2"
+        },
+        {
+          "level": 5,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "1d7443e94ce29548ee89ec5027a71cfc7da0523ea64b0ae274efa3e14d9afbb5",
+          "float16SHA256": "03d0ccffa9e174c6f7a192eff3d17859c2dbebb1262d5ce0eb7325e0f3c512b2"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-3",
+      "width": 9,
+      "height": 1,
+      "channels": 3,
+      "seed": 116610495,
+      "inputFloat32SHA256": "38c878d7139335448f3b9034c0af60ae5cc57a6e91e42ce6fae0ab070b7cfe87",
+      "mips": [
+        {
+          "level": 0,
+          "width": 9,
+          "height": 1,
+          "float32SHA256": "38c878d7139335448f3b9034c0af60ae5cc57a6e91e42ce6fae0ab070b7cfe87",
+          "float16SHA256": "8886811177e87769c5a2759890b15a9dd8b5bb07acf4ea4130c109ae36fd1384"
+        },
+        {
+          "level": 1,
+          "width": 5,
+          "height": 1,
+          "float32SHA256": "326cd7714387699d0add4f63d37cba624e0a04c07966d948bc54cbe07526ff73",
+          "float16SHA256": "2865645b1baa6806ad2a1c7e919f2b820a10a434696dea14f4b41e6f3ddd9f8e"
+        },
+        {
+          "level": 2,
+          "width": 3,
+          "height": 1,
+          "float32SHA256": "297921317b362cb7e8a74621153e00cabc7635c9f91678186650f12648be9b62",
+          "float16SHA256": "a17ba02998244aa00eb83f2248e6bb6898ee850c86e19cc8344f5bacd1e9f6fb"
+        },
+        {
+          "level": 3,
+          "width": 2,
+          "height": 1,
+          "float32SHA256": "d19fb8f06d812e51e5b599d26e255598db6dfefd9c089e6191678bd8ae034e36",
+          "float16SHA256": "b9910b61e4e966803917d6d01a7ee9ca6c3ed81492d2916609f83a304e6f6ebf"
+        },
+        {
+          "level": 4,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "87e4890a62223c0634fdce87eea6be9f3a14e2feee68e108b388de0eca689610",
+          "float16SHA256": "30379e4dbe515f0e617a6eb85354956a99207b455f9110d37b98419308ef4fcb"
+        },
+        {
+          "level": 5,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "87e4890a62223c0634fdce87eea6be9f3a14e2feee68e108b388de0eca689610",
+          "float16SHA256": "30379e4dbe515f0e617a6eb85354956a99207b455f9110d37b98419308ef4fcb"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-4",
+      "width": 7,
+      "height": 11,
+      "channels": 4,
+      "seed": 116676304,
+      "inputFloat32SHA256": "c6a80d66621705ebdf3e951b9cdb02183a467a402f93d34c08f0b6a18b61d289",
+      "mips": [
+        {
+          "level": 0,
+          "width": 7,
+          "height": 11,
+          "float32SHA256": "c6a80d66621705ebdf3e951b9cdb02183a467a402f93d34c08f0b6a18b61d289",
+          "float16SHA256": "97d4d61405256aafbb6e2d3a2d3f6a4960c167a958666cc638f1b9bc1b0511ff"
+        },
+        {
+          "level": 1,
+          "width": 4,
+          "height": 6,
+          "float32SHA256": "34daf8b39322192d73dc12f707e3b6cde2dc55f92b86a7308962ea15d2048457",
+          "float16SHA256": "b1fc06d9c67e556f244026d27f6a47bb92f7fbab64d4415acca6d4a1304658a4"
+        },
+        {
+          "level": 2,
+          "width": 2,
+          "height": 3,
+          "float32SHA256": "da9357d646f974436ae25c2be88894b2271e289b0b3aef9daa937fb6853778a1",
+          "float16SHA256": "b822a38912b9eac3475ca7fbceec5b9f7811684213bacb56bb19e7c1bc6108e4"
+        },
+        {
+          "level": 3,
+          "width": 1,
+          "height": 2,
+          "float32SHA256": "7ebf259e8166702de13330b27f742a658e2a217798d15728574570727962e03f",
+          "float16SHA256": "900ca521941e9cea6cb594de77cba2a89ced8b37f84235a6f554727fc0a706b8"
+        },
+        {
+          "level": 4,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "aadeceedce190cc2f449b029caac9cb80999d605a6a74d11f24510cf06c4ef40",
+          "float16SHA256": "6904e633ae950ceb1fc8eb336e22d7b875c3cceef263a0df402b496a20043c8a"
+        },
+        {
+          "level": 5,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "aadeceedce190cc2f449b029caac9cb80999d605a6a74d11f24510cf06c4ef40",
+          "float16SHA256": "6904e633ae950ceb1fc8eb336e22d7b875c3cceef263a0df402b496a20043c8a"
+        },
+        {
+          "level": 6,
+          "width": 5,
+          "height": 4,
+          "float32SHA256": "1e588c939bf7e33c163682ff0803a77e5e87d5c8ee67d81be54eee275382276d",
+          "float16SHA256": "ea1a9b1db365d9c8f3a3da7fac355d266e959ad00098de3e8c367e4251952d8c"
+        },
+        {
+          "level": 7,
+          "width": 3,
+          "height": 2,
+          "float32SHA256": "08f9a41fbfcb118936af05863bc89e6705e68e9cc8d745b32abad7151a63274c",
+          "float16SHA256": "ce2b67d275a6fd7ba9de246a2f7d2feada8182bd14600ab40b774b0ab9456daf"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-5",
+      "width": 23,
+      "height": 17,
+      "channels": 12,
+      "seed": 116742113,
+      "inputFloat32SHA256": "c924e02a0860422283d5f4c469fb2a59d4e20ce272e15b2c23eedef8a53116cd",
+      "mips": [
+        {
+          "level": 0,
+          "width": 23,
+          "height": 17,
+          "float32SHA256": "c924e02a0860422283d5f4c469fb2a59d4e20ce272e15b2c23eedef8a53116cd",
+          "float16SHA256": "2114d1ea2b2fd5399afede576aa5c98ed1213d14b6f8647ccd0038286300c6e9"
+        },
+        {
+          "level": 1,
+          "width": 12,
+          "height": 9,
+          "float32SHA256": "dd1e32a56b6b0f184003b889d86a09e714aacc2e0a3fd3c7daa06faa55d5f4f1",
+          "float16SHA256": "025110e0d815a429e302a2998447e0e48b23a766064a0f92d6a1b7a3acb9792d"
+        },
+        {
+          "level": 2,
+          "width": 6,
+          "height": 5,
+          "float32SHA256": "e4cf95157dd387849971784d4ddff07309d674eb51f393f2dcd58ea2aedcb511",
+          "float16SHA256": "4973189f26881eeda8a964a4406fa17a2cf2343e51d4eca548d32b474eb80f9f"
+        },
+        {
+          "level": 3,
+          "width": 3,
+          "height": 3,
+          "float32SHA256": "317fedd9fbe1b7dbc0ad60b4750f591114d7e25ccd82178b794fd4ede5086765",
+          "float16SHA256": "6fcb6c6b7dc0c1146c12832b6ab430c8abbdc6f5eea849064a8676b3bb2c3878"
+        },
+        {
+          "level": 4,
+          "width": 2,
+          "height": 2,
+          "float32SHA256": "d1c2014c8b5b99a51382b4e6ae2d91be5aaad5068f18fa3c39a47647cc794b09",
+          "float16SHA256": "daa5d156f2d9566349126d24ada1056e7e5f5b175f497a979e06d5ce589eb74d"
+        },
+        {
+          "level": 5,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "0ec8f43ba00614fe045d2a2dd389839320977e9a481db3ce9f37f28d281234b5",
+          "float16SHA256": "5761b61efb477fb70c5d147118029ee8dab3c1b72a8b5886f3be7b0bce222c66"
+        },
+        {
+          "level": 6,
+          "width": 5,
+          "height": 4,
+          "float32SHA256": "0be035088614c0a19ec822ddd123e8b210bc2107f26b4e6c7b326095b6204e65",
+          "float16SHA256": "ce5e10ffb08d10634995f127ae0c6b0f8203347a52d80a768b03227a2443babd"
+        },
+        {
+          "level": 7,
+          "width": 3,
+          "height": 2,
+          "float32SHA256": "b6c60e2b1f2b87c36b40036eb1ba6d01e16449f30e9ce96a9f3a8dad65c02ab8",
+          "float16SHA256": "31700f1f0ecdc29f1bcf2e214d6972bcc3493f50dcead1306d3f4656a839ba30"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-6",
+      "width": 64,
+      "height": 37,
+      "channels": 3,
+      "seed": 116807922,
+      "inputFloat32SHA256": "d51f8bd57266a491b6fbbd22db43273d84773863ef8d88857133d96a406a4586",
+      "mips": [
+        {
+          "level": 0,
+          "width": 64,
+          "height": 37,
+          "float32SHA256": "d51f8bd57266a491b6fbbd22db43273d84773863ef8d88857133d96a406a4586",
+          "float16SHA256": "d63e2ecb7634efda434a9a5af27d22f9534258052d219a5fd3106fcaa2238e7f"
+        },
+        {
+          "level": 1,
+          "width": 32,
+          "height": 19,
+          "float32SHA256": "5dc5bb230c48f710ab7bd9dceb41b2f8a4bbe10929d5ed99bd55fcca4d226449",
+          "float16SHA256": "d80464ca561197ceff945ce7a67e3d3673faee220f94803b41a663967fb700a6"
+        },
+        {
+          "level": 2,
+          "width": 16,
+          "height": 10,
+          "float32SHA256": "7ac00e369a97b60b6b1f0af6bccd6b202f9a6e8c9121e74b9fb254b9a08327b6",
+          "float16SHA256": "ca5942b42e01b0c4b204154c521e3c09cf70de858e06dd360355b342fa541cf3"
+        },
+        {
+          "level": 3,
+          "width": 8,
+          "height": 5,
+          "float32SHA256": "331ad1afce8f81ef455258380b9c29b1305731e0e929e847df00ae9c5a3e6161",
+          "float16SHA256": "9d5b719dad23959c2e404caf3637d16881cb9457b667346050629fcda7a7e9fd"
+        },
+        {
+          "level": 4,
+          "width": 4,
+          "height": 3,
+          "float32SHA256": "9e6f9082362ca30a6c6328ad228c03af612b3b88e536291da68834b0c7fa5632",
+          "float16SHA256": "921cdcfa58b21dc45414894d1826585779d432b5943efde55e82e3efb5be9450"
+        },
+        {
+          "level": 5,
+          "width": 2,
+          "height": 2,
+          "float32SHA256": "ba30e629ed741eb4ae40492cc7e38e6ede8cb4e3014c948b30c57777ffca7e61",
+          "float16SHA256": "90c8080840cbe2bdd4141840abc0df617b0d6a99bbf5be2ab4dc030d7708af09"
+        },
+        {
+          "level": 6,
+          "width": 5,
+          "height": 4,
+          "float32SHA256": "00fe9b8dafe73d1c5749f82f083fcf62b1b2c5523e1f51c3c9ca244c7f948925",
+          "float16SHA256": "d564a67f3e6ba2275d925ce0ac614720eec5ac578c6ebf4f509e03456842117f"
+        },
+        {
+          "level": 7,
+          "width": 3,
+          "height": 2,
+          "float32SHA256": "0a68f26f6d3b29dfe73e511723a8c94831fa492d646ffb0d41a733d0d8102876",
+          "float16SHA256": "d120fbf76e5f577cfdb41cc24e2e976e29dc6352df2b320125edb43a60d67ae0"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-7",
+      "width": 129,
+      "height": 65,
+      "channels": 12,
+      "seed": 116873731,
+      "inputFloat32SHA256": "8a2ee0c55118583faca4cb7f65df1986826225b64b00f56f583c28425deffc8e",
+      "mips": [
+        {
+          "level": 0,
+          "width": 129,
+          "height": 65,
+          "float32SHA256": "8a2ee0c55118583faca4cb7f65df1986826225b64b00f56f583c28425deffc8e",
+          "float16SHA256": "021aae8ae5651fc7a38de65290cdb8a35c19e340ef435a84f3e40fa5c32ff79e"
+        },
+        {
+          "level": 1,
+          "width": 65,
+          "height": 33,
+          "float32SHA256": "d5e85e3e7e374cce3cedca6cc4489454bd749be8b0283d99129569bb5b4b844b",
+          "float16SHA256": "03fb78174886e46b489ef894442b52f64d34549087a9b666045d0bcfbc424efe"
+        },
+        {
+          "level": 2,
+          "width": 33,
+          "height": 17,
+          "float32SHA256": "e2529df703d18a4bcbb0797d6603be836694776f7c6f3bb7a67b3d5eacc0f68c",
+          "float16SHA256": "db6d4ad2200f424104b87b9d2631a48b7ec8aa88f85a4033711d191046821f90"
+        },
+        {
+          "level": 3,
+          "width": 17,
+          "height": 9,
+          "float32SHA256": "b768ad072d673c544979604591fa2fc0278a18c3680caefa468276c5c2b791a3",
+          "float16SHA256": "8f2bcd100c4c0e54ba54565cb95dc7db8a67fcfb15539b33454645b5faf0dc2c"
+        },
+        {
+          "level": 4,
+          "width": 9,
+          "height": 5,
+          "float32SHA256": "acfa245c2fe7b68881b4d9984aa050b53e414e26f8206eb7352358fe8b0832e4",
+          "float16SHA256": "9571265bec39520e538f8a25f80bf029c524f4cc437abfecca29686336efe3a3"
+        },
+        {
+          "level": 5,
+          "width": 5,
+          "height": 3,
+          "float32SHA256": "87b023c00347373202a2cebaaa23d1197983e64c0ef3d8919cf65a9375a3bb3a",
+          "float16SHA256": "5aaa818aca05bd6db8de2c314a63af906347db0bc1be0ec848219bd395d2411f"
+        },
+        {
+          "level": 6,
+          "width": 5,
+          "height": 4,
+          "float32SHA256": "eac6d6a085aac6d574b58a55c719053103144709e376382b15ecf3aab1427499",
+          "float16SHA256": "715795db9b23ca9b3e4c0812bb11a74fdf3dd783a3a47b164ad40d41f068a0ff"
+        },
+        {
+          "level": 7,
+          "width": 3,
+          "height": 2,
+          "float32SHA256": "c2fdb4d9fa6cf040035a1225aef1ccb4013f08ce5a3fc0cae740e5e96f0f62f5",
+          "float16SHA256": "6995acb349f5a65c218edda4cc96bc8418b907705321b08d823d54066a876f0f"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-8",
+      "width": 12,
+      "height": 12,
+      "channels": 8,
+      "seed": 116939540,
+      "inputFloat32SHA256": "1097969d134b29c2cce61a6548fd6fa7bd2e99c9cb90c62b2b1703b1ba2eaa60",
+      "mips": [
+        {
+          "level": 0,
+          "width": 12,
+          "height": 12,
+          "float32SHA256": "1097969d134b29c2cce61a6548fd6fa7bd2e99c9cb90c62b2b1703b1ba2eaa60",
+          "float16SHA256": "70f6442f32195fa2b88e09bb4d30294a2bdfc535dd51292f5e2f9f3ba871cd8d"
+        },
+        {
+          "level": 1,
+          "width": 6,
+          "height": 6,
+          "float32SHA256": "76c4437fd984c2d627e8f7d8449f690c86cd9b7cfed279636aaddb4c56221cc9",
+          "float16SHA256": "869eef411003f51c8d23121a2882f3c54b7efdb31116d8aec0c2a0914cf49631"
+        },
+        {
+          "level": 2,
+          "width": 3,
+          "height": 3,
+          "float32SHA256": "9d90c9fd0d94d081d3e2b2f508fb067c32b55a67b1c3ba4076277a5ca64f0012",
+          "float16SHA256": "384e650f8116cd799772475935a85bdddb0e1eaa82740a5da9c883c5213c7d6f"
+        },
+        {
+          "level": 3,
+          "width": 2,
+          "height": 2,
+          "float32SHA256": "016a854a7f544175f7ef49407202a0dcc58c2aa319373db37d8f0f2962dc499b",
+          "float16SHA256": "e569af2137058e9729c3db9954c81429fc34de2bd84f9ce4f6b8e2b5b0f71655"
+        },
+        {
+          "level": 4,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "4a0950a14805d0785140034cea9fe6a01876584fb045e487d0538c951571c335",
+          "float16SHA256": "6a809194ea79fb3145848e5bb590ad3186cf9bde47894ff38cfa07aa745d80d2"
+        },
+        {
+          "level": 5,
+          "width": 1,
+          "height": 1,
+          "float32SHA256": "4a0950a14805d0785140034cea9fe6a01876584fb045e487d0538c951571c335",
+          "float16SHA256": "6a809194ea79fb3145848e5bb590ad3186cf9bde47894ff38cfa07aa745d80d2"
+        },
+        {
+          "level": 6,
+          "width": 5,
+          "height": 4,
+          "float32SHA256": "cb8a864f2ff8c6c166a7655b3c82791afa0ce5da87727386664d8ceb9d0ebeba",
+          "float16SHA256": "7b820b2d66b166c0d443e9720a30a085b93b7f212fbe375a88e546da0b607f9e"
+        },
+        {
+          "level": 7,
+          "width": 3,
+          "height": 2,
+          "float32SHA256": "104534b3df9f494e74070109e4d086f3d50515daeb2a9c935e124e3e5196814a",
+          "float16SHA256": "9589509ed9e3b2c1ff1a211f1ea8d320d57d23c2f320187474ce66fe8fb85016"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-9",
+      "width": 35,
+      "height": 4,
+      "channels": 4,
+      "seed": 117005349,
+      "inputFloat32SHA256": "c47290f94184acf72446e3d87012dc3bb578c54d7ae6e02eb6fd15d66ad8171d",
+      "mips": [
+        {
+          "level": 0,
+          "width": 35,
+          "height": 4,
+          "float32SHA256": "c47290f94184acf72446e3d87012dc3bb578c54d7ae6e02eb6fd15d66ad8171d",
+          "float16SHA256": "b04ceb8cdf158a40c15b15ad2414dee95f99957d98d9b4fa1db3540f6a86cc39"
+        },
+        {
+          "level": 1,
+          "width": 18,
+          "height": 2,
+          "float32SHA256": "59ee35d1cfc634ae00421451a60125900f9d93f27c5515bbcf88b4c30dbf9232",
+          "float16SHA256": "2cbcc8158a014e4ac480c423636e6696f3218c46775b92f13c884cee5ae4dbdd"
+        },
+        {
+          "level": 2,
+          "width": 9,
+          "height": 1,
+          "float32SHA256": "06cdcad35f524141bdce1f14ff116db22592000576b5c33982d16fc2b0b38b9f",
+          "float16SHA256": "138679e53cc50250681c1980dd629181ea969b37997eb77c8fa46e6d7819fbda"
+        },
+        {
+          "level": 3,
+          "width": 5,
+          "height": 1,
+          "float32SHA256": "1b97a7bbc937fbd7f159ba0d554389fdd5765adacfe91ca1d3ed890fcaf2a984",
+          "float16SHA256": "aad35adda3e1e0c5015a9b567aee4e3abe38fa7339cffbfbfeb3c2db618a458d"
+        },
+        {
+          "level": 4,
+          "width": 3,
+          "height": 1,
+          "float32SHA256": "1251c38939228c13db002e9128ce7ef03acc2d1832d7069c9b3e3fb31c6ca8aa",
+          "float16SHA256": "8e1cf5b30afbed7278d1b88c34a0d774a4894e46a5fc458b041ffa1f5d8ee2cf"
+        },
+        {
+          "level": 5,
+          "width": 2,
+          "height": 1,
+          "float32SHA256": "a2ad877a11ee55d0aad647d7eb58bb52e603d89d1033021ec42e699107f2b5a9",
+          "float16SHA256": "5fe572550900fc3a90406ce23be286fb518b6761c34d445af388fc8a8209703e"
+        },
+        {
+          "level": 6,
+          "width": 5,
+          "height": 4,
+          "float32SHA256": "1277a0d76a60c5b96b3d10474fb1ff6a857f7e29833bc4c9f498b112cc44dc81",
+          "float16SHA256": "d59dd8e0a9d36f9314dca2de7aca91eb86b450dc0fddd235ddb79bfdc682ba6d"
+        },
+        {
+          "level": 7,
+          "width": 3,
+          "height": 2,
+          "float32SHA256": "d42d5a6627780c63e11fe3967efbb6b0287e24fb767be67ccafea8d1129af99e",
+          "float16SHA256": "b2806f88635b0cb670467fd919250f6ce596205b1401bca2bb4b4ccbfbd6fc29"
+        }
+      ]
+    }
+  ]
+}
