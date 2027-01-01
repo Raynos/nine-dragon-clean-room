@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "covered-basket-chain-transfer-corridor.glb",
+      "actualGLBSHA256": "ea37da941fd8ba2c2c69eac4e8d88145f33489067977d267ba706d8a48ecd677",
+      "actualClosedComponentNodes": 622,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.012000000000000455,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "tiered-bronze-bell-inspection-gallery.glb",
+      "actualGLBSHA256": "ac7629af022a4a8d9f460ae5a7d59e7efaaa50e62b31bdbf444f950053504868",
+      "actualClosedComponentNodes": 788,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.015000000000000013,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "ash-sorting-bin-loading-architecture.glb",
+      "actualGLBSHA256": "ab922825722d72b9209270441c740c491ec3ce28219623ca1d991abfe1ac0b35",
+      "actualClosedComponentNodes": 955,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.012000000000000455,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "elevated-radio-service-terrace-aerial-frame.glb",
+      "actualGLBSHA256": "c7a37b9a47af668bebe5318fff865d660a98d28bff461e19f8984611b68e7473",
+      "actualClosedComponentNodes": 782,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.00749999999999984,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "woven-rush-workshop-horizontal-gallery.glb",
+      "actualGLBSHA256": "4ba8b81e5589c4c816fc49dd7c7a3be17ca86ffd4a651910893411f78f9e31fc",
+      "actualClosedComponentNodes": 843,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

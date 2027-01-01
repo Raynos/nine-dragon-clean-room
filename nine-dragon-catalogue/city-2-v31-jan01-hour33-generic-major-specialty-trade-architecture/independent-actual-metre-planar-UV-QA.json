@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "covered-basket-chain-transfer-corridor.glb",
+      "SHA256": "ea37da941fd8ba2c2c69eac4e8d88145f33489067977d267ba706d8a48ecd677",
+      "actualTriangles": 58856,
+      "sharedGeometryAccessorTuples": 30,
+      "actualPerNodeUVPrimitives": 622,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.14638397765911626,
+        0.7016666798291071,
+        1.5625810546324848
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "tiered-bronze-bell-inspection-gallery.glb",
+      "SHA256": "ac7629af022a4a8d9f460ae5a7d59e7efaaa50e62b31bdbf444f950053504868",
+      "actualTriangles": 71780,
+      "sharedGeometryAccessorTuples": 29,
+      "actualPerNodeUVPrimitives": 788,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11103997206350996,
+        0.6801506243948027,
+        1.2626363875315398
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "ash-sorting-bin-loading-architecture.glb",
+      "SHA256": "ab922825722d72b9209270441c740c491ec3ce28219623ca1d991abfe1ac0b35",
+      "actualTriangles": 72868,
+      "sharedGeometryAccessorTuples": 26,
+      "actualPerNodeUVPrimitives": 955,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11445146282058133,
+        0.5904868688872287,
+        1.2626411476064163
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "elevated-radio-service-terrace-aerial-frame.glb",
+      "SHA256": "c7a37b9a47af668bebe5318fff865d660a98d28bff461e19f8984611b68e7473",
+      "actualTriangles": 63044,
+      "sharedGeometryAccessorTuples": 30,
+      "actualPerNodeUVPrimitives": 782,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12260758210443552,
+        0.6563690647055465,
+        1.2626364284209746
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "woven-rush-workshop-horizontal-gallery.glb",
+      "SHA256": "4ba8b81e5589c4c816fc49dd7c7a3be17ca86ffd4a651910893411f78f9e31fc",
+      "actualTriangles": 105096,
+      "sharedGeometryAccessorTuples": 28,
+      "actualPerNodeUVPrimitives": 843,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12584932909542965,
+        1.2972826757856903,
+        1.5626926603708862
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

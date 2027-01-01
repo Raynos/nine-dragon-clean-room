@@ -1,0 +1,5 @@
+# Specialty trade architecture — five independent large assemblies
+
+Five independently designed generic modular city-art assemblies, for cargo transfer, bell making, ash sorting, radio repair and woven-rush workshops. These are complete freely dimensioned structures with physical openings, access stairs and distinct architectural silhouettes, not tiny props or a new skyline. Embedded source-independent procedural PBR textures use metre-based tiled UVs. All GLBs are standard glTF 2.0 with embedded materials and geometry; no original game mesh, location, metadata, texture or external assets are included.
+
+These are static art candidates, not installed buildings. The local clearance boxes are conservative geometrical checks inside these models only, not gameplay routes, collision data, functioning transport mechanisms or source-fit proof. Placement, level-of-detail selection and actual runtime collision remain separate integration work. The generator and independent binary/physical/texture checks are provided for reproducibility. Python 3, NumPy and Pillow are required; execute the generator in this directory, then the verifier scripts.
