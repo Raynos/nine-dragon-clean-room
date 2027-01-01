@@ -1,0 +1,81 @@
+{
+  "scope": "Actual standard binary GLB independent generic standalone office envelope studio check; distinct canonical geometry, watertight closed bodies, normalized core glTF UVs, embedded PBR and vertex colors, no source identities/placements/resources or gameplay claim.",
+  "canonicalDistinctDesigns": 5,
+  "standardGLBFiles": 5,
+  "actualIndexedTriangles": 133608,
+  "standardGLBBytes": 3102044,
+  "distinctFileSHA256": 5,
+  "distinctGeometrySHA256": 5,
+  "models": [
+    {
+      "file": "ribbed-tall-slab-envelope.glb",
+      "bodies": 1,
+      "indexedTriangles": 31920,
+      "fileSHA256": "9e67a267bf3a3293d0813c03d7198979be74fe1a01dfce68d5172329b36b83f5",
+      "distinctGeometrySHA256": "20efb8695445273764e158024ac604d7703dea69d9102b708b9e429b52a54e4c",
+      "standardGLBBytes": 731476,
+      "allClosedWatertightBodies": true,
+      "outwardWindingAndUnitNormalsUnderActualStandardGLBNodeScale": true,
+      "localUnscaledNormalSkewDiagnostic": 484,
+      "standardNormalizedU16UV": true,
+      "embeddedPBRMaterialVertexColors": true,
+      "noSourceMetadataOrExternalResources": true
+    },
+    {
+      "file": "recessed-arcade-office-podium.glb",
+      "bodies": 1,
+      "indexedTriangles": 21228,
+      "fileSHA256": "81f1b2fc648c85f8b8e91cef6491ea91bccf3519c18d86c02eda8dfd03cf8167",
+      "distinctGeometrySHA256": "d2a37a6b80c3802d178421e012a6c8fd87acccde51b9414c47868667f5c6d932",
+      "standardGLBBytes": 490240,
+      "allClosedWatertightBodies": true,
+      "outwardWindingAndUnitNormalsUnderActualStandardGLBNodeScale": true,
+      "localUnscaledNormalSkewDiagnostic": 0,
+      "standardNormalizedU16UV": true,
+      "embeddedPBRMaterialVertexColors": true,
+      "noSourceMetadataOrExternalResources": true
+    },
+    {
+      "file": "staggered-office-tier-envelope.glb",
+      "bodies": 1,
+      "indexedTriangles": 15180,
+      "fileSHA256": "2ef7fe649206ade9785d01b8a20f82bbb2866f1e4ca13f40a49b55e49c2aa873",
+      "distinctGeometrySHA256": "3f097dba50719e19bc46af0dc4aa296c15f4d474d1801aef4098dfc2c918cd57",
+      "standardGLBBytes": 354100,
+      "allClosedWatertightBodies": true,
+      "outwardWindingAndUnitNormalsUnderActualStandardGLBNodeScale": true,
+      "localUnscaledNormalSkewDiagnostic": 0,
+      "standardNormalizedU16UV": true,
+      "embeddedPBRMaterialVertexColors": true,
+      "noSourceMetadataOrExternalResources": true
+    },
+    {
+      "file": "four-tier-setback-office-tower.glb",
+      "bodies": 4,
+      "indexedTriangles": 56640,
+      "fileSHA256": "275725cabb8c51b9a34b1a94aab1d32775c8f14eebc452ada866e007bc9e39df",
+      "distinctGeometrySHA256": "7fd7313583d855ca7f718d9979d4dad7179377b3446e1b65064f1d1fca01680b",
+      "standardGLBBytes": 1319596,
+      "allClosedWatertightBodies": true,
+      "outwardWindingAndUnitNormalsUnderActualStandardGLBNodeScale": true,
+      "localUnscaledNormalSkewDiagnostic": 0,
+      "standardNormalizedU16UV": true,
+      "embeddedPBRMaterialVertexColors": true,
+      "noSourceMetadataOrExternalResources": true
+    },
+    {
+      "file": "deep-band-office-crown.glb",
+      "bodies": 1,
+      "indexedTriangles": 8640,
+      "fileSHA256": "914a6ee9b99d540a25e49fbc6c6493821f7e33c04e37cf80f43d3efc245ab945",
+      "distinctGeometrySHA256": "d17ff165bb52394945f495047ccdd2b07c126b82dde2e4d6d63757d1833412e7",
+      "standardGLBBytes": 206632,
+      "allClosedWatertightBodies": true,
+      "outwardWindingAndUnitNormalsUnderActualStandardGLBNodeScale": true,
+      "localUnscaledNormalSkewDiagnostic": 0,
+      "standardNormalizedU16UV": true,
+      "embeddedPBRMaterialVertexColors": true,
+      "noSourceMetadataOrExternalResources": true
+    }
+  ]
+}

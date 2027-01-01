@@ -1,0 +1,44 @@
+{
+  "scope": "Five generic standalone architectural envelope models, distinct profile and mass geometries; no source placements, integrated scene or gameplay claim",
+  "canonicalDesigns": 5,
+  "standardGLBs": 5,
+  "indexedTriangles": 133608,
+  "standardGLBBytes": 3102044,
+  "models": [
+    {
+      "file": "ribbed-tall-slab-envelope.glb",
+      "bodies": 1,
+      "indexedTriangles": 31920,
+      "standardGLBBytes": 731476,
+      "fileSHA256": "9e67a267bf3a3293d0813c03d7198979be74fe1a01dfce68d5172329b36b83f5"
+    },
+    {
+      "file": "recessed-arcade-office-podium.glb",
+      "bodies": 1,
+      "indexedTriangles": 21228,
+      "standardGLBBytes": 490240,
+      "fileSHA256": "81f1b2fc648c85f8b8e91cef6491ea91bccf3519c18d86c02eda8dfd03cf8167"
+    },
+    {
+      "file": "staggered-office-tier-envelope.glb",
+      "bodies": 1,
+      "indexedTriangles": 15180,
+      "standardGLBBytes": 354100,
+      "fileSHA256": "2ef7fe649206ade9785d01b8a20f82bbb2866f1e4ca13f40a49b55e49c2aa873"
+    },
+    {
+      "file": "four-tier-setback-office-tower.glb",
+      "bodies": 4,
+      "indexedTriangles": 56640,
+      "standardGLBBytes": 1319596,
+      "fileSHA256": "275725cabb8c51b9a34b1a94aab1d32775c8f14eebc452ada866e007bc9e39df"
+    },
+    {
+      "file": "deep-band-office-crown.glb",
+      "bodies": 1,
+      "indexedTriangles": 8640,
+      "standardGLBBytes": 206632,
+      "fileSHA256": "914a6ee9b99d540a25e49fbc6c6493821f7e33c04e37cf80f43d3efc245ab945"
+    }
+  ]
+}

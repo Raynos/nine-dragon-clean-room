@@ -1,0 +1,917 @@
+{
+  "scope": "Source-independent canonical GLB inventory, measured directly from standard embedded GLB bytes. No source world IDs, placements, original physical or runtime data, source screenshots, collision/gameplay or hardware acceptance. No size or LOD variants counted.",
+  "canonicalDesigns": 25,
+  "standardGLBFiles": 25,
+  "canonicalUniqueMeshTriangles": 203784,
+  "canonicalSceneNodeInstanceTriangles": 308616,
+  "standardGLBBytes": 11677112,
+  "distinctFileSHAs": 25,
+  "distinctGeometrySHAs": 25,
+  "distinctNormalizedPerPrimitiveShapeSHAs": 25,
+  "olderH7H8H9H10ExactFileGeometryOrShapeOverlap": 0,
+  "models": [
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes/01-arched-lintel-tenement.glb",
+      "canonicalDesignKey": "deep-housing-envelopes/01-arched-lintel-tenement",
+      "role": "canonical-design",
+      "sha256": "9b19287ee48c70e3a882a12e6f567f22b0db69c3f3ca3dfb336a3b7bc62feaf7",
+      "geometrySHA256": "bb133cff91b6e76212530ae58d2c91539a7a5e264d3077c85873a1cc1835dbfd",
+      "normalizedPerPrimitiveShapeSHA256": "c27e8adfde99144787cbec9f8370acb77cb48e95b85d5447812d8816a6565217",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 380780,
+      "indexedTriangles": 5180,
+      "sceneNodeInstanceTriangles": 5180,
+      "meshLocalBoundsM": [
+        [
+          -5.400000095367432,
+          0.0,
+          -0.7200000286102295
+        ],
+        [
+          5.400000095367432,
+          18.0,
+          -0.0
+        ]
+      ],
+      "materialNames": [
+        "weathered mineral field",
+        "deep structural return",
+        "reinforced architectural shoulder",
+        "opaque backing and reveal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes/02-tapered-cast-pier-block.glb",
+      "canonicalDesignKey": "deep-housing-envelopes/02-tapered-cast-pier-block",
+      "role": "canonical-design",
+      "sha256": "7657556d7061b5890fd5eb97529592b4e142bd1f024ff0966d357aef1728c5ef",
+      "geometrySHA256": "404967e1b5eaee3b25896f8d30cdc9c487a9bd5e1540640b03318bb7c242b6b2",
+      "normalizedPerPrimitiveShapeSHA256": "e04bafad65f84a48081cb62514c26cf0068cc4a09650d1a7075dfbf509648789",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 373732,
+      "indexedTriangles": 5096,
+      "sceneNodeInstanceTriangles": 5096,
+      "meshLocalBoundsM": [
+        [
+          -5.400000095367432,
+          0.0,
+          -0.7200000286102295
+        ],
+        [
+          5.400000095367432,
+          18.0,
+          -0.0
+        ]
+      ],
+      "materialNames": [
+        "weathered mineral field",
+        "deep structural return",
+        "reinforced architectural shoulder",
+        "opaque backing and reveal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes/03-recessed-gallery-housing.glb",
+      "canonicalDesignKey": "deep-housing-envelopes/03-recessed-gallery-housing",
+      "role": "canonical-design",
+      "sha256": "3b9c6bae6a115cb431160699e60aea5415abab5313b23db9abfb8195a93b3836",
+      "geometrySHA256": "9a6fe6f6d828415abd1f450f92ce47ddb2d711ad3790ed08ebfa159767a409d0",
+      "normalizedPerPrimitiveShapeSHA256": "2a6dcae7a59a818332e9d5ba08c3b75fdd1975baa0e56c684dd3f0ea3343cd3c",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 398900,
+      "indexedTriangles": 6032,
+      "sceneNodeInstanceTriangles": 6032,
+      "meshLocalBoundsM": [
+        [
+          -5.400000095367432,
+          0.0,
+          -0.7200000286102295
+        ],
+        [
+          5.400000095367432,
+          18.0,
+          -0.0
+        ]
+      ],
+      "materialNames": [
+        "weathered mineral field",
+        "deep structural return",
+        "reinforced architectural shoulder",
+        "opaque backing and reveal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes/04-cross-braced-service-envelope.glb",
+      "canonicalDesignKey": "deep-housing-envelopes/04-cross-braced-service-envelope",
+      "role": "canonical-design",
+      "sha256": "fd996b7707290fbf86182276506ab3a9960b0cbf0ceae8af3312b6dc05b22917",
+      "geometrySHA256": "a3b8dcb88fa1d3443d0695b7fffb33236cdc58ff537491a004c6410645eaa47c",
+      "normalizedPerPrimitiveShapeSHA256": "925e29b3b343596e6944c49d4f170834d181465e11619e4cd5dd0ff985ea1549",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 382332,
+      "indexedTriangles": 5264,
+      "sceneNodeInstanceTriangles": 5264,
+      "meshLocalBoundsM": [
+        [
+          -5.400000095367432,
+          0.0,
+          -0.7200000286102295
+        ],
+        [
+          5.400000095367432,
+          18.0,
+          -0.0
+        ]
+      ],
+      "materialNames": [
+        "weathered mineral field",
+        "deep structural return",
+        "reinforced architectural shoulder",
+        "opaque backing and reveal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-deep-housing-envelopes/05-staggered-terrace-window-stack.glb",
+      "canonicalDesignKey": "deep-housing-envelopes/05-staggered-terrace-window-stack",
+      "role": "canonical-design",
+      "sha256": "5753d0eb0c6bd9e2037a9a539dd84fdd27fb0a54697cadd589266be054325c1e",
+      "geometrySHA256": "b7e20c1345900dca5db0118128a42092ca2f918a5b7a452876bce9133a346cb6",
+      "normalizedPerPrimitiveShapeSHA256": "e736d7d4da8309597887e805452aaed01caba44c4cba2617461a27febbed6a3a",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 368112,
+      "indexedTriangles": 5324,
+      "sceneNodeInstanceTriangles": 5324,
+      "meshLocalBoundsM": [
+        [
+          -5.400000095367432,
+          0.0,
+          -0.7200000286102295
+        ],
+        [
+          5.400000095367432,
+          18.0,
+          -0.0
+        ]
+      ],
+      "materialNames": [
+        "weathered mineral field",
+        "deep structural return",
+        "reinforced architectural shoulder",
+        "opaque backing and reveal"
+      ],
+      "embeddedImageCount": 3,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-office-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-office-envelopes/models/deep-band-office-crown.glb",
+      "canonicalDesignKey": "office-envelopes/deep-band-office-crown",
+      "role": "canonical-design",
+      "sha256": "914a6ee9b99d540a25e49fbc6c6493821f7e33c04e37cf80f43d3efc245ab945",
+      "geometrySHA256": "f568faec95f8bc24b0d2e6e47db87056432bf0edf9587d2791c06493e25a8ada",
+      "normalizedPerPrimitiveShapeSHA256": "ab66690764c8e829d6c9cfd556b0b574eb97bc1806a643ac9d88c196e8b83805",
+      "localNodeTransformSHA256": "f47576ceeefda6b705bf19cf56c754bf2d1a5aa779d00390e4e18bbd2aae84bd",
+      "bytes": 206632,
+      "indexedTriangles": 8640,
+      "sceneNodeInstanceTriangles": 8640,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "blue-teal glass",
+        "jade-reflection glass",
+        "slate glass",
+        "warm amber glass",
+        "deep steel mullion",
+        "dressed bronze",
+        "oxidised copper",
+        "warm limestone",
+        "mineral ceramic",
+        "sandstone trim",
+        "weathered roof",
+        "dark structural concrete"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-office-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-office-envelopes/models/four-tier-setback-office-tower.glb",
+      "canonicalDesignKey": "office-envelopes/four-tier-setback-office-tower",
+      "role": "canonical-design",
+      "sha256": "275725cabb8c51b9a34b1a94aab1d32775c8f14eebc452ada866e007bc9e39df",
+      "geometrySHA256": "2f3fe87648d70ac098af3487d2a8001947793c5be8c282e88bdd4c3b1eea6b72",
+      "normalizedPerPrimitiveShapeSHA256": "b1ae3dd2931520b789931583e7969a07946cf13b0cf233d79b6e8efb5e6d4c88",
+      "localNodeTransformSHA256": "06f887923cad7cb2ab46f4fd6da931809065158462c9cffd3d37670a0266d9b1",
+      "bytes": 1319596,
+      "indexedTriangles": 56640,
+      "sceneNodeInstanceTriangles": 56640,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "blue-teal glass",
+        "jade-reflection glass",
+        "slate glass",
+        "warm amber glass",
+        "deep steel mullion",
+        "dressed bronze",
+        "oxidised copper",
+        "warm limestone",
+        "mineral ceramic",
+        "sandstone trim",
+        "weathered roof",
+        "dark structural concrete"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-office-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-office-envelopes/models/recessed-arcade-office-podium.glb",
+      "canonicalDesignKey": "office-envelopes/recessed-arcade-office-podium",
+      "role": "canonical-design",
+      "sha256": "81f1b2fc648c85f8b8e91cef6491ea91bccf3519c18d86c02eda8dfd03cf8167",
+      "geometrySHA256": "07d44e5d34cbde4d5c3b7365052ec527ca5635021ec135536ac1b2a3fce2ac9d",
+      "normalizedPerPrimitiveShapeSHA256": "2cd8f35b7669aebea45c3768cfbe3f3bf5bcebf7a0249f4569a948f955a06e56",
+      "localNodeTransformSHA256": "2515dc418ee4da207e346db76d40d48a8048bc2244f432511159891c0fa955ae",
+      "bytes": 490240,
+      "indexedTriangles": 21228,
+      "sceneNodeInstanceTriangles": 21228,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "blue-teal glass",
+        "jade-reflection glass",
+        "slate glass",
+        "warm amber glass",
+        "deep steel mullion",
+        "dressed bronze",
+        "oxidised copper",
+        "warm limestone",
+        "mineral ceramic",
+        "sandstone trim",
+        "weathered roof",
+        "dark structural concrete"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-office-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-office-envelopes/models/ribbed-tall-slab-envelope.glb",
+      "canonicalDesignKey": "office-envelopes/ribbed-tall-slab-envelope",
+      "role": "canonical-design",
+      "sha256": "9e67a267bf3a3293d0813c03d7198979be74fe1a01dfce68d5172329b36b83f5",
+      "geometrySHA256": "9049b2793e055631de8664ba1c0d8cc72c7445b09e0ce40e544f1ec3b1bd1529",
+      "normalizedPerPrimitiveShapeSHA256": "25ecd97936d953f29e39602a3ca599463a30dcf42505da219ff3fca640202787",
+      "localNodeTransformSHA256": "39987b6f8b93cbfe6e0df8f5f8a2b52c79907e7bf04deaa39b5a997accfe32d3",
+      "bytes": 731476,
+      "indexedTriangles": 31920,
+      "sceneNodeInstanceTriangles": 31920,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "blue-teal glass",
+        "jade-reflection glass",
+        "slate glass",
+        "warm amber glass",
+        "deep steel mullion",
+        "dressed bronze",
+        "oxidised copper",
+        "warm limestone",
+        "mineral ceramic",
+        "sandstone trim",
+        "weathered roof",
+        "dark structural concrete"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-office-envelopes",
+      "path": "city-2-v31-jan01-hour11-generic-office-envelopes/models/staggered-office-tier-envelope.glb",
+      "canonicalDesignKey": "office-envelopes/staggered-office-tier-envelope",
+      "role": "canonical-design",
+      "sha256": "2ef7fe649206ade9785d01b8a20f82bbb2866f1e4ca13f40a49b55e49c2aa873",
+      "geometrySHA256": "4493fd359ea88302cb6c0ef144f60933ae100a15e7ca832ebcb9ad6328b90230",
+      "normalizedPerPrimitiveShapeSHA256": "fc9ed5d92c65405d1437b4ef4299608f3d6d63141836173f5422725284a9cf4f",
+      "localNodeTransformSHA256": "bd5e501625ef7336ad36b87732333225f440ccd547f0a67a0aac4511375ffa1f",
+      "bytes": 354100,
+      "indexedTriangles": 15180,
+      "sceneNodeInstanceTriangles": 15180,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "blue-teal glass",
+        "jade-reflection glass",
+        "slate glass",
+        "warm amber glass",
+        "deep steel mullion",
+        "dressed bronze",
+        "oxidised copper",
+        "warm limestone",
+        "mineral ceramic",
+        "sandstone trim",
+        "weathered roof",
+        "dark structural concrete"
+      ],
+      "embeddedImageCount": 0,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-rooftop-structures",
+      "path": "city-2-v31-jan01-hour11-generic-rooftop-structures/models/arched-suspended-timber-roof-passage.glb",
+      "canonicalDesignKey": "rooftop-structures/arched-suspended-timber-roof-passage",
+      "role": "canonical-design",
+      "sha256": "804a89ca079acb19354c4f436f1f767466fa189ba0340dd7f308c03cbe6469c7",
+      "geometrySHA256": "6042259e8801836c9f5707a060b0f4b87d9c108bdb5508ba34dc1b1663d8172f",
+      "normalizedPerPrimitiveShapeSHA256": "bccf845b84cdb50dbfad9a18742ee465da617342c6a5d40ec4803f39e006f14f",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 497372,
+      "indexedTriangles": 10956,
+      "sceneNodeInstanceTriangles": 10956,
+      "meshLocalBoundsM": [
+        [
+          -1.8700000047683716,
+          0.0,
+          -7.699999809265137
+        ],
+        [
+          1.8700000047683716,
+          4.935767650604248,
+          7.699999809265137
+        ]
+      ],
+      "materialNames": [
+        "old-timber",
+        "rusted-steel",
+        "deep-timber",
+        "pale-plank",
+        "aged-stone",
+        "painted-iron",
+        "dark-rope"
+      ],
+      "embeddedImageCount": 14,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-rooftop-structures",
+      "path": "city-2-v31-jan01-hour11-generic-rooftop-structures/models/braced-bamboo-drying-tower.glb",
+      "canonicalDesignKey": "rooftop-structures/braced-bamboo-drying-tower",
+      "role": "canonical-design",
+      "sha256": "4b3957f17420c97bb38e801a4a7822cb3f10300b55b78db12800b9e9ad684ff3",
+      "geometrySHA256": "3222a92725da1c8757dfcf1800c1cd1d9250f8100cb884c566453d3db946527d",
+      "normalizedPerPrimitiveShapeSHA256": "34290b94c5e96db59435b920f1fc8a5dac44c1e389797080e47111e08805f9c0",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 567680,
+      "indexedTriangles": 9656,
+      "sceneNodeInstanceTriangles": 9656,
+      "meshLocalBoundsM": [
+        [
+          -1.899999976158142,
+          0.0,
+          -1.8240000009536743
+        ],
+        [
+          1.899999976158142,
+          14.157063484191895,
+          1.8240000009536743
+        ]
+      ],
+      "materialNames": [
+        "aged-stone",
+        "bamboo",
+        "grass-rope",
+        "dark-rope",
+        "old-timber",
+        "pale-plank",
+        "deep-timber",
+        "ochre-cloth",
+        "sage-cloth"
+      ],
+      "embeddedImageCount": 18,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-rooftop-structures",
+      "path": "city-2-v31-jan01-hour11-generic-rooftop-structures/models/hammered-tea-monument-and-plinth.glb",
+      "canonicalDesignKey": "rooftop-structures/hammered-tea-monument-and-plinth",
+      "role": "canonical-design",
+      "sha256": "020bf10a9ffbf6220976610cf6c3703e553a7ff3aa576db78b24e6bf72d83c66",
+      "geometrySHA256": "29f9e958f6e43f8b46d20508edf712b0f5930271052c0c40b98bb5658796a263",
+      "normalizedPerPrimitiveShapeSHA256": "d5ec0639c8989943db3fbafc318008c018e6ba60cff9148483759ad6a7b4feca",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 411944,
+      "indexedTriangles": 8216,
+      "sceneNodeInstanceTriangles": 8216,
+      "meshLocalBoundsM": [
+        [
+          -2.790781259536743,
+          0.0,
+          -2.0999889373779297
+        ],
+        [
+          4.164994716644287,
+          6.685730934143066,
+          2.0999889373779297
+        ]
+      ],
+      "materialNames": [
+        "oxidized-copper",
+        "hammered-copper",
+        "aged-brass",
+        "polished-brass",
+        "water-proxy",
+        "aged-stone",
+        "red-lacquer",
+        "dark-red-wood"
+      ],
+      "embeddedImageCount": 16,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-rooftop-structures",
+      "path": "city-2-v31-jan01-hour11-generic-rooftop-structures/models/ornate-bronze-rooftop-canopy.glb",
+      "canonicalDesignKey": "rooftop-structures/ornate-bronze-rooftop-canopy",
+      "role": "canonical-design",
+      "sha256": "0828664c240dad9352fb65157c44a48163378b0c30da9d68a98fee5877d3c87b",
+      "geometrySHA256": "4093885934c98c01183172c2d2260bd1590c6fec96930fe4fdee084186bd2b5f",
+      "normalizedPerPrimitiveShapeSHA256": "2d40537db319feeff792320674aabc625ed1fceed4c928d7d971ed9a0c377aa5",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 206008,
+      "indexedTriangles": 2160,
+      "sceneNodeInstanceTriangles": 2160,
+      "meshLocalBoundsM": [
+        [
+          -6.230000019073486,
+          0.0,
+          -5.53000020980835
+        ],
+        [
+          6.230000019073486,
+          6.195000171661377,
+          5.53000020980835
+        ]
+      ],
+      "materialNames": [
+        "dark-brass",
+        "aged-brass",
+        "polished-brass"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-rooftop-structures",
+      "path": "city-2-v31-jan01-hour11-generic-rooftop-structures/models/timber-open-air-cinema-frame.glb",
+      "canonicalDesignKey": "rooftop-structures/timber-open-air-cinema-frame",
+      "role": "canonical-design",
+      "sha256": "9794bf58fcee355976be0b1c1dc5ebdeb205e9932a84afba65ea8a23f44e51e7",
+      "geometrySHA256": "2e0eacbdd4fdbe2ca019e248a5538dc6c31ecae3ed7ad2bd240168e3400cf30a",
+      "normalizedPerPrimitiveShapeSHA256": "8de2036ec9ce674891db4880cd77a798966ff39052788938c26b5beedc670bea",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 156380,
+      "indexedTriangles": 696,
+      "sceneNodeInstanceTriangles": 696,
+      "meshLocalBoundsM": [
+        [
+          -4.210000038146973,
+          0.0,
+          -0.5099999904632568
+        ],
+        [
+          4.210000038146973,
+          5.164999961853027,
+          1.2899999618530273
+        ]
+      ],
+      "materialNames": [
+        "aged-stone",
+        "deep-timber",
+        "old-timber",
+        "dark-red-wood",
+        "screen-fabric",
+        "aged-brass"
+      ],
+      "embeddedImageCount": 12,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-civil-terrain",
+      "path": "city-2-v31-jan01-hour11-generic-civil-terrain/models/cross-braced-timber-wharf.glb",
+      "canonicalDesignKey": "civil-terrain/cross-braced-timber-wharf",
+      "role": "canonical-design",
+      "sha256": "218effbabd62209f4b4e9ed356f3bc5bda43d157f037411541e33c49a123a399",
+      "geometrySHA256": "074a6f504603e883f8db89062a8a87e0e3afe2c7f2b148da72fac60e96aa58e7",
+      "normalizedPerPrimitiveShapeSHA256": "a96cdd24a0d6c95af35bd86c936133237dc0d3f0e81911f72bafa8704dd1f2b3",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 103136,
+      "indexedTriangles": 1088,
+      "sceneNodeInstanceTriangles": 1088,
+      "meshLocalBoundsM": [
+        [
+          -0.11999999731779099,
+          -5.449999809265137,
+          -2.4000000953674316
+        ],
+        [
+          9.319999694824219,
+          0.0,
+          2.4000000953674316
+        ]
+      ],
+      "materialNames": [
+        "oak_honey",
+        "oak_weathered",
+        "timber_shadow",
+        "old_iron"
+      ],
+      "embeddedImageCount": 8,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-civil-terrain",
+      "path": "city-2-v31-jan01-hour11-generic-civil-terrain/models/granite-river-landing.glb",
+      "canonicalDesignKey": "civil-terrain/granite-river-landing",
+      "role": "canonical-design",
+      "sha256": "a466256b0802bf84a77be34b3e8a339f81ea07ce58142cc6ac92e1f0167b7c5e",
+      "geometrySHA256": "e95617b8383ff1c39395dfe742216197c6473eab2481ad748d550e4d3edadee1",
+      "normalizedPerPrimitiveShapeSHA256": "e0697850f3f8b5a485067f017341017fa20866637d2ad119fb42232a0f79689a",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 119236,
+      "indexedTriangles": 1224,
+      "sceneNodeInstanceTriangles": 1224,
+      "meshLocalBoundsM": [
+        [
+          -5.019999980926514,
+          -2.450000047683716,
+          -3.734999895095825
+        ],
+        [
+          1.2000000476837158,
+          0.2800000011920929,
+          3.734999895095825
+        ]
+      ],
+      "materialNames": [
+        "granite_damp",
+        "quarry_sandstone",
+        "granite_warm"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-civil-terrain",
+      "path": "city-2-v31-jan01-hour11-generic-civil-terrain/models/masonry-arched-footbridge.glb",
+      "canonicalDesignKey": "civil-terrain/masonry-arched-footbridge",
+      "role": "canonical-design",
+      "sha256": "624c452ef0483077f5b89f367e49629336563b4efd3a93417a685600b75ba26b",
+      "geometrySHA256": "6e42f1ab1bee8eb9adbfd80cf27dad5817c3fadfe0a10425394c181bd2e1c249",
+      "normalizedPerPrimitiveShapeSHA256": "a7f9458566a79ae96e5dd0e2c74483b20f95dcb2b074a774c1814dd8559b0cdd",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 122528,
+      "indexedTriangles": 1168,
+      "sceneNodeInstanceTriangles": 1168,
+      "meshLocalBoundsM": [
+        [
+          -4.572000026702881,
+          0.0,
+          -2.3299999237060547
+        ],
+        [
+          22.57200050354004,
+          3.8299999237060547,
+          2.3299999237060547
+        ]
+      ],
+      "materialNames": [
+        "granite_warm",
+        "stone_shade",
+        "quarry_sandstone",
+        "granite_damp"
+      ],
+      "embeddedImageCount": 8,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-civil-terrain",
+      "path": "city-2-v31-jan01-hour11-generic-civil-terrain/models/timber-marine-ramp.glb",
+      "canonicalDesignKey": "civil-terrain/timber-marine-ramp",
+      "role": "canonical-design",
+      "sha256": "4563df19ac44a851eafa59c9958f72a78c26bfdcb89e309e32228e2aa1c8edb9",
+      "geometrySHA256": "1e6a23402ca5292fb6ed01501bbb87a40c4012e2f1f709bd0b6c89ddc0e6c150",
+      "normalizedPerPrimitiveShapeSHA256": "5eb182538e40dca19610ea14245a15d7c2da83348a9fe247a87ab1eee53644e7",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 93872,
+      "indexedTriangles": 780,
+      "sceneNodeInstanceTriangles": 780,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -2.733159065246582,
+          -2.2699999809265137
+        ],
+        [
+          10.034358024597168,
+          0.20000000298023224,
+          2.2699999809265137
+        ]
+      ],
+      "materialNames": [
+        "oak_honey",
+        "oak_weathered",
+        "tar_sleeper",
+        "timber_shadow",
+        "old_iron"
+      ],
+      "embeddedImageCount": 10,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-civil-terrain",
+      "path": "city-2-v31-jan01-hour11-generic-civil-terrain/models/weathered-stratified-rock-module.glb",
+      "canonicalDesignKey": "civil-terrain/weathered-stratified-rock-module",
+      "role": "canonical-design",
+      "sha256": "45e16dce65f8a8ba696c888e93c1480f257028c7878ffd2a669a163bf06a20e8",
+      "geometrySHA256": "4dce098019106c1713f2283d7b359e4d018a9f8d63870a07ec52a053c0cda066",
+      "normalizedPerPrimitiveShapeSHA256": "8ac2490f016a5a5ce8358f24a874c25156d0ee2b554b7f740364b78a43ce4e36",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
+      "bytes": 689672,
+      "indexedTriangles": 3180,
+      "sceneNodeInstanceTriangles": 3180,
+      "meshLocalBoundsM": [
+        [
+          0.0,
+          0.0,
+          -0.15000000596046448
+        ],
+        [
+          12.0,
+          24.2915096282959,
+          1.2169530391693115
+        ]
+      ],
+      "materialNames": [
+        "veined_rock",
+        "granite_warm",
+        "stone_shade"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-pedestrian-utility",
+      "path": "city-2-v31-jan01-hour11-generic-pedestrian-utility/models/cliffside-cantilever-terrace-platform.glb",
+      "canonicalDesignKey": "pedestrian-utility/cliffside-cantilever-terrace-platform",
+      "role": "canonical-design",
+      "sha256": "98fc263429b79ce1274ce5c3b867a7b335c40ad0f58f889aad400eb8b22f0174",
+      "geometrySHA256": "b603be6c851740cfac7c48b36fdda7eb685ebebc3c672f8acc6397d5e6842484",
+      "normalizedPerPrimitiveShapeSHA256": "5cb1fd4d39fd37b3b7df565a5a97fb21edce0b4c58bb1c5140d6ef9d5ef9d083",
+      "localNodeTransformSHA256": "72463d218f062fcb414b24c83075ea25a69b176cbd31b12611246735f12a4ab0",
+      "bytes": 718220,
+      "indexedTriangles": 992,
+      "sceneNodeInstanceTriangles": 13420,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "warm-weathered-concrete",
+        "ochre-old-concrete",
+        "cream-glazed-tile",
+        "dark-industrial-iron",
+        "deep-oxide-iron",
+        "cool-worn-concrete",
+        "old-pine-green-steel",
+        "aged-yellow-brass",
+        "gray-paving"
+      ],
+      "embeddedImageCount": 18,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-pedestrian-utility",
+      "path": "city-2-v31-jan01-hour11-generic-pedestrian-utility/models/five-level-external-access-utility-wall.glb",
+      "canonicalDesignKey": "pedestrian-utility/five-level-external-access-utility-wall",
+      "role": "canonical-design",
+      "sha256": "7571b572ecb85e69f876f466d41d5e41fea2b1d0148a2b4d56db64ac18ba7714",
+      "geometrySHA256": "2d53abd78ab6788553fe370498fe85f93bebda2f1464bff47291cb9798c76e46",
+      "normalizedPerPrimitiveShapeSHA256": "e08b2ec7a7b9583bb7c82adc91f514c1bf9132bd962b826c061f6275de31a10f",
+      "localNodeTransformSHA256": "740447bf1249eafab9717e43a44f842ae9207931a81ebac7e704b4be18569403",
+      "bytes": 717788,
+      "indexedTriangles": 732,
+      "sceneNodeInstanceTriangles": 19788,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "warm-weathered-concrete",
+        "red-clay-utility-brick",
+        "cool-worn-concrete",
+        "ochre-old-concrete",
+        "muted-teal-ceramic",
+        "dark-industrial-iron",
+        "old-pine-green-steel",
+        "aged-yellow-brass",
+        "deep-oxide-iron"
+      ],
+      "embeddedImageCount": 18,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-pedestrian-utility",
+      "path": "city-2-v31-jan01-hour11-generic-pedestrian-utility/models/three-storey-perforated-switchback-access-tower.glb",
+      "canonicalDesignKey": "pedestrian-utility/three-storey-perforated-switchback-access-tower",
+      "role": "canonical-design",
+      "sha256": "28e0b0421098a9d1a69124ec2d7c3efb25f31f6292067742668b4ac4317318bb",
+      "geometrySHA256": "d9ea63eb3b50110f9baf21ba6368c79d0cbd49b4dcba5226ca5d0e8eabc1d333",
+      "normalizedPerPrimitiveShapeSHA256": "79b6fce031e39944658c01fd5a537340dbb5282f41de821ddb0f2e9a3abac35b",
+      "localNodeTransformSHA256": "d7a7d0d0e162c0c072b5cc6918214685dad8511b7fa44c012ab82e6c31078363",
+      "bytes": 859328,
+      "indexedTriangles": 1148,
+      "sceneNodeInstanceTriangles": 40812,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "muted-teal-ceramic",
+        "warm-weathered-concrete",
+        "gray-paving",
+        "painted-tread-marker",
+        "aged-yellow-brass",
+        "old-pine-green-steel",
+        "deep-oxide-iron",
+        "dark-industrial-iron",
+        "ochre-old-concrete"
+      ],
+      "embeddedImageCount": 20,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-pedestrian-utility",
+      "path": "city-2-v31-jan01-hour11-generic-pedestrian-utility/models/three-tier-pedestrian-undercroft-gallery.glb",
+      "canonicalDesignKey": "pedestrian-utility/three-tier-pedestrian-undercroft-gallery",
+      "role": "canonical-design",
+      "sha256": "319a06d58dd66f5195f033a70274c3b3a8063ae5c2a0b17c581297297815bd90",
+      "geometrySHA256": "38e5c83b194d4fa44f816d3dbc0c16bd782d5a1b64f6d453adef531f66a9d5ad",
+      "normalizedPerPrimitiveShapeSHA256": "04b51b535f7762228a59fe3b4e76869428152ff70a4b46e364f4fee7fa741ba2",
+      "localNodeTransformSHA256": "7ff2a3f929dc419fadb2be45de0d7ae281b140486064b00b3033868b3b3ce24e",
+      "bytes": 803424,
+      "indexedTriangles": 776,
+      "sceneNodeInstanceTriangles": 28220,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "warm-weathered-concrete",
+        "red-clay-utility-brick",
+        "cool-worn-concrete",
+        "ochre-old-concrete",
+        "muted-teal-ceramic",
+        "aged-yellow-brass",
+        "old-pine-green-steel",
+        "deep-oxide-iron",
+        "cream-glazed-tile",
+        "dark-industrial-iron"
+      ],
+      "embeddedImageCount": 20,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour11-generic-pedestrian-utility",
+      "path": "city-2-v31-jan01-hour11-generic-pedestrian-utility/models/vented-rail-service-portal-wall.glb",
+      "canonicalDesignKey": "pedestrian-utility/vented-rail-service-portal-wall",
+      "role": "canonical-design",
+      "sha256": "6abdcfe73175ac7d1ecba5cf9264c1a978cd0fc8f09af0dcd056068ce4c9ee92",
+      "geometrySHA256": "b0b090809df86021990d464f40f8836deecd9b66fffe56112c741c9ece491b75",
+      "normalizedPerPrimitiveShapeSHA256": "9c49ab15c2d261e91834f1d0a529eb80fb7c62aab52ca2f51dfc52a40a461416",
+      "localNodeTransformSHA256": "aefc14a06c06e3674c147bff9e9cd175f4f778a2c9757943a716e7254ef6a2a1",
+      "bytes": 604624,
+      "indexedTriangles": 508,
+      "sceneNodeInstanceTriangles": 6748,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "cool-worn-concrete",
+        "muted-teal-ceramic",
+        "ochre-old-concrete",
+        "warm-weathered-concrete",
+        "red-clay-utility-brick",
+        "dark-industrial-iron",
+        "old-pine-green-steel",
+        "cream-glazed-tile"
+      ],
+      "embeddedImageCount": 16,
+      "externalResourceURI": false
+    }
+  ]
+}
