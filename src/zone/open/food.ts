@@ -71,6 +71,22 @@ export function eyeOf(cast: Cast, eyes: readonly Vec[], him: Vec): { n: number; 
   return { n: free >= 0 ? free : all.reduce((best, a, n) => (a.sum > all[best].sum ? n : best), 0), free: free >= 0 };
 }
 
+/** Sight along a serving ledge, outside the glass and on his sword
+ * side. From behind him his shoulder can hide the entire meal. */
+export function alongShelf(cast: Cast, from: Counter, p: Vec, yaw: number): Vec | undefined {
+  if (!from.shelf || from.lens) return;
+  const { at, facing }=from.shelf, s=Math.sin(facing), c=Math.cos(facing);
+  const gap=(at.x-p.x)*s+(at.z-p.z)*c;
+  if (gap<.235 || gap>.88 || Math.cos(yaw-facing)<.68) return;
+  const d=gap-.126;
+  const eye={ x:p.x-c*1.56+d*s, y:p.y+1.565, z:p.z+s*1.56+d*c };
+  for (const [to,up] of [[0,1.56],[d,1.1],[d,1.53]]) {
+    const x=eye.x-p.x-s*to, y=eye.y-p.y-up, z=eye.z-p.z-c*to, r=Math.hypot(x,y,z);
+    if (cast({x:p.x+s*to,y:p.y+up,z:p.z+c*to},{x:x/r,y:y/r,z:z/r},r+.09)!==null) return;
+  }
+  return eye;
+}
+
 export function eats(o: Zone, id: string, from: Counter): Playing {
   const cook = from.by, given = from.stand?.tray?.getObjectByName('bowl');
   const broth = ['herbal-tea','wonton-soup','beef-noodles','rice-porridge','snake-soup'].includes(id) ? new Broth() : undefined;
@@ -81,7 +97,9 @@ export function eats(o: Zone, id: string, from: Counter): Playing {
   let t = 0;
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
   const eye = ([to, back]: readonly [number, number], m: Vec): Vec => ({ x: m.x + to * side.x - Math.sin(facing) * back, y: p.y + 1.6, z: m.z + to * side.z - Math.cos(facing) * back });
-  const sees = eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max, G_WORLD | G_PLATFORM | G_VEIL)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0)), stands = EYES[sees.n];
+  const cast: Cast = (f,d,max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max, G_WORLD | G_PLATFORM | G_VEIL)?.t ?? null;
+  const profile = alongShelf(cast,from,p,facing);
+  const sees = profile || from.lens ? null : eyeOf(cast,EYES.map(e=>eye(e,mid(.12))),mid(0));
   const sound = (id: string, at: Vec): void => game.sound(id,at);
   const carries = {
     draw(): void { meal?.carry(sound); if (given) given.visible = !thing.visible; },
@@ -96,7 +114,13 @@ export function eats(o: Zone, id: string, from: Counter): Playing {
       return meal.body(t);
     },
     // (upright on a phone there is only room for him; and in a corner the wall is what one would see beside him)
-    lens() { const a = game.camera.aspect, m = mid(a < 1 || !(from.lens || sees.free) ? 0.12 : 0.35); return shot(from.lens ? { ...from.lens, y: p.y + 1.6 } : eye(stands, m), m, 40, a); },
+    lens() {
+      const a=game.camera.aspect;
+      if (profile) return shot(profile,{...mid(.12),y:p.y+1.37},40,a);
+      const m = mid(a < 1 || !(from.lens || sees?.free) ? .12 : .35);
+      const at = from.lens ? { ...from.lens, y:p.y+1.6 } : eye(EYES[sees!.n],m);
+      return shot(at,m,40,a);
+    },
   };
 }
 

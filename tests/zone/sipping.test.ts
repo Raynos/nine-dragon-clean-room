@@ -4,7 +4,7 @@ import { Mesh, PerspectiveCamera, Scene, Vector3 } from 'three/webgpu';
 import { ring } from '../combat/ring';
 import type { Extra } from '../../pages/one/types';
 import type { Zone } from '../../src/zone/open';
-import { eats } from '../../src/zone/open/food';
+import { alongShelf, eats } from '../../src/zone/open/food';
 import { counter } from '../../src/zone/shops/stand';
 import { Broth } from '../../src/zone/shops/broth';
 import { HeroBody } from '../../src/yard/bodies';
@@ -28,6 +28,22 @@ it('serves tea on the leading edge ahead of the lower glass rail', () => {
   expect(ledge.y).toBeCloseTo(tea.at[1]+.97,5);
   expect(ledge.z).toBeGreaterThan(tea.at[2]-.12);
   expect(ledge.z+.0685).toBeLessThan(tea.at[2]-.045);
+});
+
+it('leaves room for a folded sleeve, a wall or a counter with a named view', () => {
+  const at = {x:0,y:0,z:0}, shelf = { at:{ x:.62,y:.98,z:0 },facing:Math.PI/2 };
+  const from = {id:'tea',at,by:shelf.at,shelf,reach:1.7,stand:null};
+  const clear = () => null;
+  const eye = alongShelf(clear,from,at,shelf.facing)!;
+  expect(eye.x).toBeGreaterThan(.26);
+  expect(eye.x).toBeLessThan(shelf.at.x-.08);
+  expect(eye.z).toBeGreaterThan(1.28);
+  // A divider under his chin blocks the fingers only. His head has a
+  // clear view over it but the close shot would lose the actual cup.
+  const divider = (f: {y:number}) => f.y<1.2 ? .73 : null;
+  expect(alongShelf(divider,from,at,shelf.facing)).toBeUndefined();
+  expect(alongShelf(clear,{...from,lens:eye},at,shelf.facing)).toBeUndefined();
+  expect(alongShelf(clear,from,at,shelf.facing+Math.PI)).toBeUndefined();
 });
 
 it('keeps the tea level and inside the wall as the ceramic turns, losing volume only at the lips', () => {
@@ -102,6 +118,10 @@ it.each([20,30,60])('takes three drinks from the actual rim after leaving a clos
       : { at:{x:pos.x-.25,y:pos.y+.978,z:pos.z+(hz===20?.625:.402)}, facing:0 };
     const from = { id:'tea',at:pos,reach:1.7,by,shelf,stand:null };
     const drink = eats(zone,'herbal-tea',from), dish = scene.getObjectByName('held dish')!;
+    const eye=drink.lens!(dt)!.eye;
+    expect(eye.x).toBeLessThan(pos.x-1.2);
+    expect(eye.z).toBeGreaterThan(pos.z);
+    expect(eye.z).toBeLessThan(shelf.at.z-.08);
     scene.add(body.group);
     let high = 0, contacts = 0, up = false, last: Vector3 | undefined, peak = 0;
     for (let i=0;i<5*hz;i++) {
