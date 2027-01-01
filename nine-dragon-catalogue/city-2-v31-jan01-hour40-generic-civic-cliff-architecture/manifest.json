@@ -1,0 +1,103 @@
+{
+  "scope": "Five original generic large independent civic architecture assemblies in conventional local metres. No project source geometry, fit, identifiers or placement; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 81736,
+  "bytes": 11084552,
+  "models": [
+    {
+      "file": "split-athletic-courts-and-old-pipe-grandstand.glb",
+      "sha256": "056add3ee19e57b9da99d928c11715461d38fbd858b5d08ad78f55afef679e60",
+      "triangles": 8184,
+      "bytes": 1162216,
+      "localBounds": [
+        [
+          -13.550000190734863,
+          -0.30000001192092896,
+          -10.5
+        ],
+        [
+          13.5,
+          5.800000190734863,
+          10.5
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "stepped-assay-market-courtyard-and-hardware-frontage.glb",
+      "sha256": "458ab2a1ee95ae122c2a3aecd9857c1cb0b8f01d2d279176b8d88e374d3b51c5",
+      "triangles": 12444,
+      "bytes": 1845320,
+      "localBounds": [
+        [
+          -15.5,
+          -0.30000001192092896,
+          -9.5
+        ],
+        [
+          15.5,
+          12.628731727600098,
+          9.5
+        ]
+      ],
+      "materials": 18
+    },
+    {
+      "file": "waterline-oar-crossing-arcade-and-public-stone-landing.glb",
+      "sha256": "652b6ee2a1be3f1866ec6034ec6a90ca30eed08d45bfe31d3f30b6927f4ef9f8",
+      "triangles": 12016,
+      "bytes": 1829024,
+      "localBounds": [
+        [
+          -16.75,
+          -0.30000001192092896,
+          -7.5
+        ],
+        [
+          16.75,
+          7.158859729766846,
+          7.5
+        ]
+      ],
+      "materials": 18
+    },
+    {
+      "file": "stacked-cliff-foodshop-and-domestic-rim-terrace.glb",
+      "sha256": "738e197ef9cc1973efdd8eddbaa2e1fe80009ff14144a46f94b4f3d3b6b5b687",
+      "triangles": 23508,
+      "bytes": 3022084,
+      "localBounds": [
+        [
+          -16.5,
+          -0.30000001192092896,
+          -6.75
+        ],
+        [
+          16.520000457763672,
+          15.388402938842773,
+          6.75
+        ]
+      ],
+      "materials": 26
+    },
+    {
+      "file": "tall-wet-gorge-peg-dwelling-and-offset-terraced-frontage.glb",
+      "sha256": "c9c9dba229790b4e7c20138dcb48e1f1b56cf7013f94950e3fa5c0c216dd9185",
+      "triangles": 25584,
+      "bytes": 3225908,
+      "localBounds": [
+        [
+          -8.5,
+          -0.30000001192092896,
+          -6.400000095367432
+        ],
+        [
+          8.5,
+          18.434999465942383,
+          6.412499904632568
+        ]
+      ],
+      "materials": 28
+    }
+  ]
+}

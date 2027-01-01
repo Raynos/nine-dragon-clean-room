@@ -1,0 +1,16 @@
+{
+  "scope": "Actual independent static standard GLB art studies, all final binaries visually reviewed two angles using actual embedded PBR and approximate geometric shadows.",
+  "distinctNewFamilies": 5,
+  "actualBinaryAngles": 10,
+  "groundChecksPassed": 93,
+  "localRoleChecksPassed": 690,
+  "trueClosedComponentPositiveVolumeContactChecksIncludedInRoleCount": 15,
+  "actualFinalModelSHA256": [
+    "056add3ee19e57b9da99d928c11715461d38fbd858b5d08ad78f55afef679e60",
+    "458ab2a1ee95ae122c2a3aecd9857c1cb0b8f01d2d279176b8d88e374d3b51c5",
+    "652b6ee2a1be3f1866ec6034ec6a90ca30eed08d45bfe31d3f30b6927f4ef9f8",
+    "738e197ef9cc1973efdd8eddbaa2e1fe80009ff14144a46f94b4f3d3b6b5b687",
+    "c9c9dba229790b4e7c20138dcb48e1f1b56cf7013f94950e3fa5c0c216dd9185"
+  ],
+  "actualTwoAnglePrivateProofReviewed": true
+}
