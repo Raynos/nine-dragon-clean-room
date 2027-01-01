@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "tall-paired-tile-course-lightwell-window-wall.glb",
+      "SHA256": "2f1958c6132ae9749e9573b96c3b83d6fb9718f1eadc90d6028e034ce5d4ca1a",
+      "actualTriangles": 52088,
+      "sharedGeometryAccessorTuples": 18,
+      "actualPerNodeUVPrimitives": 769,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.14339209671416026,
+        0.653163526439811,
+        1.10804056861608
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "paired-cliff-food-shop-and-stepped-roof-house-bank.glb",
+      "SHA256": "8264b98d618e7a12e7e8370ce5aca398784198243ff9fc3ea43d27618d8bd804",
+      "actualTriangles": 34964,
+      "sharedGeometryAccessorTuples": 16,
+      "actualPerNodeUVPrimitives": 523,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366887178317588,
+        0.6441836848250345,
+        1.1320471205411085
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "curved-market-entry-bearing-wall-and-projecting-panel-bank.glb",
+      "SHA256": "f2ec8d8c66ac90d28f96c12251959f06db7f4f04615ccc6bce50cbbae887c3ae",
+      "actualTriangles": 23672,
+      "sharedGeometryAccessorTuples": 14,
+      "actualPerNodeUVPrimitives": 422,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.128214776424011,
+        0.5865021335698727,
+        1.1317434949094272
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "five-shallow-lip-market-storefronts-and-elevated-ledge-bank.glb",
+      "SHA256": "214295cfe5b5a191af264e5e51282a2593e2e95e219e2b8c13463aee5c514ae4",
+      "actualTriangles": 69392,
+      "sharedGeometryAccessorTuples": 17,
+      "actualPerNodeUVPrimitives": 801,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336681484349824,
+        0.6194514916455003,
+        1.1320485793830055
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "six-separated-vertical-trade-landing-frontages-and-ledges.glb",
+      "SHA256": "dc410b79fa18185f524602e156c063de36f9e644821dcbe4bf9a4fafed74ddda",
+      "actualTriangles": 62736,
+      "sharedGeometryAccessorTuples": 16,
+      "actualPerNodeUVPrimitives": 876,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366861931574933,
+        0.6705891339035626,
+        1.131875883628449
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+[
+  {
+    "file": "paired-parallel-estate-slab-wing-facade-cassettes-with-deep-grouped-balconies-and-articulated-end-returns.glb",
+    "sha256": "f1ca512596a5d8efde5fba72b1ee43e0d298e07d2b937e96d8e9f54f453d794f",
+    "components": 1197,
+    "componentClosedPositiveVolume": true,
+    "triangles": 33324,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -19.3,
+        0.0,
+        -3.125
+      ],
+      [
+        19.3,
+        32.879999999999995,
+        3.3875
+      ]
+    ],
+    "bytes": 4249356,
+    "roles": {
+      "actual continuous low local mounting structure joining separated wing cassette sections": 1,
+      "actual individual narrow estate wing mounting foot sector": 2,
+      "actual sectioned facade wall": 442,
+      "actual recessed opaque reflective pane": 68,
+      "actual separate window vertical frame": 204,
+      "actual separate window horizontal sill head trim": 136,
+      "actual projecting ceramic rain sill": 68,
+      "actual continuous deep wing structural floor belt": 17,
+      "actual separate wing cassette unit bearing interior floor strip": 17,
+      "actual separate opaque window or closed shutter in opposite facade": 68,
+      "actual opposite elevation stone rain sill and recess trim": 68,
+      "actual broad exterior deep grouped estate service balcony mounting slab": 6,
+      "balcony upper handrail": 6,
+      "balcony lower rail": 6,
+      "balcony baluster": 48,
+      "balcony newel": 12,
+      "actual structural grouped balcony knee bracket": 12,
+      "actual substantial wing structural return shell and side depth": 4,
+      "actual tall broad continuous side/end colored vertical architectural spine": 8,
+      "actual local top bearing closure cap of facade cassette only": 2,
+      "actual continuous deep top weather edge fascia": 2
+    }
+  },
+  {
+    "file": "broad-existing-height-hipped-roof-crown-cap-with-deep-weathered-ribbed-roof-and-service-skirt.glb",
+    "sha256": "a65d9f3bbe486e45845136dd77ec3d1e56a89db024ddc78fb4be55d33980f9e5",
+    "components": 238,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6244,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -13.503232260760708,
+        0.0,
+        -9.780000000000001
+      ],
+      [
+        13.503232260760708,
+        11.389999999999999,
+        9.780000000000001
+      ]
+    ],
+    "bytes": 1023036,
+    "roles": {
+      "actual complete broad upper crown mounting plinth": 1,
+      "actual sectioned facade wall": 32,
+      "actual deep opaque upper crown separate bronze static vent panel": 10,
+      "actual fixed recessed upper crown vent relief horizontal rib": 70,
+      "actual fixed upper crown bronze vent structural frame jamb": 20,
+      "actual separate structural side wall aperture partition": 20,
+      "actual separate recessed static opaque upper-crown side ventilation panel": 6,
+      "actual separate broad side ventilation relief horizontal blade": 36,
+      "actual fixed bronze side panel jamb": 12,
+      "actual broad colored corner structural vertical strip of service skirt": 4,
+      "actual continuous thick crown eave bearing plate": 1,
+      "actual continuous closed full sloping hipped upper roof cap": 1,
+      "actual long continuous broad top hip ridge coping": 1,
+      "actual heavy diagonal roof hip ridge coping": 4,
+      "actual long fine-scale roof weather rib visible from far": 18,
+      "actual massive continuous lower roof eave seam": 2
+    }
+  },
+  {
+    "file": "broad-high-lot-roof-yard-and-stationary-lift-service-enclosure-with-usable-roof-terrace.glb",
+    "sha256": "c7a91ea4f0dd61526e0875b196e2626d5eee772036fb2f5cb10f2139c6d3c3a8",
+    "components": 81,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2236,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -14.440000000000001,
+        0.0,
+        -9.4
+      ],
+      [
+        14.440000000000001,
+        8.25,
+        9.4
+      ]
+    ],
+    "bytes": 1736228,
+    "roles": {
+      "actual complete wide generic existing high-lot roof yard mounting floor": 1,
+      "actual broad tall weathered continuous roof yard parapet": 2,
+      "actual continuous ceramic roof edge coping": 2,
+      "actual long separate parapet side return at roof edge": 2,
+      "actual long ceramic side edge coping": 2,
+      "actual sectioned facade wall": 16,
+      "actual recessed opaque reflective pane": 2,
+      "actual separate window vertical frame": 6,
+      "actual separate window horizontal sill head trim": 4,
+      "actual projecting ceramic rain sill": 2,
+      "actual fixed lift-service wall entrance timber painted frame jamb": 2,
+      "actual wide deep open access enclosure upper projecting weather canopy": 1,
+      "actual full depth lower fixed service house structural side wall": 2,
+      "actual opposite upper service enclosure opaque rear pane": 2,
+      "actual rear pane sill protecting lower wall": 2,
+      "actual substantial complete service enclosure upper roof slab": 1,
+      "actual raised service lift house roof weather cap pitched panel": 2,
+      "actual raised service lift house roof weather cap continuous ridge coping": 1,
+      "actual substantial roof terrace side shelter bearing column": 6,
+      "actual continuous deep static roof terrace shelter bearing beam": 2,
+      "actual full elongated fixed open rooftop side-service shelter roof plate": 1,
+      "actual wide low roof terrace masonry planted separator": 4,
+      "actual fixed broad clipped roof planting architectural mass": 16
+    }
+  },
+  {
+    "file": "three-adjoining-shore-warehouse-frontage-shells-with-deep-loading-bays-and-corrugated-roofline.glb",
+    "sha256": "36a11cbc68def3c15f9e4c37177f7e36c30562d532261982d06ed24838d1e86e",
+    "components": 246,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6696,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -16.15,
+        0.0,
+        -6.18
+      ],
+      [
+        16.15,
+        14.62,
+        6.215
+      ]
+    ],
+    "bytes": 1701156,
+    "roles": {
+      "actual common broad damp industrial frontage foundation": 1,
+      "actual sectioned facade wall": 84,
+      "actual full deep massive warehouse loading entry steel jamb": 6,
+      "actual structural massive old mineral jamb base collar": 6,
+      "actual entire fixed deep red/green loading entrance header beam": 3,
+      "actual large separately supported deep projecting warehouse loading rain hood": 3,
+      "actual massive fixed rain hood bearing structural knee": 6,
+      "actual true deep recessed upper industrial opaque clerestory panel": 9,
+      "actual separate heavy upper industrial panel mullion": 27,
+      "actual broad continuous high industrial window stone sill": 9,
+      "actual broad opaque recessed rear closed loading shutter surface": 3,
+      "actual separate static closed shutter corrugated horizontal relief rib": 30,
+      "actual opposite upper warehouse opaque glazing panel": 6,
+      "actual separate structural side wall aperture partition": 18,
+      "actual recessed opaque upper industrial side elevation pane": 4,
+      "actual separate industrial side elevation dark green window mullion": 12,
+      "actual broad upper side stone projecting sill": 4,
+      "actual whole warehouse bearing roof plate and overhang edge": 3,
+      "actual separately stepped low industrial factory roof crown pitched panel": 6,
+      "actual separately stepped low industrial factory roof crown continuous ridge coping": 3,
+      "actual broad industrial roof rain eave lower visible color fascia": 3
+    }
+  },
+  {
+    "file": "high-fixed-port-service-observation-house-on-open-static-structural-pier-and-braced-platform.glb",
+    "sha256": "907f23ebeea982863c1c374eb7acef1b5cd3137fbe9736c5d1071061ca3f0434",
+    "components": 217,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5756,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -9.75,
+        0.0,
+        -5.21
+      ],
+      [
+        9.75,
+        21.09,
+        4.590000000000001
+      ]
+    ],
+    "bytes": 1250364,
+    "roles": {
+      "actual substantial complete low foundation base of fixed port structure": 1,
+      "actual fixed tall deep structural port support pier": 6,
+      "actual substantial mineral anchoring foot boot of stationary port pier": 6,
+      "actual colored oxide upper port support collar": 6,
+      "actual deep stationary structural port cross beam web": 4,
+      "actual deep stationary structural port cross beam flange": 8,
+      "actual massive fixed diagonal side structural port pier brace": 4,
+      "actual separate fixed crossing diagonal side structural brace": 4,
+      "actual broad raised fixed observation house mounting platform": 1,
+      "actual full fixed occupied service house floor plate continuously attached to raised platform": 1,
+      "actual sectioned facade wall": 32,
+      "actual separate opaque fixed elevated service house observation window": 10,
+      "actual upper service observation shell bronze/dark fixed mullion frame": 30,
+      "actual true projecting observation pane weather sill": 10,
+      "actual coherent large continuous lower pearl stone service house facade skirt": 2,
+      "actual separate structural side wall aperture partition": 14,
+      "actual separately recessed opaque fixed observation service house side pane": 4,
+      "actual heavy fixed side observation pane structural mullion": 12,
+      "actual broad pearl metal/stone side observation window weather sill": 4,
+      "actual entire fixed service observation shell weather roof cap": 1,
+      "actual broad upper fixed observation shell contrasting roof edge fascia": 1,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 48,
+      "balcony newel": 4
+    }
+  }
+]

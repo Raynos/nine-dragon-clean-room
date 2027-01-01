@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic twin high workshop houses and rooftop drying tiers, original-compatible old tram neighborhood and works roofs, five-door occupied stair corridor, projecting timber cliff hut with practice deck, and six stepped occupied house shells",
+  "newDesignFamilies": 5,
+  "triangleTotal": 156044,
+  "closedPositiveConstructionComponents": 10869,
+  "localOpeningAndRouteChecks": 744,
+  "totalGLBBytes": 12303612,
+  "models": [
+    {
+      "file": "01-twin-high-workshop-houses-and-roof-drying-tiers.glb",
+      "sha256": "eaa1efd5c4a1a001fdf34982a2e1ed2b89d52a4709dcc78b6ae1bf4ee4ec9f24",
+      "bytes": 1120840,
+      "triangles": 8756,
+      "closedPositiveConstructionComponents": 607,
+      "genericLocalOpeningAndRouteChecks": 41,
+      "embeddedOriginalProceduralPBRMaps": 32,
+      "localBoundsM": [
+        [
+          -11.86963176727295,
+          0.25,
+          -4.797257423400879
+        ],
+        [
+          12.187744140625,
+          11.140000343322754,
+          6.275806903839111
+        ]
+      ],
+      "actualGeometryDigest": "a23804a65583c611acc81e8814fb3f82678148fd55436ec137cf72fc1126beb5",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-three-row-old-tram-quarter-and-low-works-roof-bank.glb",
+      "sha256": "7917a373ac9758a99c4bce4cf1327d06b53d57e3539149737962be1a6a83473e",
+      "bytes": 5128724,
+      "triangles": 79816,
+      "closedPositiveConstructionComponents": 5614,
+      "genericLocalOpeningAndRouteChecks": 390,
+      "embeddedOriginalProceduralPBRMaps": 36,
+      "localBoundsM": [
+        [
+          -15.699999809265137,
+          0.03999999910593033,
+          -16.084999084472656
+        ],
+        [
+          15.699999809265137,
+          28.344999313354492,
+          16.084999084472656
+        ]
+      ],
+      "actualGeometryDigest": "944338c7d2d08a3383ed4bd6cd320bad105566c1197fd608444b2611cdcfbfb9",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-five-door-stepped-dark-stair-occupied-envelope.glb",
+      "sha256": "344038d3310fadbdccbf2f139ddafe09ba21687c6a0f354fcd5349952be2835d",
+      "bytes": 868260,
+      "triangles": 5844,
+      "closedPositiveConstructionComponents": 431,
+      "genericLocalOpeningAndRouteChecks": 36,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -12.506211280822754,
+          0.23999999463558197,
+          -5.565000057220459
+        ],
+        [
+          12.516213417053223,
+          8.539999961853027,
+          2.0399999618530273
+        ]
+      ],
+      "actualGeometryDigest": "7e28bd986ca87ca276ee856bb4fedc9bd9d6c19abf98b5d5b939d01b8afa1231",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-projecting-timber-hut-and-cantilever-practice-deck.glb",
+      "sha256": "62ad064cc03be3f2aff054a1d441ecd3cd02947eded23f8994a83dbdf7f5803b",
+      "bytes": 514624,
+      "triangles": 3240,
+      "closedPositiveConstructionComponents": 158,
+      "genericLocalOpeningAndRouteChecks": 4,
+      "embeddedOriginalProceduralPBRMaps": 18,
+      "localBoundsM": [
+        [
+          -7.199999809265137,
+          0.3158368468284607,
+          -3.799999952316284
+        ],
+        [
+          7.199999809265137,
+          8.100000381469727,
+          4.050000190734863
+        ]
+      ],
+      "actualGeometryDigest": "d910551af40dabaad0f8446cd5d3b10f16d9f1d7f4df638bf3d5873a43c3270f",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-six-stepped-occupied-house-backs-and-roofline.glb",
+      "sha256": "b755abf9adbee4136b55d8aeb29774b068b5023652f901cb047ca9e09852dec6",
+      "bytes": 4671164,
+      "triangles": 58388,
+      "closedPositiveConstructionComponents": 4059,
+      "genericLocalOpeningAndRouteChecks": 273,
+      "embeddedOriginalProceduralPBRMaps": 46,
+      "localBoundsM": [
+        [
+          -23.79119873046875,
+          0.17000000178813934,
+          -3.9269845485687256
+        ],
+        [
+          24.31593132019043,
+          24.655000686645508,
+          5.229463577270508
+        ]
+      ],
+      "actualGeometryDigest": "9236297b62f0a23ff965c5e32e7a27a78af9a94f63ce4c6cfca55a9bc1e6c374",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}

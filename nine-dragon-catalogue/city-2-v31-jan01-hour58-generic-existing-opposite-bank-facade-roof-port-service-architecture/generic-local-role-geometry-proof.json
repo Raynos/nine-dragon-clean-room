@@ -1,0 +1,5878 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent open area/structural full volumes, static opaque windows, true entry recess, roof and deck bearing surfaces. No actual source fit, collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "paired-parallel-estate-slab-wing-facade-cassettes-with-deep-grouped-balconies-and-articulated-end-returns.glb",
+      "actualSHA256": "f1ca512596a5d8efde5fba72b1ee43e0d298e07d2b937e96d8e9f54f453d794f",
+      "tests": [
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -15.762,
+            2.31625,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -11.860666666666667,
+            2.31625,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -7.9593333333333325,
+            2.31625,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -4.057999999999999,
+            2.31625,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -14.873999999999999,
+            2.3312500000000003,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -11.64,
+            2.3312500000000003,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -8.559999999999999,
+            2.3312500000000003,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -5.326,
+            2.3312500000000003,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -15.762,
+            5.83875,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -11.860666666666667,
+            5.83875,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -7.9593333333333325,
+            5.83875,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -4.057999999999999,
+            5.83875,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -14.873999999999999,
+            5.853749999999999,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -11.64,
+            5.853749999999999,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -8.559999999999999,
+            5.853749999999999,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -5.326,
+            5.853749999999999,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -15.489999999999998,
+            4.9925,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -13.796,
+            4.9925,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -12.102,
+            4.9925,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -15.762,
+            9.361249999999998,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -11.860666666666667,
+            9.361249999999998,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -7.9593333333333325,
+            9.361249999999998,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -4.057999999999999,
+            9.361249999999998,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -14.873999999999999,
+            9.37625,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -11.64,
+            9.37625,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -8.559999999999999,
+            9.37625,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -5.326,
+            9.37625,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -15.762,
+            12.883749999999996,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -11.860666666666667,
+            12.883749999999996,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -7.9593333333333325,
+            12.883749999999996,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -4.057999999999999,
+            12.883749999999996,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -14.873999999999999,
+            12.898749999999998,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -11.64,
+            12.898749999999998,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -8.559999999999999,
+            12.898749999999998,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -5.326,
+            12.898749999999998,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -15.762,
+            16.406249999999996,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -11.860666666666667,
+            16.406249999999996,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -7.9593333333333325,
+            16.406249999999996,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -4.057999999999999,
+            16.406249999999996,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -14.873999999999999,
+            16.42125,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -11.64,
+            16.42125,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -8.559999999999999,
+            16.42125,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -5.326,
+            16.42125,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -15.489999999999998,
+            15.559999999999999,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -13.796,
+            15.559999999999999,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -12.102,
+            15.559999999999999,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -15.762,
+            19.92875,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -11.860666666666667,
+            19.92875,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -7.9593333333333325,
+            19.92875,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -4.057999999999999,
+            19.92875,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -14.873999999999999,
+            19.94375,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -11.64,
+            19.94375,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -8.559999999999999,
+            19.94375,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -5.326,
+            19.94375,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -15.762,
+            23.451249999999998,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -11.860666666666667,
+            23.451249999999998,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -7.9593333333333325,
+            23.451249999999998,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -4.057999999999999,
+            23.451249999999998,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -14.873999999999999,
+            23.466250000000002,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -11.64,
+            23.466250000000002,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -8.559999999999999,
+            23.466250000000002,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -5.326,
+            23.466250000000002,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -15.762,
+            26.97375,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -11.860666666666667,
+            26.97375,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -7.9593333333333325,
+            26.97375,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            -4.057999999999999,
+            26.97375,
+            1.22
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -14.873999999999999,
+            26.988750000000003,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -11.64,
+            26.988750000000003,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -8.559999999999999,
+            26.988750000000003,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            -5.326,
+            26.988750000000003,
+            -3.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -15.489999999999998,
+            26.1275,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -13.796,
+            26.1275,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            -12.102,
+            26.1275,
+            1.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual complete top closure strip of local wing facade cassette only",
+          "localOrigin": [
+            -10.1,
+            29.62,
+            -2.05
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.03,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual complete top closure strip of local wing facade cassette only",
+          "localOrigin": [
+            -10.1,
+            29.62,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.03,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            2.3205555555555555,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            2.3205555555555555,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            2.3205555555555555,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            2.3205555555555555,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            2.3355555555555556,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            2.3355555555555556,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            2.3355555555555556,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            2.3355555555555556,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            5.851666666666666,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            5.851666666666666,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            5.851666666666666,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            5.851666666666666,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            5.866666666666665,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            5.866666666666665,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            5.866666666666665,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            5.866666666666665,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            11.912999999999998,
+            5.00111111111111,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            13.573999999999998,
+            5.00111111111111,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            15.234999999999998,
+            5.00111111111111,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            9.382777777777775,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            9.382777777777775,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            9.382777777777775,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            9.382777777777775,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            9.397777777777776,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            9.397777777777776,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            9.397777777777776,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            9.397777777777776,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            12.913888888888884,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            12.913888888888884,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            12.913888888888884,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            12.913888888888884,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            12.928888888888887,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            12.928888888888887,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            12.928888888888887,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            12.928888888888887,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            16.444999999999997,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            16.444999999999997,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            16.444999999999997,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            16.444999999999997,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            16.459999999999997,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            16.459999999999997,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            16.459999999999997,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            16.459999999999997,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            11.912999999999998,
+            15.594444444444441,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            13.573999999999998,
+            15.594444444444441,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            15.234999999999998,
+            15.594444444444441,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            19.976111111111106,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            19.976111111111106,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            19.976111111111106,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            19.976111111111106,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            19.99111111111111,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            19.99111111111111,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            19.99111111111111,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            19.99111111111111,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            23.507222222222218,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            23.507222222222218,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            23.507222222222218,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            23.507222222222218,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            23.52222222222222,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-worn-shutter",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            23.52222222222222,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            23.52222222222222,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            23.52222222222222,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            27.03833333333333,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            27.03833333333333,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            27.03833333333333,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            27.03833333333333,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            27.053333333333335,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            27.053333333333335,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            27.053333333333335,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            27.053333333333335,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            11.912999999999998,
+            26.18777777777778,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            13.573999999999998,
+            26.18777777777778,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual separate deep mounted grouped exterior estate service balcony bearing floor",
+          "localOrigin": [
+            15.234999999999998,
+            26.18777777777778,
+            2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.77,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            4.402,
+            30.569444444444443,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            8.227333333333332,
+            30.569444444444443,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            12.052666666666665,
+            30.569444444444443,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual deeply recessed opaque window of separately layered parallel estate wing cassette",
+          "localOrigin": [
+            15.877999999999998,
+            30.569444444444443,
+            2.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.37,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            5.268999999999999,
+            30.584444444444443,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            8.44,
+            30.584444444444443,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            11.459999999999999,
+            30.584444444444443,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separate opaque pane or shutter on opposite visible estate wall elevation",
+          "localOrigin": [
+            14.631,
+            30.584444444444443,
+            -2.04
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual complete top closure strip of local wing facade cassette only",
+          "localOrigin": [
+            9.95,
+            33.22,
+            -0.6499999999999999
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.03,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual complete top closure strip of local wing facade cassette only",
+          "localOrigin": [
+            9.95,
+            33.22,
+            1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.03,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "estate-dark-mineral",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "broad-existing-height-hipped-roof-crown-cap-with-deep-weathered-ribbed-roof-and-service-skirt.glb",
+      "actualSHA256": "a65d9f3bbe486e45845136dd77ec3d1e56a89db024ddc78fb4be55d33980f9e5",
+      "tests": [
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            -9.288,
+            2.03,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            -9.288,
+            3.15,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            -9.288,
+            2.03,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            -9.288,
+            3.15,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            -4.644,
+            2.03,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            -4.644,
+            3.15,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            -4.644,
+            2.03,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            -4.644,
+            3.15,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            0.0,
+            2.03,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            0.0,
+            3.15,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            0.0,
+            2.03,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            0.0,
+            3.15,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            4.644,
+            2.03,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            4.644,
+            3.15,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            4.644,
+            2.03,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            4.644,
+            3.15,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            9.288,
+            2.03,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            9.288,
+            3.15,
+            -9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            9.288,
+            2.03,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual static recessed opaque bronze service skirt vent behind dark-jade frame",
+          "localOrigin": [
+            9.288,
+            3.15,
+            9.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque static upper roof crown side vent panel",
+          "localOrigin": [
+            -13.5,
+            2.46,
+            -4.12
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque static upper roof crown side vent panel",
+          "localOrigin": [
+            -13.5,
+            2.46,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque static upper roof crown side vent panel",
+          "localOrigin": [
+            -13.5,
+            2.46,
+            4.12
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque static upper roof crown side vent panel",
+          "localOrigin": [
+            13.5,
+            2.46,
+            -4.12
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque static upper roof crown side vent panel",
+          "localOrigin": [
+            13.5,
+            2.46,
+            0.0
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed opaque static upper roof crown side vent panel",
+          "localOrigin": [
+            13.5,
+            2.46,
+            4.12
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-bronze-vent",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            -9.0,
+            12.37,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            -9.0,
+            12.37,
+            -2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            -9.0,
+            12.37,
+            2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            -9.0,
+            12.37,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            -4.0,
+            12.37,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            -4.0,
+            12.37,
+            -2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            -4.0,
+            12.37,
+            2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            -4.0,
+            12.37,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            0.0,
+            12.37,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "crown-russet-roof-rib",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            0.0,
+            12.37,
+            -2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "crown-russet-roof-rib",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            0.0,
+            12.37,
+            2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "crown-russet-roof-rib",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            0.0,
+            12.37,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "crown-russet-roof-rib",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            4.0,
+            12.37,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            4.0,
+            12.37,
+            -2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            4.0,
+            12.37,
+            2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            4.0,
+            12.37,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            9.0,
+            12.37,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            9.0,
+            12.37,
+            -2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            9.0,
+            12.37,
+            2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual broad closed sloped hip roof face physically supported on complete skirt",
+          "localOrigin": [
+            9.0,
+            12.37,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-deep-oxide-roof",
+          "passed": true
+        },
+        {
+          "test": "actual continuous high hip ridge coping member",
+          "localOrigin": [
+            -4.0,
+            12.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous high hip ridge coping member",
+          "localOrigin": [
+            0.0,
+            12.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual continuous high hip ridge coping member",
+          "localOrigin": [
+            4.0,
+            12.4,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.75,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "crown-patina-jade",
+          "passed": true
+        },
+        {
+          "test": "actual entire mounting plinth structural foot of upper cap only",
+          "localOrigin": [
+            -6.0,
+            0.98,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.68,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "crown-pale-cast-stone",
+          "passed": true
+        },
+        {
+          "test": "actual entire mounting plinth structural foot of upper cap only",
+          "localOrigin": [
+            0.0,
+            0.98,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.68,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "crown-pale-cast-stone",
+          "passed": true
+        },
+        {
+          "test": "actual entire mounting plinth structural foot of upper cap only",
+          "localOrigin": [
+            6.0,
+            0.98,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.68,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "crown-pale-cast-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "broad-high-lot-roof-yard-and-stationary-lift-service-enclosure-with-usable-roof-terrace.glb",
+      "actualSHA256": "c7a91ea4f0dd61526e0875b196e2626d5eee772036fb2f5cb10f2139c6d3c3a8",
+      "tests": [
+        {
+          "test": "actual open fixed roof service house access recess unobstructed to deep interior",
+          "localOrigin": [
+            -5.42,
+            1.4,
+            3.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.07,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free fixed service house lower entry clear local volume",
+          "localMin": [
+            -5.52,
+            1.3199999999999998,
+            -0.5
+          ],
+          "localMax": [
+            -5.32,
+            1.48,
+            2.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open fixed roof service house access recess unobstructed to deep interior",
+          "localOrigin": [
+            -5.42,
+            2.55,
+            3.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.07,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free fixed service house lower entry clear local volume",
+          "localMin": [
+            -5.52,
+            2.4699999999999998,
+            -0.5
+          ],
+          "localMax": [
+            -5.32,
+            2.63,
+            2.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open fixed roof service house access recess unobstructed to deep interior",
+          "localOrigin": [
+            -4.7,
+            1.4,
+            3.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.07,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free fixed service house lower entry clear local volume",
+          "localMin": [
+            -4.8,
+            1.3199999999999998,
+            -0.5
+          ],
+          "localMax": [
+            -4.6000000000000005,
+            1.48,
+            2.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open fixed roof service house access recess unobstructed to deep interior",
+          "localOrigin": [
+            -4.7,
+            2.55,
+            3.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.07,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free fixed service house lower entry clear local volume",
+          "localMin": [
+            -4.8,
+            2.4699999999999998,
+            -0.5
+          ],
+          "localMax": [
+            -4.6000000000000005,
+            2.63,
+            2.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open fixed roof service house access recess unobstructed to deep interior",
+          "localOrigin": [
+            -3.9800000000000004,
+            1.4,
+            3.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.07,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free fixed service house lower entry clear local volume",
+          "localMin": [
+            -4.08,
+            1.3199999999999998,
+            -0.5
+          ],
+          "localMax": [
+            -3.8800000000000003,
+            1.48,
+            2.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open fixed roof service house access recess unobstructed to deep interior",
+          "localOrigin": [
+            -3.9800000000000004,
+            2.55,
+            3.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.07,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual free fixed service house lower entry clear local volume",
+          "localMin": [
+            -4.08,
+            2.4699999999999998,
+            -0.5
+          ],
+          "localMax": [
+            -3.8800000000000003,
+            2.63,
+            2.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad free roof yard floor without blocking central route",
+          "localOrigin": [
+            2.15,
+            1.31,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.92,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-worn-dark-paving",
+          "passed": true
+        },
+        {
+          "test": "actual broad free roof yard floor without blocking central route",
+          "localOrigin": [
+            2.15,
+            1.31,
+            5.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.92,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-worn-dark-paving",
+          "passed": true
+        },
+        {
+          "test": "actual broad free roof yard floor without blocking central route",
+          "localOrigin": [
+            5.6,
+            1.31,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.92,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-worn-dark-paving",
+          "passed": true
+        },
+        {
+          "test": "actual broad free roof yard floor without blocking central route",
+          "localOrigin": [
+            5.6,
+            1.31,
+            5.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.92,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-worn-dark-paving",
+          "passed": true
+        },
+        {
+          "test": "actual broad free roof yard floor without blocking central route",
+          "localOrigin": [
+            9.25,
+            1.31,
+            3.95
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.92,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-worn-dark-paving",
+          "passed": true
+        },
+        {
+          "test": "actual broad free roof yard floor without blocking central route",
+          "localOrigin": [
+            9.25,
+            1.31,
+            5.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.92,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-worn-dark-paving",
+          "passed": true
+        },
+        {
+          "test": "actual open usable broad exterior roof yard approach corridor clear from main terrace",
+          "localOrigin": [
+            2.03,
+            1.45,
+            6.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open usable broad exterior roof yard approach corridor clear from main terrace",
+          "localOrigin": [
+            2.03,
+            2.6,
+            6.6
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual opposite upper fixed service enclosure opaque rear opening pane",
+          "localOrigin": [
+            -7.32,
+            4.0,
+            -6.77
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.42,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "yard-opaque-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opposite upper fixed service enclosure opaque rear opening pane",
+          "localOrigin": [
+            -2.08,
+            4.0,
+            -6.77
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.42,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "yard-opaque-dark-pane",
+          "passed": true
+        },
+        {
+          "test": "actual supported separate fixed side roof shelter plate",
+          "localOrigin": [
+            4.85,
+            5.54,
+            -4.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-aged-jade-tin",
+          "passed": true
+        },
+        {
+          "test": "actual supported separate fixed side roof shelter plate",
+          "localOrigin": [
+            4.85,
+            5.54,
+            -2.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-aged-jade-tin",
+          "passed": true
+        },
+        {
+          "test": "actual supported separate fixed side roof shelter plate",
+          "localOrigin": [
+            8.8,
+            5.54,
+            -4.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-aged-jade-tin",
+          "passed": true
+        },
+        {
+          "test": "actual supported separate fixed side roof shelter plate",
+          "localOrigin": [
+            8.8,
+            5.54,
+            -2.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "yard-aged-jade-tin",
+          "passed": true
+        },
+        {
+          "test": "actual fixed broad clipped rooftop planted architectural ledge",
+          "localOrigin": [
+            -10.95,
+            2.49,
+            7.89
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "yard-plant-ochre",
+          "passed": true
+        },
+        {
+          "test": "actual fixed broad clipped rooftop planted architectural ledge",
+          "localOrigin": [
+            -5.45,
+            2.49,
+            7.89
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "yard-plant-ochre",
+          "passed": true
+        },
+        {
+          "test": "actual fixed broad clipped rooftop planted architectural ledge",
+          "localOrigin": [
+            0.05,
+            2.49,
+            7.89
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "yard-plant-ochre",
+          "passed": true
+        },
+        {
+          "test": "actual fixed broad clipped rooftop planted architectural ledge",
+          "localOrigin": [
+            5.65,
+            2.49,
+            7.89
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "yard-plant-ochre",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "three-adjoining-shore-warehouse-frontage-shells-with-deep-loading-bays-and-corrugated-roofline.glb",
+      "actualSHA256": "36a11cbc68def3c15f9e4c37177f7e36c30562d532261982d06ed24838d1e86e",
+      "tests": [
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            -12.549999999999999,
+            1.45,
+            5.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -12.669999999999998,
+            1.3699999999999999,
+            -1.8499999999999999
+          ],
+          "localMax": [
+            -12.43,
+            1.53,
+            3.5500000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            -12.549999999999999,
+            3.4,
+            5.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -12.669999999999998,
+            3.32,
+            -1.8499999999999999
+          ],
+          "localMax": [
+            -12.43,
+            3.48,
+            3.5500000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            -10.7,
+            1.45,
+            5.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -10.819999999999999,
+            1.3699999999999999,
+            -1.8499999999999999
+          ],
+          "localMax": [
+            -10.58,
+            1.53,
+            3.5500000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            -10.7,
+            3.4,
+            5.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -10.819999999999999,
+            3.32,
+            -1.8499999999999999
+          ],
+          "localMax": [
+            -10.58,
+            3.48,
+            3.5500000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            -8.85,
+            1.45,
+            5.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -8.969999999999999,
+            1.3699999999999999,
+            -1.8499999999999999
+          ],
+          "localMax": [
+            -8.73,
+            1.53,
+            3.5500000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            -8.85,
+            3.4,
+            5.62
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -8.969999999999999,
+            3.32,
+            -1.8499999999999999
+          ],
+          "localMax": [
+            -8.73,
+            3.48,
+            3.5500000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            -13.569999999999999,
+            6.64,
+            4.720000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-oil-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            -10.549999999999999,
+            6.64,
+            4.720000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            -7.529999999999999,
+            6.64,
+            4.720000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            -12.549999999999999,
+            2.42,
+            -6.3500000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            -10.7,
+            2.42,
+            -6.3500000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            -8.85,
+            2.42,
+            -6.3500000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate exposed warehouse outward side opaque upper pane",
+          "localOrigin": [
+            -16.52,
+            6.475,
+            -2.85
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "shore-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate exposed warehouse outward side opaque upper pane",
+          "localOrigin": [
+            -16.52,
+            6.475,
+            0.15
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "shore-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual adjoining inward opaque side party wall, no hidden window behind neighbour",
+          "localOrigin": [
+            -6.47,
+            6.475,
+            -2.85
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.16,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-old-ochre-brick",
+          "passed": true
+        },
+        {
+          "test": "actual adjoining inward opaque side party wall, no hidden window behind neighbour",
+          "localOrigin": [
+            -6.47,
+            6.475,
+            0.15
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.16,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-old-ochre-brick",
+          "passed": true
+        },
+        {
+          "test": "actual broad independent pitched warehouse roof",
+          "localOrigin": [
+            -10.7,
+            12.110000000000001,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.35,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual broad independent pitched warehouse roof",
+          "localOrigin": [
+            -10.7,
+            12.110000000000001,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.35,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            -1.85,
+            1.45,
+            5.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -1.9700000000000002,
+            1.3699999999999999,
+            -1.56
+          ],
+          "localMax": [
+            -1.73,
+            1.53,
+            3.8400000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            -1.85,
+            3.4,
+            5.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -1.9700000000000002,
+            3.32,
+            -1.56
+          ],
+          "localMax": [
+            -1.73,
+            3.48,
+            3.8400000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            0.0,
+            1.45,
+            5.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -0.12,
+            1.3699999999999999,
+            -1.56
+          ],
+          "localMax": [
+            0.12,
+            1.53,
+            3.8400000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            0.0,
+            3.4,
+            5.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            -0.12,
+            3.32,
+            -1.56
+          ],
+          "localMax": [
+            0.12,
+            3.48,
+            3.8400000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            1.85,
+            1.45,
+            5.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            1.73,
+            1.3699999999999999,
+            -1.56
+          ],
+          "localMax": [
+            1.9700000000000002,
+            1.53,
+            3.8400000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            1.85,
+            3.4,
+            5.91
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            1.73,
+            3.32,
+            -1.56
+          ],
+          "localMax": [
+            1.9700000000000002,
+            3.48,
+            3.8400000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            -2.87,
+            8.415,
+            5.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            0.15,
+            8.415,
+            5.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            3.17,
+            8.415,
+            5.01
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-oil-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            -1.85,
+            2.42,
+            -6.0600000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            0.0,
+            2.42,
+            -6.0600000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            1.85,
+            2.42,
+            -6.0600000000000005
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual adjoining inward opaque side party wall, no hidden window behind neighbour",
+          "localOrigin": [
+            -4.405,
+            8.25,
+            -2.56
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.16,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual adjoining inward opaque side party wall, no hidden window behind neighbour",
+          "localOrigin": [
+            -4.405,
+            8.25,
+            0.44
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.16,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual adjoining inward opaque side party wall, no hidden window behind neighbour",
+          "localOrigin": [
+            4.405,
+            8.25,
+            -2.56
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.16,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual adjoining inward opaque side party wall, no hidden window behind neighbour",
+          "localOrigin": [
+            4.405,
+            8.25,
+            0.44
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.16,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual broad independent pitched warehouse roof",
+          "localOrigin": [
+            0.0,
+            15.66,
+            -1.96
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.35,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-rust-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual broad independent pitched warehouse roof",
+          "localOrigin": [
+            0.0,
+            15.66,
+            1.6400000000000001
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.35,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-rust-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            8.85,
+            1.45,
+            5.54
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            8.73,
+            1.3699999999999999,
+            -1.93
+          ],
+          "localMax": [
+            8.969999999999999,
+            1.53,
+            3.47
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            8.85,
+            3.4,
+            5.54
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            8.73,
+            3.32,
+            -1.93
+          ],
+          "localMax": [
+            8.969999999999999,
+            3.48,
+            3.47
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            10.7,
+            1.45,
+            5.54
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            10.58,
+            1.3699999999999999,
+            -1.93
+          ],
+          "localMax": [
+            10.819999999999999,
+            1.53,
+            3.47
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            10.7,
+            3.4,
+            5.54
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            10.58,
+            3.32,
+            -1.93
+          ],
+          "localMax": [
+            10.819999999999999,
+            3.48,
+            3.47
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            12.549999999999999,
+            1.45,
+            5.54
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            12.43,
+            1.3699999999999999,
+            -1.93
+          ],
+          "localMax": [
+            12.669999999999998,
+            1.53,
+            3.47
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open warehouse loading portal clear to room interior",
+          "localOrigin": [
+            12.549999999999999,
+            3.4,
+            5.54
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual warehouse loading opening free local entry volume",
+          "localMin": [
+            12.43,
+            3.32,
+            -1.93
+          ],
+          "localMax": [
+            12.669999999999998,
+            3.48,
+            3.47
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            7.83,
+            7.489999999999999,
+            4.640000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            10.85,
+            7.489999999999999,
+            4.640000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-oil-warm-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate upper industrial opaque glazing panel",
+          "localOrigin": [
+            13.87,
+            7.489999999999999,
+            4.640000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-dark-glaze",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            8.85,
+            2.42,
+            -6.430000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            10.7,
+            2.42,
+            -6.430000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual wide opaque closed rear warehouse loading shutter",
+          "localOrigin": [
+            12.549999999999999,
+            2.42,
+            -6.430000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.46,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual adjoining inward opaque side party wall, no hidden window behind neighbour",
+          "localOrigin": [
+            6.444999999999999,
+            7.324999999999999,
+            -2.93
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.16,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-old-ochre-brick",
+          "passed": true
+        },
+        {
+          "test": "actual adjoining inward opaque side party wall, no hidden window behind neighbour",
+          "localOrigin": [
+            6.444999999999999,
+            7.324999999999999,
+            0.06999999999999998
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.16,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shore-old-ochre-brick",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate exposed warehouse outward side opaque upper pane",
+          "localOrigin": [
+            16.544999999999998,
+            7.324999999999999,
+            -2.93
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "shore-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual deep separate exposed warehouse outward side opaque upper pane",
+          "localOrigin": [
+            16.544999999999998,
+            7.324999999999999,
+            0.06999999999999998
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.45,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "shore-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual broad independent pitched warehouse roof",
+          "localOrigin": [
+            10.7,
+            13.81,
+            -2.33
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.35,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        },
+        {
+          "test": "actual broad independent pitched warehouse roof",
+          "localOrigin": [
+            10.7,
+            13.81,
+            1.27
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.35,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shore-grey-jade-corrugated",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "high-fixed-port-service-observation-house-on-open-static-structural-pier-and-braced-platform.glb",
+      "actualSHA256": "907f23ebeea982863c1c374eb7acef1b5cd3137fbe9736c5d1071061ca3f0434",
+      "tests": [
+        {
+          "test": "actual open static structural port undercroft/service passage between fixed piers",
+          "localOrigin": [
+            -3.55,
+            2.35,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear low local undercroft sample",
+          "localMin": [
+            -3.6599999999999997,
+            2.27,
+            -1.3
+          ],
+          "localMax": [
+            -3.44,
+            2.43,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open static structural port undercroft/service passage between fixed piers",
+          "localOrigin": [
+            -3.55,
+            9.25,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear low local undercroft sample",
+          "localMin": [
+            -3.6599999999999997,
+            9.17,
+            -1.3
+          ],
+          "localMax": [
+            -3.44,
+            9.33,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous fixed elevated observation house structural floor plate",
+          "localOrigin": [
+            -3.55,
+            15.430000000000001,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "port-pearl-stone",
+          "passed": true
+        },
+        {
+          "test": "actual open static structural port undercroft/service passage between fixed piers",
+          "localOrigin": [
+            3.55,
+            2.35,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear low local undercroft sample",
+          "localMin": [
+            3.44,
+            2.27,
+            -1.3
+          ],
+          "localMax": [
+            3.6599999999999997,
+            2.43,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open static structural port undercroft/service passage between fixed piers",
+          "localOrigin": [
+            3.55,
+            9.25,
+            4.65
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear low local undercroft sample",
+          "localMin": [
+            3.44,
+            9.17,
+            -1.3
+          ],
+          "localMax": [
+            3.6599999999999997,
+            9.33,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous fixed elevated observation house structural floor plate",
+          "localOrigin": [
+            3.55,
+            15.430000000000001,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.94,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "port-pearl-stone",
+          "passed": true
+        },
+        {
+          "test": "actual tall stationary port supporting steel pier body",
+          "localOrigin": [
+            -6.45,
+            3.24,
+            2.72
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall stationary port supporting steel pier body",
+          "localOrigin": [
+            -6.45,
+            10.32,
+            2.72
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall stationary port supporting steel pier body",
+          "localOrigin": [
+            0.8,
+            3.24,
+            2.72
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall stationary port supporting steel pier body",
+          "localOrigin": [
+            0.8,
+            10.32,
+            2.72
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall stationary port supporting steel pier body",
+          "localOrigin": [
+            8.05,
+            3.24,
+            2.72
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall stationary port supporting steel pier body",
+          "localOrigin": [
+            8.05,
+            10.32,
+            2.72
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            -5.11,
+            17.75,
+            -4.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-dark-service-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            -5.11,
+            17.75,
+            4.21
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-dark-service-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            -2.45,
+            17.75,
+            -4.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            -2.45,
+            17.75,
+            4.21
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-warm-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            0.21,
+            17.75,
+            -4.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-dark-service-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            0.21,
+            17.75,
+            4.21
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-dark-service-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            2.87,
+            17.75,
+            -4.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-dark-service-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            2.87,
+            17.75,
+            4.21
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-dark-service-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            5.53,
+            17.75,
+            -4.94
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-dark-service-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed opaque fixed upper port observation service window on both long elevations",
+          "localOrigin": [
+            5.53,
+            17.75,
+            4.21
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "port-dark-service-pane",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed fixed observation house side window pane",
+          "localOrigin": [
+            -9.15,
+            17.744999999999997,
+            -2.02
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed fixed observation house side window pane",
+          "localOrigin": [
+            -9.15,
+            17.744999999999997,
+            1.1
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed fixed observation house side window pane",
+          "localOrigin": [
+            9.15,
+            17.744999999999997,
+            -2.02
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separately recessed fixed observation house side window pane",
+          "localOrigin": [
+            9.15,
+            17.744999999999997,
+            1.1
+          ],
+          "localDirection": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "port-deep-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual full closed stationary observation house roof bearing cap",
+          "localOrigin": [
+            -5.0,
+            21.5,
+            -0.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.05,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "port-pearl-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full closed stationary observation house roof bearing cap",
+          "localOrigin": [
+            0.0,
+            21.5,
+            -0.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.05,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "port-pearl-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full closed stationary observation house roof bearing cap",
+          "localOrigin": [
+            5.0,
+            21.5,
+            -0.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.05,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "port-pearl-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

@@ -1,0 +1,920 @@
+{
+  "scope": "Actual generic independent binary GLB decode and mesh topology/UV/embedded map/transform checks; no source or game integration claim.",
+  "models": [
+    {
+      "model": "tall-paired-tile-course-lightwell-window-wall.glb",
+      "sha256": "2f1958c6132ae9749e9573b96c3b83d6fb9718f1eadc90d6028e034ce5d4ca1a",
+      "actualBinaryBytes": 3037732,
+      "actualMeshEntriesPerNodeUV": 769,
+      "actualUniqueSharedGeometryAccessorTuples": 18,
+      "actualClosedComponentNodes": 769,
+      "actualInstancedTriangles": 52088,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 15,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 45,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -11.45,
+          -0.22,
+          -5.1
+        ],
+        [
+          11.45,
+          16.44,
+          3.14
+        ]
+      ]
+    },
+    {
+      "model": "paired-cliff-food-shop-and-stepped-roof-house-bank.glb",
+      "sha256": "8264b98d618e7a12e7e8370ce5aca398784198243ff9fc3ea43d27618d8bd804",
+      "actualBinaryBytes": 1973428,
+      "actualMeshEntriesPerNodeUV": 523,
+      "actualUniqueSharedGeometryAccessorTuples": 16,
+      "actualClosedComponentNodes": 523,
+      "actualInstancedTriangles": 34964,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 12,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 36,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -9.51,
+          -0.22,
+          -6.180000000000001
+        ],
+        [
+          9.51,
+          14.01,
+          5.2
+        ]
+      ]
+    },
+    {
+      "model": "curved-market-entry-bearing-wall-and-projecting-panel-bank.glb",
+      "sha256": "f2ec8d8c66ac90d28f96c12251959f06db7f4f04615ccc6bce50cbbae887c3ae",
+      "actualBinaryBytes": 1663452,
+      "actualMeshEntriesPerNodeUV": 422,
+      "actualUniqueSharedGeometryAccessorTuples": 14,
+      "actualClosedComponentNodes": 422,
+      "actualInstancedTriangles": 23672,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 11,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 33,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -12.0,
+          -0.22,
+          -7.18
+        ],
+        [
+          12.0,
+          11.57,
+          4.5600000000000005
+        ]
+      ]
+    },
+    {
+      "model": "five-shallow-lip-market-storefronts-and-elevated-ledge-bank.glb",
+      "sha256": "214295cfe5b5a191af264e5e51282a2593e2e95e219e2b8c13463aee5c514ae4",
+      "actualBinaryBytes": 2786520,
+      "actualMeshEntriesPerNodeUV": 801,
+      "actualUniqueSharedGeometryAccessorTuples": 17,
+      "actualClosedComponentNodes": 801,
+      "actualInstancedTriangles": 69392,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 13,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 39,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -14.92,
+          0.0,
+          -4.1049999999999995
+        ],
+        [
+          14.92,
+          13.24,
+          3.75
+        ]
+      ]
+    },
+    {
+      "model": "six-separated-vertical-trade-landing-frontages-and-ledges.glb",
+      "sha256": "dc410b79fa18185f524602e156c063de36f9e644821dcbe4bf9a4fafed74ddda",
+      "actualBinaryBytes": 2637332,
+      "actualMeshEntriesPerNodeUV": 876,
+      "actualUniqueSharedGeometryAccessorTuples": 16,
+      "actualClosedComponentNodes": 876,
+      "actualInstancedTriangles": 62736,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 12,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 36,
+      "actualEachMaterialHasBaseColorNormalMetallicRoughnessMap": true,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -5.32,
+          -1.0055435,
+          -5.055
+        ],
+        [
+          5.32,
+          26.439999999999998,
+          3.65
+        ]
+      ]
+    }
+  ],
+  "uniqueDesigns": 5,
+  "actualTotalTriangles": 242852,
+  "actualTotalClosedComponents": 3391,
+  "actualTotalGLBBytes": 12098464
+}

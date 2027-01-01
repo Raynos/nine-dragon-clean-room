@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "tall-paired-tile-course-lightwell-window-wall.glb",
+      "actualGLBSHA256": "2f1958c6132ae9749e9573b96c3b83d6fb9718f1eadc90d6028e034ce5d4ca1a",
+      "actualClosedComponentNodes": 769,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "paired-cliff-food-shop-and-stepped-roof-house-bank.glb",
+      "actualGLBSHA256": "8264b98d618e7a12e7e8370ce5aca398784198243ff9fc3ea43d27618d8bd804",
+      "actualClosedComponentNodes": 523,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "curved-market-entry-bearing-wall-and-projecting-panel-bank.glb",
+      "actualGLBSHA256": "f2ec8d8c66ac90d28f96c12251959f06db7f4f04615ccc6bce50cbbae887c3ae",
+      "actualClosedComponentNodes": 422,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0050000000000000044,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "five-shallow-lip-market-storefronts-and-elevated-ledge-bank.glb",
+      "actualGLBSHA256": "214295cfe5b5a191af264e5e51282a2593e2e95e219e2b8c13463aee5c514ae4",
+      "actualClosedComponentNodes": 801,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.010000000000000675,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "six-separated-vertical-trade-landing-frontages-and-ledges.glb",
+      "actualGLBSHA256": "dc410b79fa18185f524602e156c063de36f9e644821dcbe4bf9a4fafed74ddda",
+      "actualClosedComponentNodes": 876,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 8.881784197001252e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

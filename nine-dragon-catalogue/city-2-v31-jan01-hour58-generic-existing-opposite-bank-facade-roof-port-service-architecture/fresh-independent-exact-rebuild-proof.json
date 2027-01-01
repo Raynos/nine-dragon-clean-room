@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent deterministic fresh source-neutral actual GLB regenerations exact binary correspondence after physical revisions. No source integration/performance.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "broad-existing-height-hipped-roof-crown-cap-with-deep-weathered-ribbed-roof-and-service-skirt.glb",
+      "canonicalSHA256": "a65d9f3bbe486e45845136dd77ec3d1e56a89db024ddc78fb4be55d33980f9e5",
+      "independentFreshSHA256": "a65d9f3bbe486e45845136dd77ec3d1e56a89db024ddc78fb4be55d33980f9e5",
+      "bytes": 1023036,
+      "bitwiseExact": true
+    },
+    {
+      "file": "broad-high-lot-roof-yard-and-stationary-lift-service-enclosure-with-usable-roof-terrace.glb",
+      "canonicalSHA256": "c7a91ea4f0dd61526e0875b196e2626d5eee772036fb2f5cb10f2139c6d3c3a8",
+      "independentFreshSHA256": "c7a91ea4f0dd61526e0875b196e2626d5eee772036fb2f5cb10f2139c6d3c3a8",
+      "bytes": 1736228,
+      "bitwiseExact": true
+    },
+    {
+      "file": "high-fixed-port-service-observation-house-on-open-static-structural-pier-and-braced-platform.glb",
+      "canonicalSHA256": "907f23ebeea982863c1c374eb7acef1b5cd3137fbe9736c5d1071061ca3f0434",
+      "independentFreshSHA256": "907f23ebeea982863c1c374eb7acef1b5cd3137fbe9736c5d1071061ca3f0434",
+      "bytes": 1250364,
+      "bitwiseExact": true
+    },
+    {
+      "file": "paired-parallel-estate-slab-wing-facade-cassettes-with-deep-grouped-balconies-and-articulated-end-returns.glb",
+      "canonicalSHA256": "f1ca512596a5d8efde5fba72b1ee43e0d298e07d2b937e96d8e9f54f453d794f",
+      "independentFreshSHA256": "f1ca512596a5d8efde5fba72b1ee43e0d298e07d2b937e96d8e9f54f453d794f",
+      "bytes": 4249356,
+      "bitwiseExact": true
+    },
+    {
+      "file": "three-adjoining-shore-warehouse-frontage-shells-with-deep-loading-bays-and-corrugated-roofline.glb",
+      "canonicalSHA256": "36a11cbc68def3c15f9e4c37177f7e36c30562d532261982d06ed24838d1e86e",
+      "independentFreshSHA256": "36a11cbc68def3c15f9e4c37177f7e36c30562d532261982d06ed24838d1e86e",
+      "bytes": 1701156,
+      "bitwiseExact": true
+    }
+  ]
+}
