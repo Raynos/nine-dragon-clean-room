@@ -1,0 +1,57 @@
+{
+  "scope": "Ten actual GLB visual views using embedded PBR, approximate CPU studio lighting and geometry shadows, no gameplay or photos included.",
+  "modelCount": 5,
+  "viewsReviewed": 10,
+  "reviewedActualBinaryHashes": [
+    {
+      "file": "four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+      "sha256": "132ed616f6ae59f32f9c3d47721bcbee242bdec1b278941c24d8b6abeab69035",
+      "frontVisiblePixels": 306145,
+      "obliqueVisiblePixels": 299169,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Four staggered occupied cliff-edge mass envelopes with recessed opaque window bays, actual projecting balcony supports, brick slit walls and varied parapets"
+    },
+    {
+      "file": "monumental-open-mineral-arch-bearing-and-approach.glb",
+      "sha256": "da229f123b80104f9728edfa5d4a1bf2883af2d1f9cf3bc438f52b740ecf8e05",
+      "frontVisiblePixels": 225513,
+      "obliqueVisiblePixels": 198280,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Monumental weathered mineral arch and grounded approach piers; layered mineral arch ring, true open passage and supported crest rail"
+    },
+    {
+      "file": "static-radial-wind-landmark-and-lattice-foundations.glb",
+      "sha256": "69698b541951acedb6aaa0d6aecb2ef93716cd8d6d3d7e68777d469be175f3b6",
+      "frontVisiblePixels": 38050,
+      "obliqueVisiblePixels": 46402,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Stationary radial wind landmark with four tapered lattice legs, grounded footings, fixed radial blades and complete ring, and attached static decorative fin"
+    },
+    {
+      "file": "long-cliff-catch-lattice-and-upper-wrapped-support.glb",
+      "sha256": "a8ddb48e894fef0dd2116a66fffe9ead6e7852987a256ddd7991c573855f424e",
+      "frontVisiblePixels": 150012,
+      "obliqueVisiblePixels": 150097,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Long supported lower cliff-side catch lattice with true central access gap and separate rear upper wrapping lattice on anchored supports"
+    },
+    {
+      "file": "long-supported-cliffside-plank-public-street.glb",
+      "sha256": "3a729f53fc8964c905103e45cd5be209ea1d280da5770bc7c3a55ac4ca69aa56",
+      "frontVisiblePixels": 74923,
+      "obliqueVisiblePixels": 79129,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Continuous long elevated plank public street with substantial mineral bearings, diagonal structural support and joined deck, plank surface and subdivided edge guardrails"
+    }
+  ]
+}

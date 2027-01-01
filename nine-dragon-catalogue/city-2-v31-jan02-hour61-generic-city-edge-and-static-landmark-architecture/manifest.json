@@ -1,0 +1,103 @@
+{
+  "scope": "Five independent source-neutral original architecture studies. No copied source geometry, project location, existing game placement or functionality.",
+  "distinctDesignFamilies": 5,
+  "triangles": 36032,
+  "bytes": 4600940,
+  "models": [
+    {
+      "file": "four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+      "sha256": "132ed616f6ae59f32f9c3d47721bcbee242bdec1b278941c24d8b6abeab69035",
+      "triangles": 20448,
+      "bytes": 2253020,
+      "localBounds": [
+        [
+          -24.0,
+          -0.30000001192092896,
+          -6.0
+        ],
+        [
+          24.0,
+          34.099998474121094,
+          6.849999904632568
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "monumental-open-mineral-arch-bearing-and-approach.glb",
+      "sha256": "da229f123b80104f9728edfa5d4a1bf2883af2d1f9cf3bc438f52b740ecf8e05",
+      "triangles": 4480,
+      "bytes": 586492,
+      "localBounds": [
+        [
+          -15.0,
+          -0.30000001192092896,
+          -3.950000047683716
+        ],
+        [
+          15.0,
+          20.684999465942383,
+          3.950000047683716
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "static-radial-wind-landmark-and-lattice-foundations.glb",
+      "sha256": "69698b541951acedb6aaa0d6aecb2ef93716cd8d6d3d7e68777d469be175f3b6",
+      "triangles": 3108,
+      "bytes": 461092,
+      "localBounds": [
+        [
+          -8.89764404296875,
+          -0.30000001192092896,
+          -6.099999904632568
+        ],
+        [
+          8.969547271728516,
+          32.52598571777344,
+          4.5
+        ]
+      ],
+      "materials": 5
+    },
+    {
+      "file": "long-cliff-catch-lattice-and-upper-wrapped-support.glb",
+      "sha256": "a8ddb48e894fef0dd2116a66fffe9ead6e7852987a256ddd7991c573855f424e",
+      "triangles": 4304,
+      "bytes": 656040,
+      "localBounds": [
+        [
+          -20.110000610351562,
+          -0.30000001192092896,
+          -13.75
+        ],
+        [
+          20.110000610351562,
+          10.229999542236328,
+          4.199999809265137
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "long-supported-cliffside-plank-public-street.glb",
+      "sha256": "3a729f53fc8964c905103e45cd5be209ea1d280da5770bc7c3a55ac4ca69aa56",
+      "triangles": 3692,
+      "bytes": 644296,
+      "localBounds": [
+        [
+          -26.05500030517578,
+          -0.30000001192092896,
+          -5.099999904632568
+        ],
+        [
+          26.05500030517578,
+          7.445000171661377,
+          4.335000038146973
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "Actual independent GLB ray/role local geometry tests. Not engineering certification, navigation, source installation or operations.",
+  "designs": 5,
+  "bearingTests": 116,
+  "roleTests": 594,
+  "closedVolumeContactTests": 53,
+  "failureCount": 0,
+  "models": [
+    {
+      "file": "four-staggered-occupied-cliff-blocks-and-slit-wall-bank.glb",
+      "sha256": "132ed616f6ae59f32f9c3d47721bcbee242bdec1b278941c24d8b6abeab69035",
+      "bearingTests": 36,
+      "independentRoleTests": 136,
+      "closedVolumeContactTests": 0,
+      "failures": []
+    },
+    {
+      "file": "monumental-open-mineral-arch-bearing-and-approach.glb",
+      "sha256": "da229f123b80104f9728edfa5d4a1bf2883af2d1f9cf3bc438f52b740ecf8e05",
+      "bearingTests": 18,
+      "independentRoleTests": 123,
+      "closedVolumeContactTests": 0,
+      "failures": []
+    },
+    {
+      "file": "static-radial-wind-landmark-and-lattice-foundations.glb",
+      "sha256": "69698b541951acedb6aaa0d6aecb2ef93716cd8d6d3d7e68777d469be175f3b6",
+      "bearingTests": 12,
+      "independentRoleTests": 44,
+      "closedVolumeContactTests": 0,
+      "failures": []
+    },
+    {
+      "file": "long-cliff-catch-lattice-and-upper-wrapped-support.glb",
+      "sha256": "a8ddb48e894fef0dd2116a66fffe9ead6e7852987a256ddd7991c573855f424e",
+      "bearingTests": 23,
+      "independentRoleTests": 107,
+      "closedVolumeContactTests": 26,
+      "failures": []
+    },
+    {
+      "file": "long-supported-cliffside-plank-public-street.glb",
+      "sha256": "3a729f53fc8964c905103e45cd5be209ea1d280da5770bc7c3a55ac4ca69aa56",
+      "bearingTests": 27,
+      "independentRoleTests": 184,
+      "closedVolumeContactTests": 27,
+      "failures": []
+    }
+  ]
+}
