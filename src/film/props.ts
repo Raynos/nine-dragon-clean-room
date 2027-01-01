@@ -3,6 +3,8 @@
 import * as THREE from 'three/webgpu';
 import { HAT, sliceGeometry } from '../faces/hat';
 import { Keepsake } from './keepsake';
+import { RoofShade } from './roof-shade';
+import type { Pose } from '../core/rides';
 import { throughBrim } from './brim';
 import type { Worn } from '../faces/worn';
 import type { Hero } from '../hero/hero';
@@ -46,9 +48,10 @@ export class Defeat {
   private readonly scarf: THREE.Mesh; private readonly slice: THREE.Object3D; private cut = false; private readonly from = V(); private readonly was = new THREE.Quaternion(); private readonly lens = new THREE.Quaternion(); private readonly eye = V(); private readonly lamp = lamp();
 
   readonly keepsake: Keepsake;
+  private readonly contacts = new RoofShade();
   private readonly shear?: (t: number) => void;
 
-  constructor(private readonly him: Hero, /** his finished head, whose hat it is */ private readonly head: Worn | null, boy: Hero, zhen: Hero) {
+  constructor(private readonly him: Hero, /** his finished head, whose hat it is */ private readonly head: Worn | null, private readonly boy: Hero, private readonly zhen: Hero) {
     const iron = new THREE.MeshStandardNodeMaterial({ color: 0x26282b, roughness: 0.6, metalness: 0.5 }), flat = new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0));
     this.signs = SIGNS.map((s) => {
       const at = new THREE.Group(), color = new THREE.Color(s.color), tubes = new THREE.MeshBasicNodeMaterial({ map: letters(s.han, s.w, s.h, s.color), transparent: true, depthWrite: false }), rim = new THREE.MeshBasicNodeMaterial({ color });
@@ -65,7 +68,7 @@ export class Defeat {
     this.slice = head?.slice() ?? straw();
     if (head) this.shear = throughBrim(him, zhen, this.slice.position);
     head?.hat(true);
-    this.group.add(this.slice);
+    this.group.add(this.slice, this.contacts.mesh);
     this.keepsake = new Keepsake(boy);
     { const g = new THREE.BufferGeometry(), at = new THREE.BufferAttribute(new Float32Array(TAIL * 6), 3), idx: number[] = []; at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); for (let i = 0; i < TAIL - 1; i++) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); g.setIndex(idx); this.scarf = new THREE.Mesh(g, new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.85, 0.045, 0.03), side: THREE.DoubleSide })); this.group.add(this.scarf); }
     this.glass = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.07), new THREE.MeshBasicNodeMaterial({ color: 0xff5a3c }), SHARDS); this.glass.frustumCulled = false; this.group.add(this.glass, this.lamp);
@@ -77,10 +80,12 @@ export class Defeat {
   }
 
   /** `t`: the scene's time; `base`: where the roof's middle is; `lit`: how far each sign is lit. After the bodies are drawn */
-  draw(t: number, base: P3, lit: readonly number[]): void {
+  draw(t: number, base: P3, lit: readonly number[], deck: Pick<Pose, 'rot'>): void {
     this.group.position.set(base.x, base.y, base.z); this.group.updateMatrixWorld(true);
     this.shear?.(t);
-    this.straw(t); this.tail(t); const gone = t > T3.black;
+    this.straw(t);
+    this.contacts.draw(t, deck, this.him, this.zhen, this.boy, this.keepsake.centre);
+    this.tail(t); const gone = t > T3.black;
     this.signs.forEach((s, i) => {
       s.at.visible = !gone; const k = lit[i], on = k <= 0 ? 0 : k < 1 ? (Math.sin(t * 190) > 0 ? k : 0.1) : 1;
       s.tubes.color.setScalar(0.05 + 1.5 * on); s.rim.color.copy(s.color).multiplyScalar(0.04 + 1.3 * on);

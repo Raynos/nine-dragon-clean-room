@@ -1,0 +1,32 @@
+import { Group, type InstancedBufferGeometry, Quaternion, Vector3 } from 'three/webgpu';
+import { expect, it } from 'vitest';
+import { RoofShade } from '../../src/film/roof-shade';
+import { PICKS, ROUND, SLICE, T3 } from '../../src/film/scenes/c03';
+import { HO } from '../../src/foes/clips/crew';
+import { create } from '../../src/hero/hero';
+
+it('lays one batch of contacts across the roof and releases the chip shadow as Ho lifts it', () => {
+  const floor = new Group(), contacts = new RoofShade(), { mesh } = contacts;
+  floor.rotation.y = ROUND;
+  floor.position.set(-7, 252, 84);
+  floor.add(mesh);
+  const body = create(HO.params, HO.seed, 'hero', { outfit: HO.outfit });
+  body.group.position.copy(floor.position);
+  const rot = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), .035);
+  const g = mesh.geometry as InstancedBufferGeometry;
+  const down = new Vector3(-1, .015, 5).applyQuaternion(rot).add(floor.position);
+  const draw = (t: number, at = down) => contacts.draw(t, { rot }, body, body, body, at);
+  draw(.5); expect(g.instanceCount).toBe(12);
+  draw(SLICE); expect(mesh.visible).toBe(false);
+  draw(PICKS); expect(mesh.visible).toBe(true);
+  const spot = new Vector3().fromBufferAttribute(g.attributes.iAt, 6).applyMatrix4(mesh.matrixWorld);
+  const local = spot.sub(floor.position).applyQuaternion(rot.clone().invert());
+  expect(local.x).toBeCloseTo(-1, 5);
+  expect(local.z).toBeCloseTo(5, 5);
+  expect(local.y).toBeGreaterThan(0);
+  expect(local.y).toBeLessThan(.002);
+  const shadows = g.instanceCount;
+  draw(PICKS + .6, down.clone().add(new Vector3(0, .87, 0)));
+  expect(g.instanceCount).toBe(shadows - 1);
+  draw(T3.black); expect(g.instanceCount).toBe(0);
+});

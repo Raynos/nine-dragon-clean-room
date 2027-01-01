@@ -26,7 +26,7 @@ export function defeatLight(deck: Pick<Deck, 'point'>, tao: Hero, zhen: Hero, ho
   const a = new Vector3(), b = new Vector3();
   return (t: number): Filmed | null => {
     if (t >= T3.black) return null;
-    if (t >= T3.ho) return { eye: deck.point(-3.5, 4.6), faces: [guard.getWorldPosition(a)], up: .08, much: .31 };
+    if (t >= T3.ho) return { eye: deck.point(-2, 7), faces: [guard.getWorldPosition(a)], up: -.045, much: .34 };
     if (t >= T3.fall) return null;
     if (t >= T3.hat && t < T3.point) return { eye: deck.point(.4, -5.1), faces: [courier.getWorldPosition(a)], up: .015, much: .73 };
     if (t >= T3.words && t < T3.down) return { eye: deck.point(-2.7, -2.6), faces: [officer.getWorldPosition(b)], up: .21, much: .64 };

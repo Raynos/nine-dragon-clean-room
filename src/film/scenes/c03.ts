@@ -79,7 +79,13 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     hero: [{ t: 0, at: 'zhen:eyes' }, { t: SLICE + 0.1, at: [HE - 0.5, 1.45, Z + 0.3] }, { t: SLICE + 1.5, at: 'zhen:eyes' }],
     zhen: [{ t: 0, at: 'hero:eyes' }, // Only look away from him on “second post”. Hold his eyes on “mine”.
       { t: T.words + 1.7, at: [LIP + 4, -.5, Z + 2.8] }, { t: T.words + 2.82, at: 'hero:eyes' }, { t: T.cut + 0.3, at: [LIP + 3, -12, Z] }, { t: T.boot - 0.2, at: 'hero:chest' }, { t: T.off + 0.4, at: [6, -26, 1.2] }, { t: T.ho + 0.3, at: null }],
-    ho: [{ t: 0, at: 'hero:chest' }, { t: T.ho, at: STRAW }, { t: PICKS + .09, at: 'ho:handL' }],
+    // The solver aims the head before the seated pose is applied.
+    // Lead the hand with the chin, then bring the pupils to the chip.
+    ho: [
+      { t: 0, at: 'hero:chest' }, { t: T.ho, at: STRAW },
+      { t: PICKS + .16, at: [1.48, 1.57, HATCH - .37], eyes: 'ho:handL' },
+      { t: PICKS + .43, at: [1.48, 1.57, HATCH - .37], eyes: [1.045, 1.53, HATCH - .175] },
+    ],
   },
   gestures: {},
   faces: {
@@ -111,6 +117,7 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
       { t: T.boot, pose: { wideEyes: .48, browSad: .52, jaw: .25 } },
       { t: T.ho, pose: { browSad: .52, squint: .18, press: .24 } },
       { t: PICKS, pose: { browSad: .48, browUpR: .27, jaw: .16 } },
+      { t: PICKS + .69, pose: { browSad: .51, press: .19, wideEyes: .18 } },
     ],
   },
   stances: {

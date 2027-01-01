@@ -82,7 +82,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
         p.show(a, dt * scenes.pace, air, fresh, touch);
       }
       films(bounce(t), g);
-      if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3]); }
+      if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3], g.deck!.pose); }
       if (can) { const b = acting.get('bucket'); can.mesh.visible = !!b; if (b && can.roll(g.deck!.pose, b.pos)) g.sound(can.impact, b.pos); }
     },
     lens(dt): Lens | null {

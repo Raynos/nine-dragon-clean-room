@@ -4,7 +4,7 @@ import { HAT, sliceGeometry } from '../../src/faces/hat';
 import { RealPerson } from '../../src/film/cast';
 import { Keepsake } from '../../src/film/keepsake';
 import { C03, PICKS, ROUND, T3 } from '../../src/film/scenes/c03';
-import { HO } from '../../src/foes/clips/crew';
+import { HO, lidOf } from '../../src/foes/clips/crew';
 import { create, type Hero } from '../../src/hero/hero';
 import { Score } from '../../src/scene/score';
 import { edges } from '../../src/scene/shot';
@@ -31,7 +31,7 @@ it('settles on the tilted roof and lifts with both pads, never passing through t
     const rot = new Quaternion().setFromAxisAngle(roll, angle);
     const normal = up.clone().applyQuaternion(rot);
     const live = { aspect: 1.6, hero, base: { ...zero, yaw: ROUND }, grade: { x: Math.tan(angle), z: 0 } };
-    let held = 0, lowest = 1, snap = 0, pad = 0, floor = 1, bend = 0;
+    let gaze = 0, held = 0, lowest = 1, snap = 0, pad = 0, floor = 1, bend = 0;
     const previous = new Vector3();
     for (let i = -34; i <= 33; i++) {
       const t = PICKS + i / 30, a = score.actor('ho', t, live);
@@ -56,6 +56,17 @@ it('settles on the tilted roof and lifts with both pads, never passing through t
       if (i >= 0) { held++; pad = Math.max(pad, Math.sqrt(Math.max(...near))); }
       bend = Math.max(bend, p.set(0, 1, 0).transformDirection(wrist.matrixWorld)
         .angleTo(wrist.getWorldPosition(q).sub(new Vector3().setFromMatrixPosition(fore.matrixWorld))));
+      if (i >= 22) {
+        const face = ho.body.anim.face, head = bones[rig.id.head], q = head.getWorldQuaternion(new Quaternion()).invert();
+        const from = bones[rig.id.eyeL].getWorldPosition(new Vector3()).lerp(bones[rig.id.eyeR].getWorldPosition(p), .5);
+        const at = centre.clone().sub(from).applyQuaternion(q);
+        const yaw = Math.atan2(at.x, at.z), pitch = -Math.atan2(at.y, Math.hypot(at.x, at.z));
+        gaze = Math.max(gaze, Math.abs(yaw - face.eyeYaw), Math.abs(pitch - face.eyePitch));
+        const view = score.lens(t, live);
+        const lip = lidOf(ho.body)!.localToWorld(new Vector3(0, 0, .15));
+        expect(edges(view, { at: from, r: .01 }, live.aspect).high)
+          .toBeLessThan(edges(view, { at: lip, r: .01 }, live.aspect).low);
+      }
       for (const aspect of [1.6, 402 / 874]) {
         const lens = score.lens(t, { ...live, aspect });
         const edge = edges(lens, { at: centre, r: .016 }, aspect);
@@ -64,6 +75,7 @@ it('settles on the tilted roof and lifts with both pads, never passing through t
         expect(Math.max(edge.right, -edge.left, edge.high, -edge.low), `at ${t}, ${aspect}`).toBeLessThan(1);
       }
     }
+    expect(gaze).toBeLessThan(.11);
     expect(held).toBeGreaterThan(10);
     expect(snap).toBeLessThan(.001);
     expect(pad).toBeLessThan(.002);
