@@ -1,3 +1,3 @@
 # Structural architectural model inventory
 
-Twenty original standalone GLB designs, counted directly from model-file geometry. Every file, geometry hash, and independently normalized primitive-shape hash is distinct across the current bank. No LOD or size variant counts. The inventory does not claim world placement, installed models, source runtime changes, or hardware acceptance. Local GLB dimensions and embedded materials are reusable data only.
+Twenty-five independently authored standalone GLB design families. All file, geometry and normalized per-primitive shape hashes are distinct across this bank; five transport structures are added to the first twenty. Unique mesh triangles are separate from scene-node instanced triangles. No size/LOD or placement count. No source-world, runtime, collision, hardware or gameplay acceptance is claimed.

@@ -1,12 +1,13 @@
 {
   "scope": "Source-independent canonical GLB inventory, measured directly from standard embedded GLB bytes. No source world IDs, placements, original physical or runtime data, source screenshots, collision/gameplay or hardware acceptance. No size or LOD variants counted.",
-  "canonicalDesigns": 20,
-  "standardGLBFiles": 20,
-  "canonicalTriangles": 79744,
-  "standardGLBBytes": 6677472,
-  "distinctFileSHAs": 20,
-  "distinctGeometrySHAs": 20,
-  "distinctNormalizedPerPrimitiveShapeSHAs": 20,
+  "canonicalDesigns": 25,
+  "standardGLBFiles": 25,
+  "canonicalUniqueMeshTriangles": 83700,
+  "canonicalSceneNodeInstanceTriangles": 120020,
+  "standardGLBBytes": 7816568,
+  "distinctFileSHAs": 25,
+  "distinctGeometrySHAs": 25,
+  "distinctNormalizedPerPrimitiveShapeSHAs": 25,
   "olderH7H8ExactFileOrGeometryOverlap": 0,
   "models": [
     {
@@ -17,9 +18,10 @@
       "sha256": "00d6e892407128b00b2260a26d7e9ff481aeb8341c4f56fd4ac3261bc2fc58ac",
       "geometrySHA256": "39f6471955361dd7a2757255fc5b09233c17a59f1e3a104d77a04a5f70f4127c",
       "normalizedPerPrimitiveShapeSHA256": "15289ff14666bf758686444806e866b393a31b16c838d4d79eb7bf742417702f",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 701296,
       "indexedTriangles": 6464,
+      "sceneNodeInstanceTriangles": 6464,
       "meshLocalBoundsM": [
         [
           -3.75,
@@ -48,9 +50,10 @@
       "sha256": "c6b3450e142843a440f3fd2ddd98884114f282ea2d5893429a4db337e606dc6b",
       "geometrySHA256": "b8b80c70046f551efc17abe856b1a29babb0b3fcf6f7a3526b7e5bce3f5f5666",
       "normalizedPerPrimitiveShapeSHA256": "ea939e7e22cc13bab1363ffd9d7a0ec33c4dd4d88b847570c704d5d501306d0f",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 749836,
       "indexedTriangles": 6912,
+      "sceneNodeInstanceTriangles": 6912,
       "meshLocalBoundsM": [
         [
           -4.400000095367432,
@@ -79,9 +82,10 @@
       "sha256": "8b53522daa246471432e8ac0746e51c746ae51f74b988f2cec025df08d28da5c",
       "geometrySHA256": "ad8aeb06353c8b21298542d68d677ecd1f86884b58d55e7c2e5572038b02896f",
       "normalizedPerPrimitiveShapeSHA256": "2a02c249abb312b9f4687dc382b0eeda9316c549fe80c510d28099c88507c57e",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 665084,
       "indexedTriangles": 6128,
+      "sceneNodeInstanceTriangles": 6128,
       "meshLocalBoundsM": [
         [
           -6,
@@ -110,9 +114,10 @@
       "sha256": "5622924007e78ee270436c29caf2303620c578c5c1c7711f29f19b7c60dcddf5",
       "geometrySHA256": "6227242ad9f21facf55e58044f8d3117c69bcb4794bb2e7a33123ae90bf2bf22",
       "normalizedPerPrimitiveShapeSHA256": "9d2445ffca9e11b8937669eed930dfe763baac27ee879cd12247ec303c5503f7",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 798160,
       "indexedTriangles": 7360,
+      "sceneNodeInstanceTriangles": 7360,
       "meshLocalBoundsM": [
         [
           -0.699999988079071,
@@ -141,9 +146,10 @@
       "sha256": "2e93796b354d0310bbaa560fc3d92132cb57fea349226d7615d51cea14b4cb57",
       "geometrySHA256": "625971f706af4f5178ede770361b1f3a4f22a6f0e2956e7eb32ee81b75537bd8",
       "normalizedPerPrimitiveShapeSHA256": "31397d5befdb551fcb1b6bbf237eb2d5e07afd88a40f29cc83f8f34f43574eae",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 1122896,
       "indexedTriangles": 10368,
+      "sceneNodeInstanceTriangles": 10368,
       "meshLocalBoundsM": [
         [
           -0.75,
@@ -172,9 +178,10 @@
       "sha256": "df91190da56e84319e21c3d46f6fe303c298bc1c99f63ea38fe5c825b46af845",
       "geometrySHA256": "f667c6615c7b34d6ddda647cacffe83df46ad05c902ad5bf4665b594c29c0acf",
       "normalizedPerPrimitiveShapeSHA256": "12fd935063b919251893717879a578c2e8a38089e2d0fe3255341ab958db78dc",
-      "localNodeTransformSHA256": "cf97d3442c66c158611b9e8a3bb2755b1dd8b4414e28ffe5c79ea1f75b71ab82",
+      "localNodeTransformSHA256": "fafdc1f8241cef6c544bc80a82a027b4e153ec1493123c798334e295bb89c959",
       "bytes": 427596,
       "indexedTriangles": 9600,
+      "sceneNodeInstanceTriangles": 9600,
       "meshLocalBoundsM": [
         [
           -4,
@@ -203,9 +210,10 @@
       "sha256": "e88d39e1ce86cf9158d84d75b775de1f02845a2d5897050ae41eba902e35cdba",
       "geometrySHA256": "a67a9e29e56bef221a209b2005e60f429767f6629e8fc8e86dd7dab3fc2eb2c3",
       "normalizedPerPrimitiveShapeSHA256": "f1697202304c5de4f686983142184a7ac19e2cb36148f36bcd6bbd7fdf01ac22",
-      "localNodeTransformSHA256": "cf97d3442c66c158611b9e8a3bb2755b1dd8b4414e28ffe5c79ea1f75b71ab82",
+      "localNodeTransformSHA256": "fafdc1f8241cef6c544bc80a82a027b4e153ec1493123c798334e295bb89c959",
       "bytes": 413356,
       "indexedTriangles": 9472,
+      "sceneNodeInstanceTriangles": 9472,
       "meshLocalBoundsM": [
         [
           -1.8650000095367432,
@@ -234,9 +242,10 @@
       "sha256": "7aede0ad6458de4cee977ee785ed2d70a1b77eec76e34ecc2bf528f8fb03b6ab",
       "geometrySHA256": "cd3d7cd4344580edfcd26ecfa924f11b39325efbbfa030af0db6b0032bdf3a65",
       "normalizedPerPrimitiveShapeSHA256": "b85fc6b1b55f001bf64927d803dbca87b575020890417c100ee4e7c30a8feee7",
-      "localNodeTransformSHA256": "cf97d3442c66c158611b9e8a3bb2755b1dd8b4414e28ffe5c79ea1f75b71ab82",
+      "localNodeTransformSHA256": "fafdc1f8241cef6c544bc80a82a027b4e153ec1493123c798334e295bb89c959",
       "bytes": 378796,
       "indexedTriangles": 8000,
+      "sceneNodeInstanceTriangles": 8000,
       "meshLocalBoundsM": [
         [
           -4.01200008392334,
@@ -265,9 +274,10 @@
       "sha256": "319419bddf4639667a531d8e3a77eca1b2a95e81840063a3b5129425d1f25125",
       "geometrySHA256": "21baced3be905f7790763eadb9c60fa547749e99a2a470e5dfd487e6cb371d41",
       "normalizedPerPrimitiveShapeSHA256": "9d43b0bc79a1fb019c537b29b0e1cae0904114aefdf3895aedd8457d29d2aa34",
-      "localNodeTransformSHA256": "d8bbd42627b553d404f213964b6c2f75c81ecf213b0d535e1f636a0823638856",
+      "localNodeTransformSHA256": "7abf3d9d5b6ce4937b37452531fb51aba76be557cd71d3196c753222886b88bf",
       "bytes": 488828,
       "indexedTriangles": 9792,
+      "sceneNodeInstanceTriangles": 9792,
       "meshLocalBoundsM": [
         [
           -0.44999998807907104,
@@ -296,9 +306,10 @@
       "sha256": "962d0ec4e2a71abce053dd1f616dbc2443bb133df7a52bda347b40aa7e67e6bd",
       "geometrySHA256": "b5b8ac09ca90a5bd2a395a630e04034605e627b7e22b5f901e51c31340f675a2",
       "normalizedPerPrimitiveShapeSHA256": "f6577cd0ec17010f205a8843096edbd67c104db5b4e16073bab5ee40595bf15c",
-      "localNodeTransformSHA256": "cf97d3442c66c158611b9e8a3bb2755b1dd8b4414e28ffe5c79ea1f75b71ab82",
+      "localNodeTransformSHA256": "fafdc1f8241cef6c544bc80a82a027b4e153ec1493123c798334e295bb89c959",
       "bytes": 85748,
       "indexedTriangles": 160,
+      "sceneNodeInstanceTriangles": 160,
       "meshLocalBoundsM": [
         [
           -1.1399999856948853,
@@ -327,9 +338,10 @@
       "sha256": "5617e283999be81d7d22c608173e260f4a458e667d948e2ee3e9ea22b04f7843",
       "geometrySHA256": "7b4475e2a04d2f90b377b7f20bfdce155b9bd987c445e70c32c337eb55a68c50",
       "normalizedPerPrimitiveShapeSHA256": "1377200daed22e755b125252cc92db8018b7d791038ce609889eee2f1e9db9b7",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 41256,
       "indexedTriangles": 348,
+      "sceneNodeInstanceTriangles": 348,
       "meshLocalBoundsM": [
         [
           -1.399999976158142,
@@ -359,9 +371,10 @@
       "sha256": "de7621919448155d0a4033d6d586badfdaacb1ae072863954ad0c4e24d2171f9",
       "geometrySHA256": "17c3d5a860b034f820d16c147137b31f477a44a62fa0d2cc17047fd78f04394e",
       "normalizedPerPrimitiveShapeSHA256": "1d53664c38dbca7f368d129f48937a8bbfd690cedcc126a4db535970111cdff2",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 36468,
       "indexedTriangles": 304,
+      "sceneNodeInstanceTriangles": 304,
       "meshLocalBoundsM": [
         [
           -4.5,
@@ -391,9 +404,10 @@
       "sha256": "97c244fb5c177e79e8cb2190c90f9a51b48ccb9e882e3aa96dfcebec3ac4a2a1",
       "geometrySHA256": "c8a1b6f25b4aeb1d8f2fa249e1c4e5dc0ec78e0e1a7aea2e863c6a33a4ce738c",
       "normalizedPerPrimitiveShapeSHA256": "985a2bdcd875a2df46f10093dae6ef8407eef0ada226abf09e6b68874fdfb173",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 24300,
       "indexedTriangles": 192,
+      "sceneNodeInstanceTriangles": 192,
       "meshLocalBoundsM": [
         [
           -3,
@@ -423,9 +437,10 @@
       "sha256": "50b784aff07f93f7dcf978e6ebdbf1bfb7fcd07e259aafedd1b0fcd4c89ffdc3",
       "geometrySHA256": "59abd59851883d60ac5ab5caaa5d3c8b9ca4a06028661bfe683efbc02ac4eb10",
       "normalizedPerPrimitiveShapeSHA256": "9131d599094f71b813d8645922f4e81449ef77d7d2c91294aa5f8042c5ec2347",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 51632,
       "indexedTriangles": 444,
+      "sceneNodeInstanceTriangles": 444,
       "meshLocalBoundsM": [
         [
           -1.7999999523162842,
@@ -455,9 +470,10 @@
       "sha256": "b6f198e76f5d88df271f53306f3229a3500eef75538674466704f2fd6d67b6d5",
       "geometrySHA256": "5cbf69bac05dfc1e3945a511d2e744028bf4cfbbdcbcb6303e8b00ef3cda5e61",
       "normalizedPerPrimitiveShapeSHA256": "cb4a2c17bc2608efdb432c642fe901254b068e36ab85c067835b283586f966d1",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 34276,
       "indexedTriangles": 284,
+      "sceneNodeInstanceTriangles": 284,
       "meshLocalBoundsM": [
         [
           -2.75,
@@ -487,9 +503,10 @@
       "sha256": "8c273178aa3ac5786ea4cd01907bc07ccfec6b96126d7739c749da97dd062e5d",
       "geometrySHA256": "44147ab2026915e893651bc560562c6f3baaf19c4cf91b176bd2df7d8ea23464",
       "normalizedPerPrimitiveShapeSHA256": "5196e2972f7864a93c19e009a33aa3c3b0af729367d52c3259084d5c24b05e99",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 104808,
       "indexedTriangles": 396,
+      "sceneNodeInstanceTriangles": 396,
       "meshLocalBoundsM": [
         [
           -10.24050235748291,
@@ -519,9 +536,10 @@
       "sha256": "06322980125d3dd749a66db395dfa4218d40da6706549a669c008421cc265990",
       "geometrySHA256": "1c82e77865c6f0db4f34f9722e3fa686a397dda2a2e32ca4a46b26c1011b2c11",
       "normalizedPerPrimitiveShapeSHA256": "7d92f4c15b29892f6295003f9333ee3bdbda1c15d396ed025f7c20936253783d",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 131888,
       "indexedTriangles": 700,
+      "sceneNodeInstanceTriangles": 700,
       "meshLocalBoundsM": [
         [
           -31.98081398010254,
@@ -551,9 +569,10 @@
       "sha256": "f418b50b23a3c46940c5e112ca966b90cc7e0edfe30a4f2b3ad0e2a98570c2c6",
       "geometrySHA256": "750a144a80fcbd512c4af5cbbf1e7e025f4d6197e59139e99b4ac69e073c1584",
       "normalizedPerPrimitiveShapeSHA256": "668a24d4d4d27a1dee67c9f65ab7ede07e02265c333baf984bda7778420af4a9",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 145420,
       "indexedTriangles": 1004,
+      "sceneNodeInstanceTriangles": 1004,
       "meshLocalBoundsM": [
         [
           -1.2595000267028809,
@@ -583,9 +602,10 @@
       "sha256": "32a7595fe464d92b5368e3c04ea538922b34f345c627063dd6931e8fa24850d4",
       "geometrySHA256": "af4fc3b3d9612fa73cbd44e51eb1749ba396b44e5c8bb0d4838b6525da4cdd54",
       "normalizedPerPrimitiveShapeSHA256": "64981e392e3f3ca4f50daa1471a0996f81cfe8affa0909493eca4f47a346432b",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 95380,
       "indexedTriangles": 332,
+      "sceneNodeInstanceTriangles": 332,
       "meshLocalBoundsM": [
         [
           -4,
@@ -615,9 +635,10 @@
       "sha256": "a2b4be93eba6365273a94e447c1245797a718329ba565e4fb03af36f3f528638",
       "geometrySHA256": "90c721de2a45f055ade9676e80a68489a927b12053ae3a8f986bd603b53f65da",
       "normalizedPerPrimitiveShapeSHA256": "0172bbbecc9f5b7107c32837aa12c5949201dc8dffd463294220d785c504d09c",
-      "localNodeTransformSHA256": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+      "localNodeTransformSHA256": "d6a9b59ecb451783b13f87fa2490b345d4c335e688b9b7f659f95c63df2917c0",
       "bytes": 180448,
       "indexedTriangles": 1484,
+      "sceneNodeInstanceTriangles": 1484,
       "meshLocalBoundsM": [
         [
           -53.70537567138672,
@@ -635,6 +656,165 @@
         "segmented-vertical-steel-mast_outer",
         "segmented-vertical-steel-mast_bevel",
         "segmented-vertical-steel-mast_shadowfield"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-transport-architecture",
+      "path": "city-2-v31-jan01-hour9-generic-transport-architecture/models/gabled-open-crossing-bridge-canopy.glb",
+      "canonicalDesignKey": "transport-architecture/gabled-open-crossing-bridge-canopy",
+      "role": "canonical-design",
+      "sha256": "22a6e262e79550c43315b1c1826727187e5bd36cc05e6a7a5d5d4f86d3f549aa",
+      "geometrySHA256": "1b0332ac6d26ca75fa8196d001938e2087d8d54fb7d61c06e71082ebea0ba12e",
+      "normalizedPerPrimitiveShapeSHA256": "cec0a4097db0961d213fa20b766179e95a5a7bbf4dc65cd8357ff4845752d8fa",
+      "localNodeTransformSHA256": "f9a411a189b58ceeaf8dbb56775ba7d0abf1327a772a57e7f5d5953fb19ddfe6",
+      "bytes": 272612,
+      "indexedTriangles": 1160,
+      "sceneNodeInstanceTriangles": 11960,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "riveted-iron",
+        "brown-oxide-zinc",
+        "silver-weathered-zinc"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-transport-architecture",
+      "path": "city-2-v31-jan01-hour9-generic-transport-architecture/models/hewn-timber-slipway-ridge-gantry.glb",
+      "canonicalDesignKey": "transport-architecture/hewn-timber-slipway-ridge-gantry",
+      "role": "canonical-design",
+      "sha256": "10e09f614ececa6fd540c7877d7236ccc0a121fb9ce2eb95c0873af49f7492d2",
+      "geometrySHA256": "a4335c94a27351c916bed11297e040e7b0ddabef278992b2969529d647e3ebb3",
+      "normalizedPerPrimitiveShapeSHA256": "81a0c29e74ca9762f57fc408437989c8bc8284c0e8adcf8616e69f208ebb61e6",
+      "localNodeTransformSHA256": "3cd590d379d99927c523efba7bf19e92d594094dd6ed4a459d1cb3d482db145e",
+      "bytes": 63820,
+      "indexedTriangles": 112,
+      "sceneNodeInstanceTriangles": 784,
+      "meshLocalBoundsM": [
+        [
+          -0.45270097255706787,
+          -0.5,
+          -0.45270097255706787
+        ],
+        [
+          0.45270097255706787,
+          0.5,
+          0.45270097255706787
+        ]
+      ],
+      "materialNames": [
+        "charred-timber"
+      ],
+      "embeddedImageCount": 2,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-transport-architecture",
+      "path": "city-2-v31-jan01-hour9-generic-transport-architecture/models/suspended-riveted-station-canopy.glb",
+      "canonicalDesignKey": "transport-architecture/suspended-riveted-station-canopy",
+      "role": "canonical-design",
+      "sha256": "11440044ec4ff9d318c71fcef1aad95a4fa8be18c91c55e86e3590bc4f8c8082",
+      "geometrySHA256": "41814ca04520a8d9323c79470ccd86a2d87ede5514e7475b8711982e256aa031",
+      "normalizedPerPrimitiveShapeSHA256": "d4977b11fab2c969868dcb5c50a6c3e501946a1d8ca4aafbec499bd22c1ab1d2",
+      "localNodeTransformSHA256": "c3bdc6d68e759c4e7dcff95efe50782d3a1d8c171b6aeb3e1a100587f5fc3578",
+      "bytes": 312012,
+      "indexedTriangles": 872,
+      "sceneNodeInstanceTriangles": 14260,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "oxide-green-iron",
+        "slate-galvanized",
+        "weathered-fascia",
+        "red-enameled-iron"
+      ],
+      "embeddedImageCount": 8,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-transport-architecture",
+      "path": "city-2-v31-jan01-hour9-generic-transport-architecture/models/timber-post-market-lean-to.glb",
+      "canonicalDesignKey": "transport-architecture/timber-post-market-lean-to",
+      "role": "canonical-design",
+      "sha256": "8a9e9b08b3fd6da043d88132af0aa7bc06b68eed8d6e479d895f605c499ee1e9",
+      "geometrySHA256": "e881fcb608ad7cb3525d3b10d153c82cb4aac781c5d1d94ad7248773ea0f1059",
+      "normalizedPerPrimitiveShapeSHA256": "f3165b5a9a4042fb99b89cd5bcaa51538eff2fdc0394665d1ec1a08103781ab8",
+      "localNodeTransformSHA256": "584bd721630a308132df9f1d93e4ae61b3d0087ead90b9b3d1ab46200d00a144",
+      "bytes": 253428,
+      "indexedTriangles": 996,
+      "sceneNodeInstanceTriangles": 3376,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "aged-dark-timber",
+        "silver-weathered-zinc",
+        "brown-oxide-zinc"
+      ],
+      "embeddedImageCount": 6,
+      "externalResourceURI": false
+    },
+    {
+      "bank": "city-2-v31-jan01-hour9-generic-transport-architecture",
+      "path": "city-2-v31-jan01-hour9-generic-transport-architecture/models/upper-cantilever-rain-hood.glb",
+      "canonicalDesignKey": "transport-architecture/upper-cantilever-rain-hood",
+      "role": "canonical-design",
+      "sha256": "277ea71babd4995ec0c669c5779a47ecf21533d44f8d2626fbf37b67d72406dd",
+      "geometrySHA256": "8af10e4dc19df33095261915d70e20387e7b2e7b0e8275f85e9fd60ab0ccd520",
+      "normalizedPerPrimitiveShapeSHA256": "4930c6273c70df7f7f3364e713e0cc33c689bd0b571dbfacd48609dd6cf6952a",
+      "localNodeTransformSHA256": "45ae9ceee9b938e5255a3a315f2c2d0aa940f0f97304e5b246b6930417502fea",
+      "bytes": 237224,
+      "indexedTriangles": 816,
+      "sceneNodeInstanceTriangles": 9896,
+      "meshLocalBoundsM": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "materialNames": [
+        "slate-galvanized",
+        "weathered-fascia",
+        "oxide-green-iron"
       ],
       "embeddedImageCount": 6,
       "externalResourceURI": false
