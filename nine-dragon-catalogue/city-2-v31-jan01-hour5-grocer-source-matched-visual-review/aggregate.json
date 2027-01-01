@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL_SOURCE_CPU_MATCHED_ENTRY_COMPLETED_VISUALLY_REVIEWED",
+  "actualOriginalRoomSourceGeometryMatched": true,
+  "actualOriginalStockScanColoursPreservedOffline": true,
+  "sameSourceOriginalFixturePositionsAndLampLocations": true,
+  "sameMatchedNativeOfflineCameraAndLight": true,
+  "offlineRenderResolutionPerFrame": [
+    1320,
+    840
+  ],
+  "offlineCyclesCPUSamplesPerFrame": 160,
+  "originalSourceStockAndCandidateFrameCount": 2,
+  "actualSourceNoncandidateGeometryByteExact": true,
+  "visualAssessment": "Local shelf and jar geometry and joinery clearly improved over original box-like source furniture; some fruit/sack arrangement remains overly tidy, original price-placard role should be retained in next refinement. No final AAA/gameplay/production acceptance claim.",
+  "newModelCountInThisVisualAddendum": 0,
+  "fullGameOrNativeGPUProof": false,
+  "privateExactPrimaryVisualReceiptSHA256": "743f2ec0f92ccd72acc72cc92ac9f5538b2cae4e419471f0c4b76386f24d41b1",
+  "originalFrozenModelPublicManifestSHA256": "df95cac203fac330384889e1f7d1447e480757c1f690dfbeb1ae4fc928445bf6"
+}
