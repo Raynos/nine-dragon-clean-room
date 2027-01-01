@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic urban architectural bridge, major undercroft, raised miter and waterfront frontage assemblies. Standalone models only; actual local geometry checks do not imply game placement, structural engineering, gameplay or game collision.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 32124,
+  "closedPositiveConstructionComponents": 1439,
+  "localOpeningAndRouteChecks": 60,
+  "totalGLBBytes": 4594464,
+  "models": [
+    {
+      "file": "01-stepped-cliff-bridge-two-level-occupied-anchors.glb",
+      "sha256": "2a4e6a8b61b4015cf5767a0582f71f325e1a482ba7418ddafa8685c42ecce809",
+      "bytes": 747576,
+      "triangles": 4132,
+      "closedPositiveConstructionComponents": 239,
+      "genericLocalOpeningAndRouteChecks": 35,
+      "embeddedOriginalProceduralPBRMaps": 30,
+      "localBoundsM": [
+        [
+          -11.199999809265137,
+          0.0,
+          -3.5950000286102295
+        ],
+        [
+          11.170000076293945,
+          9.515000343322754,
+          3.4649999141693115
+        ]
+      ],
+      "actualGeometryDigest": "527e431190c5af834f605254367ceb1e384db24ff5bbd64ef5a26549c0705441",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-three-bay-undercroft-salvage-storage-architecture.glb",
+      "sha256": "94b1e94941ee6e397304607004c09fe2ce304ec505bfb0fbeb4d991a89e61f71",
+      "bytes": 558916,
+      "triangles": 2240,
+      "closedPositiveConstructionComponents": 112,
+      "genericLocalOpeningAndRouteChecks": 4,
+      "embeddedOriginalProceduralPBRMaps": 26,
+      "localBoundsM": [
+        [
+          -13.640000343322754,
+          0.0,
+          -5.574999809265137
+        ],
+        [
+          13.640000343322754,
+          8.34000015258789,
+          4.510000228881836
+        ]
+      ],
+      "actualGeometryDigest": "f46be8e7a4e471c31aea6e648e90c2f9b13225558d3396b65062808310c799b4",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-two-leg-mitered-raised-timber-trestle-route.glb",
+      "sha256": "e789dc34082af06106a6325feef1c4dec3af2f041b9dd4a3e1002331d655cb92",
+      "bytes": 923480,
+      "triangles": 7912,
+      "closedPositiveConstructionComponents": 246,
+      "genericLocalOpeningAndRouteChecks": 3,
+      "embeddedOriginalProceduralPBRMaps": 20,
+      "localBoundsM": [
+        [
+          -15.800000190734863,
+          0.0,
+          -2.9049999713897705
+        ],
+        [
+          16.029836654663086,
+          7.295000076293945,
+          9.859674453735352
+        ]
+      ],
+      "actualGeometryDigest": "4951d2e09e4b00e21aad7058e8b8b4003bc841acc91a9cc8630d5025fccc4ee6",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-waterfront-lacquer-paper-row-and-winding-gate.glb",
+      "sha256": "7985dd1a091e3f75b809e7ff9b69c425fb756cb0982b4be29554704d13987cd7",
+      "bytes": 1336336,
+      "triangles": 8844,
+      "closedPositiveConstructionComponents": 479,
+      "genericLocalOpeningAndRouteChecks": 14,
+      "embeddedOriginalProceduralPBRMaps": 46,
+      "localBoundsM": [
+        [
+          -11.899999618530273,
+          0.0,
+          -5.300000190734863
+        ],
+        [
+          17.729999542236328,
+          6.485000133514404,
+          7.400000095367432
+        ]
+      ],
+      "actualGeometryDigest": "f6443a686f2b052d58d52e9ccc3617095822d81670ba33e94779671df9387dc2",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-bent-twin-girder-bridge-and-offset-maintenance-terrace.glb",
+      "sha256": "6288fc1a6855bb825c44fffb7f86bfae2ab56a1000941d3948f370f7a991dfd3",
+      "bytes": 1028156,
+      "triangles": 8996,
+      "closedPositiveConstructionComponents": 363,
+      "genericLocalOpeningAndRouteChecks": 4,
+      "embeddedOriginalProceduralPBRMaps": 22,
+      "localBoundsM": [
+        [
+          -14.046945571899414,
+          0.0,
+          -8.655692100524902
+        ],
+        [
+          15.495699882507324,
+          8.09000015258789,
+          6.1171393394470215
+        ]
+      ],
+      "actualGeometryDigest": "3b9a336f2da219920ce32135c9072ca2c44260d63256a627d61854a013619221",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}

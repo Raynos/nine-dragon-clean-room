@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "five-tier-domestic-supper-bearing-ledge-galleries.glb",
+      "actualGLBSHA256": "e19e5693dc4edbb33b61440d1d2cb44b5004793c920216a81a73dd95f3598c3e",
+      "actualClosedComponentNodes": 1747,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "terraced-retired-tram-salvage-sorting-court.glb",
+      "actualGLBSHA256": "1439bbf383337fffcf1fe2aac87cbb4d86b78d88169982f24285c298be7d2141",
+      "actualClosedComponentNodes": 1155,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "fenced-communal-allotment-and-card-pavilion.glb",
+      "actualGLBSHA256": "c132b268f97bb52aafe3932eb8834df43f0324ff7a969e47ddfac87d867537ee",
+      "actualClosedComponentNodes": 1263,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 4.440892098500626e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "ribbon-decorated-stationary-plank-crossing-and-platforms.glb",
+      "actualGLBSHA256": "3cf73824f40b8330dde2b6f38dafa7c4e3bd366637267b28d7a52ab5c91515a5",
+      "actualClosedComponentNodes": 1162,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "three-open-eastern-mail-arrival-terrace.glb",
+      "actualGLBSHA256": "148315de0b8f4b096cff63cdd1867e1b5d9776594c3e9be6a2f56b2f93294d33",
+      "actualClosedComponentNodes": 1051,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 1.1102230246251565e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

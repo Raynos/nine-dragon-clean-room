@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "five-tier-domestic-supper-bearing-ledge-galleries.glb",
+      "SHA256": "e19e5693dc4edbb33b61440d1d2cb44b5004793c920216a81a73dd95f3598c3e",
+      "actualTriangles": 124232,
+      "sharedGeometryAccessorTuples": 25,
+      "actualPerNodeUVPrimitives": 1747,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10565945236058152,
+        0.6257145691427606,
+        1.1320482146724034
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "terraced-retired-tram-salvage-sorting-court.glb",
+      "SHA256": "1439bbf383337fffcf1fe2aac87cbb4d86b78d88169982f24285c298be7d2141",
+      "actualTriangles": 78404,
+      "sharedGeometryAccessorTuples": 29,
+      "actualPerNodeUVPrimitives": 1155,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11658990112818886,
+        0.5949333461808737,
+        1.131946512845098
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "fenced-communal-allotment-and-card-pavilion.glb",
+      "SHA256": "c132b268f97bb52aafe3932eb8834df43f0324ff7a969e47ddfac87d867537ee",
+      "actualTriangles": 86872,
+      "sharedGeometryAccessorTuples": 27,
+      "actualPerNodeUVPrimitives": 1263,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12266363391009635,
+        0.5732564008486365,
+        1.1319438288202606
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "ribbon-decorated-stationary-plank-crossing-and-platforms.glb",
+      "SHA256": "3cf73824f40b8330dde2b6f38dafa7c4e3bd366637267b28d7a52ab5c91515a5",
+      "actualTriangles": 94384,
+      "sharedGeometryAccessorTuples": 22,
+      "actualPerNodeUVPrimitives": 1162,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10643125731371517,
+        0.554490806234359,
+        1.1318475320193266
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "three-open-eastern-mail-arrival-terrace.glb",
+      "SHA256": "148315de0b8f4b096cff63cdd1867e1b5d9776594c3e9be6a2f56b2f93294d33",
+      "actualTriangles": 91372,
+      "sharedGeometryAccessorTuples": 25,
+      "actualPerNodeUVPrimitives": 1051,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12466953725367672,
+        0.6036594304647971,
+        1.1319448717974772
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}
