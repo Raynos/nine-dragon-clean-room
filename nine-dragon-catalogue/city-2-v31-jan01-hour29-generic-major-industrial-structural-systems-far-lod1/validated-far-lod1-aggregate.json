@@ -1,0 +1,171 @@
+{
+  "scope": "Three far-only optional generic source-neutral circular tessellation optimized variants of three approved dense industrial families. Existing local component counts and roles, material factors and exact actual texture map payloads identical; original source city collision, fit, gameplay and FPS not asserted. Two low-poly base designs need no forced extra LOD.",
+  "newDesignCount": 0,
+  "existingDesignVariantCount": 3,
+  "baseTriangles": 38524,
+  "lod1Triangles": 24732,
+  "triangleReductionPercent": 35.80105908005399,
+  "allLocalRoleSATAndFirstHit117Passed": true,
+  "noBroadSameDirectionCoplanarGroups": true,
+  "noGrossDetachedComponentAABBGap": true,
+  "allEmbeddedBaseNormalORMMapsExact": true,
+  "allFixedOriginalCameraVisualGatesPass": true,
+  "minimumWeightedIoU": 0.9931886792182922,
+  "maximumWeightedUnionMeanRGB8": 1.8809181451797485,
+  "maximumUnionP95RGB8": 5.0,
+  "models": [
+    {
+      "file": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+      "baseSHA256": "9b54e1b8140bb821e11f22dee05793ed6463423fc0522cccc1b31a9d063d532e",
+      "lod1SHA256": "4f4a28e34bda669c6ea944255b1cbeeceb430b8f77346e2ae6166d0d25f0053c",
+      "baseTriangles": 16672,
+      "lod1Triangles": 9472,
+      "triangleReductionPercent": 43.186180422264876,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.09242066740989685,
+              "unionP95MaxRGB": 0.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.08139864355325699,
+              "unionP95MaxRGB": 0.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9999856948852539,
+              "weightedUnionMeanMaxRGB": 0.05516759306192398,
+              "unionP95MaxRGB": 0.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9999850392341614,
+              "weightedUnionMeanMaxRGB": 0.05053618550300598,
+              "unionP95MaxRGB": 0.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+      "baseSHA256": "c6116da97397e09f6a12e3631919e5c473163f8408ea1f2b9817d8af0169c1c8",
+      "lod1SHA256": "9a390f769cf586ef0dc7e50129d7b02e044cea1846624ef0e849995379fef4c7",
+      "baseTriangles": 12848,
+      "lod1Triangles": 8816,
+      "triangleReductionPercent": 31.382316313823168,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9997314214706421,
+              "weightedUnionMeanMaxRGB": 1.8328198194503784,
+              "unionP95MaxRGB": 5.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9997263550758362,
+              "weightedUnionMeanMaxRGB": 1.055199384689331,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9976942539215088,
+              "weightedUnionMeanMaxRGB": 1.8809181451797485,
+              "unionP95MaxRGB": 5.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9977350234985352,
+              "weightedUnionMeanMaxRGB": 1.0807533264160156,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+      "baseSHA256": "eea4d5e566681c7cf1193fb4ab91053c0e155a6cd863009f1e33f8678d141af1",
+      "lod1SHA256": "d47150f515e596c6fe5f6a301463d30c6a22a0299bd05f151c063a4edb677a9a",
+      "baseTriangles": 9004,
+      "lod1Triangles": 6444,
+      "triangleReductionPercent": 28.43180808529543,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9936352968215942,
+              "weightedUnionMeanMaxRGB": 0.8351149559020996,
+              "unionP95MaxRGB": 4.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9935650825500488,
+              "weightedUnionMeanMaxRGB": 0.7089149355888367,
+              "unionP95MaxRGB": 4.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9934919476509094,
+              "weightedUnionMeanMaxRGB": 0.7976824641227722,
+              "unionP95MaxRGB": 5.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9931886792182922,
+              "weightedUnionMeanMaxRGB": 0.6504715085029602,
+              "unionP95MaxRGB": 4.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

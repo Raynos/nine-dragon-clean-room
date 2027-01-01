@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+      "actualSHA256": "9b54e1b8140bb821e11f22dee05793ed6463423fc0522cccc1b31a9d063d532e",
+      "positionWeldedActualMeshComponentCount": 226,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+      "actualSHA256": "c6116da97397e09f6a12e3631919e5c473163f8408ea1f2b9817d8af0169c1c8",
+      "positionWeldedActualMeshComponentCount": 375,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "curved-industrial-slag-rail-viaduct-and-bearing-saddles.glb",
+      "actualSHA256": "8cff08bc90af3a05efe752cfc29c7c43128aad9e42365e5c8accd2f42ea11ede",
+      "positionWeldedActualMeshComponentCount": 159,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+      "actualSHA256": "eea4d5e566681c7cf1193fb4ab91053c0e155a6cd863009f1e33f8678d141af1",
+      "positionWeldedActualMeshComponentCount": 243,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "stepped-industrial-backwall-and-interstitial-roof-thermal-service-bay.glb",
+      "actualSHA256": "37ee61a385274f055ec486344d1b7745a272b62adda24941ef2a9b880422c048",
+      "positionWeldedActualMeshComponentCount": 209,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

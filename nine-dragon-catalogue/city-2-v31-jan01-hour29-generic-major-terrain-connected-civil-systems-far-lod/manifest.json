@@ -1,0 +1,104 @@
+{
+  "scope": "Five lower-detail variants of previous independently authored standalone major terrain-connected civil systems, generic local metres. No added design families. No source game data, source geometry, source identity, placement, exact source fit, or game integration. Standard glTF binary meshes with embedded periodic PBR base-color, tangent normal, and occlusion/roughness/metallic maps. Static art, no surveyed or functioning engineering.",
+  "distinctDesignFamiliesAdded": 0,
+  "variantCount": 5,
+  "triangles": 26852,
+  "bytes": 3794720,
+  "models": [
+    {
+      "file": "open-masonry-aqueduct-arcade-far-lod.glb",
+      "sha256": "f33b1a1cd44d2efd27df2fba397a175a867293b63d823ca5720f455976cced06",
+      "triangles": 5720,
+      "bytes": 777792,
+      "localBounds": [
+        [
+          -16.25,
+          -0.15000000596046448,
+          -2.625
+        ],
+        [
+          16.25,
+          16.408971786499023,
+          2.625
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "elevated-timber-gravity-flume-trestle-far-lod.glb",
+      "sha256": "cefeccb0b750ee489a71255b45ba8f651d28b56a9018df766b7ffeba8b0058ca",
+      "triangles": 4036,
+      "bytes": 675536,
+      "localBounds": [
+        [
+          -15.4399995803833,
+          -0.1599999964237213,
+          -3.4100000858306885
+        ],
+        [
+          15.4399995803833,
+          14.763999938964844,
+          3.4100000858306885
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "cliff-pressure-main-crossover-bridge-far-lod.glb",
+      "sha256": "bacb85d27cfa50757df7de7c80bc93ffeb26ea5366d238c0749092f5e67602cf",
+      "triangles": 8604,
+      "bytes": 895268,
+      "localBounds": [
+        [
+          -17.6299991607666,
+          -0.1599999964237213,
+          -3.0999999046325684
+        ],
+        [
+          17.270000457763672,
+          13.850000381469727,
+          3.0999999046325684
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "tiered-municipal-settling-cistern-complex-far-lod.glb",
+      "sha256": "a9217a4235c2a70ea1f677c30f30e8425bd5b907f3f9667e4a3764acc3140992",
+      "triangles": 4404,
+      "bytes": 777536,
+      "localBounds": [
+        [
+          -14.579999923706055,
+          -0.18000000715255737,
+          -8.199999809265137
+        ],
+        [
+          20.18000030517578,
+          7.368971347808838,
+          7.03000020980835
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "refractory-casting-channel-service-bridge-far-lod.glb",
+      "sha256": "2e5d0146c6fc07542210bbd29a373b65cf7b06a95f611da37b3601c4857d5f5e",
+      "triangles": 4088,
+      "bytes": 668588,
+      "localBounds": [
+        [
+          -15.949999809265137,
+          -0.11999999731779099,
+          -2.4149999618530273
+        ],
+        [
+          18.969999313354492,
+          11.406661033630371,
+          2.4149999618530273
+        ]
+      ],
+      "materials": 9
+    }
+  ]
+}

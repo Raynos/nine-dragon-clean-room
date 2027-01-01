@@ -1,0 +1,166 @@
+{
+  "scope": "Exact original actual canonical vs optional static actual model CPU RGB, same 1640x1200 fixed angle raster, no source/game. Per-material draw order differs; any actual raw display differ held separately even if geometry/material equality exact.",
+  "pairs": [
+    {
+      "canonicalModel": "two-level-tea-hall-stair-frontage.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "23571dd7a57a896ac4a249df20d089d811747df9ae1f2d8f2a88af9b58a3a8d4",
+      "variantRGBHash": "23571dd7a57a896ac4a249df20d089d811747df9ae1f2d8f2a88af9b58a3a8d4",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "two-level-tea-hall-stair-frontage.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "3728e33faf0f7794f024182b7d96e3bff105c516985a9e1a9caf70cfc4b3fd39",
+      "variantRGBHash": "3728e33faf0f7794f024182b7d96e3bff105c516985a9e1a9caf70cfc4b3fd39",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "triple-bay-electrical-repair-workshop.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "6d51a3e4f67ca9d4f7c50e42f898d160572bd00e9b87c1887652e522cd76c979",
+      "variantRGBHash": "6d51a3e4f67ca9d4f7c50e42f898d160572bd00e9b87c1887652e522cd76c979",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "triple-bay-electrical-repair-workshop.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "14ac85068cbdbe178728e261d3b9cad81f1b9d3dd7b07732626cd087b62465a7",
+      "variantRGBHash": "14ac85068cbdbe178728e261d3b9cad81f1b9d3dd7b07732626cd087b62465a7",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "covered-commercial-corner-landing.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "6a37f2bfd5d9011ed89a2d1cd01a2c038d82a357fa47d5a9a8660c3d247d9859",
+      "variantRGBHash": "6a37f2bfd5d9011ed89a2d1cd01a2c038d82a357fa47d5a9a8660c3d247d9859",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "covered-commercial-corner-landing.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "177b5c56f4ed29e1b645b480440b42ac03755fb59de05f533f545e988fed9a98",
+      "variantRGBHash": "177b5c56f4ed29e1b645b480440b42ac03755fb59de05f533f545e988fed9a98",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "public-canteen-kitchen-and-dining-hall.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "89ad6119a796fac720cf80f4399a2ee7f972886f142a6380e9fcacf4e798d1c3",
+      "variantRGBHash": "89ad6119a796fac720cf80f4399a2ee7f972886f142a6380e9fcacf4e798d1c3",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "public-canteen-kitchen-and-dining-hall.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "945a359f078521e28581a57aeb3519cceba8a1755cf293a10b2fa911eb9b90d7",
+      "variantRGBHash": "945a359f078521e28581a57aeb3519cceba8a1755cf293a10b2fa911eb9b90d7",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "clinic-apothecary-waiting-corridor.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "140034d01abd01a27835178ac4ba3b0db9fce28c369464720cf1e3bbda782279",
+      "variantRGBHash": "140034d01abd01a27835178ac4ba3b0db9fce28c369464720cf1e3bbda782279",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "clinic-apothecary-waiting-corridor.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "f261dae8c5bb4ec5a31885651349a956c4e802abd5c0b619c73cb2f864719740",
+      "variantRGBHash": "f261dae8c5bb4ec5a31885651349a956c4e802abd5c0b619c73cb2f864719740",
+      "exactDisplayPass": true
+    }
+  ],
+  "allByteIdentical": true
+}

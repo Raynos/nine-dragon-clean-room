@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-breeze-masonry-gallery.glb",
+    "name": "Breeze masonry gallery",
+    "scope": "Far LOD1B variant of same original source-neutral generic repeatable architecture assembly; same local openings. Not a new design family, not source-fitted or installed/gameplay.",
+    "status": "PASS",
+    "actualGLBBytes": 3577064,
+    "sha256": "8355dd5464b2f8e85c27f7a3441a7d8c62a3405bed37dea17a43a44dd84312e2",
+    "normalizedGeometrySHA256": "42bacf7d4594d278a688d28d30678b9b062a3893c217851c1a1f9a96fda6021a",
+    "actualTriangles": 22664,
+    "actualVertexRows": 49272,
+    "localBoundsXYZ": [
+      [
+        -7.449999809265137,
+        -2.1999998092651367,
+        -0.0024999999441206455
+      ],
+      [
+        7.449999809265137,
+        2.005000114440918,
+        10.364999771118164
+      ]
+    ],
+    "localGuardPrisms": 27,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 75,
+    "actualMaterialGroups": 8,
+    "actualEmbeddedTextureCount": 24,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "02-terracotta-breeze-screen.glb",
+    "name": "Terracotta breeze-screen elevation",
+    "scope": "Far LOD1B variant of same original source-neutral generic repeatable architecture assembly; same local openings. Not a new design family, not source-fitted or installed/gameplay.",
+    "status": "PASS",
+    "actualGLBBytes": 3263140,
+    "sha256": "fda46efe9f257662c1ea0c7a625687091ed012feb6391aac50272c8213fc1cd4",
+    "normalizedGeometrySHA256": "a5c5aa775f793de1cd003a68a43952d10f635be04b39c88d708cadb293eaa84a",
+    "actualTriangles": 25036,
+    "actualVertexRows": 44576,
+    "localBoundsXYZ": [
+      [
+        -5.625,
+        -0.8199999928474426,
+        0.0
+      ],
+      [
+        5.625,
+        0.7200000286102295,
+        6.739999771118164
+      ]
+    ],
+    "localGuardPrisms": 2,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 120,
+    "actualMaterialGroups": 7,
+    "actualEmbeddedTextureCount": 21,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "03-deep-weather-loggia.glb",
+    "name": "Deep weather loggia floor",
+    "scope": "Far LOD1B variant of same original source-neutral generic repeatable architecture assembly; same local openings. Not a new design family, not source-fitted or installed/gameplay.",
+    "status": "PASS",
+    "actualGLBBytes": 1962740,
+    "sha256": "e3fd883610c51ba9f538d18d9d3d1418777643f84c2b1449b378b532e8e256f3",
+    "normalizedGeometrySHA256": "75097541f43e4f0c05afa55fe17261804255b65a403d32b6cef02986a34daa0a",
+    "actualTriangles": 5424,
+    "actualVertexRows": 11648,
+    "localBoundsXYZ": [
+      [
+        -6.684999942779541,
+        -2.634999990463257,
+        0.0
+      ],
+      [
+        6.684999942779541,
+        2.1700000762939453,
+        3.5399999618530273
+      ]
+    ],
+    "localGuardPrisms": 9,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 7,
+    "actualEmbeddedTextureCount": 21,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "04-glazed-spandrel-service-spine.glb",
+    "name": "Glazed spandrel service-spine elevation",
+    "scope": "Far LOD1B variant of same original source-neutral generic repeatable architecture assembly; same local openings. Not a new design family, not source-fitted or installed/gameplay.",
+    "status": "PASS",
+    "actualGLBBytes": 2561212,
+    "sha256": "42c067f2c9ab3f7f7d0514577434d45356b43d04cec1243c137e62715b9e5f58",
+    "normalizedGeometrySHA256": "9596f7878cf8bd5f5ae703d0055626e482fc73a49890a5faf8bf92bc398fdc39",
+    "actualTriangles": 7380,
+    "actualVertexRows": 15664,
+    "localBoundsXYZ": [
+      [
+        -6.710000038146973,
+        -1.065000057220459,
+        0.0
+      ],
+      [
+        6.710000038146973,
+        0.550000011920929,
+        12.699999809265137
+      ]
+    ],
+    "localGuardPrisms": 16,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 9,
+    "actualEmbeddedTextureCount": 27,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "05-rooftop-ventilation-canopy.glb",
+    "name": "Residential rooftop ventilation canopy",
+    "scope": "Far LOD1B variant of same original source-neutral generic repeatable architecture assembly; same local openings. Not a new design family, not source-fitted or installed/gameplay.",
+    "status": "PASS",
+    "actualGLBBytes": 2041152,
+    "sha256": "3b92b83d7bd2684172641dd6720b57e5288a9293ddf6b1a75f23be1ac75c1f95",
+    "normalizedGeometrySHA256": "eb0928211695effdfb5c8fbd6265579fa8c00ee6a414fe3019c9b65a9c08053a",
+    "actualTriangles": 8880,
+    "actualVertexRows": 19120,
+    "localBoundsXYZ": [
+      [
+        -7.889999866485596,
+        -3.068000078201294,
+        0.0
+      ],
+      [
+        7.889999866485596,
+        3.068000078201294,
+        4.539999961853027
+      ]
+    ],
+    "localGuardPrisms": 3,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 6,
+    "actualEmbeddedTextureCount": 18,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  }
+]

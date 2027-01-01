@@ -1,0 +1,799 @@
+{
+  "scope": "Actual generic independent binary GLB decode and mesh topology/UV/embedded map/transform checks; no source or game integration claim.",
+  "models": [
+    {
+      "model": "two-level-tea-hall-stair-frontage.glb",
+      "sha256": "cffcba500626a6d7acec5f7cfe4fed3ab8de365e206a12562e64ec8065eaa8b5",
+      "actualBinaryBytes": 2332772,
+      "actualMeshEntriesPerNodeUV": 613,
+      "actualUniqueSharedGeometryAccessorTuples": 22,
+      "actualClosedComponentNodes": 613,
+      "actualInstancedTriangles": 41056,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 20,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 40,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -6.9575000000000005,
+          -0.305,
+          -4.91
+        ],
+        [
+          6.9575000000000005,
+          7.288700001239777,
+          4.8999999999999995
+        ]
+      ]
+    },
+    {
+      "model": "triple-bay-electrical-repair-workshop.glb",
+      "sha256": "09cfed705c5a92097d7e86a1cf0b7903deab8592ad45d180beb45e6c115a2285",
+      "actualBinaryBytes": 1663424,
+      "actualMeshEntriesPerNodeUV": 466,
+      "actualUniqueSharedGeometryAccessorTuples": 15,
+      "actualClosedComponentNodes": 466,
+      "actualInstancedTriangles": 34396,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 13,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 26,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -9.33,
+          -0.315,
+          -4.43
+        ],
+        [
+          9.33,
+          4.968700001239777,
+          4.5
+        ]
+      ]
+    },
+    {
+      "model": "covered-commercial-corner-landing.glb",
+      "sha256": "41114337a76ec8f74cfd61d673c97e3e5d385315e662f68d84ad47e98bcd855f",
+      "actualBinaryBytes": 1599136,
+      "actualMeshEntriesPerNodeUV": 255,
+      "actualUniqueSharedGeometryAccessorTuples": 18,
+      "actualClosedComponentNodes": 255,
+      "actualInstancedTriangles": 20996,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 17,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 34,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -6.77,
+          -0.375,
+          -6.58
+        ],
+        [
+          6.232308109700679,
+          4.215,
+          6.09
+        ]
+      ]
+    },
+    {
+      "model": "public-canteen-kitchen-and-dining-hall.glb",
+      "sha256": "8e1457b4148ff28652544ee4b0ce54acb4a98d37dcadf6a9d9f5e34390f6134c",
+      "actualBinaryBytes": 1823048,
+      "actualMeshEntriesPerNodeUV": 420,
+      "actualUniqueSharedGeometryAccessorTuples": 19,
+      "actualClosedComponentNodes": 420,
+      "actualInstancedTriangles": 30432,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 17,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 34,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -8.45,
+          -0.345,
+          -5.2
+        ],
+        [
+          8.45,
+          4.82,
+          5.34
+        ]
+      ]
+    },
+    {
+      "model": "clinic-apothecary-waiting-corridor.glb",
+      "sha256": "f0180b4857e82f9d141e0783edee58dbc30143c52e217e68888d70541c12cfb5",
+      "actualBinaryBytes": 1704632,
+      "actualMeshEntriesPerNodeUV": 464,
+      "actualUniqueSharedGeometryAccessorTuples": 13,
+      "actualClosedComponentNodes": 464,
+      "actualInstancedTriangles": 35692,
+      "actualAllBinaryMeshesClosedOrientableNondegeneratePositiveVolume": true,
+      "actualMaterials": 13,
+      "actualAlphaBlendMaterials": 0,
+      "actualEmbeddedPNGTextureCount": 26,
+      "actualEmbeddedPNGTextureSizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "actualAllMatricesFinitePositiveDeterminant": true,
+      "actualNodeMatricesTRSDecomposableNoShear": true,
+      "actualNoExternalURI": true,
+      "actualLocalBoundsMetres": [
+        [
+          -8.55,
+          -0.315,
+          -5.1
+        ],
+        [
+          8.55,
+          4.578700001239777,
+          4.8
+        ]
+      ]
+    }
+  ],
+  "uniqueDesigns": 5,
+  "actualTotalTriangles": 162572,
+  "actualTotalClosedComponents": 2218,
+  "actualTotalGLBBytes": 9123012
+}

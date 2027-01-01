@@ -1,0 +1,213 @@
+[
+  {
+    "file": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+    "sha256": "9b54e1b8140bb821e11f22dee05793ed6463423fc0522cccc1b31a9d063d532e",
+    "components": 226,
+    "componentClosedPositiveVolume": true,
+    "triangles": 16672,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -7.175,
+        0.0050000000000000044,
+        -2.7
+      ],
+      [
+        7.175,
+        11.649999999999999,
+        3.24
+      ]
+    ],
+    "bytes": 2999048,
+    "roles": {
+      "stone rear anchorage foot": 5,
+      "rear vertical aged heavy timber anchor": 5,
+      "rear anchor mineral collar": 5,
+      "rear structural edge timber stringer": 2,
+      "front continuous heavy cantilever beam": 2,
+      "load-bearing transverse aged floor joist": 44,
+      "continuous solid timber subfloor beneath honest plank seams": 2,
+      "separate worn timber platform plank": 33,
+      "diagonal timber load-return strut": 10,
+      "outer timber compression short upright": 10,
+      "cast-iron timber bearing plate": 10,
+      "load-binding aged hemp turns": 30,
+      "rusted timber safety anchor strap": 20,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 34,
+      "balcony newel": 4,
+      "continuous tall vintage timber lateral brace": 2,
+      "rear anchorage plane lateral tier diagonal": 2,
+      "rear anchorage plane returned lateral diagonal": 2
+    }
+  },
+  {
+    "file": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+    "sha256": "c6116da97397e09f6a12e3631919e5c473163f8408ea1f2b9817d8af0169c1c8",
+    "components": 375,
+    "componentClosedPositiveVolume": true,
+    "triangles": 12848,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -6.86,
+        0.0,
+        -2.73
+      ],
+      [
+        6.86,
+        35.01,
+        2.73
+      ]
+    ],
+    "bytes": 2022504,
+    "roles": {
+      "massive shared firebrick furnace crown": 1,
+      "continuous masonry crown flashing band": 1,
+      "continuous hollow soot brick stack": 3,
+      "deep annular cast stack footing": 3,
+      "historic circumferential cast iron tension band": 15,
+      "cast band fastening rivet": 180,
+      "deep stepped firebrick chimney head": 3,
+      "open dark refractory exhaust rim": 3,
+      "continuous industrial maintenance ladder rail": 6,
+      "industrial maintenance ladder step": 116,
+      "wall-attached industrial ladder bracket": 36,
+      "solid hot masonry furnace division pier": 8
+    }
+  },
+  {
+    "file": "curved-industrial-slag-rail-viaduct-and-bearing-saddles.glb",
+    "sha256": "8cff08bc90af3a05efe752cfc29c7c43128aad9e42365e5c8accd2f42ea11ede",
+    "components": 159,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7340,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -10.10181220354846,
+        0.0,
+        -3.288112628653886
+      ],
+      [
+        10.10181220354846,
+        7.275,
+        3.288112628653886
+      ]
+    ],
+    "bytes": 1708408,
+    "roles": {
+      "solid continuous curved rail-floor backing beneath segmented seams": 1,
+      "curved reinforced stone rail-floor segment": 8,
+      "curved ochre masonry outer stringer": 8,
+      "curved inner masonry stringer": 8,
+      "curved dark iron route edge fascia": 16,
+      "reinforced stone pier grounded plinth": 4,
+      "cast concrete curved deck bearing pier": 4,
+      "solid top crosswise bridge bearing saddle": 4,
+      "large transverse cast bearing strip": 4,
+      "diagonal cast bearing saddle support strut": 8,
+      "aged crosswise railway timber sleeper": 32,
+      "curved railway iron foot rail": 2,
+      "curved railway iron polished head": 2,
+      "outer route bronze guard top": 28,
+      "heavy edge parapet post": 30
+    }
+  },
+  {
+    "file": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+    "sha256": "eea4d5e566681c7cf1193fb4ab91053c0e155a6cd863009f1e33f8678d141af1",
+    "components": 261,
+    "componentClosedPositiveVolume": true,
+    "triangles": 9004,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -5.09,
+        0.0,
+        -3.11
+      ],
+      [
+        5.09,
+        20.71,
+        3.11
+      ]
+    ],
+    "bytes": 1800544,
+    "roles": {
+      "heavy machinery-frame masonry foot": 6,
+      "continuous heavy machinery support upright web": 6,
+      "continuous heavy machinery support upright flange": 12,
+      "large industrial column collar plate": 24,
+      "wide structural crossbar across goods shaft web": 12,
+      "wide structural crossbar across goods shaft flange": 24,
+      "external giant diagonal steel bay brace": 12,
+      "deep mechanical tower longitudinal bearing tie web": 9,
+      "deep mechanical tower longitudinal bearing tie flange": 18,
+      "large cast industrial goods-loop pulley wheel main rope groove": 4,
+      "large cast industrial goods-loop pulley wheel flange ring": 8,
+      "large cast industrial goods-loop pulley wheel axle sleeve": 4,
+      "large cast industrial goods-loop pulley wheel cast radial spoke": 40,
+      "machinery wheel full axle": 4,
+      "large axle bearing carriage": 8,
+      "wheel bearing crossbeam into frame": 8,
+      "endless goods-loop hanging woven cable": 4,
+      "suspended goods crate tray floor": 4,
+      "goods tray side rim": 8,
+      "goods tray transverse rim": 8,
+      "goods tray cable bracket": 4,
+      "upper perimeter maintenance platform": 2,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 24,
+      "balcony newel": 4
+    }
+  },
+  {
+    "file": "stepped-industrial-backwall-and-interstitial-roof-thermal-service-bay.glb",
+    "sha256": "37ee61a385274f055ec486344d1b7745a272b62adda24941ef2a9b880422c048",
+    "components": 209,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5336,
+    "materialPrimitives": 18,
+    "bounds": [
+      [
+        -7.91,
+        0.0,
+        -2.12
+      ],
+      [
+        7.859999999999999,
+        10.77,
+        2.7462111753336793
+      ]
+    ],
+    "bytes": 2270972,
+    "roles": {
+      "heavy occupied backwall broad lower structural body": 3,
+      "structural masonry vent low sill": 3,
+      "structural masonry vent high lintel": 3,
+      "full-height side structural vent jamb": 6,
+      "actual recessed dark thermal intake liner": 6,
+      "broad angled external metal ventilation louver": 42,
+      "continuous structural opaque sill band": 3,
+      "continuous structural opaque lintel band": 3,
+      "actual solid inter-window masonry pier": 12,
+      "recessed glass pane": 9,
+      "glazing rails": 18,
+      "window mullion": 30,
+      "projecting dressed window jamb": 18,
+      "wide masonry architectural sill": 9,
+      "stone projected architectural lintel": 9,
+      "continuous high stone stepped wall cap": 3,
+      "stepped weathered thermal service roof strip": 3,
+      "supporting thermal roof external timber joist": 6,
+      "large visible roof diagonal support strut": 6,
+      "major external weathered thermal return pipe": 3,
+      "heavy external utility pipe wall bracket": 9,
+      "window transom": 3,
+      "stepped mass interstitial side return": 2
+    }
+  }
+]

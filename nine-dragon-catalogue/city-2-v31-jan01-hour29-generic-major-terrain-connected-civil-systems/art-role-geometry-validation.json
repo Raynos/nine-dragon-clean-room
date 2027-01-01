@@ -1,0 +1,218 @@
+{
+  "scope": "Independent standard generic art actual binary ray intersection visual-role checks (not engineering/route/source fit); actual decoded embedded material tile-edge byte parity.",
+  "models": [
+    {
+      "file": "open-masonry-aqueduct-arcade.glb",
+      "actualSHA256": "b7834e844d1104830841f830a6b3ec8105c81751c60a4bc352fe76bae5799dde",
+      "actualEmbeddedImageEdgesByteExact": 27,
+      "roleTests": {
+        "threeTrueOpenArchCenterRays": [
+          true,
+          true,
+          true
+        ],
+        "openTopWaterFirstHits": [
+          {
+            "material": "channel_water",
+            "distance": 2.606269587170231,
+            "worldHit": [
+              -13.0,
+              15.393730412829768,
+              0.0
+            ]
+          },
+          {
+            "material": "channel_water",
+            "distance": 2.699999809265137,
+            "worldHit": [
+              0.0,
+              15.300000190734863,
+              0.0
+            ]
+          },
+          {
+            "material": "channel_water",
+            "distance": 2.7930090296516212,
+            "worldHit": [
+              12.9,
+              15.206990970348379,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "elevated-timber-gravity-flume-trestle.glb",
+      "actualSHA256": "be1bc84a8af8bf33c75ec06aeaed10038c5bfd320d6daa53f6bccef729486a4d",
+      "actualEmbeddedImageEdgesByteExact": 30,
+      "roleTests": {
+        "frontOpenTrestleRayFraction": 0.757085020242915,
+        "openTopWaterFirstHits": [
+          {
+            "material": "channel_water",
+            "distance": 3.2887805567140305,
+            "worldHit": [
+              -11.0,
+              13.71121944328597,
+              0.0
+            ]
+          },
+          {
+            "material": "channel_water",
+            "distance": 3.653200149536133,
+            "worldHit": [
+              0.0,
+              13.346799850463867,
+              0.0
+            ]
+          },
+          {
+            "material": "channel_water",
+            "distance": 4.017619742358236,
+            "worldHit": [
+              11.0,
+              12.982380257641765,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "cliff-pressure-main-crossover-bridge.glb",
+      "actualSHA256": "1c088b77bf1f492bfbbcdce7aae8680ea3ccc4c1fa94e53c0a0e0c59d21731a3",
+      "actualEmbeddedImageEdgesByteExact": 27,
+      "roleTests": {
+        "frontOpenTrussRayFraction": 0.6558704453441295,
+        "upperPipeFirstHits": [
+          {
+            "material": "painted_iron_teal",
+            "distance": 4.670012573211758,
+            "worldHit": [
+              -9.0,
+              11.329987426788243,
+              -0.96
+            ]
+          },
+          {
+            "material": "painted_iron_blue",
+            "distance": 4.79000802212903,
+            "worldHit": [
+              0.0,
+              11.20999197787097,
+              0.75
+            ]
+          },
+          {
+            "material": "painted_iron_teal",
+            "distance": 4.670007493271052,
+            "worldHit": [
+              9.0,
+              11.32999250672895,
+              -0.96
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "tiered-municipal-settling-cistern-complex.glb",
+      "actualSHA256": "7c2afd5740d071248aa971b8aac390ddc5e60bdcec5b86f40305819253e8ad62",
+      "actualEmbeddedImageEdgesByteExact": 36,
+      "roleTests": {
+        "twoOpenWaterBasinFirstHits": [
+          {
+            "material": "sediment_water",
+            "distance": 4.949999809265137,
+            "worldHit": [
+              -3.0,
+              5.050000190734863,
+              -3.0
+            ]
+          },
+          {
+            "material": "sediment_water",
+            "distance": 4.949999809265137,
+            "worldHit": [
+              3.0,
+              5.050000190734863,
+              -3.0
+            ]
+          },
+          {
+            "material": "basin_water",
+            "distance": 6.240000009536744,
+            "worldHit": [
+              -3.0,
+              3.759999990463256,
+              3.0
+            ]
+          },
+          {
+            "material": "basin_water",
+            "distance": 6.240000009536744,
+            "worldHit": [
+              3.0,
+              3.759999990463256,
+              3.0
+            ]
+          }
+        ],
+        "threeOpenWeirCenterRaysAtWaterline": [
+          true,
+          true,
+          true
+        ],
+        "weirObstructions": [
+          null,
+          null,
+          null
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "refractory-casting-channel-service-bridge.glb",
+      "actualSHA256": "4404a034ba8501480239fa2dd53439c517c86b706ffc580b91cef0d772c9af24",
+      "actualEmbeddedImageEdgesByteExact": 27,
+      "roleTests": {
+        "emptyRefractoryTopBedFirstHits": [
+          {
+            "material": "refractory_ochre",
+            "distance": 3.642245116660939,
+            "worldHit": [
+              -12.0,
+              10.35775488333906,
+              0.0
+            ]
+          },
+          {
+            "material": "refractory_ochre",
+            "distance": 3.920752057336055,
+            "worldHit": [
+              0.1,
+              10.079247942663946,
+              0.0
+            ]
+          },
+          {
+            "material": "refractory_ochre",
+            "distance": 4.194554504921092,
+            "worldHit": [
+              12.0,
+              9.805445495078908,
+              0.0
+            ]
+          }
+        ],
+        "openSupportingSpanRayFraction": 0.8340080971659919
+      },
+      "status": "PASS"
+    }
+  ],
+  "allArtRoleChecksPassed": true
+}

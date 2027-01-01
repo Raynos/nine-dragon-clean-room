@@ -1,0 +1,74 @@
+[
+  {
+    "file": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+    "sha256": "4f4a28e34bda669c6ea944255b1cbeeceb430b8f77346e2ae6166d0d25f0053c",
+    "triangles": 9472,
+    "bytes": 1919048,
+    "materialPrimitives": 11,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.175000190734863,
+        0.004999999888241291,
+        -2.700000047683716
+      ],
+      [
+        7.175000190734863,
+        11.649999618530273,
+        3.240000009536743
+      ]
+    ]
+  },
+  {
+    "file": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+    "sha256": "9a390f769cf586ef0dc7e50129d7b02e044cea1846624ef0e849995379fef4c7",
+    "triangles": 8816,
+    "bytes": 1666220,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -6.860000133514404,
+        0.0,
+        -2.7300000190734863
+      ],
+      [
+        6.860000133514404,
+        35.0099983215332,
+        2.7300000190734863
+      ]
+    ]
+  },
+  {
+    "file": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+    "sha256": "d47150f515e596c6fe5f6a301463d30c6a22a0299bd05f151c063a4edb677a9a",
+    "triangles": 6444,
+    "bytes": 1600860,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -5.090000152587891,
+        0.0,
+        -3.109999895095825
+      ],
+      [
+        5.090000152587891,
+        20.709999084472656,
+        3.109999895095825
+      ]
+    ]
+  }
+]

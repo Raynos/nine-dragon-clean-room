@@ -1,0 +1,129 @@
+[
+  {
+    "file": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+    "sha256": "4f4a28e34bda669c6ea944255b1cbeeceb430b8f77346e2ae6166d0d25f0053c",
+    "components": 226,
+    "componentClosedPositiveVolume": true,
+    "triangles": 9472,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -7.175,
+        0.0050000000000000044,
+        -2.7
+      ],
+      [
+        7.175,
+        11.649999999999999,
+        3.24
+      ]
+    ],
+    "bytes": 1919048,
+    "roles": {
+      "stone rear anchorage foot": 5,
+      "rear vertical aged heavy timber anchor": 5,
+      "rear anchor mineral collar": 5,
+      "rear structural edge timber stringer": 2,
+      "front continuous heavy cantilever beam": 2,
+      "load-bearing transverse aged floor joist": 44,
+      "continuous solid timber subfloor beneath honest plank seams": 2,
+      "separate worn timber platform plank": 33,
+      "diagonal timber load-return strut": 10,
+      "outer timber compression short upright": 10,
+      "cast-iron timber bearing plate": 10,
+      "load-binding aged hemp turns": 30,
+      "rusted timber safety anchor strap": 20,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 34,
+      "balcony newel": 4,
+      "continuous tall vintage timber lateral brace": 2,
+      "rear anchorage plane lateral tier diagonal": 2,
+      "rear anchorage plane returned lateral diagonal": 2
+    }
+  },
+  {
+    "file": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+    "sha256": "9a390f769cf586ef0dc7e50129d7b02e044cea1846624ef0e849995379fef4c7",
+    "components": 375,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8816,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -6.86,
+        0.0,
+        -2.73
+      ],
+      [
+        6.86,
+        35.01,
+        2.73
+      ]
+    ],
+    "bytes": 1666220,
+    "roles": {
+      "massive shared firebrick furnace crown": 1,
+      "continuous masonry crown flashing band": 1,
+      "continuous hollow soot brick stack": 3,
+      "deep annular cast stack footing": 3,
+      "historic circumferential cast iron tension band": 15,
+      "cast band fastening rivet": 180,
+      "deep stepped firebrick chimney head": 3,
+      "open dark refractory exhaust rim": 3,
+      "continuous industrial maintenance ladder rail": 6,
+      "industrial maintenance ladder step": 116,
+      "wall-attached industrial ladder bracket": 36,
+      "solid hot masonry furnace division pier": 8
+    }
+  },
+  {
+    "file": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+    "sha256": "d47150f515e596c6fe5f6a301463d30c6a22a0299bd05f151c063a4edb677a9a",
+    "components": 261,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6444,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -5.09,
+        0.0,
+        -3.11
+      ],
+      [
+        5.09,
+        20.71,
+        3.11
+      ]
+    ],
+    "bytes": 1600860,
+    "roles": {
+      "heavy machinery-frame masonry foot": 6,
+      "continuous heavy machinery support upright web": 6,
+      "continuous heavy machinery support upright flange": 12,
+      "large industrial column collar plate": 24,
+      "wide structural crossbar across goods shaft web": 12,
+      "wide structural crossbar across goods shaft flange": 24,
+      "external giant diagonal steel bay brace": 12,
+      "deep mechanical tower longitudinal bearing tie web": 9,
+      "deep mechanical tower longitudinal bearing tie flange": 18,
+      "large cast industrial goods-loop pulley wheel main rope groove": 4,
+      "large cast industrial goods-loop pulley wheel flange ring": 8,
+      "large cast industrial goods-loop pulley wheel axle sleeve": 4,
+      "large cast industrial goods-loop pulley wheel cast radial spoke": 40,
+      "machinery wheel full axle": 4,
+      "large axle bearing carriage": 8,
+      "wheel bearing crossbeam into frame": 8,
+      "endless goods-loop hanging woven cable": 4,
+      "suspended goods crate tray floor": 4,
+      "goods tray side rim": 8,
+      "goods tray transverse rim": 8,
+      "goods tray cable bracket": 4,
+      "upper perimeter maintenance platform": 2,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 24,
+      "balcony newel": 4
+    }
+  }
+]

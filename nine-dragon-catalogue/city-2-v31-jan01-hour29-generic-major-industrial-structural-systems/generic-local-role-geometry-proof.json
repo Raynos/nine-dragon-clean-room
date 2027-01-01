@@ -1,0 +1,3405 @@
+{
+  "scope": "Independent actual export triangle SAT and first-hit ray tests for generic intended local openings/work surface/shaft. No original game collision, motion or fit claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+      "actualSHA256": "9b54e1b8140bb821e11f22dee05793ed6463423fc0522cccc1b31a9d063d532e",
+      "tests": [
+        {
+          "test": "unobstructed local longitudinal timber-basket walking corridor",
+          "localMin": [
+            -5.9,
+            5.1,
+            -0.73
+          ],
+          "localMax": [
+            5.9,
+            6.78,
+            1.45
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -5.4,
+            5.85,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -5.4,
+            5.85,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -5.4,
+            5.85,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -2.7,
+            5.85,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -2.7,
+            5.85,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -2.7,
+            5.85,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            0.0,
+            5.85,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            0.0,
+            5.85,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            0.0,
+            5.85,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            2.7,
+            5.85,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            2.7,
+            5.85,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            2.7,
+            5.85,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            5.4,
+            5.85,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            5.4,
+            5.85,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            5.4,
+            5.85,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "through local longitudinal top-of-deck passage",
+          "localOrigin": [
+            -6.550000000000001,
+            6.25,
+            -0.35
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 13.100000000000001,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "through local longitudinal top-of-deck passage",
+          "localOrigin": [
+            -6.550000000000001,
+            6.25,
+            0.65
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 13.100000000000001,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "through local longitudinal top-of-deck passage",
+          "localOrigin": [
+            -6.550000000000001,
+            6.25,
+            1.22
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 13.100000000000001,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed local longitudinal timber-basket walking corridor",
+          "localMin": [
+            -6.25,
+            10.299999999999999,
+            -0.73
+          ],
+          "localMax": [
+            6.25,
+            11.979999999999999,
+            2.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -5.4,
+            11.049999999999999,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -5.4,
+            11.049999999999999,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -5.4,
+            11.049999999999999,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-turquoise-painted-wood",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -2.7,
+            11.049999999999999,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -2.7,
+            11.049999999999999,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            -2.7,
+            11.049999999999999,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-turquoise-painted-wood",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            0.0,
+            11.049999999999999,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            0.0,
+            11.049999999999999,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            0.0,
+            11.049999999999999,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-turquoise-painted-wood",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            2.7,
+            11.049999999999999,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            2.7,
+            11.049999999999999,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            2.7,
+            11.049999999999999,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-turquoise-painted-wood",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            5.4,
+            11.049999999999999,
+            -0.45
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            5.4,
+            11.049999999999999,
+            0.62
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber deck first-hit downward",
+          "localOrigin": [
+            5.4,
+            11.049999999999999,
+            1.36
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-turquoise-painted-wood",
+          "passed": true
+        },
+        {
+          "test": "through local longitudinal top-of-deck passage",
+          "localOrigin": [
+            -6.9,
+            11.45,
+            -0.35
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 13.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "through local longitudinal top-of-deck passage",
+          "localOrigin": [
+            -6.9,
+            11.45,
+            0.65
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 13.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "through local longitudinal top-of-deck passage",
+          "localOrigin": [
+            -6.9,
+            11.45,
+            1.22
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 13.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+      "actualSHA256": "c6116da97397e09f6a12e3631919e5c473163f8408ea1f2b9817d8af0169c1c8",
+      "tests": [
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -4.3,
+            29.000000000000004,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 26.020000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -4.02,
+            29.000000000000004,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 26.020000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -4.58,
+            29.000000000000004,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 26.020000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -4.3,
+            29.000000000000004,
+            0.28
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 26.020000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -4.3,
+            29.000000000000004,
+            -0.28
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 26.020000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -3.2794,
+            29.040000000000003,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -3.5783268191210094,
+            29.040000000000003,
+            0.7216731808789905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -4.3,
+            29.040000000000003,
+            1.0206000000000002
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -5.02167318087899,
+            29.040000000000003,
+            0.7216731808789906
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -5.3206,
+            29.040000000000003,
+            1.249874523209789e-16
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -5.021673180878991,
+            29.040000000000003,
+            -0.7216731808789905
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -4.3,
+            29.040000000000003,
+            -1.0206000000000002
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -3.5783268191210094,
+            29.040000000000003,
+            -0.7216731808789907
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -0.35,
+            23.500000000000004,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 20.520000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -0.06999999999999995,
+            23.500000000000004,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 20.520000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -0.63,
+            23.500000000000004,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 20.520000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -0.35,
+            23.500000000000004,
+            0.28
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 20.520000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            -0.35,
+            23.500000000000004,
+            -0.28
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 20.520000000000003,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            0.47530000000000006,
+            23.540000000000003,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            0.2335752265132578,
+            23.540000000000003,
+            0.5835752265132577
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -0.3499999999999999,
+            23.540000000000003,
+            0.8253
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -0.9335752265132576,
+            23.540000000000003,
+            0.5835752265132578
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -1.1753,
+            23.540000000000003,
+            1.0107010033363106e-16
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -0.9335752265132577,
+            23.540000000000003,
+            -0.5835752265132577
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            -0.35000000000000014,
+            23.540000000000003,
+            -0.8253
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            0.23357522651325757,
+            23.540000000000003,
+            -0.5835752265132578
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            4.15,
+            35.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 32.22,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            4.430000000000001,
+            35.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 32.22,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            3.87,
+            35.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 32.22,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            4.15,
+            35.2,
+            0.28
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 32.22,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual full-height hollow chimney exhaust passage",
+          "localOrigin": [
+            4.15,
+            35.2,
+            -0.28
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 32.22,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            5.2777,
+            35.24,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            4.94740431714407,
+            35.24,
+            0.7974043171440696
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            4.15,
+            35.24,
+            1.1277
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            3.352595682855931,
+            35.24,
+            0.7974043171440697
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            3.0223000000000004,
+            35.24,
+            1.3810341953984702e-16
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            3.3525956828559305,
+            35.24,
+            -0.7974043171440696
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            4.15,
+            35.24,
+            -1.1277
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        },
+        {
+          "test": "actual refractory exhaust ring first hit exterior annulus",
+          "localOrigin": [
+            4.94740431714407,
+            35.24,
+            -0.7974043171440698
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.45,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-ceramic-exhaust",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "curved-industrial-slag-rail-viaduct-and-bearing-saddles.glb",
+      "actualSHA256": "8cff08bc90af3a05efe752cfc29c7c43128aad9e42365e5c8accd2f42ea11ede",
+      "tests": [
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            -7.880837404958151,
+            6.58,
+            -1.1099948112062314
+          ],
+          "localMax": [
+            -7.380837404958151,
+            8.68,
+            -0.6099948112062314
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -7.402972121337873,
+            7.04,
+            -1.2246554925534934
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -7.630837404958151,
+            7.04,
+            -0.8599948112062314
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -7.858702688578429,
+            7.04,
+            -0.49533412985896774
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            -6.712708194886655,
+            6.58,
+            -0.4535773752016272
+          ],
+          "localMax": [
+            -6.212708194886655,
+            8.68,
+            0.04642262479837278
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -6.269724547400457,
+            7.04,
+            -0.5878394105406954
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -6.462708194886655,
+            7.04,
+            -0.20357737520162722
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -6.655691842372854,
+            7.04,
+            0.18068466013743922
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            -5.488622151325382,
+            6.58,
+            0.09142084467768541
+          ],
+          "localMax": [
+            -4.988622151325382,
+            8.68,
+            0.5914208446776854
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -5.082191073195527,
+            7.04,
+            -0.059115443060555606
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -5.238622151325382,
+            7.04,
+            0.3414208446776854
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -5.395053229455237,
+            7.04,
+            0.7419571324159264
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            -4.2191779237647875,
+            6.58,
+            0.520281025653027
+          ],
+          "localMax": [
+            -3.719177923764788,
+            8.68,
+            1.020281025653027
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -3.8506538607634786,
+            7.04,
+            0.35693849639955033
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -3.969177923764788,
+            7.04,
+            0.770281025653027
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -4.087701986766097,
+            7.04,
+            1.1836235549065037
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            -2.9153668918438904,
+            6.58,
+            0.8292899167135879
+          ],
+          "localMax": [
+            -2.4153668918438904,
+            8.68,
+            1.3292899167135879
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -2.5857760749346634,
+            7.04,
+            0.65672003862983
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -2.6653668918438904,
+            7.04,
+            1.0792899167135879
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -2.744957708753118,
+            7.04,
+            1.5018597947973458
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            -1.588477997383248,
+            6.58,
+            1.01577198949842
+          ],
+          "localMax": [
+            -1.088477997383248,
+            8.68,
+            1.51577198949842
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -1.2985095571836092,
+            7.04,
+            0.8376335495190048
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -1.338477997383248,
+            7.04,
+            1.26577198949842
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            -1.3784464375828864,
+            7.04,
+            1.6939104294778353
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            -0.25,
+            6.58,
+            1.0781126041412357
+          ],
+          "localMax": [
+            0.25,
+            8.68,
+            1.5781126041412357
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            0.0,
+            7.04,
+            0.898112604141236
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            0.0,
+            7.04,
+            1.3281126041412357
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            0.0,
+            7.04,
+            1.7581126041412354
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            1.088477997383247,
+            6.58,
+            1.01577198949842
+          ],
+          "localMax": [
+            1.588477997383247,
+            8.68,
+            1.51577198949842
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            1.2985095571836085,
+            7.04,
+            0.8376335495190048
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            1.338477997383247,
+            7.04,
+            1.26577198949842
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            1.3784464375828858,
+            7.04,
+            1.6939104294778353
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            2.4153668918438904,
+            6.58,
+            0.8292899167135879
+          ],
+          "localMax": [
+            2.9153668918438904,
+            8.68,
+            1.3292899167135879
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            2.5857760749346634,
+            7.04,
+            0.65672003862983
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            2.6653668918438904,
+            7.04,
+            1.0792899167135879
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            2.744957708753118,
+            7.04,
+            1.5018597947973458
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            3.719177923764789,
+            6.58,
+            0.520281025653027
+          ],
+          "localMax": [
+            4.219177923764789,
+            8.68,
+            1.020281025653027
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            3.850653860763479,
+            7.04,
+            0.35693849639955033
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            3.969177923764789,
+            7.04,
+            0.770281025653027
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            4.087701986766098,
+            7.04,
+            1.1836235549065037
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            4.988622151325382,
+            6.58,
+            0.09142084467768541
+          ],
+          "localMax": [
+            5.488622151325382,
+            8.68,
+            0.5914208446776854
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            5.082191073195527,
+            7.04,
+            -0.059115443060555606
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            5.238622151325382,
+            7.04,
+            0.3414208446776854
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            5.395053229455237,
+            7.04,
+            0.7419571324159264
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            6.2127081948866545,
+            6.58,
+            -0.4535773752016272
+          ],
+          "localMax": [
+            6.7127081948866545,
+            8.68,
+            0.04642262479837278
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            6.269724547400456,
+            7.04,
+            -0.5878394105406954
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            6.4627081948866545,
+            7.04,
+            -0.20357737520162722
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            6.655691842372853,
+            7.04,
+            0.18068466013743922
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-walnut-timber",
+          "passed": true
+        },
+        {
+          "test": "conservative actual clear railway load envelope sample above track",
+          "localMin": [
+            7.380837404958151,
+            6.58,
+            -1.1099948112062314
+          ],
+          "localMax": [
+            7.880837404958151,
+            8.68,
+            -0.6099948112062314
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            7.402972121337873,
+            7.04,
+            -1.2246554925534934
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            7.630837404958151,
+            7.04,
+            -0.8599948112062314
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual curved rail way floor first hit",
+          "localOrigin": [
+            7.858702688578429,
+            7.04,
+            -0.49533412985896774
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.35,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+      "actualSHA256": "eea4d5e566681c7cf1193fb4ab91053c0e155a6cd863009f1e33f8678d141af1",
+      "tests": [
+        {
+          "test": "actual open service shaft clearance between wheel/cable runs",
+          "localMin": [
+            -2.46,
+            3.2,
+            -1.13
+          ],
+          "localMax": [
+            -2.04,
+            16.0,
+            -0.77
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted vertical shaft passage",
+          "localOrigin": [
+            -2.25,
+            3.1,
+            -0.95
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 12.95,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open service shaft clearance between wheel/cable runs",
+          "localMin": [
+            -2.46,
+            3.2,
+            0.77
+          ],
+          "localMax": [
+            -2.04,
+            16.0,
+            1.13
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted vertical shaft passage",
+          "localOrigin": [
+            -2.25,
+            3.1,
+            0.95
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 12.95,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -0.8305,
+            2.1,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -1.2462619241056958,
+            3.103738075894304,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -2.25,
+            3.5195,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -3.2537380758943044,
+            3.103738075894304,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -3.6695,
+            2.1,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -3.2537380758943044,
+            1.096261924105696,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -2.2500000000000004,
+            0.6805000000000001,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -1.246261924105696,
+            1.0962619241056957,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -0.8305,
+            17.4,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -1.2462619241056958,
+            18.403738075894303,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -2.25,
+            18.819499999999998,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -3.2537380758943044,
+            18.403738075894303,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -3.6695,
+            17.4,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -3.2537380758943044,
+            16.396261924105694,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -2.2500000000000004,
+            15.9805,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            -1.246261924105696,
+            16.396261924105694,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual open service shaft clearance between wheel/cable runs",
+          "localMin": [
+            2.04,
+            3.2,
+            -1.13
+          ],
+          "localMax": [
+            2.46,
+            16.0,
+            -0.77
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted vertical shaft passage",
+          "localOrigin": [
+            2.25,
+            3.1,
+            -0.95
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 12.95,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open service shaft clearance between wheel/cable runs",
+          "localMin": [
+            2.04,
+            3.2,
+            0.77
+          ],
+          "localMax": [
+            2.46,
+            16.0,
+            1.13
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted vertical shaft passage",
+          "localOrigin": [
+            2.25,
+            3.1,
+            0.95
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 12.95,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            3.6695,
+            2.1,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            3.2537380758943044,
+            3.103738075894304,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            2.25,
+            3.5195,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            1.2462619241056958,
+            3.103738075894304,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            0.8305,
+            2.1,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            1.2462619241056956,
+            1.096261924105696,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            2.2499999999999996,
+            0.6805000000000001,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            3.253738075894304,
+            1.0962619241056957,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            3.6695,
+            17.4,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            3.2537380758943044,
+            18.403738075894303,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            2.25,
+            18.819499999999998,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            1.2462619241056958,
+            18.403738075894303,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            0.8305,
+            17.4,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            1.2462619241056956,
+            16.396261924105694,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            2.2499999999999996,
+            15.9805,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        },
+        {
+          "test": "actual wheel rim optical first hit from shaft front",
+          "localOrigin": [
+            3.253738075894304,
+            16.396261924105694,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 2.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "stepped-industrial-backwall-and-interstitial-roof-thermal-service-bay.glb",
+      "actualSHA256": "37ee61a385274f055ec486344d1b7745a272b62adda24941ef2a9b880422c048",
+      "tests": [
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -6.0,
+            3.32,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -6.0,
+            3.62,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -6.0,
+            3.93,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -6.0,
+            4.23,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -6.0,
+            4.63,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -4.6,
+            3.32,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -4.6,
+            3.62,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -4.6,
+            3.93,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -4.6,
+            4.23,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -4.6,
+            4.63,
+            1.8000000000000003
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -0.7,
+            3.32,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -0.7,
+            3.62,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -0.7,
+            3.93,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -0.7,
+            4.23,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            -0.7,
+            4.63,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            0.7,
+            3.32,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            0.7,
+            3.62,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            0.7,
+            3.93,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            0.7,
+            4.23,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            0.7,
+            4.63,
+            0.8500000000000001
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            4.6499999999999995,
+            3.32,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            4.6499999999999995,
+            3.62,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            4.6499999999999995,
+            3.93,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            4.6499999999999995,
+            4.23,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            4.6499999999999995,
+            4.63,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            6.05,
+            3.32,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            6.05,
+            3.62,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            6.05,
+            3.93,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "graphite-blue-iron",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            6.05,
+            4.23,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate vent intake liner/louver first hit",
+          "localOrigin": [
+            6.05,
+            4.63,
+            2.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "scope": "Independent actual embedded PBR maps comparison of source-free variants. Every original base, normal and roughness-metalness texel preserved under one common integer cyclic shift per triple. Actual geometry refinement in three models deliberately distinct; prior render variants not independent model counts.",
+  "allTextureTriplesExactCommonCyclicPhase": true,
+  "models": [
+    {
+      "file": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+      "originalVariantModelSHA256": "22a9a7d1a79b2f7cfdca4711de79c71e1d311d3fe8ff64303ef78b329b88d7af",
+      "finalModelSHA256": "9b54e1b8140bb821e11f22dee05793ed6463423fc0522cccc1b31a9d063d532e",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            134,
+            65
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            153,
+            122
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            162,
+            222
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+      "originalVariantModelSHA256": "633ee447018319ab436e5b8c22b455e537d09366710181aae7249a58732676fc",
+      "finalModelSHA256": "c6116da97397e09f6a12e3631919e5c473163f8408ea1f2b9817d8af0169c1c8",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": true,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            134,
+            65
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            68,
+            215
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "curved-industrial-slag-rail-viaduct-and-bearing-saddles.glb",
+      "originalVariantModelSHA256": "735966be498db5778a595a2b2996d649e634d700e731dfba465524aa4948cec5",
+      "finalModelSHA256": "8cff08bc90af3a05efe752cfc29c7c43128aad9e42365e5c8accd2f42ea11ede",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            134,
+            65
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            95,
+            58
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            145,
+            148
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            153,
+            122
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+      "originalVariantModelSHA256": "2854da296d0d3f024a38ddecfddf63872d859e924abed1649ac5038ce59674fa",
+      "finalModelSHA256": "eea4d5e566681c7cf1193fb4ab91053c0e155a6cd863009f1e33f8678d141af1",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": true,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            134,
+            65
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            95,
+            58
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            162,
+            222
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            153,
+            122
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "stepped-industrial-backwall-and-interstitial-roof-thermal-service-bay.glb",
+      "originalVariantModelSHA256": "882f448e22b66cab2aa4cb2dd27ea8b87cc79ee50dfbcc01baa69133aa780273",
+      "finalModelSHA256": "37ee61a385274f055ec486344d1b7745a272b62adda24941ef2a9b880422c048",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            176,
+            26
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            95,
+            58
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            145,
+            148
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 15,
+          "commonIntegerPhasePixels": [
+            153,
+            122
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 18,
+          "commonIntegerPhasePixels": [
+            134,
+            65
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 21,
+          "commonIntegerPhasePixels": [
+            246,
+            148
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 24,
+          "commonIntegerPhasePixels": [
+            68,
+            215
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    }
+  ]
+}

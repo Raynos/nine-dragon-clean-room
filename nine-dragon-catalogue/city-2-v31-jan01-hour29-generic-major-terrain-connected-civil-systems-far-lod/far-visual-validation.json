@@ -1,0 +1,305 @@
+{
+  "scope": "Five lower-detail alternatives to existing independent generic source-neutral canonical families, actual same canonical projection CPU approximate PBR with actual geometry shadows. Exact embedded material texture bytes, separate silhouette and visible common pixel color tests. No source fit, game installation, GPU or model count.",
+  "newDistinctDesignFamilies": 0,
+  "validatedVariants": 5,
+  "canonicalTriangles": 37824,
+  "variantTriangles": 26852,
+  "cases": [
+    {
+      "canonicalFile": "open-masonry-aqueduct-arcade.glb",
+      "canonicalSHA256": "b7834e844d1104830841f830a6b3ec8105c81751c60a4bc352fe76bae5799dde",
+      "variantFile": "open-masonry-aqueduct-arcade-far-lod.glb",
+      "variantSHA256": "f33b1a1cd44d2efd27df2fba397a175a867293b63d823ca5720f455976cced06",
+      "canonicalTriangles": 7272,
+      "variantTriangles": 5720,
+      "triangleReductionPercent": 21.34213421342134,
+      "canonicalLocalBoundsMaxChangeM": 0.0060291290283203125,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.3286524439643532,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 15,
+          "originalVisible": 3703,
+          "lodVisible": 3703
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.2740328932128793,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 59,
+          "originalVisible": 4317,
+          "lodVisible": 4317
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.38793680546257864,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 75,
+          "originalVisible": 14938,
+          "lodVisible": 14938
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.28129766514138216,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 222,
+          "originalVisible": 17046,
+          "lodVisible": 17046
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonicalFile": "elevated-timber-gravity-flume-trestle.glb",
+      "canonicalSHA256": "be1bc84a8af8bf33c75ec06aeaed10038c5bfd320d6daa53f6bccef729486a4d",
+      "variantFile": "elevated-timber-gravity-flume-trestle-far-lod.glb",
+      "variantSHA256": "cefeccb0b750ee489a71255b45ba8f651d28b56a9018df766b7ffeba8b0058ca",
+      "canonicalTriangles": 4864,
+      "variantTriangles": 4036,
+      "triangleReductionPercent": 17.02302631578947,
+      "canonicalLocalBoundsMaxChangeM": 0.0060253143310546875,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.3005181347150259,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 23,
+          "originalVisible": 2895,
+          "lodVisible": 2895
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.328099173553719,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 57,
+          "originalVisible": 3630,
+          "lodVisible": 3630
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.3748822068020218,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 88,
+          "originalVisible": 11673,
+          "lodVisible": 11673
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.32773918426301674,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 246,
+          "originalVisible": 14539,
+          "lodVisible": 14539
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonicalFile": "cliff-pressure-main-crossover-bridge.glb",
+      "canonicalSHA256": "1c088b77bf1f492bfbbcdce7aae8680ea3ccc4c1fa94e53c0a0e0c59d21731a3",
+      "variantFile": "cliff-pressure-main-crossover-bridge-far-lod.glb",
+      "variantSHA256": "bacb85d27cfa50757df7de7c80bc93ffeb26ea5366d238c0749092f5e67602cf",
+      "canonicalTriangles": 14872,
+      "variantTriangles": 8604,
+      "triangleReductionPercent": 42.1463152232383,
+      "canonicalLocalBoundsMaxChangeM": 0.0,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 0.9987479131886478,
+          "commonMaskMeanMaxRGBDiff": 1.084830756372754,
+          "commonP95MaxRGBDiff": 5.0,
+          "commonRGB8Changed": 80,
+          "originalVisible": 2396,
+          "lodVisible": 2393
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 0.9993199591975519,
+          "commonMaskMeanMaxRGBDiff": 1.346376318475672,
+          "commonP95MaxRGBDiff": 7.0,
+          "commonRGB8Changed": 138,
+          "originalVisible": 2941,
+          "lodVisible": 2939
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 0.9985256950294861,
+          "commonMaskMeanMaxRGBDiff": 1.075616958447585,
+          "commonP95MaxRGBDiff": 5.0,
+          "commonRGB8Changed": 271,
+          "originalVisible": 9496,
+          "lodVisible": 9482
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 0.9993194385367928,
+          "commonMaskMeanMaxRGBDiff": 1.28883970375415,
+          "commonP95MaxRGBDiff": 7.0,
+          "commonRGB8Changed": 556,
+          "originalVisible": 11753,
+          "lodVisible": 11749
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonicalFile": "tiered-municipal-settling-cistern-complex.glb",
+      "canonicalSHA256": "7c2afd5740d071248aa971b8aac390ddc5e60bdcec5b86f40305819253e8ad62",
+      "variantFile": "tiered-municipal-settling-cistern-complex-far-lod.glb",
+      "variantSHA256": "a9217a4235c2a70ea1f677c30f30e8425bd5b907f3f9667e4a3764acc3140992",
+      "canonicalTriangles": 6100,
+      "variantTriangles": 4404,
+      "triangleReductionPercent": 27.803278688524593,
+      "canonicalLocalBoundsMaxChangeM": 0.006028652191162109,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 0.998972602739726,
+          "commonMaskMeanMaxRGBDiff": 0.47548851559821737,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 36,
+          "originalVisible": 2920,
+          "lodVisible": 2917
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.468457368161656,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 82,
+          "originalVisible": 4058,
+          "lodVisible": 4058
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 0.9995715509854327,
+          "commonMaskMeanMaxRGBDiff": 0.5130732961851693,
+          "commonP95MaxRGBDiff": 2.0,
+          "commonRGB8Changed": 175,
+          "originalVisible": 11670,
+          "lodVisible": 11665
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 0.9999384350181617,
+          "commonMaskMeanMaxRGBDiff": 0.4378155399581332,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 322,
+          "originalVisible": 16243,
+          "lodVisible": 16242
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonicalFile": "refractory-casting-channel-service-bridge.glb",
+      "canonicalSHA256": "4404a034ba8501480239fa2dd53439c517c86b706ffc580b91cef0d772c9af24",
+      "variantFile": "refractory-casting-channel-service-bridge-far-lod.glb",
+      "variantSHA256": "2e5d0146c6fc07542210bbd29a373b65cf7b06a95f611da37b3601c4857d5f5e",
+      "canonicalTriangles": 4716,
+      "variantTriangles": 4088,
+      "triangleReductionPercent": 13.316369804919425,
+      "canonicalLocalBoundsMaxChangeM": 0.0060272216796875,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.2993960310612597,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 15,
+          "originalVisible": 2318,
+          "lodVisible": 2318
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.2342402123424021,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 43,
+          "originalVisible": 3014,
+          "lodVisible": 3014
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.26705882352941174,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 47,
+          "originalVisible": 9350,
+          "lodVisible": 9350
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.23038204472316198,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 177,
+          "originalVisible": 12119,
+          "lodVisible": 12119
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "triangleReductionPercent": 29.008037225042305
+}

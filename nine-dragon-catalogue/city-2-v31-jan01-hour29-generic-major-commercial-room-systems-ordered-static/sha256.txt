@@ -1,0 +1,5 @@
+c93a381e1b2f564a70f10aa09b5fc5cb9d8eb5bced37b5c3984ea71df6cdf6a2  models/two-level-tea-hall-stair-frontage-static-ordered-material-runs.glb
+19ef289225c0cd270dd00cbf5b9f8c668f30ab5c22c97850a936b46fdd6dc7c9  models/triple-bay-electrical-repair-workshop-static-ordered-material-runs.glb
+3aa2fef5aec7af6844702f753e08c495157badcac34fee7fa1b76b7c90aa1088  models/covered-commercial-corner-landing-static-ordered-material-runs.glb
+69e985b5996c328ccb63f274632a992c98231f9e76294a5f76c75460e0419832  models/public-canteen-kitchen-and-dining-hall-static-ordered-material-runs.glb
+37ebcec715ce5802f476d9f56aa32d56ab5417b10e11582529d419a2c41cd214  models/clinic-apothecary-waiting-corridor-static-ordered-material-runs.glb

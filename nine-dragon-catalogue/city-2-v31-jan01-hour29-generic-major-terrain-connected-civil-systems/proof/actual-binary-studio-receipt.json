@@ -1,0 +1,50 @@
+{
+  "scope": "Actual standard embedded GLB CPU approximate PBR textures and mesh directional shadow map, no native engine/gameplay.",
+  "models": [
+    {
+      "file": "open-masonry-aqueduct-arcade.glb",
+      "actualModelSha256": "b7834e844d1104830841f830a6b3ec8105c81751c60a4bc352fe76bae5799dde",
+      "frontVisiblePixels": 160563,
+      "obliqueVisiblePixels": 185145,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "open-masonry-aqueduct-arcade-actual-binary-two-angle.jpg"
+    },
+    {
+      "file": "elevated-timber-gravity-flume-trestle.glb",
+      "actualModelSha256": "be1bc84a8af8bf33c75ec06aeaed10038c5bfd320d6daa53f6bccef729486a4d",
+      "frontVisiblePixels": 125333,
+      "obliqueVisiblePixels": 163744,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "elevated-timber-gravity-flume-trestle-actual-binary-two-angle.jpg"
+    },
+    {
+      "file": "cliff-pressure-main-crossover-bridge.glb",
+      "actualModelSha256": "1c088b77bf1f492bfbbcdce7aae8680ea3ccc4c1fa94e53c0a0e0c59d21731a3",
+      "frontVisiblePixels": 102506,
+      "obliqueVisiblePixels": 145101,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "cliff-pressure-main-crossover-bridge-actual-binary-two-angle.jpg"
+    },
+    {
+      "file": "tiered-municipal-settling-cistern-complex.glb",
+      "actualModelSha256": "7c2afd5740d071248aa971b8aac390ddc5e60bdcec5b86f40305819253e8ad62",
+      "frontVisiblePixels": 125831,
+      "obliqueVisiblePixels": 174848,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "tiered-municipal-settling-cistern-complex-actual-binary-two-angle.jpg"
+    },
+    {
+      "file": "refractory-casting-channel-service-bridge.glb",
+      "actualModelSha256": "4404a034ba8501480239fa2dd53439c517c86b706ffc580b91cef0d772c9af24",
+      "frontVisiblePixels": 100623,
+      "obliqueVisiblePixels": 130366,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "refractory-casting-channel-service-bridge-actual-binary-two-angle.jpg"
+    }
+  ]
+}

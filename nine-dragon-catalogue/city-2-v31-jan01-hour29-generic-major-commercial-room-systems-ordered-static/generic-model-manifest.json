@@ -1,0 +1,724 @@
+{
+  "scope": "Same-art static only, derived unchanged generic route clearance inputs from canonical local authority",
+  "models": [
+    {
+      "model": "two-level-tea-hall-stair-frontage-static-ordered-material-runs.glb",
+      "sha256": "c93a381e1b2f564a70f10aa09b5fc5cb9d8eb5bced37b5c3984ea71df6cdf6a2",
+      "actualInstanceTriangleCount": 41056,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "ground-public-main-aisle",
+          "localMin": [
+            -2.15,
+            0.085,
+            -3.25
+          ],
+          "localMax": [
+            1.95,
+            2.64,
+            4.74
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-gallery-main-aisle",
+          "localMin": [
+            -2.1,
+            3.7,
+            -3.8
+          ],
+          "localMax": [
+            1.84,
+            6.16,
+            4.24
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-stair-rear-landing",
+          "localMin": [
+            2.7,
+            3.7,
+            -4.43
+          ],
+          "localMax": [
+            5.91,
+            6.1,
+            -3.12
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-0",
+          "localMin": [
+            3.35,
+            0.215,
+            3.71
+          ],
+          "localMax": [
+            5.73,
+            2.0100000000000002,
+            4.015
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-1",
+          "localMin": [
+            3.35,
+            0.395,
+            3.355
+          ],
+          "localMax": [
+            5.73,
+            2.19,
+            3.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-2",
+          "localMin": [
+            3.35,
+            0.5750000000000001,
+            3.0
+          ],
+          "localMax": [
+            5.73,
+            2.37,
+            3.305
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-3",
+          "localMin": [
+            3.35,
+            0.755,
+            2.645
+          ],
+          "localMax": [
+            5.73,
+            2.55,
+            2.95
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-4",
+          "localMin": [
+            3.35,
+            0.935,
+            2.29
+          ],
+          "localMax": [
+            5.73,
+            2.73,
+            2.595
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-5",
+          "localMin": [
+            3.35,
+            1.115,
+            1.935
+          ],
+          "localMax": [
+            5.73,
+            2.91,
+            2.24
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-6",
+          "localMin": [
+            3.35,
+            1.295,
+            1.58
+          ],
+          "localMax": [
+            5.73,
+            3.09,
+            1.8850000000000002
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-7",
+          "localMin": [
+            3.35,
+            1.4749999999999999,
+            1.225
+          ],
+          "localMax": [
+            5.73,
+            3.27,
+            1.5300000000000002
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-8",
+          "localMin": [
+            3.35,
+            1.6549999999999998,
+            0.8700000000000002
+          ],
+          "localMax": [
+            5.73,
+            3.45,
+            1.1750000000000003
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-9",
+          "localMin": [
+            3.35,
+            1.835,
+            0.5150000000000002
+          ],
+          "localMax": [
+            5.73,
+            3.63,
+            0.8200000000000002
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-10",
+          "localMin": [
+            3.35,
+            2.015,
+            0.16000000000000023
+          ],
+          "localMax": [
+            5.73,
+            3.81,
+            0.4650000000000002
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-11",
+          "localMin": [
+            3.35,
+            2.1950000000000003,
+            -0.19499999999999976
+          ],
+          "localMax": [
+            5.73,
+            3.99,
+            0.11000000000000024
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-12",
+          "localMin": [
+            3.35,
+            2.3750000000000004,
+            -0.5500000000000002
+          ],
+          "localMax": [
+            5.73,
+            4.17,
+            -0.24499999999999975
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-13",
+          "localMin": [
+            3.35,
+            2.555,
+            -0.9049999999999997
+          ],
+          "localMax": [
+            5.73,
+            4.35,
+            -0.6000000000000002
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-14",
+          "localMin": [
+            3.35,
+            2.7350000000000003,
+            -1.2600000000000002
+          ],
+          "localMax": [
+            5.73,
+            4.53,
+            -0.9549999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-15",
+          "localMin": [
+            3.35,
+            2.915,
+            -1.6149999999999998
+          ],
+          "localMax": [
+            5.73,
+            4.71,
+            -1.31
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-16",
+          "localMin": [
+            3.35,
+            3.095,
+            -1.9699999999999993
+          ],
+          "localMax": [
+            5.73,
+            4.890000000000001,
+            -1.6649999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-17",
+          "localMin": [
+            3.35,
+            3.275,
+            -2.3249999999999997
+          ],
+          "localMax": [
+            5.73,
+            5.07,
+            -2.019999999999999
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-18",
+          "localMin": [
+            3.35,
+            3.4550000000000005,
+            -2.68
+          ],
+          "localMax": [
+            5.73,
+            5.25,
+            -2.3749999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-above-generic-tread-19",
+          "localMin": [
+            3.35,
+            3.6350000000000002,
+            -3.0349999999999997
+          ],
+          "localMax": [
+            5.73,
+            5.43,
+            -2.73
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "triple-bay-electrical-repair-workshop-static-ordered-material-runs.glb",
+      "sha256": "19ef289225c0cd270dd00cbf5b9f8c668f30ab5c22c97850a936b46fdd6dc7c9",
+      "actualInstanceTriangleCount": 34396,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "open-workshop-main-bay-0",
+          "localMin": [
+            -7.5,
+            0.085,
+            -1.6
+          ],
+          "localMax": [
+            -4.66,
+            2.77,
+            4.26
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "open-workshop-main-bay-1",
+          "localMin": [
+            -1.42,
+            0.085,
+            -1.6
+          ],
+          "localMax": [
+            1.42,
+            2.77,
+            4.26
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "open-workshop-main-bay-2",
+          "localMin": [
+            4.66,
+            0.085,
+            -1.6
+          ],
+          "localMax": [
+            7.5,
+            2.77,
+            4.26
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "covered-commercial-corner-landing-static-ordered-material-runs.glb",
+      "sha256": "3aa2fef5aec7af6844702f753e08c495157badcac34fee7fa1b76b7c90aa1088",
+      "actualInstanceTriangleCount": 20996,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "clear-corner-east-west-street",
+          "localMin": [
+            -6.53,
+            0.095,
+            1.85
+          ],
+          "localMax": [
+            5.3,
+            2.77,
+            5.28
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-corner-north-south-street",
+          "localMin": [
+            1.92,
+            0.095,
+            -6.22
+          ],
+          "localMax": [
+            5.34,
+            2.77,
+            5.26
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "public-canteen-kitchen-and-dining-hall-static-ordered-material-runs.glb",
+      "sha256": "69e985b5996c328ccb63f274632a992c98231f9e76294a5f76c75460e0419832",
+      "actualInstanceTriangleCount": 30432,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "clear-main-public-aisle",
+          "localMin": [
+            -1.7,
+            0.085,
+            -4.65
+          ],
+          "localMax": [
+            1.7,
+            2.74,
+            4.88
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-dining-cross-aisle",
+          "localMin": [
+            -7.9,
+            0.085,
+            1.1
+          ],
+          "localMax": [
+            7.9,
+            2.72,
+            1.92
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-left-kitchen-work-aisle",
+          "localMin": [
+            -7.75,
+            0.085,
+            -3.53
+          ],
+          "localMax": [
+            -2.13,
+            2.55,
+            -2.06
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-right-kitchen-work-aisle",
+          "localMin": [
+            2.13,
+            0.085,
+            -3.53
+          ],
+          "localMax": [
+            7.75,
+            2.55,
+            -2.06
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "clinic-apothecary-waiting-corridor-static-ordered-material-runs.glb",
+      "sha256": "37ebcec715ce5802f476d9f56aa32d56ab5417b10e11582529d419a2c41cd214",
+      "actualInstanceTriangleCount": 35692,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "clear-public-waiting-corridor",
+          "localMin": [
+            -8.6,
+            0.085,
+            1.08
+          ],
+          "localMax": [
+            8.6,
+            2.65,
+            3.3
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-room-entry-and-aisle-0",
+          "localMin": [
+            -6.43,
+            0.085,
+            -2.42
+          ],
+          "localMax": [
+            -4.67,
+            2.65,
+            1.07
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-room-entry-and-aisle-1",
+          "localMin": [
+            -0.88,
+            0.085,
+            -2.42
+          ],
+          "localMax": [
+            0.88,
+            2.65,
+            1.07
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "clear-room-entry-and-aisle-2",
+          "localMin": [
+            4.67,
+            0.085,
+            -2.42
+          ],
+          "localMax": [
+            6.43,
+            2.65,
+            1.07
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

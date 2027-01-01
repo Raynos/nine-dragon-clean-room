@@ -1,0 +1,217 @@
+{
+  "scope": "Generic original repeatable architectural systems. These are not replacements already fitted to any city geometry or gameplay. Independent exact exported geometry local guard, materials, topology and actual front/rear silhouette variant evidence. Integrator must check actual site dimensions, apertures, access, collision, exposure and style; do not infer placement.",
+  "uniqueDesignFamilies": 5,
+  "highDetailGLBFiles": 5,
+  "optionalLODVariantGLBFiles": 5,
+  "totalHighTriangles": 163848,
+  "totalLODTrianglesSameDesignFamilies": 69384,
+  "totalVerifiedLocalGuardPrisms": 57,
+  "actualModeledVentilationThroughHoles": 195,
+  "models": [
+    {
+      "designFamily": "Breeze masonry gallery",
+      "modelFile": "01-breeze-masonry-gallery.glb",
+      "intendedRole": "3-storey open external gallery; warm pierced terracotta piers, mineral floor slabs, teal steel gallery rails. Open rear and aisle clear.",
+      "sourceNeutralFreelyAuthored": true,
+      "actualWorldPlacementOrGameplayFitClaim": false,
+      "boundingBoxLocalMetersXYZBlenderCoordinates": [
+        [
+          -7.449999809265137,
+          -2.1999998092651367,
+          -0.0024999999441206455
+        ],
+        [
+          7.449999809265137,
+          2.005000114440918,
+          10.364999771118164
+        ]
+      ],
+      "highDetail": {
+        "triangles": 55368,
+        "sha256": "ca4e8ed7157cdc02c2a76759eaac08070761a06133759150c997db292d410e2a",
+        "bytes": 9649628,
+        "materialGroups": 8,
+        "embeddedPBRTextureCount": 24
+      },
+      "verifiedLocalApertureAndCirculationGuardCount": 27,
+      "strictLocalGuardTriangleIntersections": 0,
+      "actualModeledVentilationThroughHoles": 75,
+      "closedOrientedTriangleChains": true,
+      "LODVariant": {
+        "sameDesignFamilyNotNew": true,
+        "triangleCount": 22664,
+        "sha256": "8355dd5464b2f8e85c27f7a3441a7d8c62a3405bed37dea17a43a44dd84312e2",
+        "bytes": 3577064,
+        "triangleReduction": 0.5906660887155035,
+        "minimumSilhouetteIoU": 0.9984255821622714,
+        "minimumOverlapMaterialClassAgreement": 0.9944919625919393,
+        "maximumP95DepthMeters": 0.008537620306015015,
+        "sameLocalBoundsAperturesAndVentHoles": true
+      }
+    },
+    {
+      "designFamily": "Terracotta breeze-screen elevation",
+      "modelFile": "02-terracotta-breeze-screen.glb",
+      "intendedRole": "Two-storey thick breezeblock fa\u00e7ade band; warm ceramic hex cell voids, jade slab-edge tiles, two continuous generous window/door openings.",
+      "sourceNeutralFreelyAuthored": true,
+      "actualWorldPlacementOrGameplayFitClaim": false,
+      "boundingBoxLocalMetersXYZBlenderCoordinates": [
+        [
+          -5.625,
+          -0.8199999928474426,
+          0.0
+        ],
+        [
+          5.625,
+          0.7200000286102295,
+          6.739999771118164
+        ]
+      ],
+      "highDetail": {
+        "triangles": 56588,
+        "sha256": "ee6d963714ffb75c89bf7646569fa65a47979962d34b6f2f4fa0908f32e3a87e",
+        "bytes": 8765540,
+        "materialGroups": 7,
+        "embeddedPBRTextureCount": 21
+      },
+      "verifiedLocalApertureAndCirculationGuardCount": 2,
+      "strictLocalGuardTriangleIntersections": 0,
+      "actualModeledVentilationThroughHoles": 120,
+      "closedOrientedTriangleChains": true,
+      "LODVariant": {
+        "sameDesignFamilyNotNew": true,
+        "triangleCount": 25036,
+        "sha256": "fda46efe9f257662c1ea0c7a625687091ed012feb6391aac50272c8213fc1cd4",
+        "bytes": 3263140,
+        "triangleReduction": 0.5575740439669188,
+        "minimumSilhouetteIoU": 0.9991545376083982,
+        "minimumOverlapMaterialClassAgreement": 0.997067758862831,
+        "maximumP95DepthMeters": 0.010001805610954762,
+        "sameLocalBoundsAperturesAndVentHoles": true
+      }
+    },
+    {
+      "designFamily": "Deep weather loggia floor",
+      "modelFile": "03-deep-weather-loggia.glb",
+      "intendedRole": "One-storey deep sheltered four-bay weather loggia; actual rear doors, full front eave and railing, slatted timber weather soffit.",
+      "sourceNeutralFreelyAuthored": true,
+      "actualWorldPlacementOrGameplayFitClaim": false,
+      "boundingBoxLocalMetersXYZBlenderCoordinates": [
+        [
+          -6.684999942779541,
+          -2.634999990463257,
+          0.0
+        ],
+        [
+          6.684999942779541,
+          2.1700000762939453,
+          3.5399999618530273
+        ]
+      ],
+      "highDetail": {
+        "triangles": 13040,
+        "sha256": "af82a6887612815c70335cdf1e9782f2e9d32b46066a64fe7822bfc9d39eedaf",
+        "bytes": 5518484,
+        "materialGroups": 7,
+        "embeddedPBRTextureCount": 21
+      },
+      "verifiedLocalApertureAndCirculationGuardCount": 9,
+      "strictLocalGuardTriangleIntersections": 0,
+      "actualModeledVentilationThroughHoles": 0,
+      "closedOrientedTriangleChains": true,
+      "LODVariant": {
+        "sameDesignFamilyNotNew": true,
+        "triangleCount": 5424,
+        "sha256": "e3fd883610c51ba9f538d18d9d3d1418777643f84c2b1449b378b532e8e256f3",
+        "bytes": 1962740,
+        "triangleReduction": 0.5840490797546012,
+        "minimumSilhouetteIoU": 0.9980121156320949,
+        "minimumOverlapMaterialClassAgreement": 0.9983764760454586,
+        "maximumP95DepthMeters": 0.006401082035154104,
+        "sameLocalBoundsAperturesAndVentHoles": true
+      }
+    },
+    {
+      "designFamily": "Glazed spandrel service-spine elevation",
+      "modelFile": "04-glazed-spandrel-service-spine.glb",
+      "intendedRole": "Four-storey glazed tile spandrel and ventilated service spine; sixteen literal empty window openings, articulated central opaque service shaft, ceramic and dark steel.",
+      "sourceNeutralFreelyAuthored": true,
+      "actualWorldPlacementOrGameplayFitClaim": false,
+      "boundingBoxLocalMetersXYZBlenderCoordinates": [
+        [
+          -6.710000038146973,
+          -1.065000057220459,
+          0.0
+        ],
+        [
+          6.710000038146973,
+          0.550000011920929,
+          12.699999809265137
+        ]
+      ],
+      "highDetail": {
+        "triangles": 17428,
+        "sha256": "143513f2c0248c75bd81d8ba575dfd4159e915548fa96128133b87e4c5a72272",
+        "bytes": 7142136,
+        "materialGroups": 9,
+        "embeddedPBRTextureCount": 27
+      },
+      "verifiedLocalApertureAndCirculationGuardCount": 16,
+      "strictLocalGuardTriangleIntersections": 0,
+      "actualModeledVentilationThroughHoles": 0,
+      "closedOrientedTriangleChains": true,
+      "LODVariant": {
+        "sameDesignFamilyNotNew": true,
+        "triangleCount": 7380,
+        "sha256": "42c067f2c9ab3f7f7d0514577434d45356b43d04cec1243c137e62715b9e5f58",
+        "bytes": 2561212,
+        "triangleReduction": 0.5765434932292862,
+        "minimumSilhouetteIoU": 0.9995962574824021,
+        "minimumOverlapMaterialClassAgreement": 0.998232181324342,
+        "maximumP95DepthMeters": 0.006192699074745178,
+        "sameLocalBoundsAperturesAndVentHoles": true
+      }
+    },
+    {
+      "designFamily": "Residential rooftop ventilation canopy",
+      "modelFile": "05-rooftop-ventilation-canopy.glb",
+      "intendedRole": "Large residential rooftop ventilation canopy; raised louvred monitor, broad rain covers and open side circulation, three full-height routes.",
+      "sourceNeutralFreelyAuthored": true,
+      "actualWorldPlacementOrGameplayFitClaim": false,
+      "boundingBoxLocalMetersXYZBlenderCoordinates": [
+        [
+          -7.889999866485596,
+          -3.068000078201294,
+          0.0
+        ],
+        [
+          7.889999866485596,
+          3.068000078201294,
+          4.539999961853027
+        ]
+      ],
+      "highDetail": {
+        "triangles": 21424,
+        "sha256": "909f91e297b53b22f5deb98b4c23d6f71f24df558cca6978a1aa09176b8019ee",
+        "bytes": 5554588,
+        "materialGroups": 6,
+        "embeddedPBRTextureCount": 18
+      },
+      "verifiedLocalApertureAndCirculationGuardCount": 3,
+      "strictLocalGuardTriangleIntersections": 0,
+      "actualModeledVentilationThroughHoles": 0,
+      "closedOrientedTriangleChains": true,
+      "LODVariant": {
+        "sameDesignFamilyNotNew": true,
+        "triangleCount": 8880,
+        "sha256": "3b92b83d7bd2684172641dd6720b57e5288a9293ddf6b1a75f23be1ac75c1f95",
+        "bytes": 2041152,
+        "triangleReduction": 0.585511575802838,
+        "minimumSilhouetteIoU": 0.9991529107546896,
+        "minimumOverlapMaterialClassAgreement": 0.995609793203873,
+        "maximumP95DepthMeters": 0.006221845746040344,
+        "sameLocalBoundsAperturesAndVentHoles": true
+      }
+    }
+  ]
+}

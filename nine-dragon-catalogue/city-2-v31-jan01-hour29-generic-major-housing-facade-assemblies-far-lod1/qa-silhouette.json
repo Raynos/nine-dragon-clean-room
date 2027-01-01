@@ -1,0 +1,161 @@
+{
+  "scope": "Actual original generic architecture design LOD0 vs single-chamfer LOD1B independent CPU actual binary geometry silhouette/depth and same large local guard prisms, not source fit, not new designs.",
+  "actualDesignCount": 5,
+  "actualLOD1BVariants": 5,
+  "actualNewDesignCount": 0,
+  "allSameLocalBoundsGuardHoles": true,
+  "minSilhouetteIoU": 0.9980121156320949,
+  "minOverlapMaterialAgreement": 0.9944919625919393,
+  "models": [
+    {
+      "file": "01-breeze-masonry-gallery.glb",
+      "actualHighTriangles": 55368,
+      "actualFarLOD1BTriangles": 22664,
+      "triangleReduction": 0.5906660887155035,
+      "originalLocalGuardPrismsExactlySame": 27,
+      "originalModeledTrueThroughHolesExactlySame": 75,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 180530,
+          "lowOccupiedPixels": 180282,
+          "silhouetteIoU": 0.9986262671024206,
+          "materialClassAgreementOnOverlap": 0.9944919625919393,
+          "depthAbsoluteP95Meters": 0.007285084575414658,
+          "silhouetteChangedPixels": 248
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 188006,
+          "lowOccupiedPixels": 187710,
+          "silhouetteIoU": 0.9984255821622714,
+          "materialClassAgreementOnOverlap": 0.9976719407596825,
+          "depthAbsoluteP95Meters": 0.008537620306015015,
+          "silhouetteChangedPixels": 296
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "02-terracotta-breeze-screen.glb",
+      "actualHighTriangles": 56588,
+      "actualFarLOD1BTriangles": 25036,
+      "triangleReduction": 0.5575740439669188,
+      "originalLocalGuardPrismsExactlySame": 2,
+      "originalModeledTrueThroughHolesExactlySame": 120,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 170993,
+          "lowOccupiedPixels": 170867,
+          "silhouetteIoU": 0.9992046690604568,
+          "materialClassAgreementOnOverlap": 0.9982032283363182,
+          "depthAbsoluteP95Meters": 0.006944883614778519,
+          "silhouetteChangedPixels": 136
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 170293,
+          "lowOccupiedPixels": 170205,
+          "silhouetteIoU": 0.9991545376083982,
+          "materialClassAgreementOnOverlap": 0.997067758862831,
+          "depthAbsoluteP95Meters": 0.010001805610954762,
+          "silhouetteChangedPixels": 144
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "03-deep-weather-loggia.glb",
+      "actualHighTriangles": 13040,
+      "actualFarLOD1BTriangles": 5424,
+      "triangleReduction": 0.5840490797546012,
+      "originalLocalGuardPrismsExactlySame": 9,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 95579,
+          "lowOccupiedPixels": 95389,
+          "silhouetteIoU": 0.9980121156320949,
+          "materialClassAgreementOnOverlap": 0.9986161926427576,
+          "depthAbsoluteP95Meters": 0.0024352953769266605,
+          "silhouetteChangedPixels": 190
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 99294,
+          "lowOccupiedPixels": 99167,
+          "silhouetteIoU": 0.9987209700485428,
+          "materialClassAgreementOnOverlap": 0.9983764760454586,
+          "depthAbsoluteP95Meters": 0.006401082035154104,
+          "silhouetteChangedPixels": 127
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "04-glazed-spandrel-service-spine.glb",
+      "actualHighTriangles": 17428,
+      "actualFarLOD1BTriangles": 7380,
+      "triangleReduction": 0.5765434932292862,
+      "originalLocalGuardPrismsExactlySame": 16,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 170901,
+          "lowOccupiedPixels": 170832,
+          "silhouetteIoU": 0.9995962574824021,
+          "materialClassAgreementOnOverlap": 0.998232181324342,
+          "depthAbsoluteP95Meters": 0.005909832194447517,
+          "silhouetteChangedPixels": 69
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 172894,
+          "lowOccupiedPixels": 172852,
+          "silhouetteIoU": 0.9997570765902808,
+          "materialClassAgreementOnOverlap": 0.9989644319996297,
+          "depthAbsoluteP95Meters": 0.006192699074745178,
+          "silhouetteChangedPixels": 42
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "05-rooftop-ventilation-canopy.glb",
+      "actualHighTriangles": 21424,
+      "actualFarLOD1BTriangles": 8880,
+      "triangleReduction": 0.585511575802838,
+      "originalLocalGuardPrismsExactlySame": 3,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 92085,
+          "lowOccupiedPixels": 92023,
+          "silhouetteIoU": 0.9993267090188412,
+          "materialClassAgreementOnOverlap": 0.995609793203873,
+          "depthAbsoluteP95Meters": 0.005837426520884037,
+          "silhouetteChangedPixels": 62
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 89719,
+          "lowOccupiedPixels": 89643,
+          "silhouetteIoU": 0.9991529107546896,
+          "materialClassAgreementOnOverlap": 0.9976015974476534,
+          "depthAbsoluteP95Meters": 0.006221845746040344,
+          "silhouetteChangedPixels": 76
+        }
+      ],
+      "sourceFitClaim": false
+    }
+  ]
+}

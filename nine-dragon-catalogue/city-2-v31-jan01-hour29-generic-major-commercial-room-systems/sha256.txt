@@ -1,0 +1,5 @@
+cffcba500626a6d7acec5f7cfe4fed3ab8de365e206a12562e64ec8065eaa8b5  models/two-level-tea-hall-stair-frontage.glb
+09cfed705c5a92097d7e86a1cf0b7903deab8592ad45d180beb45e6c115a2285  models/triple-bay-electrical-repair-workshop.glb
+41114337a76ec8f74cfd61d673c97e3e5d385315e662f68d84ad47e98bcd855f  models/covered-commercial-corner-landing.glb
+8e1457b4148ff28652544ee4b0ce54acb4a98d37dcadf6a9d9f5e34390f6134c  models/public-canteen-kitchen-and-dining-hall.glb
+f0180b4857e82f9d141e0783edee58dbc30143c52e217e68888d70541c12cfb5  models/clinic-apothecary-waiting-corridor.glb

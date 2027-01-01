@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "two-level-tea-hall-stair-frontage.glb",
+      "SHA256": "cffcba500626a6d7acec5f7cfe4fed3ab8de365e206a12562e64ec8065eaa8b5",
+      "actualTriangles": 41056,
+      "sharedGeometryAccessorTuples": 22,
+      "actualPerNodeUVPrimitives": 613,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12784683785238943,
+        0.7171662071617162,
+        1.2625861387803785
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "triple-bay-electrical-repair-workshop.glb",
+      "SHA256": "09cfed705c5a92097d7e86a1cf0b7903deab8592ad45d180beb45e6c115a2285",
+      "actualTriangles": 34396,
+      "sharedGeometryAccessorTuples": 15,
+      "actualPerNodeUVPrimitives": 466,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1807967437508682,
+        0.7172380966288491,
+        0.7184005239421605
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "covered-commercial-corner-landing.glb",
+      "SHA256": "41114337a76ec8f74cfd61d673c97e3e5d385315e662f68d84ad47e98bcd855f",
+      "actualTriangles": 20996,
+      "sharedGeometryAccessorTuples": 18,
+      "actualPerNodeUVPrimitives": 255,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.14645631702588507,
+        0.6830330827802942,
+        1.2624786867910935
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "public-canteen-kitchen-and-dining-hall.glb",
+      "SHA256": "8e1457b4148ff28652544ee4b0ce54acb4a98d37dcadf6a9d9f5e34390f6134c",
+      "actualTriangles": 30432,
+      "sharedGeometryAccessorTuples": 19,
+      "actualPerNodeUVPrimitives": 420,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.18073560583421316,
+        0.6445061549659217,
+        1.262543965406127
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "clinic-apothecary-waiting-corridor.glb",
+      "SHA256": "f0180b4857e82f9d141e0783edee58dbc30143c52e217e68888d70541c12cfb5",
+      "actualTriangles": 35692,
+      "sharedGeometryAccessorTuples": 13,
+      "actualPerNodeUVPrimitives": 464,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.18068920091143495,
+        0.6350373327450153,
+        1.2626141299991376
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

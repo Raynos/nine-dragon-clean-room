@@ -1,0 +1,56 @@
+{
+  "scope": "Actual generic source-neutral ordered same-art static glTF CPU loader. PNG-header bitmap shim only; no actual GPU or source integration claim.",
+  "rows": [
+    {
+      "model": "two-level-tea-hall-stair-frontage-static-ordered-material-runs.glb",
+      "SHA256": "c93a381e1b2f564a70f10aa09b5fc5cb9d8eb5bced37b5c3984ea71df6cdf6a2",
+      "actualLoadedMeshes": 227,
+      "actualLoadedTriangles": 41056,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 40,
+      "maxWorldMatrixElementDelta": 0
+    },
+    {
+      "model": "triple-bay-electrical-repair-workshop-static-ordered-material-runs.glb",
+      "SHA256": "19ef289225c0cd270dd00cbf5b9f8c668f30ab5c22c97850a936b46fdd6dc7c9",
+      "actualLoadedMeshes": 152,
+      "actualLoadedTriangles": 34396,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 26,
+      "maxWorldMatrixElementDelta": 0
+    },
+    {
+      "model": "covered-commercial-corner-landing-static-ordered-material-runs.glb",
+      "SHA256": "3aa2fef5aec7af6844702f753e08c495157badcac34fee7fa1b76b7c90aa1088",
+      "actualLoadedMeshes": 114,
+      "actualLoadedTriangles": 20996,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 34,
+      "maxWorldMatrixElementDelta": 0
+    },
+    {
+      "model": "public-canteen-kitchen-and-dining-hall-static-ordered-material-runs.glb",
+      "SHA256": "69e985b5996c328ccb63f274632a992c98231f9e76294a5f76c75460e0419832",
+      "actualLoadedMeshes": 134,
+      "actualLoadedTriangles": 30432,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 34,
+      "maxWorldMatrixElementDelta": 0
+    },
+    {
+      "model": "clinic-apothecary-waiting-corridor-static-ordered-material-runs.glb",
+      "SHA256": "37ebcec715ce5802f476d9f56aa32d56ab5417b10e11582529d419a2c41cd214",
+      "actualLoadedMeshes": 139,
+      "actualLoadedTriangles": 35692,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 26,
+      "maxWorldMatrixElementDelta": 0
+    }
+  ],
+  "allPASS": true
+}

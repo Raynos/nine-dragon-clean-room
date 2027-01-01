@@ -1,0 +1,122 @@
+[
+  {
+    "file": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+    "sha256": "9b54e1b8140bb821e11f22dee05793ed6463423fc0522cccc1b31a9d063d532e",
+    "triangles": 16672,
+    "bytes": 2999048,
+    "materialPrimitives": 11,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.175000190734863,
+        0.004999999888241291,
+        -2.700000047683716
+      ],
+      [
+        7.175000190734863,
+        11.649999618530273,
+        3.240000009536743
+      ]
+    ]
+  },
+  {
+    "file": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+    "sha256": "c6116da97397e09f6a12e3631919e5c473163f8408ea1f2b9817d8af0169c1c8",
+    "triangles": 12848,
+    "bytes": 2022504,
+    "materialPrimitives": 9,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -6.860000133514404,
+        0.0,
+        -2.7300000190734863
+      ],
+      [
+        6.860000133514404,
+        35.0099983215332,
+        2.7300000190734863
+      ]
+    ]
+  },
+  {
+    "file": "curved-industrial-slag-rail-viaduct-and-bearing-saddles.glb",
+    "sha256": "8cff08bc90af3a05efe752cfc29c7c43128aad9e42365e5c8accd2f42ea11ede",
+    "triangles": 7340,
+    "bytes": 1708408,
+    "materialPrimitives": 11,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.101812362670898,
+        0.0,
+        -3.2881126403808594
+      ],
+      [
+        10.101812362670898,
+        7.275000095367432,
+        3.2881126403808594
+      ]
+    ]
+  },
+  {
+    "file": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+    "sha256": "eea4d5e566681c7cf1193fb4ab91053c0e155a6cd863009f1e33f8678d141af1",
+    "triangles": 9004,
+    "bytes": 1800544,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -5.090000152587891,
+        0.0,
+        -3.109999895095825
+      ],
+      [
+        5.090000152587891,
+        20.709999084472656,
+        3.109999895095825
+      ]
+    ]
+  },
+  {
+    "file": "stepped-industrial-backwall-and-interstitial-roof-thermal-service-bay.glb",
+    "sha256": "37ee61a385274f055ec486344d1b7745a272b62adda24941ef2a9b880422c048",
+    "triangles": 5336,
+    "bytes": 2270972,
+    "materialPrimitives": 18,
+    "embeddedTextures": 27,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.909999847412109,
+        0.0,
+        -2.119999885559082
+      ],
+      [
+        7.860000133514404,
+        10.770000457763672,
+        2.746211290359497
+      ]
+    ]
+  }
+]
