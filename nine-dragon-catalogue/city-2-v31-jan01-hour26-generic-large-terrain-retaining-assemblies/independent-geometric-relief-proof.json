@@ -1,0 +1,78 @@
+{
+  "scope": "Actual independent standalone binary GLB front-shell ray relief checks, real geological recesses, bench/batter depth, basket lower-body overlap and root embedding; no original source data and no structural engineering/collision/navigation claim. Duplicate triangles independently excluded.",
+  "proof": [
+    {
+      "file": "alternating-armored-basket-and-rock-terrace.glb",
+      "sha256": "7864552084182e9ce90fba7aa6705b8bda9dabca597559fbd37b9dad14f595b4",
+      "boundsM": [
+        34.454214096069336,
+        13.993567109107971,
+        16.277389526367188
+      ],
+      "actualClosedShells": 580,
+      "actualDuplicateTriangleSets": 0,
+      "actualIntegratedBasketCoreCount": 12,
+      "actualIndependentStoneShellCount": 270,
+      "actualClosedFrameShellCount": 144,
+      "minimumBasketCoreFrontEmbeddingDepthM": 0.34151910450922784
+    },
+    {
+      "file": "battered-fullheight-buttress-revetment.glb",
+      "sha256": "7d7d1eef211aa58d9bd6524f075d8c6a99d32ebc43084f070503ab159dae5372",
+      "boundsM": [
+        32.49467658996582,
+        15.023013219237328,
+        15.210000038146973
+      ],
+      "actualClosedShells": 265,
+      "actualDuplicateTriangleSets": 0,
+      "slopeActualFrontRayPairs": 20,
+      "minimumFullHeightBatterDepthM": 4.78109226619595
+    },
+    {
+      "file": "diagonal-mineral-runnel-retaining-cliff.glb",
+      "sha256": "7bcf927f06d483c370c19d711a712bd5a6c596991c72b786facb0586d8a81293",
+      "boundsM": [
+        36.527170181274414,
+        18.11554405093193,
+        15.188864707946777
+      ],
+      "actualClosedShells": 54,
+      "actualDuplicateTriangleSets": 0,
+      "actualOpenRecessCrossSectionRayPairs": 72,
+      "minActualOpenRecessM": 1.5881754117231655,
+      "medianActualOpenRecessM": 1.9451186128621487
+    },
+    {
+      "file": "fractured-multibench-stratified-rock-cut.glb",
+      "sha256": "b71ce85b6459323da970de32d686e746dcd888256790c7c5b94403cd10d0ac7d",
+      "boundsM": [
+        38.43671417236328,
+        18.45013552904129,
+        17.126869201660156
+      ],
+      "actualClosedShells": 41,
+      "actualDuplicateTriangleSets": 0,
+      "benchActualFrontRayPairs": 57,
+      "minimumBenchDepthStepM": 0.9762149304188474,
+      "medianBenchDepthStepM": 2.2757242933558564
+    },
+    {
+      "file": "root-bound-stone-faced-earthwork-ledge.glb",
+      "sha256": "4b816350fdb75a9477fb2cf8ee69fdd42474a8058b24ba904658478d8775861c",
+      "boundsM": [
+        35.836679458618164,
+        15.008094698190689,
+        15.00518274307251
+      ],
+      "actualClosedShells": 154,
+      "actualDuplicateTriangleSets": 0,
+      "actualRootClosedShells": 6,
+      "actualRootPartlyEmbeddedCount": 6,
+      "actualRootEmbeddingRangeM": [
+        -0.17931180090417986,
+        0.47091518407134636
+      ]
+    }
+  ]
+}

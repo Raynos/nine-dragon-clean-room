@@ -1,0 +1,497 @@
+{
+  "scope": "Independent tileable generic procedural geology art; no original scene, source texture, dimensions, placement, or ownership. Values are physical repeat size suggestions for freely authored material.",
+  "materialVariants": 7,
+  "textureFiles": 21,
+  "materials": [
+    {
+      "material": "weathered-sandstone",
+      "physicalRepeatM": 3.65,
+      "textureSize": [
+        256,
+        256
+      ],
+      "channels": {
+        "basecolor": "sRGB color; actual material factor already baked",
+        "tangent-normal": "linear tangent-space +Y convention",
+        "occlusion-roughness-metalness": "linear R ambient occlusion, G absolute roughness, B absolute metallic"
+      },
+      "textures": {
+        "basecolor-srgb": {
+          "file": "weathered-sandstone-basecolor-srgb.png",
+          "sha256": "3cb9209d023dd2f23eb0a38d11b246eabd5d014aaaddcf97e345501a7fb4e8e2",
+          "bytes": 54690,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.004559224016403947,
+              "periodicBoundaryMeanDelta": 0.007128267973856209
+            },
+            "1": {
+              "meanNeighborDelta": 0.0044643686723055236,
+              "periodicBoundaryMeanDelta": 0.004825367647058822
+            }
+          }
+        },
+        "tangent-normal": {
+          "file": "weathered-sandstone-tangent-normal.png",
+          "sha256": "39bc74a412487632fd7f9937a0c56ac5163e1470aede81e93f1f0b785df07955",
+          "bytes": 25084,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0007831322888632553,
+              "periodicBoundaryMeanDelta": 0.0012816584967320244
+            },
+            "1": {
+              "meanNeighborDelta": 0.0007677535883634474,
+              "periodicBoundaryMeanDelta": 0.0009446486928104545
+            }
+          }
+        },
+        "occlusion-roughness-metalness": {
+          "file": "weathered-sandstone-occlusion-roughness-metalness.png",
+          "sha256": "cd724d7d34ef0ca7bf49a3d9d15b4c26a2fa83febc2565620fe010434db22044",
+          "bytes": 25291,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0006870754837882881,
+              "periodicBoundaryMeanDelta": 0.00047998366013072056
+            },
+            "1": {
+              "meanNeighborDelta": 0.0007813100730488294,
+              "periodicBoundaryMeanDelta": 0.0004901960784313748
+            }
+          }
+        }
+      },
+      "normalScale": 1,
+      "AOScale": 1,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughnessFactor": 1,
+      "metallicFactor": 1
+    },
+    {
+      "material": "olive-shale",
+      "physicalRepeatM": 3.65,
+      "textureSize": [
+        256,
+        256
+      ],
+      "channels": {
+        "basecolor": "sRGB color; actual material factor already baked",
+        "tangent-normal": "linear tangent-space +Y convention",
+        "occlusion-roughness-metalness": "linear R ambient occlusion, G absolute roughness, B absolute metallic"
+      },
+      "textures": {
+        "basecolor-srgb": {
+          "file": "olive-shale-basecolor-srgb.png",
+          "sha256": "5010a87344835c5e898908161e158b1c7a0a45f924c6a63a02297000700c8ac9",
+          "bytes": 47847,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.003925613546072023,
+              "periodicBoundaryMeanDelta": 0.006168300653594771
+            },
+            "1": {
+              "meanNeighborDelta": 0.0038424323977957198,
+              "periodicBoundaryMeanDelta": 0.004125816993464052
+            }
+          }
+        },
+        "tangent-normal": {
+          "file": "olive-shale-tangent-normal.png",
+          "sha256": "39bc74a412487632fd7f9937a0c56ac5163e1470aede81e93f1f0b785df07955",
+          "bytes": 25084,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0007831322888632553,
+              "periodicBoundaryMeanDelta": 0.0012816584967320244
+            },
+            "1": {
+              "meanNeighborDelta": 0.0007677535883634474,
+              "periodicBoundaryMeanDelta": 0.0009446486928104545
+            }
+          }
+        },
+        "occlusion-roughness-metalness": {
+          "file": "olive-shale-occlusion-roughness-metalness.png",
+          "sha256": "2ef3d76bb224bbb0457ffccc818aae27e0904ea5fa97fd656537d875102a4ea3",
+          "bytes": 25483,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.000697688389081124,
+              "periodicBoundaryMeanDelta": 0.0004799836601307203
+            },
+            "1": {
+              "meanNeighborDelta": 0.0007934848776111771,
+              "periodicBoundaryMeanDelta": 0.0005004084967320282
+            }
+          }
+        }
+      },
+      "normalScale": 1,
+      "AOScale": 1,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughnessFactor": 1,
+      "metallicFactor": 1
+    },
+    {
+      "material": "rough-dressed-stone-facing",
+      "physicalRepeatM": 3.65,
+      "textureSize": [
+        256,
+        256
+      ],
+      "channels": {
+        "basecolor": "sRGB color; actual material factor already baked",
+        "tangent-normal": "linear tangent-space +Y convention",
+        "occlusion-roughness-metalness": "linear R ambient occlusion, G absolute roughness, B absolute metallic"
+      },
+      "textures": {
+        "basecolor-srgb": {
+          "file": "rough-dressed-stone-facing-basecolor-srgb.png",
+          "sha256": "0c9d07edcf5b943e0a02e44ed6cb46c548d084438956fb1bd288c7e852b73cf7",
+          "bytes": 55463,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.00482570806100218,
+              "periodicBoundaryMeanDelta": 0.0075674019607843155
+            },
+            "1": {
+              "meanNeighborDelta": 0.004726667627835448,
+              "periodicBoundaryMeanDelta": 0.005024509803921567
+            }
+          }
+        },
+        "tangent-normal": {
+          "file": "rough-dressed-stone-facing-tangent-normal.png",
+          "sha256": "39bc74a412487632fd7f9937a0c56ac5163e1470aede81e93f1f0b785df07955",
+          "bytes": 25084,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0007831322888632553,
+              "periodicBoundaryMeanDelta": 0.0012816584967320244
+            },
+            "1": {
+              "meanNeighborDelta": 0.0007677535883634474,
+              "periodicBoundaryMeanDelta": 0.0009446486928104545
+            }
+          }
+        },
+        "occlusion-roughness-metalness": {
+          "file": "rough-dressed-stone-facing-occlusion-roughness-metalness.png",
+          "sha256": "bd7ad21aff67b3af1e5f5f9676f44e538ae13055017435195d8d012acda0d3af",
+          "bytes": 25159,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0006758418236575692,
+              "periodicBoundaryMeanDelta": 0.00047487745098039334
+            },
+            "1": {
+              "meanNeighborDelta": 0.0007699762911700646,
+              "periodicBoundaryMeanDelta": 0.0005004084967320279
+            }
+          }
+        }
+      },
+      "normalScale": 1,
+      "AOScale": 1,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughnessFactor": 1,
+      "metallicFactor": 1
+    },
+    {
+      "material": "wet-mineral-channel",
+      "physicalRepeatM": 2.2,
+      "textureSize": [
+        256,
+        256
+      ],
+      "channels": {
+        "basecolor": "sRGB color; actual material factor already baked",
+        "tangent-normal": "linear tangent-space +Y convention",
+        "occlusion-roughness-metalness": "linear R ambient occlusion, G absolute roughness, B absolute metallic"
+      },
+      "textures": {
+        "basecolor-srgb": {
+          "file": "wet-mineral-channel-basecolor-srgb.png",
+          "sha256": "3c51149e7fbb9daecfa83e5073dfcef3e45771d191f2e6053f8d2bfd7f47deda",
+          "bytes": 27884,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.001106145072408048,
+              "periodicBoundaryMeanDelta": 0.0026348039215686268
+            },
+            "1": {
+              "meanNeighborDelta": 0.0010856401384083043,
+              "periodicBoundaryMeanDelta": 0.0015216503267973848
+            }
+          }
+        },
+        "tangent-normal": {
+          "file": "wet-mineral-channel-tangent-normal.png",
+          "sha256": "57df44f7f18e24cf87a2a5ba07af5b12d059b7ee42b32cbd41264ab854769668",
+          "bytes": 24342,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0007735406254004844,
+              "periodicBoundaryMeanDelta": 0.0008476307189542458
+            },
+            "1": {
+              "meanNeighborDelta": 0.0007611255286428272,
+              "periodicBoundaryMeanDelta": 0.000908905228758167
+            }
+          }
+        },
+        "occlusion-roughness-metalness": {
+          "file": "wet-mineral-channel-occlusion-roughness-metalness.png",
+          "sha256": "507e7691db87b449966cf3c4a587c08ec1b25cde988e32e56a903369be6f0ddb",
+          "bytes": 28717,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0009357979302832259,
+              "periodicBoundaryMeanDelta": 0.0005872140522875833
+            },
+            "1": {
+              "meanNeighborDelta": 0.001044590221709601,
+              "periodicBoundaryMeanDelta": 0.0006535947712418315
+            }
+          }
+        }
+      },
+      "normalScale": 1,
+      "AOScale": 1,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughnessFactor": 1,
+      "metallicFactor": 1
+    },
+    {
+      "material": "compacted-earth-fill",
+      "physicalRepeatM": 2.2,
+      "textureSize": [
+        256,
+        256
+      ],
+      "channels": {
+        "basecolor": "sRGB color; actual material factor already baked",
+        "tangent-normal": "linear tangent-space +Y convention",
+        "occlusion-roughness-metalness": "linear R ambient occlusion, G absolute roughness, B absolute metallic"
+      },
+      "textures": {
+        "basecolor-srgb": {
+          "file": "compacted-earth-fill-basecolor-srgb.png",
+          "sha256": "cf051806b67e12abc03a6f2d674938b80e9a02d1b63d544b91cffe68a18a0b61",
+          "bytes": 50553,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.003907311290529284,
+              "periodicBoundaryMeanDelta": 0.0025837418300653585
+            },
+            "1": {
+              "meanNeighborDelta": 0.0038969386774317574,
+              "periodicBoundaryMeanDelta": 0.0031249999999999993
+            }
+          }
+        },
+        "tangent-normal": {
+          "file": "compacted-earth-fill-tangent-normal.png",
+          "sha256": "0d9f1ce1827840bd3d0516f060416d842447740018b9d221fb4c51d6730417ca",
+          "bytes": 19280,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0005792043124439298,
+              "periodicBoundaryMeanDelta": 0.0005463643790849654
+            },
+            "1": {
+              "meanNeighborDelta": 0.0005766812443931801,
+              "periodicBoundaryMeanDelta": 0.000648488562091501
+            }
+          }
+        },
+        "occlusion-roughness-metalness": {
+          "file": "compacted-earth-fill-occlusion-roughness-metalness.png",
+          "sha256": "192dd1c53b72449a65b512bbf746296e02f68abaf912d47269e3a688db2a5029",
+          "bytes": 24380,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0006195934256055378,
+              "periodicBoundaryMeanDelta": 0.00047998366013072115
+            },
+            "1": {
+              "meanNeighborDelta": 0.0007118656286043848,
+              "periodicBoundaryMeanDelta": 0.0004697712418300673
+            }
+          }
+        }
+      },
+      "normalScale": 1,
+      "AOScale": 1,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughnessFactor": 1,
+      "metallicFactor": 1
+    },
+    {
+      "material": "root-bound-moss-soil",
+      "physicalRepeatM": 1.7,
+      "textureSize": [
+        256,
+        256
+      ],
+      "channels": {
+        "basecolor": "sRGB color; actual material factor already baked",
+        "tangent-normal": "linear tangent-space +Y convention",
+        "occlusion-roughness-metalness": "linear R ambient occlusion, G absolute roughness, B absolute metallic"
+      },
+      "textures": {
+        "basecolor-srgb": {
+          "file": "root-bound-moss-soil-basecolor-srgb.png",
+          "sha256": "198eaa7b58adde417f09d693b8a887afe7ce62e33f78c841a7ed8a0a6102e6d5",
+          "bytes": 53615,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.004434592464436755,
+              "periodicBoundaryMeanDelta": 0.002961601307189541
+            },
+            "1": {
+              "meanNeighborDelta": 0.004433771466102781,
+              "periodicBoundaryMeanDelta": 0.0037428513071895418
+            }
+          }
+        },
+        "tangent-normal": {
+          "file": "root-bound-moss-soil-tangent-normal.png",
+          "sha256": "b91c631f3e9104474decfc677d9c8e9e54a2d1afe5fa196cde50d296dc5d8e9d",
+          "bytes": 25910,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0008848359605279995,
+              "periodicBoundaryMeanDelta": 0.000776143790849671
+            },
+            "1": {
+              "meanNeighborDelta": 0.0008768662693835679,
+              "periodicBoundaryMeanDelta": 0.0009089052287581672
+            }
+          }
+        },
+        "occlusion-roughness-metalness": {
+          "file": "root-bound-moss-soil-occlusion-roughness-metalness.png",
+          "sha256": "a92521abccb57028365a4beca0184998ee31f19ecff8dc47ae374e8ec66543a8",
+          "bytes": 25730,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0007114250929129835,
+              "periodicBoundaryMeanDelta": 0.0005208333333333351
+            },
+            "1": {
+              "meanNeighborDelta": 0.0008061202422145348,
+              "periodicBoundaryMeanDelta": 0.0005565767973856233
+            }
+          }
+        }
+      },
+      "normalScale": 1,
+      "AOScale": 1,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughnessFactor": 1,
+      "metallicFactor": 1
+    },
+    {
+      "material": "aged-cast-retaining-mineral",
+      "physicalRepeatM": 2.3,
+      "textureSize": [
+        256,
+        256
+      ],
+      "channels": {
+        "basecolor": "sRGB color; actual material factor already baked",
+        "tangent-normal": "linear tangent-space +Y convention",
+        "occlusion-roughness-metalness": "linear R ambient occlusion, G absolute roughness, B absolute metallic"
+      },
+      "textures": {
+        "basecolor-srgb": {
+          "file": "aged-cast-retaining-mineral-basecolor-srgb.png",
+          "sha256": "bf1a56151b108e91b48657df896cd4c68ac4d0674f6ded7c5f3844832836dafa",
+          "bytes": 36737,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0014254933999743688,
+              "periodicBoundaryMeanDelta": 0.0012152777777777767
+            },
+            "1": {
+              "meanNeighborDelta": 0.001854755382545175,
+              "periodicBoundaryMeanDelta": 0.0020578022875816972
+            }
+          }
+        },
+        "tangent-normal": {
+          "file": "aged-cast-retaining-mineral-tangent-normal.png",
+          "sha256": "dcfc6d7ceb1aba06069b969b3d3ab48fe1c485e3b1d6d82044bf712d2f424d4b",
+          "bytes": 20357,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0004597590670255014,
+              "periodicBoundaryMeanDelta": 0.0005004084967320244
+            },
+            "1": {
+              "meanNeighborDelta": 0.0005417387543252576,
+              "periodicBoundaryMeanDelta": 0.0006331699346405206
+            }
+          }
+        },
+        "occlusion-roughness-metalness": {
+          "file": "aged-cast-retaining-mineral-occlusion-roughness-metalness.png",
+          "sha256": "1c37d095c61ede42138f896252605fb42c52b5f0a4e8214f9b843a8741f568db",
+          "bytes": 30959,
+          "periodicSeamAudit": {
+            "0": {
+              "meanNeighborDelta": 0.0012159586056644895,
+              "periodicBoundaryMeanDelta": 0.001266339869281048
+            },
+            "1": {
+              "meanNeighborDelta": 0.0015157631680123046,
+              "periodicBoundaryMeanDelta": 0.0014603758169934652
+            }
+          }
+        }
+      },
+      "normalScale": 1,
+      "AOScale": 1,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughnessFactor": 1,
+      "metallicFactor": 1
+    }
+  ]
+}
