@@ -1,0 +1,10 @@
+# Independent industrial gantry, river frontage, planted link and large civil architecture
+Five independent and standalone static visual GLB design families freely authored in local metres. No original project source geometry, exact dimensions, original source assets, metadata or placements are included. These are static art, not structural engineering, working mechanisms, navigation or installed gameplay.
+
+- **Covered understreet steel gantry with catch decks:** weathered fixed structure against a mineral rear wall, genuine missing plate areas, static visual rope catches, a clear central route and colored canvas panels.
+- **Paired dual-front river trade houses:** two complete independently sized contrasting occupied houses, actual recesses and opaque doors/panes on both street faces, supported balconies and roofs, clear lane and waterfront terrace.
+- **Raised planted hillside connector:** independently sized two-part raised stone garden link, actual supporting piers, an open meandering physical flagstone route, grounded plant beds, shrubs and continuous green edging.
+- **Pale deep-rib urban crossing:** complete independent bridge span and angled arrival, substantial end bearing and deep actual structural relief ribs, wear-colored stone strips, bronze railings and clear unobstructed deck. No original gate or sign.
+- **Multi-level occupied gallery end room pair:** two opposite side-facing occupied architectural closures with real deep recessed portal backs, short cantilever balconies, eaves and open central shaft gap. Not a full ring or duplicate long gallery.
+
+Each binary is embedded standard glTF 2.0 with periodic PBR base color, normal and ORM maps. Binary validation reads actual triangle attributes, UVs, valid normalized normals and even geometric edge parity. Actual role checks independently read binary geometry and test surface rays, clear space, ground datum and closed member contact witnesses. Visual checks are static approximate CPU PBR images, not game screenshots. Rebuild using `python create_models.py`; run `python verify_models.py` and `python verify_art_roles.py`. Requires Python, numpy and Pillow.

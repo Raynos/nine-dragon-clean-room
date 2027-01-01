@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored large static span, urban trade, terrain-garden and occupied gallery structures in freely chosen local metres. No original source geometry, dimensions or placement; no game installation or functioning mechanism.",
+  "distinctDesignFamilies": 5,
+  "triangles": 58056,
+  "bytes": 7786164,
+  "models": [
+    {
+      "file": "fixed-covered-understreet-steel-gantry-and-catch-decks.glb",
+      "sha256": "ba270d10cde6042628507b87563174a8274fedb631317c26b8195fa8c44a26b3",
+      "triangles": 18328,
+      "bytes": 1888396,
+      "localBounds": [
+        [
+          -15.390000343322754,
+          -0.30000001192092896,
+          -5.380000114440918
+        ],
+        [
+          15.390000343322754,
+          12.100000381469727,
+          5.579999923706055
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "paired-dual-front-river-trade-house-bank.glb",
+      "sha256": "6eabdccbbbd4a43918fa9b4626eae096bd26fe5cbc084ce987de6b8466d1c0a0",
+      "triangles": 14108,
+      "bytes": 1610704,
+      "localBounds": [
+        [
+          -17.5,
+          -0.30000001192092896,
+          -7.599999904632568
+        ],
+        [
+          17.5,
+          13.118228912353516,
+          7.599999904632568
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "raised-planted-hillside-connector-terrace.glb",
+      "sha256": "02752dd4ffe267284f7a7de6aa12f12313efcc54518e7ab2e23e67dc481035d7",
+      "triangles": 15052,
+      "bytes": 2440376,
+      "localBounds": [
+        [
+          -15.600000381469727,
+          -0.30000001192092896,
+          -8.5
+        ],
+        [
+          15.600000381469727,
+          5.807744026184082,
+          8.800000190734863
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "pale-deep-rib-urban-crossing-and-angled-arrival.glb",
+      "sha256": "20dcd1d9d674282b7a8d435cb706763f907601169149d9221936acd63378061a",
+      "triangles": 3780,
+      "bytes": 650552,
+      "localBounds": [
+        [
+          -18.600000381469727,
+          -0.30000001192092896,
+          -3.700000047683716
+        ],
+        [
+          25.771263122558594,
+          8.595000267028809,
+          7.019125938415527
+        ]
+      ],
+      "materials": 7
+    },
+    {
+      "file": "multi-level-occupied-gallery-end-room-pair.glb",
+      "sha256": "f8ff24efb4a43abe4c6b2fd166af88b79f5270f260cc40887b095c067081d9c6",
+      "triangles": 6788,
+      "bytes": 1196136,
+      "localBounds": [
+        [
+          -14.399999618530273,
+          -0.30000001192092896,
+          -5.812995910644531
+        ],
+        [
+          14.399999618530273,
+          11.208871841430664,
+          3.299999952316284
+        ]
+      ],
+      "materials": 15
+    }
+  ]
+}

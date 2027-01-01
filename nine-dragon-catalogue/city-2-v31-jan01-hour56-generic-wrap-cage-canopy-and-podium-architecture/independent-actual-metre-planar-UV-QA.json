@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "two-face-angled-wraparound-balcony-and-clear-aperture-shell.glb",
+      "SHA256": "095ab18f0dfbbf0236af6b540ee767f9b2a5554d5e24b95ccca092ef74c939f4",
+      "actualTriangles": 62280,
+      "sharedGeometryAccessorTuples": 13,
+      "actualPerNodeUVPrimitives": 718,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1251219461167744,
+        0.621358464636429,
+        1.1317921746024981
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "deep-multi-tier-caged-service-ledge-and-open-apertures.glb",
+      "SHA256": "d6548a5c0fec16ded894a695c63b736f5ad73cfcffd377b24ac8ab4d7f8c4ddd",
+      "actualTriangles": 134312,
+      "sharedGeometryAccessorTuples": 12,
+      "actualPerNodeUVPrimitives": 1002,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.15384202118096432,
+        0.6388447465424888,
+        1.1317378024301268
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "staggered-folded-weather-canopy-and-parapet-facade-bank.glb",
+      "SHA256": "5f74c60c3b7ef7c4fa436273ccbb93d276071aca4360bae5df71706bcad3665c",
+      "actualTriangles": 91328,
+      "sharedGeometryAccessorTuples": 13,
+      "actualPerNodeUVPrimitives": 620,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366782164682434,
+        0.6583339165496424,
+        1.1317717075669482
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "two-grade-intact-support-footing-and-shallow-service-fronts.glb",
+      "SHA256": "6f60ac02f6b2655cd2f52a8e9d50dff447a677633558771b00aaf6f3d23fee93",
+      "actualTriangles": 35272,
+      "sharedGeometryAccessorTuples": 14,
+      "actualPerNodeUVPrimitives": 484,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1330504120681997,
+        0.65417298834962,
+        1.1317840485200685
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "two-nonparallel-open-podium-passages-and-upper-tie-deck.glb",
+      "SHA256": "e603200563ff2cd3476a2ed8580502a92b3f8ba9ec937d9ec5ba9e4e2960672b",
+      "actualTriangles": 30404,
+      "sharedGeometryAccessorTuples": 10,
+      "actualPerNodeUVPrimitives": 545,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13653103108885686,
+        0.5882979189334143,
+        1.1317345790928008
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

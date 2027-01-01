@@ -1,0 +1,52 @@
+{
+  "scope": "Actual independently authored standalone binary GLB CPU approximate PBR and geometric shadow visual review. No original source images, placement, native gameplay or source fit.",
+  "canonicalModels": 5,
+  "actualBinaryViewCount": 10,
+  "allReviewed": true,
+  "modelQA": [
+    {
+      "file": "fixed-covered-understreet-steel-gantry-and-catch-decks.glb",
+      "actualModelSha256": "ba270d10cde6042628507b87563174a8274fedb631317c26b8195fa8c44a26b3",
+      "frontVisiblePixels": 223637,
+      "obliqueVisiblePixels": 215714,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "paired-dual-front-river-trade-house-bank.glb",
+      "actualModelSha256": "6eabdccbbbd4a43918fa9b4626eae096bd26fe5cbc084ce987de6b8466d1c0a0",
+      "frontVisiblePixels": 169711,
+      "obliqueVisiblePixels": 167351,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "raised-planted-hillside-connector-terrace.glb",
+      "actualModelSha256": "02752dd4ffe267284f7a7de6aa12f12313efcc54518e7ab2e23e67dc481035d7",
+      "frontVisiblePixels": 179321,
+      "obliqueVisiblePixels": 152110,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "pale-deep-rib-urban-crossing-and-angled-arrival.glb",
+      "actualModelSha256": "20dcd1d9d674282b7a8d435cb706763f907601169149d9221936acd63378061a",
+      "frontVisiblePixels": 81206,
+      "obliqueVisiblePixels": 107053,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "multi-level-occupied-gallery-end-room-pair.glb",
+      "actualModelSha256": "f8ff24efb4a43abe4c6b2fd166af88b79f5270f260cc40887b095c067081d9c6",
+      "frontVisiblePixels": 182960,
+      "obliqueVisiblePixels": 217634,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    }
+  ],
+  "localGroundDatumAndBearingTests": 58,
+  "actualLocalGeometryRoleTests": 639,
+  "actualClosedMemberContactTests": 67,
+  "failed": 0
+}

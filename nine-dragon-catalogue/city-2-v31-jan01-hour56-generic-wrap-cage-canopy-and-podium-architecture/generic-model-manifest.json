@@ -1,0 +1,2613 @@
+{
+  "scope": "Five independently authored generic exterior role architectures: angled wrap eave, deep cage service fa\u00e7ade, folded shadow canopy, solid two-grade support foot, and two true skewed podium passages. Original aesthetics/materials/geometry/dimensions, no source IDs/assets, placement, game installation or real engineering.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "two-face-angled-wraparound-balcony-and-clear-aperture-shell.glb",
+      "description": "Original independent whole angled external wraparound balcony/eave shell with actual two-sided open local aperture roles and attached decorative corner deck. No source fit or gameplay.",
+      "sha256": "095ab18f0dfbbf0236af6b540ee767f9b2a5554d5e24b95ccca092ef74c939f4",
+      "bytes": 2372808,
+      "actualInstanceTriangleCount": 62280,
+      "uniqueMeshTriangleCount": 1264,
+      "closedComponents": 718,
+      "styleCounts": {
+        "wrap-stone": 78,
+        "wrap-wall": 42,
+        "wrap-gold": 70,
+        "wrap-rail": 56,
+        "wrap-red": 4,
+        "wrap-i": 56,
+        "bronze-rail": 32,
+        "green-rail": 176,
+        "rail-foot": 144,
+        "wrap-roof": 24,
+        "wrap-board": 16,
+        "wrap-rod": 16,
+        "wrap-jade": 4
+      },
+      "bounds": [
+        [
+          -9.1,
+          -0.70219425,
+          -1.6500000000000001
+        ],
+        [
+          5.074486299999999,
+          15.56,
+          9.2440173
+        ]
+      ],
+      "styleMeshQA": {
+        "wrap-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wrap-wall": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wrap-gold": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wrap-rail": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wrap-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wrap-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wrap-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "wrap-board": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wrap-rod": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "wrap-jade": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-0-0",
+          "localMin": [
+            -8.187999999999999,
+            1.075,
+            -1.36
+          ],
+          "localMax": [
+            -6.268,
+            3.045,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-0-1",
+          "localMin": [
+            -5.548,
+            1.075,
+            -1.36
+          ],
+          "localMax": [
+            -3.628,
+            3.045,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-0-2",
+          "localMin": [
+            -2.9079999999999995,
+            1.075,
+            -1.36
+          ],
+          "localMax": [
+            -0.9879999999999995,
+            3.045,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-1-0",
+          "localMin": [
+            -8.187999999999999,
+            4.99,
+            -1.36
+          ],
+          "localMax": [
+            -6.268,
+            6.96,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-1-1",
+          "localMin": [
+            -5.548,
+            4.99,
+            -1.36
+          ],
+          "localMax": [
+            -3.628,
+            6.96,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-1-2",
+          "localMin": [
+            -2.9079999999999995,
+            4.99,
+            -1.36
+          ],
+          "localMax": [
+            -0.9879999999999995,
+            6.96,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-2-0",
+          "localMin": [
+            -8.187999999999999,
+            8.88,
+            -1.36
+          ],
+          "localMax": [
+            -6.268,
+            10.85,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-2-1",
+          "localMin": [
+            -5.548,
+            8.88,
+            -1.36
+          ],
+          "localMax": [
+            -3.628,
+            10.85,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-2-2",
+          "localMin": [
+            -2.9079999999999995,
+            8.88,
+            -1.36
+          ],
+          "localMax": [
+            -0.9879999999999995,
+            10.85,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-3-0",
+          "localMin": [
+            -8.187999999999999,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            -6.268,
+            14.700000000000001,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-3-1",
+          "localMin": [
+            -5.548,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            -3.628,
+            14.700000000000001,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture-0-3-2",
+          "localMin": [
+            -2.9079999999999995,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            -0.9879999999999995,
+            14.700000000000001,
+            -0.44
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-0-0",
+          "localMin": [
+            0.8120000000000003,
+            1.075,
+            -1.36
+          ],
+          "localMax": [
+            2.732,
+            3.045,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-0-1",
+          "localMin": [
+            3.452,
+            1.075,
+            -1.36
+          ],
+          "localMax": [
+            5.372,
+            3.045,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-0-2",
+          "localMin": [
+            6.0920000000000005,
+            1.075,
+            -1.36
+          ],
+          "localMax": [
+            8.012,
+            3.045,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-1-0",
+          "localMin": [
+            0.8120000000000003,
+            4.99,
+            -1.36
+          ],
+          "localMax": [
+            2.732,
+            6.96,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-1-1",
+          "localMin": [
+            3.452,
+            4.99,
+            -1.36
+          ],
+          "localMax": [
+            5.372,
+            6.96,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-1-2",
+          "localMin": [
+            6.0920000000000005,
+            4.99,
+            -1.36
+          ],
+          "localMax": [
+            8.012,
+            6.96,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-2-0",
+          "localMin": [
+            0.8120000000000003,
+            8.88,
+            -1.36
+          ],
+          "localMax": [
+            2.732,
+            10.85,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-2-1",
+          "localMin": [
+            3.452,
+            8.88,
+            -1.36
+          ],
+          "localMax": [
+            5.372,
+            10.85,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-2-2",
+          "localMin": [
+            6.0920000000000005,
+            8.88,
+            -1.36
+          ],
+          "localMax": [
+            8.012,
+            10.85,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-3-0",
+          "localMin": [
+            0.8120000000000003,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            2.732,
+            14.700000000000001,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-3-1",
+          "localMin": [
+            3.452,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            5.372,
+            14.700000000000001,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-angled-wrap-aperture--67-3-2",
+          "localMin": [
+            6.0920000000000005,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            8.012,
+            14.700000000000001,
+            -0.44
+          ],
+          "genericYawDegrees": -67,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "deep-multi-tier-caged-service-ledge-and-open-apertures.glb",
+      "description": "Original independent complete broad multi-tier external cage/service ledge architecture; actual deep rail/side support and local rear aperture hole volumes. No source window identity or installation.",
+      "sha256": "d6548a5c0fec16ded894a695c63b736f5ad73cfcffd377b24ac8ab4d7f8c4ddd",
+      "bytes": 3518660,
+      "actualInstanceTriangleCount": 134312,
+      "uniqueMeshTriangleCount": 1104,
+      "closedComponents": 1002,
+      "styleCounts": {
+        "age-damp": 1,
+        "cage-wall": 71,
+        "cage-i": 29,
+        "cage-board": 3,
+        "cage-tile": 28,
+        "cage-red": 52,
+        "cage-red-rod": 208,
+        "cage-gold": 36,
+        "cage-roof": 48,
+        "cage-green": 104,
+        "cage-green-rod": 416,
+        "cage-cloth": 6
+      },
+      "bounds": [
+        [
+          -8.67,
+          -0.8024043000000001,
+          -1.8000000000000003
+        ],
+        [
+          8.67,
+          12.280000000000001,
+          3.06
+        ]
+      ],
+      "styleMeshQA": {
+        "age-damp": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-wall": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-board": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-tile": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-red-rod": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "cage-gold": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "cage-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-green-rod": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "cage-cloth": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-0-0",
+          "localMin": [
+            -7.18,
+            1.045,
+            -1.52
+          ],
+          "localMax": [
+            -5.220000000000001,
+            3.165,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-0-1",
+          "localMin": [
+            -3.05,
+            1.045,
+            -1.52
+          ],
+          "localMax": [
+            -1.0899999999999999,
+            3.165,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-0-2",
+          "localMin": [
+            1.0899999999999999,
+            1.045,
+            -1.52
+          ],
+          "localMax": [
+            3.05,
+            3.165,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-0-3",
+          "localMin": [
+            5.220000000000001,
+            1.045,
+            -1.52
+          ],
+          "localMax": [
+            7.18,
+            3.165,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-1-0",
+          "localMin": [
+            -7.18,
+            5.039999999999999,
+            -1.52
+          ],
+          "localMax": [
+            -5.220000000000001,
+            7.16,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-1-1",
+          "localMin": [
+            -3.05,
+            5.039999999999999,
+            -1.52
+          ],
+          "localMax": [
+            -1.0899999999999999,
+            7.16,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-1-2",
+          "localMin": [
+            1.0899999999999999,
+            5.039999999999999,
+            -1.52
+          ],
+          "localMax": [
+            3.05,
+            7.16,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-1-3",
+          "localMin": [
+            5.220000000000001,
+            5.039999999999999,
+            -1.52
+          ],
+          "localMax": [
+            7.18,
+            7.16,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-2-0",
+          "localMin": [
+            -7.18,
+            9.05,
+            -1.52
+          ],
+          "localMax": [
+            -5.220000000000001,
+            11.17,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-2-1",
+          "localMin": [
+            -3.05,
+            9.05,
+            -1.52
+          ],
+          "localMax": [
+            -1.0899999999999999,
+            11.17,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-2-2",
+          "localMin": [
+            1.0899999999999999,
+            9.05,
+            -1.52
+          ],
+          "localMax": [
+            3.05,
+            11.17,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-cage-rear-clear-aperture-2-3",
+          "localMin": [
+            5.220000000000001,
+            9.05,
+            -1.52
+          ],
+          "localMax": [
+            7.18,
+            11.17,
+            -0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "staggered-folded-weather-canopy-and-parapet-facade-bank.glb",
+      "description": "Original independent broad two-row folded canopy/parapet architecture with alternating deep roof shadows and true underlying aperture holes. No source geometry or placement.",
+      "sha256": "5f74c60c3b7ef7c4fa436273ccbb93d276071aca4360bae5df71706bcad3665c",
+      "bytes": 2790264,
+      "actualInstanceTriangleCount": 91328,
+      "uniqueMeshTriangleCount": 1620,
+      "closedComponents": 620,
+      "styleCounts": {
+        "age-damp": 1,
+        "canopy-stone": 135,
+        "canopy-wall": 49,
+        "canopy-gold": 92,
+        "canopy-i": 56,
+        "canopy-red": 22,
+        "canopy-red-roof": 50,
+        "canopy-board": 28,
+        "canopy-green": 37,
+        "canopy-green-roof": 90,
+        "bronze-rail": 6,
+        "green-rail": 30,
+        "rail-foot": 24
+      },
+      "bounds": [
+        [
+          -12.47,
+          -0.7486968999999999,
+          -1.75
+        ],
+        [
+          12.47,
+          9.42,
+          3.31
+        ]
+      ],
+      "styleMeshQA": {
+        "age-damp": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "canopy-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "canopy-wall": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "canopy-gold": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "canopy-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "canopy-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "canopy-red-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "canopy-board": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "canopy-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "canopy-green-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-0-0",
+          "localMin": [
+            -11.35,
+            1.065,
+            -1.47
+          ],
+          "localMax": [
+            -9.549999999999999,
+            3.105,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-0-1",
+          "localMin": [
+            -7.87,
+            1.065,
+            -1.47
+          ],
+          "localMax": [
+            -6.069999999999999,
+            3.105,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-0-2",
+          "localMin": [
+            -4.38,
+            1.065,
+            -1.47
+          ],
+          "localMax": [
+            -2.58,
+            3.105,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-0-3",
+          "localMin": [
+            -0.9,
+            1.065,
+            -1.47
+          ],
+          "localMax": [
+            0.9,
+            3.105,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-0-4",
+          "localMin": [
+            2.58,
+            1.065,
+            -1.47
+          ],
+          "localMax": [
+            4.38,
+            3.105,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-0-5",
+          "localMin": [
+            6.069999999999999,
+            1.065,
+            -1.47
+          ],
+          "localMax": [
+            7.87,
+            3.105,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-0-6",
+          "localMin": [
+            9.549999999999999,
+            1.065,
+            -1.47
+          ],
+          "localMax": [
+            11.35,
+            3.105,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-1-0",
+          "localMin": [
+            -11.35,
+            5.25,
+            -1.47
+          ],
+          "localMax": [
+            -9.549999999999999,
+            7.29,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-1-1",
+          "localMin": [
+            -7.87,
+            5.25,
+            -1.47
+          ],
+          "localMax": [
+            -6.069999999999999,
+            7.29,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-1-2",
+          "localMin": [
+            -4.38,
+            5.25,
+            -1.47
+          ],
+          "localMax": [
+            -2.58,
+            7.29,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-1-3",
+          "localMin": [
+            -0.9,
+            5.25,
+            -1.47
+          ],
+          "localMax": [
+            0.9,
+            7.29,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-1-4",
+          "localMin": [
+            2.58,
+            5.25,
+            -1.47
+          ],
+          "localMax": [
+            4.38,
+            7.29,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-1-5",
+          "localMin": [
+            6.069999999999999,
+            5.25,
+            -1.47
+          ],
+          "localMax": [
+            7.87,
+            7.29,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-fold-canopy-clear-aperture-1-6",
+          "localMin": [
+            9.549999999999999,
+            5.25,
+            -1.47
+          ],
+          "localMax": [
+            11.35,
+            7.29,
+            -0.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "two-grade-intact-support-footing-and-shallow-service-fronts.glb",
+      "description": "Original independent broad two-grade intact support footing, attached closed shallow decorative service shop fronts and separate exterior real stepped grade transition. No source dimensions/collision or engineering.",
+      "sha256": "6f60ac02f6b2655cd2f52a8e9d50dff447a677633558771b00aaf6f3d23fee93",
+      "bytes": 1797000,
+      "actualInstanceTriangleCount": 35272,
+      "uniqueMeshTriangleCount": 1276,
+      "closedComponents": 484,
+      "styleCounts": {
+        "grade-dark": 34,
+        "grade-pale": 19,
+        "grade-tile": 10,
+        "grade-paving": 77,
+        "grade-board": 60,
+        "grade-green": 60,
+        "grade-hood": 18,
+        "grade-metal": 12,
+        "grade-red": 30,
+        "stair-edge": 14,
+        "bronze-rail": 19,
+        "green-rail": 67,
+        "rail-foot": 48,
+        "carbon-steel": 16
+      },
+      "bounds": [
+        [
+          -14.05,
+          -0.31,
+          -4.86
+        ],
+        [
+          14.05,
+          9.16,
+          6.1000000000000005
+        ]
+      ],
+      "styleMeshQA": {
+        "grade-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "grade-pale": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "grade-tile": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "grade-paving": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "grade-board": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "grade-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "grade-hood": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "grade-metal": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "grade-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "actual-lower-shallow-foot-frontage-open-lane",
+          "localMin": [
+            -13.16,
+            0.15,
+            1.67
+          ],
+          "localMax": [
+            -3.3,
+            2.75,
+            2.96
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-upper-shallow-foot-frontage-open-lane",
+          "localMin": [
+            3.3,
+            2.62,
+            1.67
+          ],
+          "localMax": [
+            13.16,
+            5.220000000000001,
+            2.96
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-01",
+          "localMin": [
+            -0.74,
+            0.2771428571428572,
+            -3.233
+          ],
+          "localMax": [
+            0.74,
+            2.142142857142857,
+            -2.839857142857143
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-02",
+          "localMin": [
+            -0.74,
+            0.4542857142857144,
+            -2.765857142857143
+          ],
+          "localMax": [
+            0.74,
+            2.3192857142857144,
+            -2.3727142857142858
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-03",
+          "localMin": [
+            -0.74,
+            0.6314285714285716,
+            -2.298714285714286
+          ],
+          "localMax": [
+            0.74,
+            2.4964285714285714,
+            -1.9055714285714287
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-04",
+          "localMin": [
+            -0.74,
+            0.8085714285714288,
+            -1.8315714285714286
+          ],
+          "localMax": [
+            0.74,
+            2.673571428571429,
+            -1.4384285714285714
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-05",
+          "localMin": [
+            -0.74,
+            0.9857142857142859,
+            -1.3644285714285715
+          ],
+          "localMax": [
+            0.74,
+            2.850714285714286,
+            -0.9712857142857144
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-06",
+          "localMin": [
+            -0.74,
+            1.162857142857143,
+            -0.8972857142857141
+          ],
+          "localMax": [
+            0.74,
+            3.027857142857143,
+            -0.504142857142857
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-07",
+          "localMin": [
+            -0.74,
+            1.34,
+            -0.4301428571428571
+          ],
+          "localMax": [
+            0.74,
+            3.205,
+            -0.03699999999999994
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-08",
+          "localMin": [
+            -0.74,
+            1.5171428571428573,
+            0.037
+          ],
+          "localMax": [
+            0.74,
+            3.382142857142857,
+            0.43014285714285716
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-09",
+          "localMin": [
+            -0.74,
+            1.6942857142857146,
+            0.5041428571428571
+          ],
+          "localMax": [
+            0.74,
+            3.5592857142857146,
+            0.8972857142857141
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-10",
+          "localMin": [
+            -0.74,
+            1.8714285714285717,
+            0.9712857142857146
+          ],
+          "localMax": [
+            0.74,
+            3.7364285714285717,
+            1.3644285714285718
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-11",
+          "localMin": [
+            -0.74,
+            2.0485714285714294,
+            1.4384285714285716
+          ],
+          "localMax": [
+            0.74,
+            3.913571428571429,
+            1.8315714285714289
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-12",
+          "localMin": [
+            -0.74,
+            2.2257142857142864,
+            1.9055714285714287
+          ],
+          "localMax": [
+            0.74,
+            4.090714285714286,
+            2.298714285714286
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-13",
+          "localMin": [
+            -0.74,
+            2.4028571428571435,
+            2.3727142857142858
+          ],
+          "localMax": [
+            0.74,
+            4.267857142857143,
+            2.765857142857143
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        },
+        {
+          "genericRole": "actual-grade-rise-tread-14",
+          "localMin": [
+            -0.74,
+            2.5800000000000005,
+            2.839857142857143
+          ],
+          "localMax": [
+            0.74,
+            4.445,
+            3.233
+          ],
+          "genericYawDegrees": 90,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            4.19
+          ]
+        }
+      ]
+    },
+    {
+      "model": "two-nonparallel-open-podium-passages-and-upper-tie-deck.glb",
+      "description": "Original independent complete skewed two-wing masonry podium with actual nonparallel clear local through-passages beneath a joined upper structural deck, no source fit or real structural/safety claim.",
+      "sha256": "e603200563ff2cd3476a2ed8580502a92b3f8ba9ec937d9ec5ba9e4e2960672b",
+      "bytes": 1721484,
+      "actualInstanceTriangleCount": 30404,
+      "uniqueMeshTriangleCount": 560,
+      "closedComponents": 545,
+      "styleCounts": {
+        "podium-dark": 40,
+        "podium-pale": 257,
+        "podium-red": 8,
+        "podium-lacquer": 12,
+        "bronze-rail": 10,
+        "green-rail": 104,
+        "rail-foot": 94,
+        "podium-i": 6,
+        "pass-warm": 6,
+        "podium-jade": 8
+      },
+      "bounds": [
+        [
+          -13.92,
+          -0.295,
+          -6.93383705
+        ],
+        [
+          13.92,
+          8.293,
+          7.04963845
+        ]
+      ],
+      "styleMeshQA": {
+        "podium-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "podium-pale": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "podium-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "podium-lacquer": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "podium-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pass-warm": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "podium-jade": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "actual-skew-podium-through-passage-0",
+          "localMin": [
+            -1.43,
+            0.145,
+            -4.64
+          ],
+          "localMax": [
+            1.43,
+            3.38,
+            4.64
+          ],
+          "genericYawDegrees": -17,
+          "genericLocalFrameTranslation": [
+            -5.92,
+            0,
+            -1.12
+          ]
+        },
+        {
+          "genericRole": "actual-skew-podium-through-passage-1",
+          "localMin": [
+            -1.43,
+            0.145,
+            -4.64
+          ],
+          "localMax": [
+            1.43,
+            3.38,
+            4.64
+          ],
+          "genericYawDegrees": 19,
+          "genericLocalFrameTranslation": [
+            5.92,
+            0,
+            1.12
+          ]
+        }
+      ]
+    }
+  ],
+  "actualTotalModelBytes": 12200216,
+  "actualTotalInstanceTriangles": 353596
+}

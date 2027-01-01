@@ -1,0 +1,78 @@
+{
+  "scope": "Exact independently authored source-neutral canonical static visual art; no original source files/geometry/records, photos or installed placement.",
+  "distinctNewFamilies": 5,
+  "canonicalTriangleTotal": 58056,
+  "canonicalGLBByteTotal": 7786164,
+  "canonicalFiles": [
+    {
+      "path": "README.md",
+      "bytes": 2149,
+      "sha256": "43cad7b7a74c1949635403d235a1237fb02f5e0998d693cf464345383d81c8f2"
+    },
+    {
+      "path": "actual-visual-review-aggregate.json",
+      "bytes": 2094,
+      "sha256": "77f4f3f50ea0c3b0fcfdedb311ed0e8412f631c6c2ca253430b0143b887bca83"
+    },
+    {
+      "path": "art-role-geometry-validation.json",
+      "bytes": 369523,
+      "sha256": "b067031283da924e47be9989d46ad12844e00c58fc3e5903dfa4fd0aae09f657"
+    },
+    {
+      "path": "create_models.py",
+      "bytes": 62182,
+      "sha256": "59626f98c6ad1a5d0735d419888e702402dc3e4ca0013eeffe49cc9ad03ad857"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2743,
+      "sha256": "e6693720ca5cc5e14d6485892f7d61d6f37fc638146d689e86969c04fc3a48a5"
+    },
+    {
+      "path": "models/fixed-covered-understreet-steel-gantry-and-catch-decks.glb",
+      "bytes": 1888396,
+      "sha256": "ba270d10cde6042628507b87563174a8274fedb631317c26b8195fa8c44a26b3"
+    },
+    {
+      "path": "models/multi-level-occupied-gallery-end-room-pair.glb",
+      "bytes": 1196136,
+      "sha256": "f8ff24efb4a43abe4c6b2fd166af88b79f5270f260cc40887b095c067081d9c6"
+    },
+    {
+      "path": "models/paired-dual-front-river-trade-house-bank.glb",
+      "bytes": 1610704,
+      "sha256": "6eabdccbbbd4a43918fa9b4626eae096bd26fe5cbc084ce987de6b8466d1c0a0"
+    },
+    {
+      "path": "models/pale-deep-rib-urban-crossing-and-angled-arrival.glb",
+      "bytes": 650552,
+      "sha256": "20dcd1d9d674282b7a8d435cb706763f907601169149d9221936acd63378061a"
+    },
+    {
+      "path": "models/raised-planted-hillside-connector-terrace.glb",
+      "bytes": 2440376,
+      "sha256": "02752dd4ffe267284f7a7de6aa12f12313efcc54518e7ab2e23e67dc481035d7"
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "bytes": 72386,
+      "sha256": "612e3965b2b568fac67335cd0c1dc5ebc6607973234b95ebfdbeaef69e7654d0"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 77599,
+      "sha256": "3425876cd2a76ea98bb3828f67b7171b82a4787e9936c1bcc7171d50a73c75df"
+    },
+    {
+      "path": "verify_art_roles.py",
+      "bytes": 14480,
+      "sha256": "82245a80fcada94e31c8b9cabbc24a81f15567a36cab08e590dc1167bb858aa9"
+    },
+    {
+      "path": "verify_models.py",
+      "bytes": 5897,
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8"
+    }
+  ]
+}
