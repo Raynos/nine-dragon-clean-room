@@ -1,0 +1,78 @@
+{
+  "scope": "Exact independently authored source-neutral canonical static visual art; no original source files/geometry/records, photos or installed placement.",
+  "distinctNewFamilies": 5,
+  "canonicalTriangleTotal": 88212,
+  "canonicalGLBByteTotal": 9459048,
+  "canonicalFiles": [
+    {
+      "path": "README.md",
+      "bytes": 1774,
+      "sha256": "9134d39885df24577866f1861c3aece674896a406bee2fda45080aaad6b08e4b"
+    },
+    {
+      "path": "actual-visual-review-aggregate.json",
+      "bytes": 2116,
+      "sha256": "7942893c16ac5a21349717efb5352325bb17e90f7c6ddc8fea99eee9b9278004"
+    },
+    {
+      "path": "art-role-geometry-validation.json",
+      "bytes": 365744,
+      "sha256": "b8e5165dd2968d6c94e4b31c22cae0178b764a85a08a00477b7cf1f4aa635b97"
+    },
+    {
+      "path": "create_models.py",
+      "bytes": 58420,
+      "sha256": "0f30779c8af01d8cd235e08bf33b6cebedc7ef0db9844980bfd68f16009b03a9"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2695,
+      "sha256": "3e1bbbfe0071f40d731b342eb7eb958fbcafd4d3954398ebf86343f51a26655a"
+    },
+    {
+      "path": "models/folded-quay-retaining-enclosure-and-shaft-recess.glb",
+      "bytes": 507524,
+      "sha256": "4d5488d030b5a68d5d56448998665dee18009b4490ad0c957d7d1f7cb7169ec9"
+    },
+    {
+      "path": "models/long-ascending-stair-within-cut-mineral-flanks.glb",
+      "bytes": 1258700,
+      "sha256": "b42956efae72d86c8226a62957027977d6d28d3293aaccf0e17a9870ed10b90b"
+    },
+    {
+      "path": "models/raised-bamboo-cliff-screen-and-vine-clad-rear-house.glb",
+      "bytes": 4331540,
+      "sha256": "5d39fb104cff0fe5359d7620232faf1f0360ebdf71593aa7d681508396b0c90f"
+    },
+    {
+      "path": "models/stacked-alternating-tile-room-end-facade-bank.glb",
+      "bytes": 1098152,
+      "sha256": "53d344c60b2b4053b2fded0aa9730044e97475d121d651edcdd2e38c5c9a70dc"
+    },
+    {
+      "path": "models/three-level-rear-wall-public-stair-and-occupied-fronts.glb",
+      "bytes": 2263132,
+      "sha256": "30dff242a00b11787c70e00cad77521739038f9593cf84ac23d0fef1d20e1342"
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "bytes": 69031,
+      "sha256": "ff466ba9a87540e6359c5f739e75fdd52eda9a33b25f1a97b05ec09d9d0eeb72"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 66858,
+      "sha256": "d74c5cb704a21a2c06a3aa61121ced5462e09a285b8320f5d72fa641fe875530"
+    },
+    {
+      "path": "verify_art_roles.py",
+      "bytes": 13806,
+      "sha256": "7afb2bec115e072a722dd02f063321eaffa91e74dd58ca59d954ed2c8350ef3e"
+    },
+    {
+      "path": "verify_models.py",
+      "bytes": 5897,
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8"
+    }
+  ]
+}

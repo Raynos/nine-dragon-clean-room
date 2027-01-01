@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent deterministic fresh source-neutral actual GLB regenerations exact binary correspondence after physical revisions. No source integration/performance.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "curved-six-bay-frosted-street-base-wall-with-monumental-pale-cornice-and-bronze-mullion-frames.glb",
+      "canonicalSHA256": "eb384c11480baebaab3fd746f9e988db9ae85257325cdb42cdb2d4a5c37bcc05",
+      "independentFreshSHA256": "eb384c11480baebaab3fd746f9e988db9ae85257325cdb42cdb2d4a5c37bcc05",
+      "bytes": 850764,
+      "bitwiseExact": true
+    },
+    {
+      "file": "five-tall-staggered-outward-facing-rear-housing-wall-envelopes-with-irregular-recessed-window-rhythm.glb",
+      "canonicalSHA256": "857b42b268277c10dcd47a70732c33c386554866e436882e801dc1d3ef8f706b",
+      "independentFreshSHA256": "857b42b268277c10dcd47a70732c33c386554866e436882e801dc1d3ef8f706b",
+      "bytes": 3202396,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-angled-entry-landing-with-sixteen-static-deep-bearing-ties-and-pale-transfer-deck.glb",
+      "canonicalSHA256": "6ae01e1e27a6d5b17ac8468d5683b0267b6faebebe7e368653d31ee10bc2bce4",
+      "independentFreshSHA256": "6ae01e1e27a6d5b17ac8468d5683b0267b6faebebe7e368653d31ee10bc2bce4",
+      "bytes": 985400,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-jade-and-alabaster-colonnade-wall-with-raised-pale-terrace-and-bronze-storey-bands.glb",
+      "canonicalSHA256": "8400844db441a369b70b4c33eaa1f894b30f46eb2c06a9062d591c801bb349a3",
+      "independentFreshSHA256": "8400844db441a369b70b4c33eaa1f894b30f46eb2c06a9062d591c801bb349a3",
+      "bytes": 1049640,
+      "bitwiseExact": true
+    },
+    {
+      "file": "three-stepped-occupied-upper-envelope-tiers-with-coherent-stone-glazing-and-planted-setback-ledges.glb",
+      "canonicalSHA256": "82649ec863aa80a81ca9e1342724622d884450462f03387f35d6b9bf415566a3",
+      "independentFreshSHA256": "82649ec863aa80a81ca9e1342724622d884450462f03387f35d6b9bf415566a3",
+      "bytes": 1783436,
+      "bitwiseExact": true
+    }
+  ]
+}

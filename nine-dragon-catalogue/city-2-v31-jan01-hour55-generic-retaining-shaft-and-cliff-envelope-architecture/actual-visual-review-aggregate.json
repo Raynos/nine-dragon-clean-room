@@ -1,0 +1,52 @@
+{
+  "scope": "Actual independently authored standalone binary GLB CPU approximate PBR and geometric shadow visual review. No original source images, placements, native gameplay or source fit.",
+  "canonicalModels": 5,
+  "actualBinaryViewCount": 10,
+  "allReviewed": true,
+  "modelQA": [
+    {
+      "file": "three-level-rear-wall-public-stair-and-occupied-fronts.glb",
+      "actualModelSha256": "30dff242a00b11787c70e00cad77521739038f9593cf84ac23d0fef1d20e1342",
+      "frontVisiblePixels": 368031,
+      "obliqueVisiblePixels": 278725,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "folded-quay-retaining-enclosure-and-shaft-recess.glb",
+      "actualModelSha256": "4d5488d030b5a68d5d56448998665dee18009b4490ad0c957d7d1f7cb7169ec9",
+      "frontVisiblePixels": 354932,
+      "obliqueVisiblePixels": 311972,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "long-ascending-stair-within-cut-mineral-flanks.glb",
+      "actualModelSha256": "b42956efae72d86c8226a62957027977d6d28d3293aaccf0e17a9870ed10b90b",
+      "frontVisiblePixels": 181616,
+      "obliqueVisiblePixels": 173916,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "raised-bamboo-cliff-screen-and-vine-clad-rear-house.glb",
+      "actualModelSha256": "5d39fb104cff0fe5359d7620232faf1f0360ebdf71593aa7d681508396b0c90f",
+      "frontVisiblePixels": 185452,
+      "obliqueVisiblePixels": 181240,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "stacked-alternating-tile-room-end-facade-bank.glb",
+      "actualModelSha256": "53d344c60b2b4053b2fded0aa9730044e97475d121d651edcdd2e38c5c9a70dc",
+      "frontVisiblePixels": 268928,
+      "obliqueVisiblePixels": 267064,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    }
+  ],
+  "localGroundDatumAndBearingTests": 90,
+  "actualLocalGeometryRoleTests": 652,
+  "actualClosedMemberContactTests": 71,
+  "failed": 0
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "file": "monumental-jade-and-alabaster-colonnade-wall-with-raised-pale-terrace-and-bronze-storey-bands.glb",
+    "sha256": "8400844db441a369b70b4c33eaa1f894b30f46eb2c06a9062d591c801bb349a3",
+    "components": 74,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2152,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -13.15,
+        0.0,
+        -2.9000000000000004
+      ],
+      [
+        13.15,
+        12.87,
+        4.5
+      ]
+    ],
+    "bytes": 1049640,
+    "roles": {
+      "actual substantial broad front arrival terrace foundation": 1,
+      "actual thick original-independent structural wall behind alternating stone face cassettes": 1,
+      "actual separate tall full-height alternating jade/alabaster architectural wall panel": 14,
+      "actual fixed long separate bronze vertical seam stile": 14,
+      "actual large separate alternating back elevation mineral field": 14,
+      "actual continuous bronze structural storey-height belt": 8,
+      "actual generous pale stone terrace column foot": 5,
+      "actual large tall faceted pale monumental bearing column": 5,
+      "actual square pale column capital": 5,
+      "actual separate warm bronze column support neck collar": 5,
+      "actual entire deep colonnade bearing canopy slab": 1,
+      "actual substantial continuous bronze/cast upper projecting cornice": 1
+    }
+  },
+  {
+    "file": "curved-six-bay-frosted-street-base-wall-with-monumental-pale-cornice-and-bronze-mullion-frames.glb",
+    "sha256": "eb384c11480baebaab3fd746f9e988db9ae85257325cdb42cdb2d4a5c37bcc05",
+    "components": 131,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3668,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -14.13880905376686,
+        0.0,
+        -6.258197028870825
+      ],
+      [
+        14.13880905376686,
+        7.140000000000001,
+        2.1184317054003685
+      ]
+    ],
+    "bytes": 850764,
+    "roles": {
+      "actual individual heavy mineral curved sector foot bearing slab": 6,
+      "actual pale solid lower window structural sill panel": 6,
+      "actual complete separate high frosted glazing lintel stone spandrel": 6,
+      "actual broad continuous top moss-jade cornice and roof edge": 6,
+      "actual large opaque frosted window pane recessed between deep structural posts": 18,
+      "actual tall deep bronze window bank mullion": 24,
+      "actual heavy bronze horizontal window frame bar": 12,
+      "actual large pale mineral deep structural edge return pier": 12,
+      "actual dark green structural edge relief on frosted bay frontage": 12,
+      "actual separate rear deep solid opaque architectural spandrel": 6,
+      "actual recessed-surface look rear decorative bronze opaque vertical wall panel": 18,
+      "actual hidden joined curved architectural base foundation bearing tie": 5
+    }
+  },
+  {
+    "file": "five-tall-staggered-outward-facing-rear-housing-wall-envelopes-with-irregular-recessed-window-rhythm.glb",
+    "sha256": "857b42b268277c10dcd47a70732c33c386554866e436882e801dc1d3ef8f706b",
+    "components": 826,
+    "componentClosedPositiveVolume": true,
+    "triangles": 23128,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -16.5,
+        0.0,
+        -4.760000000000001
+      ],
+      [
+        16.5,
+        25.45,
+        2.5600000000000005
+      ]
+    ],
+    "bytes": 3202396,
+    "roles": {
+      "actual shared lower structural base tie of distinct outward housing banks": 1,
+      "actual separate outward housing structural foundation pad": 5,
+      "actual sectioned facade wall": 280,
+      "actual deeply visually inset opaque far facing rear housing pane or closed shutter": 86,
+      "actual projecting worn cream stone rear window sill": 86,
+      "actual slim fixed aged pane reveal frame": 172,
+      "actual continuous narrow rear housing floor-level mineral weather belt": 32,
+      "actual full-depth separate housing rear cassette side return shell": 10,
+      "actual separate opposite elevation opaque window pane": 64,
+      "actual projecting opposite elevation dark stone window sill": 64,
+      "actual complete distinct roof parapet bearing deck": 5,
+      "actual low deep roof edge side parapet": 10,
+      "actual forward outer rooftop rain-screen fascia": 5,
+      "actual broad rooftop fixed service enclosure shell volume": 3,
+      "actual broader roof enclosure cap and drain lip": 3
+    }
+  },
+  {
+    "file": "three-stepped-occupied-upper-envelope-tiers-with-coherent-stone-glazing-and-planted-setback-ledges.glb",
+    "sha256": "82649ec863aa80a81ca9e1342724622d884450462f03387f35d6b9bf415566a3",
+    "components": 322,
+    "componentClosedPositiveVolume": true,
+    "triangles": 9016,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -10.6,
+        0.0,
+        -7.1
+      ],
+      [
+        10.6,
+        18.655,
+        7.1
+      ]
+    ],
+    "bytes": 1783436,
+    "roles": {
+      "actual broad elevated mounting plinth for upper envelope": 1,
+      "actual sectioned facade wall": 96,
+      "actual true deeply recessed opaque occupied upper tier glazing panel": 30,
+      "actual separate tall bronzed upper tier window structural jamb": 60,
+      "actual full width pale window bottom sill shelf": 30,
+      "actual deep continuous side return of independent occupied tier shell": 6,
+      "actual coherent vertical bronzed structural edge panel of setback tier": 12,
+      "actual broad full upper terrace and roof bearing plate of occupied tier": 3,
+      "actual substantial fixed long planted setback masonry trough": 4,
+      "actual flat soil surface retained in planting ledge": 4,
+      "actual fixed planted clipped hedge architectural silhouette volume": 74,
+      "actual uppermost tier broad stone roof parapet": 2
+    }
+  },
+  {
+    "file": "monumental-angled-entry-landing-with-sixteen-static-deep-bearing-ties-and-pale-transfer-deck.glb",
+    "sha256": "6ae01e1e27a6d5b17ac8468d5683b0267b6faebebe7e368653d31ee10bc2bce4",
+    "components": 132,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3400,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -11.56661364369168,
+        0.0,
+        -7.385000000000001
+      ],
+      [
+        11.655,
+        11.596,
+        7.93
+      ]
+    ],
+    "bytes": 985400,
+    "roles": {
+      "actual complete lower receiving entry bearing foundation slab": 1,
+      "actual huge fixed lower wall-bearing mineral compression pier": 8,
+      "actual broad foundation pier mineral bearing collar": 8,
+      "actual broad fixed upper structural pier capital": 8,
+      "actual long fixed deep receiving bearing-girder cross support": 2,
+      "actual deep static diagonal receiving transfer load-bearing tie": 16,
+      "actual entire polygonal monumental clear receiving arrival floor plate": 1,
+      "actual strong wide perimeter lower deck transfer edge beam": 4,
+      "actual strong broad forward transfer edge fascia": 1,
+      "route continuous bent guardrail": 12,
+      "route intermediate guardrail post": 42,
+      "route unique guardrail bend/newel": 8,
+      "actual fixed principal forward projecting entrance crossing board plate": 1,
+      "actual static entrance plate underside knee brace": 2,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 10,
+      "balcony newel": 4
+    }
+  }
+]

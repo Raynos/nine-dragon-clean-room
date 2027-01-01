@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored broad retaining, rock access and architectural wall models in freely chosen generic local metres. No original source geometry, dimensions, placement, claims of game installation, or operational mechanism.",
+  "distinctDesignFamilies": 5,
+  "triangles": 88212,
+  "bytes": 9459048,
+  "models": [
+    {
+      "file": "three-level-rear-wall-public-stair-and-occupied-fronts.glb",
+      "sha256": "30dff242a00b11787c70e00cad77521739038f9593cf84ac23d0fef1d20e1342",
+      "triangles": 22320,
+      "bytes": 2263132,
+      "localBounds": [
+        [
+          -16.020000457763672,
+          -0.30000001192092896,
+          -6.5
+        ],
+        [
+          16.020000457763672,
+          19.43000030517578,
+          9.050000190734863
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "folded-quay-retaining-enclosure-and-shaft-recess.glb",
+      "sha256": "4d5488d030b5a68d5d56448998665dee18009b4490ad0c957d7d1f7cb7169ec9",
+      "triangles": 3348,
+      "bytes": 507524,
+      "localBounds": [
+        [
+          -15.0600004196167,
+          -0.30000001192092896,
+          -8.90999984741211
+        ],
+        [
+          15.0600004196167,
+          16.670000076293945,
+          8.75
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "long-ascending-stair-within-cut-mineral-flanks.glb",
+      "sha256": "b42956efae72d86c8226a62957027977d6d28d3293aaccf0e17a9870ed10b90b",
+      "triangles": 8976,
+      "bytes": 1258700,
+      "localBounds": [
+        [
+          -6.699999809265137,
+          -0.30000001192092896,
+          -14.5
+        ],
+        [
+          6.699999809265137,
+          10.994003295898438,
+          15.300000190734863
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "raised-bamboo-cliff-screen-and-vine-clad-rear-house.glb",
+      "sha256": "5d39fb104cff0fe5359d7620232faf1f0360ebdf71593aa7d681508396b0c90f",
+      "triangles": 43752,
+      "bytes": 4331540,
+      "localBounds": [
+        [
+          -15.762344360351562,
+          -0.30000001192092896,
+          -6.699999809265137
+        ],
+        [
+          15.5,
+          14.154121398925781,
+          6.699999809265137
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "stacked-alternating-tile-room-end-facade-bank.glb",
+      "sha256": "53d344c60b2b4053b2fded0aa9730044e97475d121d651edcdd2e38c5c9a70dc",
+      "triangles": 9816,
+      "bytes": 1098152,
+      "localBounds": [
+        [
+          -15.5,
+          -0.30000001192092896,
+          -5.400000095367432
+        ],
+        [
+          15.5,
+          14.119999885559082,
+          4.5
+        ]
+      ],
+      "materials": 9
+    }
+  ]
+}
