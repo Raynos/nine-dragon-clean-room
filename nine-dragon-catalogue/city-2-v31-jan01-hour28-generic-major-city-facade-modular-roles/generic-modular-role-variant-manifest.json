@@ -1,0 +1,645 @@
+{
+  "scope": "Five original same-art generic GLBs split into logical opaque structural module scenes. BIN geometry/UV/texture bytes unchanged. Each original component exactly one source-neutral module. Default full original assembly same geometry; no new model count, source fit, game placement or native proof claim. Modules are art subassemblies, not guaranteed independently supported physical structures.",
+  "variants": [
+    {
+      "sameCanonicalArtModel": "stepped-stairbridge-side-canopy.glb",
+      "canonicalSHA256": "23509ffe9e8c45ff18422eb662dc7778ebe1bde622a76f6df1d1b7ca745d410e",
+      "variant": "stepped-stairbridge-side-canopy-modular-roles.glb",
+      "variantSHA256": "c8b9cc4831f4b2e85d44490da34379cbce2c44680ef3f681672a2ad8f6002994",
+      "actualWholeOriginalTriangleCount": 28996,
+      "actualOriginalComponentCount": 347,
+      "actualGenericModuleScenes": 4,
+      "actualSameOriginalBINByteSHA256": "ef83907145fff3fa3336a7c53c745c31bebd3418acd0914f1a476d2d0a601374",
+      "modules": [
+        {
+          "genericRole": "side-canopy-existing-tier-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 347,
+          "childOriginalComponentCount": 113,
+          "actualOriginalTriangles": 9548,
+          "genericLocalBounds": [
+            [
+              -13.51,
+              -0.78,
+              -3.245
+            ],
+            [
+              -4.45,
+              4.760000000000001,
+              3.245
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -8.98,
+            -0.78,
+            -3.245
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "side-canopy-existing-tier-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 348,
+          "childOriginalComponentCount": 113,
+          "actualOriginalTriangles": 9548,
+          "genericLocalBounds": [
+            [
+              -4.51,
+              2.57,
+              -3.245
+            ],
+            [
+              4.55,
+              8.11,
+              3.245
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.020000000000000018,
+            2.57,
+            -3.245
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "side-canopy-existing-tier-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 349,
+          "childOriginalComponentCount": 113,
+          "actualOriginalTriangles": 9548,
+          "genericLocalBounds": [
+            [
+              4.49,
+              5.92,
+              -3.245
+            ],
+            [
+              13.549999999999999,
+              11.459999999999999,
+              3.245
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            9.02,
+            5.92,
+            -3.245
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "upper-lower-tier-transition-structural-bars",
+          "sceneIndex": 4,
+          "groupNodeIndex": 350,
+          "childOriginalComponentCount": 8,
+          "actualOriginalTriangles": 352,
+          "genericLocalBounds": [
+            [
+              -5.0457775,
+              0.3698043000000002,
+              -2.9299999999999997
+            ],
+            [
+              5.0457775,
+              10.48534,
+              2.9299999999999997
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            0.3698043000000002,
+            -2.9299999999999997
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        }
+      ],
+      "variantBytes": 1314132
+    },
+    {
+      "sameCanonicalArtModel": "ceremonial-processional-hall-frontage.glb",
+      "canonicalSHA256": "c9bd55544788896f803ceba1932bed747737db1bda69a67b7a624785c765d7fa",
+      "variant": "ceremonial-processional-hall-frontage-modular-roles.glb",
+      "variantSHA256": "2656e7043aa5f70e3c2edd0fc51711480fa4073645ac1dfb86922fef46b72a13",
+      "actualWholeOriginalTriangleCount": 9084,
+      "actualOriginalComponentCount": 284,
+      "actualGenericModuleScenes": 5,
+      "actualSameOriginalBINByteSHA256": "b2580f453507de1219e5f2c65cec8360c088ae19469f7e9ba64fe707eb2893f2",
+      "modules": [
+        {
+          "genericRole": "bearing-pier-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 284,
+          "childOriginalComponentCount": 26,
+          "actualOriginalTriangles": 792,
+          "genericLocalBounds": [
+            [
+              -10.41,
+              -0.5800000000000001,
+              -1.49
+            ],
+            [
+              -8.59,
+              5.65,
+              1.44
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -9.5,
+            -0.5800000000000001,
+            -1.49
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "bearing-pier-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 285,
+          "childOriginalComponentCount": 26,
+          "actualOriginalTriangles": 792,
+          "genericLocalBounds": [
+            [
+              -4.31,
+              -0.5800000000000001,
+              -1.49
+            ],
+            [
+              -2.4899999999999998,
+              5.65,
+              1.44
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -3.3999999999999995,
+            -0.5800000000000001,
+            -1.49
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "bearing-pier-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 286,
+          "childOriginalComponentCount": 26,
+          "actualOriginalTriangles": 792,
+          "genericLocalBounds": [
+            [
+              2.4899999999999998,
+              -0.5800000000000001,
+              -1.49
+            ],
+            [
+              4.31,
+              5.65,
+              1.44
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            3.3999999999999995,
+            -0.5800000000000001,
+            -1.49
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "bearing-pier-4",
+          "sceneIndex": 4,
+          "groupNodeIndex": 287,
+          "childOriginalComponentCount": 26,
+          "actualOriginalTriangles": 792,
+          "genericLocalBounds": [
+            [
+              8.59,
+              -0.5800000000000001,
+              -1.49
+            ],
+            [
+              10.41,
+              5.65,
+              1.44
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            9.5,
+            -0.5800000000000001,
+            -1.49
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "continuous-arch-spandrel-and-crown",
+          "sceneIndex": 5,
+          "groupNodeIndex": 288,
+          "childOriginalComponentCount": 180,
+          "actualOriginalTriangles": 5916,
+          "genericLocalBounds": [
+            [
+              -10.61499995,
+              5.15,
+              -1.47
+            ],
+            [
+              10.61499995,
+              10.620000000000001,
+              1.64
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            5.15,
+            -1.47
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        }
+      ],
+      "variantBytes": 774708
+    },
+    {
+      "sameCanonicalArtModel": "sawtooth-industrial-clerestory-bank.glb",
+      "canonicalSHA256": "7f93d8f95a6bb30a738c588c6456073af16153a22f0986c2334eee626e182695",
+      "variant": "sawtooth-industrial-clerestory-bank-modular-roles.glb",
+      "variantSHA256": "cf2e37992411defc1774f77774729276c6fcf066614124d8765822b4636ac605",
+      "actualWholeOriginalTriangleCount": 17760,
+      "actualOriginalComponentCount": 408,
+      "actualGenericModuleScenes": 4,
+      "actualSameOriginalBINByteSHA256": "ebabb37d56d5ce76d71db58d49b6f90cf8eb49542ebfbc81a6c7d5aa9e85c99b",
+      "modules": [
+        {
+          "genericRole": "opaque-frontage-and-roof-tooth-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 408,
+          "childOriginalComponentCount": 102,
+          "actualOriginalTriangles": 4440,
+          "genericLocalBounds": [
+            [
+              -14.9276345,
+              -0.25,
+              -2.4
+            ],
+            [
+              -7.324836250000001,
+              10.5665258,
+              2.56
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -11.126235375,
+            -0.25,
+            -2.4
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "opaque-frontage-and-roof-tooth-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 409,
+          "childOriginalComponentCount": 102,
+          "actualOriginalTriangles": 4440,
+          "genericLocalBounds": [
+            [
+              -7.5322508,
+              -0.25,
+              -2.4
+            ],
+            [
+              0.07598074999999993,
+              10.8941264,
+              2.56
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -3.728135025,
+            -0.25,
+            -2.4
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "opaque-frontage-and-roof-tooth-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 410,
+          "childOriginalComponentCount": 102,
+          "actualOriginalTriangles": 4440,
+          "genericLocalBounds": [
+            [
+              -0.12514385000000017,
+              -0.25,
+              -2.4
+            ],
+            [
+              7.4746444499999996,
+              10.3977249,
+              2.56
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            3.6747502999999995,
+            -0.25,
+            -2.4
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "opaque-frontage-and-roof-tooth-4",
+          "sceneIndex": 4,
+          "groupNodeIndex": 411,
+          "childOriginalComponentCount": 102,
+          "actualOriginalTriangles": 4440,
+          "genericLocalBounds": [
+            [
+              7.270231449999999,
+              -0.25,
+              -2.4
+            ],
+            [
+              14.875562799999999,
+              10.71544575,
+              2.56
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            11.072897124999999,
+            -0.25,
+            -2.4
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        }
+      ],
+      "variantBytes": 1113832
+    },
+    {
+      "sameCanonicalArtModel": "stacked-glazed-alley-arcade-elevation.glb",
+      "canonicalSHA256": "4bba27e3fa688f4880b0d379beec3f6b793fc88adcf9d676fbd10cb8dc091d9d",
+      "variant": "stacked-glazed-alley-arcade-elevation-modular-roles.glb",
+      "variantSHA256": "d99dc64cc43a2b2411686537670a43502fc32494811dcc56c1ba5b2f9ba6f469",
+      "actualWholeOriginalTriangleCount": 32120,
+      "actualOriginalComponentCount": 938,
+      "actualGenericModuleScenes": 4,
+      "actualSameOriginalBINByteSHA256": "90024426a02c0e491794ea13d3810d197c79814e7763617aa205c4c1b4a5043f",
+      "modules": [
+        {
+          "genericRole": "glazed-opaque-frontage-storey-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 938,
+          "childOriginalComponentCount": 277,
+          "actualOriginalTriangles": 9708,
+          "genericLocalBounds": [
+            [
+              -9.67000005,
+              -0.22999999999999998,
+              -1.42
+            ],
+            [
+              9.67000005,
+              3.8200000000000003,
+              1.8395970233843564
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            -0.22999999999999998,
+            -1.42
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "glazed-opaque-frontage-storey-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 939,
+          "childOriginalComponentCount": 297,
+          "actualOriginalTriangles": 10268,
+          "genericLocalBounds": [
+            [
+              -9.67000005,
+              3.86,
+              -1.42
+            ],
+            [
+              9.67000005,
+              7.92,
+              1.8395970233843564
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            3.86,
+            -1.42
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "glazed-opaque-frontage-storey-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 940,
+          "childOriginalComponentCount": 297,
+          "actualOriginalTriangles": 10268,
+          "genericLocalBounds": [
+            [
+              -9.67000005,
+              7.96,
+              -1.42
+            ],
+            [
+              9.67000005,
+              12.02,
+              1.8395970233843564
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            7.96,
+            -1.42
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "upper-continuous-crest",
+          "sceneIndex": 4,
+          "groupNodeIndex": 941,
+          "childOriginalComponentCount": 67,
+          "actualOriginalTriangles": 1876,
+          "genericLocalBounds": [
+            [
+              -9.790000050000002,
+              12.059999999999999,
+              -1.49
+            ],
+            [
+              9.790000050000002,
+              13.03,
+              1.49
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            12.059999999999999,
+            -1.49
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        }
+      ],
+      "variantBytes": 1628292
+    },
+    {
+      "sameCanonicalArtModel": "curved-retaining-gallery-arc.glb",
+      "canonicalSHA256": "3bf438f68c0a36a9692991b4089a22dcdf3b9c0c622766aac463a1b3dd74b629",
+      "variant": "curved-retaining-gallery-arc-modular-roles.glb",
+      "variantSHA256": "d3cab826fa3974ec6bbd6a94e1f5d64a57292ed26cf8eaf65e38549c1360636d",
+      "actualWholeOriginalTriangleCount": 12016,
+      "actualOriginalComponentCount": 392,
+      "actualGenericModuleScenes": 6,
+      "actualSameOriginalBINByteSHA256": "152afa6427dbb04d6d3624e3ff9710a28695af832e25524740b160a429f1bf52",
+      "modules": [
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 392,
+          "childOriginalComponentCount": 76,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              -10.0479357,
+              -0.55,
+              -4.1780273
+            ],
+            [
+              -5.456374,
+              6.26,
+              0.0960844999999999
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -7.75215485,
+            -0.55,
+            -4.1780273
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 393,
+          "childOriginalComponentCount": 76,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              -6.14985525,
+              -0.55,
+              -2.3956841
+            ],
+            [
+              -1.8831703999999998,
+              6.26,
+              1.35070315
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -4.0165128249999995,
+            -0.55,
+            -2.3956841
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 394,
+          "childOriginalComponentCount": 76,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              -1.8900000000000001,
+              -0.55,
+              -1.5
+            ],
+            [
+              1.8900000000000001,
+              6.26,
+              1.5
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            -0.55,
+            -1.5
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-4",
+          "sceneIndex": 4,
+          "groupNodeIndex": 395,
+          "childOriginalComponentCount": 76,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              1.8831703999999998,
+              -0.55,
+              -2.3956841
+            ],
+            [
+              6.14985525,
+              6.26,
+              1.35070315
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            4.0165128249999995,
+            -0.55,
+            -2.3956841
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-5",
+          "sceneIndex": 5,
+          "groupNodeIndex": 396,
+          "childOriginalComponentCount": 76,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              5.456374,
+              -0.55,
+              -4.1780273
+            ],
+            [
+              10.0479357,
+              6.26,
+              0.0960844999999999
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            7.75215485,
+            -0.55,
+            -4.1780273
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        },
+        {
+          "genericRole": "upper-curved-coping-connectors",
+          "sceneIndex": 6,
+          "groupNodeIndex": 397,
+          "childOriginalComponentCount": 12,
+          "actualOriginalTriangles": 336,
+          "genericLocalBounds": [
+            [
+              -7.18694485,
+              5.44,
+              -2.8045971
+            ],
+            [
+              7.18694485,
+              6.24,
+              1.4460777999999999
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            5.44,
+            -2.8045971
+          ],
+          "note": "Choose individual module scene; all vertices remain in original independent generic parent local coordinates. Recenter externally by optional generic pivot then restore same pivot for exact original assembly. Actual source fit and route/fixture collision authority required."
+        }
+      ],
+      "variantBytes": 823100
+    }
+  ]
+}

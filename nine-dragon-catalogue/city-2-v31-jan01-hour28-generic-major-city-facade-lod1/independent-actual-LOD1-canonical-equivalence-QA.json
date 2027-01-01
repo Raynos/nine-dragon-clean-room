@@ -1,0 +1,111 @@
+{
+  "scope": "Actual source-neutral canonical vs same-art LOD1 independently decoded; all materials, PBR image bytes, component poses, scene membership, all unchanged component arrays exact; only declared arch segment count, corrugation and tile simplifications. Not a runtime performance benchmark or actual source fit.",
+  "models": [
+    {
+      "canonical": "stepped-stairbridge-side-canopy.glb",
+      "variant": "stepped-stairbridge-side-canopy-LOD1.glb",
+      "canonicalSHA256": "23509ffe9e8c45ff18422eb662dc7778ebe1bde622a76f6df1d1b7ca745d410e",
+      "variantSHA256": "bb3e411d866b3e7b9c15851b73acc4cc890b4eff1f8881851cc2d9c3afe81ab4",
+      "canonicalTriangles": 28996,
+      "variantTriangles": 17380,
+      "triangleReduction": 0.4006069802731411,
+      "unchangedComponentGeometryCount": 161,
+      "simplifiedComponentCount": 186,
+      "exactMaterialTextureBytes": true,
+      "exactAllComponentMatrices": true,
+      "changedStyles": [
+        "celadon-tile",
+        "ivory-tile",
+        "rust-slope-sheet",
+        "zinc-slope-sheet"
+      ],
+      "maximumActualWorldComponentBoundsDeltaMetres": 0.0
+    },
+    {
+      "canonical": "ceremonial-processional-hall-frontage.glb",
+      "variant": "ceremonial-processional-hall-frontage-LOD1.glb",
+      "canonicalSHA256": "c9bd55544788896f803ceba1932bed747737db1bda69a67b7a624785c765d7fa",
+      "variantSHA256": "ed3ac340da23e0ae970b773cf09b4d0dceaf0f16787ba51d20205a08db79aaf6",
+      "canonicalTriangles": 9084,
+      "variantTriangles": 6572,
+      "triangleReduction": 0.27653016292382215,
+      "unchangedComponentGeometryCount": 127,
+      "simplifiedComponentCount": 157,
+      "exactMaterialTextureBytes": true,
+      "exactAllComponentMatrices": true,
+      "changedStyles": [
+        "brick-arch-voussoir",
+        "celadon-tile",
+        "cream-arch-voussoir",
+        "ivory-tile",
+        "red-relief-tile"
+      ],
+      "maximumActualWorldComponentBoundsDeltaMetres": 0.0
+    },
+    {
+      "canonical": "sawtooth-industrial-clerestory-bank.glb",
+      "variant": "sawtooth-industrial-clerestory-bank-LOD1.glb",
+      "canonicalSHA256": "7f93d8f95a6bb30a738c588c6456073af16153a22f0986c2334eee626e182695",
+      "variantSHA256": "2ff8df1e71608b7e19b70d4d4eb0b9bf7bc1764514d63e78e9df6ded2706c57d",
+      "canonicalTriangles": 17760,
+      "variantTriangles": 13152,
+      "triangleReduction": 0.2594594594594595,
+      "unchangedComponentGeometryCount": 240,
+      "simplifiedComponentCount": 168,
+      "exactMaterialTextureBytes": true,
+      "exactAllComponentMatrices": true,
+      "changedStyles": [
+        "cobalt-tile",
+        "ivory-tile",
+        "rust-slope-sheet",
+        "zinc-slope-sheet"
+      ],
+      "maximumActualWorldComponentBoundsDeltaMetres": 0.0
+    },
+    {
+      "canonical": "stacked-glazed-alley-arcade-elevation.glb",
+      "variant": "stacked-glazed-alley-arcade-elevation-LOD1.glb",
+      "canonicalSHA256": "4bba27e3fa688f4880b0d379beec3f6b793fc88adcf9d676fbd10cb8dc091d9d",
+      "variantSHA256": "fc6de79020fb5b7e3f91fce73f6ff5afcd896b0ce37ad0a8d6e0cfb3ae77b287",
+      "canonicalTriangles": 32120,
+      "variantTriangles": 17816,
+      "triangleReduction": 0.4453300124533002,
+      "unchangedComponentGeometryCount": 224,
+      "simplifiedComponentCount": 714,
+      "exactMaterialTextureBytes": true,
+      "exactAllComponentMatrices": true,
+      "changedStyles": [
+        "celadon-tile",
+        "cobalt-tile",
+        "ivory-tile",
+        "red-relief-tile",
+        "rust-slope-sheet",
+        "zinc-slope-sheet"
+      ],
+      "maximumActualWorldComponentBoundsDeltaMetres": 0.0
+    },
+    {
+      "canonical": "curved-retaining-gallery-arc.glb",
+      "variant": "curved-retaining-gallery-arc-LOD1.glb",
+      "canonicalSHA256": "3bf438f68c0a36a9692991b4089a22dcdf3b9c0c622766aac463a1b3dd74b629",
+      "variantSHA256": "94087d0bb231463ade8e18a3b9806da39b265fc8589d895d4f32d8d8f2d8306c",
+      "canonicalTriangles": 12016,
+      "variantTriangles": 8656,
+      "triangleReduction": 0.27962716378162455,
+      "unchangedComponentGeometryCount": 182,
+      "simplifiedComponentCount": 210,
+      "exactMaterialTextureBytes": true,
+      "exactAllComponentMatrices": true,
+      "changedStyles": [
+        "brick-arch-voussoir",
+        "celadon-tile",
+        "cream-arch-voussoir",
+        "ivory-tile"
+      ],
+      "maximumActualWorldComponentBoundsDeltaMetres": 0.0
+    }
+  ],
+  "allPass": true,
+  "totalCanonicalTriangles": 99976,
+  "totalLODTriangles": 63576
+}

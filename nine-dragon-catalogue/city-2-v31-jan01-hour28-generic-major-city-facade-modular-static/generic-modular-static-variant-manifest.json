@@ -1,0 +1,1471 @@
+{
+  "scope": "Same generic art modular role scenes preserved, optional opaque static batching per role and material. No new source/placements, no new family count, no native performance claims. Exact original static world triangle attribute rounding and actual material bytes independently verified.",
+  "variants": [
+    {
+      "sameCanonicalArtModel": "stepped-stairbridge-side-canopy.glb",
+      "canonicalSHA256": "23509ffe9e8c45ff18422eb662dc7778ebe1bde622a76f6df1d1b7ca745d410e",
+      "sameRoleVariant": "stepped-stairbridge-side-canopy-modular-roles.glb",
+      "sameRoleVariantSHA256": "c8b9cc4831f4b2e85d44490da34379cbce2c44680ef3f681672a2ad8f6002994",
+      "variant": "stepped-stairbridge-side-canopy-modular-static.glb",
+      "variantSHA256": "7fe150f7b00cfca7ae5f2d8ce73c454da2bd5e8939b5c3d68b5b4dfe061822f3",
+      "actualOriginalTriangles": 28996,
+      "actualOriginalComponentCount": 347,
+      "actualStaticPerRoleMaterialMeshGroups": 32,
+      "actualGenericModuleScenes": 4,
+      "variantBytes": 2391724,
+      "modules": [
+        {
+          "genericRole": "side-canopy-existing-tier-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 10,
+          "actualOriginalComponentCount": 113,
+          "actualStaticPerMaterialMeshGroups": 10,
+          "actualOriginalTriangles": 9548,
+          "genericLocalBounds": [
+            [
+              -13.51,
+              -0.78,
+              -3.245
+            ],
+            [
+              -4.45,
+              4.760000000000001,
+              3.245
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -8.98,
+            -0.78,
+            -3.245
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 704,
+              "actualTriangleAttributeSHA256": "c5047effa8cb9f49ff002c3ca16be00c5619fe0a0f6599d1e2e6cc4d3b77b740"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "1f8a4ef3f42e8e5f93ea057e897695ec375bb98aeaa52f02093eb67e6fc56a82"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 308,
+              "actualTriangleAttributeSHA256": "83d64291a724e528bfd50e8ddff2baab468a8aa04173762d72b301830c85c3e1"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "56f50ed5e928f8ef3c9e69b2a7ff0d0a5dfb31c60017d6cdb2077b78d6592ef1"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 280,
+              "actualTriangleAttributeSHA256": "858e4e1b0f45c6798b6aae9bcfbae0b528cd0bc827fb985d1af1f05ecde89f3d"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 280,
+              "actualTriangleAttributeSHA256": "f81baa9fcf406e9f6b60dff2a1b2333cc0b5256cd343b7121f852665495c8215"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 1120,
+              "actualTriangleAttributeSHA256": "4ca72ecf74f2fab02f4f12e5cff2bc776196d7fbadd935e9437031d0afa7aff4"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 3448,
+              "actualTriangleAttributeSHA256": "9ee2335f9d5c9f3ae5c3ed6ffb72e3cffe06919d37f191c0fe9d60f9e8abae38"
+            },
+            {
+              "materialIndex": 8,
+              "actualTriangles": 3096,
+              "actualTriangleAttributeSHA256": "ee1493d2c6a7153dfc03c1df247cb6c81a9fc9acfa42dc52950a2fa630f1df5e"
+            },
+            {
+              "materialIndex": 9,
+              "actualTriangles": 88,
+              "actualTriangleAttributeSHA256": "6c156e7796f87d5bed336af676aed3ebc98d4daea2190f9feba6dd104364e5a4"
+            }
+          ]
+        },
+        {
+          "genericRole": "side-canopy-existing-tier-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 21,
+          "actualOriginalComponentCount": 113,
+          "actualStaticPerMaterialMeshGroups": 10,
+          "actualOriginalTriangles": 9548,
+          "genericLocalBounds": [
+            [
+              -4.51,
+              2.57,
+              -3.245
+            ],
+            [
+              4.55,
+              8.11,
+              3.245
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.020000000000000018,
+            2.57,
+            -3.245
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 704,
+              "actualTriangleAttributeSHA256": "dc58cfc45d707b25d1be126716626d562c05f8aafbd90646d318504a42935808"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "0bc42e7892dc2038fdafafbd0d152f030538a6f3cddfb765157f73024ff5c5b1"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 308,
+              "actualTriangleAttributeSHA256": "bb5667c36d8bedd2e84c88e6ee8866c2f398ebec023c6eb8b223ccac146d2443"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "90d3edf2bff5fd377d4594df6b634a58022890afa35458f33e5bd7d8b44619ee"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 280,
+              "actualTriangleAttributeSHA256": "b930e650d4364b7a4d1f0fcecd82992bcbce101c080455ca9ae48701d91310dd"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 280,
+              "actualTriangleAttributeSHA256": "a2bc70f060e62383e5834eeab29441ec654cd64eaa63423ab678be2947d92963"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 1120,
+              "actualTriangleAttributeSHA256": "e5048d35713d9e0a0dc269361df6dc7872255d7ea0685db0caea311089761a08"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 3448,
+              "actualTriangleAttributeSHA256": "97203814dc54062619400f6c602401e43c8c5f87f5b410042f3e0d11c9e84db8"
+            },
+            {
+              "materialIndex": 8,
+              "actualTriangles": 3096,
+              "actualTriangleAttributeSHA256": "509349c4e94a80d5e1c4b8ad813b5967d1a2e381c03daf3dc3dcb547b57dd38e"
+            },
+            {
+              "materialIndex": 9,
+              "actualTriangles": 88,
+              "actualTriangleAttributeSHA256": "d0de5b56140533bf3a890af7288019745f9f8dc617fefca6fcc96dc559f5f655"
+            }
+          ]
+        },
+        {
+          "genericRole": "side-canopy-existing-tier-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 32,
+          "actualOriginalComponentCount": 113,
+          "actualStaticPerMaterialMeshGroups": 10,
+          "actualOriginalTriangles": 9548,
+          "genericLocalBounds": [
+            [
+              4.49,
+              5.92,
+              -3.245
+            ],
+            [
+              13.549999999999999,
+              11.459999999999999,
+              3.245
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            9.02,
+            5.92,
+            -3.245
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 704,
+              "actualTriangleAttributeSHA256": "846ee44d52d92a5dae8f9a74f12d173fef0b08c245127209e8910bfcc8b89756"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "ace04677a8de032abd9e9234f38f86f9f553843433c8a009770b267e6c0c1c9b"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 308,
+              "actualTriangleAttributeSHA256": "83d32c7bb624f71a87d50a52dbe4d2cc8d82a1e39334416f249daf7be3cb46aa"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "4547a3abbcb07ee2c7e6bff4a7f89bb318ab7378b7c926ce6d9efef33de1935f"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 280,
+              "actualTriangleAttributeSHA256": "7c51910a21a4d9970ac73283dbaeb489929d22519263733eeaf4fc5d621589ac"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 280,
+              "actualTriangleAttributeSHA256": "f1e350d26d468e7518bdcc627cb08fbc9d115f0f8b82154d108e4e2f3ed94a18"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 1120,
+              "actualTriangleAttributeSHA256": "e277058b11eebb932beb54ceb899006d26941d9a4302efc91c761075ef58fdb2"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 3448,
+              "actualTriangleAttributeSHA256": "b6973dea2fed04f9b89f8b76438c0847993eee5f2e19a7e190428e1448269fc5"
+            },
+            {
+              "materialIndex": 8,
+              "actualTriangles": 3096,
+              "actualTriangleAttributeSHA256": "9788b7fa09176639410c8ec8864f3597f03ea4433920cd8d6ccd089f5ec6f90b"
+            },
+            {
+              "materialIndex": 9,
+              "actualTriangles": 88,
+              "actualTriangleAttributeSHA256": "7805349306d37b8d085a19f83f722b58af7c7f9679119f599bf9c95a1a421e46"
+            }
+          ]
+        },
+        {
+          "genericRole": "upper-lower-tier-transition-structural-bars",
+          "sceneIndex": 4,
+          "groupNodeIndex": 35,
+          "actualOriginalComponentCount": 8,
+          "actualStaticPerMaterialMeshGroups": 2,
+          "actualOriginalTriangles": 352,
+          "genericLocalBounds": [
+            [
+              -5.0457775,
+              0.3698043000000002,
+              -2.9299999999999997
+            ],
+            [
+              5.0457775,
+              10.48534,
+              2.9299999999999997
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            0.3698043000000002,
+            -2.9299999999999997
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 176,
+              "actualTriangleAttributeSHA256": "18760e36e6b80781f12482720b5ac6fea77d7acc6da72328a7da6f69b475e91b"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 176,
+              "actualTriangleAttributeSHA256": "7c288324793de9565e5047e3121f8d5af664b7c0ea0614a95488414f1cbf156a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sameCanonicalArtModel": "ceremonial-processional-hall-frontage.glb",
+      "canonicalSHA256": "c9bd55544788896f803ceba1932bed747737db1bda69a67b7a624785c765d7fa",
+      "sameRoleVariant": "ceremonial-processional-hall-frontage-modular-roles.glb",
+      "sameRoleVariantSHA256": "2656e7043aa5f70e3c2edd0fc51711480fa4073645ac1dfb86922fef46b72a13",
+      "variant": "ceremonial-processional-hall-frontage-modular-static.glb",
+      "variantSHA256": "d9bb432ae2d44a1cf98206917083ec3d19a14a3026be4ce45ed29e2e55e9d63c",
+      "actualOriginalTriangles": 9084,
+      "actualOriginalComponentCount": 284,
+      "actualStaticPerRoleMaterialMeshGroups": 28,
+      "actualGenericModuleScenes": 5,
+      "variantBytes": 1049052,
+      "modules": [
+        {
+          "genericRole": "bearing-pier-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 6,
+          "actualOriginalComponentCount": 26,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 792,
+          "genericLocalBounds": [
+            [
+              -10.41,
+              -0.5800000000000001,
+              -1.49
+            ],
+            [
+              -8.59,
+              5.65,
+              1.44
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -9.5,
+            -0.5800000000000001,
+            -1.49
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 28,
+              "actualTriangleAttributeSHA256": "4ed29dd6194d635106a4e009db418329acd07543204400d76a4a1f4123632c27"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "57ecceed8f2e71a9a58e10006a81da54c93ac1567d7487aa4b3e1d7b0acdc067"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 176,
+              "actualTriangleAttributeSHA256": "9fc153698fb3ed261453e0f7fe0a6f5ee1154ce058528439fc9f8f317b2c50cb"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "f4cb7e5c16ec2e731b36510137cc92729137b3e6f72f6110070ac5d7fca417d9"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "086a7f140a9dfa3cab5a76bb0c0c47a932f409eec17ae95f2990da85f6aa11fa"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 224,
+              "actualTriangleAttributeSHA256": "838eed00902bbf9d49421fee1dbb9789abbe8cbecee165587f456eb976eed821"
+            }
+          ]
+        },
+        {
+          "genericRole": "bearing-pier-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 13,
+          "actualOriginalComponentCount": 26,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 792,
+          "genericLocalBounds": [
+            [
+              -4.31,
+              -0.5800000000000001,
+              -1.49
+            ],
+            [
+              -2.4899999999999998,
+              5.65,
+              1.44
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -3.3999999999999995,
+            -0.5800000000000001,
+            -1.49
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 28,
+              "actualTriangleAttributeSHA256": "709a38de51d464225d4d5eda712cee7a86dfdf46cf5a3c28a9f35d731e238533"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "1aa35a47b0e99363c1f22474cd2bca3da1156def574f93e60d8237b4ad1d28a8"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 176,
+              "actualTriangleAttributeSHA256": "d969f20b6a50278f8a321489282d51735010514bf3ec3ad1e679f9831cede99e"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "078d2c3c125f25895e158c9676db90d5936be88114762d2ae5e9845bc65196e2"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "03f34b812e74ee4ccdcbacc0a2efc6730e4c663ad9fac2f1350d055449742aa5"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 224,
+              "actualTriangleAttributeSHA256": "fe143958387fc57dac968d11d4a9e460722d312cc0d806a7bcf3a1d38145af17"
+            }
+          ]
+        },
+        {
+          "genericRole": "bearing-pier-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 20,
+          "actualOriginalComponentCount": 26,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 792,
+          "genericLocalBounds": [
+            [
+              2.4899999999999998,
+              -0.5800000000000001,
+              -1.49
+            ],
+            [
+              4.31,
+              5.65,
+              1.44
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            3.3999999999999995,
+            -0.5800000000000001,
+            -1.49
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 28,
+              "actualTriangleAttributeSHA256": "3be7202be724200e2923ea1293fea1152a9f0124183521e4ee1acfda48f7cb55"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "737bdce702a8b1283a8c52d0caafdce18560c5bca4edd0e0a3b4e4323aa2ff0d"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 176,
+              "actualTriangleAttributeSHA256": "bb8ab94be3073e735b98cb6377f26d529e102bb77e4362680e5c87fd5c9c43b0"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "c89ca095271dac52cdacc047c300d9222455e14dc4fa4239ed9930d8e1be06d4"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "16075bc523dd5a3610bfb05893e41e3e64eed20f30be774686b4b25a27ed8100"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 224,
+              "actualTriangleAttributeSHA256": "82a582d22c23c3164065727b8ac18c38e927513d813fe874d28bcb4e381e5f94"
+            }
+          ]
+        },
+        {
+          "genericRole": "bearing-pier-4",
+          "sceneIndex": 4,
+          "groupNodeIndex": 27,
+          "actualOriginalComponentCount": 26,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 792,
+          "genericLocalBounds": [
+            [
+              8.59,
+              -0.5800000000000001,
+              -1.49
+            ],
+            [
+              10.41,
+              5.65,
+              1.44
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            9.5,
+            -0.5800000000000001,
+            -1.49
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 28,
+              "actualTriangleAttributeSHA256": "47726cd95e83565155a8330abf3f184e9150d964d0df4a731d7cb37b411e2ddf"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "ae9d6b84cd9d4231326dd6bc24c78c3d955821ad950b3fe6af952181dbc5bfd4"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 176,
+              "actualTriangleAttributeSHA256": "ff0f0bb62b97d9bf9598a9360c739e119398df3615ceff0ea64c44434bc1ba1f"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "0c5e2d2ffcd954a7173675dbe8a6b169618712ffe98a7f86c487d6ad3b4bbe17"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "d3096cfaff4c04e0e825d0d4d1acb929132fe568ecab6c91f95c6cd9c8dea1fa"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 224,
+              "actualTriangleAttributeSHA256": "b30f9d51980c905aa7679e4f99bfc7034c87f93a21814c2119c271189bbd8f2b"
+            }
+          ]
+        },
+        {
+          "genericRole": "continuous-arch-spandrel-and-crown",
+          "sceneIndex": 5,
+          "groupNodeIndex": 32,
+          "actualOriginalComponentCount": 180,
+          "actualStaticPerMaterialMeshGroups": 4,
+          "actualOriginalTriangles": 5916,
+          "genericLocalBounds": [
+            [
+              -10.61499995,
+              5.15,
+              -1.47
+            ],
+            [
+              10.61499995,
+              10.620000000000001,
+              1.64
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            5.15,
+            -1.47
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 2412,
+              "actualTriangleAttributeSHA256": "7aff49549d9d2587dece95296bbf17b8703daa0b174bb7f436a27e7ba0f5a421"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 2776,
+              "actualTriangleAttributeSHA256": "9963033055b8d1d3eedb593743c7e17498bbff2000c1c9d019d2b31efade9422"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 532,
+              "actualTriangleAttributeSHA256": "8e1d71f31251a2bde498cb9d66147ffcf52c6491e56b39e78290209ce5f537d4"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 196,
+              "actualTriangleAttributeSHA256": "074e8f2002cca4a72bfc8a7bc32821c87b2148b03b0efc159b35b157587516df"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sameCanonicalArtModel": "sawtooth-industrial-clerestory-bank.glb",
+      "canonicalSHA256": "7f93d8f95a6bb30a738c588c6456073af16153a22f0986c2334eee626e182695",
+      "sameRoleVariant": "sawtooth-industrial-clerestory-bank-modular-roles.glb",
+      "sameRoleVariantSHA256": "cf2e37992411defc1774f77774729276c6fcf066614124d8765822b4636ac605",
+      "variant": "sawtooth-industrial-clerestory-bank-modular-static.glb",
+      "variantSHA256": "0aedc59e4dd06efb729b4e80039697b5e0364d0757b711120caf2fb4cf8df6e8",
+      "actualOriginalTriangles": 17760,
+      "actualOriginalComponentCount": 408,
+      "actualStaticPerRoleMaterialMeshGroups": 36,
+      "actualGenericModuleScenes": 4,
+      "variantBytes": 1682028,
+      "modules": [
+        {
+          "genericRole": "opaque-frontage-and-roof-tooth-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 9,
+          "actualOriginalComponentCount": 102,
+          "actualStaticPerMaterialMeshGroups": 9,
+          "actualOriginalTriangles": 4440,
+          "genericLocalBounds": [
+            [
+              -14.9276345,
+              -0.25,
+              -2.4
+            ],
+            [
+              -7.324836250000001,
+              10.5665258,
+              2.56
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -11.126235375,
+            -0.25,
+            -2.4
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "f193ab502c27890e882fbc0d215271599cdd473539baf7402d4b835671b76bd0"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "2bfbc7fc6b9e7a1b96b5521cddd51c51f2f1ede1966ed9d90e242a4962e91be5"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 448,
+              "actualTriangleAttributeSHA256": "08e7a4e6affaa94d54133858723e991e74096cc0d4e305fea2f7b16e48cbbd65"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 968,
+              "actualTriangleAttributeSHA256": "c93dc9563d0532eafe6105d51c80aa42a90fbae39437128d7abd8a2343fea632"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 912,
+              "actualTriangleAttributeSHA256": "56884b19418220094d12392513c690f3ed30253ed97dcc62bde038561fae1636"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 308,
+              "actualTriangleAttributeSHA256": "60514fb34ce1bacc2a79c6da91bfba8e022ea7afed64bb3c313dbc196f35958b"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "df1e5f87426b9018018a98cc15c3cd804fe89c77c4088a294d6d6fbda20b674d"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 980,
+              "actualTriangleAttributeSHA256": "cfd3c71647ffd9908a77050c60caf381b027e605ccb84e7a52ef255259f24e83"
+            },
+            {
+              "materialIndex": 8,
+              "actualTriangles": 516,
+              "actualTriangleAttributeSHA256": "568a989ca8c9e38b8ebb651a345a1945a8445b7d2ebccb581d7a9d3bfb82db65"
+            }
+          ]
+        },
+        {
+          "genericRole": "opaque-frontage-and-roof-tooth-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 19,
+          "actualOriginalComponentCount": 102,
+          "actualStaticPerMaterialMeshGroups": 9,
+          "actualOriginalTriangles": 4440,
+          "genericLocalBounds": [
+            [
+              -7.5322508,
+              -0.25,
+              -2.4
+            ],
+            [
+              0.07598074999999993,
+              10.8941264,
+              2.56
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -3.728135025,
+            -0.25,
+            -2.4
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "05d815bf5ebb0f51e56f064f77ad285728fc5d08a5fb9fb3c215554d61686c5a"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "d5520f6f0f0954811d828294b0f79c15e615ad52b03953c9574eef1f74d839e8"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 448,
+              "actualTriangleAttributeSHA256": "7d4ae6e38ef03d39a605451dd73908e0fc0851f735c5b3a0f026be356e1d0607"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 968,
+              "actualTriangleAttributeSHA256": "78b774ff4b0142b6a3c6ec8dffeddf23f6af88ce32fe7284bd117b49ab85c43c"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 912,
+              "actualTriangleAttributeSHA256": "203be52c1450759e6e02927f1081d8c093df889b22e9dd9616236afc21a0108f"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 308,
+              "actualTriangleAttributeSHA256": "04b9ee5eea26bdf01f86fd007fd4c8c5cb10ec82603f1f85dc7e74cd79f138cd"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "8f23819e36f58ea741d6f0045f3358bd107ee35af771d42b6be4dc851c100dec"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 980,
+              "actualTriangleAttributeSHA256": "5b7bba689422284dd5c8b5021869bbfbfa30cb43460bcca386addccc05af46f7"
+            },
+            {
+              "materialIndex": 8,
+              "actualTriangles": 516,
+              "actualTriangleAttributeSHA256": "840adbfd09fc5bd1960c5812aaf32a0e45ba38178b5fd59e9cd470d649f24ef0"
+            }
+          ]
+        },
+        {
+          "genericRole": "opaque-frontage-and-roof-tooth-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 29,
+          "actualOriginalComponentCount": 102,
+          "actualStaticPerMaterialMeshGroups": 9,
+          "actualOriginalTriangles": 4440,
+          "genericLocalBounds": [
+            [
+              -0.12514385000000017,
+              -0.25,
+              -2.4
+            ],
+            [
+              7.4746444499999996,
+              10.3977249,
+              2.56
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            3.6747502999999995,
+            -0.25,
+            -2.4
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "3f56928e3304e2b7778283cb5c1fd9b870f981a1e95dd1edb8961ebc2b8a0882"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "d49ca4d18a733210b3702b608b57bed6b451564fe9df87d2290c9fb6448906bc"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 448,
+              "actualTriangleAttributeSHA256": "33c3d76b19a2630186b82106e5cc93750e4411ea461fef202f2bdf78921c3377"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 968,
+              "actualTriangleAttributeSHA256": "1490a34ca334c1e84bc7c51af4f6e1acd2073d69dc2bd02eae46ca9f73adfa38"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 912,
+              "actualTriangleAttributeSHA256": "dba2400d9aa415f97c68548fa1d21ad13155a1ad08e5e43b6dc0c07808391d10"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 308,
+              "actualTriangleAttributeSHA256": "32cce0712dac750f9e18658ea9f272364e1c541bd299a07aaf8367ca8fc8d0b8"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "fd6e5e55dce28298d47ad19656f2b0225acbfc64817198af36d4c5b3a1996157"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 980,
+              "actualTriangleAttributeSHA256": "e94856b8164c5207f1f41dce021920db777e10abf529f0745fb4ec6a55cd5db9"
+            },
+            {
+              "materialIndex": 8,
+              "actualTriangles": 516,
+              "actualTriangleAttributeSHA256": "500ead96a6846e7c222abfcea404c64c75ca84292b1e8b4ca6c988005a0b79b5"
+            }
+          ]
+        },
+        {
+          "genericRole": "opaque-frontage-and-roof-tooth-4",
+          "sceneIndex": 4,
+          "groupNodeIndex": 39,
+          "actualOriginalComponentCount": 102,
+          "actualStaticPerMaterialMeshGroups": 9,
+          "actualOriginalTriangles": 4440,
+          "genericLocalBounds": [
+            [
+              7.270231449999999,
+              -0.25,
+              -2.4
+            ],
+            [
+              14.875562799999999,
+              10.71544575,
+              2.56
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            11.072897124999999,
+            -0.25,
+            -2.4
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 56,
+              "actualTriangleAttributeSHA256": "3d300cfdf68db867172cfad165003518a1705c39ee2381f91171c506097d83ff"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "122ca88852b3be6df252321050efa81708aa84c5d586587406142142f16690df"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 448,
+              "actualTriangleAttributeSHA256": "1cbb9799f507dbe3000941dac192f1f4dd2ed371c5814969e2d9b185ce6cbae6"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 968,
+              "actualTriangleAttributeSHA256": "1d7bf42fa29facb0f8322d4491d41a1cdf03feec6e4ed0bd66057277e2de32b9"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 912,
+              "actualTriangleAttributeSHA256": "5d401e1988fab6fd4413584ced4a8384f277607f8e1be187084fa7a7cdcd759a"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 308,
+              "actualTriangleAttributeSHA256": "af434627c73020f4628fdd348266619481b5ec1cdbaed0e592dc2d9469ecd6f4"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "4931d399accd8381ac4f10b4b69291ab1f02080648639ad0e83d45b4ee6b92df"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 980,
+              "actualTriangleAttributeSHA256": "15e236fe61cac55098fbbf63c109fa201e4f05d5b70b0943e542b4aacaeea3db"
+            },
+            {
+              "materialIndex": 8,
+              "actualTriangles": 516,
+              "actualTriangleAttributeSHA256": "9e4f7e8a18d44d524dffec8b9a75a86df85d6fc56ea8d1960b5bbd68d038961c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sameCanonicalArtModel": "stacked-glazed-alley-arcade-elevation.glb",
+      "canonicalSHA256": "4bba27e3fa688f4880b0d379beec3f6b793fc88adcf9d676fbd10cb8dc091d9d",
+      "sameRoleVariant": "stacked-glazed-alley-arcade-elevation-modular-roles.glb",
+      "sameRoleVariantSHA256": "d99dc64cc43a2b2411686537670a43502fc32494811dcc56c1ba5b2f9ba6f469",
+      "variant": "stacked-glazed-alley-arcade-elevation-modular-static.glb",
+      "variantSHA256": "024bd594428b84fc078e3287a152c06dda287910cb033012addc8eb2c1db88e8",
+      "actualOriginalTriangles": 32120,
+      "actualOriginalComponentCount": 938,
+      "actualStaticPerRoleMaterialMeshGroups": 25,
+      "actualGenericModuleScenes": 4,
+      "variantBytes": 2664912,
+      "modules": [
+        {
+          "genericRole": "glazed-opaque-frontage-storey-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 7,
+          "actualOriginalComponentCount": 277,
+          "actualStaticPerMaterialMeshGroups": 7,
+          "actualOriginalTriangles": 9708,
+          "genericLocalBounds": [
+            [
+              -9.67000005,
+              -0.22999999999999998,
+              -1.42
+            ],
+            [
+              9.67000005,
+              3.8200000000000003,
+              1.8395970233843564
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            -0.22999999999999998,
+            -1.42
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 1120,
+              "actualTriangleAttributeSHA256": "d44640a53bd0b3fbff4ab891e7872ba1c0ca4fd4d0ab7f155e18293b5974c693"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 1428,
+              "actualTriangleAttributeSHA256": "3973c4414a079849172c4d44da15f75fe79f34d99eed0cf781f3360fe75739cc"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 4620,
+              "actualTriangleAttributeSHA256": "b28a89cade6abb741961c645965a4b082a1e3b07dd50a28bffac405aa3afd75d"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 140,
+              "actualTriangleAttributeSHA256": "8bfe9cc33f3a9d7696d7371ffbf9c875c8a88e7fa57ed4eb85b5e649c39e97db"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 336,
+              "actualTriangleAttributeSHA256": "0570922a8a8c04a8fae035541db782aca55c4aa7e6acf07a868b9e0e0a9f298c"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 1032,
+              "actualTriangleAttributeSHA256": "e98cc11020ae7eeeb778985f1693dc82f2eac73abe282484bc344d5d1e11e4d5"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 1032,
+              "actualTriangleAttributeSHA256": "884e60b65273952b6d4b7ccb18c0d76163f0eb779fc4da976a73977222db52eb"
+            }
+          ]
+        },
+        {
+          "genericRole": "glazed-opaque-frontage-storey-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 15,
+          "actualOriginalComponentCount": 297,
+          "actualStaticPerMaterialMeshGroups": 7,
+          "actualOriginalTriangles": 10268,
+          "genericLocalBounds": [
+            [
+              -9.67000005,
+              3.86,
+              -1.42
+            ],
+            [
+              9.67000005,
+              7.92,
+              1.8395970233843564
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            3.86,
+            -1.42
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 1120,
+              "actualTriangleAttributeSHA256": "4949fbf4131b348613694cc6c96ebb68da1068486d5789ed8078289540d25700"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 1428,
+              "actualTriangleAttributeSHA256": "58b39775e86c216c0affe844d15680d7189e02f5833c6c09596f472926f25e37"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 700,
+              "actualTriangleAttributeSHA256": "e49853a0da84e7b91e4faab42be4f06a91725a443b2313fb09d389303ef605a8"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 336,
+              "actualTriangleAttributeSHA256": "47b713f47728e0ef517ec9d12b8ffd7d2a8557736db309ca8cf397a18e46a141"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 1032,
+              "actualTriangleAttributeSHA256": "48f0cff4ffe1e67bbe19e5b7c9330a8689da24ef06bfa562b3e6d81b7d1ae56e"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 1032,
+              "actualTriangleAttributeSHA256": "67db7620143b76bf8d21df81e8e4812d827b5b0608024893425c74a70eb9d3da"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 4620,
+              "actualTriangleAttributeSHA256": "fd9d0639892fb9e22508402c19533dd38ba7abd15a6dcb2ece17b254866ad99c"
+            }
+          ]
+        },
+        {
+          "genericRole": "glazed-opaque-frontage-storey-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 23,
+          "actualOriginalComponentCount": 297,
+          "actualStaticPerMaterialMeshGroups": 7,
+          "actualOriginalTriangles": 10268,
+          "genericLocalBounds": [
+            [
+              -9.67000005,
+              7.96,
+              -1.42
+            ],
+            [
+              9.67000005,
+              12.02,
+              1.8395970233843564
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            7.96,
+            -1.42
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 1120,
+              "actualTriangleAttributeSHA256": "4848ed8c2cee039a97e462c5fffc739545aa25a2a33262566577b124f25d006e"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 1428,
+              "actualTriangleAttributeSHA256": "372eab40ebde8cdb9a10b192782696039dfcca44f30fb8b21038be336d8b77cb"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 4620,
+              "actualTriangleAttributeSHA256": "7430002c73b11fca5c6829a04d54b4ccc99b14744ff0e9901ce3f49f37657aa3"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 700,
+              "actualTriangleAttributeSHA256": "938a328a88742f8c5b24565af575f44526fac9c1bb0e55bd593b14d70e60527f"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 336,
+              "actualTriangleAttributeSHA256": "6fa8b1289a190502968033e249f89ff0ccb0142bdee110079f18b03992d01568"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 1032,
+              "actualTriangleAttributeSHA256": "ebfb4b51874e4bdce42ac6f93c18f74754daa888c15c0c628cb1472bf3e5b42a"
+            },
+            {
+              "materialIndex": 6,
+              "actualTriangles": 1032,
+              "actualTriangleAttributeSHA256": "a05a84b74479e57260f7aec379a2c117fb6c9a7fd3b716e3cce0e46172a80c89"
+            }
+          ]
+        },
+        {
+          "genericRole": "upper-continuous-crest",
+          "sceneIndex": 4,
+          "groupNodeIndex": 28,
+          "actualOriginalComponentCount": 67,
+          "actualStaticPerMaterialMeshGroups": 4,
+          "actualOriginalTriangles": 1876,
+          "genericLocalBounds": [
+            [
+              -9.790000050000002,
+              12.059999999999999,
+              -1.49
+            ],
+            [
+              9.790000050000002,
+              13.03,
+              1.49
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            12.059999999999999,
+            -1.49
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 392,
+              "actualTriangleAttributeSHA256": "463d6e5fdc5d92acde44a461532856ffb82527378117b192daae13cc0adea06c"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 560,
+              "actualTriangleAttributeSHA256": "fa0abd626a9dace671d09a89a5a8f46db0f430b409bc54e84574eb7c18a92a8f"
+            },
+            {
+              "materialIndex": 7,
+              "actualTriangles": 504,
+              "actualTriangleAttributeSHA256": "4375254f951f68f7379086d25ed16b92e90301aaad692a5fff8642b804a86b4a"
+            },
+            {
+              "materialIndex": 8,
+              "actualTriangles": 420,
+              "actualTriangleAttributeSHA256": "7d60db39937dec3b48f86a0f7b7dd9c11e0a85e83681894558eaa67c0143d2d3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sameCanonicalArtModel": "curved-retaining-gallery-arc.glb",
+      "canonicalSHA256": "3bf438f68c0a36a9692991b4089a22dcdf3b9c0c622766aac463a1b3dd74b629",
+      "sameRoleVariant": "curved-retaining-gallery-arc-modular-roles.glb",
+      "sameRoleVariantSHA256": "d3cab826fa3974ec6bbd6a94e1f5d64a57292ed26cf8eaf65e38549c1360636d",
+      "variant": "curved-retaining-gallery-arc-modular-static.glb",
+      "variantSHA256": "6b79fecd7692a268209b02c4a38276468d0d6ee69e9559eabc17982bea116bf8",
+      "actualOriginalTriangles": 12016,
+      "actualOriginalComponentCount": 392,
+      "actualStaticPerRoleMaterialMeshGroups": 33,
+      "actualGenericModuleScenes": 6,
+      "variantBytes": 1213740,
+      "modules": [
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-1",
+          "sceneIndex": 1,
+          "groupNodeIndex": 6,
+          "actualOriginalComponentCount": 76,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              -10.0479357,
+              -0.55,
+              -4.1780273
+            ],
+            [
+              -5.456374,
+              6.26,
+              0.0960844999999999
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -7.75215485,
+            -0.55,
+            -4.1780273
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 748,
+              "actualTriangleAttributeSHA256": "6d719c4ab1da0398161c35f4045b33a5518b86b2a34f3fdd17544d96161dd24b"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 860,
+              "actualTriangleAttributeSHA256": "2ae1a0e093f9d50b025a9d3921386c570190f24572bee25371344fec1b422ae4"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "6e8d494b162bac85b7f5888ea884d3b15d6782466b8b8c1df8e136ddb1acd0aa"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 336,
+              "actualTriangleAttributeSHA256": "69e867a20ca1817cf6b63a2b2dde1d8177ae4e3d26e4bfcc0d991032486b7868"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "03f6dca6011ef04c88f65a9eb9b2ebad8611956adf48a7fb088c2e1709b976be"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "a113dd558384d5309b8cd21f93ea6aa8cf3e4243e2fdb8bcfc704fe6e3493b3c"
+            }
+          ]
+        },
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-2",
+          "sceneIndex": 2,
+          "groupNodeIndex": 13,
+          "actualOriginalComponentCount": 76,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              -6.14985525,
+              -0.55,
+              -2.3956841
+            ],
+            [
+              -1.8831703999999998,
+              6.26,
+              1.35070315
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            -4.0165128249999995,
+            -0.55,
+            -2.3956841
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 748,
+              "actualTriangleAttributeSHA256": "2aeb3fe2d56e4f99cae94b4af893cea783ca3041cfe648d856c803c793b55d3b"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 860,
+              "actualTriangleAttributeSHA256": "ae30bd2be88de54bda1675d6791dc5dbdd3123d937b4f534e77f19baea2c0206"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "0a4f8d43a62c0ee305a3dcc3a96c8588781df919daf5e27d1fbbef1660ecbf40"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 336,
+              "actualTriangleAttributeSHA256": "b32a2bd8ac4c148b7e2d5ac31feb12cb1c34f2fa3d527fab3d22d01020dc4073"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "7fdad689a6c8c3bb33b77a09e85a30081bda5c6ddada6978eb2b24e8b92b6207"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "e4a0106aa95b3f7f5d6f6e4e3993a94d310e8845caeb7050fa84c64296df951a"
+            }
+          ]
+        },
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-3",
+          "sceneIndex": 3,
+          "groupNodeIndex": 20,
+          "actualOriginalComponentCount": 76,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              -1.8900000000000001,
+              -0.55,
+              -1.5
+            ],
+            [
+              1.8900000000000001,
+              6.26,
+              1.5
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            -0.55,
+            -1.5
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 748,
+              "actualTriangleAttributeSHA256": "1b16e09ce9ae1a95c2224635cef553079457166ba7c71011eeba993122dc4857"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 860,
+              "actualTriangleAttributeSHA256": "0d2f925167c0cad2993ba434323f4cf955ef382c78b43fcf5944eb2bb64d1c1b"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "919123f13900bba44dda582976acc49ffb014e9faf85485b4eef9f1badc76ab0"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 336,
+              "actualTriangleAttributeSHA256": "d9c3f9ac010abbaed1d66d2c6563c7dc7cc0d94f7e3581a51ff8f252c65147b8"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "1dcbb930de9193e40d7230eeb2ed69efbc459a011d82b653dadb552acd52e456"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "0b323b093397d7720059496ba0085a60d23f8eb92cbb894fa2b00ec617ca2aeb"
+            }
+          ]
+        },
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-4",
+          "sceneIndex": 4,
+          "groupNodeIndex": 27,
+          "actualOriginalComponentCount": 76,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              1.8831703999999998,
+              -0.55,
+              -2.3956841
+            ],
+            [
+              6.14985525,
+              6.26,
+              1.35070315
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            4.0165128249999995,
+            -0.55,
+            -2.3956841
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 748,
+              "actualTriangleAttributeSHA256": "8afe51363286df8edf7425028666dfe13e0982cdf74c79bfe401512515722677"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 860,
+              "actualTriangleAttributeSHA256": "3011b2351aa968155363aca9bcf1c514967a4d2eee3e8bbd05f29d389ceeb8d0"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "fe6c5d057c4e34a97595b5d74bb4e591327f5f643a8ad938e9603458dec4acce"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 336,
+              "actualTriangleAttributeSHA256": "0ebd38a22cd04b21562d5579d7cf979f557d15deba5b18c20c843df34399ba3b"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "8143b67cb4aafabb87981c8452e1b6e95d5af972c83f03409fed20f3b4fdaa18"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "869123df4b870a528ec03e3784ca2ded2386c3fef33e2f7001e9cc1154542906"
+            }
+          ]
+        },
+        {
+          "genericRole": "curved-open-bearing-gallery-bay-5",
+          "sceneIndex": 5,
+          "groupNodeIndex": 34,
+          "actualOriginalComponentCount": 76,
+          "actualStaticPerMaterialMeshGroups": 6,
+          "actualOriginalTriangles": 2336,
+          "genericLocalBounds": [
+            [
+              5.456374,
+              -0.55,
+              -4.1780273
+            ],
+            [
+              10.0479357,
+              6.26,
+              0.0960844999999999
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            7.75215485,
+            -0.55,
+            -4.1780273
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 748,
+              "actualTriangleAttributeSHA256": "51a2aadfa53ea751fae39ee3672c6e4c7e6432e98ea5db871d02938c02efe273"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 860,
+              "actualTriangleAttributeSHA256": "3c479342a015a6a8da880b73d2950d8e9c22411cdfdab099f983dc0418311aab"
+            },
+            {
+              "materialIndex": 2,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "63bab6aa47b8fd3295616f8e375c0999089ccea1700923e571019de49660f4f7"
+            },
+            {
+              "materialIndex": 3,
+              "actualTriangles": 336,
+              "actualTriangleAttributeSHA256": "4fb0e64dd13f2892ab8768eca1a0427208b354e8236fc4098ee0ce8c3dbf3524"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "3f7ba1201d48c1defeb7451ec39157f874242586ceff032e54ec9cf53f342ca6"
+            },
+            {
+              "materialIndex": 5,
+              "actualTriangles": 168,
+              "actualTriangleAttributeSHA256": "56089f181b99807536b9c816ffb5c07b9a1b3c54a55cbf5e7f382fa598b95051"
+            }
+          ]
+        },
+        {
+          "genericRole": "upper-curved-coping-connectors",
+          "sceneIndex": 6,
+          "groupNodeIndex": 38,
+          "actualOriginalComponentCount": 12,
+          "actualStaticPerMaterialMeshGroups": 3,
+          "actualOriginalTriangles": 336,
+          "genericLocalBounds": [
+            [
+              -7.18694485,
+              5.44,
+              -2.8045971
+            ],
+            [
+              7.18694485,
+              6.24,
+              1.4460777999999999
+            ]
+          ],
+          "optionalGenericModulePivotMetres": [
+            0.0,
+            5.44,
+            -2.8045971
+          ],
+          "materialGroupDetails": [
+            {
+              "materialIndex": 0,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "0f01bf23882128985faaeeea376c2b403120d6de84280acdebf403557084cfcb"
+            },
+            {
+              "materialIndex": 1,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "29bfc26f9091e857a4b02b4d63c348c13bb06d74ecada8aafd7ee159c4a65a43"
+            },
+            {
+              "materialIndex": 4,
+              "actualTriangles": 112,
+              "actualTriangleAttributeSHA256": "5a9d9d3c954ecf6e526fe2ee76b5917a7e5f12fa7ff958f50aea58f3f23b1275"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
