@@ -1,0 +1,272 @@
+{
+  "scope": "Independent actual embedded PBR maps comparison of source-free variants. Every original base, normal and roughness-metalness texel preserved under one common integer cyclic shift per triple. Actual geometry refinement in four models deliberately distinct; prior render variants not independent model counts.",
+  "allTextureTriplesExactCommonCyclicPhase": true,
+  "models": [
+    {
+      "file": "tiered-opaque-service-spandrel-and-crown-endwall-cassette.glb",
+      "originalVariantModelSHA256": "7efc92e4eb462bdbbae8973da8d41cb2cf27a3c105fdf20ca36881e6965a53eb",
+      "finalModelSHA256": "78b14770cf1f2b3f15177acc60e74d77fca388a7d18ef4dd25509a55465cdf05",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 15,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 18,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+      "originalVariantModelSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+      "finalModelSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": true,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+      "originalVariantModelSHA256": "6a65434e9840bff19771c44557dbb150834a26151b3a9f6e3dd897718f6bddf1",
+      "finalModelSHA256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "double-height-recessed-freight-apron-headwall-and-transfer-portal.glb",
+      "originalVariantModelSHA256": "571e204fcb86429169209aae9c6aee7918667288935d1a9a55609e9e08401c69",
+      "finalModelSHA256": "3043a197b5e686da3b527c501fc1e5507c258e35ede68acdb205c50c13452dc5",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 15,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 18,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    },
+    {
+      "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+      "originalVariantModelSHA256": "11ee73d2d9e4f054a475381838a971e04d4772a6bd6ea46f60dbe38ab7ad41ae",
+      "finalModelSHA256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+      "originalMaterialFactorsAndBindingsExact": true,
+      "geometryAttributeAndIndexBytesExactFromEarlierVariant": false,
+      "originalAllPBRTexturePixelsExactUnderCommonPhase": true,
+      "sets": [
+        {
+          "firstEmbeddedImage": 0,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 3,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 6,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 9,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        },
+        {
+          "firstEmbeddedImage": 12,
+          "commonIntegerPhasePixels": [
+            0,
+            0
+          ],
+          "allOriginalBaseNormalORMTexelsExactCyclicReindex": true
+        }
+      ]
+    }
+  ]
+}

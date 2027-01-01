@@ -1,0 +1,36 @@
+{
+  "scope": "Independent fresh generation in empty destination from included original generic authoring source. Canonical and regenerated file hashes exactly identical, all five distinct models.",
+  "allExact": true,
+  "models": [
+    {
+      "model": "tiered-opaque-service-spandrel-and-crown-endwall-cassette.glb",
+      "canonicalSHA256": "78b14770cf1f2b3f15177acc60e74d77fca388a7d18ef4dd25509a55465cdf05",
+      "independentRegenerationSHA256": "78b14770cf1f2b3f15177acc60e74d77fca388a7d18ef4dd25509a55465cdf05",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "fixed-open-arched-upper-approach-bridge-frame.glb",
+      "canonicalSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+      "independentRegenerationSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+      "canonicalSHA256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+      "independentRegenerationSHA256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "double-height-recessed-freight-apron-headwall-and-transfer-portal.glb",
+      "canonicalSHA256": "3043a197b5e686da3b527c501fc1e5507c258e35ede68acdb205c50c13452dc5",
+      "independentRegenerationSHA256": "3043a197b5e686da3b527c501fc1e5507c258e35ede68acdb205c50c13452dc5",
+      "exactByteIdentical": true
+    },
+    {
+      "model": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+      "canonicalSHA256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+      "independentRegenerationSHA256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+      "exactByteIdentical": true
+    }
+  ]
+}

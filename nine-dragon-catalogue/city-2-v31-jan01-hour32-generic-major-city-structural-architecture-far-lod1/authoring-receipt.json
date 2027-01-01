@@ -1,0 +1,141 @@
+[
+  {
+    "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+    "sha256": "a66f070c92f4c7f88154e04648ee391343b726e20fddfe9f0d174ca364282de7",
+    "components": 216,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4848,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -11.4,
+        -0.742296433347632,
+        -3.24
+      ],
+      [
+        11.4,
+        5.9674137600257495,
+        3.24
+      ]
+    ],
+    "bytes": 1480892,
+    "roles": {
+      "solid existing role independent approach floor plate": 1,
+      "weathered upper stone walk panel": 19,
+      "deep continuous external downstand bridge chord web": 2,
+      "deep continuous external downstand bridge chord flange": 4,
+      "stone perimeter bearing post footing": 14,
+      "weathered red rising arch column": 14,
+      "aged bronze square bearing head": 14,
+      "outer deep braced structure underdeck web": 12,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 48,
+      "balcony newel": 4,
+      "long longitudinal high exposed bearing web": 2,
+      "long longitudinal high exposed bearing flange": 4,
+      "structural transverse arched iron rib": 7,
+      "arch bearing collar and tie intersection": 28,
+      "high lateral longitudinal stiffener web": 2,
+      "high lateral longitudinal stiffener flange": 4,
+      "outer upper arched linked bracing": 12,
+      "lower transverse load-bearing bridge floor beam web": 7,
+      "lower transverse load-bearing bridge floor beam flange": 14
+    }
+  },
+  {
+    "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+    "sha256": "8538fa59e228534608cfda3dfa637d79d56b8b3aeec3496faaeb5e569bd5107e",
+    "components": 443,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5476,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -14.205,
+        -2.52,
+        -6.5
+      ],
+      [
+        13.075,
+        8.135,
+        6.5
+      ]
+    ],
+    "bytes": 1476464,
+    "roles": {
+      "structural rising stone stair tread": 52,
+      "deep mineral landing slab": 4,
+      "sloping heavy side girder upper chord web": 8,
+      "sloping heavy side girder upper chord flange": 16,
+      "sloping heavy side girder lower chord web": 8,
+      "sloping heavy side girder lower chord flange": 16,
+      "paired sloping girder diagonal open web": 32,
+      "heavy closing truss upright": 16,
+      "rising exterior handrail": 8,
+      "rising exterior baluster": 72,
+      "level upper landing transverse-continuity chord web": 8,
+      "level upper landing transverse-continuity chord flange": 16,
+      "level lower landing truss chord web": 8,
+      "level lower landing truss chord flange": 16,
+      "transverse stair lower floor beam web": 20,
+      "transverse stair lower floor beam flange": 40,
+      "substantial lateral cantilever service terrace": 3,
+      "weathered terrace walking surface": 3,
+      "terrace outward heavy transverse arm web": 6,
+      "terrace outward heavy transverse arm flange": 12,
+      "deep terrace knee returning into main girder": 6,
+      "route continuous bent guardrail": 18,
+      "route intermediate guardrail post": 39,
+      "route unique guardrail bend/newel": 12,
+      "deep masonry terminal structural abutment": 2,
+      "wide terminal abutment crown": 2
+    }
+  },
+  {
+    "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+    "sha256": "84798b04bb46bd686914e70a1f2ad850a5b2cd439366fce1c69c4fc844a58899",
+    "components": 236,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3600,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -10.45,
+        0.0,
+        -3.6500000000000004
+      ],
+      [
+        10.45,
+        6.670000000000001,
+        6.85
+      ]
+    ],
+    "bytes": 1499548,
+    "roles": {
+      "deep two-face stone masonry base": 10,
+      "splayed massive stone bearing pier": 10,
+      "load-transfer cap on masonry pier": 10,
+      "upper crossing solid transverse girder web": 5,
+      "upper crossing solid transverse girder flange": 10,
+      "deep stone upper bearing knee": 10,
+      "cantilever lower offset deck arm web": 5,
+      "cantilever lower offset deck arm flange": 10,
+      "lower cantilever structural tie": 5,
+      "deep lower wing pier-head cleat": 5,
+      "continuous deep underdeck longitudinal structure web": 2,
+      "continuous deep underdeck longitudinal structure flange": 4,
+      "continuous limestone upper crossing perimeter fascia": 2,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 86,
+      "balcony newel": 8,
+      "continuous raised upper stone crossing deck": 1,
+      "raised original-type paving slabs": 18,
+      "long lower narrow service side structure web": 2,
+      "long lower narrow service side structure flange": 4,
+      "lower continuous separate service deck plate": 1,
+      "lower upper walking corrosion-resistant panels": 20
+    }
+  }
+]

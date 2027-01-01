@@ -1,0 +1,35 @@
+{
+  "scope": "Exact source-free generic method/reference package file whitelist. No source data or extra files.",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 3435,
+      "sha256": "3468ad81292e4a9e96b01ce50cf65d35c670af98de1f5c7b0b20fe4255e547ca"
+    },
+    {
+      "name": "gltf-image-key.mjs",
+      "bytes": 4175,
+      "sha256": "c455c542617998cb4a25a947bf75fa36f2d37fa029952a1d21e30fd45c8cc6cf"
+    },
+    {
+      "name": "test.mjs",
+      "bytes": 2371,
+      "sha256": "be6543822b0afab697f4aef2444fb7d925a1d1c89c2f87da9b4628d58cc70dc1"
+    },
+    {
+      "name": "source-free-unit-proof.txt",
+      "bytes": 74,
+      "sha256": "be6a819991cf5a1e5a1ca6ebf053e1b86f8421c3be4f05430f983cc2275980b4"
+    },
+    {
+      "name": "verified-55-canonical-generic-image-cache-opportunity.json",
+      "bytes": 209956,
+      "sha256": "260fa73d930b68530ad9eee3190e322eedbf9fdf45ce8a8777593feb090ac660"
+    },
+    {
+      "name": "actual-generic-55-model-texture-interpretation-keys-receipt.json",
+      "bytes": 34271,
+      "sha256": "9ee838e834850575bde9f8eff67ec60c618088a6e6a32fa343ba7a7854672471"
+    }
+  ]
+}

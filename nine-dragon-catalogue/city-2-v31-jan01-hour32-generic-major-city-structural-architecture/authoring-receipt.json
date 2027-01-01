@@ -1,0 +1,217 @@
+[
+  {
+    "file": "tiered-opaque-service-spandrel-and-crown-endwall-cassette.glb",
+    "sha256": "78b14770cf1f2b3f15177acc60e74d77fca388a7d18ef4dd25509a55465cdf05",
+    "components": 124,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3552,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -7.34,
+        0.0,
+        -1.045
+      ],
+      [
+        7.34,
+        21.08,
+        1.48
+      ]
+    ],
+    "bytes": 1845472,
+    "roles": {
+      "deep load-bearing structural end-wall pier": 4,
+      "inset coloured ceramic vertical structural pier panel": 22,
+      "projected mineral longitudinal pilaster": 44,
+      "stepped upper roof cap on masonry pier": 4,
+      "top projecting weathered bronze band": 4,
+      "continuous heavy masonry transfer spandrel": 5,
+      "copper-green weathered projecting structural spandrel face": 5,
+      "continuous worn limestone drip coping": 10,
+      "local bronze bearing plate at vertical transfer intersection": 20,
+      "thick connecting stepped crown sill": 3,
+      "upper crown coping": 3
+    }
+  },
+  {
+    "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+    "sha256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+    "components": 216,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6944,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -11.4,
+        -0.742296433347632,
+        -3.24
+      ],
+      [
+        11.4,
+        5.9674137600257495,
+        3.24
+      ]
+    ],
+    "bytes": 1644388,
+    "roles": {
+      "solid existing role independent approach floor plate": 1,
+      "weathered upper stone walk panel": 19,
+      "deep continuous external downstand bridge chord web": 2,
+      "deep continuous external downstand bridge chord flange": 4,
+      "stone perimeter bearing post footing": 14,
+      "weathered red rising arch column": 14,
+      "aged bronze square bearing head": 14,
+      "outer deep braced structure underdeck web": 12,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 48,
+      "balcony newel": 4,
+      "long longitudinal high exposed bearing web": 2,
+      "long longitudinal high exposed bearing flange": 4,
+      "structural transverse arched iron rib": 7,
+      "arch bearing collar and tie intersection": 28,
+      "high lateral longitudinal stiffener web": 2,
+      "high lateral longitudinal stiffener flange": 4,
+      "outer upper arched linked bracing": 12,
+      "lower transverse load-bearing bridge floor beam web": 7,
+      "lower transverse load-bearing bridge floor beam flange": 14
+    }
+  },
+  {
+    "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+    "sha256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+    "components": 443,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8628,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -14.205,
+        -2.52,
+        -6.5
+      ],
+      [
+        13.075,
+        8.135,
+        6.5
+      ]
+    ],
+    "bytes": 1722340,
+    "roles": {
+      "structural rising stone stair tread": 52,
+      "deep mineral landing slab": 4,
+      "sloping heavy side girder upper chord web": 8,
+      "sloping heavy side girder upper chord flange": 16,
+      "sloping heavy side girder lower chord web": 8,
+      "sloping heavy side girder lower chord flange": 16,
+      "paired sloping girder diagonal open web": 32,
+      "heavy closing truss upright": 16,
+      "rising exterior handrail": 8,
+      "rising exterior baluster": 72,
+      "level upper landing transverse-continuity chord web": 8,
+      "level upper landing transverse-continuity chord flange": 16,
+      "level lower landing truss chord web": 8,
+      "level lower landing truss chord flange": 16,
+      "transverse stair lower floor beam web": 20,
+      "transverse stair lower floor beam flange": 40,
+      "substantial lateral cantilever service terrace": 3,
+      "weathered terrace walking surface": 3,
+      "terrace outward heavy transverse arm web": 6,
+      "terrace outward heavy transverse arm flange": 12,
+      "deep terrace knee returning into main girder": 6,
+      "route continuous bent guardrail": 18,
+      "route intermediate guardrail post": 39,
+      "route unique guardrail bend/newel": 12,
+      "deep masonry terminal structural abutment": 2,
+      "wide terminal abutment crown": 2
+    }
+  },
+  {
+    "file": "double-height-recessed-freight-apron-headwall-and-transfer-portal.glb",
+    "sha256": "3043a197b5e686da3b527c501fc1e5507c258e35ede68acdb205c50c13452dc5",
+    "components": 167,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4516,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -9.25,
+        -0.44,
+        -2.13
+      ],
+      [
+        9.25,
+        10.69,
+        6.225
+      ]
+    ],
+    "bytes": 1747228,
+    "roles": {
+      "massive freight compression pier": 3,
+      "deep pier coloured masonry inset flank": 6,
+      "projected rush-green ceramic masonry pier base": 6,
+      "oversize forged head bearing": 3,
+      "wide stone freight gate lintel block": 1,
+      "back-bearing wall over the double service opening": 1,
+      "deep pressed vertical industrial upper louver strip": 24,
+      "recessed louver raised rib": 72,
+      "continuous freight spandrel weather coping": 2,
+      "low outer large mineral lintel fascia": 2,
+      "projected canopy supporting steel beam web": 3,
+      "projected canopy supporting steel beam flange": 6,
+      "long sloping canopy bearing knee": 3,
+      "canopy frontal deep continuous bearing web": 1,
+      "canopy frontal deep continuous bearing flange": 2,
+      "continuous roof slab over service apron": 1,
+      "raised narrow roof weather standing seam": 18,
+      "complete low stone service apron": 1,
+      "apron broad weather limestone deck course": 12
+    }
+  },
+  {
+    "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+    "sha256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+    "components": 236,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5856,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -10.45,
+        0.0,
+        -3.6500000000000004
+      ],
+      [
+        10.45,
+        6.670000000000001,
+        6.85
+      ]
+    ],
+    "bytes": 1675536,
+    "roles": {
+      "deep two-face stone masonry base": 10,
+      "splayed massive stone bearing pier": 10,
+      "load-transfer cap on masonry pier": 10,
+      "upper crossing solid transverse girder web": 5,
+      "upper crossing solid transverse girder flange": 10,
+      "deep stone upper bearing knee": 10,
+      "cantilever lower offset deck arm web": 5,
+      "cantilever lower offset deck arm flange": 10,
+      "lower cantilever structural tie": 5,
+      "deep lower wing pier-head cleat": 5,
+      "continuous deep underdeck longitudinal structure web": 2,
+      "continuous deep underdeck longitudinal structure flange": 4,
+      "continuous limestone upper crossing perimeter fascia": 2,
+      "balcony upper handrail": 4,
+      "balcony lower rail": 4,
+      "balcony baluster": 86,
+      "balcony newel": 8,
+      "continuous raised upper stone crossing deck": 1,
+      "raised original-type paving slabs": 18,
+      "long lower narrow service side structure web": 2,
+      "long lower narrow service side structure flange": 4,
+      "lower continuous separate service deck plate": 1,
+      "lower upper walking corrosion-resistant panels": 20
+    }
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "scope": "Source-independent authored local datum recommendations, not source fit, installation, collision, structural engineering or route authority.",
+  "models": [
+    {
+      "file": "tiered-opaque-service-spandrel-and-crown-endwall-cassette.glb",
+      "modelSHA256": "78b14770cf1f2b3f15177acc60e74d77fca388a7d18ef4dd25509a55465cdf05",
+      "bearing": "base compression wall",
+      "deckOrDatumY": 0,
+      "localOrientation": "+Y up,+Z treated as outward",
+      "purpose": "partial facade crown skin",
+      "openSlotCentreX": [
+        -3.27,
+        0.3,
+        3.5
+      ]
+    },
+    {
+      "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+      "modelSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+      "bearing": "bridge underside girder",
+      "deckOrDatumY": 0.69,
+      "localOrientation": "X longitudinal,Y up",
+      "purpose": "fixed bridge approach structural support",
+      "openThroughWidthCentredZ": 4.4
+    },
+    {
+      "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+      "modelSHA256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+      "bearing": "terminal abutments, suspended assembly",
+      "deckOrDatumY": [
+        0.42,
+        2.07,
+        3.72,
+        5.37,
+        7.02
+      ],
+      "localOrientation": "ascending X,Y up",
+      "purpose": "art of four rising steps and terrace structural support"
+    },
+    {
+      "file": "double-height-recessed-freight-apron-headwall-and-transfer-portal.glb",
+      "modelSHA256": "3043a197b5e686da3b527c501fc1e5507c258e35ede68acdb205c50c13452dc5",
+      "bearing": "three masonry compression piers",
+      "deckOrDatumY": 0.1,
+      "localOrientation": "+Z outward, Y up",
+      "purpose": "two clear freight portals and partial canopy",
+      "openPortalCentreX": [
+        -4.4,
+        4.4
+      ]
+    },
+    {
+      "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+      "modelSHA256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+      "bearing": "two rows of masonry structural bases",
+      "deckOrDatumY": [
+        5.6325,
+        3.285
+      ],
+      "localOrientation": "X longitudinal,Y up",
+      "purpose": "two distinct parallel deck levels",
+      "twoIndependentRouteCentreZ": [
+        0,
+        4.8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored stand-alone large civil environment-art assemblies in conventional generic local metres. Standard closed embedded PBR GLBs; true visual openings and static architectural detail. No source-game data, source geometry, exact fit, placement, mechanical/structural/hydraulic simulation or game integration.",
+  "distinctDesignFamilies": 5,
+  "triangles": 90480,
+  "bytes": 10471604,
+  "models": [
+    {
+      "file": "radial-tiled-ring-market-divider-sector.glb",
+      "sha256": "bb001ce0b6663affdf3d0a53865c22d9ab0986081f3d41857fda2c28777cb5c8",
+      "triangles": 16964,
+      "bytes": 1992220,
+      "localBounds": [
+        [
+          -24.003250122070312,
+          -3.200000047683716,
+          2.9237170219421387
+        ],
+        [
+          22.929990768432617,
+          4.894999980926514,
+          25.098676681518555
+        ]
+      ],
+      "materials": 17
+    },
+    {
+      "file": "covered-porters-cargo-bridge.glb",
+      "sha256": "e94615d6671378c23eb337d5c7c0dae99c5ef0b5b01b05bcbb38370f83d9785d",
+      "triangles": 13336,
+      "bytes": 1853272,
+      "localBounds": [
+        [
+          -5.06850004196167,
+          -0.14000000059604645,
+          -17.399999618530273
+        ],
+        [
+          5.06850004196167,
+          11.375,
+          17.399999618530273
+        ]
+      ],
+      "materials": 21
+    },
+    {
+      "file": "flood-stained-working-quay-vault-apron.glb",
+      "sha256": "25dffec0866c63944d3f69123c81479079e6f8d3f5e28b593e130496b117e181",
+      "triangles": 10436,
+      "bytes": 1677224,
+      "localBounds": [
+        [
+          -17.149999618530273,
+          -0.5299999713897705,
+          -9.84179973602295
+        ],
+        [
+          17.149999618530273,
+          8.6899995803833,
+          12.975000381469727
+        ]
+      ],
+      "materials": 19
+    },
+    {
+      "file": "gorge-mouth-industrial-pipe-drop-network.glb",
+      "sha256": "79377fc78312934c9027ada573a1bf0289562407dedd3279dc62f7478f6d9f3b",
+      "triangles": 33856,
+      "bytes": 3116400,
+      "localBounds": [
+        [
+          -14.779999732971191,
+          -0.2199999988079071,
+          -4.110199928283691
+        ],
+        [
+          14.779999732971191,
+          31.9950008392334,
+          4.276000022888184
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "arch-contoured-corrugated-end-screen.glb",
+      "sha256": "063d48689994a457abb639a88344546822da289298f1483a1ae9a6c1c9d757a3",
+      "triangles": 15888,
+      "bytes": 1832488,
+      "localBounds": [
+        [
+          -13.300000190734863,
+          0.0,
+          -1.899999976158142
+        ],
+        [
+          13.300000190734863,
+          28.367494583129883,
+          4.260000228881836
+        ]
+      ],
+      "materials": 14
+    }
+  ]
+}

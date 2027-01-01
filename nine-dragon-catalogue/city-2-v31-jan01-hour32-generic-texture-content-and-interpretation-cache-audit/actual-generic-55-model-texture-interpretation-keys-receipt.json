@@ -1,0 +1,867 @@
+{
+  "scope": "Actual source-independent verified generic GLB embedded PNG texture use keys for 55 canonical model-only families; conservative content+color space+decode/mip/normal convention policy key separates incompatible interpretations, sampler key separate. Potential cache analysis only; no renderer integration, allocation, source data, or FPS.",
+  "modelCount": 55,
+  "totalMaterialTextureUses": 1571,
+  "uniqueConservativeTextureInterpretationKeys": 75,
+  "uniqueEffectiveSamplersUnderExplicitPolicy": 1,
+  "uniqueInterpretationPNGPayloadBytes": 3866209,
+  "models": [
+    {
+      "model": "ceramic-breezeblock-loggia-bank.glb",
+      "canonicalModelSHA256": "794013abee21d9b278d3f60cc3f0028d6b03b21b9f62bccd2073002fe65b5ab5",
+      "materialTextureUses": 10,
+      "uniqueTextureInterpretations": 6
+    },
+    {
+      "model": "folded-metal-bay-rainscreen-stack.glb",
+      "canonicalModelSHA256": "648367a436af1351e3e9351ca0ee1c0e4f9db7afd0830e412324701b4adadd8f",
+      "materialTextureUses": 9,
+      "uniqueTextureInterpretations": 3
+    },
+    {
+      "model": "multi-height-open-corner-verandas.glb",
+      "canonicalModelSHA256": "50175c917bda9e3b524657bc21ac2c4c7865e53bb44e8de52b758ba67d2d9b17",
+      "materialTextureUses": 11,
+      "uniqueTextureInterpretations": 5
+    },
+    {
+      "model": "projecting-masonry-oriel-bank.glb",
+      "canonicalModelSHA256": "947e5e6c7174739033bd387204779d3cfc052cd343201634e97a8f007ff4d40a",
+      "materialTextureUses": 10,
+      "uniqueTextureInterpretations": 5
+    },
+    {
+      "model": "transverse-upper-service-gallery.glb",
+      "canonicalModelSHA256": "2151f9aa46a442011e47d555b223c0505b90d26f62bc0c208b29697b030ebb00",
+      "materialTextureUses": 9,
+      "uniqueTextureInterpretations": 4
+    },
+    {
+      "model": "double-height-floorplate-outrigger-frame.glb",
+      "canonicalModelSHA256": "408487d8e6429db05ad5ce2ae611bc7b3ad058833b66ab7e0bacfdecabb8d556",
+      "materialTextureUses": 7,
+      "uniqueTextureInterpretations": 2
+    },
+    {
+      "model": "paired-vertical-lift-landing-mass.glb",
+      "canonicalModelSHA256": "7313b4c646031a73e3f82aa82ec767e44e35b05f2ac71f188836689a6f14975b",
+      "materialTextureUses": 11,
+      "uniqueTextureInterpretations": 5
+    },
+    {
+      "model": "recessed-duplex-mechanical-wing.glb",
+      "canonicalModelSHA256": "1384f18b1a54a02aab26028f4611c022e09940448021aa13639c1ab0ee193fe6",
+      "materialTextureUses": 8,
+      "uniqueTextureInterpretations": 3
+    },
+    {
+      "model": "staggered-suspended-apartment-balcony-pods.glb",
+      "canonicalModelSHA256": "13b7f00a1db37a91bec49f640afdcd9c7abc7bc93b366db43ab6cd94f95f3ac4",
+      "materialTextureUses": 13,
+      "uniqueTextureInterpretations": 5
+    },
+    {
+      "model": "staggered-vierendeel-concrete-transfer-frame.glb",
+      "canonicalModelSHA256": "12e8dfd684f689dbb330d41af208b07f849e16b76d2b8fb35ed60f6610eee95a",
+      "materialTextureUses": 5,
+      "uniqueTextureInterpretations": 2
+    },
+    {
+      "model": "deep-u-shaped-urban-lightwell-facade.glb",
+      "canonicalModelSHA256": "c10c9f11bf2f1fb59a9ade4c7b4400961684d27283a766b3a0af7e2ade7a4712",
+      "materialTextureUses": 11,
+      "uniqueTextureInterpretations": 6
+    },
+    {
+      "model": "faceted-cylindrical-facade-ring-segment.glb",
+      "canonicalModelSHA256": "3a777e7c54cae457c81659b69020ca0d4b943a62b298dc80172abb60f29926da",
+      "materialTextureUses": 12,
+      "uniqueTextureInterpretations": 5
+    },
+    {
+      "model": "suspended-twin-arch-hanger-walkway.glb",
+      "canonicalModelSHA256": "2ad6bad7a10df0b9947ab8ff399fe7cb48a6c50169e191747807354aa76cbd64",
+      "materialTextureUses": 5,
+      "uniqueTextureInterpretations": 2
+    },
+    {
+      "model": "three-flight-exterior-promenade-ramp-stack.glb",
+      "canonicalModelSHA256": "d891eca4b3656b44a049158568c516fc34b538901075374cf8af48b94c6ef3c8",
+      "materialTextureUses": 6,
+      "uniqueTextureInterpretations": 2
+    },
+    {
+      "model": "wall-mounted-triple-cistern-service-gantry.glb",
+      "canonicalModelSHA256": "e7e65b6662de6a58f68c89a039ee4da65ac76a5f0b723d467bce0b5a72254ff3",
+      "materialTextureUses": 7,
+      "uniqueTextureInterpretations": 2
+    },
+    {
+      "model": "cliff-fixed-heavy-utility-collector-and-bracket-spine.glb",
+      "canonicalModelSHA256": "09eab8b63d8c5ab2b240a4d543de9362d992671d691080d9150a6a67717a67c0",
+      "materialTextureUses": 39,
+      "uniqueTextureInterpretations": 6
+    },
+    {
+      "model": "covered-cargo-transfer-quay-cantilever-loading-bay.glb",
+      "canonicalModelSHA256": "7e2e3400efb0f57d1717136f6bd81c6e896ecc77e736a39849b29613ba5c0d72",
+      "materialTextureUses": 36,
+      "uniqueTextureInterpretations": 9
+    },
+    {
+      "model": "fixed-aerial-transit-headframe-and-boarding-saddle.glb",
+      "canonicalModelSHA256": "185d4cd668e9554828bd154d83cde8bdfbec4d8b8b6e4bbd0086c0348bee45af",
+      "materialTextureUses": 39,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "industrial-cast-wheel-bearing-portal-and-headrace.glb",
+      "canonicalModelSHA256": "b4592c7116a6f1507051c2d2d0450949f92041b7af651f3ad085e4735490ae66",
+      "materialTextureUses": 33,
+      "uniqueTextureInterpretations": 6
+    },
+    {
+      "model": "open-track-overcross-and-steel-stair-tower.glb",
+      "canonicalModelSHA256": "bdd3c95f77c3149131691ca51f7835f1fbc018c0f2f5f89a569ee667492dd292",
+      "materialTextureUses": 39,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "buttressed-stone-quarryside-elevated-ledge-gallery.glb",
+      "canonicalModelSHA256": "0ba8580f745d5348c4d2faac6dd4085c8f21d6dbb2d4f995b5428c6356602bf9",
+      "materialTextureUses": 33,
+      "uniqueTextureInterpretations": 6
+    },
+    {
+      "model": "chamfered-tower-foot-maintenance-promenade-corner.glb",
+      "canonicalModelSHA256": "67b070e7617e498d7137e5aa797bfbe19bea7f4b4e5c487e3800c9b9b89b221d",
+      "materialTextureUses": 30,
+      "uniqueTextureInterpretations": 9
+    },
+    {
+      "model": "elevated-open-service-hall-and-overhead-transfer-gantry.glb",
+      "canonicalModelSHA256": "3a2543395ccbc2b139112bf3ab88ecc4a933f2fa7e8d678920cc812464ac1aab",
+      "materialTextureUses": 63,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "stacked-cliff-dwelling-landing-and-switchback-stair.glb",
+      "canonicalModelSHA256": "e8c6e28f8f81b2a2a5cc2959a6809385dd3e26481bb5a62d5269d9f4507e17e0",
+      "materialTextureUses": 69,
+      "uniqueTextureInterpretations": 18
+    },
+    {
+      "model": "three-tier-outward-riveted-ledgestreet-skeleton.glb",
+      "canonicalModelSHA256": "244173865853e3f8f674682e708eb1fadb3a0e419ea4454d4940bde65bc09d01",
+      "materialTextureUses": 42,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "linked-floating-market-pontoon-shelter-arcade.glb",
+      "canonicalModelSHA256": "4c49c1be30bc38630d532f44331f634cbaef096ca0661a988e1f2010f612df36",
+      "materialTextureUses": 45,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "monumental-blind-industrial-tower-relief-and-crown-module.glb",
+      "canonicalModelSHA256": "93479d2b3f9bd54f351ce1b13b9b41998f19a9ab9249f39436e8dccfa462a772",
+      "materialTextureUses": 45,
+      "uniqueTextureInterpretations": 9
+    },
+    {
+      "model": "open-riveted-railway-signal-and-maintenance-gantry.glb",
+      "canonicalModelSHA256": "cc4f610d733aa2ecdd71367917be4af859bf641dd4b47bd85fdcadcb8bc8ef3d",
+      "materialTextureUses": 30,
+      "uniqueTextureInterpretations": 9
+    },
+    {
+      "model": "rectangular-sunken-civic-court-and-open-stair-surround.glb",
+      "canonicalModelSHA256": "ad469028e39fca91208e45d910854cfb987fc7d22d1fa1089e3ff03117d82e1e",
+      "materialTextureUses": 42,
+      "uniqueTextureInterpretations": 9
+    },
+    {
+      "model": "three-stepped-occupied-roof-islands-and-open-roof-links.glb",
+      "canonicalModelSHA256": "69e0ce136e397d3ef201703dfe4177ae9d1fc09d6232d5a87ad15716f15c8df3",
+      "materialTextureUses": 60,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "angular-stepped-apartment-gable-and-return-facade.glb",
+      "canonicalModelSHA256": "a3d6c488347c212353d2c761f8f2da375af4e6170ca3aaad5a1b2b29cb13daaf",
+      "materialTextureUses": 42,
+      "uniqueTextureInterpretations": 21
+    },
+    {
+      "model": "enclosed-clerestory-skybridge-box-and-end-bulkheads.glb",
+      "canonicalModelSHA256": "debf499aee06380c7d1d703d17988e5ff791249c57062b686ad62f9c941c8548",
+      "materialTextureUses": 39,
+      "uniqueTextureInterpretations": 18
+    },
+    {
+      "model": "high-level-glazed-transfer-storey-and-open-structural-bays.glb",
+      "canonicalModelSHA256": "f8fd0499d7c90fdd6481a8397ee6cfe114acde2dcae1a2a690b5b55f00aa1e40",
+      "materialTextureUses": 48,
+      "uniqueTextureInterpretations": 18
+    },
+    {
+      "model": "monumental-tapered-tower-base-portal-and-collar.glb",
+      "canonicalModelSHA256": "06e7d4833dd9f25edaf0153e454ce081dbe33840316bd93184105f2df28bff6e",
+      "materialTextureUses": 21,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "split-y-bridge-pier-head-and-bearing-saddle.glb",
+      "canonicalModelSHA256": "a88af69466775380b3397632ba768f909eb3251c799cc462f69469c9615932fc",
+      "materialTextureUses": 27,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "curved-industrial-slag-rail-viaduct-and-bearing-saddles.glb",
+      "canonicalModelSHA256": "8cff08bc90af3a05efe752cfc29c7c43128aad9e42365e5c8accd2f42ea11ede",
+      "materialTextureUses": 33,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "double-endless-goods-loop-wheel-service-transfer-frame.glb",
+      "canonicalModelSHA256": "eea4d5e566681c7cf1193fb4ab91053c0e155a6cd863009f1e33f8678d141af1",
+      "materialTextureUses": 30,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "multi-tier-rope-lashed-timber-cantilever-support-basket.glb",
+      "canonicalModelSHA256": "9b54e1b8140bb821e11f22dee05793ed6463423fc0522cccc1b31a9d063d532e",
+      "materialTextureUses": 33,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "stepped-industrial-backwall-and-interstitial-roof-thermal-service-bay.glb",
+      "canonicalModelSHA256": "37ee61a385274f055ec486344d1b7745a272b62adda24941ef2a9b880422c048",
+      "materialTextureUses": 54,
+      "uniqueTextureInterpretations": 27
+    },
+    {
+      "model": "three-tapered-masonry-furnace-chimney-stacks-and-shared-plenum.glb",
+      "canonicalModelSHA256": "c6116da97397e09f6a12e3631919e5c473163f8408ea1f2b9817d8af0169c1c8",
+      "materialTextureUses": 27,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules.glb",
+      "canonicalModelSHA256": "53781400916c0b35c0709f4fd08536816320d4152365f78c1b2418e9ca3d2ffa",
+      "materialTextureUses": 27,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+      "canonicalModelSHA256": "be9914f18a0d5544a3a3c24c4ee9d3c655f576e01254dedf59ccc30e2b191b01",
+      "materialTextureUses": 36,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "open-industrial-rolling-bed-structural-shelter-and-bearing-bank.glb",
+      "canonicalModelSHA256": "ec812fd1767417bda7b701b8207882a3b8aaf477796196978e32f71a431bda1a",
+      "materialTextureUses": 39,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+      "canonicalModelSHA256": "5945e160d83aa65b7a4b177dbe05017dd01eb07c564686914f2d2ae410a670ec",
+      "materialTextureUses": 27,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+      "canonicalModelSHA256": "495d40967d17706f351837e2a784f15bd544073ed55244405105687d8c9182e6",
+      "materialTextureUses": 30,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "elevated-multi-bay-vierendeel-studio-support-chassis.glb",
+      "canonicalModelSHA256": "ed3840ba2e3c519d13d0c3b0f2e09da4bdfbfe12734c91f3fb8647d406089671",
+      "materialTextureUses": 24,
+      "uniqueTextureInterpretations": 9
+    },
+    {
+      "model": "fixed-tall-overwater-market-pile-cap-gallery-support.glb",
+      "canonicalModelSHA256": "31e204ab72ce79f37fda04b9c2d98dad9a3a1e13ad2f30e8d6971b87966c04e9",
+      "materialTextureUses": 33,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "heavy-branching-y-rail-turnout-transfer-grillage.glb",
+      "canonicalModelSHA256": "1e9767a31a6f99a3fd23a56e6849e4b6e509bb8caf0ed6f6cbd2b07dc1996a2b",
+      "materialTextureUses": 24,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "open-radial-hall-roof-bearing-ring-lantern-skeleton.glb",
+      "canonicalModelSHA256": "83a78069b816c742eba8a0289928a83a95d082472aee6d6cf50b2ccfc273a894",
+      "materialTextureUses": 27,
+      "uniqueTextureInterpretations": 9
+    },
+    {
+      "model": "twin-wing-raised-winding-loft-and-cross-bridge-support-skeleton.glb",
+      "canonicalModelSHA256": "fce226d0f8022e4789fbd156a41e1d6df6ebefc7244ca30313a15cf86406ac93",
+      "materialTextureUses": 36,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "double-height-recessed-freight-apron-headwall-and-transfer-portal.glb",
+      "canonicalModelSHA256": "3043a197b5e686da3b527c501fc1e5507c258e35ede68acdb205c50c13452dc5",
+      "materialTextureUses": 33,
+      "uniqueTextureInterpretations": 21
+    },
+    {
+      "model": "fixed-open-arched-upper-approach-bridge-frame.glb",
+      "canonicalModelSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+      "materialTextureUses": 21,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+      "canonicalModelSHA256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+      "materialTextureUses": 24,
+      "uniqueTextureInterpretations": 12
+    },
+    {
+      "model": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+      "canonicalModelSHA256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+      "materialTextureUses": 30,
+      "uniqueTextureInterpretations": 15
+    },
+    {
+      "model": "tiered-opaque-service-spandrel-and-crown-endwall-cassette.glb",
+      "canonicalModelSHA256": "78b14770cf1f2b3f15177acc60e74d77fca388a7d18ef4dd25509a55465cdf05",
+      "materialTextureUses": 27,
+      "uniqueTextureInterpretations": 21
+    }
+  ],
+  "textureInterpretations": [
+    {
+      "textureKey": "992b224fe4380cc06a9ac4a873f29bd1a5eaaec2a5f8bbd9da128465fe2cf2f0",
+      "payloadSha256": "2d8c67bfe7d8f763314eb53697e2958b52d8bb42c534c6ae1367601ec5f85abe",
+      "bytes": 19091,
+      "colorSpace": "srgb",
+      "count": 51
+    },
+    {
+      "textureKey": "fc6bf9b7f8fd350c2686376bdd4a9de8b344c52d500d76c4e1ddcd0695e78400",
+      "payloadSha256": "1ed45b47e2622586e78c2f774f41d8120aef6c986b55c2da384a2f8d63f20179",
+      "bytes": 19092,
+      "colorSpace": "srgb",
+      "count": 10
+    },
+    {
+      "textureKey": "8a8f0b313e2534a90766eea3a961ed4c845137cbb057ce5c247a371bc4378578",
+      "payloadSha256": "9e1de79d22afd34edf8451c8bbdeaa62354343bcce9ef38b88a87d4fd37307df",
+      "bytes": 23672,
+      "colorSpace": "srgb",
+      "count": 8
+    },
+    {
+      "textureKey": "a88b678959f77a5770c92f9f53de745d6814dba1820ef2f4e9fea355b75bc039",
+      "payloadSha256": "ed04f111fe7f7dcd63104ae0400bfe4affac58a1b76bba7fdb72964cce8eca26",
+      "bytes": 19809,
+      "colorSpace": "srgb",
+      "count": 39
+    },
+    {
+      "textureKey": "f03eeae0aa55068c2d7295cc249914902baafee0f0605d50d3d89ce1829351aa",
+      "payloadSha256": "1a7966e45249cd25d250d21c2b72558ae11dacbffe612003480cffd192df3b5a",
+      "bytes": 19622,
+      "colorSpace": "srgb",
+      "count": 5
+    },
+    {
+      "textureKey": "c74463d8d79770e69e200ea534f19613261bb48ce91aa696306a18bc75710322",
+      "payloadSha256": "55531825a973591c4953f7412f8b3b11299e3a2d60a5fcdbb1a94f6a80875940",
+      "bytes": 18310,
+      "colorSpace": "srgb",
+      "count": 21
+    },
+    {
+      "textureKey": "348c87591afff68d10e24c72baf743fcd7bbba9046e7a0facd8899a14b3b2776",
+      "payloadSha256": "774c0c2dcc0d037d8c6fd1d20f3bec811e6637060e8a59e8086dcb1693b3489b",
+      "bytes": 46326,
+      "colorSpace": "srgb",
+      "count": 82
+    },
+    {
+      "textureKey": "58b30ec8ca53d9f7da47b83b70d0a23bdbc8db66f67a94aa3cb340f5409fc788",
+      "payloadSha256": "33b2a1fb81e0d1b6d98148aed2d6063c9b37f4d800eb086ef8ebb5e127a13f0b",
+      "bytes": 53212,
+      "colorSpace": "linear",
+      "count": 82
+    },
+    {
+      "textureKey": "38d1cfe3055b1540fe4fbfd933537db57eaa9e20c885be17a49871a6972eb080",
+      "payloadSha256": "7ed9668532e4e2ee3ac98ab14c63ff720a78a15c1f04c39ed353ee4f5d9dff63",
+      "bytes": 44671,
+      "colorSpace": "linear",
+      "count": 82
+    },
+    {
+      "textureKey": "cb619bf727c386cfa644753f3143f810dedf1c54af4b7178aa43619c9c937ca5",
+      "payloadSha256": "53bdc4784e085ea793d170af06b1a02d4ff0031d057972972f9a0a1ff114bbab",
+      "bytes": 51527,
+      "colorSpace": "srgb",
+      "count": 82
+    },
+    {
+      "textureKey": "913cd0f8e656ab03ba86153d87ea68d31da203fe65f218fc5be89476499f61f1",
+      "payloadSha256": "353e9b2f0368b092a5a6b5aaa53e2be84bfaaa8826e0c717c087be6fbbae4e22",
+      "bytes": 84669,
+      "colorSpace": "linear",
+      "count": 82
+    },
+    {
+      "textureKey": "9c49b2fa3faad24cea165d2c2065f2d62f1c74845856f656e221cd8413f3ba5b",
+      "payloadSha256": "2d3ff9c19e5a983e53c3701905620046d9160bc2f2308b9ea0afde9e20e4a268",
+      "bytes": 13130,
+      "colorSpace": "linear",
+      "count": 82
+    },
+    {
+      "textureKey": "8a15e994d3edbf869649d498f3c93aa8525b17d0a59045ca418d822d9296eacb",
+      "payloadSha256": "6300566511ce0cee787e6c03701c3eb4ade24e27d3c2d1bd7a1e56492ed23844",
+      "bytes": 15103,
+      "colorSpace": "srgb",
+      "count": 17
+    },
+    {
+      "textureKey": "7b48fe897958ba01e3561d85b036b13ff805bdecafb3a0e3f57e5a8e94987203",
+      "payloadSha256": "71a8ac2223834f571b17e4f4c3d3b53d4c785edb94c791e1da2ae37ae2b45d0f",
+      "bytes": 5281,
+      "colorSpace": "linear",
+      "count": 17
+    },
+    {
+      "textureKey": "772d98ce3b324fad936cff40bb3270c0b4ac04141e98cafbdb677647f4d95781",
+      "payloadSha256": "8d53123f1607a124fa04e337753a9f450b1559446cf9fd3f8e261f455f0268e7",
+      "bytes": 18553,
+      "colorSpace": "linear",
+      "count": 17
+    },
+    {
+      "textureKey": "3678da5a78490f848f6d6ede3d4baa4187dcdea7003e85dedb1c86ad37791941",
+      "payloadSha256": "0cc6a0e856f1c2948645508543ed1b4cef5d095a758c57f1b732ec0c5d498e42",
+      "bytes": 44118,
+      "colorSpace": "srgb",
+      "count": 13
+    },
+    {
+      "textureKey": "d21db6f485d240ee0ed2f084494743bd5bf020166f1ab530e955e2a8032d898c",
+      "payloadSha256": "efec6e2015055263f2f4b5a28136ec18df986ba6cc7718494b23a04378bc6d84",
+      "bytes": 49782,
+      "colorSpace": "linear",
+      "count": 13
+    },
+    {
+      "textureKey": "b885abbb7031246bf4c89793acd5684b2bc555b34acecacbfa625b71fd1a0fc9",
+      "payloadSha256": "a2d6ca3015be437e99706e2c3e118463957b42398efad2b248a191a64c5f1067",
+      "bytes": 9583,
+      "colorSpace": "linear",
+      "count": 13
+    },
+    {
+      "textureKey": "f247453851b5995f7c5dbc8c06fc439e5297e60e478fff1a34178c492451a3d0",
+      "payloadSha256": "93f2366bd2a2b59566782f10af2a3da337fb2313d94177e8f2b03db37be24180",
+      "bytes": 39601,
+      "colorSpace": "srgb",
+      "count": 17
+    },
+    {
+      "textureKey": "ae86734a1d57c52b4110f41dac1d05c7aff360012c0dc67a569a1ef97eef160e",
+      "payloadSha256": "0f95f34918796eef6dbef8583a49cf9fdd4b29fc6ea02209f195c7d4e62dc9f5",
+      "bytes": 41775,
+      "colorSpace": "linear",
+      "count": 17
+    },
+    {
+      "textureKey": "96ebd87c4ccb4ae723832d75ff88d293848d2e8908e09aab928fe495ea9bb613",
+      "payloadSha256": "ea8fa42726bd378bb1dd9651f875556a396d9d71c89315511cb9bef4b0747b12",
+      "bytes": 15495,
+      "colorSpace": "linear",
+      "count": 17
+    },
+    {
+      "textureKey": "1088ec4d13c291aebf1d4e5e1b2932bc47ab2f42cc9fbdc0fc7d24088e0a7c6e",
+      "payloadSha256": "9c4684ab58e484d49c967b80348134e468a6cd4bcc98287832fd52811c857c3b",
+      "bytes": 36504,
+      "colorSpace": "srgb",
+      "count": 3
+    },
+    {
+      "textureKey": "8f904e3e1b2909772903fdf8fb048a650c206aa378a0134258b2bcdeefdbb6b1",
+      "payloadSha256": "22c30cf30995bcc071fcc722749af6d4ae4fc54a2bccba7128f4f3a63d584124",
+      "bytes": 84379,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "4768bc624473a36434cfbef1860ce15d9c519855d4625cff4d6c8684b4c472f6",
+      "payloadSha256": "30e1314638991411aeca629f6b6513216c1c753f96a525ea46a28145c259517e",
+      "bytes": 10259,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "b43a682d1e462747459be79e717f74c0c1efe3b614e5c18dad381fb938f7b619",
+      "payloadSha256": "3badfec2101096b31939820fa04f15a17ca0700d71e60e78a64f81502dc8c238",
+      "bytes": 32726,
+      "colorSpace": "srgb",
+      "count": 1
+    },
+    {
+      "textureKey": "3b4e81e38ca39c8d6089baceacbfa80b4f9d998cb858c935c25363bb777cca6e",
+      "payloadSha256": "cf230e01825a1e52975c60014b4b288fa22496752162cbfaac293c51a08a9be4",
+      "bytes": 49750,
+      "colorSpace": "linear",
+      "count": 1
+    },
+    {
+      "textureKey": "8cf2556541f125b69f9489035bcf0e13a7174d8a1187fb187c7e99d37dbdce1a",
+      "payloadSha256": "6f64c554f7eb86642343b104e9da4402e37babe8d26d69e50f0c13d49b6f9e2f",
+      "bytes": 9658,
+      "colorSpace": "linear",
+      "count": 1
+    },
+    {
+      "textureKey": "09c5778a2446f38a596f4bcc76b224d5f0e0a9cc00353b1cca4502f46ec9ef33",
+      "payloadSha256": "4fab7d337e0757e4a44209df2c7c3e057320c63ce694fd8efa528f011dbc4414",
+      "bytes": 22305,
+      "colorSpace": "srgb",
+      "count": 10
+    },
+    {
+      "textureKey": "a6141529c00ccbec745faeb316808561441d39a11dea48a0c726cb17bd8bf793",
+      "payloadSha256": "7495b38d27d834d332821a98398d5791abfbaf8a3ee14662261e012f61b88f29",
+      "bytes": 7492,
+      "colorSpace": "linear",
+      "count": 10
+    },
+    {
+      "textureKey": "328da87f493874eb546c8d21f90ef5afa75caa3d1f54f0ff9d6fbee3c8c56f9c",
+      "payloadSha256": "e1829a5536d9c6499105ca40a7b330122a42b492e9aabef77007551c46a44f2c",
+      "bytes": 27768,
+      "colorSpace": "linear",
+      "count": 10
+    },
+    {
+      "textureKey": "9eb5612bade9aeab9cfd06e54c14489c2e50ead07f4b13965bbdacd60b9d8d4c",
+      "payloadSha256": "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+      "bytes": 89429,
+      "colorSpace": "srgb",
+      "count": 59
+    },
+    {
+      "textureKey": "b75e2098a59a058f005dfda50b89b5e86c749592b51bbdd9068eb0cc98e08011",
+      "payloadSha256": "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+      "bytes": 135647,
+      "colorSpace": "linear",
+      "count": 59
+    },
+    {
+      "textureKey": "8f70b725acbbbebf2004cdd1426bbc1c52535d63870e35aa1f2f783a4307da71",
+      "payloadSha256": "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949",
+      "bytes": 20884,
+      "colorSpace": "linear",
+      "count": 59
+    },
+    {
+      "textureKey": "7c137140f9cd6042d68d21ed816822cd720e7095bc50809e109e1fe89b7eed8e",
+      "payloadSha256": "b701fb1f2f89b085a10eb4e059050a6a3c5ab6463556f586d9de0786715cdfa5",
+      "bytes": 75348,
+      "colorSpace": "srgb",
+      "count": 12
+    },
+    {
+      "textureKey": "0cf55cc4eb80f82dfee325d916c01b51149dab1596e21cfb4c618cd23d32c96f",
+      "payloadSha256": "646cfe7285c5c78291069fa32ef708b6c055d2e94c66dd76b5eabce4b70e9b86",
+      "bytes": 93820,
+      "colorSpace": "linear",
+      "count": 12
+    },
+    {
+      "textureKey": "9db9a407c301e5810da87c155b5aa889623320e9e396f80867c1a1c4a49bc059",
+      "payloadSha256": "e9e5fbaf8e57eea22ff880679531598a9db8523b1acb5bb002fc396669eaf007",
+      "bytes": 44231,
+      "colorSpace": "linear",
+      "count": 12
+    },
+    {
+      "textureKey": "0ee7f242f50061e0178b869393aab18f2bc3ca5bdfbf0f2eaed768519b0ebe8a",
+      "payloadSha256": "6cfb91ce82efafc9ac1c0554f863f518e02ba9b406974aa043fc3b8bd04c342e",
+      "bytes": 62509,
+      "colorSpace": "srgb",
+      "count": 3
+    },
+    {
+      "textureKey": "3b6fbc6218fa720d6a2f46c2982b9286cbcfe3e40de73d3e04bbc47a82c6f6ae",
+      "payloadSha256": "10626f39205f33f73e78e9b5cdb3afc18fa9a0c86cf199f535cf1f0d8c635aba",
+      "bytes": 59668,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "f4edf6fcbba3fae5faea1133b4b0b6e79dbe3f61f40f1f53f0ee38d67fe3ed73",
+      "payloadSha256": "d2b748cf1708404c4fba6a113692e3bd82fef743cd08ac3f5e2e9b61e4ce3b16",
+      "bytes": 23570,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "97a96c490dbfefad95219600ae08e06bc06258dbfc889baa6d5f991880d55b7b",
+      "payloadSha256": "9e729eff571acf18adce1794351720c5c9931f1077fae9a7bd832d25eec62cd0",
+      "bytes": 78015,
+      "colorSpace": "srgb",
+      "count": 8
+    },
+    {
+      "textureKey": "366c67f172fa446cb3dfeec74542f07b793036ef301c81656486464e7241ec7c",
+      "payloadSha256": "d4abadb960f76d3d87e51a56143958ff47b049ef7372d7f167d83cec09332719",
+      "bytes": 122172,
+      "colorSpace": "linear",
+      "count": 8
+    },
+    {
+      "textureKey": "414a9bb46be676fc4156ae6c9c2c382ea401dcaf53b2db5d8d3dfe4804490d29",
+      "payloadSha256": "03e63f7e4f35e27398a8cf50dd00ce4034105ac21cf7e9b08fbbee48191a4a47",
+      "bytes": 11594,
+      "colorSpace": "linear",
+      "count": 8
+    },
+    {
+      "textureKey": "77d37c2a21855d7e6dac916fcf05df60000f905399ccc21f9fc78df23977c571",
+      "payloadSha256": "25c85f05e27cc085d8834514d14976605b7e9beb0d6035f7ae031bdbb4a7ee30",
+      "bytes": 85443,
+      "colorSpace": "srgb",
+      "count": 3
+    },
+    {
+      "textureKey": "c0e11de332ddd13e7ca52c5dfb5729a95f4641ca67192865123e4bc26b1899f4",
+      "payloadSha256": "09b59f69913eacbac729bb3e8860724473a2fc650bdddc631b2b8e5254c1895d",
+      "bytes": 140519,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "bd7421f37273cd21186569e3e93d7ea931d3c9b01cd4562b55f0de9bfc5b4b33",
+      "payloadSha256": "1baca53fa6ed04bc67a805afae35dbba370d1055bd296caae6ce9daf9033ae92",
+      "bytes": 19684,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "8e653c207282ea8569b64864469f21eaddc1bf185b3f69a9fffeadcf05704b67",
+      "payloadSha256": "67858be00b44db758dfb31e5a03159ccfc40eebc99246615a875e1ba388f4271",
+      "bytes": 63280,
+      "colorSpace": "srgb",
+      "count": 8
+    },
+    {
+      "textureKey": "29aaabccdde92a39aa8c874afde9381020f178b50daef3fd91f7bf4ba0f67893",
+      "payloadSha256": "df9d09f68bc60a4dd5b9cf88cc053f82a07905a60f8dfc687f4ba58d125125d5",
+      "bytes": 141886,
+      "colorSpace": "linear",
+      "count": 8
+    },
+    {
+      "textureKey": "ad2d19241ead1eeb5444c44362ba994e4b9cf2ed204d870a4ea763cfa30df63f",
+      "payloadSha256": "8f2828f13269c542329a2dc210fe659fa4d63a85e2de0173ba3c09e05ced5b6d",
+      "bytes": 15045,
+      "colorSpace": "linear",
+      "count": 8
+    },
+    {
+      "textureKey": "db1a365de4b4d912be57033cde487af3bb4ae39364509b962a6721ffd0d4b2ad",
+      "payloadSha256": "ea3ea0ece192f23de802d2f71e1c45fed0743bec1dd9b9779824f24dfb4e156b",
+      "bytes": 77325,
+      "colorSpace": "srgb",
+      "count": 9
+    },
+    {
+      "textureKey": "5ebe6ca7fc7870308d74b521e74d7c07611383ad3e7d0aff7262f25362802852",
+      "payloadSha256": "d522300b84be30f36280db9c14558c93a9f5b84460cd942cdb402bb7ebab6af7",
+      "bytes": 81340,
+      "colorSpace": "linear",
+      "count": 9
+    },
+    {
+      "textureKey": "87792e28497d867b806b6d1eb5fbe59134ef56c9ee7a934a5511028689014429",
+      "payloadSha256": "16afa4cee1cbbd85d70efc3a61c9966e0a4b1e5ebbdb6575de52000f7a014f2c",
+      "bytes": 71765,
+      "colorSpace": "linear",
+      "count": 9
+    },
+    {
+      "textureKey": "399f4c3831adae07931209156902916b18bd69e8ee365480f5952b91b2fa857a",
+      "payloadSha256": "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+      "bytes": 77392,
+      "colorSpace": "srgb",
+      "count": 58
+    },
+    {
+      "textureKey": "9c0cb304eca8cadcce6851883d5c72f8de649edb063babb0a3d36a10d0b210ef",
+      "payloadSha256": "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+      "bytes": 81393,
+      "colorSpace": "linear",
+      "count": 58
+    },
+    {
+      "textureKey": "55ae2b0b001609bccf5326ff38847402a9a61e9e2143656a9e06bb8de3a2659e",
+      "payloadSha256": "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+      "bytes": 71777,
+      "colorSpace": "linear",
+      "count": 58
+    },
+    {
+      "textureKey": "cca59157fbda9e7f5329393f8c3c070337d81371585bf5a59e8a447934e5af7d",
+      "payloadSha256": "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+      "bytes": 75432,
+      "colorSpace": "srgb",
+      "count": 44
+    },
+    {
+      "textureKey": "eeed5f2a2a10915b3fead1e7218171279351537a6aca8a3b3a70580dd3f84c31",
+      "payloadSha256": "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+      "bytes": 93813,
+      "colorSpace": "linear",
+      "count": 44
+    },
+    {
+      "textureKey": "032b992612467bf2c8d73e2f03b7cfdc1373d33b54411930ddb574fb24c4d3af",
+      "payloadSha256": "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+      "bytes": 44197,
+      "colorSpace": "linear",
+      "count": 44
+    },
+    {
+      "textureKey": "15ef01f87a205424d48484c92e7e66a7eea56246fd9ec402b8bd1219b119f4f0",
+      "payloadSha256": "1321d2450010d92c613d8a8a05a4a3c9e43c9c42a2a7ced42349bffe81a8ac02",
+      "bytes": 77955,
+      "colorSpace": "srgb",
+      "count": 9
+    },
+    {
+      "textureKey": "23e75cf3fb84d47376392d49b42a050c4331faf7b504a8603289b0d28cfaea38",
+      "payloadSha256": "d7b50cc133c6c55f6d9de9406373a597304e53e6e7be6ca86c0b95cdfbaa12fa",
+      "bytes": 122149,
+      "colorSpace": "linear",
+      "count": 9
+    },
+    {
+      "textureKey": "bfb67c07452f6360b8fe3318682458951eb8fe6caf96ec52f79dbb2a1bb66f12",
+      "payloadSha256": "822636553981227b19a25c3045dfde837238ef021389ce40967ab168b10b1a52",
+      "bytes": 11568,
+      "colorSpace": "linear",
+      "count": 9
+    },
+    {
+      "textureKey": "ce781d284e1e4b4ad6f0ec47eb7349f5b5702dc2548e8afa1a629d7b63ac15da",
+      "payloadSha256": "adfd4eb1e517a5a10b886387dd072be9d5759db01b9cdad5929461e2d25631e3",
+      "bytes": 77004,
+      "colorSpace": "srgb",
+      "count": 23
+    },
+    {
+      "textureKey": "bba94d79844edca34fa924a3152bc194f0785d4cd58f026574c1995b6dd01c10",
+      "payloadSha256": "0760883a13c1bfe535e81dc59dcae2d1a78390e837059950721ba5825395e1ce",
+      "bytes": 79578,
+      "colorSpace": "linear",
+      "count": 23
+    },
+    {
+      "textureKey": "732595e26f076897326a8dc150c821013c681f186f4fcfd6fe12818639cc6bec",
+      "payloadSha256": "e7047bed637819f969ff05ec334a0a6c58aeee04cddd0506c612243133e01b51",
+      "bytes": 14856,
+      "colorSpace": "linear",
+      "count": 23
+    },
+    {
+      "textureKey": "c72dd85df602ced88730efb01a98272958d82bd71402b4e82a842f01f6460ceb",
+      "payloadSha256": "c5c51c8869d62473dd6cdb0a8392a08b96e2e1fed983098a1df592b9cb269e32",
+      "bytes": 51879,
+      "colorSpace": "srgb",
+      "count": 3
+    },
+    {
+      "textureKey": "8c37b6666105ee3787a089e84c13ad8aba415a716d7748aa4cc02f771a13c605",
+      "payloadSha256": "a3575e7bd1c1166aa6a0d6ed566c9530f6b308d64c4263412c9105696c8c8564",
+      "bytes": 77098,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "387a4a3706769bc02d7c80fa72bf9e7c113d840c573efb65a59575864488825e",
+      "payloadSha256": "27fe9897eddfc88f3565f21e8f0605e6cb09673ae9ed9d7f41d5c3a8512c8fde",
+      "bytes": 14918,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "8e9ad9727304ca2f473fbb0ddbbf807ee9b4b23ef262886ee6e26f4b388e4eec",
+      "payloadSha256": "f67b54e7280127d891de756a46fab45d3f202de0cd99f373f8c711e3d0be5853",
+      "bytes": 22304,
+      "colorSpace": "srgb",
+      "count": 4
+    },
+    {
+      "textureKey": "0d65e9ad2b24c670f73c0ef6fbb4b3998b0630e492b04860fc62e7f86fe33bce",
+      "payloadSha256": "ef285e109aa17a8c9ece0fcdab9d5c4b69409de22288579182f05726d0c40758",
+      "bytes": 7520,
+      "colorSpace": "linear",
+      "count": 4
+    },
+    {
+      "textureKey": "e5c173827ddfad6ffa2ee64591d38de8d110ec8423680952f31a2efd7bac7baf",
+      "payloadSha256": "cbd5d0964b132c53c52b1e459af1855f7b9ab9a762773efd0631aff974ae8eba",
+      "bytes": 27637,
+      "colorSpace": "linear",
+      "count": 4
+    },
+    {
+      "textureKey": "39303ac4f4c7c925a70bdd935cddb02317549383569b4de77d49992f12020961",
+      "payloadSha256": "3de409767e01d1ea4ff24dab1eb367454b61e6ed81db5637c4023a4664ebab71",
+      "bytes": 85384,
+      "colorSpace": "srgb",
+      "count": 3
+    },
+    {
+      "textureKey": "3c4db84d685e00f08ac34a559bb2c4a7b8c787b5a149adf6c36c63eef546e5e8",
+      "payloadSha256": "e9dc63e63352e9de3c59952da7b0e821056e2145bb8837a99020722324765f56",
+      "bytes": 140528,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "9bb95a3a724826a24711ee3ea10ef647816e2730adc49a44dd20f68512a9ac09",
+      "payloadSha256": "6c3510910527e6df0f2393138d77f4318f3ff10ac40e061a71c05276115d0875",
+      "bytes": 19720,
+      "colorSpace": "linear",
+      "count": 3
+    },
+    {
+      "textureKey": "f9e92849575b97707f4c9a0f24909f3f75c3e77734f846a7225206ee000cb485",
+      "payloadSha256": "e50a9807ae0bbaf5efa9e48678cb6ba628ead050137f18376d068cd5ea90f5f6",
+      "bytes": 62448,
+      "colorSpace": "srgb",
+      "count": 8
+    },
+    {
+      "textureKey": "0f80a08cc1f8dd10bce0ef5a7946924ae7252f161e3ea3e9429bc12717cfd511",
+      "payloadSha256": "90d1a8a78d2980f8231190c9524021605d8587faff8344b54e364b658bafc21a",
+      "bytes": 59670,
+      "colorSpace": "linear",
+      "count": 8
+    },
+    {
+      "textureKey": "e813a13460eae147973fbe947f0925ecd2e685badd33936097aa75f1e23986c8",
+      "payloadSha256": "7e44abdab8c0dbd19ee4d2ef4dc1dc5d1aea0cd04dd0b71ffd6707547bcf3abd",
+      "bytes": 23552,
+      "colorSpace": "linear",
+      "count": 8
+    }
+  ]
+}

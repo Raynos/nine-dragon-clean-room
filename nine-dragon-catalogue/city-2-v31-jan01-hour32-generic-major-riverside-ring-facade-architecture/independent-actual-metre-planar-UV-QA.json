@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "weathered-blind-end-gable-caged-balcony-assembly.glb",
+      "SHA256": "e836024592b4e7064c619a09a82e9939c972bb65182be40b927df81724187fe6",
+      "actualTriangles": 28756,
+      "sharedGeometryAccessorTuples": 24,
+      "actualPerNodeUVPrimitives": 561,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11753303102900246,
+        0.5765978451203466,
+        1.262484987601726
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "under-house-riverside-service-pier-housing-arcade.glb",
+      "SHA256": "f24b78f2c187e886baeaff22d74c0f61bd60bf839dd82349fdd87a911359e42d",
+      "actualTriangles": 38640,
+      "sharedGeometryAccessorTuples": 33,
+      "actualPerNodeUVPrimitives": 885,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1280376137593504,
+        0.6400864541302961,
+        1.2626523626246173
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "dark-gorge-two-level-pier-dwelling-frontage.glb",
+      "SHA256": "23524cf1a3591155a8d2dea77bb7364f16dd11c95114a0c0c1d86cd76b6aaf3a",
+      "actualTriangles": 20904,
+      "sharedGeometryAccessorTuples": 55,
+      "actualPerNodeUVPrimitives": 652,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11445146282058301,
+        0.5078294538122502,
+        1.2625853769455748
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "carrier-yard-multistorey-lodging-frontage.glb",
+      "SHA256": "967781b84625c545cd5c7d690cef808bcf4cbb6e993847a6bf0241dbf4720dab",
+      "actualTriangles": 45968,
+      "sharedGeometryAccessorTuples": 37,
+      "actualPerNodeUVPrimitives": 864,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11445383252304701,
+        0.6673202683149324,
+        1.2627362220149019
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "curved-ring-street-house-service-frontage-bank.glb",
+      "SHA256": "96b59422b61139e1c3681ee1ba5be2036fc37790fa5e96876cbd53ae41f3f568",
+      "actualTriangles": 64044,
+      "sharedGeometryAccessorTuples": 49,
+      "actualPerNodeUVPrimitives": 1046,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10683172045111126,
+        0.6341143381324343,
+        1.2633907113742024
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

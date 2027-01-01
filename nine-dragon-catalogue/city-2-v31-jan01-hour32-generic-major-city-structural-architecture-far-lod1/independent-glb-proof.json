@@ -1,0 +1,74 @@
+[
+  {
+    "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+    "sha256": "a66f070c92f4c7f88154e04648ee391343b726e20fddfe9f0d174ca364282de7",
+    "triangles": 4848,
+    "bytes": 1480892,
+    "materialPrimitives": 7,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.399999618530273,
+        -0.7422964572906494,
+        -3.240000009536743
+      ],
+      [
+        11.399999618530273,
+        5.967413902282715,
+        3.240000009536743
+      ]
+    ]
+  },
+  {
+    "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+    "sha256": "8538fa59e228534608cfda3dfa637d79d56b8b3aeec3496faaeb5e569bd5107e",
+    "triangles": 5476,
+    "bytes": 1476464,
+    "materialPrimitives": 8,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.204999923706055,
+        -2.5199999809265137,
+        -6.5
+      ],
+      [
+        13.074999809265137,
+        8.135000228881836,
+        6.5
+      ]
+    ]
+  },
+  {
+    "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+    "sha256": "84798b04bb46bd686914e70a1f2ad850a5b2cd439366fce1c69c4fc844a58899",
+    "triangles": 3600,
+    "bytes": 1499548,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999999403953552,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.449999809265137,
+        0.0,
+        -3.6500000953674316
+      ],
+      [
+        10.449999809265137,
+        6.670000076293945,
+        6.849999904632568
+      ]
+    ]
+  }
+]

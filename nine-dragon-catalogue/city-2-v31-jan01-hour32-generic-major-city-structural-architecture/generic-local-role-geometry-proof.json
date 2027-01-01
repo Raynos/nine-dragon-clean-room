@@ -1,0 +1,3694 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent intended local apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "tiered-opaque-service-spandrel-and-crown-endwall-cassette.glb",
+      "actualSHA256": "78b14770cf1f2b3f15177acc60e74d77fca388a7d18ef4dd25509a55465cdf05",
+      "tests": [
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            -3.66,
+            2.1,
+            -1.36
+          ],
+          "localMax": [
+            -2.91,
+            4.1,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            -3.27,
+            2.2,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            -3.27,
+            3.9999999999999996,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            -3.66,
+            5.53,
+            -1.36
+          ],
+          "localMax": [
+            -2.91,
+            7.65,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            -3.27,
+            5.63,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            -3.27,
+            7.550000000000001,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            -3.66,
+            9.13,
+            -1.36
+          ],
+          "localMax": [
+            -2.91,
+            11.25,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            -3.27,
+            9.23,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            -3.27,
+            11.15,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            -3.66,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            -2.91,
+            14.79,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            -3.27,
+            12.83,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            -3.27,
+            14.69,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            -0.27,
+            2.1,
+            -1.36
+          ],
+          "localMax": [
+            0.89,
+            4.1,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            0.3,
+            2.2,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            0.3,
+            3.9999999999999996,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            -0.27,
+            5.53,
+            -1.36
+          ],
+          "localMax": [
+            0.89,
+            7.65,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            0.3,
+            5.63,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            0.3,
+            7.550000000000001,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            -0.27,
+            9.13,
+            -1.36
+          ],
+          "localMax": [
+            0.89,
+            11.25,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            0.3,
+            9.23,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            0.3,
+            11.15,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            -0.27,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            0.89,
+            14.79,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            0.3,
+            12.83,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            0.3,
+            14.69,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            3.3,
+            2.1,
+            -1.36
+          ],
+          "localMax": [
+            3.7,
+            4.1,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            3.5,
+            2.2,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            3.5,
+            3.9999999999999996,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            3.3,
+            5.53,
+            -1.36
+          ],
+          "localMax": [
+            3.7,
+            7.65,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            3.5,
+            5.63,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            3.5,
+            7.550000000000001,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            3.3,
+            9.13,
+            -1.36
+          ],
+          "localMax": [
+            3.7,
+            11.25,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            3.5,
+            9.23,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            3.5,
+            11.15,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open structural slot between load-bearing piers",
+          "localMin": [
+            3.3,
+            12.73,
+            -1.36
+          ],
+          "localMax": [
+            3.7,
+            14.79,
+            1.44
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            3.5,
+            12.83,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual fully unobstructed through-depth slot",
+          "localOrigin": [
+            3.5,
+            14.69,
+            -1.55
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            -5.55,
+            2.65,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "moss-slate-ceramic",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            -5.55,
+            6.22,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "moss-slate-ceramic",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            -5.55,
+            10.08,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            -1.6,
+            2.65,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "moss-slate-ceramic",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            -1.6,
+            6.22,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "moss-slate-ceramic",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            -1.6,
+            10.08,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            2.1,
+            2.65,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "ice-blue-ceramic",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            2.1,
+            6.22,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "ice-blue-ceramic",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            2.1,
+            10.08,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            5.55,
+            2.65,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "ice-blue-ceramic",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            5.55,
+            6.22,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "ice-blue-ceramic",
+          "passed": true
+        },
+        {
+          "test": "actual outward ceramic structural pier panel",
+          "localOrigin": [
+            5.55,
+            10.08,
+            2.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+      "actualSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+      "tests": [
+        {
+          "test": "continuous unobstructed main bridge approach through arches",
+          "localMin": [
+            -10.7,
+            0.78,
+            -2.2
+          ],
+          "localMax": [
+            10.7,
+            3.1,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            1.08,
+            -2.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            1.08,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            1.08,
+            2.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            2.65,
+            -2.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            2.65,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            2.65,
+            2.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            3.05,
+            -2.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            3.05,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full bridge length below arch spring-line",
+          "localOrigin": [
+            -11.8,
+            3.05,
+            2.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.6,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -10.0,
+            1.0,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -10.0,
+            1.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -10.0,
+            1.0,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -6.0,
+            1.0,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -6.0,
+            1.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -6.0,
+            1.0,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -2.0,
+            1.0,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -2.0,
+            1.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            -2.0,
+            1.0,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            2.0,
+            1.0,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            2.0,
+            1.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            2.0,
+            1.0,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            6.0,
+            1.0,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            6.0,
+            1.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            6.0,
+            1.0,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            10.0,
+            1.0,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            10.0,
+            1.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "first actual bridge deck bearing surface",
+          "localOrigin": [
+            10.0,
+            1.0,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.38,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+      "actualSHA256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+      "tests": [
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            -12.31,
+            0.7838461538461537,
+            -1.35
+          ],
+          "localMax": [
+            -12.090000000000002,
+            2.523846153846154,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -12.200000000000001,
+            1.2538461538461538,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -12.200000000000001,
+            1.2538461538461538,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -12.200000000000001,
+            1.2538461538461538,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            -11.11,
+            1.1646153846153846,
+            -1.35
+          ],
+          "localMax": [
+            -10.89,
+            2.9046153846153846,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -11.0,
+            1.6346153846153846,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -11.0,
+            1.6346153846153846,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -11.0,
+            1.6346153846153846,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            -9.51,
+            1.6723076923076923,
+            -1.35
+          ],
+          "localMax": [
+            -9.290000000000001,
+            3.4123076923076923,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -9.4,
+            2.1423076923076922,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -9.4,
+            2.1423076923076922,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -9.4,
+            2.1423076923076922,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            -8.309999999999999,
+            2.053076923076923,
+            -1.35
+          ],
+          "localMax": [
+            -8.09,
+            3.7930769230769226,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -8.2,
+            2.5230769230769226,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -8.2,
+            2.5230769230769226,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -8.2,
+            2.5230769230769226,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad unobstructed lateral service terrace",
+          "localMin": [
+            -8.1,
+            2.2199999999999998,
+            -6.04
+          ],
+          "localMax": [
+            -6.04,
+            3.87,
+            -2.45
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper terrace load surface",
+          "localOrigin": [
+            -7.07,
+            2.59,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.76,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper terrace load surface",
+          "localOrigin": [
+            -7.07,
+            2.59,
+            -5.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.76,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            -6.010000000000001,
+            2.4338461538461535,
+            -1.35
+          ],
+          "localMax": [
+            -5.79,
+            4.173846153846154,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -5.9,
+            2.9038461538461537,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -5.9,
+            2.9038461538461537,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -5.9,
+            2.9038461538461537,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            -4.8100000000000005,
+            2.8146153846153843,
+            -1.35
+          ],
+          "localMax": [
+            -4.59,
+            4.554615384615385,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -4.7,
+            3.2846153846153845,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -4.7,
+            3.2846153846153845,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -4.7,
+            3.2846153846153845,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            -3.2099999999999995,
+            3.322307692307692,
+            -1.35
+          ],
+          "localMax": [
+            -2.9899999999999998,
+            5.062307692307693,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -3.0999999999999996,
+            3.792307692307692,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -3.0999999999999996,
+            3.792307692307692,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -3.0999999999999996,
+            3.792307692307692,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            -2.0099999999999993,
+            3.7030769230769223,
+            -1.35
+          ],
+          "localMax": [
+            -1.7899999999999994,
+            5.443076923076923,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -1.8999999999999995,
+            4.1730769230769225,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -1.8999999999999995,
+            4.1730769230769225,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            -1.8999999999999995,
+            4.1730769230769225,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual broad unobstructed lateral service terrace",
+          "localMin": [
+            -1.7999999999999996,
+            3.8699999999999997,
+            2.45
+          ],
+          "localMax": [
+            0.26000000000000045,
+            5.52,
+            6.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper terrace load surface",
+          "localOrigin": [
+            -0.7699999999999996,
+            4.24,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.76,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper terrace load surface",
+          "localOrigin": [
+            -0.7699999999999996,
+            4.24,
+            5.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.76,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            0.2900000000000001,
+            4.083846153846154,
+            -1.35
+          ],
+          "localMax": [
+            0.5100000000000001,
+            5.823846153846153,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            0.4000000000000001,
+            4.553846153846154,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            0.4000000000000001,
+            4.553846153846154,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            0.4000000000000001,
+            4.553846153846154,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            1.49,
+            4.464615384615384,
+            -1.35
+          ],
+          "localMax": [
+            1.7100000000000002,
+            6.2046153846153835,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            1.6,
+            4.934615384615384,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            1.6,
+            4.934615384615384,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            1.6,
+            4.934615384615384,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            3.0900000000000003,
+            4.972307692307692,
+            -1.35
+          ],
+          "localMax": [
+            3.31,
+            6.712307692307691,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            3.2,
+            5.442307692307692,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            3.2,
+            5.442307692307692,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            3.2,
+            5.442307692307692,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            4.29,
+            5.353076923076923,
+            -1.35
+          ],
+          "localMax": [
+            4.510000000000001,
+            7.093076923076923,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            4.4,
+            5.823076923076923,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            4.4,
+            5.823076923076923,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            4.4,
+            5.823076923076923,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual broad unobstructed lateral service terrace",
+          "localMin": [
+            4.5,
+            5.52,
+            -6.04
+          ],
+          "localMax": [
+            6.5600000000000005,
+            7.169999999999999,
+            -2.45
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper terrace load surface",
+          "localOrigin": [
+            5.53,
+            5.889999999999999,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.76,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual upper terrace load surface",
+          "localOrigin": [
+            5.53,
+            5.889999999999999,
+            -5.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.76,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            6.589999999999999,
+            5.733846153846153,
+            -1.35
+          ],
+          "localMax": [
+            6.81,
+            7.473846153846154,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            6.699999999999999,
+            6.203846153846153,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            6.699999999999999,
+            6.203846153846153,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            6.699999999999999,
+            6.203846153846153,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            7.789999999999999,
+            6.114615384615385,
+            -1.35
+          ],
+          "localMax": [
+            8.01,
+            7.854615384615384,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            7.8999999999999995,
+            6.584615384615384,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            7.8999999999999995,
+            6.584615384615384,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            7.8999999999999995,
+            6.584615384615384,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            9.39,
+            6.622307692307692,
+            -1.35
+          ],
+          "localMax": [
+            9.61,
+            8.362307692307692,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            9.5,
+            7.092307692307692,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            9.5,
+            7.092307692307692,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            9.5,
+            7.092307692307692,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising clear step heading volume",
+          "localMin": [
+            10.59,
+            7.0030769230769225,
+            -1.35
+          ],
+          "localMax": [
+            10.809999999999999,
+            8.743076923076922,
+            1.35
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            10.7,
+            7.473076923076922,
+            -1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            10.7,
+            7.473076923076922,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual physical upper stair tread first hit",
+          "localOrigin": [
+            10.7,
+            7.473076923076922,
+            1.35
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "double-height-recessed-freight-apron-headwall-and-transfer-portal.glb",
+      "actualSHA256": "3043a197b5e686da3b527c501fc1e5507c258e35ede68acdb205c50c13452dc5",
+      "tests": [
+        {
+          "test": "full genuine recessed loading portal human-scale envelope",
+          "localMin": [
+            -6.300000000000001,
+            0.16,
+            -2.0
+          ],
+          "localMax": [
+            -2.5000000000000004,
+            5.72,
+            5.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -5.800000000000001,
+            0.7,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -4.4,
+            0.7,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -3.0000000000000004,
+            0.7,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -5.800000000000001,
+            3.0,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -4.4,
+            3.0,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -3.0000000000000004,
+            3.0,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -5.800000000000001,
+            5.5,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -4.4,
+            5.5,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            -3.0000000000000004,
+            5.5,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual solid apron under freight opening",
+          "localOrigin": [
+            -4.4,
+            0.65,
+            1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual solid apron under freight opening",
+          "localOrigin": [
+            -4.4,
+            0.65,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual solid apron under freight opening",
+          "localOrigin": [
+            -4.4,
+            0.65,
+            4.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "full genuine recessed loading portal human-scale envelope",
+          "localMin": [
+            2.5000000000000004,
+            0.16,
+            -2.0
+          ],
+          "localMax": [
+            6.300000000000001,
+            5.72,
+            5.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            3.0000000000000004,
+            0.7,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            4.4,
+            0.7,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            5.800000000000001,
+            0.7,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            3.0000000000000004,
+            3.0,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            4.4,
+            3.0,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            5.800000000000001,
+            3.0,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            3.0000000000000004,
+            5.5,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            4.4,
+            5.5,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open through-depth freight passage",
+          "localOrigin": [
+            5.800000000000001,
+            5.5,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual solid apron under freight opening",
+          "localOrigin": [
+            4.4,
+            0.65,
+            1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid apron under freight opening",
+          "localOrigin": [
+            4.4,
+            0.65,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid apron under freight opening",
+          "localOrigin": [
+            4.4,
+            0.65,
+            4.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead canopy protecting apron",
+          "localOrigin": [
+            -4.4,
+            7.6,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead canopy protecting apron",
+          "localOrigin": [
+            -4.4,
+            7.6,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead canopy protecting apron",
+          "localOrigin": [
+            4.4,
+            7.6,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead canopy protecting apron",
+          "localOrigin": [
+            4.4,
+            7.6,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+      "actualSHA256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+      "tests": [
+        {
+          "test": "continuous unobstructed upper crossing",
+          "localMin": [
+            -9.9,
+            5.67,
+            -2.13
+          ],
+          "localMax": [
+            9.9,
+            7.4,
+            2.13
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous unobstructed lower offset service deck",
+          "localMin": [
+            -9.9,
+            3.31,
+            3.45
+          ],
+          "localMax": [
+            9.9,
+            4.48,
+            6.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -9.3,
+            6.0,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -9.3,
+            6.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -9.3,
+            6.0,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -9.3,
+            3.69,
+            3.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -9.3,
+            3.69,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -9.3,
+            3.69,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -6.2,
+            6.0,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -6.2,
+            6.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -6.2,
+            6.0,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -6.2,
+            3.69,
+            3.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -6.2,
+            3.69,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -6.2,
+            3.69,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -2.3,
+            6.0,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -2.3,
+            6.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            -2.3,
+            6.0,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -2.3,
+            3.69,
+            3.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -2.3,
+            3.69,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            -2.3,
+            3.69,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            2.3,
+            6.0,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            2.3,
+            6.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            2.3,
+            6.0,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            2.3,
+            3.69,
+            3.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            2.3,
+            3.69,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            2.3,
+            3.69,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            6.2,
+            6.0,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            6.2,
+            6.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            6.2,
+            6.0,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            6.2,
+            3.69,
+            3.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            6.2,
+            3.69,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            6.2,
+            3.69,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            9.3,
+            6.0,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            9.3,
+            6.0,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual solid upper crossing deck first hit",
+          "localOrigin": [
+            9.3,
+            6.0,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.82,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "honey-worn-limestone",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            9.3,
+            3.69,
+            3.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            9.3,
+            3.69,
+            4.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual solid distinct lower deck first hit",
+          "localOrigin": [
+            9.3,
+            3.69,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.72,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

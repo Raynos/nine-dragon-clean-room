@@ -1,0 +1,30 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+      "actualSHA256": "a66f070c92f4c7f88154e04648ee391343b726e20fddfe9f0d174ca364282de7",
+      "positionWeldedActualMeshComponentCount": 216,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+      "actualSHA256": "8538fa59e228534608cfda3dfa637d79d56b8b3aeec3496faaeb5e569bd5107e",
+      "positionWeldedActualMeshComponentCount": 443,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+      "actualSHA256": "84798b04bb46bd686914e70a1f2ad850a5b2cd439366fce1c69c4fc844a58899",
+      "positionWeldedActualMeshComponentCount": 236,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "scope": "Optional far-only same-family source-independent models, predeclared 25% triangle saving and identical-view 240/120px weighted IoU/min0.98 RGB mean/max3 p95/max15, all actual local triangle guards exact. Not additional design count, installed source, or FPS claim.",
+  "totalBaseTriangles": 21428,
+  "totalLOD1Triangles": 13924,
+  "triangleReductionPercent": 35.019600522680605,
+  "models": [
+    {
+      "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+      "baseSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+      "lod1SHA256": "a66f070c92f4c7f88154e04648ee391343b726e20fddfe9f0d174ca364282de7",
+      "baseTriangles": 6944,
+      "lod1Triangles": 4848,
+      "allRoleComponentsCountExact": true,
+      "allMaterialFactorsAndEmbeddedPBRImageBytesExact": true,
+      "embeddedPBRMapHashes": [
+        "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+        "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+        "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+        "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+        "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+        "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949",
+        "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+        "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+        "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+        "1321d2450010d92c613d8a8a05a4a3c9e43c9c42a2a7ced42349bffe81a8ac02",
+        "d7b50cc133c6c55f6d9de9406373a597304e53e6e7be6ca86c0b95cdfbaa12fa",
+        "822636553981227b19a25c3045dfde837238ef021389ce40967ab168b10b1a52"
+      ],
+      "fixedProjectionProof": {
+        "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+        "baseSHA256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+        "lod1SHA256": "a66f070c92f4c7f88154e04648ee391343b726e20fddfe9f0d174ca364282de7",
+        "baseTriangles": 6944,
+        "lod1Triangles": 4848,
+        "triangleReductionPercent": 30.18433179723502,
+        "allFixedProjectionVisualGatesPass": true,
+        "views": [
+          {
+            "view": "front",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 1.0,
+                "weightedUnionMeanMaxRGB": 0.5315728187561035,
+                "unionP95MaxRGB": 3.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 1.0,
+                "weightedUnionMeanMaxRGB": 0.4238687753677368,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              }
+            ]
+          },
+          {
+            "view": "oblique",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9950097799301147,
+                "weightedUnionMeanMaxRGB": 1.3978947401046753,
+                "unionP95MaxRGB": 8.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9954773783683777,
+                "weightedUnionMeanMaxRGB": 1.1548871994018555,
+                "unionP95MaxRGB": 5.0,
+                "pass": true
+              }
+            ]
+          }
+        ]
+      },
+      "actualLocalGuardCount": 28
+    },
+    {
+      "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+      "baseSHA256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+      "lod1SHA256": "8538fa59e228534608cfda3dfa637d79d56b8b3aeec3496faaeb5e569bd5107e",
+      "baseTriangles": 8628,
+      "lod1Triangles": 5476,
+      "allRoleComponentsCountExact": true,
+      "allMaterialFactorsAndEmbeddedPBRImageBytesExact": true,
+      "embeddedPBRMapHashes": [
+        "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+        "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+        "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+        "67858be00b44db758dfb31e5a03159ccfc40eebc99246615a875e1ba388f4271",
+        "df9d09f68bc60a4dd5b9cf88cc053f82a07905a60f8dfc687f4ba58d125125d5",
+        "8f2828f13269c542329a2dc210fe659fa4d63a85e2de0173ba3c09e05ced5b6d",
+        "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+        "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+        "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949",
+        "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+        "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+        "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b"
+      ],
+      "fixedProjectionProof": {
+        "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+        "baseSHA256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+        "lod1SHA256": "8538fa59e228534608cfda3dfa637d79d56b8b3aeec3496faaeb5e569bd5107e",
+        "baseTriangles": 8628,
+        "lod1Triangles": 5476,
+        "triangleReductionPercent": 36.532220676866025,
+        "allFixedProjectionVisualGatesPass": true,
+        "views": [
+          {
+            "view": "front",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 1.0,
+                "weightedUnionMeanMaxRGB": 0.326843798160553,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 1.0,
+                "weightedUnionMeanMaxRGB": 0.2865610420703888,
+                "unionP95MaxRGB": 1.0,
+                "pass": true
+              }
+            ]
+          },
+          {
+            "view": "oblique",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.9949326515197754,
+                "weightedUnionMeanMaxRGB": 1.1487001180648804,
+                "unionP95MaxRGB": 6.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9944385290145874,
+                "weightedUnionMeanMaxRGB": 0.9822291731834412,
+                "unionP95MaxRGB": 5.0,
+                "pass": true
+              }
+            ]
+          }
+        ]
+      },
+      "actualLocalGuardCount": 73
+    },
+    {
+      "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+      "baseSHA256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+      "lod1SHA256": "84798b04bb46bd686914e70a1f2ad850a5b2cd439366fce1c69c4fc844a58899",
+      "baseTriangles": 5856,
+      "lod1Triangles": 3600,
+      "allRoleComponentsCountExact": true,
+      "allMaterialFactorsAndEmbeddedPBRImageBytesExact": true,
+      "embeddedPBRMapHashes": [
+        "7b163cb6f08687b01f216507bc7337d191cc53d82f35f647e665e6605d1a706f",
+        "7eb5aa371f2087f656359c66d0cefd331253d095aa792ce1bc5c74d4501197cc",
+        "7bb9a10519f921c050c3e6f9732aed18c75f9f8c8b29e0522a2b870dd05bfeb6",
+        "67858be00b44db758dfb31e5a03159ccfc40eebc99246615a875e1ba388f4271",
+        "df9d09f68bc60a4dd5b9cf88cc053f82a07905a60f8dfc687f4ba58d125125d5",
+        "8f2828f13269c542329a2dc210fe659fa4d63a85e2de0173ba3c09e05ced5b6d",
+        "2e8ae998f695ed4da778a18883dfe01a59150456f72e5e7e9c2e4430f523fdd1",
+        "9a226f1913523cecfd63b6a33f95292bb368e9ab9a5750d2f122c291ddefb586",
+        "6ddf9dd2e86fc259e121c751ecdcf20f3db3bdac6207bcab6fb12714e3a5a949",
+        "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+        "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+        "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+        "1321d2450010d92c613d8a8a05a4a3c9e43c9c42a2a7ced42349bffe81a8ac02",
+        "d7b50cc133c6c55f6d9de9406373a597304e53e6e7be6ca86c0b95cdfbaa12fa",
+        "822636553981227b19a25c3045dfde837238ef021389ce40967ab168b10b1a52"
+      ],
+      "fixedProjectionProof": {
+        "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+        "baseSHA256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+        "lod1SHA256": "84798b04bb46bd686914e70a1f2ad850a5b2cd439366fce1c69c4fc844a58899",
+        "baseTriangles": 5856,
+        "lod1Triangles": 3600,
+        "triangleReductionPercent": 38.52459016393443,
+        "allFixedProjectionVisualGatesPass": true,
+        "views": [
+          {
+            "view": "front",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.999974250793457,
+                "weightedUnionMeanMaxRGB": 0.34237435460090637,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.999967098236084,
+                "weightedUnionMeanMaxRGB": 0.30738916993141174,
+                "unionP95MaxRGB": 2.0,
+                "pass": true
+              }
+            ]
+          },
+          {
+            "view": "oblique",
+            "sameBaseOriginalBounds": true,
+            "measurements": [
+              {
+                "farWidth": 240,
+                "objectSilhouetteWeightedIoU": 0.997783899307251,
+                "weightedUnionMeanMaxRGB": 0.6554872989654541,
+                "unionP95MaxRGB": 3.0,
+                "pass": true
+              },
+              {
+                "farWidth": 120,
+                "objectSilhouetteWeightedIoU": 0.9975939393043518,
+                "weightedUnionMeanMaxRGB": 0.5979637503623962,
+                "unionP95MaxRGB": 3.0,
+                "pass": true
+              }
+            ]
+          }
+        ]
+      },
+      "actualLocalGuardCount": 38
+    }
+  ]
+}

@@ -1,0 +1,4342 @@
+{
+  "scope": "Five newly independently authored source-neutral generic complete major architectural facade systems, physical local opening/route art and independently generated PBR. Freely dimensioned, no original game source geometry, exact measurements, roles/identity/transform, source fit or installation.",
+  "modelCount": 5,
+  "actualTotalModelBytes": 18902160,
+  "actualTotalInstanceTriangles": 198312,
+  "models": [
+    {
+      "model": "weathered-blind-end-gable-caged-balcony-assembly.glb",
+      "description": "Original tall weathered riverside-role end gable with broad blank mineral face, brick repair patch, roof coping, cantilever service ledge and high caged balcony. Independently dimensioned.",
+      "sha256": "e836024592b4e7064c619a09a82e9939c972bb65182be40b927df81724187fe6",
+      "bytes": 2467644,
+      "actualInstanceTriangleCount": 28756,
+      "uniqueMeshTriangleCount": 2280,
+      "closedComponents": 561,
+      "styleCounts": {
+        "wet-stone": 1,
+        "cream-floor": 60,
+        "plaster-yellow": 4,
+        "gorge-stone": 1,
+        "gray-stone": 18,
+        "cream-glaze": 4,
+        "brick-red": 64,
+        "plaster-teal": 1,
+        "plaster-rose": 1,
+        "brick-repair": 199,
+        "weather-roof": 15,
+        "green-i": 9,
+        "cage-dark": 35,
+        "bronze-rail": 4,
+        "cage-square": 56,
+        "green-roof": 6,
+        "water-pot": 2,
+        "dark-timber": 3,
+        "stair-stone": 12,
+        "stair-edge": 12,
+        "green-rail": 12,
+        "rail-foot": 10,
+        "carbon-steel": 30,
+        "service-pipe-round": 2
+      },
+      "bounds": [
+        [
+          -7.9,
+          -0.375,
+          -2.25
+        ],
+        [
+          7.9,
+          14.049999999999999,
+          4.6
+        ]
+      ],
+      "styleMeshQA": {
+        "wet-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-yellow": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gorge-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gray-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-glaze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-teal": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-rose": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-repair": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "weather-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "cage-square": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "water-pot": {
+          "triangles": 168,
+          "weldedVertices": 86,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5613398354136878,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4874639560909119
+            ],
+            [
+              0.5,
+              0.5,
+              0.4874639560909118
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-stone": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 1.0,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "service-pipe-round": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "blind-gable-lower-open-yard",
+          "localMin": [
+            -4.7,
+            0.1,
+            0.68
+          ],
+          "localMax": [
+            6.9,
+            2.55,
+            4.18
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-cantilever-ledge-clear-walk",
+          "localMin": [
+            -5.38,
+            8.53,
+            0.35
+          ],
+          "localMax": [
+            0.63,
+            9.52,
+            1.26
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-caged-balcony-entry-clear-interior",
+          "localMin": [
+            1.2,
+            8.53,
+            0.38
+          ],
+          "localMax": [
+            5.55,
+            10.45,
+            1.81
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "under-house-riverside-service-pier-housing-arcade.glb",
+      "description": "Original lower supportive stone service arcade and full multi-level attached housing row, true upper window recesses and overhanging small loggias. Freely dimensioned local artwork.",
+      "sha256": "f24b78f2c187e886baeaff22d74c0f61bd60bf839dd82349fdd87a911359e42d",
+      "bytes": 3994612,
+      "actualInstanceTriangleCount": 38640,
+      "uniqueMeshTriangleCount": 4216,
+      "closedComponents": 885,
+      "styleCounts": {
+        "wet-stone": 1,
+        "ochre-floor": 112,
+        "gorge-stone": 13,
+        "brick-soot": 5,
+        "gray-stone": 89,
+        "dark-timber": 75,
+        "pale-cabinet": 40,
+        "record-paper": 30,
+        "light-lintel": 5,
+        "stone-pier": 6,
+        "green-i": 18,
+        "cage-dark": 114,
+        "brick-red": 27,
+        "cream-glaze": 56,
+        "plaster-yellow": 14,
+        "cage-square": 130,
+        "pane-green": 16,
+        "weather-roof": 6,
+        "bronze-rail": 4,
+        "lndry-blue": 2,
+        "pane-blue": 8,
+        "timber-deck": 5,
+        "green-roof": 8,
+        "pane-warm": 8,
+        "pane-brown": 8,
+        "service-pipe-round": 3,
+        "carbon-steel": 26,
+        "plaster-teal": 14,
+        "plaster-rose": 14,
+        "oxide-roof": 4,
+        "wall-plaster": 14,
+        "ivory-lamp": 5,
+        "dark-rail": 5
+      },
+      "bounds": [
+        [
+          -9.66,
+          -0.375,
+          -5.4750000000000005
+        ],
+        [
+          9.66,
+          11.51,
+          4.8
+        ]
+      ],
+      "styleMeshQA": {
+        "wet-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gorge-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-soot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gray-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pale-cabinet": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "record-paper": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "light-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-pier": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-glaze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-yellow": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-square": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "weather-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "lndry-blue": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.02255593999999998,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.178454600499527
+            ],
+            [
+              0.5,
+              0.5,
+              0.1832573870852182
+            ]
+          ]
+        },
+        "pane-blue": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "timber-deck": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "pane-warm": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-brown": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "service-pipe-round": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-teal": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-rose": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxide-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "wall-plaster": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ivory-lamp": {
+          "triangles": 120,
+          "weldedVertices": 62,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6275839999999994,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "main-under-house-back-service-clear-passage",
+          "localMin": [
+            -8.52,
+            0.1,
+            -2.89
+          ],
+          "localMax": [
+            8.52,
+            2.63,
+            -1.61
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "front-arcade-open-approach",
+          "localMin": [
+            -8.56,
+            0.1,
+            0.19
+          ],
+          "localMax": [
+            8.56,
+            2.66,
+            4.2
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "under-arcade-bay-1",
+          "localMin": [
+            -8.66,
+            0.1,
+            -1.57
+          ],
+          "localMax": [
+            -5.96,
+            2.67,
+            0.18
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "under-arcade-bay-2",
+          "localMin": [
+            -5.01,
+            0.1,
+            -1.57
+          ],
+          "localMax": [
+            -2.31,
+            2.67,
+            0.18
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "under-arcade-bay-3",
+          "localMin": [
+            -1.3600000000000003,
+            0.1,
+            -1.57
+          ],
+          "localMax": [
+            1.3399999999999999,
+            2.67,
+            0.18
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "under-arcade-bay-4",
+          "localMin": [
+            2.289999999999999,
+            0.1,
+            -1.57
+          ],
+          "localMax": [
+            4.989999999999999,
+            2.67,
+            0.18
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "under-arcade-bay-5",
+          "localMin": [
+            5.9399999999999995,
+            0.1,
+            -1.57
+          ],
+          "localMax": [
+            8.64,
+            2.67,
+            0.18
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "dark-gorge-two-level-pier-dwelling-frontage.glb",
+      "description": "Original heavy gorge pier-dwelling row, two levels of true recessed residential faces, massive arch-bearing upper mineral structure and clear street ledges. Freely dimensioned.",
+      "sha256": "23524cf1a3591155a8d2dea77bb7364f16dd11c95114a0c0c1d86cd76b6aaf3a",
+      "bytes": 3308036,
+      "actualInstanceTriangleCount": 20904,
+      "uniqueMeshTriangleCount": 2264,
+      "closedComponents": 652,
+      "styleCounts": {
+        "wet-stone": 16,
+        "ochre-floor": 75,
+        "plaster-teal": 11,
+        "gorge-stone": 76,
+        "shutter-green": 10,
+        "carbon-steel": 32,
+        "dark-timber": 19,
+        "bronze-rail": 6,
+        "cage-dark": 146,
+        "pane-green": 10,
+        "cream-glaze": 20,
+        "cage-square": 82,
+        "pane-blue": 2,
+        "gray-stone": 33,
+        "blue-glaze": 5,
+        "water-pot": 2,
+        "brick-soot": 11,
+        "shutter-cream": 5,
+        "pane-warm": 6,
+        "pane-brown": 2,
+        "plaster-yellow": 11,
+        "plaster-violet": 11,
+        "wine-timber": 5,
+        "brick-red": 11,
+        "stone-pier": 6,
+        "pierscope-arch-0-00": 1,
+        "pierscope-arch-0-01": 1,
+        "pierscope-arch-0-02": 1,
+        "pierscope-arch-0-03": 1,
+        "pierscope-arch-0-04": 1,
+        "pierscope-arch-0-05": 1,
+        "pierscope-arch-0-06": 1,
+        "pierscope-arch-0-07": 1,
+        "pierscope-arch-0-08": 1,
+        "pierscope-arch-0-09": 1,
+        "pierscope-arch-0-10": 1,
+        "pierscope-arch-0-11": 1,
+        "pierscope-arch-0-12": 1,
+        "pierscope-arch-1-00": 1,
+        "pierscope-arch-1-01": 1,
+        "pierscope-arch-1-02": 1,
+        "pierscope-arch-1-03": 1,
+        "pierscope-arch-1-04": 1,
+        "pierscope-arch-1-05": 1,
+        "pierscope-arch-1-06": 1,
+        "pierscope-arch-1-07": 1,
+        "pierscope-arch-1-08": 1,
+        "pierscope-arch-1-09": 1,
+        "pierscope-arch-1-10": 1,
+        "pierscope-arch-1-11": 1,
+        "pierscope-arch-1-12": 1,
+        "chalk-white": 1,
+        "ivory-lamp": 5,
+        "dark-rail": 5,
+        "service-pipe-round": 2
+      },
+      "bounds": [
+        [
+          -10.56,
+          -0.375,
+          -2.74
+        ],
+        [
+          10.56,
+          10.940000000000001,
+          4.3
+        ]
+      ],
+      "styleMeshQA": {
+        "wet-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-teal": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gorge-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "shutter-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "cage-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-glaze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-square": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-blue": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gray-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "blue-glaze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "water-pot": {
+          "triangles": 168,
+          "weldedVertices": 86,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5613398354136878,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4874639560909119
+            ],
+            [
+              0.5,
+              0.5,
+              0.4874639560909118
+            ]
+          ]
+        },
+        "brick-soot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "shutter-cream": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-warm": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-brown": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-yellow": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-violet": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wine-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stone-pier": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-00": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.607639270335928,
+          "bounds": [
+            [
+              -3.87131276523103,
+              7.25,
+              -0.5
+            ],
+            [
+              -2.84,
+              7.987092246005678,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-01": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.607639270335909,
+          "bounds": [
+            [
+              -4.051687785871727,
+              7.754956051646747,
+              -0.5
+            ],
+            [
+              -2.9294992023277597,
+              8.681347369894807,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-02": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359185,
+          "bounds": [
+            [
+              -4.340642321358977,
+              8.23056589301235,
+              -0.5
+            ],
+            [
+              -3.1927954409881134,
+              9.292417787381648,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-03": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.607639270335909,
+          "bounds": [
+            [
+              -4.721383384397261,
+              8.649188808888077,
+              -0.5
+            ],
+            [
+              -3.6145868956330087,
+              9.784790306952463,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-04": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703358806,
+          "bounds": [
+            [
+              -5.17178368834025,
+              8.986495957035615,
+              -0.5
+            ],
+            [
+              -4.1703605800680394,
+              10.129850027471077,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-05": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.607639270335928,
+          "bounds": [
+            [
+              -5.665667604661269,
+              9.222884272066224,
+              -0.5
+            ],
+            [
+              -4.827816947908991,
+              10.307543332222007,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-06": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359375,
+          "bounds": [
+            [
+              -6.291252975186395,
+              9.344615724346895,
+              -0.5
+            ],
+            [
+              -5.548747024813605,
+              10.327502114368434,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-07": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359564,
+          "bounds": [
+            [
+              -7.012183052091009,
+              9.222884272066224,
+              -0.5
+            ],
+            [
+              -6.174332395338731,
+              10.307543332222007,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-08": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359185,
+          "bounds": [
+            [
+              -7.6696394199319595,
+              8.986495957035615,
+              -0.5
+            ],
+            [
+              -6.66821631165975,
+              10.129850027471077,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-09": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703358616,
+          "bounds": [
+            [
+              -8.225413104366991,
+              8.649188808888077,
+              -0.5
+            ],
+            [
+              -7.118616615602738,
+              9.784790306952463,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-10": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359564,
+          "bounds": [
+            [
+              -8.647204559011886,
+              8.230565893012352,
+              -0.5
+            ],
+            [
+              -7.499357678641023,
+              9.292417787381648,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-11": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703358806,
+          "bounds": [
+            [
+              -8.91050079767224,
+              7.754956051646746,
+              -0.5
+            ],
+            [
+              -7.788312214128272,
+              8.681347369894809,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-0-12": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703358996,
+          "bounds": [
+            [
+              -9.0,
+              7.249999999999999,
+              -0.5
+            ],
+            [
+              -7.96868723476897,
+              7.987092246005678,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-00": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.60763927033589,
+          "bounds": [
+            [
+              7.96868723476897,
+              7.25,
+              -0.5
+            ],
+            [
+              9.0,
+              7.987092246005678,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-01": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359185,
+          "bounds": [
+            [
+              7.788312214128273,
+              7.754956051646747,
+              -0.5
+            ],
+            [
+              8.91050079767224,
+              8.681347369894807,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-02": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359564,
+          "bounds": [
+            [
+              7.499357678641023,
+              8.23056589301235,
+              -0.5
+            ],
+            [
+              8.647204559011886,
+              9.292417787381648,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-03": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359564,
+          "bounds": [
+            [
+              7.118616615602739,
+              8.649188808888077,
+              -0.5
+            ],
+            [
+              8.225413104366991,
+              9.784790306952463,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-04": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359185,
+          "bounds": [
+            [
+              6.66821631165975,
+              8.986495957035615,
+              -0.5
+            ],
+            [
+              7.66963941993196,
+              10.129850027471077,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-05": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359469,
+          "bounds": [
+            [
+              6.174332395338731,
+              9.222884272066224,
+              -0.5
+            ],
+            [
+              7.012183052091009,
+              10.307543332222007,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-06": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.607639270335928,
+          "bounds": [
+            [
+              5.548747024813605,
+              9.344615724346895,
+              -0.5
+            ],
+            [
+              6.291252975186395,
+              10.327502114368434,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-07": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359375,
+          "bounds": [
+            [
+              4.827816947908991,
+              9.222884272066224,
+              -0.5
+            ],
+            [
+              5.665667604661269,
+              10.307543332222007,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-08": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359185,
+          "bounds": [
+            [
+              4.17036058006804,
+              8.986495957035615,
+              -0.5
+            ],
+            [
+              5.17178368834025,
+              10.129850027471077,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-09": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359753,
+          "bounds": [
+            [
+              3.6145868956330083,
+              8.649188808888077,
+              -0.5
+            ],
+            [
+              4.721383384397262,
+              9.784790306952463,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-10": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359185,
+          "bounds": [
+            [
+              3.1927954409881143,
+              8.230565893012352,
+              -0.5
+            ],
+            [
+              4.340642321358977,
+              9.292417787381648,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-11": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703358948,
+          "bounds": [
+            [
+              2.9294992023277597,
+              7.754956051646746,
+              -0.5
+            ],
+            [
+              4.051687785871728,
+              8.681347369894809,
+              0.5
+            ]
+          ]
+        },
+        "pierscope-arch-1-12": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6076392703359185,
+          "bounds": [
+            [
+              2.84,
+              7.249999999999999,
+              -0.5
+            ],
+            [
+              3.87131276523103,
+              7.987092246005678,
+              0.5
+            ]
+          ]
+        },
+        "chalk-white": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ivory-lamp": {
+          "triangles": 120,
+          "weldedVertices": 62,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6275839999999994,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "service-pipe-round": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "lower-gorge-street-open-pedestrian-strip",
+          "localMin": [
+            -9.02,
+            0.1,
+            0.42
+          ],
+          "localMax": [
+            9.02,
+            2.62,
+            3.7
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-gorge-street-clear-gallery",
+          "localMin": [
+            -9.26,
+            3.27,
+            0.32
+          ],
+          "localMax": [
+            9.26,
+            4.83,
+            0.65
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "generic-single-open-domestic-porch",
+          "localMin": [
+            -1.02,
+            0.17,
+            -2.12
+          ],
+          "localMax": [
+            -0.42,
+            2.25,
+            -0.83
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "carrier-yard-multistorey-lodging-frontage.glb",
+      "description": "Original multi-storey carriers lodging envelope with three differently detailed ground entrances, true open side service bay, upper housing window recesses, balconies and static roof-end jib art.",
+      "sha256": "967781b84625c545cd5c7d690cef808bcf4cbb6e993847a6bf0241dbf4720dab",
+      "bytes": 4626372,
+      "actualInstanceTriangleCount": 45968,
+      "uniqueMeshTriangleCount": 7268,
+      "closedComponents": 864,
+      "styleCounts": {
+        "wet-stone": 1,
+        "ochre-floor": 112,
+        "brick-red": 20,
+        "gray-stone": 75,
+        "shutter-green": 13,
+        "carbon-steel": 37,
+        "dark-timber": 57,
+        "bronze-rail": 5,
+        "wine-timber": 19,
+        "shutter-cream": 19,
+        "gorge-stone": 8,
+        "wall-plaster": 20,
+        "light-lintel": 15,
+        "timber-deck": 11,
+        "jute-sack": 7,
+        "ivory-lamp": 4,
+        "dark-rail": 5,
+        "plaster-rose": 18,
+        "cage-square": 161,
+        "pane-green": 16,
+        "cream-glaze": 55,
+        "pane-warm": 16,
+        "pane-blue": 16,
+        "weather-roof": 17,
+        "green-i": 15,
+        "water-pot": 2,
+        "cage-dark": 81,
+        "green-roof": 6,
+        "service-pipe-round": 3,
+        "plaster-yellow": 1,
+        "oxide-roof": 5,
+        "red-i": 2,
+        "plaster-teal": 18,
+        "lndry-red": 1,
+        "lndry-ivory": 1,
+        "lndry-blue": 1,
+        "ring-pulley-shell": 1
+      },
+      "bounds": [
+        [
+          -9.4,
+          -0.375,
+          -5.22
+        ],
+        [
+          9.4,
+          11.9486,
+          4.9
+        ]
+      ],
+      "styleMeshQA": {
+        "wet-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ochre-floor": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gray-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "shutter-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "wine-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "shutter-cream": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gorge-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wall-plaster": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "light-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "timber-deck": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "jute-sack": {
+          "triangles": 224,
+          "weldedVertices": 114,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5985848494632792,
+          "bounds": [
+            [
+              -0.4975020826390129,
+              -0.5,
+              -0.4961361792895129
+            ],
+            [
+              0.4975020826390129,
+              0.5,
+              0.4961361792895129
+            ]
+          ]
+        },
+        "ivory-lamp": {
+          "triangles": 120,
+          "weldedVertices": 62,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6275839999999994,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "plaster-rose": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-square": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-glaze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-warm": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-blue": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "weather-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "water-pot": {
+          "triangles": 168,
+          "weldedVertices": 86,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5613398354136878,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4874639560909119
+            ],
+            [
+              0.5,
+              0.5,
+              0.4874639560909118
+            ]
+          ]
+        },
+        "cage-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "green-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "service-pipe-round": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-yellow": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "oxide-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "red-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-teal": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lndry-red": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.022555940000000028,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.17436929650451133
+            ],
+            [
+              0.5,
+              0.5,
+              0.15676528810614485
+            ]
+          ]
+        },
+        "lndry-ivory": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.022555940000000024,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.16354384482875117
+            ],
+            [
+              0.5,
+              0.5,
+              0.17781081429037757
+            ]
+          ]
+        },
+        "lndry-blue": {
+          "triangles": 1256,
+          "weldedVertices": 630,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.02255593999999998,
+          "bounds": [
+            [
+              -0.5,
+              -0.538,
+              -0.178454600499527
+            ],
+            [
+              0.5,
+              0.5,
+              0.1832573870852182
+            ]
+          ]
+        },
+        "ring-pulley-shell": {
+          "triangles": 160,
+          "weldedVertices": 80,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.494427190999916,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "carrier-yard-main-clear-front-crosswalk",
+          "localMin": [
+            -8.72,
+            0.1,
+            1.81
+          ],
+          "localMax": [
+            8.72,
+            2.8,
+            4.48
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "carrier-lodge-open-side-service-room-entrance",
+          "localMin": [
+            5.54,
+            0.1,
+            -3.48
+          ],
+          "localMax": [
+            8.36,
+            2.8,
+            0.94
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "curved-ring-street-house-service-frontage-bank.glb",
+      "description": "Original concave radial ring-street frontage, five separate shop/door/shutter ground roles, varied upper dwellings, geometric cantilever/window details and fixed decorative roof jib forms. Independent radial deck.",
+      "sha256": "96b59422b61139e1c3681ee1ba5be2036fc37790fa5e96876cbd53ae41f3f568",
+      "bytes": 4505496,
+      "actualInstanceTriangleCount": 64044,
+      "uniqueMeshTriangleCount": 4296,
+      "closedComponents": 1046,
+      "styleCounts": {
+        "plaster-yellow": 11,
+        "gray-stone": 150,
+        "gorge-stone": 17,
+        "wall-plaster": 14,
+        "dark-timber": 45,
+        "pale-cabinet": 12,
+        "record-paper": 9,
+        "light-lintel": 3,
+        "water-pot": 11,
+        "green-roof": 13,
+        "green-i": 34,
+        "cage-square": 241,
+        "wine-timber": 28,
+        "cream-glaze": 62,
+        "pane-green": 10,
+        "bronze-rail": 21,
+        "pane-brown": 10,
+        "pane-blue": 32,
+        "pane-warm": 12,
+        "timber-deck": 14,
+        "brick-red": 16,
+        "cage-dark": 10,
+        "ring-pulley-shell": 5,
+        "dark-rail": 5,
+        "jute-sack": 2,
+        "service-pipe-round": 5,
+        "carbon-steel": 76,
+        "plaster-rose": 11,
+        "weather-roof": 18,
+        "oxide-roof": 9,
+        "red-i": 4,
+        "plaster-teal": 15,
+        "shutter-cream": 17,
+        "ring-seam-masonry-0": 1,
+        "ring-seam-masonry-1": 1,
+        "ring-seam-masonry-2": 1,
+        "ring-seam-masonry-3": 1,
+        "ring-public-deck-0": 1,
+        "ring-public-fascia-0": 1,
+        "ring-public-deck-1": 1,
+        "ring-public-fascia-1": 1,
+        "ring-public-deck-2": 1,
+        "ring-public-fascia-2": 1,
+        "ring-public-deck-3": 1,
+        "ring-public-fascia-3": 1,
+        "ring-public-deck-4": 1,
+        "ring-public-fascia-4": 1,
+        "green-rail": 54,
+        "rail-foot": 36
+      },
+      "bounds": [
+        [
+          -10.9458739,
+          -0.69,
+          -4.32
+        ],
+        [
+          10.9458739,
+          12.53,
+          6.486755414406852
+        ]
+      ],
+      "styleMeshQA": {
+        "plaster-yellow": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gray-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gorge-stone": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wall-plaster": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pale-cabinet": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "record-paper": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "light-lintel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "water-pot": {
+          "triangles": 168,
+          "weldedVertices": 86,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5613398354136878,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4874639560909119
+            ],
+            [
+              0.5,
+              0.5,
+              0.4874639560909118
+            ]
+          ]
+        },
+        "green-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-square": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "wine-timber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cream-glaze": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-green": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "pane-brown": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-blue": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "pane-warm": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "timber-deck": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "brick-red": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "cage-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.99595,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ring-pulley-shell": {
+          "triangles": 160,
+          "weldedVertices": 80,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.494427190999916,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "dark-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "jute-sack": {
+          "triangles": 224,
+          "weldedVertices": 114,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5985848494632792,
+          "bounds": [
+            [
+              -0.4975020826390129,
+              -0.5,
+              -0.4961361792895129
+            ],
+            [
+              0.4975020826390129,
+              0.5,
+              0.4961361792895129
+            ]
+          ]
+        },
+        "service-pipe-round": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-rose": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "weather-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "oxide-roof": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "red-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "plaster-teal": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "shutter-cream": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9996079999999997,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "ring-seam-masonry-0": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 4.006877053172027,
+          "bounds": [
+            [
+              -7.841473191579051,
+              -0.5,
+              -3.147617730372895
+            ],
+            [
+              -5.453724542973969,
+              0.5,
+              1.0675474455573588
+            ]
+          ]
+        },
+        "ring-seam-masonry-1": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 4.006877053172032,
+          "bounds": [
+            [
+              -3.1647429877641944,
+              -0.5,
+              -4.15
+            ],
+            [
+              -1.7,
+              0.5,
+              0.08083248179052027
+            ]
+          ]
+        },
+        "ring-seam-masonry-2": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 4.006877053172032,
+          "bounds": [
+            [
+              1.7,
+              -0.5,
+              -4.15
+            ],
+            [
+              3.1647429877641944,
+              0.5,
+              0.08083248179052027
+            ]
+          ]
+        },
+        "ring-seam-masonry-3": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 4.006877053172028,
+          "bounds": [
+            [
+              5.453724542973969,
+              -0.5,
+              -3.147617730372895
+            ],
+            [
+              7.841473191579051,
+              0.5,
+              1.0675474455573588
+            ]
+          ]
+        },
+        "ring-public-deck-0": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 15.094229040004327,
+          "bounds": [
+            [
+              -9.30464054378985,
+              -0.5,
+              0.971421848549296
+            ],
+            [
+              -4.167819253211841,
+              0.5,
+              6.3411323554193615
+            ]
+          ]
+        },
+        "ring-public-fascia-0": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9724634919957064,
+          "bounds": [
+            [
+              -6.9182324194824085,
+              -0.5,
+              4.761758380127937
+            ],
+            [
+              -4.103313022293688,
+              0.5,
+              6.486755414406852
+            ]
+          ]
+        },
+        "ring-public-deck-1": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 14.088271222061076,
+          "bounds": [
+            [
+              -5.672964641302103,
+              -0.5,
+              0.0379944195178723
+            ],
+            [
+              -1.417340463801865,
+              0.5,
+              4.892459639837545
+            ]
+          ]
+        },
+        "ring-public-fascia-1": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.907653474217069,
+          "bounds": [
+            [
+              -4.217990766148184,
+              -0.5,
+              4.06773179518164
+            ],
+            [
+              -1.3954039819889386,
+              0.5,
+              5.06050411660704
+            ]
+          ]
+        },
+        "ring-public-deck-2": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 14.088271222061072,
+          "bounds": [
+            [
+              -1.9291917061034844,
+              -0.5,
+              -0.08000000000000007
+            ],
+            [
+              1.9291917061034844,
+              0.5,
+              4.206688256411427
+            ]
+          ]
+        },
+        "ring-public-fascia-2": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9076534742170664,
+          "bounds": [
+            [
+              -1.4344021718785858,
+              -0.5,
+              3.9800000000000004
+            ],
+            [
+              1.4344021718785858,
+              0.5,
+              4.3853465637068645
+            ]
+          ]
+        },
+        "ring-public-deck-3": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 14.088271222061074,
+          "bounds": [
+            [
+              1.417340463801865,
+              -0.5,
+              0.0379944195178723
+            ],
+            [
+              5.672964641302103,
+              0.5,
+              4.892459639837545
+            ]
+          ]
+        },
+        "ring-public-fascia-3": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9076534742170684,
+          "bounds": [
+            [
+              1.3954039819889386,
+              -0.5,
+              4.06773179518164
+            ],
+            [
+              4.217990766148184,
+              0.5,
+              5.06050411660704
+            ]
+          ]
+        },
+        "ring-public-deck-4": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 15.094229040004342,
+          "bounds": [
+            [
+              4.167819253211841,
+              -0.5,
+              0.971421848549296
+            ],
+            [
+              9.30464054378985,
+              0.5,
+              6.3411323554193615
+            ]
+          ]
+        },
+        "ring-public-fascia-4": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9724634919957061,
+          "bounds": [
+            [
+              4.103313022293688,
+              -0.5,
+              4.761758380127937
+            ],
+            [
+              6.9182324194824085,
+              0.5,
+              6.486755414406852
+            ]
+          ]
+        },
+        "green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "curved-ring-lane-bay-1",
+          "localMin": [
+            -1.56,
+            0.1,
+            1.1
+          ],
+          "localMax": [
+            1.56,
+            2.49,
+            3.35
+          ],
+          "genericYawDegrees": 28,
+          "genericLocalFrameTranslation": [
+            -7.39417711387778,
+            0,
+            1.8435754124719
+          ]
+        },
+        {
+          "genericRole": "actual-generic-open-shop-entrance-1",
+          "localMin": [
+            -0.63,
+            0.1,
+            -1.37
+          ],
+          "localMax": [
+            0.65,
+            2.45,
+            0.66
+          ],
+          "genericYawDegrees": 28,
+          "genericLocalFrameTranslation": [
+            -7.39417711387778,
+            0,
+            1.8435754124719
+          ]
+        },
+        {
+          "genericRole": "curved-ring-lane-bay-2",
+          "localMin": [
+            -1.56,
+            0.1,
+            1.1
+          ],
+          "localMax": [
+            1.56,
+            2.49,
+            3.35
+          ],
+          "genericYawDegrees": 14,
+          "genericLocalFrameTranslation": [
+            -3.810269855694767,
+            0,
+            0.4678423111530555
+          ]
+        },
+        {
+          "genericRole": "curved-ring-lane-bay-3",
+          "localMin": [
+            -1.56,
+            0.1,
+            1.1
+          ],
+          "localMax": [
+            1.56,
+            2.49,
+            3.35
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0.0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "genericRole": "actual-generic-open-shop-entrance-3",
+          "localMin": [
+            -0.63,
+            0.1,
+            -1.37
+          ],
+          "localMax": [
+            0.65,
+            2.45,
+            0.66
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0.0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "genericRole": "curved-ring-lane-bay-4",
+          "localMin": [
+            -1.56,
+            0.1,
+            1.1
+          ],
+          "localMax": [
+            1.56,
+            2.49,
+            3.35
+          ],
+          "genericYawDegrees": -14,
+          "genericLocalFrameTranslation": [
+            3.810269855694767,
+            0,
+            0.4678423111530555
+          ]
+        },
+        {
+          "genericRole": "curved-ring-lane-bay-5",
+          "localMin": [
+            -1.56,
+            0.1,
+            1.1
+          ],
+          "localMax": [
+            1.56,
+            2.49,
+            3.35
+          ],
+          "genericYawDegrees": -28,
+          "genericLocalFrameTranslation": [
+            7.39417711387778,
+            0,
+            1.8435754124719
+          ]
+        },
+        {
+          "genericRole": "actual-generic-open-shop-entrance-5",
+          "localMin": [
+            -0.63,
+            0.1,
+            -1.37
+          ],
+          "localMax": [
+            0.65,
+            2.45,
+            0.66
+          ],
+          "genericYawDegrees": -28,
+          "genericLocalFrameTranslation": [
+            7.39417711387778,
+            0,
+            1.8435754124719
+          ]
+        }
+      ]
+    }
+  ]
+}

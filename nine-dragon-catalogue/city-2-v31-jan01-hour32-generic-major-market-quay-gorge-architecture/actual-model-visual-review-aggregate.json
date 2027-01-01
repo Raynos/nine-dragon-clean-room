@@ -1,0 +1,50 @@
+{
+  "scope": "Actual canonical GLBs independently decoded and visually reviewed from two fixed generic studio angles using actual PBR and mesh shadows, approximate CPU diagnostic lighting. No source/native/gameplay or placement. No image bytes or private records.",
+  "canonicalCount": 5,
+  "actualModelTriangleTotal": 90480,
+  "actualModelByteTotal": 10471604,
+  "actualModelViewsReviewed": 10,
+  "actualVisualReview": "PASS each final two-angle image; real open routes and broad colored architectural detail.",
+  "models": [
+    {
+      "file": "radial-tiled-ring-market-divider-sector.glb",
+      "sha256": "bb001ce0b6663affdf3d0a53865c22d9ab0986081f3d41857fda2c28777cb5c8",
+      "actualFrontVisiblePixels": 91647,
+      "actualObliqueVisiblePixels": 134676,
+      "actualPhysicalLocalRoleChecksPassed": true,
+      "actualVisuallyInspectedBothAngles": true
+    },
+    {
+      "file": "covered-porters-cargo-bridge.glb",
+      "sha256": "e94615d6671378c23eb337d5c7c0dae99c5ef0b5b01b05bcbb38370f83d9785d",
+      "actualFrontVisiblePixels": 136120,
+      "actualObliqueVisiblePixels": 164256,
+      "actualPhysicalLocalRoleChecksPassed": true,
+      "actualVisuallyInspectedBothAngles": true
+    },
+    {
+      "file": "flood-stained-working-quay-vault-apron.glb",
+      "sha256": "25dffec0866c63944d3f69123c81479079e6f8d3f5e28b593e130496b117e181",
+      "actualFrontVisiblePixels": 208594,
+      "actualObliqueVisiblePixels": 195717,
+      "actualPhysicalLocalRoleChecksPassed": true,
+      "actualVisuallyInspectedBothAngles": true
+    },
+    {
+      "file": "gorge-mouth-industrial-pipe-drop-network.glb",
+      "sha256": "79377fc78312934c9027ada573a1bf0289562407dedd3279dc62f7478f6d9f3b",
+      "actualFrontVisiblePixels": 141199,
+      "actualObliqueVisiblePixels": 121792,
+      "actualPhysicalLocalRoleChecksPassed": true,
+      "actualVisuallyInspectedBothAngles": true
+    },
+    {
+      "file": "arch-contoured-corrugated-end-screen.glb",
+      "sha256": "063d48689994a457abb639a88344546822da289298f1483a1ae9a6c1c9d757a3",
+      "actualFrontVisiblePixels": 272644,
+      "actualObliqueVisiblePixels": 205259,
+      "actualPhysicalLocalRoleChecksPassed": true,
+      "actualVisuallyInspectedBothAngles": true
+    }
+  ]
+}

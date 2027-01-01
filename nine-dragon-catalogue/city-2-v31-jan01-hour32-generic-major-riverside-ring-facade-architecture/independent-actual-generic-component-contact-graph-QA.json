@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "weathered-blind-end-gable-caged-balcony-assembly.glb",
+      "actualGLBSHA256": "e836024592b4e7064c619a09a82e9939c972bb65182be40b927df81724187fe6",
+      "actualClosedComponentNodes": 561,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.019999999999999574,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "under-house-riverside-service-pier-housing-arcade.glb",
+      "actualGLBSHA256": "f24b78f2c187e886baeaff22d74c0f61bd60bf839dd82349fdd87a911359e42d",
+      "actualClosedComponentNodes": 885,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.012500000000000178,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "dark-gorge-two-level-pier-dwelling-frontage.glb",
+      "actualGLBSHA256": "23524cf1a3591155a8d2dea77bb7364f16dd11c95114a0c0c1d86cd76b6aaf3a",
+      "actualClosedComponentNodes": 652,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "carrier-yard-multistorey-lodging-frontage.glb",
+      "actualGLBSHA256": "967781b84625c545cd5c7d690cef808bcf4cbb6e993847a6bf0241dbf4720dab",
+      "actualClosedComponentNodes": 864,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.007500000000000007,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "curved-ring-street-house-service-frontage-bank.glb",
+      "actualGLBSHA256": "96b59422b61139e1c3681ee1ba5be2036fc37790fa5e96876cbd53ae41f3f568",
+      "actualClosedComponentNodes": 1046,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.009999999999999787,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

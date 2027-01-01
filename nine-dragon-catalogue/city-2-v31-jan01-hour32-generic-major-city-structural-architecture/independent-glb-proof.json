@@ -1,0 +1,122 @@
+[
+  {
+    "file": "tiered-opaque-service-spandrel-and-crown-endwall-cassette.glb",
+    "sha256": "78b14770cf1f2b3f15177acc60e74d77fca388a7d18ef4dd25509a55465cdf05",
+    "triangles": 3552,
+    "bytes": 1845472,
+    "materialPrimitives": 9,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.340000152587891,
+        0.0,
+        -1.0449999570846558
+      ],
+      [
+        7.340000152587891,
+        21.079999923706055,
+        1.4800000190734863
+      ]
+    ]
+  },
+  {
+    "file": "fixed-open-arched-upper-approach-bridge-frame.glb",
+    "sha256": "1c3677ae188eea766eeb073f98dc237d8447f0ea4743cfe782682586f20ec141",
+    "triangles": 6944,
+    "bytes": 1644388,
+    "materialPrimitives": 7,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.399999618530273,
+        -0.7422964572906494,
+        -3.240000009536743
+      ],
+      [
+        11.399999618530273,
+        5.967413902282715,
+        3.240000009536743
+      ]
+    ]
+  },
+  {
+    "file": "long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+    "sha256": "da62f6783f48e955cc1ccdfab8351ef886cfac7686037a72f9eee620944def10",
+    "triangles": 8628,
+    "bytes": 1722340,
+    "materialPrimitives": 8,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.204999923706055,
+        -2.5199999809265137,
+        -6.5
+      ],
+      [
+        13.074999809265137,
+        8.135000228881836,
+        6.5
+      ]
+    ]
+  },
+  {
+    "file": "double-height-recessed-freight-apron-headwall-and-transfer-portal.glb",
+    "sha256": "3043a197b5e686da3b527c501fc1e5507c258e35ede68acdb205c50c13452dc5",
+    "triangles": 4516,
+    "bytes": 1747228,
+    "materialPrimitives": 11,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.25,
+        -0.4399999976158142,
+        -2.130000114440918
+      ],
+      [
+        9.25,
+        10.6899995803833,
+        6.224999904632568
+      ]
+    ]
+  },
+  {
+    "file": "split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+    "sha256": "3dd9bca22c664653fef8b80a61642b277c91c6434cb39b80c52b40de45a51d1e",
+    "triangles": 5856,
+    "bytes": 1675536,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.449999809265137,
+        0.0,
+        -3.6500000953674316
+      ],
+      [
+        10.449999809265137,
+        6.670000076293945,
+        6.849999904632568
+      ]
+    ]
+  }
+]

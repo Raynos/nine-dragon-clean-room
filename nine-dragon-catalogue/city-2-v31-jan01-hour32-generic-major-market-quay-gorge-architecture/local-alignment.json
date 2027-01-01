@@ -1,0 +1,106 @@
+{
+  "scope": "Generic independently authored artwork local metre datums only. No source game coordinates, original role dimensions, actual fit, collision or integration.",
+  "coordinateSystem": "glTF RH Y-up; local metres; all datums are generic model space",
+  "families": [
+    {
+      "file": "radial-tiled-ring-market-divider-sector.glb",
+      "grossFloorTopY": 0.49,
+      "innerAndOuterClearArcCenters": {
+        "radiiM": [
+          11.6,
+          23.4
+        ],
+        "localAngleDegreesFromPositiveZ": [
+          -73,
+          66
+        ],
+        "floorTopYM": [
+          0.525,
+          0.515
+        ]
+      },
+      "radialDividerCenterAnglesDegrees": [
+        -63,
+        -36,
+        -9,
+        18,
+        45
+      ],
+      "notes": "Preserve both annular path bands and spaces between radial shade wings. Generic sector endpoints are open assembly cuts.",
+      "nominalCanvasRoofEaveTopLocalY": 3.9
+    },
+    {
+      "file": "covered-porters-cargo-bridge.glb",
+      "genericDeckTopYM": 5.95,
+      "endDatums": {
+        "localZ": [
+          -17.4,
+          17.4
+        ],
+        "deckWidthM": 9.4,
+        "clearCentralWalkHalfWidthM": 1.55
+      },
+      "sideApronClearTestLanesXM": [
+        -2.8,
+        2.8
+      ],
+      "roofVentilationIntervalsLocalZ": [
+        -6.0,
+        6.0
+      ],
+      "notes": "Open-ended center and two side apron lanes; generic foundation supports from approximately local y0. Do not block end access."
+    },
+    {
+      "file": "flood-stained-working-quay-vault-apron.glb",
+      "mainApronTopYM": 0.78,
+      "lowerDockTopYM": 0.519,
+      "vaultFrontBackLocalZ": [
+        -4.95,
+        -3.95
+      ],
+      "vaultCentersLocalX": [
+        -12,
+        -4,
+        4,
+        12
+      ],
+      "dockTreadCentersLocalZ": [
+        9.73,
+        10.09,
+        10.45
+      ],
+      "notes": "Keep both main wet apron and rear covered service galley clear; genuine open arch meshes. Generic local dock edge can align to separate independently verified terrain."
+    },
+    {
+      "file": "gorge-mouth-industrial-pipe-drop-network.glb",
+      "foundationAnchorCentersLocalX": [
+        -13.4,
+        13.4
+      ],
+      "carrierLevelsLocalY": [
+        9,
+        18,
+        28.9
+      ],
+      "centralUnderFrameClearDatum": [
+        0,
+        0.75,
+        0
+      ],
+      "notes": "Three structural carrier levels, six genuinely hollow static pipe outlets. No simulated flow or mechanical connection."
+    },
+    {
+      "file": "arch-contoured-corrugated-end-screen.glb",
+      "genericDeckTopYM": 0.48,
+      "genericPortalClearHalfWidthM": 1.56,
+      "genericPortalClearHeightM": 3.25,
+      "screenLocalX": [
+        -12.9,
+        12.9
+      ],
+      "primaryScreenNearFaceNominalLocalZ": -0.39,
+      "secondaryRearSupportPlaneLocalZ": 3.4,
+      "notes": "Real portal, broad blind sheet wall and connected rear frame. Reserve rear frame depth separately; no fake window panels."
+    }
+  ]
+}
