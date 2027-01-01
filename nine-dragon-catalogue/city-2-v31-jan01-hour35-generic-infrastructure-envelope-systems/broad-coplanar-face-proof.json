@@ -1,0 +1,22 @@
+[
+  {
+    "file": "adapted-masonry-chimney-and-elevated-window-bay-shell.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "angular-bridge-end-abutment-parapet-and-shear-return-wing.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "deep-ribbed-masonry-barrel-vault-open-nave-structure.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "long-cliff-edge-roadway-leeward-slab-and-triangular-bearing-wings.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  }
+]

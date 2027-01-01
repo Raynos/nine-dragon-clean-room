@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "adapted-masonry-chimney-and-elevated-window-bay-shell.glb",
+      "actualSHA256": "dd5a95517d521b14aa4d4ed3805766a0b982c67686ab1d3ec935d0a76e815738",
+      "positionWeldedActualMeshComponentCount": 52,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "deep-ribbed-masonry-barrel-vault-open-nave-structure.glb",
+      "actualSHA256": "8e8f1682eee84d26e3de0e48356ac171f8ae0a800536208fdfb0e1ec91fdfd17",
+      "positionWeldedActualMeshComponentCount": 57,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+      "actualSHA256": "01de7974febb543bf81a81bc88307300340b88fd9ceb75f22786163df9b01f0b",
+      "positionWeldedActualMeshComponentCount": 144,
+      "maxConservativeNearestOtherComponentGapMetres": 0.015000104904174805,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "angular-bridge-end-abutment-parapet-and-shear-return-wing.glb",
+      "actualSHA256": "93f68247c0361c6894d3b6df16c44c69311b8d7ebb1ce52c6ee6060f79f65251",
+      "positionWeldedActualMeshComponentCount": 47,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-cliff-edge-roadway-leeward-slab-and-triangular-bearing-wings.glb",
+      "actualSHA256": "3d04b6f26086b3f1f5ca82498e156a7ce698560d77f1155988083b6ac488b306",
+      "positionWeldedActualMeshComponentCount": 87,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

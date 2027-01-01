@@ -1,0 +1,5530 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "adapted-masonry-chimney-and-elevated-window-bay-shell.glb",
+      "actualSHA256": "dd5a95517d521b14aa4d4ed3805766a0b982c67686ab1d3ec935d0a76e815738",
+      "tests": [
+        {
+          "test": "continuous real central chimney bore through all levels",
+          "localOrigin": [
+            -1.2,
+            0.03,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 21.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "continuous real central chimney bore through all levels",
+          "localOrigin": [
+            0.0,
+            0.03,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 21.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "continuous real central chimney bore through all levels",
+          "localOrigin": [
+            0.0,
+            0.03,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 21.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "continuous real central chimney bore through all levels",
+          "localOrigin": [
+            0.0,
+            0.03,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 21.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "continuous real central chimney bore through all levels",
+          "localOrigin": [
+            1.2,
+            0.03,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 21.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            -0.8419035512031978,
+            9.76,
+            -2.032534971524831
+          ],
+          "localDirection": [
+            -0.3826834323650899,
+            0.0,
+            -0.9238795325112867
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            -2.032534971524831,
+            9.76,
+            -0.8419035512031975
+          ],
+          "localDirection": [
+            -0.9238795325112867,
+            0.0,
+            -0.3826834323650897
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            -2.032534971524831,
+            9.76,
+            0.8419035512031977
+          ],
+          "localDirection": [
+            -0.9238795325112867,
+            0.0,
+            0.38268343236508984
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            -0.8419035512031976,
+            9.76,
+            2.032534971524831
+          ],
+          "localDirection": [
+            -0.3826834323650898,
+            0.0,
+            0.9238795325112867
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            0.8419035512031976,
+            9.76,
+            2.032534971524831
+          ],
+          "localDirection": [
+            0.3826834323650898,
+            0.0,
+            0.9238795325112867
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            2.0325349715248304,
+            9.76,
+            0.8419035512031986
+          ],
+          "localDirection": [
+            0.9238795325112865,
+            0.0,
+            0.3826834323650902
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            2.032534971524831,
+            9.76,
+            -0.8419035512031984
+          ],
+          "localDirection": [
+            0.9238795325112866,
+            0.0,
+            -0.3826834323650901
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            0.8419035512031987,
+            9.76,
+            -2.0325349715248304
+          ],
+          "localDirection": [
+            0.3826834323650903,
+            0.0,
+            -0.9238795325112865
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            -0.8419035512031978,
+            13.45,
+            -2.032534971524831
+          ],
+          "localDirection": [
+            -0.3826834323650899,
+            0.0,
+            -0.9238795325112867
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            -2.032534971524831,
+            13.45,
+            -0.8419035512031975
+          ],
+          "localDirection": [
+            -0.9238795325112867,
+            0.0,
+            -0.3826834323650897
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            -2.032534971524831,
+            13.45,
+            0.8419035512031977
+          ],
+          "localDirection": [
+            -0.9238795325112867,
+            0.0,
+            0.38268343236508984
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            -0.8419035512031976,
+            13.45,
+            2.032534971524831
+          ],
+          "localDirection": [
+            -0.3826834323650898,
+            0.0,
+            0.9238795325112867
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            0.8419035512031976,
+            13.45,
+            2.032534971524831
+          ],
+          "localDirection": [
+            0.3826834323650898,
+            0.0,
+            0.9238795325112867
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            2.0325349715248304,
+            13.45,
+            0.8419035512031986
+          ],
+          "localDirection": [
+            0.9238795325112865,
+            0.0,
+            0.3826834323650902
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            2.032534971524831,
+            13.45,
+            -0.8419035512031984
+          ],
+          "localDirection": [
+            0.9238795325112866,
+            0.0,
+            -0.3826834323650901
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual wide middle of recessed open occupied bay",
+          "localOrigin": [
+            0.8419035512031987,
+            13.45,
+            -2.0325349715248304
+          ],
+          "localDirection": [
+            0.3826834323650903,
+            0.0,
+            -0.9238795325112865
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            0.4492503749107267,
+            4.0,
+            4.477518743751117
+          ],
+          "localDirection": [
+            -0.09983341664682815,
+            0.0,
+            -0.9950041652780258
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            4.01043312027646,
+            4.0,
+            2.041182546415098
+          ],
+          "localDirection": [
+            -0.8912073600614354,
+            0.0,
+            -0.4535961214255773
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            3.8844421499199315,
+            4.0,
+            -2.271807470699359
+          ],
+          "localDirection": [
+            -0.8632093666488737,
+            0.0,
+            0.5048461045998576
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            0.18711298094980722,
+            4.0,
+            -4.4961081762297574
+          ],
+          "localDirection": [
+            -0.04158066243329049,
+            0.0,
+            0.9991351502732795
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            -3.682246999789846,
+            4.0,
+            -2.586707759399711
+          ],
+          "localDirection": [
+            0.8182771110644103,
+            0.0,
+            0.5748239465332692
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            0.4492503749107267,
+            11.45,
+            4.477518743751117
+          ],
+          "localDirection": [
+            -0.09983341664682815,
+            0.0,
+            -0.9950041652780258
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            4.01043312027646,
+            11.45,
+            2.041182546415098
+          ],
+          "localDirection": [
+            -0.8912073600614354,
+            0.0,
+            -0.4535961214255773
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            3.8844421499199315,
+            11.45,
+            -2.271807470699359
+          ],
+          "localDirection": [
+            -0.8632093666488737,
+            0.0,
+            0.5048461045998576
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            0.18711298094980722,
+            11.45,
+            -4.4961081762297574
+          ],
+          "localDirection": [
+            -0.04158066243329049,
+            0.0,
+            0.9991351502732795
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            -3.682246999789846,
+            11.45,
+            -2.586707759399711
+          ],
+          "localDirection": [
+            0.8182771110644103,
+            0.0,
+            0.5748239465332692
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            0.4492503749107267,
+            15.2,
+            4.477518743751117
+          ],
+          "localDirection": [
+            -0.09983341664682815,
+            0.0,
+            -0.9950041652780258
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            4.01043312027646,
+            15.2,
+            2.041182546415098
+          ],
+          "localDirection": [
+            -0.8912073600614354,
+            0.0,
+            -0.4535961214255773
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            3.8844421499199315,
+            15.2,
+            -2.271807470699359
+          ],
+          "localDirection": [
+            -0.8632093666488737,
+            0.0,
+            0.5048461045998576
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            0.18711298094980722,
+            15.2,
+            -4.4961081762297574
+          ],
+          "localDirection": [
+            -0.04158066243329049,
+            0.0,
+            0.9991351502732795
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            -3.682246999789846,
+            15.2,
+            -2.586707759399711
+          ],
+          "localDirection": [
+            0.8182771110644103,
+            0.0,
+            0.5748239465332692
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            0.4492503749107267,
+            17.7,
+            4.477518743751117
+          ],
+          "localDirection": [
+            -0.09983341664682815,
+            0.0,
+            -0.9950041652780258
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            4.01043312027646,
+            17.7,
+            2.041182546415098
+          ],
+          "localDirection": [
+            -0.8912073600614354,
+            0.0,
+            -0.4535961214255773
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            3.8844421499199315,
+            17.7,
+            -2.271807470699359
+          ],
+          "localDirection": [
+            -0.8632093666488737,
+            0.0,
+            0.5048461045998576
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            0.18711298094980722,
+            17.7,
+            -4.4961081762297574
+          ],
+          "localDirection": [
+            -0.04158066243329049,
+            0.0,
+            0.9991351502732795
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        },
+        {
+          "test": "actual cylindrical masonry wall physical presence",
+          "localOrigin": [
+            -3.682246999789846,
+            17.7,
+            -2.586707759399711
+          ],
+          "localDirection": [
+            0.8182771110644103,
+            0.0,
+            0.5748239465332692
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "kiln-aged-terracotta",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "deep-ribbed-masonry-barrel-vault-open-nave-structure.glb",
+      "actualSHA256": "8e8f1682eee84d26e3de0e48356ac171f8ae0a800536208fdfb0e1ec91fdfd17",
+      "tests": [
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            -2.6,
+            0.75,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            -2.6,
+            2.5,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            -2.6,
+            4.2,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            -2.6,
+            5.4,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            -1.3,
+            0.75,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            -1.3,
+            2.5,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            -1.3,
+            4.2,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            -1.3,
+            5.4,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            0.0,
+            0.75,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            0.0,
+            2.5,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            0.0,
+            4.2,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            0.0,
+            5.4,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            1.3,
+            0.75,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            1.3,
+            2.5,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            1.3,
+            4.2,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            1.3,
+            5.4,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            2.6,
+            0.75,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            2.6,
+            2.5,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            2.6,
+            4.2,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "true open barrel-vault longitudinal through-nave",
+          "localOrigin": [
+            2.6,
+            5.4,
+            -9.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large local clear nave volume under arch",
+          "localMin": [
+            -2.98,
+            0.7,
+            -7.6
+          ],
+          "localMax": [
+            -2.6199999999999997,
+            4.75,
+            7.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -2.8,
+            0.55,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -2.8,
+            0.55,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -2.8,
+            0.55,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "chalky-sandstone-vault",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -2.8,
+            0.55,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -2.8,
+            0.55,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual large local clear nave volume under arch",
+          "localMin": [
+            -1.5799999999999998,
+            0.7,
+            -7.6
+          ],
+          "localMax": [
+            -1.22,
+            4.75,
+            7.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -1.4,
+            0.55,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -1.4,
+            0.55,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -1.4,
+            0.55,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "chalky-sandstone-vault",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -1.4,
+            0.55,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            -1.4,
+            0.55,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual large local clear nave volume under arch",
+          "localMin": [
+            -0.18,
+            0.7,
+            -7.6
+          ],
+          "localMax": [
+            0.18,
+            4.75,
+            7.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            0.0,
+            0.55,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            0.0,
+            0.55,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            0.0,
+            0.55,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "chalky-sandstone-vault",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            0.0,
+            0.55,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            0.0,
+            0.55,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual large local clear nave volume under arch",
+          "localMin": [
+            1.22,
+            0.7,
+            -7.6
+          ],
+          "localMax": [
+            1.5799999999999998,
+            4.75,
+            7.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            1.4,
+            0.55,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            1.4,
+            0.55,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            1.4,
+            0.55,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "chalky-sandstone-vault",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            1.4,
+            0.55,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            1.4,
+            0.55,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual large local clear nave volume under arch",
+          "localMin": [
+            2.6199999999999997,
+            0.7,
+            -7.6
+          ],
+          "localMax": [
+            2.98,
+            4.75,
+            7.6
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            2.8,
+            0.55,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            2.8,
+            0.55,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            2.8,
+            0.55,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "chalky-sandstone-vault",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            2.8,
+            0.55,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual continuous vault roof overhead",
+          "localOrigin": [
+            2.8,
+            0.55,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 11.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "soot-dark-brick",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            -5.0,
+            3.9,
+            -7.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            -5.0,
+            3.9,
+            -3.95
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            -5.0,
+            3.9,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            -5.0,
+            3.9,
+            3.950000000000001
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            -5.0,
+            3.9,
+            7.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            5.0,
+            3.9,
+            -7.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            5.0,
+            3.9,
+            -3.95
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            5.0,
+            3.9,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            5.0,
+            3.9,
+            3.950000000000001
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual footing under vault bearing pier",
+          "localOrigin": [
+            5.0,
+            3.9,
+            7.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+      "actualSHA256": "01de7974febb543bf81a81bc88307300340b88fd9ceb75f22786163df9b01f0b",
+      "tests": [
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.8,
+            -1.72
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.9899999999999998,
+            -1.72
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.8,
+            -1.53
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.61,
+            -1.72
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.8,
+            -1.91
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            -7.0,
+            4.8,
+            -1.72
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "red-oxide-bridge-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            -2.0,
+            4.8,
+            -1.72
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "red-oxide-bridge-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            2.0,
+            4.8,
+            -1.72
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "red-oxide-bridge-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            7.0,
+            4.8,
+            -1.72
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "red-oxide-bridge-sheet",
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.91,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            4.1000000000000005,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.91,
+            0.19
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.72,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.91,
+            -0.19
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            -7.0,
+            4.91,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            -2.0,
+            4.91,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            2.0,
+            4.91,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            7.0,
+            4.91,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-zinc",
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.75,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.94,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.75,
+            1.89
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.56,
+            1.7
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "unobstructed literal hollow pipe bore across full module",
+          "localOrigin": [
+            -10.1,
+            3.75,
+            1.51
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 20.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            -7.0,
+            4.75,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "jade-oxide-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            -2.0,
+            4.75,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "jade-oxide-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            2.0,
+            4.75,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "jade-oxide-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual opaque upper surface of hollow service pipe",
+          "localOrigin": [
+            7.0,
+            4.75,
+            1.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "jade-oxide-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            -7.25,
+            8.47,
+            -2.95
+          ],
+          "localMax": [
+            -6.75,
+            10.1,
+            -2.45
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            -7.0,
+            9.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            -7.25,
+            8.47,
+            -0.25
+          ],
+          "localMax": [
+            -6.75,
+            10.1,
+            0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            -7.0,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            -7.25,
+            8.47,
+            2.45
+          ],
+          "localMax": [
+            -6.75,
+            10.1,
+            2.95
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            -7.0,
+            9.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            -2.75,
+            8.47,
+            -2.95
+          ],
+          "localMax": [
+            -2.25,
+            10.1,
+            -2.45
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            -2.5,
+            9.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            -2.75,
+            8.47,
+            -0.25
+          ],
+          "localMax": [
+            -2.25,
+            10.1,
+            0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            -2.5,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            -2.75,
+            8.47,
+            2.45
+          ],
+          "localMax": [
+            -2.25,
+            10.1,
+            2.95
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            -2.5,
+            9.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            2.25,
+            8.47,
+            -2.95
+          ],
+          "localMax": [
+            2.75,
+            10.1,
+            -2.45
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            2.5,
+            9.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            2.25,
+            8.47,
+            -0.25
+          ],
+          "localMax": [
+            2.75,
+            10.1,
+            0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            2.5,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            2.25,
+            8.47,
+            2.45
+          ],
+          "localMax": [
+            2.75,
+            10.1,
+            2.95
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            2.5,
+            9.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            6.75,
+            8.47,
+            -2.95
+          ],
+          "localMax": [
+            7.25,
+            10.1,
+            -2.45
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            7.0,
+            9.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            6.75,
+            8.47,
+            -0.25
+          ],
+          "localMax": [
+            7.25,
+            10.1,
+            0.25
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            7.0,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge passage above deck",
+          "localMin": [
+            6.75,
+            8.47,
+            2.45
+          ],
+          "localMax": [
+            7.25,
+            10.1,
+            2.95
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical upper bridge deck present",
+          "localOrigin": [
+            7.0,
+            9.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "chalk-mineral-cap",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "angular-bridge-end-abutment-parapet-and-shear-return-wing.glb",
+      "actualSHA256": "93f68247c0361c6894d3b6df16c44c69311b8d7ebb1ce52c6ee6060f79f65251",
+      "tests": [
+        {
+          "test": "actual local vertical shear-wing profile remains above foundation and within bridge depth",
+          "actualMin": [
+            -11.46500015258789,
+            0.0,
+            -3.0250000953674316
+          ],
+          "actualMax": [
+            11.46500015258789,
+            10.25,
+            3.0250000953674316
+          ],
+          "passed": true
+        },
+        {
+          "test": "actual thick vertically aligned shear wing front to back",
+          "localOrigin": [
+            -7.15,
+            2.0,
+            3.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "actual thick vertically aligned shear wing front to back",
+          "localOrigin": [
+            -8.2,
+            2.4,
+            3.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "jade-oxide-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual thick vertically aligned shear wing front to back",
+          "localOrigin": [
+            -9.4,
+            2.2,
+            3.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "actual thick vertically aligned shear wing front to back",
+          "localOrigin": [
+            7.15,
+            2.0,
+            3.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "actual thick vertically aligned shear wing front to back",
+          "localOrigin": [
+            8.2,
+            2.4,
+            3.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "jade-oxide-sheet",
+          "passed": true
+        },
+        {
+          "test": "actual thick vertically aligned shear wing front to back",
+          "localOrigin": [
+            9.4,
+            2.2,
+            3.05
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 7.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            -2.4,
+            1.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -2.55,
+            0.8,
+            -2.9
+          ],
+          "localMax": [
+            -2.25,
+            1.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            -2.4,
+            3.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -2.55,
+            2.8,
+            -2.9
+          ],
+          "localMax": [
+            -2.25,
+            3.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            -2.4,
+            5.5,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -2.55,
+            5.3,
+            -2.9
+          ],
+          "localMax": [
+            -2.25,
+            5.7,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            -2.4,
+            7.2,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -2.55,
+            7.0,
+            -2.9
+          ],
+          "localMax": [
+            -2.25,
+            7.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            -2.4,
+            10.3,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -2.58,
+            9.3,
+            -1.93
+          ],
+          "localMax": [
+            -2.2199999999999998,
+            10.9,
+            -1.57
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            -2.4,
+            10.3,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -2.58,
+            9.3,
+            -0.18
+          ],
+          "localMax": [
+            -2.2199999999999998,
+            10.9,
+            0.18
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            -2.4,
+            10.3,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -2.58,
+            9.3,
+            1.57
+          ],
+          "localMax": [
+            -2.2199999999999998,
+            10.9,
+            1.93
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            -1.2,
+            1.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -1.3499999999999999,
+            0.8,
+            -2.9
+          ],
+          "localMax": [
+            -1.05,
+            1.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            -1.2,
+            3.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -1.3499999999999999,
+            2.8,
+            -2.9
+          ],
+          "localMax": [
+            -1.05,
+            3.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            -1.2,
+            5.5,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -1.3499999999999999,
+            5.3,
+            -2.9
+          ],
+          "localMax": [
+            -1.05,
+            5.7,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            -1.2,
+            7.2,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -1.3499999999999999,
+            7.0,
+            -2.9
+          ],
+          "localMax": [
+            -1.05,
+            7.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            -1.2,
+            10.3,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -1.38,
+            9.3,
+            -1.93
+          ],
+          "localMax": [
+            -1.02,
+            10.9,
+            -1.57
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            -1.2,
+            10.3,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -1.38,
+            9.3,
+            -0.18
+          ],
+          "localMax": [
+            -1.02,
+            10.9,
+            0.18
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            -1.2,
+            10.3,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -1.38,
+            9.3,
+            1.57
+          ],
+          "localMax": [
+            -1.02,
+            10.9,
+            1.93
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            0.0,
+            1.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -0.15,
+            0.8,
+            -2.9
+          ],
+          "localMax": [
+            0.15,
+            1.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            0.0,
+            3.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -0.15,
+            2.8,
+            -2.9
+          ],
+          "localMax": [
+            0.15,
+            3.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            0.0,
+            5.5,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -0.15,
+            5.3,
+            -2.9
+          ],
+          "localMax": [
+            0.15,
+            5.7,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            0.0,
+            7.2,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            -0.15,
+            7.0,
+            -2.9
+          ],
+          "localMax": [
+            0.15,
+            7.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            0.0,
+            10.3,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -0.18,
+            9.3,
+            -1.93
+          ],
+          "localMax": [
+            0.18,
+            10.9,
+            -1.57
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            0.0,
+            10.3,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -0.18,
+            9.3,
+            -0.18
+          ],
+          "localMax": [
+            0.18,
+            10.9,
+            0.18
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            0.0,
+            10.3,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            -0.18,
+            9.3,
+            1.57
+          ],
+          "localMax": [
+            0.18,
+            10.9,
+            1.93
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            1.2,
+            1.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            1.05,
+            0.8,
+            -2.9
+          ],
+          "localMax": [
+            1.3499999999999999,
+            1.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            1.2,
+            3.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            1.05,
+            2.8,
+            -2.9
+          ],
+          "localMax": [
+            1.3499999999999999,
+            3.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            1.2,
+            5.5,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            1.05,
+            5.3,
+            -2.9
+          ],
+          "localMax": [
+            1.3499999999999999,
+            5.7,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            1.2,
+            7.2,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            1.05,
+            7.0,
+            -2.9
+          ],
+          "localMax": [
+            1.3499999999999999,
+            7.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            1.2,
+            10.3,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            1.02,
+            9.3,
+            -1.93
+          ],
+          "localMax": [
+            1.38,
+            10.9,
+            -1.57
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            1.2,
+            10.3,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            1.02,
+            9.3,
+            -0.18
+          ],
+          "localMax": [
+            1.38,
+            10.9,
+            0.18
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            1.2,
+            10.3,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            1.02,
+            9.3,
+            1.57
+          ],
+          "localMax": [
+            1.38,
+            10.9,
+            1.93
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            2.4,
+            1.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            2.25,
+            0.8,
+            -2.9
+          ],
+          "localMax": [
+            2.55,
+            1.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            2.4,
+            3.0,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            2.25,
+            2.8,
+            -2.9
+          ],
+          "localMax": [
+            2.55,
+            3.2,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            2.4,
+            5.5,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            2.25,
+            5.3,
+            -2.9
+          ],
+          "localMax": [
+            2.55,
+            5.7,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "true lower central bridge end underpass",
+          "localOrigin": [
+            2.4,
+            7.2,
+            -4.2
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 8.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual empty centre abutment passage local coordinates",
+          "localMin": [
+            2.25,
+            7.0,
+            -2.9
+          ],
+          "localMax": [
+            2.55,
+            7.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            2.4,
+            10.3,
+            -1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            2.2199999999999998,
+            9.3,
+            -1.93
+          ],
+          "localMax": [
+            2.58,
+            10.9,
+            -1.57
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            2.4,
+            10.3,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            2.2199999999999998,
+            9.3,
+            -0.18
+          ],
+          "localMax": [
+            2.58,
+            10.9,
+            0.18
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "continuous actual upper bridge roadway top",
+          "localOrigin": [
+            2.4,
+            10.3,
+            1.75
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear upper bridge circulation volume",
+          "localMin": [
+            2.2199999999999998,
+            9.3,
+            1.57
+          ],
+          "localMax": [
+            2.58,
+            10.9,
+            1.93
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stone support and footing under bridge end",
+          "localOrigin": [
+            -4.85,
+            0.3,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "actual stone support and footing under bridge end",
+          "localOrigin": [
+            -4.85,
+            0.3,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "actual stone support and footing under bridge end",
+          "localOrigin": [
+            -4.85,
+            0.3,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual stone support and footing under bridge end",
+          "localOrigin": [
+            4.85,
+            0.3,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "actual stone support and footing under bridge end",
+          "localOrigin": [
+            4.85,
+            0.3,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        },
+        {
+          "test": "actual stone support and footing under bridge end",
+          "localOrigin": [
+            4.85,
+            0.3,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rough-dark-vault-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "long-cliff-edge-roadway-leeward-slab-and-triangular-bearing-wings.glb",
+      "actualSHA256": "3d04b6f26086b3f1f5ca82498e156a7ce698560d77f1155988083b6ac488b306",
+      "tests": [
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -8.62,
+            9.49,
+            -2.8200000000000003
+          ],
+          "localMax": [
+            -8.38,
+            11.2,
+            -2.58
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -8.5,
+            10.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -8.62,
+            9.49,
+            -1.3199999999999998
+          ],
+          "localMax": [
+            -8.38,
+            11.2,
+            -1.08
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -8.5,
+            10.15,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -8.62,
+            9.49,
+            -0.12
+          ],
+          "localMax": [
+            -8.38,
+            11.2,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -8.5,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -8.62,
+            9.49,
+            1.08
+          ],
+          "localMax": [
+            -8.38,
+            11.2,
+            1.3199999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -8.5,
+            10.15,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -8.62,
+            9.49,
+            2.58
+          ],
+          "localMax": [
+            -8.38,
+            11.2,
+            2.8200000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -8.5,
+            10.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            -8.56,
+            0.45,
+            1.74
+          ],
+          "localMax": [
+            -8.44,
+            1.42,
+            1.86
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            -8.56,
+            0.45,
+            3.14
+          ],
+          "localMax": [
+            -8.44,
+            1.42,
+            3.2600000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -5.62,
+            9.49,
+            -2.8200000000000003
+          ],
+          "localMax": [
+            -5.38,
+            11.2,
+            -2.58
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -5.5,
+            10.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -5.62,
+            9.49,
+            -1.3199999999999998
+          ],
+          "localMax": [
+            -5.38,
+            11.2,
+            -1.08
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -5.5,
+            10.15,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -5.62,
+            9.49,
+            -0.12
+          ],
+          "localMax": [
+            -5.38,
+            11.2,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -5.5,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -5.62,
+            9.49,
+            1.08
+          ],
+          "localMax": [
+            -5.38,
+            11.2,
+            1.3199999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -5.5,
+            10.15,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -5.62,
+            9.49,
+            2.58
+          ],
+          "localMax": [
+            -5.38,
+            11.2,
+            2.8200000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -5.5,
+            10.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            -5.56,
+            0.45,
+            1.74
+          ],
+          "localMax": [
+            -5.44,
+            1.42,
+            1.86
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            -5.56,
+            0.45,
+            3.14
+          ],
+          "localMax": [
+            -5.44,
+            1.42,
+            3.2600000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -2.62,
+            9.49,
+            -2.8200000000000003
+          ],
+          "localMax": [
+            -2.38,
+            11.2,
+            -2.58
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -2.5,
+            10.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -2.62,
+            9.49,
+            -1.3199999999999998
+          ],
+          "localMax": [
+            -2.38,
+            11.2,
+            -1.08
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -2.5,
+            10.15,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -2.62,
+            9.49,
+            -0.12
+          ],
+          "localMax": [
+            -2.38,
+            11.2,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -2.5,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -2.62,
+            9.49,
+            1.08
+          ],
+          "localMax": [
+            -2.38,
+            11.2,
+            1.3199999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -2.5,
+            10.15,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            -2.62,
+            9.49,
+            2.58
+          ],
+          "localMax": [
+            -2.38,
+            11.2,
+            2.8200000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            -2.5,
+            10.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            -2.56,
+            0.45,
+            1.74
+          ],
+          "localMax": [
+            -2.44,
+            1.42,
+            1.86
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            -2.56,
+            0.45,
+            3.14
+          ],
+          "localMax": [
+            -2.44,
+            1.42,
+            3.2600000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            0.38,
+            9.49,
+            -2.8200000000000003
+          ],
+          "localMax": [
+            0.62,
+            11.2,
+            -2.58
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            0.5,
+            10.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            0.38,
+            9.49,
+            -1.3199999999999998
+          ],
+          "localMax": [
+            0.62,
+            11.2,
+            -1.08
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            0.5,
+            10.15,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            0.38,
+            9.49,
+            -0.12
+          ],
+          "localMax": [
+            0.62,
+            11.2,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            0.5,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            0.38,
+            9.49,
+            1.08
+          ],
+          "localMax": [
+            0.62,
+            11.2,
+            1.3199999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            0.5,
+            10.15,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            0.38,
+            9.49,
+            2.58
+          ],
+          "localMax": [
+            0.62,
+            11.2,
+            2.8200000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            0.5,
+            10.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            0.44,
+            0.45,
+            1.74
+          ],
+          "localMax": [
+            0.56,
+            1.42,
+            1.86
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            0.44,
+            0.45,
+            3.14
+          ],
+          "localMax": [
+            0.56,
+            1.42,
+            3.2600000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            3.38,
+            9.49,
+            -2.8200000000000003
+          ],
+          "localMax": [
+            3.62,
+            11.2,
+            -2.58
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            3.5,
+            10.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            3.38,
+            9.49,
+            -1.3199999999999998
+          ],
+          "localMax": [
+            3.62,
+            11.2,
+            -1.08
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            3.5,
+            10.15,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            3.38,
+            9.49,
+            -0.12
+          ],
+          "localMax": [
+            3.62,
+            11.2,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            3.5,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            3.38,
+            9.49,
+            1.08
+          ],
+          "localMax": [
+            3.62,
+            11.2,
+            1.3199999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            3.5,
+            10.15,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            3.38,
+            9.49,
+            2.58
+          ],
+          "localMax": [
+            3.62,
+            11.2,
+            2.8200000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            3.5,
+            10.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            3.44,
+            0.45,
+            1.74
+          ],
+          "localMax": [
+            3.56,
+            1.42,
+            1.86
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            3.44,
+            0.45,
+            3.14
+          ],
+          "localMax": [
+            3.56,
+            1.42,
+            3.2600000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            6.38,
+            9.49,
+            -2.8200000000000003
+          ],
+          "localMax": [
+            6.62,
+            11.2,
+            -2.58
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            6.5,
+            10.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            6.38,
+            9.49,
+            -1.3199999999999998
+          ],
+          "localMax": [
+            6.62,
+            11.2,
+            -1.08
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            6.5,
+            10.15,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            6.38,
+            9.49,
+            -0.12
+          ],
+          "localMax": [
+            6.62,
+            11.2,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            6.5,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            6.38,
+            9.49,
+            1.08
+          ],
+          "localMax": [
+            6.62,
+            11.2,
+            1.3199999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            6.5,
+            10.15,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            6.38,
+            9.49,
+            2.58
+          ],
+          "localMax": [
+            6.62,
+            11.2,
+            2.8200000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            6.5,
+            10.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            6.44,
+            0.45,
+            1.74
+          ],
+          "localMax": [
+            6.56,
+            1.42,
+            1.86
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            6.44,
+            0.45,
+            3.14
+          ],
+          "localMax": [
+            6.56,
+            1.42,
+            3.2600000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            8.38,
+            9.49,
+            -2.8200000000000003
+          ],
+          "localMax": [
+            8.62,
+            11.2,
+            -2.58
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            8.5,
+            10.15,
+            -2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            8.38,
+            9.49,
+            -1.3199999999999998
+          ],
+          "localMax": [
+            8.62,
+            11.2,
+            -1.08
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            8.5,
+            10.15,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            8.38,
+            9.49,
+            -0.12
+          ],
+          "localMax": [
+            8.62,
+            11.2,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            8.5,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            8.38,
+            9.49,
+            1.08
+          ],
+          "localMax": [
+            8.62,
+            11.2,
+            1.3199999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            8.5,
+            10.15,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "actual clear independent upper roadway open volume",
+          "localMin": [
+            8.38,
+            9.49,
+            2.58
+          ],
+          "localMax": [
+            8.62,
+            11.2,
+            2.8200000000000003
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical actual full-width continuous roadway deck",
+          "localOrigin": [
+            8.5,
+            10.15,
+            2.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "warm-stone-road-wear",
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            8.44,
+            0.45,
+            1.74
+          ],
+          "localMax": [
+            8.56,
+            1.42,
+            1.86
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "open lower cliff side below elevated wing at fixed clear level",
+          "localMin": [
+            8.44,
+            0.45,
+            3.14
+          ],
+          "localMax": [
+            8.56,
+            1.42,
+            3.2600000000000002
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical glazed structural splice collar on actual pier",
+          "localOrigin": [
+            -8.0,
+            7.4,
+            -3.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "pale-jade-ceramic",
+          "passed": true
+        },
+        {
+          "test": "physical cliff-facing structural pier under collar",
+          "localOrigin": [
+            -8.0,
+            4.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "physical glazed structural splice collar on actual pier",
+          "localOrigin": [
+            -4.0,
+            7.4,
+            -3.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "pale-jade-ceramic",
+          "passed": true
+        },
+        {
+          "test": "physical cliff-facing structural pier under collar",
+          "localOrigin": [
+            -4.0,
+            4.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "physical glazed structural splice collar on actual pier",
+          "localOrigin": [
+            0.0,
+            7.4,
+            -3.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "pale-jade-ceramic",
+          "passed": true
+        },
+        {
+          "test": "physical cliff-facing structural pier under collar",
+          "localOrigin": [
+            0.0,
+            4.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "physical glazed structural splice collar on actual pier",
+          "localOrigin": [
+            4.0,
+            7.4,
+            -3.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "pale-jade-ceramic",
+          "passed": true
+        },
+        {
+          "test": "physical cliff-facing structural pier under collar",
+          "localOrigin": [
+            4.0,
+            4.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        },
+        {
+          "test": "physical glazed structural splice collar on actual pier",
+          "localOrigin": [
+            8.0,
+            7.4,
+            -3.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 8.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "pale-jade-ceramic",
+          "passed": true
+        },
+        {
+          "test": "physical cliff-facing structural pier under collar",
+          "localOrigin": [
+            8.0,
+            4.4,
+            -1.9
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "coarse-mineral-ledge-bearing",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

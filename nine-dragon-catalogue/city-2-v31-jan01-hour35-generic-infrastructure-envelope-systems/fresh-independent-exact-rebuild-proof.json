@@ -1,0 +1,41 @@
+{
+  "scope": "Fresh independent local deterministic regeneration of exported GLB binary. No source, remote asset, GPU or install claim.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "adapted-masonry-chimney-and-elevated-window-bay-shell.glb",
+      "canonicalSHA256": "dd5a95517d521b14aa4d4ed3805766a0b982c67686ab1d3ec935d0a76e815738",
+      "independentFreshSHA256": "dd5a95517d521b14aa4d4ed3805766a0b982c67686ab1d3ec935d0a76e815738",
+      "bytes": 1858324,
+      "bitwiseExact": true
+    },
+    {
+      "file": "deep-ribbed-masonry-barrel-vault-open-nave-structure.glb",
+      "canonicalSHA256": "8e8f1682eee84d26e3de0e48356ac171f8ae0a800536208fdfb0e1ec91fdfd17",
+      "independentFreshSHA256": "8e8f1682eee84d26e3de0e48356ac171f8ae0a800536208fdfb0e1ec91fdfd17",
+      "bytes": 1050904,
+      "bitwiseExact": true
+    },
+    {
+      "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+      "canonicalSHA256": "01de7974febb543bf81a81bc88307300340b88fd9ceb75f22786163df9b01f0b",
+      "independentFreshSHA256": "01de7974febb543bf81a81bc88307300340b88fd9ceb75f22786163df9b01f0b",
+      "bytes": 1292904,
+      "bitwiseExact": true
+    },
+    {
+      "file": "angular-bridge-end-abutment-parapet-and-shear-return-wing.glb",
+      "canonicalSHA256": "93f68247c0361c6894d3b6df16c44c69311b8d7ebb1ce52c6ee6060f79f65251",
+      "independentFreshSHA256": "93f68247c0361c6894d3b6df16c44c69311b8d7ebb1ce52c6ee6060f79f65251",
+      "bytes": 1160776,
+      "bitwiseExact": true
+    },
+    {
+      "file": "long-cliff-edge-roadway-leeward-slab-and-triangular-bearing-wings.glb",
+      "canonicalSHA256": "3d04b6f26086b3f1f5ca82498e156a7ce698560d77f1155988083b6ac488b306",
+      "independentFreshSHA256": "3d04b6f26086b3f1f5ca82498e156a7ce698560d77f1155988083b6ac488b306",
+      "bytes": 1268588,
+      "bitwiseExact": true
+    }
+  ]
+}

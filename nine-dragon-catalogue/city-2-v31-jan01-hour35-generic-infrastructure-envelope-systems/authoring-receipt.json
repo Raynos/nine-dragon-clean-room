@@ -1,0 +1,186 @@
+[
+  {
+    "file": "adapted-masonry-chimney-and-elevated-window-bay-shell.glb",
+    "sha256": "dd5a95517d521b14aa4d4ed3805766a0b982c67686ab1d3ec935d0a76e815738",
+    "components": 70,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7968,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -4.13,
+        0.02,
+        -4.13
+      ],
+      [
+        4.13,
+        20.78,
+        4.13
+      ]
+    ],
+    "bytes": 1858324,
+    "roles": {
+      "old cylindrical massive masonry footing": 1,
+      "continuous aged lower masonry kiln shaft wall": 1,
+      "broad masonry stack strengthening ring": 2,
+      "circular stepped transfer cap under upper occupied bays": 1,
+      "continuous annular upper residential shell sill course": 2,
+      "continuous annular upper residential shell head course": 2,
+      "thick actual individual masonry window separation pier": 16,
+      "ceramic exterior inset structural jamb collar": 16,
+      "aged short decorative external shutter slat": 24,
+      "oxidized cylindrical weather cornice": 2,
+      "old visible upper kiln-stack tapering annular open cap": 1,
+      "contrasting heavy dark stack crown with open centre": 1,
+      "crown upper narrow ochre ceramic ring": 1
+    }
+  },
+  {
+    "file": "deep-ribbed-masonry-barrel-vault-open-nave-structure.glb",
+    "sha256": "8e8f1682eee84d26e3de0e48356ac171f8ae0a800536208fdfb0e1ec91fdfd17",
+    "components": 57,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2604,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -5.75,
+        0.0,
+        -8.6
+      ],
+      [
+        5.75,
+        9.37,
+        8.6
+      ]
+    ],
+    "bytes": 1050904,
+    "roles": {
+      "continuous old dark masonry long barrel vault shell": 1,
+      "blackened stone vault pier massive foot": 10,
+      "old masonry tall compression wall-side pier": 10,
+      "broad projecting rib seat capital": 10,
+      "weathered ceramic landmark pier band": 10,
+      "massive transverse rib with continuous clear vaulted arch": 5,
+      "low continuous side masonry building wall plinth": 2,
+      "recessed side lightwell exterior buttressed wall panel": 8,
+      "long upper mineral weather ridge": 1
+    }
+  },
+  {
+    "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+    "sha256": "01de7974febb543bf81a81bc88307300340b88fd9ceb75f22786163df9b01f0b",
+    "components": 144,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5704,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -9.97,
+        1.27,
+        -4.105
+      ],
+      [
+        9.97,
+        8.42,
+        4.105
+      ]
+    ],
+    "bytes": 1292904,
+    "roles": {
+      "continuous underdeck long steel bridge girder web": 4,
+      "continuous underdeck long steel bridge girder flange": 8,
+      "vertical main underdeck compression panel member web": 10,
+      "vertical main underdeck compression panel member flange": 20,
+      "actual broad structural bolted gusset accent": 20,
+      "short upper steel side-frame supporting corner knee": 8,
+      "short lower steel side-frame supporting corner knee": 8,
+      "cross-depth deep bridge service diaphragm headers web": 10,
+      "cross-depth deep bridge service diaphragm headers flange": 20,
+      "long lower diaphragm pipe rack strut": 10,
+      "pipe rack cross-depth complete bottom bearing channel": 5,
+      "actual continuous hollow elevated service conduit": 3,
+      "actual circular conduit reinforcing saddle flange": 15,
+      "weathered continuous upper bridge support slab": 1,
+      "broad exposed ceramic continuous upper deck fascia": 2
+    }
+  },
+  {
+    "file": "angular-bridge-end-abutment-parapet-and-shear-return-wing.glb",
+    "sha256": "93f68247c0361c6894d3b6df16c44c69311b8d7ebb1ce52c6ee6060f79f65251",
+    "components": 47,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1124,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -11.465,
+        0.0,
+        -3.025
+      ],
+      [
+        11.465,
+        10.25,
+        3.025
+      ]
+    ],
+    "bytes": 1160776,
+    "roles": {
+      "wide actual mineral shear foundation pad": 2,
+      "sloping broad angular end bearing tower": 2,
+      "dark transverse structural end abutment seat": 2,
+      "side-facing angular shear return masonry form": 2,
+      "broad sloping stone wing edge relief cap": 4,
+      "colored broad inset masonry wing intersection with footing": 4,
+      "fixed free-standing short wing end return protection plinth": 4,
+      "wing ground return transverse footing": 2,
+      "massive transverse load-bearing bridge end header web": 2,
+      "massive transverse load-bearing bridge end header flange": 4,
+      "continuous original independent bridge asphalt bearing plate": 1,
+      "broad actual bridge-end masonry parapet long base": 2,
+      "long coarse colored coping atop parapet": 2,
+      "bridge-end parapet weathered parapet framed panel": 14
+    }
+  },
+  {
+    "file": "long-cliff-edge-roadway-leeward-slab-and-triangular-bearing-wings.glb",
+    "sha256": "3d04b6f26086b3f1f5ca82498e156a7ce698560d77f1155988083b6ac488b306",
+    "components": 93,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2300,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -10.18,
+        0.0,
+        -4.9
+      ],
+      [
+        10.18,
+        11.93,
+        4.28
+      ]
+    ],
+    "bytes": 1268588,
+    "roles": {
+      "stone cliff-side vertical wide wall footing": 5,
+      "tall tapering cliff-side road fixed bearing spine": 5,
+      "visible transverse road cantilever head block": 5,
+      "deep slanted projecting roadway structural raker": 5,
+      "deep upper horizontal triangular cantilever support arm": 5,
+      "weathered bearing collar at cantilever outer end": 5,
+      "cast road bearing visible cliff-side splice collar": 5,
+      "full length bearing stringer under existing roadway role web": 3,
+      "full length bearing stringer under existing roadway role flange": 6,
+      "continuous long weathered road floor slab": 1,
+      "high leeward protective masonry wall with overcliff lane unobstructed": 1,
+      "continuous broad jade glazed ceramic lee coping": 1,
+      "broad terracotta vertical lee wall pilaster pocket": 7,
+      "wide roadway cliff side continuous masonry edge curb": 1,
+      "route continuous bent guardrail": 8,
+      "route intermediate guardrail post": 24,
+      "route unique guardrail bend/newel": 5,
+      "continuous visible color fascia of outer road slab": 1
+    }
+  }
+]

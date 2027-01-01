@@ -1,0 +1,122 @@
+[
+  {
+    "file": "adapted-masonry-chimney-and-elevated-window-bay-shell.glb",
+    "sha256": "dd5a95517d521b14aa4d4ed3805766a0b982c67686ab1d3ec935d0a76e815738",
+    "triangles": 7968,
+    "bytes": 1858324,
+    "materialPrimitives": 8,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -4.130000114440918,
+        0.019999999552965164,
+        -4.130000114440918
+      ],
+      [
+        4.130000114440918,
+        20.780000686645508,
+        4.130000114440918
+      ]
+    ]
+  },
+  {
+    "file": "deep-ribbed-masonry-barrel-vault-open-nave-structure.glb",
+    "sha256": "8e8f1682eee84d26e3de0e48356ac171f8ae0a800536208fdfb0e1ec91fdfd17",
+    "triangles": 2604,
+    "bytes": 1050904,
+    "materialPrimitives": 5,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -5.75,
+        0.0,
+        -8.600000381469727
+      ],
+      [
+        5.75,
+        9.369999885559082,
+        8.600000381469727
+      ]
+    ]
+  },
+  {
+    "file": "deep-bridge-underdeck-service-conduit-and-bearing-frame.glb",
+    "sha256": "01de7974febb543bf81a81bc88307300340b88fd9ceb75f22786163df9b01f0b",
+    "triangles": 5704,
+    "bytes": 1292904,
+    "materialPrimitives": 7,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.970000267028809,
+        1.2699999809265137,
+        -4.105000019073486
+      ],
+      [
+        9.970000267028809,
+        8.420000076293945,
+        4.105000019073486
+      ]
+    ]
+  },
+  {
+    "file": "angular-bridge-end-abutment-parapet-and-shear-return-wing.glb",
+    "sha256": "93f68247c0361c6894d3b6df16c44c69311b8d7ebb1ce52c6ee6060f79f65251",
+    "triangles": 1124,
+    "bytes": 1160776,
+    "materialPrimitives": 8,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.46500015258789,
+        0.0,
+        -3.0250000953674316
+      ],
+      [
+        11.46500015258789,
+        10.25,
+        3.0250000953674316
+      ]
+    ]
+  },
+  {
+    "file": "long-cliff-edge-roadway-leeward-slab-and-triangular-bearing-wings.glb",
+    "sha256": "3d04b6f26086b3f1f5ca82498e156a7ce698560d77f1155988083b6ac488b306",
+    "triangles": 2300,
+    "bytes": 1268588,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.180000305175781,
+        0.0,
+        -4.900000095367432
+      ],
+      [
+        10.180000305175781,
+        11.930000305175781,
+        4.28000020980835
+      ]
+    ]
+  }
+]
