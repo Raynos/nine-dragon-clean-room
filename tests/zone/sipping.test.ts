@@ -155,7 +155,12 @@ it.each([20,30,60])('takes three drinks from the actual rim after leaving a clos
     expect(high).toBeGreaterThan(.42);
     expect(peak).toBeLessThan(2.78);
     expect(heard).toEqual(['dish-lift','sip','sip','sip','dish-down']);
+    const mist=dish.getObjectByName('Hot broth') as Mesh;
+    expect(mist.visible).toBe(true);
+    let released=0;
+    mist.geometry.addEventListener('dispose',()=>{ released++; });
     drink.stop();
+    expect(released).toBe(1);
     const bite = eats(zone,'egg-tart',from);
     for(let i=0;i<1.6*hz;i++) {
       bite.tick(dt);
@@ -164,6 +169,7 @@ it.each([20,30,60])('takes three drinks from the actual rim after leaving a clos
       // Drawing twice between ticks must not double a transient.
       for (const e of extras) { e.draw?.(dt); e.draw?.(dt); }
     }
+    expect(scene.getObjectByName('Hot broth')).toBeUndefined();
     bite.skip!();
     expect(bite.tick(dt)).toBe('done');
     bite.stop();

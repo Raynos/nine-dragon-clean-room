@@ -8,6 +8,7 @@ import { MEAL, Serving } from '../shops/serving';
 import { Broth } from '../shops/broth';
 import { Pastry } from '../shops/pastry';
 import { porcelain } from '../shops/porcelain';
+import { Vapour } from '../shops/vapour';
 import { feed } from '../../life/fed';
 import { G_PLATFORM, G_VEIL, G_WORLD } from '../../core/physics';
 
@@ -100,6 +101,7 @@ export function eats(o: Zone, id: string, from: Counter): Playing {
   // A borrowed camera can refuse this meal. Sample the sword and
   // shoulders only once the player actually gives us a body frame.
   let meal: Serving | undefined;
+  let vapour: Vapour | undefined;
   let t = 0;
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
   const eye = ([to, back]: readonly [number, number], m: Vec): Vec => ({ x: m.x + to * side.x - Math.sin(facing) * back, y: p.y + 1.6, z: m.z + to * side.z - Math.cos(facing) * back });
@@ -108,7 +110,11 @@ export function eats(o: Zone, id: string, from: Counter): Playing {
   const sees = profile || from.lens ? null : eyeOf(cast,EYES.map(e=>eye(e,mid(.12))),mid(0));
   const sound = (id: string, at: Vec): void => game.sound(id,at);
   const carries = {
-    draw(): void { meal?.carry(sound); if (given) given.visible = !thing.visible; },
+    draw(): void {
+      meal?.carry(sound);
+      if (thing.visible && broth) vapour?.step(t,thing,broth);
+      if (given) given.visible = !thing.visible;
+    },
     stop(): void { thing.removeFromParent(); },
   };
   thing.name = 'held dish'; thing.scale.setScalar(him.body.s); thing.visible = false; game.scene.add(thing); game.light.edge?.on(thing); game.extras.add(carries);
@@ -117,6 +123,10 @@ export function eats(o: Zone, id: string, from: Counter): Playing {
     stop() { if (given) given.visible = true; game.extras.delete(carries); thing.removeFromParent(); thing.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } }); },
     body() {
       meal ??= new Serving(him,p,cook,thing,broth,from.shelf,pastry);
+      if (broth && !vapour) {
+        vapour=new Vapour();
+        thing.add(vapour.mesh);
+      }
       return meal.body(t);
     },
     // (upright on a phone there is only room for him; and in a corner the wall is what one would see beside him)
