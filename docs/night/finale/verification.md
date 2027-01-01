@@ -31,7 +31,7 @@ These four frames come from **one** portrait run of the published game. The play
 | --- | --- |
 | ![Ho raises the pail inside the car](web-inspection.jpg) | ![The iron pole by the awning and rail](web-lamp.jpg) |
 
-Two separate desktop sessions reached Ho and struck the lamp. The fourth hit on the public site landed 1.45 mm from the review recording’s hit and requested `hit_metal`. The [release index](release.csv) includes the local observers at the tea stall, repeat timings, render checks and all three public sessions. All 26 ended with 100 health and zero reported browser warnings or errors.
+Two separate desktop sessions reached Ho and struck the lamp. The fourth hit on the public site landed 1.45 mm from the review recording’s hit and requested `hit_metal`. The [release index](release.csv) includes the local observers at the tea stall, repeat timings, render checks and five public sessions. All 28 ended with 100 health and zero reported browser warnings or errors. In the extra public visits, the keeper warned about the hot tart, the till kept 25 coins on cancellation and left 23 after purchase, and the porter kept his baskets on the way past Nineteen.
 
 ## The local game
 
@@ -66,4 +66,5 @@ The review build’s single desktop walk measured 56.56 fps. The release was slo
 
 - The complete local check on [3ba530dcd](https://github.com/Raynos/nine-dragon-clean-room/tree/3ba530dcd) passed types, 16,459 tests in 1,598 files and the site build. The runner skipped 1,516 tests. That revision has the same game and test code as the graded build.
 - The [four follow-ups](https://github.com/Raynos/nine-dragon-clean-room/compare/415cd18c6...14ee0a2ee) passed the local type check and playable build. Every changed test file since round 15 ran again on the release, with 346 passes in 59 files. There was no second complete local suite on those four changes.
-- [Deployment](https://github.com/Raynos/nine-dragon-clean-room/actions/runs/53082990063) and [the GitHub test run](https://github.com/Raynos/nine-dragon-clean-room/actions/runs/53082990169) are separate. The release checks above name the actual build each one covered.
+- [An earlier GitHub run](https://github.com/Raynos/nine-dragon-clean-room/actions/runs/53081219359/job/164372231254) failed its skipped-test audit. The wall swap check required a district selection even though it could run on the complete city. The [test correction](https://github.com/Raynos/nine-dragon-clean-room/commit/0a0e89c43) loads the city walls and runs the swap check independently of the larger survey. With the real city file that test file went from one pass and one unapproved skip to two passes.
+- After that correction, 365 tests across 63 files passed locally with zero skips. These include all 60 test files changed since round 15 plus the skip audit and two room cutting suites. [The GitHub test workflow for the correction](https://github.com/Raynos/nine-dragon-clean-room/actions/runs/53085279023) is separate from the successful [deployment](https://github.com/Raynos/nine-dragon-clean-room/actions/runs/53082990063).
