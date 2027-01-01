@@ -1,0 +1,30 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+      "actualSHA256": "f11968ff3ef625bb5d0ef81d753a68f56b7af94077bbb16a76f22c2d18ca8391",
+      "positionWeldedActualMeshComponentCount": 241,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+      "actualSHA256": "f727ca2451addb4efcc6c1b89cad265ff39b6f42e0f15b607cc62c8b11cae53a",
+      "positionWeldedActualMeshComponentCount": 277,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+      "actualSHA256": "839d24b119555d9cd3eb2a793909396420289689080febb1ec0d63dff6921794",
+      "positionWeldedActualMeshComponentCount": 62,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

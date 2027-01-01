@@ -1,0 +1,248 @@
+{
+  "scope": "Actual fixed same-angle original generic canonical and optional static GLB CPU raster comparisons. Real indexed GLB position/normal/UV/baseColor under simple identical analytical lighting; no GPU, native PBR, actual source or game installation. Exact RGB excludes all approximated postprocessing; separately source-neutral binary proof preserves all PBR bytes.",
+  "all15ActualRGBComparisonsByteIdentical": true,
+  "totalIndependentComparedPixels": 29520000,
+  "sameArtNotNewModels": true,
+  "rows": [
+    {
+      "canonicalModel": "riverside-tiered-washing-gallery.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "c3366ace4c9842a4081ef14f8ec11fd6a01f38406d6c3f74146b30c6beb0856d",
+      "variantRGBHash": "c3366ace4c9842a4081ef14f8ec11fd6a01f38406d6c3f74146b30c6beb0856d",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "riverside-tiered-washing-gallery.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "a45f52bbcbb0f6cec1924dd4b56c770de803e387faf19f9702baf0ec1544f097",
+      "variantRGBHash": "a45f52bbcbb0f6cec1924dd4b56c770de803e387faf19f9702baf0ec1544f097",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "riverside-tiered-washing-gallery.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "f14e77a60cf121ca125d52db0ea1a41b5a96f20f4c78bc41fa04a2fe2b5acc1e",
+      "variantRGBHash": "f14e77a60cf121ca125d52db0ea1a41b5a96f20f4c78bc41fa04a2fe2b5acc1e",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "db09099300b4a84904b6f97103694f0a952ba0901135c0ff8439deb9aa6413ec",
+      "variantRGBHash": "db09099300b4a84904b6f97103694f0a952ba0901135c0ff8439deb9aa6413ec",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "5e56b386adaa3428a33cc59fd938be93359d1ba1abda8703de6a6cfde383fc97",
+      "variantRGBHash": "5e56b386adaa3428a33cc59fd938be93359d1ba1abda8703de6a6cfde383fc97",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "9df082b3131b6b0a43d3d16220114ec548175846d3319320058c5daeff99ee4b",
+      "variantRGBHash": "9df082b3131b6b0a43d3d16220114ec548175846d3319320058c5daeff99ee4b",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "stepped-school-service-teaching-courtyard.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "39a00add0567244684b61802cc6e2995f17500a9fa651a10d49bb787b994b672",
+      "variantRGBHash": "39a00add0567244684b61802cc6e2995f17500a9fa651a10d49bb787b994b672",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "stepped-school-service-teaching-courtyard.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "07fca4d9dda66533ba026c87982047f4f82eb2279d961e6902c52f6c1bf56a10",
+      "variantRGBHash": "07fca4d9dda66533ba026c87982047f4f82eb2279d961e6902c52f6c1bf56a10",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "stepped-school-service-teaching-courtyard.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "e25d4c64066bc9427bb59a6bc46fdb91940f58bf9d5cef7b7f5b451d9b23aaa2",
+      "variantRGBHash": "e25d4c64066bc9427bb59a6bc46fdb91940f58bf9d5cef7b7f5b451d9b23aaa2",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "f824106e77dba82fdf88a2a61bbfc7507ca6ed180f10204339c38852a4ee4ee6",
+      "variantRGBHash": "f824106e77dba82fdf88a2a61bbfc7507ca6ed180f10204339c38852a4ee4ee6",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "2e0bc5f549b98f3a8bc3a24b2b470b47da69af4c127b88ec2c6d6ba5ec19f3ff",
+      "variantRGBHash": "2e0bc5f549b98f3a8bc3a24b2b470b47da69af4c127b88ec2c6d6ba5ec19f3ff",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "986e863b666b5f80f38670ec3657c007eeacea8396b7957e5b25c85526761c96",
+      "variantRGBHash": "986e863b666b5f80f38670ec3657c007eeacea8396b7957e5b25c85526761c96",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "909de4e1f3d54183649480ae26a3e2585569a67d7cb3a12cbcd2f294338d7368",
+      "variantRGBHash": "909de4e1f3d54183649480ae26a3e2585569a67d7cb3a12cbcd2f294338d7368",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "9c918d1c1119d45f4c77a2bcd0cd752cffe8d6a742c4b575834266eeafac5072",
+      "variantRGBHash": "9c918d1c1119d45f4c77a2bcd0cd752cffe8d6a742c4b575834266eeafac5072",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "3a7fedcab16c0489e1798e322942c0b4bca5f8797da6c1885d54994c3fd80bd7",
+      "variantRGBHash": "3a7fedcab16c0489e1798e322942c0b4bca5f8797da6c1885d54994c3fd80bd7",
+      "exactDisplayPass": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "Actual standard embedded GLB CPU approximate PBR textures and mesh directional shadow map, no native engine/gameplay.",
+  "models": [
+    {
+      "file": "offset-dual-scissor-stair-spine.glb",
+      "actualModelSha256": "09d1245ab02c749409deca2e8dd2fcfa8ca890fef709332cc5685bee83ab8813",
+      "frontVisiblePixels": 170272,
+      "obliqueVisiblePixels": 158887,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "offset-dual-scissor-stair-spine-actual-binary-two-angle.jpg"
+    },
+    {
+      "file": "hybrid-plank-iron-stone-cliff-route.glb",
+      "actualModelSha256": "a5b2982cb5b67a37069d67aedf113c6cb455fa8758688e441d7d3b5395a96e62",
+      "frontVisiblePixels": 76751,
+      "obliqueVisiblePixels": 110452,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "hybrid-plank-iron-stone-cliff-route-actual-binary-two-angle.jpg"
+    },
+    {
+      "file": "curved-grade-separated-road-stair-transfer.glb",
+      "actualModelSha256": "10bcb8f2ab467428db35e84e4d4a497e0f2d8bf74a430c5a516307412040607d",
+      "frontVisiblePixels": 116972,
+      "obliqueVisiblePixels": 181570,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "curved-grade-separated-road-stair-transfer-actual-binary-two-angle.jpg"
+    },
+    {
+      "file": "double-descent-split-level-terrace-gateway.glb",
+      "actualModelSha256": "2f16d847d7e18a7e68a037cfa5e6a0de82bd7f22ea096e11b4350be159332864",
+      "frontVisiblePixels": 316037,
+      "obliqueVisiblePixels": 188982,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "double-descent-split-level-terrace-gateway-actual-binary-two-angle.jpg"
+    },
+    {
+      "file": "wraparound-corner-gallery-stair-bearing.glb",
+      "actualModelSha256": "e1dfcec443a896482640b9cdf5bf2d8d4fc228577d6473875557e5ed021e301b",
+      "frontVisiblePixels": 171780,
+      "obliqueVisiblePixels": 256450,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "individualBoard": "wraparound-corner-gallery-stair-bearing-actual-binary-two-angle.jpg"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  },
+  {
+    "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+    "sameDirectionCoplanarLargeFaceDiagnostic": []
+  }
+]

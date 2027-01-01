@@ -1,0 +1,2 @@
+# Generic art alignment datums
+This optional source-neutral data is verified against the five canonical independently authored local GLB binaries. Copy the two files beside the canonical manifest/models and verifier; run `python verify_local_art_datums.py`. These 29 top/40 underside ray intersections describe only generic local visual alignment, not actual scene placement, contact/collision, accessibility, structural engineering or navigation. No new design families.

@@ -1,0 +1,1371 @@
+{
+  "scope": "Independent actual export triangle SAT and first-hit ray tests for original generic intended local openings/work surface/shaft. No source collision, motion or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+      "actualSHA256": "f11968ff3ef625bb5d0ef81d753a68f56b7af94077bbb16a76f22c2d18ca8391",
+      "tests": [
+        {
+          "test": "clear full longitudinal ground-to-overhead industrial loading aisle",
+          "localMin": [
+            -9.7,
+            0.1,
+            -3.0
+          ],
+          "localMax": [
+            9.7,
+            6.8,
+            3.0
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            -2.8
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            3.5,
+            -2.8
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            6.6,
+            -2.8
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            3.5,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            6.6,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            2.8
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            3.5,
+            2.8
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear longitudinal industrial load traverse",
+          "localOrigin": [
+            -11.5,
+            6.6,
+            2.8
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous overhead polished guide rail first-hit",
+          "localOrigin": [
+            -9.8,
+            9.7,
+            -4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "black-iron",
+          "actualFirstHitDistance": 0.5549995422363274,
+          "passed": true
+        },
+        {
+          "test": "actual continuous overhead polished guide rail first-hit",
+          "localOrigin": [
+            -9.8,
+            9.7,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "black-iron",
+          "actualFirstHitDistance": 0.5549995422363274,
+          "passed": true
+        },
+        {
+          "test": "actual continuous overhead polished guide rail first-hit",
+          "localOrigin": [
+            -3.3,
+            9.7,
+            -4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 9,
+          "actualFirstHitMaterial": "black-iron",
+          "actualFirstHitDistance": 0.5549995422363274,
+          "passed": true
+        },
+        {
+          "test": "actual continuous overhead polished guide rail first-hit",
+          "localOrigin": [
+            -3.3,
+            9.7,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 9,
+          "actualFirstHitMaterial": "black-iron",
+          "actualFirstHitDistance": 0.5549995422363274,
+          "passed": true
+        },
+        {
+          "test": "actual continuous overhead polished guide rail first-hit",
+          "localOrigin": [
+            3.3,
+            9.7,
+            -4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 9,
+          "actualFirstHitMaterial": "black-iron",
+          "actualFirstHitDistance": 0.5549995422363274,
+          "passed": true
+        },
+        {
+          "test": "actual continuous overhead polished guide rail first-hit",
+          "localOrigin": [
+            3.3,
+            9.7,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 9,
+          "actualFirstHitMaterial": "black-iron",
+          "actualFirstHitDistance": 0.5549995422363274,
+          "passed": true
+        },
+        {
+          "test": "actual continuous overhead polished guide rail first-hit",
+          "localOrigin": [
+            9.8,
+            9.7,
+            -4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "black-iron",
+          "actualFirstHitDistance": 0.5549995422363274,
+          "passed": true
+        },
+        {
+          "test": "actual continuous overhead polished guide rail first-hit",
+          "localOrigin": [
+            9.8,
+            9.7,
+            4.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "black-iron",
+          "actualFirstHitDistance": 0.5549995422363274,
+          "passed": true
+        },
+        {
+          "test": "actual occupied static cross-span overhead bearing at clear aisle top",
+          "localOrigin": [
+            -0.6,
+            9.95,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.34999961853027267,
+          "passed": true
+        },
+        {
+          "test": "actual occupied static cross-span overhead bearing at clear aisle top",
+          "localOrigin": [
+            -0.6,
+            9.95,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.34999961853027267,
+          "passed": true
+        },
+        {
+          "test": "actual occupied static cross-span overhead bearing at clear aisle top",
+          "localOrigin": [
+            -0.6,
+            9.95,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.34999961853027267,
+          "passed": true
+        },
+        {
+          "test": "actual occupied static cross-span overhead bearing at clear aisle top",
+          "localOrigin": [
+            0.6,
+            9.95,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.34999961853027267,
+          "passed": true
+        },
+        {
+          "test": "actual occupied static cross-span overhead bearing at clear aisle top",
+          "localOrigin": [
+            0.6,
+            9.95,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.34999961853027267,
+          "passed": true
+        },
+        {
+          "test": "actual occupied static cross-span overhead bearing at clear aisle top",
+          "localOrigin": [
+            0.6,
+            9.95,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.34999961853027267,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+      "actualSHA256": "f727ca2451addb4efcc6c1b89cad265ff39b6f42e0f15b607cc62c8b11cae53a",
+      "tests": [
+        {
+          "test": "open future hull centerline above physical keel load blocks",
+          "localMin": [
+            -6.87,
+            1.15,
+            -0.38
+          ],
+          "localMax": [
+            6.87,
+            3.25,
+            0.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "physical timber keel bearing first hit from above",
+          "localOrigin": [
+            -6.8,
+            1.08,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.7,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.37500001668930055,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            -6.8,
+            2.1,
+            -3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948853,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            -6.8,
+            2.1,
+            3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948853,
+          "passed": true
+        },
+        {
+          "test": "physical timber keel bearing first hit from above",
+          "localOrigin": [
+            -4.533333333333333,
+            1.08,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.7,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.3750000166893006,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            -4.533333333333333,
+            2.1,
+            -3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948853,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            -4.533333333333333,
+            2.1,
+            3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948853,
+          "passed": true
+        },
+        {
+          "test": "physical timber keel bearing first hit from above",
+          "localOrigin": [
+            -2.2666666666666666,
+            1.08,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.7,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.37500001668930055,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            -2.2666666666666666,
+            2.1,
+            -3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948854,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            -2.2666666666666666,
+            2.1,
+            3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948854,
+          "passed": true
+        },
+        {
+          "test": "physical timber keel bearing first hit from above",
+          "localOrigin": [
+            0.0,
+            1.08,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.7,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.3750000166893006,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            0.0,
+            2.1,
+            -3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.5650000333786013,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            0.0,
+            2.1,
+            3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.5650000333786013,
+          "passed": true
+        },
+        {
+          "test": "physical timber keel bearing first hit from above",
+          "localOrigin": [
+            2.2666666666666666,
+            1.08,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.7,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.37500001668930055,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            2.2666666666666666,
+            2.1,
+            -3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948854,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            2.2666666666666666,
+            2.1,
+            3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948854,
+          "passed": true
+        },
+        {
+          "test": "physical timber keel bearing first hit from above",
+          "localOrigin": [
+            4.533333333333332,
+            1.08,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.7,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.37500001668930055,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            4.533333333333332,
+            2.1,
+            -3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948853,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            4.533333333333332,
+            2.1,
+            3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948853,
+          "passed": true
+        },
+        {
+          "test": "physical timber keel bearing first hit from above",
+          "localOrigin": [
+            6.8,
+            1.08,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.7,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "boat-oiled-wood",
+          "actualFirstHitDistance": 0.37500001668930055,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            6.8,
+            2.1,
+            -3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948853,
+          "passed": true
+        },
+        {
+          "test": "physical outer work-platform timber deck first hit",
+          "localOrigin": [
+            6.8,
+            2.1,
+            3.42
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "boat-aged-timber",
+          "actualFirstHitDistance": 0.4899999856948853,
+          "passed": true
+        },
+        {
+          "test": "clear external longitudinal working corridor above platform",
+          "localOrigin": [
+            -7.7,
+            2.2,
+            -3.43
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 15.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "clear external longitudinal working corridor above platform",
+          "localOrigin": [
+            -7.7,
+            2.2,
+            3.43
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 15.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+      "actualSHA256": "839d24b119555d9cd3eb2a793909396420289689080febb1ec0d63dff6921794",
+      "tests": [
+        {
+          "test": "complete open swept wheel disk conservative bounding envelope",
+          "localMin": [
+            -4.25,
+            3.3,
+            -1.2
+          ],
+          "localMax": [
+            4.25,
+            11.8,
+            1.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            0.0,
+            7.55,
+            -3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            0.13,
+            7.55,
+            -3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            -0.13,
+            7.55,
+            -3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            0.0,
+            7.68,
+            -3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            0.0,
+            7.42,
+            -3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            0.56,
+            7.55,
+            -3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            0.39597979746446665,
+            7.945979797464466,
+            -3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.25999994277954114,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            3.4290110376125894e-17,
+            8.11,
+            -3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            -0.3959797974644666,
+            7.945979797464466,
+            -3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.25999994277954114,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            -0.56,
+            7.55,
+            -3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.25999994277954114,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            -0.39597979746446677,
+            7.154020202535533,
+            -3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.25999994277954125,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            -1.0287033112837768e-16,
+            6.99,
+            -3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            0.39597979746446654,
+            7.154020202535533,
+            -3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            0.0,
+            7.55,
+            3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            0.13,
+            7.55,
+            3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            -0.13,
+            7.55,
+            3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            0.0,
+            7.68,
+            3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "literal open radial axle bearing bore each side",
+          "localOrigin": [
+            0.0,
+            7.42,
+            3.6399999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.44,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "actualFirstHitDistance": null,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            0.56,
+            7.55,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            0.39597979746446665,
+            7.945979797464466,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            3.4290110376125894e-17,
+            8.11,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            -0.3959797974644666,
+            7.945979797464466,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.25999994277954114,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            -0.56,
+            7.55,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.25999994277954114,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            -0.39597979746446677,
+            7.154020202535533,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.25999994277954125,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            -1.0287033112837768e-16,
+            6.99,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 14,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        },
+        {
+          "test": "actual filled annular wheel bearing exterior face",
+          "localOrigin": [
+            0.39597979746446654,
+            7.154020202535533,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "oxide-iron-heavy",
+          "actualFirstHitDistance": 0.2599999427795412,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

@@ -1,0 +1,1147 @@
+{
+  "scope": "Exact byte-identity PNG audit of independently authored standalone generic canonical binary model textures. Hypothetical unique encoded PNG payload if a consumer reuses exact same-role digest; no actual GPU memory, loader, drawcall reduction or integrated change claimed.",
+  "newDistinctDesignFamilies": 0,
+  "embeddedImageReferences": 189,
+  "uniqueExactEncodedPNGs": 57,
+  "materialMapNameSameBytesAcrossModels": true,
+  "originalEncodedPNGBytes": 2874268,
+  "hypotheticalUniqueEncodedPNGBytes": 855991,
+  "hypotheticalEncodedPNGBytesSaved": 2018277,
+  "hypotheticalEncodedPNGPercentSaved": 70.21881745195645,
+  "references": [
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "damp_masonry-base",
+      "sha256": "d2e8a40f85f0ec6c4b8496928fedb96b46520a9ec1375361abda6228bab96abc",
+      "encodedBytes": 17974
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "damp_masonry-normal",
+      "sha256": "8c0931e81b610570da1f1eb0fc96a0d92b999a2dfb7d7e4e6f21fd9169e21400",
+      "encodedBytes": 16204
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "damp_masonry-orm",
+      "sha256": "14d7f7e8843213657f86247be3ab104800a7c4291a3c3f5f4d559106c92aecb2",
+      "encodedBytes": 14901
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "masonry_old-base",
+      "sha256": "29fb44c7fe9749dafd438272814a2200f8d3629ba532b3a48c73867067637fcc",
+      "encodedBytes": 15950
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "masonry_old-normal",
+      "sha256": "2aa3f2e85f0296fe5c526514179d64136940606c7646353dc569ea4de9e6eaf7",
+      "encodedBytes": 16869
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "masonry_old-orm",
+      "sha256": "c82383e2fa413b66615126e237821702d2f8d4f22916aae6988031ed14c389f4",
+      "encodedBytes": 14738
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "pale_granite-base",
+      "sha256": "02e21aeaf8f06510b4aed3ede438d08343507691034239a0f7b0c1a044a61728",
+      "encodedBytes": 18681
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "pale_granite-normal",
+      "sha256": "1510eba53c88cf0be0e32ae46e6bb8fc026997d13a66804379a1ed032334b2fe",
+      "encodedBytes": 17702
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "pale_granite-orm",
+      "sha256": "3cd514ffa0c70f307fd5ab2d4818d1fcc6dd533efbdb60f3b01b44da43e034b6",
+      "encodedBytes": 15025
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "olive_iron-base",
+      "sha256": "2facf6a2ed81b6c74b3ec57c2ebde5f9f33cfaf0e32011443a40d9e303286a65",
+      "encodedBytes": 11924
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "olive_iron-normal",
+      "sha256": "c2ec91a80c2a78fb494129a3374ef35172e4b46325447d1d6c1262f598ecf0ee",
+      "encodedBytes": 11189
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "olive_iron-orm",
+      "sha256": "07f355320d575c39a4c42e80fdc84e63cc385b8c203604cc384bb4a214325e51",
+      "encodedBytes": 14649
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "blackened_iron-base",
+      "sha256": "f3d82fe01278fcdd5d0306d00b3fb0a8071ad53bd607da726260ea31146ca2e2",
+      "encodedBytes": 10420
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "blackened_iron-normal",
+      "sha256": "27d3f9b44a979a646adf58afdebc23f3bd2ab1b247a563967902e9eb50c2123c",
+      "encodedBytes": 11301
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "blackened_iron-orm",
+      "sha256": "277dea1206def613e47664e6bbe300a825e33db02e53f0b76be8644e8c841c9d",
+      "encodedBytes": 14883
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "warm_street_stone-base",
+      "sha256": "f4f3d2d208bbf9fbfb3c4753f79944e59a1aa6936935df4460907d5e33945522",
+      "encodedBytes": 17312
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "warm_street_stone-normal",
+      "sha256": "1cf47fb025607a42ddd7db045e940147aa0c55514bcf726a0596d39622fab8a7",
+      "encodedBytes": 17785
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "warm_street_stone-orm",
+      "sha256": "782d959aba3ccc1618735b3fb1f490aa3ec0570d61ab8c0c46ec52d2ce4eec92",
+      "encodedBytes": 14580
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "pale_stair_nosing-base",
+      "sha256": "9ea966fa11696649721302f3d5bf63c0c724d501ef8d28c9693908a19a71e40d",
+      "encodedBytes": 19431
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "pale_stair_nosing-normal",
+      "sha256": "d04eacaa5539a54e97c35c4dddfe971545c314dc523f33f471eb1a8a1a609254",
+      "encodedBytes": 17758
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "pale_stair_nosing-orm",
+      "sha256": "508506a72f439e9c28da799d263de35e368967d86669252ed47c4ed10dde2be9",
+      "encodedBytes": 15172
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "dark_steel-base",
+      "sha256": "3178b36728cb852507104c617d31d936034d12286a21461eb5d813fa8a9e69f3",
+      "encodedBytes": 11710
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "dark_steel-normal",
+      "sha256": "c7a2037d5664dc485ad329df23e8d18ffabccc709783e56dd03dc7fe33f9cb1b",
+      "encodedBytes": 11042
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "dark_steel-orm",
+      "sha256": "516699ed470e6073d5797d82dad83ed0bb7be9f092fe30c277891c7997320a47",
+      "encodedBytes": 14611
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "oxide_red_iron-base",
+      "sha256": "69fb20e48de9cc3e8bc89d5e071b43c677c3ecb097920a5f29ab255ffd205b70",
+      "encodedBytes": 12515
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "oxide_red_iron-normal",
+      "sha256": "b5a6d84c973d6366b4545cf486966864f013e39c8aa63d1f827649210695456b",
+      "encodedBytes": 11217
+    },
+    {
+      "genericModel": "offset-dual-scissor-stair-spine.glb",
+      "materialMap": "oxide_red_iron-orm",
+      "sha256": "ba5936abb83dc83ececa68663ab2dbd06935f203153155199aedf02d468275b8",
+      "encodedBytes": 14890
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "damp_masonry-base",
+      "sha256": "d2e8a40f85f0ec6c4b8496928fedb96b46520a9ec1375361abda6228bab96abc",
+      "encodedBytes": 17974
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "damp_masonry-normal",
+      "sha256": "8c0931e81b610570da1f1eb0fc96a0d92b999a2dfb7d7e4e6f21fd9169e21400",
+      "encodedBytes": 16204
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "damp_masonry-orm",
+      "sha256": "14d7f7e8843213657f86247be3ab104800a7c4291a3c3f5f4d559106c92aecb2",
+      "encodedBytes": 14901
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "masonry_old-base",
+      "sha256": "29fb44c7fe9749dafd438272814a2200f8d3629ba532b3a48c73867067637fcc",
+      "encodedBytes": 15950
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "masonry_old-normal",
+      "sha256": "2aa3f2e85f0296fe5c526514179d64136940606c7646353dc569ea4de9e6eaf7",
+      "encodedBytes": 16869
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "masonry_old-orm",
+      "sha256": "c82383e2fa413b66615126e237821702d2f8d4f22916aae6988031ed14c389f4",
+      "encodedBytes": 14738
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "pale_granite-base",
+      "sha256": "02e21aeaf8f06510b4aed3ede438d08343507691034239a0f7b0c1a044a61728",
+      "encodedBytes": 18681
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "pale_granite-normal",
+      "sha256": "1510eba53c88cf0be0e32ae46e6bb8fc026997d13a66804379a1ed032334b2fe",
+      "encodedBytes": 17702
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "pale_granite-orm",
+      "sha256": "3cd514ffa0c70f307fd5ab2d4818d1fcc6dd533efbdb60f3b01b44da43e034b6",
+      "encodedBytes": 15025
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "trestle_darkwood-base",
+      "sha256": "7a020e74ca13358817987fbdba9f91a2e4e9dd5ad896419c5e2edd6745a05445",
+      "encodedBytes": 8840
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "trestle_darkwood-normal",
+      "sha256": "c81412543c273ed2a31fe66b1a51040821a58203d0a2e44f45775d6dfa85b9b6",
+      "encodedBytes": 18422
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "trestle_darkwood-orm",
+      "sha256": "5d483b99dc276cae2faa04cfc4f9e46812efdedac70ca0a3fda5e41f517db029",
+      "encodedBytes": 14589
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "wood_pale_worn-base",
+      "sha256": "463a2542aa73b4c08cd9d799daebe22da76d7471a670788659417322db31d248",
+      "encodedBytes": 11352
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "wood_pale_worn-normal",
+      "sha256": "388cdeea91b08a72fad5b5f94bda605de7e8af5011bb5a7af7e1e01067b5476c",
+      "encodedBytes": 18753
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "wood_pale_worn-orm",
+      "sha256": "78414856d626c09506a3022757c0b5fef3726e4a94b202972604f6aa4c03b476",
+      "encodedBytes": 15011
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "trestle_wood-base",
+      "sha256": "56b6590c81254915592c6c354d90fb77c6ea0f4f29ab3e1be8162cd86ec3775e",
+      "encodedBytes": 10646
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "trestle_wood-normal",
+      "sha256": "f18d38f14259a83d5587d5c8229e9e6560bf002fe17fe27634405d48789c6afa",
+      "encodedBytes": 18755
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "trestle_wood-orm",
+      "sha256": "71303f5d19a12fbcec679c40c9c15e06bdda55ed16cc9beddc796ca489fcf746",
+      "encodedBytes": 14754
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "olive_iron-base",
+      "sha256": "2facf6a2ed81b6c74b3ec57c2ebde5f9f33cfaf0e32011443a40d9e303286a65",
+      "encodedBytes": 11924
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "olive_iron-normal",
+      "sha256": "c2ec91a80c2a78fb494129a3374ef35172e4b46325447d1d6c1262f598ecf0ee",
+      "encodedBytes": 11189
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "olive_iron-orm",
+      "sha256": "07f355320d575c39a4c42e80fdc84e63cc385b8c203604cc384bb4a214325e51",
+      "encodedBytes": 14649
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "dark_steel-base",
+      "sha256": "3178b36728cb852507104c617d31d936034d12286a21461eb5d813fa8a9e69f3",
+      "encodedBytes": 11710
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "dark_steel-normal",
+      "sha256": "c7a2037d5664dc485ad329df23e8d18ffabccc709783e56dd03dc7fe33f9cb1b",
+      "encodedBytes": 11042
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "dark_steel-orm",
+      "sha256": "516699ed470e6073d5797d82dad83ed0bb7be9f092fe30c277891c7997320a47",
+      "encodedBytes": 14611
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "oxide_red_iron-base",
+      "sha256": "69fb20e48de9cc3e8bc89d5e071b43c677c3ecb097920a5f29ab255ffd205b70",
+      "encodedBytes": 12515
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "oxide_red_iron-normal",
+      "sha256": "b5a6d84c973d6366b4545cf486966864f013e39c8aa63d1f827649210695456b",
+      "encodedBytes": 11217
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "oxide_red_iron-orm",
+      "sha256": "ba5936abb83dc83ececa68663ab2dbd06935f203153155199aedf02d468275b8",
+      "encodedBytes": 14890
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "blackened_iron-base",
+      "sha256": "f3d82fe01278fcdd5d0306d00b3fb0a8071ad53bd607da726260ea31146ca2e2",
+      "encodedBytes": 10420
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "blackened_iron-normal",
+      "sha256": "27d3f9b44a979a646adf58afdebc23f3bd2ab1b247a563967902e9eb50c2123c",
+      "encodedBytes": 11301
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "blackened_iron-orm",
+      "sha256": "277dea1206def613e47664e6bbe300a825e33db02e53f0b76be8644e8c841c9d",
+      "encodedBytes": 14883
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "weathered_sandstone-base",
+      "sha256": "3a4ef2b3c75e968e00edd3dd474ba1c39384b49d3138b42f5a248cdeab8bf745",
+      "encodedBytes": 19069
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "weathered_sandstone-normal",
+      "sha256": "7475284ce100e8aebaf9eb91be757866fe9b6de1457a327bdab7a24605c10a10",
+      "encodedBytes": 17720
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "weathered_sandstone-orm",
+      "sha256": "482db85c63ae14de6253233adde4d1f932a6230432ddf4c3e589904854317e91",
+      "encodedBytes": 15039
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "ochre_sandstone-base",
+      "sha256": "87ad99c741c5fcb60ab1938226d2e3c97d7c43068f933dcffbde36f3e5870c14",
+      "encodedBytes": 18243
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "ochre_sandstone-normal",
+      "sha256": "c60d36c9c1e7ea3f497a2cc45180d3bb7a1dfdbe73fbcb9d6c6594401b7d9026",
+      "encodedBytes": 17507
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "ochre_sandstone-orm",
+      "sha256": "7b85024ce6dd91a830f6980ad871c6b21d3012ba00167411088c7cd010d07deb",
+      "encodedBytes": 14641
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "warm_street_stone-base",
+      "sha256": "f4f3d2d208bbf9fbfb3c4753f79944e59a1aa6936935df4460907d5e33945522",
+      "encodedBytes": 17312
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "warm_street_stone-normal",
+      "sha256": "1cf47fb025607a42ddd7db045e940147aa0c55514bcf726a0596d39622fab8a7",
+      "encodedBytes": 17785
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "warm_street_stone-orm",
+      "sha256": "782d959aba3ccc1618735b3fb1f490aa3ec0570d61ab8c0c46ec52d2ce4eec92",
+      "encodedBytes": 14580
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "civil_concrete-base",
+      "sha256": "53f83244f5d58121fe5c4ba9a3f36f30a5f74bec7f893cc756046382c880fe89",
+      "encodedBytes": 16818
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "civil_concrete-normal",
+      "sha256": "0b0ff442d52b1dc89bc1f42f879e3cac15e270caedc398d69426c1d9e7e7c6be",
+      "encodedBytes": 17764
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "civil_concrete-orm",
+      "sha256": "0e11bee72276d0261343c156b2921ba1310c50ff1a42ce7f44c5b2c3acd218df",
+      "encodedBytes": 14833
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "slate_tread-base",
+      "sha256": "b1660ad1ee5a30ec4d57ad2318c7ee9c340a353aa30cbf6999aad4d1671d6cb0",
+      "encodedBytes": 16807
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "slate_tread-normal",
+      "sha256": "2cfe1e7651fab3607fd8eb9234f0ab9cc7753b634baf6d6ff54f06be05010918",
+      "encodedBytes": 17623
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "slate_tread-orm",
+      "sha256": "0b3f5c1e537b02234d44ec0a37d4b5e0afb8b7bd86f832bff76b386b40ab5c06",
+      "encodedBytes": 14905
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "pale_stair_nosing-base",
+      "sha256": "9ea966fa11696649721302f3d5bf63c0c724d501ef8d28c9693908a19a71e40d",
+      "encodedBytes": 19431
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "pale_stair_nosing-normal",
+      "sha256": "d04eacaa5539a54e97c35c4dddfe971545c314dc523f33f471eb1a8a1a609254",
+      "encodedBytes": 17758
+    },
+    {
+      "genericModel": "hybrid-plank-iron-stone-cliff-route.glb",
+      "materialMap": "pale_stair_nosing-orm",
+      "sha256": "508506a72f439e9c28da799d263de35e368967d86669252ed47c4ed10dde2be9",
+      "encodedBytes": 15172
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "civil_concrete-base",
+      "sha256": "53f83244f5d58121fe5c4ba9a3f36f30a5f74bec7f893cc756046382c880fe89",
+      "encodedBytes": 16818
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "civil_concrete-normal",
+      "sha256": "0b0ff442d52b1dc89bc1f42f879e3cac15e270caedc398d69426c1d9e7e7c6be",
+      "encodedBytes": 17764
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "civil_concrete-orm",
+      "sha256": "0e11bee72276d0261343c156b2921ba1310c50ff1a42ce7f44c5b2c3acd218df",
+      "encodedBytes": 14833
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "grey_roadstone-base",
+      "sha256": "cad1dbc4b653985fa2d21c6554fe82941c14ae07e3a4d8dd92ea6d888051b4ab",
+      "encodedBytes": 14029
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "grey_roadstone-normal",
+      "sha256": "fb75c7e17a4b191610c4742b8eb44a95b9587a2107f12d4d0a6fd815efb4eb86",
+      "encodedBytes": 10448
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "grey_roadstone-orm",
+      "sha256": "5b6c1ee5ab96a59cd10795f20a8ccae79b6009ac0d14a24da01d5401adc52cb7",
+      "encodedBytes": 14771
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "warm_street_stone-base",
+      "sha256": "f4f3d2d208bbf9fbfb3c4753f79944e59a1aa6936935df4460907d5e33945522",
+      "encodedBytes": 17312
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "warm_street_stone-normal",
+      "sha256": "1cf47fb025607a42ddd7db045e940147aa0c55514bcf726a0596d39622fab8a7",
+      "encodedBytes": 17785
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "warm_street_stone-orm",
+      "sha256": "782d959aba3ccc1618735b3fb1f490aa3ec0570d61ab8c0c46ec52d2ce4eec92",
+      "encodedBytes": 14580
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "damp_masonry-base",
+      "sha256": "d2e8a40f85f0ec6c4b8496928fedb96b46520a9ec1375361abda6228bab96abc",
+      "encodedBytes": 17974
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "damp_masonry-normal",
+      "sha256": "8c0931e81b610570da1f1eb0fc96a0d92b999a2dfb7d7e4e6f21fd9169e21400",
+      "encodedBytes": 16204
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "damp_masonry-orm",
+      "sha256": "14d7f7e8843213657f86247be3ab104800a7c4291a3c3f5f4d559106c92aecb2",
+      "encodedBytes": 14901
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "masonry_old-base",
+      "sha256": "29fb44c7fe9749dafd438272814a2200f8d3629ba532b3a48c73867067637fcc",
+      "encodedBytes": 15950
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "masonry_old-normal",
+      "sha256": "2aa3f2e85f0296fe5c526514179d64136940606c7646353dc569ea4de9e6eaf7",
+      "encodedBytes": 16869
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "masonry_old-orm",
+      "sha256": "c82383e2fa413b66615126e237821702d2f8d4f22916aae6988031ed14c389f4",
+      "encodedBytes": 14738
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "weathered_sandstone-base",
+      "sha256": "3a4ef2b3c75e968e00edd3dd474ba1c39384b49d3138b42f5a248cdeab8bf745",
+      "encodedBytes": 19069
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "weathered_sandstone-normal",
+      "sha256": "7475284ce100e8aebaf9eb91be757866fe9b6de1457a327bdab7a24605c10a10",
+      "encodedBytes": 17720
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "weathered_sandstone-orm",
+      "sha256": "482db85c63ae14de6253233adde4d1f932a6230432ddf4c3e589904854317e91",
+      "encodedBytes": 15039
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "ochre_sandstone-base",
+      "sha256": "87ad99c741c5fcb60ab1938226d2e3c97d7c43068f933dcffbde36f3e5870c14",
+      "encodedBytes": 18243
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "ochre_sandstone-normal",
+      "sha256": "c60d36c9c1e7ea3f497a2cc45180d3bb7a1dfdbe73fbcb9d6c6594401b7d9026",
+      "encodedBytes": 17507
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "ochre_sandstone-orm",
+      "sha256": "7b85024ce6dd91a830f6980ad871c6b21d3012ba00167411088c7cd010d07deb",
+      "encodedBytes": 14641
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "pale_granite-base",
+      "sha256": "02e21aeaf8f06510b4aed3ede438d08343507691034239a0f7b0c1a044a61728",
+      "encodedBytes": 18681
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "pale_granite-normal",
+      "sha256": "1510eba53c88cf0be0e32ae46e6bb8fc026997d13a66804379a1ed032334b2fe",
+      "encodedBytes": 17702
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "pale_granite-orm",
+      "sha256": "3cd514ffa0c70f307fd5ab2d4818d1fcc6dd533efbdb60f3b01b44da43e034b6",
+      "encodedBytes": 15025
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "blackened_iron-base",
+      "sha256": "f3d82fe01278fcdd5d0306d00b3fb0a8071ad53bd607da726260ea31146ca2e2",
+      "encodedBytes": 10420
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "blackened_iron-normal",
+      "sha256": "27d3f9b44a979a646adf58afdebc23f3bd2ab1b247a563967902e9eb50c2123c",
+      "encodedBytes": 11301
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "blackened_iron-orm",
+      "sha256": "277dea1206def613e47664e6bbe300a825e33db02e53f0b76be8644e8c841c9d",
+      "encodedBytes": 14883
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "slate_tread-base",
+      "sha256": "b1660ad1ee5a30ec4d57ad2318c7ee9c340a353aa30cbf6999aad4d1671d6cb0",
+      "encodedBytes": 16807
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "slate_tread-normal",
+      "sha256": "2cfe1e7651fab3607fd8eb9234f0ab9cc7753b634baf6d6ff54f06be05010918",
+      "encodedBytes": 17623
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "slate_tread-orm",
+      "sha256": "0b3f5c1e537b02234d44ec0a37d4b5e0afb8b7bd86f832bff76b386b40ab5c06",
+      "encodedBytes": 14905
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "pale_stair_nosing-base",
+      "sha256": "9ea966fa11696649721302f3d5bf63c0c724d501ef8d28c9693908a19a71e40d",
+      "encodedBytes": 19431
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "pale_stair_nosing-normal",
+      "sha256": "d04eacaa5539a54e97c35c4dddfe971545c314dc523f33f471eb1a8a1a609254",
+      "encodedBytes": 17758
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "pale_stair_nosing-orm",
+      "sha256": "508506a72f439e9c28da799d263de35e368967d86669252ed47c4ed10dde2be9",
+      "encodedBytes": 15172
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "olive_iron-base",
+      "sha256": "2facf6a2ed81b6c74b3ec57c2ebde5f9f33cfaf0e32011443a40d9e303286a65",
+      "encodedBytes": 11924
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "olive_iron-normal",
+      "sha256": "c2ec91a80c2a78fb494129a3374ef35172e4b46325447d1d6c1262f598ecf0ee",
+      "encodedBytes": 11189
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "olive_iron-orm",
+      "sha256": "07f355320d575c39a4c42e80fdc84e63cc385b8c203604cc384bb4a214325e51",
+      "encodedBytes": 14649
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "dark_steel-base",
+      "sha256": "3178b36728cb852507104c617d31d936034d12286a21461eb5d813fa8a9e69f3",
+      "encodedBytes": 11710
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "dark_steel-normal",
+      "sha256": "c7a2037d5664dc485ad329df23e8d18ffabccc709783e56dd03dc7fe33f9cb1b",
+      "encodedBytes": 11042
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "dark_steel-orm",
+      "sha256": "516699ed470e6073d5797d82dad83ed0bb7be9f092fe30c277891c7997320a47",
+      "encodedBytes": 14611
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "oxide_red_iron-base",
+      "sha256": "69fb20e48de9cc3e8bc89d5e071b43c677c3ecb097920a5f29ab255ffd205b70",
+      "encodedBytes": 12515
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "oxide_red_iron-normal",
+      "sha256": "b5a6d84c973d6366b4545cf486966864f013e39c8aa63d1f827649210695456b",
+      "encodedBytes": 11217
+    },
+    {
+      "genericModel": "curved-grade-separated-road-stair-transfer.glb",
+      "materialMap": "oxide_red_iron-orm",
+      "sha256": "ba5936abb83dc83ececa68663ab2dbd06935f203153155199aedf02d468275b8",
+      "encodedBytes": 14890
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "warm_street_stone-base",
+      "sha256": "f4f3d2d208bbf9fbfb3c4753f79944e59a1aa6936935df4460907d5e33945522",
+      "encodedBytes": 17312
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "warm_street_stone-normal",
+      "sha256": "1cf47fb025607a42ddd7db045e940147aa0c55514bcf726a0596d39622fab8a7",
+      "encodedBytes": 17785
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "warm_street_stone-orm",
+      "sha256": "782d959aba3ccc1618735b3fb1f490aa3ec0570d61ab8c0c46ec52d2ce4eec92",
+      "encodedBytes": 14580
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "damp_masonry-base",
+      "sha256": "d2e8a40f85f0ec6c4b8496928fedb96b46520a9ec1375361abda6228bab96abc",
+      "encodedBytes": 17974
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "damp_masonry-normal",
+      "sha256": "8c0931e81b610570da1f1eb0fc96a0d92b999a2dfb7d7e4e6f21fd9169e21400",
+      "encodedBytes": 16204
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "damp_masonry-orm",
+      "sha256": "14d7f7e8843213657f86247be3ab104800a7c4291a3c3f5f4d559106c92aecb2",
+      "encodedBytes": 14901
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "masonry_old-base",
+      "sha256": "29fb44c7fe9749dafd438272814a2200f8d3629ba532b3a48c73867067637fcc",
+      "encodedBytes": 15950
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "masonry_old-normal",
+      "sha256": "2aa3f2e85f0296fe5c526514179d64136940606c7646353dc569ea4de9e6eaf7",
+      "encodedBytes": 16869
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "masonry_old-orm",
+      "sha256": "c82383e2fa413b66615126e237821702d2f8d4f22916aae6988031ed14c389f4",
+      "encodedBytes": 14738
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "weathered_sandstone-base",
+      "sha256": "3a4ef2b3c75e968e00edd3dd474ba1c39384b49d3138b42f5a248cdeab8bf745",
+      "encodedBytes": 19069
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "weathered_sandstone-normal",
+      "sha256": "7475284ce100e8aebaf9eb91be757866fe9b6de1457a327bdab7a24605c10a10",
+      "encodedBytes": 17720
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "weathered_sandstone-orm",
+      "sha256": "482db85c63ae14de6253233adde4d1f932a6230432ddf4c3e589904854317e91",
+      "encodedBytes": 15039
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "ochre_sandstone-base",
+      "sha256": "87ad99c741c5fcb60ab1938226d2e3c97d7c43068f933dcffbde36f3e5870c14",
+      "encodedBytes": 18243
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "ochre_sandstone-normal",
+      "sha256": "c60d36c9c1e7ea3f497a2cc45180d3bb7a1dfdbe73fbcb9d6c6594401b7d9026",
+      "encodedBytes": 17507
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "ochre_sandstone-orm",
+      "sha256": "7b85024ce6dd91a830f6980ad871c6b21d3012ba00167411088c7cd010d07deb",
+      "encodedBytes": 14641
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "pale_granite-base",
+      "sha256": "02e21aeaf8f06510b4aed3ede438d08343507691034239a0f7b0c1a044a61728",
+      "encodedBytes": 18681
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "pale_granite-normal",
+      "sha256": "1510eba53c88cf0be0e32ae46e6bb8fc026997d13a66804379a1ed032334b2fe",
+      "encodedBytes": 17702
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "pale_granite-orm",
+      "sha256": "3cd514ffa0c70f307fd5ab2d4818d1fcc6dd533efbdb60f3b01b44da43e034b6",
+      "encodedBytes": 15025
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "civil_concrete-base",
+      "sha256": "53f83244f5d58121fe5c4ba9a3f36f30a5f74bec7f893cc756046382c880fe89",
+      "encodedBytes": 16818
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "civil_concrete-normal",
+      "sha256": "0b0ff442d52b1dc89bc1f42f879e3cac15e270caedc398d69426c1d9e7e7c6be",
+      "encodedBytes": 17764
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "civil_concrete-orm",
+      "sha256": "0e11bee72276d0261343c156b2921ba1310c50ff1a42ce7f44c5b2c3acd218df",
+      "encodedBytes": 14833
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "slate_tread-base",
+      "sha256": "b1660ad1ee5a30ec4d57ad2318c7ee9c340a353aa30cbf6999aad4d1671d6cb0",
+      "encodedBytes": 16807
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "slate_tread-normal",
+      "sha256": "2cfe1e7651fab3607fd8eb9234f0ab9cc7753b634baf6d6ff54f06be05010918",
+      "encodedBytes": 17623
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "slate_tread-orm",
+      "sha256": "0b3f5c1e537b02234d44ec0a37d4b5e0afb8b7bd86f832bff76b386b40ab5c06",
+      "encodedBytes": 14905
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "pale_stair_nosing-base",
+      "sha256": "9ea966fa11696649721302f3d5bf63c0c724d501ef8d28c9693908a19a71e40d",
+      "encodedBytes": 19431
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "pale_stair_nosing-normal",
+      "sha256": "d04eacaa5539a54e97c35c4dddfe971545c314dc523f33f471eb1a8a1a609254",
+      "encodedBytes": 17758
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "pale_stair_nosing-orm",
+      "sha256": "508506a72f439e9c28da799d263de35e368967d86669252ed47c4ed10dde2be9",
+      "encodedBytes": 15172
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "blackened_iron-base",
+      "sha256": "f3d82fe01278fcdd5d0306d00b3fb0a8071ad53bd607da726260ea31146ca2e2",
+      "encodedBytes": 10420
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "blackened_iron-normal",
+      "sha256": "27d3f9b44a979a646adf58afdebc23f3bd2ab1b247a563967902e9eb50c2123c",
+      "encodedBytes": 11301
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "blackened_iron-orm",
+      "sha256": "277dea1206def613e47664e6bbe300a825e33db02e53f0b76be8644e8c841c9d",
+      "encodedBytes": 14883
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "worn_terracotta_tile-base",
+      "sha256": "9a8f1287bb0324c6c8de92c1a1216a4b1c4e2c3e1da5bf75a74d810466b7816c",
+      "encodedBytes": 15577
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "worn_terracotta_tile-normal",
+      "sha256": "56d5bb3b6d9b27c0c8a6f3f4eb127428cfddcbccfcd361d2c6a1b10175fdea3d",
+      "encodedBytes": 13281
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "worn_terracotta_tile-orm",
+      "sha256": "815eb45e95c034dfe57618a6f6fdb849aef45964b87482c528a2105ff5985aee",
+      "encodedBytes": 14900
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "grey_roadstone-base",
+      "sha256": "cad1dbc4b653985fa2d21c6554fe82941c14ae07e3a4d8dd92ea6d888051b4ab",
+      "encodedBytes": 14029
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "grey_roadstone-normal",
+      "sha256": "fb75c7e17a4b191610c4742b8eb44a95b9587a2107f12d4d0a6fd815efb4eb86",
+      "encodedBytes": 10448
+    },
+    {
+      "genericModel": "double-descent-split-level-terrace-gateway.glb",
+      "materialMap": "grey_roadstone-orm",
+      "sha256": "5b6c1ee5ab96a59cd10795f20a8ccae79b6009ac0d14a24da01d5401adc52cb7",
+      "encodedBytes": 14771
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "masonry_old-base",
+      "sha256": "29fb44c7fe9749dafd438272814a2200f8d3629ba532b3a48c73867067637fcc",
+      "encodedBytes": 15950
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "masonry_old-normal",
+      "sha256": "2aa3f2e85f0296fe5c526514179d64136940606c7646353dc569ea4de9e6eaf7",
+      "encodedBytes": 16869
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "masonry_old-orm",
+      "sha256": "c82383e2fa413b66615126e237821702d2f8d4f22916aae6988031ed14c389f4",
+      "encodedBytes": 14738
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "pale_granite-base",
+      "sha256": "02e21aeaf8f06510b4aed3ede438d08343507691034239a0f7b0c1a044a61728",
+      "encodedBytes": 18681
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "pale_granite-normal",
+      "sha256": "1510eba53c88cf0be0e32ae46e6bb8fc026997d13a66804379a1ed032334b2fe",
+      "encodedBytes": 17702
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "pale_granite-orm",
+      "sha256": "3cd514ffa0c70f307fd5ab2d4818d1fcc6dd533efbdb60f3b01b44da43e034b6",
+      "encodedBytes": 15025
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "weathered_sandstone-base",
+      "sha256": "3a4ef2b3c75e968e00edd3dd474ba1c39384b49d3138b42f5a248cdeab8bf745",
+      "encodedBytes": 19069
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "weathered_sandstone-normal",
+      "sha256": "7475284ce100e8aebaf9eb91be757866fe9b6de1457a327bdab7a24605c10a10",
+      "encodedBytes": 17720
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "weathered_sandstone-orm",
+      "sha256": "482db85c63ae14de6253233adde4d1f932a6230432ddf4c3e589904854317e91",
+      "encodedBytes": 15039
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "damp_masonry-base",
+      "sha256": "d2e8a40f85f0ec6c4b8496928fedb96b46520a9ec1375361abda6228bab96abc",
+      "encodedBytes": 17974
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "damp_masonry-normal",
+      "sha256": "8c0931e81b610570da1f1eb0fc96a0d92b999a2dfb7d7e4e6f21fd9169e21400",
+      "encodedBytes": 16204
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "damp_masonry-orm",
+      "sha256": "14d7f7e8843213657f86247be3ab104800a7c4291a3c3f5f4d559106c92aecb2",
+      "encodedBytes": 14901
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "ochre_sandstone-base",
+      "sha256": "87ad99c741c5fcb60ab1938226d2e3c97d7c43068f933dcffbde36f3e5870c14",
+      "encodedBytes": 18243
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "ochre_sandstone-normal",
+      "sha256": "c60d36c9c1e7ea3f497a2cc45180d3bb7a1dfdbe73fbcb9d6c6594401b7d9026",
+      "encodedBytes": 17507
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "ochre_sandstone-orm",
+      "sha256": "7b85024ce6dd91a830f6980ad871c6b21d3012ba00167411088c7cd010d07deb",
+      "encodedBytes": 14641
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "warm_street_stone-base",
+      "sha256": "f4f3d2d208bbf9fbfb3c4753f79944e59a1aa6936935df4460907d5e33945522",
+      "encodedBytes": 17312
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "warm_street_stone-normal",
+      "sha256": "1cf47fb025607a42ddd7db045e940147aa0c55514bcf726a0596d39622fab8a7",
+      "encodedBytes": 17785
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "warm_street_stone-orm",
+      "sha256": "782d959aba3ccc1618735b3fb1f490aa3ec0570d61ab8c0c46ec52d2ce4eec92",
+      "encodedBytes": 14580
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "dark_steel-base",
+      "sha256": "3178b36728cb852507104c617d31d936034d12286a21461eb5d813fa8a9e69f3",
+      "encodedBytes": 11710
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "dark_steel-normal",
+      "sha256": "c7a2037d5664dc485ad329df23e8d18ffabccc709783e56dd03dc7fe33f9cb1b",
+      "encodedBytes": 11042
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "dark_steel-orm",
+      "sha256": "516699ed470e6073d5797d82dad83ed0bb7be9f092fe30c277891c7997320a47",
+      "encodedBytes": 14611
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "blackened_iron-base",
+      "sha256": "f3d82fe01278fcdd5d0306d00b3fb0a8071ad53bd607da726260ea31146ca2e2",
+      "encodedBytes": 10420
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "blackened_iron-normal",
+      "sha256": "27d3f9b44a979a646adf58afdebc23f3bd2ab1b247a563967902e9eb50c2123c",
+      "encodedBytes": 11301
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "blackened_iron-orm",
+      "sha256": "277dea1206def613e47664e6bbe300a825e33db02e53f0b76be8644e8c841c9d",
+      "encodedBytes": 14883
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "olive_iron-base",
+      "sha256": "2facf6a2ed81b6c74b3ec57c2ebde5f9f33cfaf0e32011443a40d9e303286a65",
+      "encodedBytes": 11924
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "olive_iron-normal",
+      "sha256": "c2ec91a80c2a78fb494129a3374ef35172e4b46325447d1d6c1262f598ecf0ee",
+      "encodedBytes": 11189
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "olive_iron-orm",
+      "sha256": "07f355320d575c39a4c42e80fdc84e63cc385b8c203604cc384bb4a214325e51",
+      "encodedBytes": 14649
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "oxide_red_iron-base",
+      "sha256": "69fb20e48de9cc3e8bc89d5e071b43c677c3ecb097920a5f29ab255ffd205b70",
+      "encodedBytes": 12515
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "oxide_red_iron-normal",
+      "sha256": "b5a6d84c973d6366b4545cf486966864f013e39c8aa63d1f827649210695456b",
+      "encodedBytes": 11217
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "oxide_red_iron-orm",
+      "sha256": "ba5936abb83dc83ececa68663ab2dbd06935f203153155199aedf02d468275b8",
+      "encodedBytes": 14890
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "grey_roadstone-base",
+      "sha256": "cad1dbc4b653985fa2d21c6554fe82941c14ae07e3a4d8dd92ea6d888051b4ab",
+      "encodedBytes": 14029
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "grey_roadstone-normal",
+      "sha256": "fb75c7e17a4b191610c4742b8eb44a95b9587a2107f12d4d0a6fd815efb4eb86",
+      "encodedBytes": 10448
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "grey_roadstone-orm",
+      "sha256": "5b6c1ee5ab96a59cd10795f20a8ccae79b6009ac0d14a24da01d5401adc52cb7",
+      "encodedBytes": 14771
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "walk_patina-base",
+      "sha256": "344e56690710baa470575280bd8348b8b9043b7fe386bf31b16a4d3b81292f3c",
+      "encodedBytes": 15051
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "walk_patina-normal",
+      "sha256": "8eae3fb10c72910c2f5111a69b4ef6496a088369c45e780009d23665363533d0",
+      "encodedBytes": 10608
+    },
+    {
+      "genericModel": "wraparound-corner-gallery-stair-bearing.glb",
+      "materialMap": "walk_patina-orm",
+      "sha256": "8cf614d3d9e0dec4fdaf1046ac2ffa9ccf6ec7d51fa15e7847b474a7f0ce5514",
+      "encodedBytes": 14802
+    }
+  ]
+}

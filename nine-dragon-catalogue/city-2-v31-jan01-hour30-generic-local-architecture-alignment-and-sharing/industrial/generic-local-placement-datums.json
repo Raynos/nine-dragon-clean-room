@@ -1,0 +1,549 @@
+{
+  "scope": "Independent source-neutral local integration datums linked to actual canonical GLB SHA and existing actual local ray/SAT tests. May assist integrators; not original game source positions, fit, collision/route or engineering certification. glTF Y-up metre local convention; ground reference Y=0.",
+  "models": [
+    {
+      "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+      "modelSHA256": "be9914f18a0d5544a3a3c24c4ee9d3c655f576e01254dedf59ccc30e2b191b01",
+      "actualLocalBounds": [
+        [
+          -11.25,
+          0.0,
+          -5.617499828338623
+        ],
+        [
+          11.25,
+          9.739999771118164,
+          5.617499828338623
+        ]
+      ],
+      "groundContactReferenceY": 0,
+      "testedRoleChecks": 24,
+      "allChecksPass": true,
+      "placementDatums": {
+        "upAxis": "Y",
+        "longitudinalAxis": "X",
+        "mainLoadAisle": {
+          "localMin": [
+            -9.7,
+            0.1,
+            -3.0
+          ],
+          "localMax": [
+            9.7,
+            6.8,
+            3.0
+          ],
+          "bothEndsOpen": true
+        },
+        "groundFootCentres": [
+          [
+            -10,
+            0,
+            -4.4
+          ],
+          [
+            -10,
+            0,
+            4.4
+          ],
+          [
+            -3.3,
+            0,
+            -4.4
+          ],
+          [
+            -3.3,
+            0,
+            4.4
+          ],
+          [
+            3.3,
+            0,
+            -4.4
+          ],
+          [
+            3.3,
+            0,
+            4.4
+          ],
+          [
+            10,
+            0,
+            -4.4
+          ],
+          [
+            10,
+            0,
+            4.4
+          ]
+        ],
+        "upperRailCentrelines": [
+          [
+            [
+              -11.25,
+              9.07,
+              -4.4
+            ],
+            [
+              11.25,
+              9.07,
+              -4.4
+            ]
+          ],
+          [
+            [
+              -11.25,
+              9.07,
+              4.4
+            ],
+            [
+              11.25,
+              9.07,
+              4.4
+            ]
+          ]
+        ],
+        "staticCrossbeamPairCentresX": [
+          -0.6,
+          0.6
+        ],
+        "notes": "No dynamic crane/load or collision solids in supplied asset. Model feet and ground-contact surfaces are visual only."
+      }
+    },
+    {
+      "file": "open-industrial-rolling-bed-structural-shelter-and-bearing-bank.glb",
+      "modelSHA256": "ec812fd1767417bda7b701b8207882a3b8aaf477796196978e32f71a431bda1a",
+      "actualLocalBounds": [
+        [
+          -10.265913009643555,
+          0.0,
+          -4.159999847412109
+        ],
+        [
+          10.265913009643555,
+          6.019999980926514,
+          4.159999847412109
+        ]
+      ],
+      "groundContactReferenceY": 0,
+      "testedRoleChecks": 33,
+      "allChecksPass": true,
+      "placementDatums": {
+        "upAxis": "Y",
+        "longitudinalAxis": "X",
+        "mainLoadSlot": {
+          "localMin": [
+            -9.6,
+            0.45,
+            -0.55
+          ],
+          "localMax": [
+            9.6,
+            4.4,
+            0.55
+          ],
+          "bothEndsOpen": true
+        },
+        "exteriorPostBaseCentres": [
+          [
+            -9.4,
+            0.38,
+            -3.75
+          ],
+          [
+            -9.4,
+            0.38,
+            3.75
+          ],
+          [
+            -4.7,
+            0.38,
+            -3.75
+          ],
+          [
+            -4.7,
+            0.38,
+            3.75
+          ],
+          [
+            0,
+            0.38,
+            -3.75
+          ],
+          [
+            0,
+            0.38,
+            3.75
+          ],
+          [
+            4.7,
+            0.38,
+            -3.75
+          ],
+          [
+            4.7,
+            0.38,
+            3.75
+          ],
+          [
+            9.4,
+            0.38,
+            -3.75
+          ],
+          [
+            9.4,
+            0.38,
+            3.75
+          ]
+        ],
+        "staticBearingBankTopCentres": [
+          [
+            -8,
+            2.145,
+            -1.18
+          ],
+          [
+            -8,
+            2.145,
+            1.18
+          ],
+          [
+            -4,
+            2.145,
+            -1.18
+          ],
+          [
+            -4,
+            2.145,
+            1.18
+          ],
+          [
+            0,
+            2.145,
+            -1.18
+          ],
+          [
+            0,
+            2.145,
+            1.18
+          ],
+          [
+            4,
+            2.145,
+            -1.18
+          ],
+          [
+            4,
+            2.145,
+            1.18
+          ],
+          [
+            8,
+            2.145,
+            -1.18
+          ],
+          [
+            8,
+            2.145,
+            1.18
+          ]
+        ],
+        "notes": "Open longitudinal working slot; visual static protective shelter, no moving rollers or physical load claims."
+      }
+    },
+    {
+      "file": "curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules.glb",
+      "modelSHA256": "53781400916c0b35c0709f4fd08536816320d4152365f78c1b2418e9ca3d2ffa",
+      "actualLocalBounds": [
+        [
+          -7.829318523406982,
+          0.0,
+          -2.0821096897125244
+        ],
+        [
+          7.829318523406982,
+          8.819999694824219,
+          2.0821096897125244
+        ]
+      ],
+      "groundContactReferenceY": 0,
+      "testedRoleChecks": 48,
+      "allChecksPass": true,
+      "placementDatums": {
+        "upAxis": "Y",
+        "dominantExteriorFacing": "+Z at central bay; each exterior normal is radial",
+        "curvedRecessMouths": [
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              -6.619549035281059,
+              1.71,
+              0.8816707490233942
+            ],
+            "outwardUnitNormal": [
+              -0.46947156278589075,
+              -0.0,
+              0.882947592858927
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.1849999678142065,
+            "actualFirstHitMaterial": "deep-well-iron-door"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              -3.411098727955315,
+              1.71,
+              2.1132794302040736
+            ],
+            "outwardUnitNormal": [
+              -0.24192189559966773,
+              -0.0,
+              0.9702957262759965
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.1850000317592975,
+            "actualFirstHitMaterial": "dark-blue-patinated-panel"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              0.0,
+              1.71,
+              2.5321096897125237
+            ],
+            "outwardUnitNormal": [
+              0.0,
+              -0.0,
+              1.0
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.185000014305114,
+            "actualFirstHitMaterial": "deep-well-iron-door"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              3.411098727955315,
+              1.71,
+              2.1132794302040736
+            ],
+            "outwardUnitNormal": [
+              0.24192189559966773,
+              -0.0,
+              0.9702957262759965
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.185000031759297,
+            "actualFirstHitMaterial": "dark-blue-patinated-panel"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              6.61954903528106,
+              1.71,
+              0.8816707490233942
+            ],
+            "outwardUnitNormal": [
+              0.4694715627858908,
+              -0.0,
+              0.882947592858927
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.184999967814206,
+            "actualFirstHitMaterial": "deep-well-iron-door"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              -6.619549035281059,
+              5.86,
+              0.8816707490233942
+            ],
+            "outwardUnitNormal": [
+              -0.46947156278589075,
+              -0.0,
+              0.882947592858927
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.1849999678142065,
+            "actualFirstHitMaterial": "deep-well-iron-door"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              -3.411098727955315,
+              5.86,
+              2.1132794302040736
+            ],
+            "outwardUnitNormal": [
+              -0.24192189559966773,
+              -0.0,
+              0.9702957262759965
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.1850000317592975,
+            "actualFirstHitMaterial": "dark-blue-patinated-panel"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              0.0,
+              5.86,
+              2.5321096897125237
+            ],
+            "outwardUnitNormal": [
+              0.0,
+              -0.0,
+              1.0
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.1850000143051145,
+            "actualFirstHitMaterial": "deep-well-iron-door"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              3.411098727955315,
+              5.86,
+              2.1132794302040736
+            ],
+            "outwardUnitNormal": [
+              0.24192189559966773,
+              -0.0,
+              0.9702957262759965
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.185000031759298,
+            "actualFirstHitMaterial": "dark-blue-patinated-panel"
+          },
+          {
+            "localRimReferenceExteriorRayOrigin": [
+              6.61954903528106,
+              5.86,
+              0.8816707490233942
+            ],
+            "outwardUnitNormal": [
+              0.4694715627858908,
+              -0.0,
+              0.882947592858927
+            ],
+            "measuredFirstHitDistanceBehindProbe": 2.1849999678142065,
+            "actualFirstHitMaterial": "deep-well-iron-door"
+          }
+        ],
+        "notes": "Ten true inset recesses terminate in rear metal doors, not traversable doors. Read individual radial entry and first-hit measurements. Generic art, not pressure vessel."
+      }
+    },
+    {
+      "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+      "modelSHA256": "495d40967d17706f351837e2a784f15bd544073ed55244405105687d8c9182e6",
+      "actualLocalBounds": [
+        [
+          -7.800000190734863,
+          0.0,
+          -3.9175000190734863
+        ],
+        [
+          7.800000190734863,
+          3.1801297664642334,
+          3.9175000190734863
+        ]
+      ],
+      "groundContactReferenceY": 0,
+      "testedRoleChecks": 24,
+      "allChecksPass": true,
+      "placementDatums": {
+        "upAxis": "Y",
+        "keelAxis": "X",
+        "centralProtectedVolume": {
+          "localMin": [
+            -6.87,
+            1.15,
+            -0.38
+          ],
+          "localMax": [
+            6.87,
+            3.25,
+            0.38
+          ]
+        },
+        "keelBearingStationCentres": [
+          [
+            -6.8,
+            0.705,
+            0
+          ],
+          [
+            -4.53333,
+            0.705,
+            0
+          ],
+          [
+            -2.26667,
+            0.705,
+            0
+          ],
+          [
+            0.0,
+            0.705,
+            0
+          ],
+          [
+            2.26667,
+            0.705,
+            0
+          ],
+          [
+            4.53333,
+            0.705,
+            0
+          ],
+          [
+            6.8,
+            0.705,
+            0
+          ]
+        ],
+        "externalWorkDeckTopY": 1.61,
+        "externalDeckCenterZ": [
+          -3.43,
+          3.43
+        ],
+        "notes": "No hull, water physics or boat motion. Work platform surfaces are independent visual geometry only."
+      }
+    },
+    {
+      "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+      "modelSHA256": "5945e160d83aa65b7a4b177dbe05017dd01eb07c564686914f2d2ae410a670ec",
+      "actualLocalBounds": [
+        [
+          -8.024999618530273,
+          0.0,
+          -4.869999885559082
+        ],
+        [
+          4.699999809265137,
+          13.413875579833984,
+          4.869999885559082
+        ]
+      ],
+      "groundContactReferenceY": 0,
+      "testedRoleChecks": 27,
+      "allChecksPass": true,
+      "placementDatums": {
+        "upAxis": "Y",
+        "bearingAxis": "Z",
+        "sideBearingCentreDatums": [
+          [
+            0,
+            7.55,
+            -2.92
+          ],
+          [
+            0,
+            7.55,
+            2.92
+          ]
+        ],
+        "approxNominalBoreRadiusMetres": 0.37,
+        "actualProvedBoreRayRadiusMetres": 0.13,
+        "centralClearSweptBoundingBox": {
+          "localMin": [
+            -4.25,
+            3.3,
+            -1.2
+          ],
+          "localMax": [
+            4.25,
+            11.8,
+            1.2
+          ]
+        },
+        "notes": "No wheel, span axle or moving rig. Bore test is actual sampled ray proof, not continuous tolerance certification. Check full physical fit before mounting any moving element."
+      }
+    }
+  ]
+}

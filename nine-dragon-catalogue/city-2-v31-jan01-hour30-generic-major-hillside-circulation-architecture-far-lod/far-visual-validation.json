@@ -1,0 +1,305 @@
+{
+  "scope": "Five lower-detail alternatives to existing independent generic source-neutral canonical families, actual same canonical projection CPU approximate PBR with actual geometry shadows. Exact embedded material texture bytes, separate silhouette and visible common pixel color tests. No source fit, game installation, GPU or model count.",
+  "newDistinctDesignFamilies": 0,
+  "validatedVariants": 5,
+  "canonicalTriangles": 66988,
+  "variantTriangles": 36452,
+  "cases": [
+    {
+      "canonicalFile": "offset-dual-scissor-stair-spine.glb",
+      "canonicalSHA256": "09d1245ab02c749409deca2e8dd2fcfa8ca890fef709332cc5685bee83ab8813",
+      "variantFile": "offset-dual-scissor-stair-spine-far-lod.glb",
+      "variantSHA256": "110ee3aa038e61950944c20da021daef69c4be7461ad7168399b8330ec012aec",
+      "canonicalTriangles": 25928,
+      "variantTriangles": 13832,
+      "triangleReductionPercent": 46.65226781857451,
+      "canonicalLocalBoundsMaxChangeM": 0.0060291290283203125,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 0.9877326565143824,
+          "commonMaskMeanMaxRGBDiff": 1.3188436830835117,
+          "commonP95MaxRGBDiff": 7.0,
+          "commonRGB8Changed": 191,
+          "originalVisible": 4728,
+          "lodVisible": 4670
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 0.9991362556683222,
+          "commonMaskMeanMaxRGBDiff": 0.7179598011670629,
+          "commonP95MaxRGBDiff": 4.0,
+          "commonRGB8Changed": 130,
+          "originalVisible": 4629,
+          "lodVisible": 4629
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 0.9942760942760943,
+          "commonMaskMeanMaxRGBDiff": 1.0460548594649508,
+          "commonP95MaxRGBDiff": 5.0,
+          "commonRGB8Changed": 450,
+          "originalVisible": 14850,
+          "lodVisible": 14765
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 0.999044042335268,
+          "commonMaskMeanMaxRGBDiff": 0.8538719157952293,
+          "commonP95MaxRGBDiff": 5.0,
+          "commonRGB8Changed": 434,
+          "originalVisible": 14637,
+          "lodVisible": 14639
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonicalFile": "hybrid-plank-iron-stone-cliff-route.glb",
+      "canonicalSHA256": "a5b2982cb5b67a37069d67aedf113c6cb455fa8758688e441d7d3b5395a96e62",
+      "variantFile": "hybrid-plank-iron-stone-cliff-route-far-lod.glb",
+      "variantSHA256": "1e45f81baa4dfa6fd7de91a48c75d010e071538edd6e77f863dcf8fd1b3b796c",
+      "canonicalTriangles": 9432,
+      "variantTriangles": 4904,
+      "triangleReductionPercent": 48.00678541136556,
+      "canonicalLocalBoundsMaxChangeM": 0.0060291290283203125,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 0.9977666108319375,
+          "commonMaskMeanMaxRGBDiff": 0.5763850027979854,
+          "commonP95MaxRGBDiff": 4.0,
+          "commonRGB8Changed": 48,
+          "originalVisible": 1791,
+          "lodVisible": 1787
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 0.9991492981709911,
+          "commonMaskMeanMaxRGBDiff": 0.5755640698169434,
+          "commonP95MaxRGBDiff": 4.0,
+          "commonRGB8Changed": 51,
+          "originalVisible": 2350,
+          "lodVisible": 2350
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 0.9964971276446686,
+          "commonMaskMeanMaxRGBDiff": 0.6500281214848144,
+          "commonP95MaxRGBDiff": 4.0,
+          "commonRGB8Changed": 171,
+          "originalVisible": 7137,
+          "lodVisible": 7112
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 0.9993615662907002,
+          "commonMaskMeanMaxRGBDiff": 0.4223807495741056,
+          "commonP95MaxRGBDiff": 3.0,
+          "commonRGB8Changed": 176,
+          "originalVisible": 9395,
+          "lodVisible": 9395
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonicalFile": "curved-grade-separated-road-stair-transfer.glb",
+      "canonicalSHA256": "10bcb8f2ab467428db35e84e4d4a497e0f2d8bf74a430c5a516307412040607d",
+      "variantFile": "curved-grade-separated-road-stair-transfer-far-lod.glb",
+      "variantSHA256": "f8014d8687593f7f7812d98d75685456475511034e3704ce8d99301dd964964b",
+      "canonicalTriangles": 10488,
+      "variantTriangles": 7600,
+      "triangleReductionPercent": 27.536231884057973,
+      "canonicalLocalBoundsMaxChangeM": 0.0073680877685546875,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 0.9970674486803519,
+          "commonMaskMeanMaxRGBDiff": 0.37058823529411766,
+          "commonP95MaxRGBDiff": 1.0,
+          "commonRGB8Changed": 24,
+          "originalVisible": 2728,
+          "lodVisible": 2720
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 0.9995214166068438,
+          "commonMaskMeanMaxRGBDiff": 0.31936796744074697,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 58,
+          "originalVisible": 4177,
+          "lodVisible": 4179
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 0.9995387879346924,
+          "commonMaskMeanMaxRGBDiff": 0.32622739018087854,
+          "commonP95MaxRGBDiff": 1.0,
+          "commonRGB8Changed": 96,
+          "originalVisible": 10840,
+          "lodVisible": 10837
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 0.9995213593394758,
+          "commonMaskMeanMaxRGBDiff": 0.33826170238237757,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 210,
+          "originalVisible": 16712,
+          "lodVisible": 16708
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonicalFile": "double-descent-split-level-terrace-gateway.glb",
+      "canonicalSHA256": "2f16d847d7e18a7e68a037cfa5e6a0de82bd7f22ea096e11b4350be159332864",
+      "variantFile": "double-descent-split-level-terrace-gateway-far-lod.glb",
+      "variantSHA256": "86e3158cb9a0140e3b27d1678033f4b964706cff413813696b958ccf90fbcdbc",
+      "canonicalTriangles": 13036,
+      "variantTriangles": 5724,
+      "triangleReductionPercent": 56.090825406566424,
+      "canonicalLocalBoundsMaxChangeM": 0.0060291290283203125,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 0.9985021786492375,
+          "commonMaskMeanMaxRGBDiff": 0.5197054411564161,
+          "commonP95MaxRGBDiff": 4.0,
+          "commonRGB8Changed": 129,
+          "originalVisible": 7344,
+          "lodVisible": 7333
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 0.9992304732589458,
+          "commonMaskMeanMaxRGBDiff": 0.3394301116673084,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 82,
+          "originalVisible": 5197,
+          "lodVisible": 5195
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 0.9991485013623979,
+          "commonMaskMeanMaxRGBDiff": 0.44813362877109253,
+          "commonP95MaxRGBDiff": 3.0,
+          "commonRGB8Changed": 426,
+          "originalVisible": 29360,
+          "lodVisible": 29335
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 0.9998780562160844,
+          "commonMaskMeanMaxRGBDiff": 0.37294957009573754,
+          "commonP95MaxRGBDiff": 1.0,
+          "commonRGB8Changed": 274,
+          "originalVisible": 16401,
+          "lodVisible": 16399
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonicalFile": "wraparound-corner-gallery-stair-bearing.glb",
+      "canonicalSHA256": "e1dfcec443a896482640b9cdf5bf2d8d4fc228577d6473875557e5ed021e301b",
+      "variantFile": "wraparound-corner-gallery-stair-bearing-far-lod.glb",
+      "variantSHA256": "ff037031fbc62b0971a4982b791e1c0973101b18eaac204ece1b25026ed8d059",
+      "canonicalTriangles": 8104,
+      "variantTriangles": 4392,
+      "triangleReductionPercent": 45.80454096742349,
+      "canonicalLocalBoundsMaxChangeM": 0.0,
+      "embeddedPBRTextureBytesExact": true,
+      "sameCanonicalProjection": true,
+      "tests": [
+        {
+          "W": 128,
+          "H": 108,
+          "view": "front",
+          "silhouetteIoU": 1.0,
+          "commonMaskMeanMaxRGBDiff": 0.32439879759519036,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 42,
+          "originalVisible": 3992,
+          "lodVisible": 3992
+        },
+        {
+          "W": 128,
+          "H": 108,
+          "view": "oblique",
+          "silhouetteIoU": 0.9995284501729016,
+          "commonMaskMeanMaxRGBDiff": 0.31011165277559366,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 70,
+          "originalVisible": 6360,
+          "lodVisible": 6361
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "front",
+          "silhouetteIoU": 0.9991849529780564,
+          "commonMaskMeanMaxRGBDiff": 0.3095940264792621,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 157,
+          "originalVisible": 15950,
+          "lodVisible": 15937
+        },
+        {
+          "W": 256,
+          "H": 192,
+          "view": "oblique",
+          "silhouetteIoU": 0.9995033770361541,
+          "commonMaskMeanMaxRGBDiff": 0.285501341548246,
+          "commonP95MaxRGBDiff": 0.0,
+          "commonRGB8Changed": 218,
+          "originalVisible": 20129,
+          "lodVisible": 20133
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "triangleReductionPercent": 45.58428375231385
+}

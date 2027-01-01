@@ -1,0 +1,74 @@
+[
+  {
+    "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+    "sha256": "f11968ff3ef625bb5d0ef81d753a68f56b7af94077bbb16a76f22c2d18ca8391",
+    "triangles": 3724,
+    "bytes": 1468020,
+    "materialPrimitives": 12,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.25,
+        0.0,
+        -5.617499828338623
+      ],
+      [
+        11.25,
+        9.739999771118164,
+        5.617499828338623
+      ]
+    ]
+  },
+  {
+    "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+    "sha256": "f727ca2451addb4efcc6c1b89cad265ff39b6f42e0f15b607cc62c8b11cae53a",
+    "triangles": 4028,
+    "bytes": 1277324,
+    "materialPrimitives": 10,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.800000190734863,
+        0.0,
+        -3.9175000190734863
+      ],
+      [
+        7.800000190734863,
+        3.1801297664642334,
+        3.9175000190734863
+      ]
+    ]
+  },
+  {
+    "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+    "sha256": "839d24b119555d9cd3eb2a793909396420289689080febb1ec0d63dff6921794",
+    "triangles": 5440,
+    "bytes": 1719200,
+    "materialPrimitives": 9,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.024999618530273,
+        0.0,
+        -4.869999885559082
+      ],
+      [
+        4.699999809265137,
+        13.413875579833984,
+        4.869999885559082
+      ]
+    ]
+  }
+]

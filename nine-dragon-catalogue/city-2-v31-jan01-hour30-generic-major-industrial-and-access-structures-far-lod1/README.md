@@ -1,0 +1,5 @@
+# Optional existing-model far LOD
+
+Three optional lower-detail variants of three canonical industrial structures: overhead crane runway, shipwright keel cradle, splayed mast bearing cradle. No new model designs or original city installation. They preserve generic local role counts, all embedded PBR texture bytes, all material/binding values and the predeclared local clearance/first-hit checks. Minor bevel and circular tessellation reductions only. The canonical binaries remain the near-detail default.
+
+The combined original 22,480 triangles reduce to 13,192 (41.32% fewer). All 75 actual export local role checks pass; conservative AABB gap and broad coplanar diagnostics pass. Actual matched CPU triangle render tests use the exact original base model framing at 240 and 120 pixel widths, with both front and oblique viewpoints. Minimum silhouette weighted IoU 0.99331, worst weighted mean max RGB8 1.25, worst p95 max RGB8 7. This is a static offline quality metric, not a game fps or device-performance benchmark. Original game placement and collision are untested.

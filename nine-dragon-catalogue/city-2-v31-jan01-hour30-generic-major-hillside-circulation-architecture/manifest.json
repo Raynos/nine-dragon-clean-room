@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored standalone major hillside circulation architecture art design families, generic local metres. No source game data, source geometry, source identity, placement, exact source fit, navigation or game integration. Standard glTF binary meshes with embedded periodic PBR base-color, tangent normal and occlusion/roughness/metallic maps.",
+  "distinctDesignFamilies": 5,
+  "triangles": 66988,
+  "bytes": 8139100,
+  "models": [
+    {
+      "file": "offset-dual-scissor-stair-spine.glb",
+      "sha256": "09d1245ab02c749409deca2e8dd2fcfa8ca890fef709332cc5685bee83ab8813",
+      "triangles": 25928,
+      "bytes": 2458256,
+      "localBounds": [
+        [
+          -9.319499969482422,
+          -0.29174739122390747,
+          -5.3495001792907715
+        ],
+        [
+          9.319499969482422,
+          18.7450008392334,
+          5.3495001792907715
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "hybrid-plank-iron-stone-cliff-route.glb",
+      "sha256": "a5b2982cb5b67a37069d67aedf113c6cb455fa8758688e441d7d3b5395a96e62",
+      "triangles": 9432,
+      "bytes": 1477044,
+      "localBounds": [
+        [
+          -18.690500259399414,
+          -0.10000000149011612,
+          -3.625
+        ],
+        [
+          22.420000076293945,
+          13.795000076293945,
+          3.625
+        ]
+      ],
+      "materials": 16
+    },
+    {
+      "file": "curved-grade-separated-road-stair-transfer.glb",
+      "sha256": "10bcb8f2ab467428db35e84e4d4a497e0f2d8bf74a430c5a516307412040607d",
+      "triangles": 10488,
+      "bytes": 1561520,
+      "localBounds": [
+        [
+          -17.41079330444336,
+          -0.10000000149011612,
+          -3.799999952316284
+        ],
+        [
+          17.41079330444336,
+          12.805000305175781,
+          12.204999923706055
+        ]
+      ],
+      "materials": 14
+    },
+    {
+      "file": "double-descent-split-level-terrace-gateway.glb",
+      "sha256": "2f16d847d7e18a7e68a037cfa5e6a0de82bd7f22ea096e11b4350be159332864",
+      "triangles": 13036,
+      "bytes": 1472008,
+      "localBounds": [
+        [
+          -13.699999809265137,
+          -0.10000000149011612,
+          -14.199999809265137
+        ],
+        [
+          12.5,
+          14.744999885559082,
+          16.0
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "wraparound-corner-gallery-stair-bearing.glb",
+      "sha256": "e1dfcec443a896482640b9cdf5bf2d8d4fc228577d6473875557e5ed021e301b",
+      "triangles": 8104,
+      "bytes": 1170272,
+      "localBounds": [
+        [
+          -17.350000381469727,
+          -0.10000000149011612,
+          -14.100000381469727
+        ],
+        [
+          9.876399993896484,
+          11.479999542236328,
+          7.324999809265137
+        ]
+      ],
+      "materials": 12
+    }
+  ]
+}

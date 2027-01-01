@@ -1,0 +1,171 @@
+{
+  "scope": "Three far-only optional generic source-neutral minor bevel and circular tessellation optimized variants of three approved dense industrial families. Existing local component counts and roles, material factors and exact actual texture map payloads identical; original source city collision, fit, gameplay and FPS not asserted. Two other base designs need no forced extra LOD.",
+  "newDesignCount": 0,
+  "existingDesignVariantCount": 3,
+  "baseTriangles": 22480,
+  "lod1Triangles": 13192,
+  "triangleReductionPercent": 41.31672597864768,
+  "allLocalRoleSATAndFirstHit75Passed": true,
+  "noBroadSameDirectionCoplanarGroups": true,
+  "noGrossDetachedComponentAABBGap": true,
+  "allEmbeddedBaseNormalORMMapsExact": true,
+  "allFixedOriginalCameraVisualGatesPass": true,
+  "minimumWeightedIoU": 0.9933096766471863,
+  "maximumWeightedUnionMeanRGB8": 1.2461687326431274,
+  "maximumUnionP95RGB8": 7.0,
+  "models": [
+    {
+      "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+      "baseSHA256": "be9914f18a0d5544a3a3c24c4ee9d3c655f576e01254dedf59ccc30e2b191b01",
+      "lod1SHA256": "f11968ff3ef625bb5d0ef81d753a68f56b7af94077bbb16a76f22c2d18ca8391",
+      "baseTriangles": 5868,
+      "lod1Triangles": 3724,
+      "triangleReductionPercent": 36.5371506475801,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.3812529444694519,
+              "unionP95MaxRGB": 2.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 1.0,
+              "weightedUnionMeanMaxRGB": 0.35331061482429504,
+              "unionP95MaxRGB": 1.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9969462156295776,
+              "weightedUnionMeanMaxRGB": 0.5398843884468079,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9968802332878113,
+              "weightedUnionMeanMaxRGB": 0.46372032165527344,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+      "baseSHA256": "495d40967d17706f351837e2a784f15bd544073ed55244405105687d8c9182e6",
+      "lod1SHA256": "f727ca2451addb4efcc6c1b89cad265ff39b6f42e0f15b607cc62c8b11cae53a",
+      "baseTriangles": 6620,
+      "lod1Triangles": 4028,
+      "triangleReductionPercent": 39.15407854984895,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9999631643295288,
+              "weightedUnionMeanMaxRGB": 0.8523175120353699,
+              "unionP95MaxRGB": 4.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9999529719352722,
+              "weightedUnionMeanMaxRGB": 0.7748995423316956,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9933096766471863,
+              "weightedUnionMeanMaxRGB": 1.2461687326431274,
+              "unionP95MaxRGB": 7.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9933329224586487,
+              "weightedUnionMeanMaxRGB": 1.0642427206039429,
+              "unionP95MaxRGB": 4.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+      "baseSHA256": "5945e160d83aa65b7a4b177dbe05017dd01eb07c564686914f2d2ae410a670ec",
+      "lod1SHA256": "839d24b119555d9cd3eb2a793909396420289689080febb1ec0d63dff6921794",
+      "baseTriangles": 9992,
+      "lod1Triangles": 5440,
+      "triangleReductionPercent": 45.5564451561249,
+      "allFixedProjectionVisualGatesPass": true,
+      "views": [
+        {
+          "view": "front",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9977717995643616,
+              "weightedUnionMeanMaxRGB": 0.5707830786705017,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9977783560752869,
+              "weightedUnionMeanMaxRGB": 0.4453996419906616,
+              "unionP95MaxRGB": 2.0,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "view": "oblique",
+          "sameBaseOriginalBounds": true,
+          "measurements": [
+            {
+              "farWidth": 240,
+              "objectSilhouetteWeightedIoU": 0.9973353147506714,
+              "weightedUnionMeanMaxRGB": 0.5185526013374329,
+              "unionP95MaxRGB": 3.0,
+              "pass": true
+            },
+            {
+              "farWidth": 120,
+              "objectSilhouetteWeightedIoU": 0.9975031018257141,
+              "weightedUnionMeanMaxRGB": 0.3888707160949707,
+              "unionP95MaxRGB": 2.0,
+              "pass": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

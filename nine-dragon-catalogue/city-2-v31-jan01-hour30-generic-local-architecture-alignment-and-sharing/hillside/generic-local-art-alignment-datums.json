@@ -1,0 +1,1210 @@
+{
+  "scope": "Actual binary verified visual-only generic local alignment datums, conventional independently authored local metre dimensions. Not source fit, installed placement, collisions, structural/physical bearing or navigation. Actual source/world alignment must be established separately.",
+  "newDesignFamilies": 0,
+  "totalTopAlignmentPoints": 29,
+  "totalUndersideAlignmentPoints": 40,
+  "models": [
+    {
+      "file": "offset-dual-scissor-stair-spine.glb",
+      "actualModelSha256": "09d1245ab02c749409deca2e8dd2fcfa8ca890fef709332cc5685bee83ab8813",
+      "visualLocalTopAlignment": [
+        {
+          "name": "low-west-turn",
+          "authoredGenericLocalXYZ": [
+            -6.75,
+            1.0,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3500000000000001,
+            "worldHit": [
+              -6.75,
+              1.0,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "low-east-turn",
+          "authoredGenericLocalXYZ": [
+            6.75,
+            1.0,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3500000000000001,
+            "worldHit": [
+              6.75,
+              1.0,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "high-west-turn",
+          "authoredGenericLocalXYZ": [
+            -6.75,
+            17.6,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3499996185302763,
+            "worldHit": [
+              -6.75,
+              17.600000381469727,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "high-east-turn",
+          "authoredGenericLocalXYZ": [
+            6.75,
+            17.6,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3499996185302763,
+            "worldHit": [
+              6.75,
+              17.600000381469727,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "mid-west-turn",
+          "authoredGenericLocalXYZ": [
+            -6.75,
+            9.3,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.349999809265137,
+            "worldHit": [
+              -6.75,
+              9.300000190734863,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "mid-east-turn",
+          "authoredGenericLocalXYZ": [
+            6.75,
+            9.3,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.349999809265137,
+            "worldHit": [
+              6.75,
+              9.300000190734863,
+              0.0
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "visualLocalUndersideAlignment": [
+        {
+          "authoredGenericLocalXZ": [
+            -8.25,
+            -4.28
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.899999998509884,
+            "worldHit": [
+              -8.25,
+              -0.10000000149011601,
+              -4.28
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -8.25,
+            4.28
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.899999998509884,
+            "worldHit": [
+              -8.25,
+              -0.10000000149011601,
+              4.28
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            8.25,
+            -4.28
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.899999998509884,
+            "worldHit": [
+              8.25,
+              -0.10000000149011601,
+              -4.28
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            8.25,
+            4.28
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.899999998509884,
+            "worldHit": [
+              8.25,
+              -0.10000000149011601,
+              4.28
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "hybrid-plank-iron-stone-cliff-route.glb",
+      "actualModelSha256": "a5b2982cb5b67a37069d67aedf113c6cb455fa8758688e441d7d3b5395a96e62",
+      "visualLocalTopAlignment": [
+        {
+          "name": "low-plank",
+          "authoredGenericLocalXYZ": [
+            -15.85,
+            2.25,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "wood_pale_worn",
+            "distance": 0.35000000000000003,
+            "worldHit": [
+              -15.85,
+              2.25,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "low-plank-approach",
+          "authoredGenericLocalXYZ": [
+            -12.0,
+            2.25,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "trestle_wood",
+            "distance": 0.35000000000000003,
+            "worldHit": [
+              -12.0,
+              2.25,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "middle-stone",
+          "authoredGenericLocalXYZ": [
+            5.02,
+            7.36,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.34999986648559567,
+            "worldHit": [
+              5.02,
+              7.360000133514404,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "upper-stone",
+          "authoredGenericLocalXYZ": [
+            20.32,
+            12.65,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3500003814697266,
+            "worldHit": [
+              20.32,
+              12.649999618530273,
+              0.0
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "visualLocalUndersideAlignment": [
+        {
+          "authoredGenericLocalXZ": [
+            -17.0,
+            0.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -17.0,
+              -0.10000000149011612,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -8.0,
+            0.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -8.0,
+              -0.10000000149011623,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -4.0,
+            -1.15
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -4.0,
+              -0.10000000149011612,
+              -1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -4.0,
+            1.15
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -4.0,
+              -0.10000000149011612,
+              1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            1.1,
+            -1.15
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              1.1,
+              -0.10000000149011612,
+              -1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            1.1,
+            1.15
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              1.1,
+              -0.10000000149011612,
+              1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            9.0,
+            0.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              9.0,
+              -0.10000000149011623,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            13.2,
+            0.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              13.2,
+              -0.10000000149011623,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            17.0,
+            0.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              17.0,
+              -0.10000000149011623,
+              0.0
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "curved-grade-separated-road-stair-transfer.glb",
+      "actualModelSha256": "10bcb8f2ab467428db35e84e4d4a497e0f2d8bf74a430c5a516307412040607d",
+      "visualLocalTopAlignment": [
+        {
+          "name": "road-left-end",
+          "authoredGenericLocalXYZ": [
+            -13.97310345973484,
+            11.56,
+            -0.06369120471513146
+          ],
+          "actualBinaryHit": {
+            "material": "grey_roadstone",
+            "distance": 0.34999958038330076,
+            "worldHit": [
+              -13.97310345973484,
+              11.5600004196167,
+              -0.06369120471513146
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "road-right-end",
+          "authoredGenericLocalXYZ": [
+            13.97310345973484,
+            11.56,
+            -0.06369120471513146
+          ],
+          "actualBinaryHit": {
+            "material": "grey_roadstone",
+            "distance": 0.3499995803833009,
+            "worldHit": [
+              13.97310345973484,
+              11.5600004196167,
+              -0.06369120471513146
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "lower-stair-landing",
+          "authoredGenericLocalXYZ": [
+            -13.7,
+            0.65,
+            -1.2
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3500000238418579,
+            "worldHit": [
+              -13.7,
+              0.6499999761581421,
+              -1.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "middle-stair-landing",
+          "authoredGenericLocalXYZ": [
+            1.02,
+            7.1,
+            -1.2
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.350000095367431,
+            "worldHit": [
+              1.02,
+              7.099999904632568,
+              -1.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "upper-connection",
+          "authoredGenericLocalXYZ": [
+            1.02,
+            11.66,
+            5.16
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.35000015258789036,
+            "worldHit": [
+              1.02,
+              11.65999984741211,
+              5.16
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "open-low-cross-street",
+          "authoredGenericLocalXYZ": [
+            0,
+            0.58,
+            10
+          ],
+          "actualBinaryHit": {
+            "material": "grey_roadstone",
+            "distance": 0.3500000166893005,
+            "worldHit": [
+              0.0,
+              0.5799999833106995,
+              10.0
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "visualLocalUndersideAlignment": [
+        {
+          "authoredGenericLocalXZ": [
+            -13.041327331551345,
+            1.4691369944836712
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -13.041327331551345,
+              -0.10000000149011623,
+              1.4691369944836712
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -7.538789594830542,
+            6.600336446017604
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -7.538789594830542,
+              -0.10000000149011623,
+              6.600336446017604
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            7.538789594830542,
+            6.600336446017604
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              7.538789594830542,
+              -0.10000000149011623,
+              6.600336446017604
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            13.041327331551345,
+            1.4691369944836712
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              13.041327331551345,
+              -0.10000000149011623,
+              1.4691369944836712
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -7.0,
+            -1.2
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -7.0,
+              -0.10000000149011612,
+              -1.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            1.02,
+            -1.8
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              1.02,
+              -0.10000000149011623,
+              -1.8
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            1.02,
+            1.5
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098837,
+            "worldHit": [
+              1.02,
+              -0.10000000149011634,
+              1.5
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "double-descent-split-level-terrace-gateway.glb",
+      "actualModelSha256": "2f16d847d7e18a7e68a037cfa5e6a0de82bd7f22ea096e11b4350be159332864",
+      "visualLocalTopAlignment": [
+        {
+          "name": "top-street-center",
+          "authoredGenericLocalXYZ": [
+            0,
+            13.64,
+            -11.0
+          ],
+          "actualBinaryHit": {
+            "material": "worn_terracotta_tile",
+            "distance": 0.3499996566772463,
+            "worldHit": [
+              0.0,
+              13.640000343322754,
+              -11.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "upper-turn-pad",
+          "authoredGenericLocalXYZ": [
+            -11.9,
+            13.6,
+            -7.1
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3499996185302727,
+            "worldHit": [
+              -11.9,
+              13.600000381469727,
+              -7.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "mid-street-center",
+          "authoredGenericLocalXYZ": [
+            0,
+            7.49,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "worn_terracotta_tile",
+            "distance": 0.3500002288818358,
+            "worldHit": [
+              0.0,
+              7.489999771118164,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "middle-north-turn",
+          "authoredGenericLocalXYZ": [
+            10.1,
+            7.45,
+            -4.5
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3500001907348631,
+            "worldHit": [
+              10.1,
+              7.449999809265137,
+              -4.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "middle-south-turn",
+          "authoredGenericLocalXYZ": [
+            10.15,
+            7.45,
+            4.0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.35000019073486305,
+            "worldHit": [
+              10.15,
+              7.449999809265137,
+              4.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "lower-turn",
+          "authoredGenericLocalXYZ": [
+            -11.8,
+            1.35,
+            9.0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.34999997615814227,
+            "worldHit": [
+              -11.8,
+              1.350000023841858,
+              9.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "lower-street-center",
+          "authoredGenericLocalXYZ": [
+            0,
+            1.39,
+            12.8
+          ],
+          "actualBinaryHit": {
+            "material": "worn_terracotta_tile",
+            "distance": 0.3500000143051145,
+            "worldHit": [
+              0.0,
+              1.3899999856948853,
+              12.8
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "visualLocalUndersideAlignment": [
+        {
+          "authoredGenericLocalXZ": [
+            -10.3,
+            -11.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -10.3,
+              -0.10000000149011612,
+              -11.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            10.3,
+            -11.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              10.3,
+              -0.10000000149011612,
+              -11.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -10.3,
+            0.05
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -10.3,
+              -0.10000000149011623,
+              0.05
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            10.3,
+            0.05
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              10.3,
+              -0.10000000149011623,
+              0.05
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -5.5,
+            1.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -5.5,
+              -0.10000000149011612,
+              1.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            5.5,
+            1.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              5.5,
+              -0.10000000149011612,
+              1.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -11.9,
+            -7.1
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -11.9,
+              -0.10000000149011623,
+              -7.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            10.1,
+            -4.5
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              10.1,
+              -0.10000000149011623,
+              -4.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            10.15,
+            4.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              10.15,
+              -0.10000000149011623,
+              4.0
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "wraparound-corner-gallery-stair-bearing.glb",
+      "actualModelSha256": "e1dfcec443a896482640b9cdf5bf2d8d4fc228577d6473875557e5ed021e301b",
+      "visualLocalTopAlignment": [
+        {
+          "name": "low-side-approach",
+          "authoredGenericLocalXYZ": [
+            -16.5,
+            0.72,
+            -13.75
+          ],
+          "actualBinaryHit": {
+            "material": "grey_roadstone",
+            "distance": 0.3499999713897703,
+            "worldHit": [
+              -16.5,
+              0.7200000286102295,
+              -13.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "lower-turn",
+          "authoredGenericLocalXYZ": [
+            -5.5,
+            4.16,
+            -12
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.3500001525878904,
+            "worldHit": [
+              -5.5,
+              4.159999847412109,
+              -12.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "upper-gallery-connection",
+          "authoredGenericLocalXYZ": [
+            -5.5,
+            7.7,
+            -3.03
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.350000190734864,
+            "worldHit": [
+              -5.5,
+              7.699999809265137,
+              -3.03
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "front-gallery",
+          "authoredGenericLocalXYZ": [
+            0,
+            7.7,
+            4.65
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.350000190734864,
+            "worldHit": [
+              0.0,
+              7.699999809265137,
+              4.65
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "west-gallery",
+          "authoredGenericLocalXYZ": [
+            -6.5,
+            7.7,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.350000190734864,
+            "worldHit": [
+              -6.5,
+              7.699999809265137,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "name": "east-gallery",
+          "authoredGenericLocalXYZ": [
+            6.5,
+            7.7,
+            0
+          ],
+          "actualBinaryHit": {
+            "material": "warm_street_stone",
+            "distance": 0.350000190734864,
+            "worldHit": [
+              6.5,
+              7.699999809265137,
+              0.0
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "visualLocalUndersideAlignment": [
+        {
+          "authoredGenericLocalXZ": [
+            -8.8,
+            5.8
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -8.8,
+              -0.10000000149011623,
+              5.8
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -4.8,
+            5.8
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -4.8,
+              -0.10000000149011623,
+              5.8
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            4.8,
+            5.8
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              4.8,
+              -0.10000000149011623,
+              5.8
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            8.8,
+            5.8
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              8.8,
+              -0.10000000149011623,
+              5.8
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -8.3,
+            -2.55
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -8.3,
+              -0.10000000149011612,
+              -2.55
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -8.3,
+            1.2
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -8.3,
+              -0.10000000149011623,
+              1.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            8.3,
+            -2.55
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              8.3,
+              -0.10000000149011612,
+              -2.55
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            8.3,
+            1.2
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              8.3,
+              -0.10000000149011623,
+              1.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -12.0,
+            -12.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098838,
+            "worldHit": [
+              -12.0,
+              -0.10000000149011623,
+              -12.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -5.5,
+            -12.0
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -5.5,
+              -0.10000000149011612,
+              -12.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "authoredGenericLocalXZ": [
+            -5.5,
+            -7.1
+          ],
+          "actualBinaryUndersideHit": {
+            "material": "damp_masonry",
+            "distance": 0.8999999985098839,
+            "worldHit": [
+              -5.5,
+              -0.10000000149011612,
+              -7.1
+            ]
+          },
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

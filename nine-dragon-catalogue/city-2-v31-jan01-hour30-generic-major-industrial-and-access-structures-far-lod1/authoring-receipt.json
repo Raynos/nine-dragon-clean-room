@@ -1,0 +1,131 @@
+[
+  {
+    "file": "high-overhead-industrial-crane-runway-and-static-crossbeam-gantry.glb",
+    "sha256": "f11968ff3ef625bb5d0ef81d753a68f56b7af94077bbb16a76f22c2d18ca8391",
+    "components": 241,
+    "componentClosedPositiveVolume": true,
+    "triangles": 3724,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -11.25,
+        0.0,
+        -5.617500000000001
+      ],
+      [
+        11.25,
+        9.739999999999998,
+        5.617500000000001
+      ]
+    ],
+    "bytes": 1468020,
+    "roles": {
+      "large masonry crane runway support foot": 8,
+      "square weathered concrete crane pier plinth": 8,
+      "continuous tall industrial runway structural upright web": 8,
+      "continuous tall industrial runway structural upright flange": 16,
+      "cast rail bearing pedestal collar": 8,
+      "large runway upright column head": 8,
+      "deep transverse industrial runway knee brace": 16,
+      "visible industrial foundation-column connection strap": 16,
+      "continuous deep longitudinal elevated crane runway girder web": 2,
+      "continuous deep longitudinal elevated crane runway girder flange": 4,
+      "continuous polished crane-top industrial guide rail": 2,
+      "continuous rail foot mounting plate": 2,
+      "wide repeating machine runway bearing clip": 48,
+      "outer-plane structural diagonal stiffener": 6,
+      "continuous upper outer service ledge": 2,
+      "structural lower ledge bearing bracket": 8,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 52,
+      "balcony newel": 4,
+      "deep paired overhead static cross-span gantry beam web": 2,
+      "deep paired overhead static cross-span gantry beam flange": 4,
+      "massive static crossbeam wheel carriage housing": 4,
+      "crossbeam top bearing collar plate": 4,
+      "interconnected static crane crossbeam lateral tie": 5
+    }
+  },
+  {
+    "file": "shipwright-open-keel-cradle-and-rib-form-service-support.glb",
+    "sha256": "f727ca2451addb4efcc6c1b89cad265ff39b6f42e0f15b607cc62c8b11cae53a",
+    "components": 277,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4028,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -7.8,
+        0.0,
+        -3.9175
+      ],
+      [
+        7.8,
+        3.1801297695485085,
+        3.9175
+      ]
+    ],
+    "bytes": 1277324,
+    "roles": {
+      "long grounded shipyard timber base sill": 2,
+      "central dressed stone keel block grounded foot": 7,
+      "adjustable heavy timber keel load block": 7,
+      "paired crosswise heavy timber cradle bearer": 7,
+      "continuous heavy curved shipwright rib-form support segment": 56,
+      "large grounded outer cradle bearing diagonal": 14,
+      "cast shipwright rib bearing bracket": 14,
+      "stone outside timber scaffold foot": 14,
+      "scaffold load-bearing upright": 14,
+      "large shipwright scaffold cast joining plate": 28,
+      "long external shipwright work platform structural plank bed": 2,
+      "individual external workshop deck timber plank": 56,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 38,
+      "balcony newel": 4,
+      "outer workshop deck cross-braced scaffold stay": 8,
+      "long heavy keel-cradle lateral lower tie": 2
+    }
+  },
+  {
+    "file": "paired-splayed-mast-stay-and-open-wheel-bearing-cradle.glb",
+    "sha256": "839d24b119555d9cd3eb2a793909396420289689080febb1ec0d63dff6921794",
+    "components": 62,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5440,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -8.025,
+        0.0,
+        -4.87
+      ],
+      [
+        4.7,
+        13.413875343239226,
+        4.87
+      ]
+    ],
+    "bytes": 1719200,
+    "roles": {
+      "heavy wheel side mast foundation plinth": 4,
+      "massive cast tapered wheel-leg bearing shoe": 4,
+      "great splayed wheel-side compressive bearing leg": 4,
+      "visible supplementary massive wheel-bearing structural knee": 4,
+      "large upper side-bearing structural copper collar": 4,
+      "outer open hollow wheel axle bearing collar": 2,
+      "inner open bronze axle sleeve collar": 2,
+      "visible circular bearing mount face": 4,
+      "massive rear side stay anchor foundation": 2,
+      "cast rear stay anchor connection block": 2,
+      "enormous paired wheel stay mast": 2,
+      "heavy mast binding hemp ring turns": 18,
+      "heavy external rope tension stay to anchored mast": 2,
+      "second visible side rope return stay": 2,
+      "rear mast basal structural diagonal": 2,
+      "side mast giant lateral bearing brace": 2,
+      "high mast head transverse structural tie": 2
+    }
+  }
+]

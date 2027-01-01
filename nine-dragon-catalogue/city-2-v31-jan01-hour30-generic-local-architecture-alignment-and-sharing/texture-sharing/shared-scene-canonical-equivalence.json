@@ -1,0 +1,66 @@
+{
+  "scope": "Actual source-neutral canonical standard GLB multi-scene collection; exact canonical geometry accessor/material/image/sampler semantics, no model families added. Static file-size comparison only, no installed game/loader/GPU/runtime claim.",
+  "newDesignFamilies": 0,
+  "originalCanonicalFamilies": 5,
+  "originalCanonicalFileBytes": 8139100,
+  "sharedMultiSceneFileBytes": 6089092,
+  "encodedWholeCollectionReductionPercent": 25.187158285314105,
+  "sharedSHA256": "f24a12120c4c41242280e2f36e63085dbef26715bc719cb2c6a099364f521726",
+  "exactCanonicalImageReferences": 189,
+  "sharedUniqueImageRefs": 57,
+  "originalMaterialRefs": 63,
+  "sharedMaterialRefs": 19,
+  "allOriginalSourceIndependentCanonicalSemanticBytesExact": true,
+  "models": [
+    {
+      "canonicalFile": "offset-dual-scissor-stair-spine.glb",
+      "canonicalSHA256": "09d1245ab02c749409deca2e8dd2fcfa8ca890fef709332cc5685bee83ab8813",
+      "sharedScene": 0,
+      "sceneName": "offset-dual-scissor-stair-spine",
+      "exactOriginalPrimitives": 9,
+      "exactAttributeAndIndexAccessors": 45,
+      "exactAttributeAndIndexBytes": 2041584,
+      "allMaterialImageSamplerSemanticsExact": true
+    },
+    {
+      "canonicalFile": "hybrid-plank-iron-stone-cliff-route.glb",
+      "canonicalSHA256": "a5b2982cb5b67a37069d67aedf113c6cb455fa8758688e441d7d3b5395a96e62",
+      "sharedScene": 1,
+      "sceneName": "hybrid-plank-iron-stone-cliff-route",
+      "exactOriginalPrimitives": 16,
+      "exactAttributeAndIndexAccessors": 80,
+      "exactAttributeAndIndexBytes": 716064,
+      "allMaterialImageSamplerSemanticsExact": true
+    },
+    {
+      "canonicalFile": "curved-grade-separated-road-stair-transfer.glb",
+      "canonicalSHA256": "10bcb8f2ab467428db35e84e4d4a497e0f2d8bf74a430c5a516307412040607d",
+      "sharedScene": 2,
+      "sceneName": "curved-grade-separated-road-stair-transfer",
+      "exactOriginalPrimitives": 14,
+      "exactAttributeAndIndexAccessors": 70,
+      "exactAttributeAndIndexBytes": 895672,
+      "allMaterialImageSamplerSemanticsExact": true
+    },
+    {
+      "canonicalFile": "double-descent-split-level-terrace-gateway.glb",
+      "canonicalSHA256": "2f16d847d7e18a7e68a037cfa5e6a0de82bd7f22ea096e11b4350be159332864",
+      "sharedScene": 3,
+      "sceneName": "double-descent-split-level-terrace-gateway",
+      "exactOriginalPrimitives": 12,
+      "exactAttributeAndIndexAccessors": 60,
+      "exactAttributeAndIndexBytes": 879456,
+      "allMaterialImageSamplerSemanticsExact": true
+    },
+    {
+      "canonicalFile": "wraparound-corner-gallery-stair-bearing.glb",
+      "canonicalSHA256": "e1dfcec443a896482640b9cdf5bf2d8d4fc228577d6473875557e5ed021e301b",
+      "sharedScene": 4,
+      "sceneName": "wraparound-corner-gallery-stair-bearing",
+      "exactOriginalPrimitives": 12,
+      "exactAttributeAndIndexAccessors": 60,
+      "exactAttributeAndIndexBytes": 618776,
+      "allMaterialImageSamplerSemanticsExact": true
+    }
+  ]
+}

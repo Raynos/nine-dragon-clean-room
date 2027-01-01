@@ -1,0 +1,103 @@
+{
+  "scope": "Five lower-detail geometry variants of independently authored standalone major hillside circulation architecture art design families; zero new distinct design families relative to canonical bank, generic local metres. No source game data, source geometry, source identity, placement, exact source fit, navigation or game integration. Standard glTF binary meshes with embedded periodic PBR base-color, tangent normal and occlusion/roughness/metallic maps.",
+  "distinctDesignFamilies": 5,
+  "triangles": 36452,
+  "bytes": 6076296,
+  "models": [
+    {
+      "file": "offset-dual-scissor-stair-spine-far-lod.glb",
+      "sha256": "110ee3aa038e61950944c20da021daef69c4be7461ad7168399b8330ec012aec",
+      "triangles": 13832,
+      "bytes": 1587340,
+      "localBounds": [
+        [
+          -9.319499969482422,
+          -0.29174739122390747,
+          -5.3495001792907715
+        ],
+        [
+          9.319499969482422,
+          18.738971710205078,
+          5.3495001792907715
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "hybrid-plank-iron-stone-cliff-route-far-lod.glb",
+      "sha256": "1e45f81baa4dfa6fd7de91a48c75d010e071538edd6e77f863dcf8fd1b3b796c",
+      "triangles": 4904,
+      "bytes": 1171768,
+      "localBounds": [
+        [
+          -18.690500259399414,
+          -0.10000000149011612,
+          -3.625
+        ],
+        [
+          22.420000076293945,
+          13.788970947265625,
+          3.625
+        ]
+      ],
+      "materials": 16
+    },
+    {
+      "file": "curved-grade-separated-road-stair-transfer-far-lod.glb",
+      "sha256": "f8014d8687593f7f7812d98d75685456475511034e3704ce8d99301dd964964b",
+      "triangles": 7600,
+      "bytes": 1328208,
+      "localBounds": [
+        [
+          -17.403425216674805,
+          -0.10000000149011612,
+          -3.799999952316284
+        ],
+        [
+          17.403425216674805,
+          12.798971176147461,
+          12.204999923706055
+        ]
+      ],
+      "materials": 14
+    },
+    {
+      "file": "double-descent-split-level-terrace-gateway-far-lod.glb",
+      "sha256": "86e3158cb9a0140e3b27d1678033f4b964706cff413813696b958ccf90fbcdbc",
+      "triangles": 5724,
+      "bytes": 1066268,
+      "localBounds": [
+        [
+          -13.699999809265137,
+          -0.10000000149011612,
+          -14.199999809265137
+        ],
+        [
+          12.5,
+          14.738970756530762,
+          16.0
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "wraparound-corner-gallery-stair-bearing-far-lod.glb",
+      "sha256": "ff037031fbc62b0971a4982b791e1c0973101b18eaac204ece1b25026ed8d059",
+      "triangles": 4392,
+      "bytes": 922712,
+      "localBounds": [
+        [
+          -17.350000381469727,
+          -0.10000000149011612,
+          -14.100000381469727
+        ],
+        [
+          9.876399993896484,
+          11.479999542236328,
+          7.324999809265137
+        ]
+      ],
+      "materials": 12
+    }
+  ]
+}
