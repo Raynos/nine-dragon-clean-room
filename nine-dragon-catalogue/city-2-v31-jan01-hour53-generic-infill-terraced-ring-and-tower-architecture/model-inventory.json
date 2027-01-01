@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic occupied tower-gap infill, four-level white annular terrace bank, paired roof-pavilion shops, rock arcade and slanted approach, and paired tall market upper housing shells",
+  "newDesignFamilies": 5,
+  "triangleTotal": 280968,
+  "closedPositiveConstructionComponents": 17201,
+  "localOpeningAndRouteChecks": 1224,
+  "totalGLBBytes": 22270828,
+  "models": [
+    {
+      "file": "01-four-occupied-tower-gap-infill-wings.glb",
+      "sha256": "4e834f42b67bb528817e9d99d64fc92c02397c75b13ed4b8033af794166b8c36",
+      "bytes": 12139760,
+      "triangles": 166036,
+      "closedPositiveConstructionComponents": 10871,
+      "genericLocalOpeningAndRouteChecks": 696,
+      "embeddedOriginalProceduralPBRMaps": 32,
+      "localBoundsM": [
+        [
+          -14.294550895690918,
+          0.2199999988079071,
+          -11.10737133026123
+        ],
+        [
+          14.62724781036377,
+          50.959999084472656,
+          11.594721794128418
+        ]
+      ],
+      "actualGeometryDigest": "fd4749fc8bdd8374d96647eb9fac58d80a748387a32fa2f691c1bb906f069815",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-four-stepped-white-annular-retaining-terraces.glb",
+      "sha256": "7efce4ded1587faf108c61bcdcdff74af82a5efbeefcbded714c05e1bbec7ff5",
+      "bytes": 2050868,
+      "triangles": 19904,
+      "closedPositiveConstructionComponents": 531,
+      "genericLocalOpeningAndRouteChecks": 107,
+      "embeddedOriginalProceduralPBRMaps": 20,
+      "localBoundsM": [
+        [
+          -26.673582077026367,
+          -0.8100000023841858,
+          4.731095790863037
+        ],
+        [
+          26.673582077026367,
+          15.0138578414917,
+          30.799999237060547
+        ]
+      ],
+      "actualGeometryDigest": "8a333ca485a5874d1d40a966b760f113331d0c5c7ea05689483c6f30b89710a2",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-paired-shop-houses-and-raised-roof-pavilions.glb",
+      "sha256": "e6779506f3f3c7a8c4f3caf725bd0b7f34d127a49d7ae09c094710b824b0f058",
+      "bytes": 1037852,
+      "triangles": 8288,
+      "closedPositiveConstructionComponents": 340,
+      "genericLocalOpeningAndRouteChecks": 50,
+      "embeddedOriginalProceduralPBRMaps": 28,
+      "localBoundsM": [
+        [
+          -15.994999885559082,
+          0.09000000357627869,
+          -4.125
+        ],
+        [
+          16.25,
+          8.4350004196167,
+          4.309999942779541
+        ]
+      ],
+      "actualGeometryDigest": "73757c43ba3ced320eec799316503643a093e460c845f85325d031b7f41a552c",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-rock-arcade-and-slanted-bridge-arrival-landing.glb",
+      "sha256": "b4db5bf5007cf4557af3c32938774c23e4352b73d3b169c0ff48418e7753fea7",
+      "bytes": 564868,
+      "triangles": 3628,
+      "closedPositiveConstructionComponents": 113,
+      "genericLocalOpeningAndRouteChecks": 18,
+      "embeddedOriginalProceduralPBRMaps": 18,
+      "localBoundsM": [
+        [
+          -4.519999980926514,
+          -4.150000095367432,
+          -8.15999984741211
+        ],
+        [
+          7.420000076293945,
+          6.349999904632568,
+          30.350000381469727
+        ]
+      ],
+      "actualGeometryDigest": "84c2ecde310807d3dcdc64624c449cea914b45f1e2a86a0174961f51a7d0c4eb",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-paired-tall-market-upper-fa\u00e7ade-tower-shells.glb",
+      "sha256": "7fda5dd38c8c0fef0fc2f86437e84f47aebda635dc69533f9f16b1a95000b81c",
+      "bytes": 6477480,
+      "triangles": 83112,
+      "closedPositiveConstructionComponents": 5346,
+      "genericLocalOpeningAndRouteChecks": 353,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -17.69322395324707,
+          -0.7649704813957214,
+          -10.616908073425293
+        ],
+        [
+          14.76634693145752,
+          48.3650016784668,
+          11.53795337677002
+        ]
+      ],
+      "actualGeometryDigest": "66e2260eabfd00129051b7c08e282c71a6784620bf11507ec597d772d094c22d",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}
