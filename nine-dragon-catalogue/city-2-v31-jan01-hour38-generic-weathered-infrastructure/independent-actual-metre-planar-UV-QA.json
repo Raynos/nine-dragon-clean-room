@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "weathered-radial-fixed-door-passage-hall.glb",
+      "SHA256": "c4de6f6dc5a669305f6affe19ae8469a09f3c12f1f47f59c8d89a5b519a1af43",
+      "actualTriangles": 36544,
+      "sharedGeometryAccessorTuples": 15,
+      "actualPerNodeUVPrimitives": 432,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1376941514093124,
+        0.5818473016769778,
+        1.1318278862313196
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "weathered-fixed-red-mill-worker-shelter.glb",
+      "SHA256": "7699158021a58e26cd3ed72e42da9a0aad98c043e8a829007ed32d4bb2e461aa",
+      "actualTriangles": 33260,
+      "sharedGeometryAccessorTuples": 26,
+      "actualPerNodeUVPrimitives": 500,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366863107587643,
+        0.5696752706847887,
+        1.1318233443601469
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "weathered-monumental-flywheel-service-shed.glb",
+      "SHA256": "1510b51e05878c1671f7fe7acaa2e38a847ece7f1b72386970cfa429485f953f",
+      "actualTriangles": 48648,
+      "sharedGeometryAccessorTuples": 15,
+      "actualPerNodeUVPrimitives": 400,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1430658753554626,
+        0.6499929008030689,
+        0.6719187694002113
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "weathered-freight-exit-gatehouse-threshold.glb",
+      "SHA256": "63f11230a93ba6bcc3ce03aa42b167f7b76d6492494bd4cfa23a824ba90224a0",
+      "actualTriangles": 18604,
+      "sharedGeometryAccessorTuples": 20,
+      "actualPerNodeUVPrimitives": 341,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12635587790440986,
+        0.5251831623749124,
+        1.131945598194656
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "weathered-drain-hatch-lower-vestibule.glb",
+      "SHA256": "e2cdbf0b3f3da515f359e7e17cfd7ef7e32ef5a49056595c704b0dcfce45cd73",
+      "actualTriangles": 36924,
+      "sharedGeometryAccessorTuples": 23,
+      "actualPerNodeUVPrimitives": 537,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366266547850417,
+        0.5443660592872763,
+        0.7182145094207467
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

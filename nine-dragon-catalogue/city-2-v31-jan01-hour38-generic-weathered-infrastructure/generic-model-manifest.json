@@ -1,0 +1,2746 @@
+{
+  "scope": "Five newly authored entirely source-neutral generic weathered civic and industrial architecture systems. Original local geometry, material, texture, placement choices. No original game mesh/texture/positions/metadata, no source fit or installed gameplay.",
+  "modelCount": 5,
+  "actualTotalModelBytes": 10343164,
+  "actualTotalInstanceTriangles": 173980,
+  "models": [
+    {
+      "model": "weathered-radial-fixed-door-passage-hall.glb",
+      "description": "Original source-neutral faceted circular limestone passage hall, actual two opposite open portals and ten static recessed weathered doors. No source dimensions or fight/puzzle mechanisms.",
+      "sha256": "c4de6f6dc5a669305f6affe19ae8469a09f3c12f1f47f59c8d89a5b519a1af43",
+      "bytes": 1983624,
+      "actualInstanceTriangleCount": 36544,
+      "uniqueMeshTriangleCount": 1004,
+      "closedComponents": 432,
+      "styleCounts": {
+        "age-polygon-foundation": 1,
+        "age-polygon-floor": 1,
+        "age-damp": 35,
+        "age-lime": 51,
+        "age-coping": 24,
+        "age-wood": 144,
+        "age-red-wood": 4,
+        "age-brown-steel": 20,
+        "age-brick-dark": 12,
+        "age-green-i": 36,
+        "age-roof-zinc": 48,
+        "age-red-i": 24,
+        "age-ochre": 12,
+        "age-brick": 12,
+        "age-tan-wood": 8
+      },
+      "bounds": [
+        [
+          -8.15,
+          -0.375,
+          -7.7
+        ],
+        [
+          8.15,
+          5.7586,
+          7.7
+        ]
+      ],
+      "styleMeshQA": {
+        "age-polygon-foundation": {
+          "triangles": 60,
+          "weldedVertices": 32,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7653668647301793,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-polygon-floor": {
+          "triangles": 60,
+          "weldedVertices": 32,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.7653668647301793,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-damp": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-lime": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-coping": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-wood": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-red-wood": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brown-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-roof-zinc": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "age-red-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-ochre": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-tan-wood": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "opposite-circular-public-portal-crossing",
+          "localMin": [
+            -8.02,
+            0.078,
+            -0.88
+          ],
+          "localMax": [
+            8.02,
+            2.73,
+            0.88
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "weathered-fixed-red-mill-worker-shelter.glb",
+      "description": "Original source-neutral raised old mill landmark, static decorative red weathered blades and real open supported worker passage, sheltered side structures and access stairs. No functioning mill.",
+      "sha256": "7699158021a58e26cd3ed72e42da9a0aad98c043e8a829007ed32d4bb2e461aa",
+      "bytes": 2353072,
+      "actualInstanceTriangleCount": 33260,
+      "uniqueMeshTriangleCount": 2360,
+      "closedComponents": 500,
+      "styleCounts": {
+        "age-damp": 16,
+        "age-coping": 23,
+        "age-lime": 219,
+        "age-lime-column": 4,
+        "age-i": 4,
+        "age-green-i": 8,
+        "age-brick-dark": 3,
+        "age-ochre": 10,
+        "age-pane-cool": 2,
+        "age-wood": 32,
+        "age-red-wood": 2,
+        "age-brick": 2,
+        "age-red-post": 12,
+        "age-roof-red": 10,
+        "age-red-i": 3,
+        "age-hub": 5,
+        "age-mill-blade": 4,
+        "age-brown-steel": 12,
+        "age-roof-green": 10,
+        "age-tan-wood": 2,
+        "age-green-rail": 5,
+        "age-rail": 55,
+        "rail-foot": 48,
+        "stair-edge": 5,
+        "bronze-rail": 2,
+        "carbon-steel": 2
+      },
+      "bounds": [
+        [
+          -8.65,
+          -0.385,
+          -7.2
+        ],
+        [
+          8.65,
+          11.90429675,
+          7.8
+        ]
+      ],
+      "styleMeshQA": {
+        "age-damp": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-coping": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-lime": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-lime-column": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-ochre": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-pane-cool": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-wood": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-red-wood": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-red-post": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.835,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-roof-red": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "age-red-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-hub": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-mill-blade": {
+          "triangles": 12,
+          "weldedVertices": 8,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.8099999999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brown-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-roof-green": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "age-tan-wood": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "age-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "mill-through-base-open-public-approach",
+          "localMin": [
+            -0.97,
+            0.76,
+            -5.4
+          ],
+          "localMax": [
+            0.97,
+            3.17,
+            5.55
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "mill-wide-front-stair-tread-01",
+          "localMin": [
+            -1.1,
+            0.20299999999999999,
+            7.197
+          ],
+          "localMax": [
+            1.1,
+            2.068,
+            7.503
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "mill-wide-front-stair-tread-02",
+          "localMin": [
+            -1.1,
+            0.33599999999999997,
+            6.817
+          ],
+          "localMax": [
+            1.1,
+            2.2009999999999996,
+            7.123
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "mill-wide-front-stair-tread-03",
+          "localMin": [
+            -1.1,
+            0.469,
+            6.437
+          ],
+          "localMax": [
+            1.1,
+            2.3339999999999996,
+            6.743
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "mill-wide-front-stair-tread-04",
+          "localMin": [
+            -1.1,
+            0.602,
+            6.057
+          ],
+          "localMax": [
+            1.1,
+            2.4669999999999996,
+            6.363
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "mill-wide-front-stair-tread-05",
+          "localMin": [
+            -1.1,
+            0.735,
+            5.677
+          ],
+          "localMax": [
+            1.1,
+            2.5999999999999996,
+            5.983
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "weathered-monumental-flywheel-service-shed.glb",
+      "description": "Original source-neutral tall industrial masonry/oxidized steel shed with open service approach, roof monitor and two monumental inactive wheel sculptures on real supports. No operating equipment.",
+      "sha256": "1510b51e05878c1671f7fe7acaa2e38a847ece7f1b72386970cfa429485f953f",
+      "bytes": 2067192,
+      "actualInstanceTriangleCount": 48648,
+      "uniqueMeshTriangleCount": 2208,
+      "closedComponents": 400,
+      "styleCounts": {
+        "age-damp": 11,
+        "age-coping": 16,
+        "age-lime": 134,
+        "age-brick-dark": 7,
+        "age-pane-cool": 4,
+        "age-steel": 70,
+        "age-brick": 2,
+        "age-i": 29,
+        "age-brown-steel": 4,
+        "age-green-i": 36,
+        "age-roof-zinc": 42,
+        "age-roof-green": 21,
+        "age-wheel-ring": 2,
+        "age-wheel-inner-rim": 2,
+        "age-hub": 20
+      },
+      "bounds": [
+        [
+          -11.55,
+          -0.385,
+          -6.6
+        ],
+        [
+          11.55,
+          9.2486,
+          6.6
+        ]
+      ],
+      "styleMeshQA": {
+        "age-damp": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-coping": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-lime": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-pane-cool": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brown-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-roof-zinc": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "age-roof-green": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "age-wheel-ring": {
+          "triangles": 320,
+          "weldedVertices": 160,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.3184223535893898,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-wheel-inner-rim": {
+          "triangles": 288,
+          "weldedVertices": 144,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.24309876632481928,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-hub": {
+          "triangles": 256,
+          "weldedVertices": 130,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5823972415586293,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "unobstructed-central-service-lane",
+          "localMin": [
+            -2.88,
+            0.08,
+            -4.93
+          ],
+          "localMax": [
+            2.88,
+            2.85,
+            6.31
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "front-independent-service-crossing",
+          "localMin": [
+            -10.42,
+            0.08,
+            3.0
+          ],
+          "localMax": [
+            10.42,
+            2.8,
+            4.96
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "weathered-freight-exit-gatehouse-threshold.glb",
+      "description": "Original source-neutral substantial single industrial arched threshold on fixed visual rail bed, complete attached masonry gatehouse and independent pedestrian opening/stair. No source fit or track operation.",
+      "sha256": "63f11230a93ba6bcc3ce03aa42b167f7b76d6492494bd4cfa23a824ba90224a0",
+      "bytes": 1731960,
+      "actualInstanceTriangleCount": 18604,
+      "uniqueMeshTriangleCount": 1472,
+      "closedComponents": 341,
+      "styleCounts": {
+        "age-damp": 16,
+        "age-coping": 24,
+        "age-lime": 188,
+        "age-arch-ring": 1,
+        "age-arch-left": 1,
+        "age-arch-right": 1,
+        "age-brick-dark": 6,
+        "age-lime-column": 4,
+        "age-ochre": 12,
+        "age-pane-warm": 4,
+        "age-wood": 45,
+        "age-brick": 2,
+        "age-roof-red": 16,
+        "age-green-i": 3,
+        "age-steel": 2,
+        "stair-edge": 2,
+        "bronze-rail": 2,
+        "age-rail": 6,
+        "rail-foot": 4,
+        "carbon-steel": 2
+      },
+      "bounds": [
+        [
+          -12.85,
+          -0.385,
+          -7.95
+        ],
+        [
+          12.85,
+          9.05,
+          7.95
+        ]
+      ],
+      "styleMeshQA": {
+        "age-damp": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-coping": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-lime": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-arch-ring": {
+          "triangles": 148,
+          "weldedVertices": 76,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.18249989352350202,
+          "bounds": [
+            [
+              -0.5,
+              0.0,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-arch-left": {
+          "triangles": 40,
+          "weldedVertices": 22,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.05464580012470347,
+          "bounds": [
+            [
+              -0.5,
+              0.0,
+              -0.5
+            ],
+            [
+              0.0,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-arch-right": {
+          "triangles": 40,
+          "weldedVertices": 22,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.05464580012470346,
+          "bounds": [
+            [
+              0.0,
+              0.0,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-lime-column": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-ochre": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-pane-warm": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-wood": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-roof-red": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "age-green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "age-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "actual-central-rail-threshold-open-structure",
+          "localMin": [
+            -4.8,
+            0.25,
+            -7.37
+          ],
+          "localMax": [
+            -0.24,
+            4.65,
+            7.37
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "separate-gatehouse-open-pedestrian-door",
+          "localMin": [
+            7.29,
+            0.31,
+            2.77
+          ],
+          "localMax": [
+            8.83,
+            2.71,
+            4.13
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "weathered-drain-hatch-lower-vestibule.glb",
+      "description": "Original source-neutral complete stone utility lower chamber and raised street deck with genuine guarded hatch/stair aperture, dry rear passage, fixed light/bench supports. No water controls, source fit or installed gameplay.",
+      "sha256": "e2cdbf0b3f3da515f359e7e17cfd7ef7e32ef5a49056595c704b0dcfce45cd73",
+      "bytes": 2207316,
+      "actualInstanceTriangleCount": 36924,
+      "uniqueMeshTriangleCount": 1704,
+      "closedComponents": 537,
+      "styleCounts": {
+        "age-damp": 28,
+        "age-coping": 34,
+        "age-lime": 159,
+        "age-brick-dark": 16,
+        "age-lime-column": 14,
+        "age-green-steel": 20,
+        "age-ochre": 4,
+        "age-arch-ring": 1,
+        "age-arch-left": 1,
+        "age-arch-right": 1,
+        "age-i": 6,
+        "stair-edge": 22,
+        "bronze-rail": 20,
+        "age-rail": 89,
+        "rail-foot": 60,
+        "carbon-steel": 20,
+        "age-brown-steel": 7,
+        "age-green-rail": 3,
+        "age-steel": 4,
+        "age-tile-teal": 6,
+        "age-tile-amber": 6,
+        "age-roof-zinc": 14,
+        "age-green-i": 2
+      },
+      "bounds": [
+        [
+          -8.92,
+          -0.385,
+          -8.25
+        ],
+        [
+          8.92,
+          6.3786,
+          8.25
+        ]
+      ],
+      "styleMeshQA": {
+        "age-damp": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-coping": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-lime": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brick-dark": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-lime-column": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9880000000000003,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-green-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-ochre": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-arch-ring": {
+          "triangles": 148,
+          "weldedVertices": 76,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.18249989352350202,
+          "bounds": [
+            [
+              -0.5,
+              0.0,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-arch-left": {
+          "triangles": 40,
+          "weldedVertices": 22,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.05464580012470347,
+          "bounds": [
+            [
+              -0.5,
+              0.0,
+              -0.5
+            ],
+            [
+              0.0,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-arch-right": {
+          "triangles": 40,
+          "weldedVertices": 22,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.05464580012470346,
+          "bounds": [
+            [
+              0.0,
+              0.0,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "stair-edge": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9968,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "bronze-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "age-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "rail-foot": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9872,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "carbon-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-brown-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-green-rail": {
+          "triangles": 160,
+          "weldedVertices": 82,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6325784070855082,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.4755282581475768
+            ],
+            [
+              0.5,
+              0.5,
+              0.4755282581475768
+            ]
+          ]
+        },
+        "age-steel": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-tile-teal": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-tile-amber": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9975499999999999,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "age-roof-zinc": {
+          "triangles": 516,
+          "weldedVertices": 260,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.2599999999999995,
+          "bounds": [
+            [
+              -0.5,
+              -0.08000000000000002,
+              -0.5
+            ],
+            [
+              0.5,
+              0.49,
+              0.5
+            ]
+          ]
+        },
+        "age-green-i": {
+          "triangles": 44,
+          "weldedVertices": 24,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.4832000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      },
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "lower-left-clear-bypass",
+          "localMin": [
+            -4.76,
+            0.08,
+            -5.1
+          ],
+          "localMax": [
+            -2.19,
+            2.73,
+            7.12
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "lower-right-clear-bypass",
+          "localMin": [
+            2.19,
+            0.08,
+            -5.1
+          ],
+          "localMax": [
+            4.76,
+            2.73,
+            7.12
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-left-open-street",
+          "localMin": [
+            -4.75,
+            3.205,
+            -4.95
+          ],
+          "localMax": [
+            -2.1,
+            5.6,
+            7.36
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-right-open-street",
+          "localMin": [
+            2.1,
+            3.205,
+            -4.95
+          ],
+          "localMax": [
+            4.75,
+            5.6,
+            7.36
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-stair-clear-landing",
+          "localMin": [
+            -1.12,
+            3.205,
+            4.88
+          ],
+          "localMax": [
+            1.12,
+            5.48,
+            7.36
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-01",
+          "localMin": [
+            -1.1300000000000001,
+            0.21204545454545456,
+            -3.4530000000000003
+          ],
+          "localMax": [
+            1.1300000000000001,
+            2.0770454545454546,
+            -3.148818181818182
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-02",
+          "localMin": [
+            -1.1300000000000001,
+            0.3540909090909091,
+            -3.0748181818181823
+          ],
+          "localMax": [
+            1.1300000000000001,
+            2.219090909090909,
+            -2.7706363636363642
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-03",
+          "localMin": [
+            -1.1300000000000001,
+            0.4961363636363637,
+            -2.696636363636364
+          ],
+          "localMax": [
+            1.1300000000000001,
+            2.361136363636364,
+            -2.3924545454545454
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-04",
+          "localMin": [
+            -1.1300000000000001,
+            0.6381818181818183,
+            -2.3184545454545455
+          ],
+          "localMax": [
+            1.1300000000000001,
+            2.503181818181818,
+            -2.0142727272727274
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-05",
+          "localMin": [
+            -1.1300000000000001,
+            0.7802272727272729,
+            -1.9402727272727276
+          ],
+          "localMax": [
+            1.1300000000000001,
+            2.645227272727273,
+            -1.6360909090909093
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-06",
+          "localMin": [
+            -1.1300000000000001,
+            0.9222727272727274,
+            -1.5620909090909094
+          ],
+          "localMax": [
+            1.1300000000000001,
+            2.787272727272727,
+            -1.257909090909091
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-07",
+          "localMin": [
+            -1.1300000000000001,
+            1.0643181818181817,
+            -1.1839090909090912
+          ],
+          "localMax": [
+            1.1300000000000001,
+            2.9293181818181817,
+            -0.879727272727273
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-08",
+          "localMin": [
+            -1.1300000000000001,
+            1.2063636363636363,
+            -0.8057272727272727
+          ],
+          "localMax": [
+            1.1300000000000001,
+            3.0713636363636363,
+            -0.5015454545454546
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-09",
+          "localMin": [
+            -1.1300000000000001,
+            1.348409090909091,
+            -0.42754545454545484
+          ],
+          "localMax": [
+            1.1300000000000001,
+            3.213409090909091,
+            -0.12336363636363665
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-10",
+          "localMin": [
+            -1.1300000000000001,
+            1.4904545454545455,
+            -0.049363636363636866
+          ],
+          "localMax": [
+            1.1300000000000001,
+            3.3554545454545455,
+            0.25481818181818133
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-11",
+          "localMin": [
+            -1.1300000000000001,
+            1.6325,
+            0.3288181818181815
+          ],
+          "localMax": [
+            1.1300000000000001,
+            3.4975,
+            0.6329999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-12",
+          "localMin": [
+            -1.1300000000000001,
+            1.7745454545454544,
+            0.707
+          ],
+          "localMax": [
+            1.1300000000000001,
+            3.6395454545454546,
+            1.0111818181818182
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-13",
+          "localMin": [
+            -1.1300000000000001,
+            1.916590909090909,
+            1.0851818181818178
+          ],
+          "localMax": [
+            1.1300000000000001,
+            3.781590909090909,
+            1.3893636363636361
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-14",
+          "localMin": [
+            -1.1300000000000001,
+            2.058636363636364,
+            1.4633636363636358
+          ],
+          "localMax": [
+            1.1300000000000001,
+            3.923636363636364,
+            1.767545454545454
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-15",
+          "localMin": [
+            -1.1300000000000001,
+            2.2006818181818186,
+            1.8415454545454546
+          ],
+          "localMax": [
+            1.1300000000000001,
+            4.065681818181819,
+            2.1457272727272727
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-16",
+          "localMin": [
+            -1.1300000000000001,
+            2.342727272727273,
+            2.2197272727272725
+          ],
+          "localMax": [
+            1.1300000000000001,
+            4.207727272727273,
+            2.5239090909090907
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-17",
+          "localMin": [
+            -1.1300000000000001,
+            2.484772727272728,
+            2.5979090909090905
+          ],
+          "localMax": [
+            1.1300000000000001,
+            4.349772727272727,
+            2.9020909090909086
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-18",
+          "localMin": [
+            -1.1300000000000001,
+            2.6268181818181824,
+            2.9760909090909085
+          ],
+          "localMax": [
+            1.1300000000000001,
+            4.491818181818182,
+            3.2802727272727266
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-19",
+          "localMin": [
+            -1.1300000000000001,
+            2.768863636363637,
+            3.3542727272727264
+          ],
+          "localMax": [
+            1.1300000000000001,
+            4.633863636363637,
+            3.6584545454545445
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-20",
+          "localMin": [
+            -1.1300000000000001,
+            2.9109090909090916,
+            3.7324545454545452
+          ],
+          "localMax": [
+            1.1300000000000001,
+            4.775909090909091,
+            4.036636363636363
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-21",
+          "localMin": [
+            -1.1300000000000001,
+            3.052954545454546,
+            4.110636363636363
+          ],
+          "localMax": [
+            1.1300000000000001,
+            4.9179545454545455,
+            4.414818181818181
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "drain-true-access-flight-tread-22",
+          "localMin": [
+            -1.1300000000000001,
+            3.1950000000000007,
+            4.488818181818181
+          ],
+          "localMax": [
+            1.1300000000000001,
+            5.0600000000000005,
+            4.792999999999999
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

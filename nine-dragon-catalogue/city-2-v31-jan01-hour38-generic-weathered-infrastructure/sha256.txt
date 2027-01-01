@@ -1,0 +1,5 @@
+c4de6f6dc5a669305f6affe19ae8469a09f3c12f1f47f59c8d89a5b519a1af43  models/weathered-radial-fixed-door-passage-hall.glb
+7699158021a58e26cd3ed72e42da9a0aad98c043e8a829007ed32d4bb2e461aa  models/weathered-fixed-red-mill-worker-shelter.glb
+1510b51e05878c1671f7fe7acaa2e38a847ece7f1b72386970cfa429485f953f  models/weathered-monumental-flywheel-service-shed.glb
+63f11230a93ba6bcc3ce03aa42b167f7b76d6492494bd4cfa23a824ba90224a0  models/weathered-freight-exit-gatehouse-threshold.glb
+e2cdbf0b3f3da515f359e7e17cfd7ef7e32ef5a49056595c704b0dcfce45cd73  models/weathered-drain-hatch-lower-vestibule.glb

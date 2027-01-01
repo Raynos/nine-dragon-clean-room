@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "weathered-radial-fixed-door-passage-hall.glb",
+      "actualGLBSHA256": "c4de6f6dc5a669305f6affe19ae8469a09f3c12f1f47f59c8d89a5b519a1af43",
+      "actualClosedComponentNodes": 432,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "weathered-fixed-red-mill-worker-shelter.glb",
+      "actualGLBSHA256": "7699158021a58e26cd3ed72e42da9a0aad98c043e8a829007ed32d4bb2e461aa",
+      "actualClosedComponentNodes": 500,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.018000000000000016,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "weathered-monumental-flywheel-service-shed.glb",
+      "actualGLBSHA256": "1510b51e05878c1671f7fe7acaa2e38a847ece7f1b72386970cfa429485f953f",
+      "actualClosedComponentNodes": 400,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "weathered-freight-exit-gatehouse-threshold.glb",
+      "actualGLBSHA256": "63f11230a93ba6bcc3ce03aa42b167f7b76d6492494bd4cfa23a824ba90224a0",
+      "actualClosedComponentNodes": 341,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "weathered-drain-hatch-lower-vestibule.glb",
+      "actualGLBSHA256": "e2cdbf0b3f3da515f359e7e17cfd7ef7e32ef5a49056595c704b0dcfce45cd73",
+      "actualClosedComponentNodes": 537,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.005000000000000782,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

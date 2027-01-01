@@ -1,0 +1,135 @@
+{
+  "scope": "Five independently authored source-neutral complete architectural route/structure assemblies. Standalone original generic model library only; actual local geometry and clearance checks do not imply game source placement, game collision, engineering or gameplay.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 67960,
+  "closedPositiveConstructionComponents": 4012,
+  "localOpeningAndRouteChecks": 144,
+  "totalGLBBytes": 7015288,
+  "models": [
+    {
+      "file": "01-deep-recessed-twin-pier-freight-hall.glb",
+      "sha256": "9ba1cb337f3815e53b7855cf71c2c1e04befa9e3faedc8124f1c71f7d3624682",
+      "bytes": 767940,
+      "triangles": 3144,
+      "closedPositiveConstructionComponents": 142,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -10.399999618530273,
+          0.0,
+          -8.295000076293945
+        ],
+        [
+          10.399999618530273,
+          9.524999618530273,
+          5.300000190734863
+        ]
+      ],
+      "actualGeometryDigest": "ead3307892c814938c0aed90f9cad4152d568fb46b0c45dccaaa5b5777d1d97d",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "02-occupied-over-street-housing-envelope.glb",
+      "sha256": "c8d50772a349a8f8a37108e393026a445c1012a4134bf2211eb4e2a81cfbb51b",
+      "bytes": 1142304,
+      "triangles": 9640,
+      "closedPositiveConstructionComponents": 640,
+      "genericLocalOpeningAndRouteChecks": 26,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -11.399999618530273,
+          0.0,
+          -5.150000095367432
+        ],
+        [
+          11.399999618530273,
+          13.444999694824219,
+          5.150000095367432
+        ]
+      ],
+      "actualGeometryDigest": "7bd09628218ac37121e590dd776cf7a3a82325c19c84f781231f4caf91757de5",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "03-octagonal-inhabited-gallery-with-actual-stair-slots.glb",
+      "sha256": "0a4c897fbf6c49ce690d1d37b7cf61d3224380d48294259546c41bbc3eb44533",
+      "bytes": 3359000,
+      "triangles": 43440,
+      "closedPositiveConstructionComponents": 2628,
+      "genericLocalOpeningAndRouteChecks": 115,
+      "embeddedOriginalProceduralPBRMaps": 32,
+      "localBoundsM": [
+        [
+          -11.773033142089844,
+          0.0,
+          -12.024999618530273
+        ],
+        [
+          11.773033142089844,
+          11.100000381469727,
+          12.024999618530273
+        ]
+      ],
+      "actualGeometryDigest": "6ac5c016e9cac5b40289de7516310c1a3ed69117b25c8bd1231bc3755eb4c5c3",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "04-paired-colorful-paper-gateways-and-crossing.glb",
+      "sha256": "e7f436ff844107a87f54034b9becda0045e49c0b47ccd6564d986bcd1cd5fb0c",
+      "bytes": 1071548,
+      "triangles": 8224,
+      "closedPositiveConstructionComponents": 480,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 30,
+      "localBoundsM": [
+        [
+          -5.269999980926514,
+          0.0,
+          -11.350000381469727
+        ],
+        [
+          5.269999980926514,
+          6.570000171661377,
+          11.350000381469727
+        ]
+      ],
+      "actualGeometryDigest": "15c1ed1888e2074f96076e300c63d04f9c4066ac25b7c4431e0eb9bf85bb75e3",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "05-overedge-rooftop-reclamation-court-shell.glb",
+      "sha256": "f5165aab5e9e6a396bfe6059cdd42732810a037f37ea0ee31e3d74bc86fb43e5",
+      "bytes": 674496,
+      "triangles": 3512,
+      "closedPositiveConstructionComponents": 122,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 28,
+      "localBoundsM": [
+        [
+          -10.375,
+          0.0,
+          -5.824999809265137
+        ],
+        [
+          10.375,
+          7.505897521972656,
+          5.184999942779541
+        ]
+      ],
+      "actualGeometryDigest": "6a06c4eea4804cdae983408b15d2df1ab3def4c90705d069785e36e295f0c209",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    }
+  ]
+}
