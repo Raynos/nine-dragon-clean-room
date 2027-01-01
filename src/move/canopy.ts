@@ -48,6 +48,15 @@ export class Canopy {
   private time = 0;
   private rest = 0;
   private loaded = false;
+  private caught = false;
+  private low = 0;
+  private previous = 0;
+  private braking = 0;
+  private rate = 0;
+  /** Extra bow of the outer ribs while taking the weight of a dive. */
+  bow = 0;
+  /** Braking pressure at the opening stroke. Zero on ordinary tacks. */
+  strike = 0;
   /** Fraction of a fast crossing, and tension from the change of course. */
   flow = 0;
   load = 0;
@@ -57,12 +66,41 @@ export class Canopy {
 
   fold(): void {
     this.time = this.flow = this.load = this.rest = this.lagX = this.lagZ = this.snap = 0;
-    this.loaded = false;
+    this.strike = this.bow = this.rate = this.braking = 0;
+    this.loaded = this.caught = false;
   }
+
+  private pull(dt: number, speed: number): boolean {
+    // A fast descent alone doesn't bend the ribs. Average the upward
+    // acceleration across controller ticks, including on 120 Hz displays.
+    this.low = Math.min(this.low, speed);
+    const accel = (speed - this.previous) / dt;
+    this.previous = speed;
+    this.braking += (accel - this.braking) * (1 - Math.exp(-dt * 21));
+    const pressure = smooth(9, 23, -this.low) * smooth(4, 34, this.braking) * smooth(4, -7, speed);
+    // Damped flex and release. Substep on slow frames to keep the rim
+    // from kicking through the crown as the updraft takes over.
+    const n = Math.ceil(dt * 120), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      this.rate += h * (650 * (pressure - this.bow) - 28 * this.rate);
+      this.bow += h * this.rate;
+    }
+    this.strike = 0;
+    if (this.caught || this.bow < .32 || speed - this.low < 2) return false;
+    this.caught = true;
+    this.strike = pressure;
+    return true;
+  }
+
   /** True just as a new load bends the ribs. */
   open(dt: number, v: Vec): boolean {
     if (dt <= 0) return false;
-    if (this.time === 0) { this.x = v.x; this.y = v.y; this.z = v.z; }
+    if (dt > .25) { this.fold(); dt = .25; }
+    if (this.time === 0) {
+      this.x = v.x; this.y = v.y; this.z = v.z;
+      this.low = this.previous = v.y;
+    }
+    const catchDive = this.pull(dt, v.y);
     this.time += dt;
     this.rest -= dt;
     const k = 1 - Math.exp(-dt * 4.7);
@@ -77,10 +115,12 @@ export class Canopy {
     this.load = clamp(Math.hypot(dx, 1.4 * dy, dz) / 3.6, 0, 1);
     this.snap *= Math.exp(-dt * 5.7);
     if (this.load < .26) this.loaded = false;
-    if (this.loaded || this.load < .5) return false;
+    // On a drop the first load is the fall itself, before the silk
+    // fills. Let the braking stroke sound even inside the opening guard.
+    if (!catchDive && (this.loaded || this.load < .5)) return false;
     this.loaded = true;
-    if (this.time < .53 || this.rest > 0) return false;
-    this.snap = this.load;
+    if ((!catchDive && this.time < .53) || this.rest > 0) return false;
+    this.snap = Math.max(this.strike, this.load);
     this.rest = .86;
     return true;
   }

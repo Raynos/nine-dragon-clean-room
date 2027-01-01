@@ -81,7 +81,7 @@ export class UmbrellaFrame {
     const wave = Math.sin(this.phase), cross = Math.cos(this.phase);
     const left = air.lagX * Math.cos(facing) - air.lagZ * Math.sin(facing);
     const fore = air.lagX * Math.sin(facing) + air.lagZ * Math.cos(facing);
-    const billow = .016 * air.flow + air.snap * .028 * wave;
+    const billow = .016 * air.flow + air.snap * .028 * wave + .088 * air.bow;
     const fringe = .009 * air.flow + .006 * air.load;
     const points = this.p.array;
     for (let i = 0, j = 0, k = 0; i < layout.runner; i++, j += 3, k += 5) {
@@ -96,7 +96,8 @@ export class UmbrellaFrame {
         w += gather * (bundle(r,s)*(1-.54*radial[k+4])-w);
         height = -Math.sqrt(Math.max(0,r*r+y*y-w*w));
       }
-      w += lift * .36;
+      // Keep the distance to the ferrule fixed as the rim flares.
+      if (lift) w = Math.sqrt(Math.max(0, w*w - lift*(2*height + lift)));
       points[j] = x * w;
       points[j + 1] = top + height + lift;
       points[j + 2] = z * w;

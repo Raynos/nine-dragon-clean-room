@@ -26,6 +26,28 @@ for (const phone of [true, false]) {
     expect(g.tris).toBeLessThan(phone ? 1490 : 4100);
   });
 
+  it('bows under a braking dive without lengthening the spokes, then unloads', () => {
+    const frame = new UmbrellaFrame(1, phone), at = frame.geometry.getAttribute('position');
+    const tip = frame.layout.tip, y = at.getY(tip);
+    const length = () => Math.hypot(at.getX(tip), at.getY(tip) - .84, at.getZ(tip));
+    const before = length();
+    let peak = 0, error = 0;
+    for (let i = 0; i < 60; i++) {
+      const speed = i < 12 ? -18 - i * .5 : Math.min(-2.6, -24 + 40 * (i - 12) / 60);
+      frame.update(1 / 60, 1, { x: 0, y: speed, z: 0 }, 0);
+      error = Math.max(error, Math.abs(length() - before));
+      if (i < 12) expect(at.getY(tip) - y).toBeLessThan(.03);
+      else peak = Math.max(peak, at.getY(tip) - y);
+    }
+    expect(peak).toBeGreaterThan(.083);
+    expect(peak).toBeLessThan(.16);
+    expect(error).toBeLessThan(.0001);
+    expect(Math.abs(at.getY(tip) - y)).toBeLessThan(.03);
+    frame.stow();
+    frame.update(.016, 1, { x: 0, y: 5, z: 0 }, 0);
+    expect(Math.abs(at.getY(tip) - y)).toBeLessThan(.01);
+  });
+
   it('opens on the moving runner without stretching the shaft or the cloth along a rib', () => {
     const frame = new UmbrellaFrame(1, phone), g = frame.geometry;
     const at = g.getAttribute('position');

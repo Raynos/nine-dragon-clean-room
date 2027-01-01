@@ -186,6 +186,29 @@ it('the stretched cloth reports a change of tack once, overhead, never for a cut
   }
 });
 
+it.each([24, 30, 60, 120])('loads the ribs once as the dive brakes at %i Hz, even under the opening sound', hz => {
+  const r = rig(hz);
+  // He still gains speed while the runner is travelling up the shaft.
+  for (let i = 0; i < hz * .2; i++) r.hold(6, -18 - 30 * i / hz, 1 / hz);
+  expect(r.count('umbrella-strain')).toHaveLength(0);
+  for (let i = 0; i < hz * .24; i++) r.hold(6, -24 + 40 * i / hz, 1 / hz);
+  const hits = r.count('umbrella-strain');
+  expect(hits).toHaveLength(1);
+  expect(hits[0].o?.pitch).toBeLessThan(.9);
+  expect(hits[0].o?.pos?.y).toBeGreaterThan(257);
+  r.hold(6, -9, .18);
+  r.hold(6, 2, 1.8);
+  expect(r.count('umbrella-strain')).toHaveLength(1);
+  r.hold(-7, 2, .5);
+  expect(r.count('umbrella-strain')).toHaveLength(2);
+  // A cut, steady fall and normal deployment are all quiet.
+  const steady = rig(hz);
+  steady.hold(5, -25, .3);
+  steady.hold(5, -25, .2, true);
+  steady.hold(5, -2.6, 1);
+  expect(steady.count('umbrella-strain')).toHaveLength(0);
+});
+
 it('samples rain at canopy height and stops under cover', () => {
   const r = rig(60, true);
   r.hold(3, 3, 3);

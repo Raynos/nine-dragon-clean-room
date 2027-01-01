@@ -163,16 +163,16 @@ export class BodySounds {
     }
     const flex = canopy.open(dt, hero.vel);
     const { x, z } = hero.pos, y = hero.pos.y + 2.58;
-    const { flow, load } = canopy;
+    const { flow, load, bow } = canopy;
     // A turn loads the leading edge before the shaft has swung back.
     // Project it on the listener's right, even when looking back at him.
     const sx = hero.vel.x * .076 + canopy.lagX * .32, sz = hero.vel.z * .076 + canopy.lagZ * .32;
     const pan = clamp(sx * Math.cos(yaw) - sz * Math.sin(yaw), -1, 1);
-    out.loop('glide', .052 + .312 * flow + .073 * load, .73 + .412 * flow + .096 * load, pan);
+    out.loop('glide', .052 + .312 * flow + .073 * load + .09 * bow, .73 + .412 * flow + .096 * load - .12 * bow, pan);
     if (flex) {
       out.play('umbrella-strain', {
         pos: { x: x - canopy.lagX * .55, y, z: z - canopy.lagZ * .55 },
-        volume: .51 + .47 * load, pitch: 1.075 - load * .179,
+        volume: .51 + .47 * canopy.snap, pitch: 1.075 - canopy.snap * .179 - .085 * canopy.strike,
       });
     }
     if (!this.followsRain && this.rains && (this.rainLeft -= dt) <= 0) {
