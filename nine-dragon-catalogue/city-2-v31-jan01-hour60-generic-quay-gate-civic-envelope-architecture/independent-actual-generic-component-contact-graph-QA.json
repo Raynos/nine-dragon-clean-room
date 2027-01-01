@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "ten-west-quay-pier-inset-shop-fronts-and-bearing-deck.glb",
+      "actualGLBSHA256": "1848998850adff668c5c44ea445fbf4b3f66274e48408d3bf6542b209ef23ba4",
+      "actualClosedComponentNodes": 947,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "industrial-terminal-half-open-tin-gate-and-return-wings.glb",
+      "actualGLBSHA256": "2c60c1ea23e61132d9be30a80978adb98288c7469e52aa2ad073693f9250b4ef",
+      "actualClosedComponentNodes": 258,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "curved-pale-stone-and-bronze-monumental-lower-sill-belt.glb",
+      "actualGLBSHA256": "0decb731e6a7cc4370ca034d4d68f578d074b357683b5483ffc662cb7924b0f4",
+      "actualClosedComponentNodes": 461,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "central-ticket-office-cluster-and-static-clock-architecture.glb",
+      "actualGLBSHA256": "fcd5ffcff8500030cf1aed0f74efa5a3cf4df7d7f1ce17e91e123fbd32fb7402",
+      "actualClosedComponentNodes": 475,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.004999999999999893,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "closed-switch-hall-vent-facade-and-fixed-service-carriers.glb",
+      "actualGLBSHA256": "7e4f3594800fe94d5847fb28b39a384766cf568248c4904398d2ef49ba0f39da",
+      "actualClosedComponentNodes": 348,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

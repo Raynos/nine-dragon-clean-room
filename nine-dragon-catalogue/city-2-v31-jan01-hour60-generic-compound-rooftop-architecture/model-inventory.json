@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic compound rooftop systems: covered cultivated terrace, keeper house with separate raised cistern, shaded open cistern utility courtyard, occupied work-loft with separate canopy and industrial rooflight plus open shelter",
+  "newDesignFamilies": 5,
+  "triangleTotal": 13588,
+  "closedPositiveConstructionComponents": 747,
+  "localOpeningAndRouteChecks": 29,
+  "totalGLBBytes": 3236884,
+  "models": [
+    {
+      "file": "01-asymmetric-sheltered-cultivated-roof-terrace.glb",
+      "sha256": "e9e11867054860b1211acb3f8f2bd6ff69bd913ee0b5c6b4a77b52f0a185faea",
+      "bytes": 746408,
+      "triangles": 4320,
+      "closedPositiveConstructionComponents": 168,
+      "genericLocalOpeningAndRouteChecks": 4,
+      "embeddedOriginalProceduralPBRMaps": 28,
+      "localBoundsM": [
+        [
+          -6.650000095367432,
+          0.1599999964237213,
+          -4.769999980926514
+        ],
+        [
+          6.650000095367432,
+          3.6549999713897705,
+          4.769999980926514
+        ]
+      ],
+      "actualGeometryDigest": "672238ac8571ee3996b3c8239e942530726f6da458cca59506ff8e7a033a03e8",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-roof-keeper-house-and-raised-cistern-service-deck.glb",
+      "sha256": "26415a405c52dc5231b20b3e5dbca322045a24ee2323c35a7439c72de4f8a539",
+      "bytes": 716900,
+      "triangles": 2548,
+      "closedPositiveConstructionComponents": 149,
+      "genericLocalOpeningAndRouteChecks": 8,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -6.800000190734863,
+          0.1599999964237213,
+          -4.820000171661377
+        ],
+        [
+          6.800000190734863,
+          4.389999866485596,
+          4.820000171661377
+        ]
+      ],
+      "actualGeometryDigest": "01ebbc5562d7b1a0f62e4172e57de2964198734ba14197a9d5a73344505bb0d2",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-open-shaded-cistern-utility-courtyard.glb",
+      "sha256": "2ea5b0482a4a07738dbd01334c1b6da15d20d8b6c318e32cd9fd7ed87605a3a9",
+      "bytes": 510724,
+      "triangles": 2100,
+      "closedPositiveConstructionComponents": 101,
+      "genericLocalOpeningAndRouteChecks": 3,
+      "embeddedOriginalProceduralPBRMaps": 24,
+      "localBoundsM": [
+        [
+          -7.139999866485596,
+          0.1599999964237213,
+          -4.889999866485596
+        ],
+        [
+          7.139999866485596,
+          3.9049999713897705,
+          4.889999866485596
+        ]
+      ],
+      "actualGeometryDigest": "5cb521ede9ba190ddc27ef2360b90fc91ceb82ec072ac10bfba768218490bba6",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-occupied-pitched-work-loft-and-separate-rain-canopy.glb",
+      "sha256": "794d5fe136dc7a2cd19dcdba3e8783861bcd42a9aba5cba25676bd7d30bc3873",
+      "bytes": 761084,
+      "triangles": 3056,
+      "closedPositiveConstructionComponents": 220,
+      "genericLocalOpeningAndRouteChecks": 10,
+      "embeddedOriginalProceduralPBRMaps": 36,
+      "localBoundsM": [
+        [
+          -7.210000038146973,
+          0.1599999964237213,
+          -5.190000057220459
+        ],
+        [
+          7.210000038146973,
+          5.28000020980835,
+          5.190000057220459
+        ]
+      ],
+      "actualGeometryDigest": "961755cd5f63a711b84202991644c6c48b0d0813d603fdf15ec1675102cd8333",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-industrial-rooflight-monitor-and-open-shelter.glb",
+      "sha256": "7b95a5d6c43bd15ff7eb956c64eb4d8e2085568064c6e9844416de21cea9a41e",
+      "bytes": 501768,
+      "triangles": 1564,
+      "closedPositiveConstructionComponents": 109,
+      "genericLocalOpeningAndRouteChecks": 4,
+      "embeddedOriginalProceduralPBRMaps": 26,
+      "localBoundsM": [
+        [
+          -6.940000057220459,
+          0.1599999964237213,
+          -4.889999866485596
+        ],
+        [
+          6.940000057220459,
+          3.6649999618530273,
+          4.889999866485596
+        ]
+      ],
+      "actualGeometryDigest": "6744d4ddc27266740fbfae173d83ce2b59547ebf4b807665d8078f2cd2557147",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}
