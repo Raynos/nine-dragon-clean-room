@@ -6,6 +6,46 @@ type Touch = readonly [level: number, what: Call | CallId, after?: number];
  * first. The buckles knock after the leather stretches. On the deck
  * the bail rattles at each screw, then the blades settle at her heel. */
 export const CATCH: Readonly<Record<string, readonly Touch[]>> = {
+  // Steel loaded against steel. Two irregular scrapes as the right
+  // hand takes the load, a higher one as she disengages.
+  'c3-bind': [
+    [.087, { noise: [2600, .83, .29], tones: [[1734, .18, .34], [3324, .126, .46]], to: .92, swell: .046 }],
+    [.067, { noise: [4180, 1, .18], tones: [[2418, .12, .4], [805, .18, .25]], to: .87, swell: .017 }, .28],
+  ],
+  'c3-turn': [
+    [.10, { noise: [2900, .94, .16], tones: [[1099, .32, .37], [2698, .21, .64], [5190, .12, .54]], to: 1.18, swell: .033 }],
+    [.14, { noise: [1160, 1, .36], swell: .163 }, .037],
+  ],
+  // Three strands part in succession. Their timing stretches on
+  // screen with the cut, while the pitch of the blade stays high.
+  'c3-cane': [
+    [.21, { noise: [4330, 1, .083], tones: [[2170, .21, .139], [4645, .142, .187]], to: .87 }],
+    [.16, { noise: [2260, .88, .109], tones: [[759, .26, .12], [1322, .21, .097]], to: .61 }, .031],
+    [.116, { noise: [3590, 1, .109], tones: [[1272, .245, .062]], to: .74 }, .082],
+    [.087, { noise: [1330, 1, .33], swell: .074 }, .107],
+  ],
+  'c3-breath': [
+    [.11, { noise: [821, .92, .46], swell: .12 }],
+    [.057, { noise: [2480, 1, .24], swell: .078 }, .061],
+  ],
+  'c3-boot': [
+    [.21, { noise: [565, .86, .24], tones: [[97, .81, .45], [163, .33, .37]], to: .53 }],
+    [.117, { noise: [2135, 1, .18], tones: [[342, .25, .15], [816, .12, .21]] }, .012],
+    [.088, { noise: [458, 1, .55], swell: .067 }, .084],
+  ],
+  'c3-cable': [
+    [.174, { noise: [1294, .96, .14], tones: [[361, .41, .26], [1834, .17, .33]] }],
+    [.124, { noise: [724, .71, .48], tones: [[118, .53, .68], [321, .31, .53], [656, .134, .41]], to: 1.57, swell: .079 }, .022],
+  ],
+  'c3-settle': [
+    [.081, { noise: [3820, 1, .096], tones: [[2056, .158, .064]] }],
+    [.052, { noise: [1784, .83, .048], tones: [[647, .19, .107]] }, .038],
+  ],
+  'c3-lift': [
+    [.096, { noise: [1550, 1, .125], tones: [[533, .14, .076]], to: .78 }],
+    [.037, { noise: [4060, 1, .073] }, .048],
+    [.105, { noise: [823, 1, .42], swell: .137 }, .129],
+  ],
   'c2-slip': [
     [.15, { noise: [2630, 1, .29], swell: .024 }],
     [.078, { noise: [549, 1, .46], tones: [[327, .37, .16]], swell: .046, to: .58 }, .021],

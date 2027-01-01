@@ -53,6 +53,7 @@ export const BEATS: Readonly<Record<M1Beat, readonly [Mix, secs: number]>> = {
 };
 /** moments that change what goes on: these go to so much, the rest stays */
 export const MOMENTS: Readonly<Record<string, readonly [Mix, secs: number]>> = {
+  'c3-hush': [{ wind: .037, wet: .022, hum: .014 }, .21],
   'drums-end': [{ drums: 0, wind: 0.17 }, 0.5], 'violin-holds': [{ violin: 0, note: 0.32, wind: 0.06 }, 0.35], 'violin-goes-on': [{ violin: 0.32, note: 0, wind: 0.09 }, 0.6],
   'wind-drops': [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, below: 0 }, 0.5], silence: [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, drums: 0, below: 0 }, 0.04], 'wind-back': [{ wind: 0.13, wet: 0.14, hum: 0.04 }, 0.3],
   'hum-stops': [{ hum: 0, market: 0, hush: 0, after: 0, below: 0.5 }, 0.06], 'hum-back': [{ hum: 0.4, market: 0.03, hush: 0.6, after: 0.4, below: 0.14 }, 0.5],

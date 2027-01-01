@@ -3,16 +3,34 @@ import { expect, it, vi } from 'vitest';
 import { SFX_IDS } from '../../src/audio/types';
 import { RollingPail } from '../../src/film/rolling';
 import { C02, c02 } from '../../src/film/scenes/c02';
+import { BITES, C03, PICKS, SLICE, T3 } from '../../src/film/scenes/c03';
 import { CABLE_CAR } from '../../src/move/cars';
 import { CATCH } from '../../src/one/rescue-sound';
-import { OneSound } from '../../src/one/sound';
+import { NAMES, OneSound } from '../../src/one/sound';
 import { Score } from '../../src/scene/score';
 
 it('hears each hand and foot in the rescue, with no unbound scene cues', () => {
   const events = C02.sounds!.map(s => s.sound);
   for (const name of events) expect(Object.hasOwn(CATCH, name) || SFX_IDS.some(s => s === name), name).toBe(true);
-  expect([...new Set(events.filter(k => k.startsWith('c2-'))), 'c2-lug', 'c2-bail'].sort()).toEqual(Object.keys(CATCH).sort());
+  const bound = C03.sounds!.map(s => s.sound).filter(k => Object.hasOwn(CATCH, k));
+  expect([...new Set([...events.filter(k => k.startsWith('c2-')), ...bound]), 'c2-lug', 'c2-bail'].sort()).toEqual(Object.keys(CATCH).sort());
   expect(events.filter(s => s === 'step_metal')).toHaveLength(2);
+});
+
+it('hears the wrist, binding, kick, line and pickup where they happen and preserves both silences', () => {
+  const timeline = C03.sounds!;
+  for (const { sound } of timeline) {
+    expect(Object.hasOwn(CATCH, sound) || SFX_IDS.some(s => s === sound) || NAMES.includes(sound) ||
+      sound.startsWith('m1/defeat.'), sound).toBe(true);
+  }
+  const touch = (name: string) => timeline.find(e => e.sound === name);
+  expect(touch('c3-cane')).toMatchObject({ t: SLICE, at: 'hero:eyes' });
+  expect(touch('c3-boot')).toMatchObject({ t: T3.boot, at: 'hero:chest' });
+  expect(touch('c3-cable')).toMatchObject({ t: BITES, at: 'hero:handL' });
+  expect(touch('c3-lift')).toMatchObject({ t: PICKS, at: 'ho:handL' });
+  const noise = timeline.filter(s => s.sound !== 'silence');
+  expect(noise.every(s => +s.t >= .5 && +s.t < T3.black)).toBe(true);
+  expect(timeline.filter(s => s.sound === 'silence').map(s => s.t)).toEqual([0, T3.black]);
 });
 
 it.each([24, 30, 60])('knocks four times under the actual pail, staying quiet through the cut at %s Hz', fps => {

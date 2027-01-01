@@ -158,8 +158,16 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
   sounds: [
     // (her two lines, as they are recorded: whoever plays the voices knows them by these names)
     ...OFFER.map(({ at, voice }) => ({ t: at, sound: voice, at: 'zhen:head' as const })),
-    { t: 0, sound: 'silence' }, { t: 0.5, sound: 'wind-back' }, { t: SLICE, sound: 'swing', at: 'zhen:handR' }, { t: T.ask, sound: 'hush' }, { t: T.cut + 0.02, sound: 'swing', at: 'hero:handR' }, { t: T.boot, sound: 'land', at: 'hero:chest' },
-    { t: T.fall, sound: 'wind-drops' }, { t: T.off + OVER + 1.55, sound: 'reel' }, { t: BITES + 0.3, sound: 'sign-fall' }, { t: T.black, sound: 'silence' },
+    { t: 0, sound: 'silence' }, { t: .5, sound: 'wind-back' },
+    { t: .84, sound: 'c3-bind', at: 'hero:handR' }, { t: SLICE - .213, sound: 'c3-turn', at: 'zhen:handR' },
+    { t: SLICE, sound: 'c3-cane', at: 'hero:eyes' }, { t: SLICE + .209, sound: 'c3-breath', at: 'hero:head' },
+    { t: T.ask, sound: 'c3-hush' }, { t: T.cut, sound: 'wind-back' },
+    { t: T.cut + .02, sound: 'jian_swing', at: 'hero:handR' }, { t: T.cut + .22, sound: 'step_metal', at: 'zhen:feet' },
+    { t: T.boot, sound: 'c3-boot', at: 'hero:chest' },
+    { t: T.fall, sound: 'wind-drops' }, { t: T.off + OVER + 1.55, sound: 'reel' },
+    { t: BITES, sound: 'c3-cable', at: 'hero:handL' }, { t: BITES + .3, sound: 'sign-fall' },
+    { t: T.ho + .5, sound: 'c3-settle', at: STRAW }, { t: PICKS, sound: 'c3-lift', at: 'ho:handL' },
+    { t: T.black, sound: 'silence' },
   ],
   // (a second of nothing at all, and then the name of the game)
   titles: [{ t: T.black + 1, for: 2.3, han: '雙手', name: 'BOTH HANDS', middle: true }],
