@@ -1,0 +1,923 @@
+{
+  "scope": "Independent periodic PBR source-neutral texture fields.",
+  "materials": {
+    "tidal_quay_old_mineral": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "tidal_quay_paving": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "tidal_quay_silt": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "tidal_quay_gravel": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "tidal_quay_damp_mineral": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "tidal_quay_coping": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "tidal_quay_growth": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "tidal_quay_green_iron": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "civil_concrete": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "slate_tread": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "pale_stair_nosing": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "blackened_iron": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "connector_paving": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "connector_stone": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "connector_jade_tile": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "connector_inner_tile": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "connector_bronze": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "connector_roof_dark": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "connector_red_trim": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_damp": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_stone": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_slate": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_warm_paving": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_ceramic": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_green_iron": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_soil": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_leaf_dark": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "sea_terrace_leaf": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_warm_stone": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_damp_stone": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_dark_timber": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_iron_oxide": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_iron_teal": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_worn_plank": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_fascia_jade": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_lamp_honey": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_roof_ochre": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "trestle_darkwood": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_cloth_red": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_cloth_amber": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "balcony_cloth_jade": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_civic_paving": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_timber_red": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_timber_warm": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_madder_cloth": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_copper": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_timber_teal": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_jade_cloth": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_gold_cloth": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_indigo_cloth": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "kiosk_cream_cloth": {
+      "baseRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "normalRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "ormRepeatSeamMean": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    }
+  }
+}

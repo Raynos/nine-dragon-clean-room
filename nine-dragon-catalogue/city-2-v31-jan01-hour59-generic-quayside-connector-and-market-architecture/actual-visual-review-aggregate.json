@@ -1,0 +1,57 @@
+{
+  "scope": "Ten actual GLB visual views using embedded PBR, approximate CPU studio lighting and geometry shadows, no gameplay or photos included.",
+  "modelCount": 5,
+  "viewsReviewed": 10,
+  "reviewedActualBinaryHashes": [
+    {
+      "file": "long-tidal-gravel-bar-with-twin-quay-stairs.glb",
+      "sha256": "ae383e0ff95c98560c763c25f71414d92bee73da7618cf786dac98fb1a2cef0f",
+      "frontVisiblePixels": 140474,
+      "obliqueVisiblePixels": 135544,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Long continuous wet gravel shore with two true supported descending stairs and tide-stained quay wall"
+    },
+    {
+      "file": "ascending-tiled-mineral-public-connector.glb",
+      "sha256": "9bf8a92a1047da5fbf80e4f28f733c388d22920c0379560a407271b80e8026e0",
+      "frontVisiblePixels": 193148,
+      "obliqueVisiblePixels": 240743,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Fully enclosed ascending tile connector with two unobstructed portal entrances"
+    },
+    {
+      "file": "angular-sea-end-cliff-overlook-terrace.glb",
+      "sha256": "08e279200d9e863e214b9818e984f8ed41629281d22e4b031723d01867a70bd8",
+      "frontVisiblePixels": 230727,
+      "obliqueVisiblePixels": 201324,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Angular public sea overlook, continuous stone tiers, planted perimeter and broad open route"
+    },
+    {
+      "file": "elevated-plank-kitchen-balcony-and-underlights.glb",
+      "sha256": "7afd11a8562b9e20c1536789e5911f1b279ad7bbf0f02df69ae9a08b9cbb5379",
+      "frontVisiblePixels": 240025,
+      "obliqueVisiblePixels": 227766,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Elevated plank balcony on grounded timber brackets, actual sheltered canopy and amber underlights"
+    },
+    {
+      "file": "paired-outward-canopy-market-kiosk-bank.glb",
+      "sha256": "d404ab7b16051f153837d9e51fdcf1be66a83f8afdbd54ea40ee49f94614ec6d",
+      "frontVisiblePixels": 112476,
+      "obliqueVisiblePixels": 115035,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Coordinated five-kiosk market bank with true two-sided canopy roof and clear transverse approaches"
+    }
+  ]
+}

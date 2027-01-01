@@ -1,0 +1,103 @@
+{
+  "scope": "Five independent original architectural studies in conventional freely chosen local metres. No source geometry, copied art, placement, installation or simulation.",
+  "distinctDesignFamilies": 5,
+  "triangles": 34226,
+  "bytes": 5969888,
+  "models": [
+    {
+      "file": "long-tidal-gravel-bar-with-twin-quay-stairs.glb",
+      "sha256": "ae383e0ff95c98560c763c25f71414d92bee73da7618cf786dac98fb1a2cef0f",
+      "triangles": 10150,
+      "bytes": 1731192,
+      "localBounds": [
+        [
+          -17.0,
+          -0.30000001192092896,
+          -6.0
+        ],
+        [
+          17.0,
+          5.375,
+          6.149237632751465
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "ascending-tiled-mineral-public-connector.glb",
+      "sha256": "9bf8a92a1047da5fbf80e4f28f733c388d22920c0379560a407271b80e8026e0",
+      "triangles": 1712,
+      "bytes": 628836,
+      "localBounds": [
+        [
+          -3.359999895095825,
+          -0.30000001192092896,
+          -11.4350004196167
+        ],
+        [
+          3.359999895095825,
+          8.479999542236328,
+          11.074999809265137
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "angular-sea-end-cliff-overlook-terrace.glb",
+      "sha256": "08e279200d9e863e214b9818e984f8ed41629281d22e4b031723d01867a70bd8",
+      "triangles": 9716,
+      "bytes": 1446336,
+      "localBounds": [
+        [
+          -13.149999618530273,
+          -0.30000001192092896,
+          -7.054999828338623
+        ],
+        [
+          13.149999618530273,
+          7.945000171661377,
+          7.929999828338623
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "elevated-plank-kitchen-balcony-and-underlights.glb",
+      "sha256": "7afd11a8562b9e20c1536789e5911f1b279ad7bbf0f02df69ae9a08b9cbb5379",
+      "triangles": 6296,
+      "bytes": 1060636,
+      "localBounds": [
+        [
+          -12.050000190734863,
+          -0.30000001192092896,
+          -5.5
+        ],
+        [
+          12.220000267028809,
+          10.888381958007812,
+          3.4800000190734863
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "paired-outward-canopy-market-kiosk-bank.glb",
+      "sha256": "d404ab7b16051f153837d9e51fdcf1be66a83f8afdbd54ea40ee49f94614ec6d",
+      "triangles": 6352,
+      "bytes": 1102888,
+      "localBounds": [
+        [
+          -12.949999809265137,
+          -0.30000001192092896,
+          -5.25
+        ],
+        [
+          12.949999809265137,
+          3.4872398376464844,
+          5.25
+        ]
+      ],
+      "materials": 10
+    }
+  ]
+}
