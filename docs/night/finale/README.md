@@ -2,7 +2,19 @@
 
 **[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)** · [Watch the 58-second film](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-you-can-still-come-back.mp4) · [English captions](homeward.vtt) · [All the films and controls](../README.md)
 
-For a wipe between views, open [compare.html](../compare.html) in a local copy of the repository. Drag the line or use the arrow keys. The first four scenes follow this walk. The other ten compare individual changes, from the rain on the paving to the family print. The viewer reads the screenshots from disk.
+For a wipe between views, open [compare.html](../compare.html) in a local copy of the repository. Drag the line or use the arrow keys. The first four scenes follow this walk. The other fifteen compare individual changes, from the rain on the paving to the family print. All nineteen load from disk. Use the [ and ] keys to move between scenes.
+
+### Listen to the difference
+
+The clips are stereo excerpts from the paired plays. Both sides use the same 6 dB attenuation, with short fades at the cuts. The old cable noise is loud.
+
+| Scene in the viewer | Earlier | Later |
+| --- | --- | --- |
+| Under the brim | [Wind and rain](brim-before.mp3) | [Steel and the snap of cane](brim-after.mp3) |
+| What Ho kept | [The overhead cable](chip-before.mp3) | [A small tap and the glove moving](chip-after.mp3) |
+| Cast iron in the rain | [The blade hits stone](iron-before.mp3) | [The post rings above the footsteps](iron-after.mp3) |
+
+The rooftop pairs compare the [earlier defeat](../defeat/README.md) with the review build. The lamp shots show the same shaft near the fruit stall. At the fourth strike the hit positions differed by roughly 1 mm in each of two axes. The [lamp repair](https://github.com/Raynos/nine-dragon-clean-room/commit/14ee0a2ee) keeps the two gate plinths stone.
 
 ## [On the same streets](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-on-the-same-streets.mp4)
 

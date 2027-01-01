@@ -46,6 +46,10 @@ h1 { font:normal clamp(24px,2.35vw,36px)/1.15 Georgia,serif; margin:4px 0 0 }
 #guide, .source, .note { color:var(--dim); font-size:13px }
 p { margin:0 }
 #description { max-width:78ch; font-size:16px }
+#listen { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:14px; margin-top:14px; max-width:780px }
+#listen[hidden] { display:none }
+#listen label { display:grid; gap:6px; color:var(--dim); font-size:13px; min-width:0 }
+#listen audio { width:100%; height:38px }
 .source { flex-wrap:wrap; gap:7px 18px; margin-top:12px }
 aside { min-height:0; position:relative }
 nav { position:absolute; inset:0; overflow:auto; scrollbar-width:thin; scrollbar-color:#786554 var(--ink); padding-right:6px }
@@ -142,12 +146,16 @@ h2:not(:first-child) { margin-top:10px; padding-top:17px; border-top:1px solid v
         <p id="guide">Drag the line or use the arrow keys.</p>
       </div>
       <p id="description"></p>
+      <div id="listen" role="group" aria-label="Stereo game audio" hidden>
+        <label><span></span><audio controls preload="metadata"></audio></label>
+        <label><span></span><audio controls preload="metadata"></audio></label>
+      </div>
       <p class="source"><a id="oldFile" href="baseline/start.jpg">Earlier image</a><a id="newFile" href="finale/start.jpg">Later image</a><a id="details" href="https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/night/finale">Field notes ↗</a></p>
     </section>
     <aside><nav id="scenes" aria-label="All scenes"></nav></aside>
   </div>
   <noscript>Enable JavaScript to move the divider and select a scene.</noscript>
-  <p class="note">The opening walk compares the inherited game with build 415cd18c. The remaining studies compare individual changes as they were made. All images are 1440 × 900 browser captures. Use [ and ] to change scenes.</p>
+  <p class="note">The opening walk compares the inherited game with build 415cd18c. The remaining studies compare individual changes as they were made. All images are 1440 × 900 browser captures. Use [ and ] to change scenes. Listen to both recordings in Under the brim, What Ho kept and Cast iron in the rain.</p>
 </main>
 <script>
 const frames = [
@@ -162,6 +170,11 @@ const frames = [
   ["theatre","The fallen theatre","terrace/crossing8-turn-earlier.jpg","terrace/crossing8-turn-kept.jpg","The shoring used to block the way in mission eight. The lamp now marks a walkable gap, saving a long detour."],
   ["bird","Nineteen at the rail","nineteen/before.jpg","nineteen/after.jpg","Look at the shape of the bill and the pale skin above it. The orange iris sits under a moving lid."],
   ["wing","A folded wing","nineteen/profile-before.jpg","nineteen/profile-after.jpg","Two dark bars run across the folded feathers. The broad coverts overlap the longer flight feathers."],
+  ["brim","Under the brim","finale/brim-before.jpg","finale/brim-after.jpg","Look under Tao’s hat as he flinches. Listen for the blade and a short snap as Zhen cuts into the cane.", "Rain and wind", "A ring, then a sharp crack"],
+  ["offer","A place beside her","finale/offer-before.jpg","finale/offer-after.jpg","Zhen looks up at Tao as she offers him his old post. The car passes a strip of light. Watch her eyes and the shadow under her chin."],
+  ["chip","What Ho kept","finale/chip-before.jpg","finale/chip-after.jpg","From inside the rail, you can see the piece of cane between Ho’s fingertips. Turn the volume down for the earlier recording.", "Loud scraping and bells", "A tap and the glove moving"],
+  ["aisle","The tea stall doorway","finale/aisle-before.jpg","finale/aisle-after.jpg","Walk past the fruit carrier in first person. He can now take a shorter step into the space beside the awning. The second customer is already moving aside."],
+  ["iron","Cast iron in the rain","finale/iron-before.jpg","finale/iron-after.jpg","Listen to the fourth sword strike on the same lamp. The boots still land on wet stone. The new blade sound comes from the iron shaft.", "Stone impact and a short ring", "A brighter metal impact"],
   ["swallows","A pair of swallows","terrace/piece-night-earlier.jpg","terrace/piece-night-kept.jpg","Follow the green wing to the tip. Individual sparks now have pale cores and coloured edges, even on paper."],
   ["shutter","One shutter press","family/desktop-receipt-earlier.jpg","family/desktop-receipt-kept.jpg","Once the pair is on the roll, the photograph replaces the instruction to shoot. A miss still leaves time to try again."],
   ["gift","Under the awning","family/desktop-counter-earlier.jpg","family/desktop-counter-kept.jpg","Half a second after giving the print. The earlier view is still waiting. The new one already shows the photograph on its clip."]
@@ -171,6 +184,12 @@ const rail = byId('scenes');
 const slider = byId('slider');
 const stage = byId('stage');
 const modes = Array.from(document.querySelectorAll('[data-position]'));
+const clips = Array.from(document.querySelectorAll('#listen audio'));
+for (const clip of clips) {
+  clip.addEventListener('play', () => {
+    for (const other of clips) if (other !== clip) other.pause();
+  });
+}
 const label = n => String(n).padStart(2,'0');
 let active = -1;
 let requested = 0;
@@ -210,7 +229,14 @@ function navigate(delta) {
 
 async function show() {
   const i = Math.max(0, frames.findIndex(([id]) => id === location.hash.slice(1)));
-  const [,title,before,after,description] = frames[i];
+  const [id,title,before,after,description,oldSound,newSound] = frames[i];
+  byId('listen').hidden = true;
+  for (const clip of clips) {
+    if (!clip.hasAttribute('src')) continue;
+    clip.pause();
+    clip.removeAttribute('src');
+    clip.load();
+  }
   active = i;
   const ticket = ++requested;
   stage.setAttribute('aria-busy', 'true');
@@ -229,6 +255,13 @@ async function show() {
     byId('name').textContent = title;
     byId('number').textContent = (i < 4 ? 'Opening' : 'Study') + '  /  ' + label(i + 1) + ' of ' + frames.length;
     byId('description').textContent = description;
+    if (oldSound && newSound) {
+      clips[0].previousElementSibling.textContent = 'Earlier · ' + oldSound;
+      clips[1].previousElementSibling.textContent = 'Later · ' + newSound;
+      clips[0].src = 'finale/' + id + '-before.mp3';
+      clips[1].src = 'finale/' + id + '-after.mp3';
+      byId('listen').hidden = false;
+    }
     byId('oldFile').href = before;
     byId('newFile').href = after;
     byId('details').href = 'https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/night/' + after.split('/')[0];
