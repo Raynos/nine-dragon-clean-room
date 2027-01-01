@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored original architecture studies in freely chosen generic local metres; no project source geometry, metadata, dimensions or placement; no installed gameplay or functioning mechanisms.",
+  "distinctDesignFamilies": 5,
+  "triangles": 40572,
+  "bytes": 4732392,
+  "models": [
+    {
+      "file": "two-faced-terraced-theatre-enclosure-and-corner-fascia.glb",
+      "sha256": "2a856a245c070a53415b67828a91732d6f5ffe510b0e16333691374d913384ca",
+      "triangles": 15184,
+      "bytes": 1498264,
+      "localBounds": [
+        [
+          -11.100000381469727,
+          -0.30000001192092896,
+          -8.25
+        ],
+        [
+          11.59000015258789,
+          18.25,
+          7.75
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "underdam-raised-fish-market-canopy-bank.glb",
+      "sha256": "216059a4f74ead40c54f6aa79cc783f6749bb58825a2112ebe9e5e090840b9f8",
+      "triangles": 4056,
+      "bytes": 657860,
+      "localBounds": [
+        [
+          -15.75,
+          -0.30000001192092896,
+          -7.440000057220459
+        ],
+        [
+          15.75,
+          14.050000190734863,
+          7.400000095367432
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "open-rooftop-market-deck-and-perimeter-shade-bank.glb",
+      "sha256": "1604247480178f8c142ae0a935e9dd1f3835eb6af491f811f5d0ca000948714f",
+      "triangles": 9792,
+      "bytes": 965432,
+      "localBounds": [
+        [
+          -15.0,
+          -0.30000001192092896,
+          -11.25
+        ],
+        [
+          15.0,
+          6.78000020980835,
+          11.25
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "twin-public-squares-and-wraparound-bridge-pier-gallery.glb",
+      "sha256": "092ff14a748264a8f74a6ffd84d9299616d9af34a6f6d7710b607501c536654a",
+      "triangles": 5444,
+      "bytes": 635692,
+      "localBounds": [
+        [
+          -14.75,
+          -0.30000001192092896,
+          -7.300000190734863
+        ],
+        [
+          14.75,
+          16.049999237060547,
+          7.300000190734863
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "descending-steel-access-wing-and-low-covered-landing.glb",
+      "sha256": "d67e567269fbdd2a6ef9006ca3c6ca33ce82523775fffbd7cafafca5c6978033",
+      "triangles": 6096,
+      "bytes": 975144,
+      "localBounds": [
+        [
+          -15.050000190734863,
+          -0.30000001192092896,
+          -4.900000095367432
+        ],
+        [
+          15.0,
+          8.800000190734863,
+          5.949999809265137
+        ]
+      ],
+      "materials": 12
+    }
+  ]
+}

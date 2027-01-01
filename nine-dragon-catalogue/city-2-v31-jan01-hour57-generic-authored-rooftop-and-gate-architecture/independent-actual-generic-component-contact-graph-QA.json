@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "two-opposing-tailor-lane-occupied-frontage-rows.glb",
+      "actualGLBSHA256": "8095d7a6a1185798ec77c24b45faada9a2a515529699b6702237e7c4d1377565",
+      "actualClosedComponentNodes": 2201,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "roof-radio-mender-workshop-hatch-and-static-aerial.glb",
+      "actualGLBSHA256": "5a82815a1f4fd81eafcfdddb061820df30a92918878d9337bd797dc5d2908ea0",
+      "actualClosedComponentNodes": 390,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 4.440892098500626e-16,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "paired-jade-tile-and-bronze-stone-bridge-approaches.glb",
+      "actualGLBSHA256": "63956a18b4f991a4135b6575121f2d7ecf422be2db2ccbd0931015dfbbac5260",
+      "actualClosedComponentNodes": 395,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "three-stepped-cold-end-workshop-and-wash-return-houses.glb",
+      "actualGLBSHA256": "010a10edd005a42e2b37c05848ac7561bfb0b5598176200fbb3f6caad4877870",
+      "actualClosedComponentNodes": 943,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "annular-closed-steel-gate-and-heavy-mineral-wall-sector.glb",
+      "actualGLBSHA256": "3fa965f394407f4f30b1109ddba9d3abd3d15cc5e2181702de93a8fc83adbc57",
+      "actualClosedComponentNodes": 369,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

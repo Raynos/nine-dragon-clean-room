@@ -1,0 +1,183 @@
+{
+  "scope": "Actual independent generic model oriented local opening/route volumes: actual whole decoded world model triangles transformed into each independently authored generic frame, conservative AABB overlap and 13x13 ray probes. Not actual source, route/collision/nav, game placement or installed proof; geometry fit must be independently validated.",
+  "models": [
+    {
+      "model": "two-opposing-tailor-lane-occupied-frontage-rows.glb",
+      "SHA256": "8095d7a6a1185798ec77c24b45faada9a2a515529699b6702237e7c4d1377565",
+      "guards": [
+        {
+          "genericRole": "actual-tailor-lane-clear-run",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-tailor-shop-entry-0-0",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-tailor-shop-entry-0-1",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-tailor-shop-entry-0-2",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-tailor-shop-entry-0-3",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-tailor-shop-entry-1-0",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-tailor-shop-entry-1-1",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-tailor-shop-entry-1-2",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-tailor-shop-entry-1-3",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "roof-radio-mender-workshop-hatch-and-static-aerial.glb",
+      "SHA256": "5a82815a1f4fd81eafcfdddb061820df30a92918878d9337bd797dc5d2908ea0",
+      "guards": [
+        {
+          "genericRole": "actual-roof-hatch-through-depth",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-rooftop-workshop-doorway",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-rooftop-side-clear-approach",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "paired-jade-tile-and-bronze-stone-bridge-approaches.glb",
+      "SHA256": "63956a18b4f991a4135b6575121f2d7ecf422be2db2ccbd0931015dfbbac5260",
+      "guards": [
+        {
+          "genericRole": "actual-full-bridge-deck-public-run",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "three-stepped-cold-end-workshop-and-wash-return-houses.glb",
+      "SHA256": "010a10edd005a42e2b37c05848ac7561bfb0b5598176200fbb3f6caad4877870",
+      "guards": [
+        {
+          "genericRole": "actual-cold-end-lower-workshop-door-0",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-cold-end-lower-workshop-door-1",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-cold-end-lower-workshop-door-2",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "annular-closed-steel-gate-and-heavy-mineral-wall-sector.glb",
+      "SHA256": "3fa965f394407f4f30b1109ddba9d3abd3d15cc5e2181702de93a8fc83adbc57",
+      "guards": [
+        {
+          "genericRole": "actual-closed-gate-exterior-approach-0",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-closed-gate-exterior-approach-1",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-closed-gate-exterior-approach-2",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "actual-closed-gate-exterior-approach-3",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    }
+  ],
+  "allPASS": true,
+  "totalGenericLocalGuards": 20,
+  "totalExactLocalRayProbes": 3380
+}

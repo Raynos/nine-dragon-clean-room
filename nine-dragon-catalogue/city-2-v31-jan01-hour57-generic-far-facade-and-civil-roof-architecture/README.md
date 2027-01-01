@@ -1,0 +1,10 @@
+# Independent façade and large civil roof architecture
+Five fully independent static visual GLB design families in freely chosen local metres. No original project source geometry, dimensions, placements, images, identifiers, exact signage or proprietary source material are included. They are not fitted or installed, and no game functionality, navigation or engineering certification is claimed.
+
+- **Two-faced theatre-style architecture:** perpendicular aged red/mineral façades with real recessed opaque windows, selective attached balconies, roof/eave bands and blank abstract geometric red-bronze corner fascia. No lettering, logo or existing artwork.
+- **Underdam-style fish market canopy:** broad supported quay under a tall independently authored mineral closure; six fixed geometric shade bays and clear public lane; no crane or working mechanism.
+- **Open roof market:** independent broad supported deck with perimeter shade/counter banks, true clear reserved open central space. No functional machinery or tower reproduction.
+- **Twin squares and wraparound pier gallery:** two broad supported terraces and a clear wraparound outer gallery around a large modeled mineral pier. Real tapered structural relief pilasters, masonry cope and bronze side rails, no faux window or claimed engineering performance.
+- **Descending steel access wing:** long separate actual steel stair between upper and lower supported landings, with lower partial canopy. No working equipment.
+
+Embedded glTF 2.0 PBR models use periodic base-color, normal, and ORM maps. Binary validation examines triangle attributes, indices, actual normalized face normals, UV determinants and even geometric-edge parity. Real geometry ray/volume witnesses check generic ground bearing, surface clearance, openness and closed-member contact. The validation only establishes local generic visual geometry properties. Visual checks use approximate CPU PBR images and are not native gameplay. Rebuild with `python create_models.py`; run `python verify_models.py`, then `python verify_art_roles.py`. Requires Python, numpy and Pillow.

@@ -1,0 +1,78 @@
+{
+  "scope": "Exact independently authored source-neutral canonical static visual art; no original source files/geometry/records, photos or installed placement.",
+  "distinctNewFamilies": 5,
+  "canonicalTriangleTotal": 40572,
+  "canonicalGLBByteTotal": 4732392,
+  "canonicalFiles": [
+    {
+      "path": "README.md",
+      "bytes": 2104,
+      "sha256": "7a7ecceb922224e8e7d2e1b977968a34c433a82634cdf89a03178262d022db52"
+    },
+    {
+      "path": "actual-visual-review-aggregate.json",
+      "bytes": 2223,
+      "sha256": "64ce743255f8b1c131f0b6be7fac020a2e11ccab32a950459afdde528bc7d6b2"
+    },
+    {
+      "path": "art-role-geometry-validation.json",
+      "bytes": 298423,
+      "sha256": "a052511980c0264f4dde9bbd4e50326b65b8edbf7c2b3a9091f691033faf0f24"
+    },
+    {
+      "path": "create_models.py",
+      "bytes": 58397,
+      "sha256": "cf34610c7c296ff171f165d9c08ff648b467273ffb8744d983c3e8de8ab55336"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2612,
+      "sha256": "55750dea4332e72e82b2c321ef24e72ac2163a17f18ee675b76848ea2338f461"
+    },
+    {
+      "path": "models/descending-steel-access-wing-and-low-covered-landing.glb",
+      "bytes": 975144,
+      "sha256": "d67e567269fbdd2a6ef9006ca3c6ca33ce82523775fffbd7cafafca5c6978033"
+    },
+    {
+      "path": "models/open-rooftop-market-deck-and-perimeter-shade-bank.glb",
+      "bytes": 965432,
+      "sha256": "1604247480178f8c142ae0a935e9dd1f3835eb6af491f811f5d0ca000948714f"
+    },
+    {
+      "path": "models/twin-public-squares-and-wraparound-bridge-pier-gallery.glb",
+      "bytes": 635692,
+      "sha256": "092ff14a748264a8f74a6ffd84d9299616d9af34a6f6d7710b607501c536654a"
+    },
+    {
+      "path": "models/two-faced-terraced-theatre-enclosure-and-corner-fascia.glb",
+      "bytes": 1498264,
+      "sha256": "2a856a245c070a53415b67828a91732d6f5ffe510b0e16333691374d913384ca"
+    },
+    {
+      "path": "models/underdam-raised-fish-market-canopy-bank.glb",
+      "bytes": 657860,
+      "sha256": "216059a4f74ead40c54f6aa79cc783f6749bb58825a2112ebe9e5e090840b9f8"
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "bytes": 67967,
+      "sha256": "c50395938fe82dcd9e65471166efa243d523263dc94bc53860e8d40b01bae34e"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 59515,
+      "sha256": "056a1985e18ed7548023813a358579453182ecf1b1c763163f99b8f6fff3dcf7"
+    },
+    {
+      "path": "verify_art_roles.py",
+      "bytes": 13772,
+      "sha256": "322ba334d893365466d30c81a8f92187fa4eff1c98dc41abdb6778373a28b8b1"
+    },
+    {
+      "path": "verify_models.py",
+      "bytes": 5897,
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8"
+    }
+  ]
+}

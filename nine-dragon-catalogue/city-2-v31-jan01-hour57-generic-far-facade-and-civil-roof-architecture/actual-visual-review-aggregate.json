@@ -1,0 +1,52 @@
+{
+  "scope": "Actual independently authored standalone binary GLB CPU approximate PBR and geometric shadow visual review. Three unchanged exact-byte generic models retain verified earlier binary views; two revised models rendered anew. No original source photos/geometry/placements or gameplay.",
+  "canonicalModels": 5,
+  "actualBinaryViewCount": 10,
+  "allReviewed": true,
+  "modelQA": [
+    {
+      "file": "two-faced-terraced-theatre-enclosure-and-corner-fascia.glb",
+      "actualModelSha256": "2a856a245c070a53415b67828a91732d6f5ffe510b0e16333691374d913384ca",
+      "frontVisiblePixels": 326652,
+      "obliqueVisiblePixels": 282770,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "underdam-raised-fish-market-canopy-bank.glb",
+      "actualModelSha256": "216059a4f74ead40c54f6aa79cc783f6749bb58825a2112ebe9e5e090840b9f8",
+      "frontVisiblePixels": 282107,
+      "obliqueVisiblePixels": 249600,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "open-rooftop-market-deck-and-perimeter-shade-bank.glb",
+      "actualModelSha256": "1604247480178f8c142ae0a935e9dd1f3835eb6af491f811f5d0ca000948714f",
+      "frontVisiblePixels": 238136,
+      "obliqueVisiblePixels": 178453,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "twin-public-squares-and-wraparound-bridge-pier-gallery.glb",
+      "actualModelSha256": "092ff14a748264a8f74a6ffd84d9299616d9af34a6f6d7710b607501c536654a",
+      "frontVisiblePixels": 196637,
+      "obliqueVisiblePixels": 184258,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "descending-steel-access-wing-and-low-covered-landing.glb",
+      "actualModelSha256": "d67e567269fbdd2a6ef9006ca3c6ca33ce82523775fffbd7cafafca5c6978033",
+      "frontVisiblePixels": 171062,
+      "obliqueVisiblePixels": 172698,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    }
+  ],
+  "localGroundDatumAndBearingTests": 69,
+  "actualLocalGeometryRoleTests": 491,
+  "actualClosedMemberContactTests": 54,
+  "failed": 0
+}

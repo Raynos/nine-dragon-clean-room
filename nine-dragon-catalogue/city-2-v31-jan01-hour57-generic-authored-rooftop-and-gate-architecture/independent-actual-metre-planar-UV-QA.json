@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "two-opposing-tailor-lane-occupied-frontage-rows.glb",
+      "SHA256": "8095d7a6a1185798ec77c24b45faada9a2a515529699b6702237e7c4d1377565",
+      "actualTriangles": 127996,
+      "sharedGeometryAccessorTuples": 19,
+      "actualPerNodeUVPrimitives": 2201,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.14349961907183034,
+        0.6199272302073598,
+        1.1320500382259253
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "roof-radio-mender-workshop-hatch-and-static-aerial.glb",
+      "SHA256": "5a82815a1f4fd81eafcfdddb061820df30a92918878d9337bd797dc5d2908ea0",
+      "actualTriangles": 35692,
+      "sharedGeometryAccessorTuples": 17,
+      "actualPerNodeUVPrimitives": 390,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1454718160353312,
+        0.6517572475253086,
+        1.1319449997999176
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "paired-jade-tile-and-bronze-stone-bridge-approaches.glb",
+      "SHA256": "63956a18b4f991a4135b6575121f2d7ecf422be2db2ccbd0931015dfbbac5260",
+      "actualTriangles": 22540,
+      "sharedGeometryAccessorTuples": 10,
+      "actualPerNodeUVPrimitives": 395,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366740323950252,
+        0.6389813653120164,
+        1.1317836988536882
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "three-stepped-cold-end-workshop-and-wash-return-houses.glb",
+      "SHA256": "010a10edd005a42e2b37c05848ac7561bfb0b5598176200fbb3f6caad4877870",
+      "actualTriangles": 48472,
+      "sharedGeometryAccessorTuples": 14,
+      "actualPerNodeUVPrimitives": 943,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336676784428598,
+        0.5411658523707497,
+        1.1318944461985385
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "annular-closed-steel-gate-and-heavy-mineral-wall-sector.glb",
+      "SHA256": "3fa965f394407f4f30b1109ddba9d3abd3d15cc5e2181702de93a8fc83adbc57",
+      "actualTriangles": 13052,
+      "sharedGeometryAccessorTuples": 11,
+      "actualPerNodeUVPrimitives": 369,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1327314391954148,
+        0.1890359427296777,
+        0.6719192600919545
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}
