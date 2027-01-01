@@ -567,8 +567,12 @@ export class Crowd {
     // the wet, off the ledge, over a rail or into another customer's spot.
     const first = Math.abs(side) > .08 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
     a.tryAfter = this.clock + .22;
+    // A shop awning can end less than a metre from the runner's line.
+    // A shorter step under it still gets both shoulders past one another.
+    const widths = [berth + .08, berth * .89, berth * .82];
+    if (a.haven && berth === ASIDE) widths.push(.79, .68);
     for (const s of Math.abs(side) < .2 ? [first, -first] : [first]) {
-      for (const width of [berth + .08, berth * .89, berth * .82]) {
+      for (const width of widths) {
         const shift = s * width - side;
         if (shift * s < .06) continue;
         const x = home.x - uz * shift, z = home.z + ux * shift;
