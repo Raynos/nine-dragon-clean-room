@@ -1,0 +1,907 @@
+{
+  "status": "rendered",
+  "images": [
+    {
+      "name": "stock-a.png",
+      "sha256": "b5c1a691541eb8d4c6e148b99eab65d4eec61691799b9c5f36a656d8c30495ac",
+      "bytes": 1303356
+    },
+    {
+      "name": "stock-b.png",
+      "sha256": "10f77c6f0d14c634314f6c30b9c97243d11d97628be94ec88e7d35d5da75108b",
+      "bytes": 1303356
+    },
+    {
+      "name": "noop.png",
+      "sha256": "19c47163e680a670c933ad38716e8f5275ac879fc54471bb0f53e531f5b23f6e",
+      "bytes": 1303355
+    },
+    {
+      "name": "moderate.png",
+      "sha256": "ade6915bd6d4ab1997ddcd7b53ae2547e85d58061803dc54a22ef1db0dd101d7",
+      "bytes": 1329571
+    },
+    {
+      "name": "strong.png",
+      "sha256": "801dd551e666b6f185ab846615e4f3ae5e446239ee3db459d134306167c28b24",
+      "bytes": 1359732
+    },
+    {
+      "name": "strong-repeat.png",
+      "sha256": "c21b269a2d626c1c0aebd0a56718518fbd7f0f4601ebdff19ffbfd2c4fee005d",
+      "bytes": 1359733
+    },
+    {
+      "name": "restored.png",
+      "sha256": "8494c1d49348a94eca94bec40bee84c98407469470616fc97b7af4608fd75d71",
+      "bytes": 1303355
+    },
+    {
+      "name": "restored-after-audit.png",
+      "sha256": "cb423b3f19017bf7181f720bce27b3a49a8700acc593c43946d57d198087d754",
+      "bytes": 1303355
+    }
+  ],
+  "events": [],
+  "query": "&lens=golden-tea-hill-context&fixedScale=2&light=source-day&matched=1&tier=phone&hour=noon&linear=1",
+  "address": "http://127.0.0.1:32923/?w=1280&h=800&lens=golden-tea-hill-context&fixedScale=2&light=source-day&matched=1&tier=phone&hour=noon&linear=1",
+  "scope": "Actual current source original Whole/Joined/BatchedMesh single-sample WebGPU baseline, full original authored source projection; exact source geometry, current source cityWalls; selectable fixed diagnostic illumination or original packed-light Day context. No gameplay.",
+  "state": {
+    "stage": "ready",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "actual": {
+          "far.index": {
+            "bytes": 4964520,
+            "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+          },
+          "far.position": {
+            "bytes": 10560312,
+            "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+          },
+          "far.normal": {
+            "bytes": 3520104,
+            "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+          },
+          "far.tone": {
+            "bytes": 3520104,
+            "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+          },
+          "near-base.index": {
+            "bytes": 385296,
+            "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+          },
+          "near-base.position": {
+            "bytes": 808848,
+            "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+          },
+          "near-base.normal": {
+            "bytes": 269616,
+            "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+          },
+          "near-base.tone": {
+            "bytes": 269616,
+            "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+          }
+        },
+        "linear": {
+          "format": "native-source-Day-scene-pass-rgba16float-le",
+          "bytes": 8192000,
+          "sha256": "479f867cb8a15a979eceb89706a6d374da7f860e68de3d3c878c01a08a96620d",
+          "width": 1280,
+          "height": 800,
+          "samples": 4
+        },
+        "draws": 2,
+        "retired": true,
+        "clarityAmount": 0,
+        "nearSourceMaterialUntouched": true,
+        "waterSourceMaterialUntouched": true,
+        "actualPipelineSamples": [
+          1,
+          4,
+          4,
+          4,
+          1,
+          4,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "sourceSimulationClock": "Three.js original global TSL time fixed to 0s for all native states; source water shader unchanged",
+    "sourceHour": "noon",
+    "sourceRoofAtlas": "exact compressed public source atlas",
+    "sourceWater": 38,
+    "sourceStairLamps": 38,
+    "sourceTier": "phone",
+    "lightingProfile": "Exact public release packed light cells, original Day.look source ambient/sun/fog/horizon/background, original source Dark postprocess, original hour setting. Original source water and stair lamps included; source roof atlas when supported. No live district dressing/characters, no-near source material; not gameplay.",
+    "cellsByTier": {
+      "far": {
+        "cells": 108,
+        "triangles": 413710
+      },
+      "near-base": {
+        "cells": 3,
+        "triangles": 32108
+      }
+    },
+    "adapterInfo": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": true
+    },
+    "pipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "geometryCells": 111,
+    "geometryTriangles": 445818,
+    "camera": {
+      "eye": [
+        244.08955572888217,
+        424.0698875764834,
+        -15.463199626680547
+      ],
+      "target": [
+        224.1382747236857,
+        422.6747581016009,
+        -15.463199626680549
+      ],
+      "fov": 52,
+      "near": 0.1,
+      "scope": "current authored golden/tea-hill conservative source FAR subset geometry, near context unchanged; not full game"
+    },
+    "pin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "light": "source-day",
+    "sourcePostprocess": true,
+    "firstNativeFrameCompleted": true,
+    "filmControl": "stock exposure held via source Dark.hold(1), fixed source grain phase, fixed camera. Desktop source temporal accumulation/phone source FXAA remain live; not strict pixel mask proof.",
+    "gpuInitial": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "cpuInitial": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "retired": true,
+    "lens": "golden-tea-hill-context",
+    "backend": "WebGPU",
+    "fixedScale": 2,
+    "outerRendererHardwareMSAA": false,
+    "sourcePostprocessSamplePolicy": "source phone scenePass MSAA4 + FXAA",
+    "displayVirtualHeight": 400,
+    "nativeRenderWidth": 1280,
+    "nativeRenderHeight": 800,
+    "scope": "Actual source Day original native cell/Whole diagnostic, optional FAR material only. Near base geometry original and separately held; not full gameplay.",
+    "clarity": {
+      "strictlyFarMaterial": true,
+      "threshold": 130,
+      "fullDistance": 280,
+      "fadeDistance": [
+        590,
+        820
+      ],
+      "moderate": 0.24,
+      "strong": 0.46,
+      "emissiveProtected": true,
+      "geometryChanged": false
+    },
+    "matched": true,
+    "exactSourceLight": true
+  },
+  "stock-a": {
+    "mode": "stock",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "e0e25ae03ce1035744ba6ba3df26915b5205da0d26fea22b7d1bb60bff403e09",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "stock-a.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0,
+    "nearSourceMaterialUntouched": true,
+    "waterSourceMaterialUntouched": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "stock-b": {
+    "mode": "stock",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "8799d5807b0702ffebc84681cb264eafcced5f87c2cd648a81fa25680e1e6715",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "stock-b.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0,
+    "nearSourceMaterialUntouched": true,
+    "waterSourceMaterialUntouched": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "noop": {
+    "mode": "clarity-noop",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "eab326d3a5c1cfe8265bf0b517f544af3ed6c8e0c7939423cc2e3bfe0ba5cc38",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "noop.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0,
+    "nearSourceMaterialUntouched": true,
+    "waterSourceMaterialUntouched": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "moderate": {
+    "mode": "clarity-a",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "8a4ae67999a15134cc90f3a9bbbace4007a0355a98483ec655b00b56d5879954",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "moderate.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0.24,
+    "nearSourceMaterialUntouched": true,
+    "waterSourceMaterialUntouched": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "strong": {
+    "mode": "clarity-b",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "085b9f36629188148d37064f3c67f43e62c90882f2e7417bff7a125e3e1cb8df",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "strong.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0.46,
+    "nearSourceMaterialUntouched": true,
+    "waterSourceMaterialUntouched": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "strong-repeat": {
+    "mode": "clarity-b",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "c3b0c584b2b0e8e7eefa63456f0a792ae4ed2c603e552499bcf2ec4ea4071392",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "strong-repeat.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0.46,
+    "nearSourceMaterialUntouched": true,
+    "waterSourceMaterialUntouched": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "restored": {
+    "mode": "stock",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "58a4c67bdbb3d7aed7e695986206be39856079e17097ef566ca7bfdf85476ae7",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "restored.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0,
+    "nearSourceMaterialUntouched": true,
+    "waterSourceMaterialUntouched": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "audit": {
+    "mode": "clarity-audit",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "33f21f9f3caffca0ebe38c78f13c4dadeaa462dfc0e0f01ec7b9741e878a0908",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "audit.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0.46,
+    "nearSourceMaterialUntouched": false,
+    "waterSourceMaterialUntouched": false,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      4,
+      4
+    ]
+  },
+  "restored-after-audit": {
+    "mode": "stock",
+    "actual": {
+      "far.index": {
+        "bytes": 4964520,
+        "sha256": "983148dfe7cb1ee0402db6e49bc70af7405518879d7737eb18fdd3727c3a5858"
+      },
+      "far.position": {
+        "bytes": 10560312,
+        "sha256": "816eb274f425d0b327d6639f6129d7fd87467f15cd65a39a182ff6b4a4c8ecd2"
+      },
+      "far.normal": {
+        "bytes": 3520104,
+        "sha256": "1f5feaab32625b3333e020ccc36040a4cff22569b1426d84f75e28be5bedf124"
+      },
+      "far.tone": {
+        "bytes": 3520104,
+        "sha256": "9de65f0f7d74493b100ebf469e1ac1d957b76525dab056cad9f3477fa6689bd6"
+      },
+      "near-base.index": {
+        "bytes": 385296,
+        "sha256": "c2937a333aa2c4c0f142fc90c9a3a94c102414ac2ea892b6a2605706d1fc0255"
+      },
+      "near-base.position": {
+        "bytes": 808848,
+        "sha256": "84ac94c4ec94b32cfad521dcfae6bf6932e1416eb102da245338b302655c2b61"
+      },
+      "near-base.normal": {
+        "bytes": 269616,
+        "sha256": "4c5826847214ce59020d0b5c255ab3164de2dd3d328e99306349dcbce0ded101"
+      },
+      "near-base.tone": {
+        "bytes": 269616,
+        "sha256": "763826ad215741994eda46d269032fbc6a3858e5780542987ab60feca1ad60b3"
+      }
+    },
+    "linear": {
+      "format": "native-source-Day-scene-pass-rgba16float-le",
+      "bytes": 8192000,
+      "sha256": "743f16cbd5c80e34381e411b9c713edef1dc8a6bb024be18c5ce67bea3277680",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "rawFile": "restored-after-audit.rgba16f"
+    },
+    "draws": 2,
+    "retired": true,
+    "clarityAmount": 0,
+    "nearSourceMaterialUntouched": true,
+    "waterSourceMaterialUntouched": true,
+    "actualPipelineSamples": [
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      4,
+      4
+    ]
+  }
+}

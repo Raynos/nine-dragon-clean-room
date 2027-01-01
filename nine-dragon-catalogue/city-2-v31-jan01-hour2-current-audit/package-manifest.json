@@ -1,0 +1,36 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "scope": "Human-readable counts and aggregate rank metadata only; no original private full owner/view ledger. No new models counted.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5076,
+      "sha256": "fcec9878069b1c7d44e136a36cda455bdfa47c4636cef62f4707384b30608319"
+    },
+    {
+      "path": "audit-hour2-summary.json",
+      "bytes": 1499,
+      "sha256": "a161b1d706bb636e199b577c2eacc20b371417e0f88775dcfa2050727956a0a7"
+    },
+    {
+      "path": "reproduce/reconcile-hour2.py",
+      "bytes": 14702,
+      "sha256": "abb16e52ae5fee63b674407e993904d142144f24af6266e15e31999bc7933b52"
+    },
+    {
+      "path": "reproduce/roofverify.mjs",
+      "bytes": 1029,
+      "sha256": "552778bcca5a6527cd02eb1b62744ad248bbb5228dbfe58fc08bcdd880b5a4a5"
+    },
+    {
+      "path": "top100-residual-outside-material-scope.csv",
+      "bytes": 27975,
+      "sha256": "221c40a7557178d7f738111a25ce52c521e79ae8f61a3801c4df918763f41aa1"
+    },
+    {
+      "path": "top100-residual-source-impact.csv",
+      "bytes": 29058,
+      "sha256": "86dc6139456ef429987580ead8fc2dc1094998cd7d2f24506570559e1d97c52b"
+    }
+  ]
+}
