@@ -2,13 +2,21 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { APART, LIMIT, NOTE, ROOT, apart, averaged, changed, factsOf, judged } from '../../tools/first-picture.mjs';
+import { APART, LIMIT, NOTE, ROOT, apart, averaged, changed, factsOf, judged, titleFolder } from '../../tools/first-picture.mjs';
 
 const W = 128, H = 72, plain = (c = 60): number[] => Array.from({ length: W * H * 3 }, () => c), block = (p: number[], x: number, y: number, w: number, h: number, c: number): number[] => { const q = [...p]; for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) q.fill(c, 3 * (j * W + i), 3 * (j * W + i) + 3); return q; };
 it('fits the city, the light, the lens and the place it was last compared with', async () => {
   const is = await factsOf((path: string) => import(/* @vite-ignore */ `../../${path}`)), was = JSON.parse(readFileSync(`${ROOT}/${NOTE}`, 'utf8')) as object;
   expect(changed(was, is), 'the title shows something else now. Build the site, then: node tools/first-picture.mjs <built site> --out <folder> --keep. If it is red, the first picture has to be taken anew, in the same push').toEqual([]);
 });
+it('opens the released title at the site root and still understands a standalone build', () => {
+  const available = (...paths: string[]) => (name: string) => paths.includes(name);
+  expect(titleFolder('/dist', available('/dist/index.html'))).toBe('.');
+  expect(titleFolder('/dist', available('/dist/one/index.html'))).toBe('one');
+  expect(titleFolder('/dist', available('/dist/next/one/index.html', '/dist/index.html'))).toBe('next/one');
+  expect(titleFolder('/dist', available())).toBeUndefined();
+});
+
 it('lets go by what flies past, and sees what stays', () => {
   const first = block(plain(), 10, 10, 20, 20, 200) /* (a craft in it) */, later = block(plain(), 70, 10, 20, 20, 200);
   expect(judged(apart(first, [first, later]), W)).toMatchObject({ share: 0, fits: true }); expect(judged(apart(first, [later, later]), W)).toMatchObject({ fits: false, spots: [{ cells: 400 }, { cells: 400 }] });

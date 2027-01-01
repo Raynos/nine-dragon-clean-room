@@ -63,8 +63,14 @@ const CELLS = async ([src, w, h]) => { const i = new Image(); i.src = src; await
 const MARKS = ([src, w, far, most]) => { const i = document.createElement('img'), c = document.createElement('canvas'); document.body.replaceChildren(i, c); document.body.style.margin = '0'; i.src = src; i.style.cssText = c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh';
   c.width = w; c.height = far.length / w; const g = c.getContext('2d'); far.forEach((v, n) => { if (v > most) { g.fillStyle = 'rgb(255 0 0 / .6)'; g.fillRect(n % w, Math.floor(n / w), 1, 1); } }); c.style.imageRendering = 'pixelated'; return i.decode(); };
 
+// site.mjs now publishes the entry page at the root. Older and
+// standalone builds still carry an index under one of these folders.
+export function titleFolder(site, exists = existsSync) {
+  return ['next/one', 'one', '.'].find((p) => exists(join(site, p, 'index.html')));
+}
+
 async function run([site, ...words]) {
-  const after = (word) => (words.includes(word) ? words[words.indexOf(word) + 1] : null), out = after('--out'), anew = after('--pictures'), home = site && ['next/one', 'one'].find((p) => existsSync(join(site, p, 'index.html')));
+  const after = (word) => (words.includes(word) ? words[words.indexOf(word) + 1] : null), out = after('--out'), anew = after('--pictures'), home = site && titleFolder(site);
   if (!home) { console.error('usage: node tools/first-picture.mjs <folder of the built site> [--out <folder>] [--pictures <folder>] [--keep]'); return 2; } if (out) mkdirSync(out, { recursive: true });
   const { serve } = await import('./built-page.mjs'), { ANYWAY } = await import('./stills.mjs'), pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));
   /* (a clean copy of the built pictures: the site's own, not the folder's, which may be newer) */ const server = await serve(site), at = `http://127.0.0.1:${server.address().port}/${home}/?mute=1`, url = (bytes, type) => `data:image/${type};base64,${Buffer.from(bytes).toString('base64')}`;
