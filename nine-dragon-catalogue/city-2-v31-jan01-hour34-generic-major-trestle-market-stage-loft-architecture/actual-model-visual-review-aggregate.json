@@ -1,0 +1,52 @@
+{
+  "scope": "Actual final standard embedded GLB independent fixed two-angle CPU PBR and geometric shadow validation, no game placement. Images excluded.",
+  "actualFinalTwoAngleViewsInspected": 10,
+  "allAccepted": true,
+  "models": [
+    {
+      "file": "open-bamboo-canopy-trestle-street.glb",
+      "actualModelSha256": "461a8342aa914dd9406da516ef09b8f899e04b9ea6e546492513da4642d28349",
+      "frontVisiblePixels": 101545,
+      "obliqueVisiblePixels": 142237,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "actualFixedAngleVisualReviewPassed": true
+    },
+    {
+      "file": "heavy-colored-market-undercroft-portal-bank.glb",
+      "actualModelSha256": "a0ef18f43a76f483610d7d5efdaa24f7e269cf88a8295c0f939ab03afb90f0cf",
+      "frontVisiblePixels": 148476,
+      "obliqueVisiblePixels": 204984,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "actualFixedAngleVisualReviewPassed": true
+    },
+    {
+      "file": "enclosed-stair-house-upper-aperture-and-grille.glb",
+      "actualModelSha256": "ad89ffa973c8ab808d04f7d4dd3a78c258c36e391dbc5855c5a0e9a11865ec64",
+      "frontVisiblePixels": 278659,
+      "obliqueVisiblePixels": 267024,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "actualFixedAngleVisualReviewPassed": true
+    },
+    {
+      "file": "outdoor-festival-proscenium-scenic-mask-rig.glb",
+      "actualModelSha256": "7f697c6b01ff217a80013e971f32a0a64e7e135e16c266efc5bc4ccb4a6d5c4b",
+      "frontVisiblePixels": 168349,
+      "obliqueVisiblePixels": 184185,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "actualFixedAngleVisualReviewPassed": true
+    },
+    {
+      "file": "overstreet-roof-rehearsal-loft-and-structural-gate.glb",
+      "actualModelSha256": "e390deb7acab3b9ac900e0dd938fab77c26c0bf1817010b2f325db39f2ff82f9",
+      "frontVisiblePixels": 244775,
+      "obliqueVisiblePixels": 215651,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true,
+      "actualFixedAngleVisualReviewPassed": true
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "scope": "Canonical source-neutral original independent art geometry, models and reproducible generic verification. No source game data, source-specific identity, placement, original geometry, screenshots or private proof images.",
+  "distinctNewGenericArtDesignFamilies": 5,
+  "actualCanonicalGLBs": 5,
+  "actualCanonicalTriangles": 115324,
+  "actualCanonicalBytes": 12601768,
+  "actualFinalTwoAngleModelViewsInspected": 10,
+  "actualRoleControls": 239,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3375680236bc47236127df1846f661048b028bc6623977bc291b06a17153ae37",
+      "bytes": 2468
+    },
+    {
+      "path": "actual-model-visual-review-aggregate.json",
+      "sha256": "0134895a987ef73e31cdeab84fd7cfb864d0b0c0c912245a66fdaf0e04becbc2",
+      "bytes": 2151
+    },
+    {
+      "path": "create_models.py",
+      "sha256": "e9723616d24f98ed4522169fd8c681d9148c3fe702eeeab1ad300f7e5becd430",
+      "bytes": 45636
+    },
+    {
+      "path": "verify_models.py",
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8",
+      "bytes": 5897
+    },
+    {
+      "path": "verify_art_roles.py",
+      "sha256": "39dad03aab89d86b3efab2593928cb7d23af0c603cb3920dc5447855255e0038",
+      "bytes": 10230
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "f3aed41552b61df96c7cdb4b9d98132249b82386ade60496aefb540aeb3099c3",
+      "bytes": 2680
+    },
+    {
+      "path": "validation.json",
+      "sha256": "b43d39b7ad57e124d42389f591c52bfb4c74185aa389de57cc8a6dad39e3766f",
+      "bytes": 87808
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "sha256": "2e1acf56f9f6476130c59201bea64c9a75da4253c2d674eada73568182746564",
+      "bytes": 19013
+    },
+    {
+      "path": "art-role-geometry-validation.json",
+      "sha256": "421a215b8245f5d6242728a9868411ac03f1ff213b8e9290ed828517b673af59",
+      "bytes": 103995
+    },
+    {
+      "path": "proof/studio.py",
+      "sha256": "39bc2af09a0c25f18bd2066931406217919c648d16bf1b3fdb7f2861648d1276",
+      "bytes": 9309
+    },
+    {
+      "path": "models/open-bamboo-canopy-trestle-street.glb",
+      "sha256": "461a8342aa914dd9406da516ef09b8f899e04b9ea6e546492513da4642d28349",
+      "bytes": 4264692
+    },
+    {
+      "path": "models/heavy-colored-market-undercroft-portal-bank.glb",
+      "sha256": "a0ef18f43a76f483610d7d5efdaa24f7e269cf88a8295c0f939ab03afb90f0cf",
+      "bytes": 977584
+    },
+    {
+      "path": "models/enclosed-stair-house-upper-aperture-and-grille.glb",
+      "sha256": "ad89ffa973c8ab808d04f7d4dd3a78c258c36e391dbc5855c5a0e9a11865ec64",
+      "bytes": 1417840
+    },
+    {
+      "path": "models/outdoor-festival-proscenium-scenic-mask-rig.glb",
+      "sha256": "7f697c6b01ff217a80013e971f32a0a64e7e135e16c266efc5bc4ccb4a6d5c4b",
+      "bytes": 3539316
+    },
+    {
+      "path": "models/overstreet-roof-rehearsal-loft-and-structural-gate.glb",
+      "sha256": "e390deb7acab3b9ac900e0dd938fab77c26c0bf1817010b2f325db39f2ff82f9",
+      "bytes": 2402336
+    }
+  ]
+}
