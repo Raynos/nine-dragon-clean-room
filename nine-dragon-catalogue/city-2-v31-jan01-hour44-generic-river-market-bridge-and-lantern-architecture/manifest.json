@@ -1,0 +1,103 @@
+{
+  "scope": "Five original generic large independent civic architecture assemblies in conventional local metres. No project source geometry, fit, identifiers or placement; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 150828,
+  "bytes": 17253296,
+  "models": [
+    {
+      "file": "white-noodle-drying-curtain-market-and-maker-yard.glb",
+      "sha256": "8ff6b5b36ecf80fb0cf9ea1d14166af3104dec2e0a4740b98a8b984ea8b7ff75",
+      "triangles": 45140,
+      "bytes": 5036188,
+      "localBounds": [
+        [
+          -17.0,
+          -0.30000001192092896,
+          -10.5
+        ],
+        [
+          17.0,
+          9.338713645935059,
+          10.5
+        ]
+      ],
+      "materials": 21
+    },
+    {
+      "file": "long-open-dining-terrace-and-cliff-home-underbody.glb",
+      "sha256": "9544231ea2ed796336065029fec9f69643347cd2f8b08b5bd404077bbd140026",
+      "triangles": 23232,
+      "bytes": 3086824,
+      "localBounds": [
+        [
+          -19.5,
+          -0.30000001192092896,
+          -10.0
+        ],
+        [
+          19.5,
+          9.008420944213867,
+          10.0
+        ]
+      ],
+      "materials": 29
+    },
+    {
+      "file": "waterfall-edge-covered-riverwalk-and-mineral-bearing-bank.glb",
+      "sha256": "ae53ebb3d9cbcd6e1a22b8d268202506bd8b554bfc1b8ecefc9691303e5fd23e",
+      "triangles": 19216,
+      "bytes": 2469680,
+      "localBounds": [
+        [
+          -19.5,
+          -0.30000001192092896,
+          -9.5
+        ],
+        [
+          19.5,
+          12.694999694824219,
+          9.5
+        ]
+      ],
+      "materials": 17
+    },
+    {
+      "file": "giant-underbridge-screen-frame-and-maintenance-catwalk.glb",
+      "sha256": "5c0412d886c38b89bd903f917eac7675fcd69f973a17cff469a231b0ccfe18e5",
+      "triangles": 17908,
+      "bytes": 1807860,
+      "localBounds": [
+        [
+          -23.0,
+          -0.30000001192092896,
+          -6.849999904632568
+        ],
+        [
+          23.0,
+          15.645000457763672,
+          6.849999904632568
+        ]
+      ],
+      "materials": 15
+    },
+    {
+      "file": "towering-red-lantern-rope-face-and-toll-terrace.glb",
+      "sha256": "5b47120cfa6e41f0071093cf266b2317f1f71a8252230762d1a4da09d864d086",
+      "triangles": 45332,
+      "bytes": 4852744,
+      "localBounds": [
+        [
+          -12.899999618530273,
+          -0.30000001192092896,
+          -8.75
+        ],
+        [
+          12.899999618530273,
+          26.42793083190918,
+          8.75
+        ]
+      ],
+      "materials": 23
+    }
+  ]
+}
