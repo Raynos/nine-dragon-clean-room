@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-broad-deep-duplex-loggia-apartment-slab.glb",
+    "name": "Broad deep duplex-loggia apartment slab",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10344960,
+    "sha256": "c509c0b241583fdb1e4bdda621b673c1653690384400be3c73c6c1047df044b6",
+    "normalizedGeometrySHA256": "7bd2ef07c0a3cbcf30a8d049934ebacb7fa2107d724cdf8ad9157329bb169b4c",
+    "actualTriangles": 49164,
+    "actualVertexRows": 106776,
+    "localBoundsXYZ": [
+      [
+        -9.454999923706055,
+        -4.71999979019165,
+        0.0
+      ],
+      [
+        9.454999923706055,
+        4.510000228881836,
+        23.899999618530273
+      ]
+    ],
+    "localGuardPrisms": 149,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 11,
+    "actualEmbeddedTextureCount": 33,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "02-t-plan-branching-occupied-apartment-tower.glb",
+    "name": "T-plan branching occupied apartment tower",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 9889608,
+    "sha256": "2ec477a7e760a95af7baedcf0615134f65823095ba310d2951eca379e3342330",
+    "normalizedGeometrySHA256": "8b978a8e64de1d26f098a346c0f07d733938cb3d380e92227a325f4bac76b881",
+    "actualTriangles": 55372,
+    "actualVertexRows": 119664,
+    "localBoundsXYZ": [
+      [
+        -7.670000076293945,
+        -4.25,
+        0.0
+      ],
+      [
+        7.670000076293945,
+        7.460000038146973,
+        26.479999542236328
+      ]
+    ],
+    "localGuardPrisms": 169,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 9,
+    "actualEmbeddedTextureCount": 27,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "03-twin-inhabited-bridge-residential-towers.glb",
+    "name": "Twin linked full-depth inhabited residential towers",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10172184,
+    "sha256": "41966e5271926d48104be1ffa6d9f31855fa760baee059922b2e1152da492049",
+    "normalizedGeometrySHA256": "4343ac288fe55aa27e0a1f575ca1a07fdc2544a827b4999019fc2eacfcc6a5ba",
+    "actualTriangles": 51048,
+    "actualVertexRows": 111156,
+    "localBoundsXYZ": [
+      [
+        -9.417500495910645,
+        -3.9600000381469727,
+        0.0
+      ],
+      [
+        9.567500114440918,
+        4.982500076293945,
+        24.927499771118164
+      ]
+    ],
+    "localGuardPrisms": 171,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 10,
+    "actualEmbeddedTextureCount": 30,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "04-tapering-setback-apartment-megablock.glb",
+    "name": "Tapering setback apartment megablock",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10035356,
+    "sha256": "b44d3a197df504d6ba32acc8d45ac1e6131db0c2cdd3d7bf3bb38ec7e5648371",
+    "normalizedGeometrySHA256": "e7e8f2d269a67f20ddb62bf6b37b3e4633a33d8b207da24370d3c6e7e04af27f",
+    "actualTriangles": 38100,
+    "actualVertexRows": 82656,
+    "localBoundsXYZ": [
+      [
+        -9.649999618530273,
+        -5.585000038146973,
+        0.0
+      ],
+      [
+        9.649999618530273,
+        5.454999923706055,
+        28.700000762939453
+      ]
+    ],
+    "localGuardPrisms": 124,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 9,
+    "actualEmbeddedTextureCount": 27,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "05-cranked-angled-multi-plane-residential-slab.glb",
+    "name": "Cranked angled multi-plane residential slab",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 9902200,
+    "sha256": "8b7833551c1e6ed8db9d29f0878f6f40e88c0221ddda02d89536289244f7a356",
+    "normalizedGeometrySHA256": "265cf4db1c3f76d93325c986d661e8dae67491b62367af65922e19e5c0218756",
+    "actualTriangles": 55308,
+    "actualVertexRows": 119376,
+    "localBoundsXYZ": [
+      [
+        -11.329999923706055,
+        -4.275000095367432,
+        0.0
+      ],
+      [
+        11.029999732971191,
+        5.268051624298096,
+        23.25
+      ]
+    ],
+    "localGuardPrisms": 170,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 9,
+    "actualEmbeddedTextureCount": 27,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  }
+]

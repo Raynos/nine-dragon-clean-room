@@ -1,0 +1,190 @@
+{
+  "scope": "Original generic substantial 7\u20139 floor residential envelope systems, 5 independent design families. Four exact high geometry full512 compact texture transfer files, one exact original. No source fit or gameplay.",
+  "designFamilies": 5,
+  "actualHighDetailTriangles": 248992,
+  "actualLocalApertureRouteAccessPrisms": 783,
+  "models": [
+    {
+      "family": "Broad deep duplex-loggia apartment slab",
+      "file": "01-broad-deep-duplex-loggia-apartment-slab.glb",
+      "role": "Seven floor full-width housing slab with two actual deep paired walkable access loggia strips and a central articulated core.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -9.454999923706055,
+          -4.71999979019165,
+          0.0
+        ],
+        [
+          9.454999923706055,
+          4.510000228881836,
+          23.899999618530273
+        ]
+      ],
+      "actualLocalClearancePrisms": 149,
+      "actualStrictGuardTriangleIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 49164,
+        "actualGLBSHA256": "c509c0b241583fdb1e4bdda621b673c1653690384400be3c73c6c1047df044b6",
+        "bytes": 10344960,
+        "allGeometryAndMaterialParamsExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "allOriginalORMDecodedExactly": true,
+        "sameGeometryCompactTextureEncoding": true,
+        "exactOriginalDelivered": false,
+        "minimumNonExactAlbedoPSNRdB": 47.28184608680883,
+        "maxP95NormalAngleDegrees": 0.635393636616465,
+        "originalNormalMapsDecodedExactly": 8
+      },
+      "sourceFitOrPlacementClaim": false,
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "b66c9933ab9548077cf4e1343d1a18247c700d36515145f5925f6769a3ddf86a",
+        "bytes": 12382508,
+        "notDeliveredDueTransportLimit": true
+      }
+    },
+    {
+      "family": "T-plan branching occupied apartment tower",
+      "file": "02-t-plan-branching-occupied-apartment-tower.glb",
+      "role": "Eight floors of actual branching occupied T-plan housing, full side/rear wing mass, central stem and coherent vertical ribs.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -7.670000076293945,
+          -4.25,
+          0.0
+        ],
+        [
+          7.670000076293945,
+          7.460000038146973,
+          26.479999542236328
+        ]
+      ],
+      "actualLocalClearancePrisms": 169,
+      "actualStrictGuardTriangleIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 55372,
+        "actualGLBSHA256": "2ec477a7e760a95af7baedcf0615134f65823095ba310d2951eca379e3342330",
+        "bytes": 9889608,
+        "allGeometryAndMaterialParamsExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "allOriginalORMDecodedExactly": true,
+        "sameGeometryCompactTextureEncoding": true,
+        "exactOriginalDelivered": false,
+        "minimumNonExactAlbedoPSNRdB": 47.28184608680883,
+        "maxP95NormalAngleDegrees": 1.2074182697257333e-06,
+        "originalNormalMapsDecodedExactly": 9
+      },
+      "sourceFitOrPlacementClaim": false,
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "39b8f600b000c2786789fc4c7a6e6c8c469d0c55a0b9c9e1f5120e49f2e9fb1f",
+        "bytes": 11311844,
+        "notDeliveredDueTransportLimit": true
+      }
+    },
+    {
+      "family": "Twin linked full-depth inhabited residential towers",
+      "file": "03-twin-inhabited-bridge-residential-towers.glb",
+      "role": "Two complete eight-floor housing towers linked by two genuine full-depth occupied bridge floor systems, original locally clear bridge interior and underpass.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -9.417500495910645,
+          -3.9600000381469727,
+          0.0
+        ],
+        [
+          9.567500114440918,
+          4.982500076293945,
+          24.927499771118164
+        ]
+      ],
+      "actualLocalClearancePrisms": 171,
+      "actualStrictGuardTriangleIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 51048,
+        "actualGLBSHA256": "41966e5271926d48104be1ffa6d9f31855fa760baee059922b2e1152da492049",
+        "bytes": 10172184,
+        "allGeometryAndMaterialParamsExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "allOriginalORMDecodedExactly": true,
+        "sameGeometryCompactTextureEncoding": true,
+        "exactOriginalDelivered": false,
+        "minimumNonExactAlbedoPSNRdB": 47.28184608680883,
+        "maxP95NormalAngleDegrees": 1.2074182697257333e-06,
+        "originalNormalMapsDecodedExactly": 10
+      },
+      "sourceFitOrPlacementClaim": false,
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "34dd558315a50591c0a931d69fb6c274d82dc24ebf8c4e71e018f72a9f22b9e4",
+        "bytes": 11726608,
+        "notDeliveredDueTransportLimit": true
+      }
+    },
+    {
+      "family": "Tapering setback apartment megablock",
+      "file": "04-tapering-setback-apartment-megablock.glb",
+      "role": "Nine occupied full floors with four progressively reduced plan tiers and genuine exposed setback terrace decks, parapets and access chamber.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -9.649999618530273,
+          -5.585000038146973,
+          0.0
+        ],
+        [
+          9.649999618530273,
+          5.454999923706055,
+          28.700000762939453
+        ]
+      ],
+      "actualLocalClearancePrisms": 124,
+      "actualStrictGuardTriangleIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 38100,
+        "actualGLBSHA256": "b44d3a197df504d6ba32acc8d45ac1e6131db0c2cdd3d7bf3bb38ec7e5648371",
+        "bytes": 10035356,
+        "allGeometryAndMaterialParamsExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "allOriginalORMDecodedExactly": true,
+        "sameGeometryCompactTextureEncoding": false,
+        "exactOriginalDelivered": true
+      },
+      "sourceFitOrPlacementClaim": false
+    },
+    {
+      "family": "Cranked angled multi-plane residential slab",
+      "file": "05-cranked-angled-multi-plane-residential-slab.glb",
+      "role": "Seven storey cranked eight-plane occupied slab with actual continuous plan floor decks and independently rotated real window and doorway prisms.",
+      "genericLocalBoundsMetersXYZ": [
+        [
+          -11.329999923706055,
+          -4.275000095367432,
+          0.0
+        ],
+        [
+          11.029999732971191,
+          5.268051624298096,
+          23.25
+        ]
+      ],
+      "actualLocalClearancePrisms": 170,
+      "actualStrictGuardTriangleIntersections": 0,
+      "canonicalHighDetailDelivery": {
+        "triangles": 55308,
+        "actualGLBSHA256": "8b7833551c1e6ed8db9d29f0878f6f40e88c0221ddda02d89536289244f7a356",
+        "bytes": 9902200,
+        "allGeometryAndMaterialParamsExact": true,
+        "full512EmbeddedTextureResolution": true,
+        "allOriginalORMDecodedExactly": true,
+        "sameGeometryCompactTextureEncoding": true,
+        "exactOriginalDelivered": false,
+        "minimumNonExactAlbedoPSNRdB": 47.28184608680883,
+        "maxP95NormalAngleDegrees": 1.2074182697257333e-06,
+        "originalNormalMapsDecodedExactly": 9
+      },
+      "sourceFitOrPlacementClaim": false,
+      "originalHighDetailCanonicalPreservedLocally": {
+        "sha256": "5220b78ac56cea6214c828ae4f9ae19ccc6a0835976f53b54e4759a72755d895",
+        "bytes": 11313876,
+        "notDeliveredDueTransportLimit": true
+      }
+    }
+  ]
+}

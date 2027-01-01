@@ -1,0 +1,138 @@
+{
+  "scope": "Original and compact same high geometry 1280x1000 fixed camera software actual binary geometry/UV/PBR approximate texture transfer review; original canonical Cycles art review separate quality gate. No source placement or gameplay. Exact model04 does not require transfer variant.",
+  "allEightPairedNumericVisualAndManualReviewPassed": true,
+  "models": [
+    {
+      "file": "01-broad-deep-duplex-loggia-apartment-slab.glb",
+      "originalSHA256": "b66c9933ab9548077cf4e1343d1a18247c700d36515145f5925f6769a3ddf86a",
+      "compactSHA256": "c509c0b241583fdb1e4bdda621b673c1653690384400be3c73c6c1047df044b6",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "1cd9464c6393212433931f0742a1c82dbcffa8ab00ec5e2f267ace9dcf15afc4",
+          "actualModelOccupiedPixels": 487876,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4490075409412384,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 6.0,
+          "modelOnlyPSNRdB": 51.11078945486107
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "3ad956c40a67b98aa3e3760d987e5de188eb9426a2dd622847ab4e52b8eb8257",
+          "actualModelOccupiedPixels": 466479,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4482131004333496,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 5.0,
+          "modelOnlyPSNRdB": 51.08779685126962
+        }
+      ]
+    },
+    {
+      "file": "02-t-plan-branching-occupied-apartment-tower.glb",
+      "originalSHA256": "39b8f600b000c2786789fc4c7a6e6c8c469d0c55a0b9c9e1f5120e49f2e9fb1f",
+      "compactSHA256": "2ec477a7e760a95af7baedcf0615134f65823095ba310d2951eca379e3342330",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "baec09ceb427c93137df02635df776942e4d8345bcc1c903397d62f05d2f2910",
+          "actualModelOccupiedPixels": 353855,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.456441193819046,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 6.0,
+          "modelOnlyPSNRdB": 50.97553895387136
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "25a3d622671656abc284d72075cadfdcf7687a4d9981bf1c2af9ede568be729a",
+          "actualModelOccupiedPixels": 339571,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4382608234882355,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 7.0,
+          "modelOnlyPSNRdB": 51.215459453467645
+        }
+      ]
+    },
+    {
+      "file": "03-twin-inhabited-bridge-residential-towers.glb",
+      "originalSHA256": "34dd558315a50591c0a931d69fb6c274d82dc24ebf8c4e71e018f72a9f22b9e4",
+      "compactSHA256": "41966e5271926d48104be1ffa6d9f31855fa760baee059922b2e1152da492049",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "005ff41af708d1c166650b84094fb68da17124f63b7d3d8692aa60ee1c006dc1",
+          "actualModelOccupiedPixels": 443331,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4404293894767761,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 6.0,
+          "modelOnlyPSNRdB": 51.192321580368116
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "79bee8ec5fcc548f90bacb57a847bbcbdf76d1e49c838e46381e5ae1533d3c9c",
+          "actualModelOccupiedPixels": 434541,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.42844289541244507,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 5.0,
+          "modelOnlyPSNRdB": 51.38660116508604
+        }
+      ]
+    },
+    {
+      "file": "05-cranked-angled-multi-plane-residential-slab.glb",
+      "originalSHA256": "5220b78ac56cea6214c828ae4f9ae19ccc6a0835976f53b54e4759a72755d895",
+      "compactSHA256": "8b7833551c1e6ed8db9d29f0878f6f40e88c0221ddda02d89536289244f7a356",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "e83fe58ecb78c01989cab94715e9fb5bfd5a7d46d930194f41deb4e7c8c32b0a",
+          "actualModelOccupiedPixels": 530049,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4497867226600647,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 5.0,
+          "modelOnlyPSNRdB": 51.10366550938301
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "b1d3653e927fa53b3ab9777047e8d9b1c67f0098f04151c6387820286d6ba650",
+          "actualModelOccupiedPixels": 505716,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4453856945037842,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 6.0,
+          "modelOnlyPSNRdB": 51.10511575502091
+        }
+      ]
+    }
+  ]
+}

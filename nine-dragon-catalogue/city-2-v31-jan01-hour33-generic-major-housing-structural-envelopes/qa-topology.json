@@ -1,0 +1,434 @@
+{
+  "scope": "Exact actual GLB float32 welded per-material oriented edge chains; independent architecture assemblies may intersect, not one manifold-solid claim. No source fit.",
+  "models": [
+    {
+      "file": "01-broad-deep-duplex-loggia-apartment-slab.glb",
+      "primitives": [
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 1284,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 1134,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 6850,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 80,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 34452,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 6250,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 44,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "blackened-ironwork",
+          "uniqueWeldedEdges": 9240,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "petrol-glazed-ceramic",
+          "uniqueWeldedEdges": 462,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 8116,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 68,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 852,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 4696,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 56,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 162,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 248,
+      "nonzeroOrientedIncidentSumEdges": 0
+    },
+    {
+      "file": "02-t-plan-branching-occupied-apartment-tower.glb",
+      "primitives": [
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 2442,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 2640,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 4582,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 38,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 44418,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 13520,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 142,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "petrol-glazed-ceramic",
+          "uniqueWeldedEdges": 5184,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 2436,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 7244,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 82,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 330,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 262,
+      "nonzeroOrientedIncidentSumEdges": 0
+    },
+    {
+      "file": "03-twin-inhabited-bridge-residential-towers.glb",
+      "primitives": [
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 1368,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 6598,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 68,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 43956,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 1380,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 3680,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 16,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 900,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 10184,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 112,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 456,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "blackened-ironwork",
+          "uniqueWeldedEdges": 1188,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 6598,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 68,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 264,
+      "nonzeroOrientedIncidentSumEdges": 0
+    },
+    {
+      "file": "04-tapering-setback-apartment-megablock.glb",
+      "primitives": [
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 426,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 5082,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 12,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 33792,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 11370,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 114,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 594,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 1548,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 648,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 2628,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 12,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 916,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 8,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 146,
+      "nonzeroOrientedIncidentSumEdges": 0
+    },
+    {
+      "file": "05-cranked-angled-multi-plane-residential-slab.glb",
+      "primitives": [
+        {
+          "material": "deep-slate-brick",
+          "uniqueWeldedEdges": 8718,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "charcoal-wet-concrete",
+          "uniqueWeldedEdges": 2310,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "clinker-red-brick",
+          "uniqueWeldedEdges": 3102,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "aged-ivory-ceramic",
+          "uniqueWeldedEdges": 44550,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "warm-mineral-render",
+          "uniqueWeldedEdges": 3630,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "weathered-sage-render",
+          "uniqueWeldedEdges": 3562,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 2,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "old-buff-brick",
+          "uniqueWeldedEdges": 14292,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 30,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 4
+        },
+        {
+          "material": "deep-jade-ceramic",
+          "uniqueWeldedEdges": 2436,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        },
+        {
+          "material": "deep-roof-tar",
+          "uniqueWeldedEdges": 330,
+          "singleIncidenceEdges": 0,
+          "nonTwoIncidenceEdges": 0,
+          "nonzeroOrientedIncidentSumEdges": 0,
+          "maxIncidence": 2
+        }
+      ],
+      "allPerMaterialOrientedTriangleChainsClosed": true,
+      "singleIncidenceEdges": 0,
+      "nonTwoIncidenceEdges": 32,
+      "nonzeroOrientedIncidentSumEdges": 0
+    }
+  ]
+}

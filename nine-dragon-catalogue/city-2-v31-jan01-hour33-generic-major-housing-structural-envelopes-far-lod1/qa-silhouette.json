@@ -1,0 +1,161 @@
+{
+  "scope": "Actual original generic architecture design LOD0 vs single-chamfer LOD1B independent CPU actual binary geometry silhouette/depth and same large local guard prisms, not source fit, not new designs.",
+  "actualDesignCount": 5,
+  "actualLOD1BVariants": 5,
+  "actualNewDesignCount": 0,
+  "allSameLocalBoundsGuardHoles": true,
+  "minSilhouetteIoU": 0.9970668722879908,
+  "minOverlapMaterialAgreement": 0.9862885634153942,
+  "models": [
+    {
+      "file": "01-broad-deep-duplex-loggia-apartment-slab.glb",
+      "actualHighTriangles": 49164,
+      "actualFarLOD1BTriangles": 37260,
+      "triangleReduction": 0.24212838662435932,
+      "originalLocalGuardPrismsExactlySame": 149,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 182913,
+          "lowOccupiedPixels": 182936,
+          "silhouetteIoU": 0.9998742729697818,
+          "materialClassAgreementOnOverlap": 0.9862885634153942,
+          "depthAbsoluteP95Meters": 3.337860107421875e-06,
+          "silhouetteChangedPixels": 23
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 179548,
+          "lowOccupiedPixels": 179548,
+          "silhouetteIoU": 1.0,
+          "materialClassAgreementOnOverlap": 0.9933388286140753,
+          "depthAbsoluteP95Meters": 1.6689300537109375e-06,
+          "silhouetteChangedPixels": 0
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "02-t-plan-branching-occupied-apartment-tower.glb",
+      "actualHighTriangles": 55372,
+      "actualFarLOD1BTriangles": 43212,
+      "triangleReduction": 0.2196055768258326,
+      "originalLocalGuardPrismsExactlySame": 169,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 131894,
+          "lowOccupiedPixels": 132282,
+          "silhouetteIoU": 0.9970668722879908,
+          "materialClassAgreementOnOverlap": 0.9880510106600755,
+          "depthAbsoluteP95Meters": 2.86102294921875e-06,
+          "silhouetteChangedPixels": 388
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 129661,
+          "lowOccupiedPixels": 130029,
+          "silhouetteIoU": 0.9971698621076837,
+          "materialClassAgreementOnOverlap": 0.9868503250784738,
+          "depthAbsoluteP95Meters": 6.198883056640625e-06,
+          "silhouetteChangedPixels": 368
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "03-twin-inhabited-bridge-residential-towers.glb",
+      "actualHighTriangles": 51048,
+      "actualFarLOD1BTriangles": 38824,
+      "triangleReduction": 0.23946089954552574,
+      "originalLocalGuardPrismsExactlySame": 171,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 165464,
+          "lowOccupiedPixels": 165691,
+          "silhouetteIoU": 0.9986299799023484,
+          "materialClassAgreementOnOverlap": 0.9874836822511242,
+          "depthAbsoluteP95Meters": 3.337860107421875e-06,
+          "silhouetteChangedPixels": 227
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 164816,
+          "lowOccupiedPixels": 165191,
+          "silhouetteIoU": 0.9977299005393756,
+          "materialClassAgreementOnOverlap": 0.9886176099407824,
+          "depthAbsoluteP95Meters": 5.7220458984375e-06,
+          "silhouetteChangedPixels": 375
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "04-tapering-setback-apartment-megablock.glb",
+      "actualHighTriangles": 38100,
+      "actualFarLOD1BTriangles": 30260,
+      "triangleReduction": 0.2057742782152231,
+      "originalLocalGuardPrismsExactlySame": 124,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 130390,
+          "lowOccupiedPixels": 130413,
+          "silhouetteIoU": 0.9998236372140814,
+          "materialClassAgreementOnOverlap": 0.9921006212132832,
+          "depthAbsoluteP95Meters": 4.0531158447265625e-06,
+          "silhouetteChangedPixels": 23
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 129937,
+          "lowOccupiedPixels": 129939,
+          "silhouetteIoU": 0.9999846081622915,
+          "materialClassAgreementOnOverlap": 0.9921346498687825,
+          "depthAbsoluteP95Meters": 5.7220458984375e-06,
+          "silhouetteChangedPixels": 2
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "05-cranked-angled-multi-plane-residential-slab.glb",
+      "actualHighTriangles": 55308,
+      "actualFarLOD1BTriangles": 43628,
+      "triangleReduction": 0.2111810226368699,
+      "originalLocalGuardPrismsExactlySame": 170,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 199679,
+          "lowOccupiedPixels": 199719,
+          "silhouetteIoU": 0.9997997186046396,
+          "materialClassAgreementOnOverlap": 0.9888521076327506,
+          "depthAbsoluteP95Meters": 4.76837158203125e-06,
+          "silhouetteChangedPixels": 40
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 197861,
+          "lowOccupiedPixels": 197890,
+          "silhouetteIoU": 0.999853453939057,
+          "materialClassAgreementOnOverlap": 0.989689731680321,
+          "depthAbsoluteP95Meters": 1.9073486328125e-06,
+          "silhouetteChangedPixels": 29
+        }
+      ],
+      "sourceFitClaim": false
+    }
+  ]
+}
