@@ -26,17 +26,23 @@ export function silver(data: Uint8ClampedArray, exposure: number, tint = 1): voi
     const r = data[i]!, g = data[i+1]!, b = data[i+2]!;
     const light = Math.sqrt(.2126*r*r + .7152*g*g + .0722*b*b);
     const density = smooth(.04,.65,exposure*(1.22-.26*light/255));
-    const red = smooth(26,105,r - Math.max(g,b)), jade = smooth(19,82,Math.min(g,b)-r);
-    const dye = tint * density;
+    const red = smooth(26,105,r - Math.max(g,b)), jade = smooth(14,71,Math.min(g,b)-r);
+    // The brush only glazes the coloured halo. Hot pinpoints in the
+    // negative should still read as bare paper through a thin wash.
+    const lightest = Math.max(r,g,b);
+    const core = smooth(219,253,lightest) * smooth(78,167,Math.min(r,g,b));
+    const dye = tint * density * (1 - .87*core);
     // Print down for the highlights. A filtered enlargement leaves
     // pale silver under the dye, even below a saturated red flare.
     const colour = Math.max(red,jade);
-    const lightest = Math.max(r,g,b);
     const local = light + .87*colour*(lightest-light);
-    const base = Math.sqrt((1 - density*(1-.955*local/255))*whites);
-    data[i] = 240*base*(1 - .59*jade*dye);
-    data[i+1] = 234*base*(1 - .63*red*dye);
-    data[i+2] = 217*base*(1 - (.12*jade + .69*red)*dye);
+    // Dodge the apartment windows in the enlargement, keeping the
+    // unlit roofs and the white border at their original densities.
+    const dodged = local + .46*(255-local)*smooth(38,148,local);
+    const base = Math.sqrt((1 - density*(1-.955*dodged/255))*whites);
+    data[i] = 240*base*(1 - .77*jade*dye);
+    data[i+1] = 234*base*(1 - (.10*jade + .63*red)*dye);
+    data[i+2] = 217*base*(1 - (.055*jade + .69*red)*dye);
   }
 }
 

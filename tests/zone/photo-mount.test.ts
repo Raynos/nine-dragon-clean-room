@@ -60,6 +60,22 @@ it('keeps the bright red sparks legible against a dark sky on both kinds of prin
   expect(pixels[8]).toBeLessThan(pixels[9]*.65);
 });
 
+it('separates a window from a black roof and lets the hot core show through the dye', () => {
+  const strip = new Uint8ClampedArray([
+    19,19,19,255, 117,117,117,255, 179,179,179,255,
+    218,71,88,255, 255,157,155,255, 157,253,242,255,
+  ]);
+  silver(strip,.67);
+  expect(strip[0]).toBeLessThan(72);
+  expect(strip[4]).toBeGreaterThan(185);
+  expect(strip[8]).toBeGreaterThan(strip[4]+14);
+  expect(strip[12]).toBeGreaterThan(211);
+  expect(strip[13]).toBeLessThan(140);
+  expect(strip[17]).toBeGreaterThan(179);
+  expect(strip[20]).toBeGreaterThan(174);
+  expect(strip.filter((_,i) => i%4 === 3).every(a => a === 255)).toBe(true);
+});
+
 it('the warm bulb shines through both sides of the print around the centre post', () => {
   const top = bounce(.117,.018), bottom = bounce(.117,.24), post = bounce(.001,.018);
   expect(top).toBeGreaterThan(bottom);
