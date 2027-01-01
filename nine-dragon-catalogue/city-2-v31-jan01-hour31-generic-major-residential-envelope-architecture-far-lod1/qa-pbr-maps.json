@@ -1,0 +1,370 @@
+{
+  "mapCount": 54,
+  "minPSNRDb": 31.378828566213535,
+  "maxP95AbsoluteQuantizedRGB": 0.06666666666666668,
+  "maxNormalAngleP95Degrees": 5.423908092322304,
+  "maxLODTangentNormalLengthError": 0.004434611554624102,
+  "scope": "Original authored source-neutral PBR tile 512 to LOD1B 256 independently actual raw map images, not source fit",
+  "maps": [
+    {
+      "map": "aged-ivory-ceramic-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.011609310574001734,
+      "p95AbsoluteQuantizedRGB": 0.05490196078431375,
+      "psnrDb": 33.24982579666401
+    },
+    {
+      "map": "aged-ivory-ceramic-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.008299833808849058,
+      "p95AbsoluteQuantizedRGB": 0.027450980392156876,
+      "psnrDb": 38.07703000828449,
+      "normalAngularErrorP95Degree": 4.357998993550646,
+      "lodActualNormalLengthMaxError": 0.004005817543354606
+    },
+    {
+      "map": "aged-ivory-ceramic-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.012337134866153492,
+      "p95AbsoluteQuantizedRGB": 0.03529411764705881,
+      "psnrDb": 35.5302752470006
+    },
+    {
+      "map": "blackened-ironwork-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0012268016540926267,
+      "p95AbsoluteQuantizedRGB": 0.003921568627450994,
+      "psnrDb": 52.940171450559525
+    },
+    {
+      "map": "blackened-ironwork-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.007413662181181065,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.07506844183245,
+      "normalAngularErrorP95Degree": 3.828552136491754,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "blackened-ironwork-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008720906575520833,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254943,
+      "psnrDb": 39.13979337543158
+    },
+    {
+      "map": "charcoal-wet-concrete-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0020284715041615606,
+      "p95AbsoluteQuantizedRGB": 0.003921568627451022,
+      "psnrDb": 50.366288953621606
+    },
+    {
+      "map": "charcoal-wet-concrete-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.007230811025582107,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.254262255119386,
+      "normalAngularErrorP95Degree": 3.702782978444171,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "charcoal-wet-concrete-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008737945556640625,
+      "p95AbsoluteQuantizedRGB": 0.0235294117647058,
+      "psnrDb": 39.12179206562601
+    },
+    {
+      "map": "clinker-red-brick-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.008584380305670445,
+      "p95AbsoluteQuantizedRGB": 0.035294117647058865,
+      "psnrDb": 35.68293929117403
+    },
+    {
+      "map": "clinker-red-brick-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.009431427600337008,
+      "p95AbsoluteQuantizedRGB": 0.03137254901960784,
+      "psnrDb": 36.71595708413556,
+      "normalAngularErrorP95Degree": 5.420534161666877,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "clinker-red-brick-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.014976082596124384,
+      "p95AbsoluteQuantizedRGB": 0.04313725490196085,
+      "psnrDb": 33.85592731274023
+    },
+    {
+      "map": "deep-jade-ceramic-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0046627418667662375,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254888,
+      "psnrDb": 41.99144833246825
+    },
+    {
+      "map": "deep-jade-ceramic-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.008241227093864888,
+      "p95AbsoluteQuantizedRGB": 0.027450980392156876,
+      "psnrDb": 38.12403132392475,
+      "normalAngularErrorP95Degree": 4.287650599367532,
+      "lodActualNormalLengthMaxError": 0.004434611554624102
+    },
+    {
+      "map": "deep-jade-ceramic-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.01230474733838848,
+      "p95AbsoluteQuantizedRGB": 0.035294117647058865,
+      "psnrDb": 35.53779093230082
+    },
+    {
+      "map": "deep-roof-tar-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0018444086211958741,
+      "p95AbsoluteQuantizedRGB": 0.003921568627450994,
+      "psnrDb": 50.88309804744435
+    },
+    {
+      "map": "deep-roof-tar-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.007269626193576388,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.208396248364046,
+      "normalAngularErrorP95Degree": 3.7292100150377854,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "deep-roof-tar-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008758709477443321,
+      "p95AbsoluteQuantizedRGB": 0.0235294117647058,
+      "psnrDb": 39.100191600267294
+    },
+    {
+      "map": "deep-slate-brick-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.00344699036841299,
+      "p95AbsoluteQuantizedRGB": 0.011764705882352955,
+      "psnrDb": 45.176170653391026
+    },
+    {
+      "map": "deep-slate-brick-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.009435526529947917,
+      "p95AbsoluteQuantizedRGB": 0.03137254901960784,
+      "psnrDb": 36.715706712222776,
+      "normalAngularErrorP95Degree": 5.423908092322304,
+      "lodActualNormalLengthMaxError": 0.004114577909133832
+    },
+    {
+      "map": "deep-slate-brick-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.013660774978936883,
+      "p95AbsoluteQuantizedRGB": 0.039215686274509776,
+      "psnrDb": 34.75822235489239
+    },
+    {
+      "map": "moss-stained-foundation-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0023932562934027776,
+      "p95AbsoluteQuantizedRGB": 0.007843137254901933,
+      "psnrDb": 49.21768766781086
+    },
+    {
+      "map": "moss-stained-foundation-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.007217816122217116,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.26023455870323,
+      "normalAngularErrorP95Degree": 3.7038937110774293,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "moss-stained-foundation-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008737451889935662,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254943,
+      "psnrDb": 39.12027087181403
+    },
+    {
+      "map": "ochre-copper-metal-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0018250309563929738,
+      "p95AbsoluteQuantizedRGB": 0.003921568627451022,
+      "psnrDb": 50.527488061536175
+    },
+    {
+      "map": "ochre-copper-metal-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.00737569971022263,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.11029124745021,
+      "normalAngularErrorP95Degree": 3.800527190110811,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "ochre-copper-metal-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008679992077397366,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254943,
+      "psnrDb": 39.17627219613805
+    },
+    {
+      "map": "old-buff-brick-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.013004821577882455,
+      "p95AbsoluteQuantizedRGB": 0.06666666666666668,
+      "psnrDb": 31.378828566213535
+    },
+    {
+      "map": "old-buff-brick-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.009380993811912784,
+      "p95AbsoluteQuantizedRGB": 0.03137254901960784,
+      "psnrDb": 36.76936127792986,
+      "normalAngularErrorP95Degree": 5.366657157378962,
+      "lodActualNormalLengthMaxError": 0.004114577909133832
+    },
+    {
+      "map": "old-buff-brick-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.01428856943167892,
+      "p95AbsoluteQuantizedRGB": 0.04313725490196074,
+      "psnrDb": 34.32098057045101
+    },
+    {
+      "map": "old-oak-painted-timber-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0018908980625127654,
+      "p95AbsoluteQuantizedRGB": 0.003921568627451022,
+      "psnrDb": 50.5193542797376
+    },
+    {
+      "map": "old-oak-painted-timber-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.0074442445842269195,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.062514615371725,
+      "normalAngularErrorP95Degree": 3.831641391488207,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "old-oak-painted-timber-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008724781111174938,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254943,
+      "psnrDb": 39.135187399749746
+    },
+    {
+      "map": "oxide-red-painted-metal-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0016182045531428716,
+      "p95AbsoluteQuantizedRGB": 0.003921568627451022,
+      "psnrDb": 51.24587912588795
+    },
+    {
+      "map": "oxide-red-painted-metal-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.007440998351651858,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.038329877432645,
+      "normalAngularErrorP95Degree": 3.8349025889201807,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "oxide-red-painted-metal-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008742089365042893,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254943,
+      "psnrDb": 39.1296395628551
+    },
+    {
+      "map": "oxidized-teal-metal-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.001987093258527369,
+      "p95AbsoluteQuantizedRGB": 0.003921568627451022,
+      "psnrDb": 50.32543763717026
+    },
+    {
+      "map": "oxidized-teal-metal-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.007429873397926878,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.05310644236071,
+      "normalAngularErrorP95Degree": 3.833349414493481,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "oxidized-teal-metal-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008742822385301777,
+      "p95AbsoluteQuantizedRGB": 0.0235294117647058,
+      "psnrDb": 39.11353283776219
+    },
+    {
+      "map": "petrol-glazed-ceramic-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.00575890634574142,
+      "p95AbsoluteQuantizedRGB": 0.02745098039215685,
+      "psnrDb": 39.551819173937034
+    },
+    {
+      "map": "petrol-glazed-ceramic-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.00826845854715584,
+      "p95AbsoluteQuantizedRGB": 0.027450980392156876,
+      "psnrDb": 38.105188269249346,
+      "normalAngularErrorP95Degree": 4.290514751952161,
+      "lodActualNormalLengthMaxError": 0.004005817543354384
+    },
+    {
+      "map": "petrol-glazed-ceramic-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.012342176250382966,
+      "p95AbsoluteQuantizedRGB": 0.035294117647058865,
+      "psnrDb": 35.51905011068664
+    },
+    {
+      "map": "saffron-terrace-paving-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.00450996448791105,
+      "p95AbsoluteQuantizedRGB": 0.015686274509803977,
+      "psnrDb": 41.530468710208496
+    },
+    {
+      "map": "saffron-terrace-paving-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.00789190554151348,
+      "p95AbsoluteQuantizedRGB": 0.027450980392156765,
+      "psnrDb": 38.540898984302515,
+      "normalAngularErrorP95Degree": 4.092961699220114,
+      "lodActualNormalLengthMaxError": 0.004114577909133832
+    },
+    {
+      "map": "saffron-terrace-paving-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.010362767238242952,
+      "p95AbsoluteQuantizedRGB": 0.027450980392156876,
+      "psnrDb": 37.29258858258392
+    },
+    {
+      "map": "warm-mineral-render-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.003413984510633681,
+      "p95AbsoluteQuantizedRGB": 0.007843137254902044,
+      "psnrDb": 45.70007286180949
+    },
+    {
+      "map": "warm-mineral-render-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.007208910175398284,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.272067399914796,
+      "normalAngularErrorP95Degree": 3.7004589402778256,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "warm-mineral-render-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008665989894492954,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254943,
+      "psnrDb": 39.19127902024883
+    },
+    {
+      "map": "washed-sandstone-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.003979028439989277,
+      "p95AbsoluteQuantizedRGB": 0.0117647058823529,
+      "psnrDb": 44.698750668026406
+    },
+    {
+      "map": "washed-sandstone-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.0072457855822993245,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.23650772674665,
+      "normalAngularErrorP95Degree": 3.70350534169521,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "washed-sandstone-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008714159797219668,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254943,
+      "psnrDb": 39.14505705858553
+    },
+    {
+      "map": "weathered-sage-render-albedo.png",
+      "meanAbsoluteQuantizedRGB": 0.0030534532335069445,
+      "p95AbsoluteQuantizedRGB": 0.007843137254901988,
+      "psnrDb": 47.25326360717237
+    },
+    {
+      "map": "weathered-sage-render-normal.png",
+      "meanAbsoluteQuantizedRGB": 0.007215991051368463,
+      "p95AbsoluteQuantizedRGB": 0.02352941176470591,
+      "psnrDb": 39.26184642620289,
+      "normalAngularErrorP95Degree": 3.702782978444171,
+      "lodActualNormalLengthMaxError": 0.003944546305671759
+    },
+    {
+      "map": "weathered-sage-render-roughness.png",
+      "meanAbsoluteQuantizedRGB": 0.008668832217945772,
+      "p95AbsoluteQuantizedRGB": 0.019607843137254943,
+      "psnrDb": 39.18525570505496
+    }
+  ]
+}

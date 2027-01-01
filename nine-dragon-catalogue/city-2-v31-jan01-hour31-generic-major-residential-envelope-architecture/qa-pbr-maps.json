@@ -1,0 +1,712 @@
+{
+  "scope": "Original source-neutral periodic PBR material bank, raw texture image seam neighbor consistency and tangent-normal quantization checks. No source data or source game claim.",
+  "actualMaterialCount": 18,
+  "actualTextureMapCount": 54,
+  "maxSeamToInteriorRatio": 1.266121592606804,
+  "maxTangentNormalQuantError": 0.004856081420822389,
+  "materials": [
+    {
+      "material": "clinker-red-brick",
+      "repeatMeters": 2.4,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 200812,
+          "sha256": "2efcb6ae6ab4e5d706d45a6b269ecc6f01266271fc07b9991ab6ef268c657e90",
+          "seamMeanAbsoluteX": 0.0029947916666666664,
+          "seamMeanAbsoluteY": 0.0032296772875817004,
+          "interiorNeighborMeanAbsoluteX": 0.00634098745091644,
+          "interiorNeighborMeanAbsoluteY": 0.01161750016787537,
+          "maxSeamToInteriorRatio": 0.4722910571655271
+        },
+        "normal": {
+          "bytes": 365744,
+          "sha256": "5e5348ad6c3429845715769db51ce56beaedfec42819deec039f7fd95f2a7714",
+          "seamMeanAbsoluteX": 0.010580065359477123,
+          "seamMeanAbsoluteY": 0.010894097222222218,
+          "interiorNeighborMeanAbsoluteX": 0.01197246164447514,
+          "interiorNeighborMeanAbsoluteY": 0.01361691580170881,
+          "maxSeamToInteriorRatio": 0.883700083880364,
+          "maxTangentNormalQuantizationLengthError": 0.0048020036369751384
+        },
+        "roughness": {
+          "bytes": 127149,
+          "sha256": "b29905301b965e43a6bfd13ccda71baec1edee7dfc5fabdb950d522e1ce09fd6",
+          "seamMeanAbsoluteX": 0.013748468137254902,
+          "seamMeanAbsoluteY": 0.013916973039215684,
+          "interiorNeighborMeanAbsoluteX": 0.01655708302156479,
+          "interiorNeighborMeanAbsoluteY": 0.02234476624553931,
+          "maxSeamToInteriorRatio": 0.8303677718682811,
+          "roughnessRange": [
+            0.6627450980392157,
+            0.9803921568627451
+          ]
+        }
+      }
+    },
+    {
+      "material": "old-buff-brick",
+      "repeatMeters": 2.4,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 227869,
+          "sha256": "7920a254dccc4e09e3ffa8db7a21f77d814b05c2e2fc2fb4ef73c901838af607",
+          "seamMeanAbsoluteX": 0.004253472222222224,
+          "seamMeanAbsoluteY": 0.004891748366013072,
+          "interiorNeighborMeanAbsoluteX": 0.009535041185423941,
+          "interiorNeighborMeanAbsoluteY": 0.017651505522300243,
+          "maxSeamToInteriorRatio": 0.4460885002494206
+        },
+        "normal": {
+          "bytes": 365358,
+          "sha256": "bc594731f951c326ed546ccf6f47999b9c440e96021f2330f89695db7d58ec82",
+          "seamMeanAbsoluteX": 0.01076644199346405,
+          "seamMeanAbsoluteY": 0.011103451797385618,
+          "interiorNeighborMeanAbsoluteX": 0.011964842301075682,
+          "interiorNeighborMeanAbsoluteY": 0.013518209081577833,
+          "maxSeamToInteriorRatio": 0.8998398576883967,
+          "maxTangentNormalQuantizationLengthError": 0.0048020036369751384
+        },
+        "roughness": {
+          "bytes": 124668,
+          "sha256": "eabf26770ad4f8e9d0ab8464d816124d65ba09f7d8d3a3b5c7f22f35281a2646",
+          "seamMeanAbsoluteX": 0.01246936274509804,
+          "seamMeanAbsoluteY": 0.013702512254901964,
+          "interiorNeighborMeanAbsoluteX": 0.015905711599708376,
+          "interiorNeighborMeanAbsoluteY": 0.02118510717643221,
+          "maxSeamToInteriorRatio": 0.7839550382220346,
+          "roughnessRange": [
+            0.6901960784313725,
+            0.9803921568627451
+          ]
+        }
+      }
+    },
+    {
+      "material": "deep-slate-brick",
+      "repeatMeters": 2.4,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 183781,
+          "sha256": "8af563d9a2ae279727ecc0c70c06a8b7a4194b251c030abec3506b75ce92a020",
+          "seamMeanAbsoluteX": 0.002920751633986928,
+          "seamMeanAbsoluteY": 0.0029130923202614367,
+          "interiorNeighborMeanAbsoluteX": 0.0036015162343476207,
+          "interiorNeighborMeanAbsoluteY": 0.004993817589821316,
+          "maxSeamToInteriorRatio": 0.810978333550673
+        },
+        "normal": {
+          "bytes": 365572,
+          "sha256": "7283ebef670809da21ff2070ce3c89cd7d5e17dee7e9523a8e237fc90a1e871c",
+          "seamMeanAbsoluteX": 0.011177491830065356,
+          "seamMeanAbsoluteY": 0.010529003267973855,
+          "interiorNeighborMeanAbsoluteX": 0.011987100776383609,
+          "interiorNeighborMeanAbsoluteY": 0.013577110353273726,
+          "maxSeamToInteriorRatio": 0.9324599866622207,
+          "maxTangentNormalQuantizationLengthError": 0.0048020036369751384
+        },
+        "roughness": {
+          "bytes": 122956,
+          "sha256": "02ebf9d0643178432a62215b22f82654c69f09fade8c1383bd7a5dab23977f8d",
+          "seamMeanAbsoluteX": 0.013916973039215682,
+          "seamMeanAbsoluteY": 0.013181678921568622,
+          "interiorNeighborMeanAbsoluteX": 0.015412053091784658,
+          "interiorNeighborMeanAbsoluteY": 0.020226778639538003,
+          "maxSeamToInteriorRatio": 0.9029928041601464,
+          "roughnessRange": [
+            0.7215686274509804,
+            0.9803921568627451
+          ]
+        }
+      }
+    },
+    {
+      "material": "warm-mineral-render",
+      "repeatMeters": 3.15,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 252479,
+          "sha256": "5f38d5ba11babcc7de7fb55a023ec2bdfeffd41f248505577f2ec44d54e465ed",
+          "seamMeanAbsoluteX": 0.005381944444444446,
+          "seamMeanAbsoluteY": 0.0048023897058823515,
+          "interiorNeighborMeanAbsoluteX": 0.005809736851361549,
+          "interiorNeighborMeanAbsoluteY": 0.004948101529424555,
+          "maxSeamToInteriorRatio": 0.9705519737871771
+        },
+        "normal": {
+          "bytes": 355338,
+          "sha256": "1afc88b47ef3ae89d38acb19696475a9a05b517f51aa2af4be45a0aece52bf5f",
+          "seamMeanAbsoluteX": 0.01075112336601307,
+          "seamMeanAbsoluteY": 0.010041360294117646,
+          "interiorNeighborMeanAbsoluteX": 0.01054049973299822,
+          "interiorNeighborMeanAbsoluteY": 0.010493664503472623,
+          "maxSeamToInteriorRatio": 1.0199823194677828,
+          "maxTangentNormalQuantizationLengthError": 0.0048020036369751384
+        },
+        "roughness": {
+          "bytes": 125755,
+          "sha256": "520c4fde301314de82271017bfb295ef0dfadd0f88869f8d8ca9399f38e28b3a",
+          "seamMeanAbsoluteX": 0.014093137254901963,
+          "seamMeanAbsoluteY": 0.013863357843137254,
+          "interiorNeighborMeanAbsoluteX": 0.013673089098653158,
+          "interiorNeighborMeanAbsoluteY": 0.013622966309811595,
+          "maxSeamToInteriorRatio": 1.0307207941978658,
+          "roughnessRange": [
+            0.6980392156862745,
+            0.9803921568627451
+          ]
+        }
+      }
+    },
+    {
+      "material": "weathered-sage-render",
+      "repeatMeters": 3.2,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 211756,
+          "sha256": "59ce1a91130b19af2ef72c703b11a04780fdb4d72665895d0afe3f4cc4452ee1",
+          "seamMeanAbsoluteX": 0.004350490196078431,
+          "seamMeanAbsoluteY": 0.004817708333333334,
+          "interiorNeighborMeanAbsoluteX": 0.005030175597636315,
+          "interiorNeighborMeanAbsoluteY": 0.004438329983820012,
+          "maxSeamToInteriorRatio": 1.0854777249317538
+        },
+        "normal": {
+          "bytes": 355204,
+          "sha256": "7788126d23524e2a466b06ae74d78596ca7e7ee484f62feb40c774bbe8c91436",
+          "seamMeanAbsoluteX": 0.010447303921568627,
+          "seamMeanAbsoluteY": 0.010940053104575161,
+          "interiorNeighborMeanAbsoluteX": 0.010507759039688936,
+          "interiorNeighborMeanAbsoluteY": 0.010496082708197433,
+          "maxSeamToInteriorRatio": 1.0422986754888075,
+          "maxTangentNormalQuantizationLengthError": 0.004547054499755121
+        },
+        "roughness": {
+          "bytes": 125746,
+          "sha256": "a13e3896710f3d5e008d5484fa41a0dc562ffa65812e1c3dc0a5805319635102",
+          "seamMeanAbsoluteX": 0.01318167892156863,
+          "seamMeanAbsoluteY": 0.01452971813725491,
+          "interiorNeighborMeanAbsoluteX": 0.013642676676835117,
+          "interiorNeighborMeanAbsoluteY": 0.013630235912858293,
+          "maxSeamToInteriorRatio": 1.0659916842340253,
+          "roughnessRange": [
+            0.7137254901960784,
+            0.9803921568627451
+          ]
+        }
+      }
+    },
+    {
+      "material": "charcoal-wet-concrete",
+      "repeatMeters": 3.1,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 190890,
+          "sha256": "26fc56153f5d1b0f753e145686ce79b5c02b01a0e687f61e416637b753435639",
+          "seamMeanAbsoluteX": 0.00313265931372549,
+          "seamMeanAbsoluteY": 0.002673100490196078,
+          "interiorNeighborMeanAbsoluteX": 0.0037592241519895627,
+          "interiorNeighborMeanAbsoluteY": 0.0028247978700612665,
+          "maxSeamToInteriorRatio": 0.9462979700342601
+        },
+        "normal": {
+          "bytes": 355627,
+          "sha256": "de68c28cfd3b21e6994ea588e4f1608613644e87f5d4355901b277b1ebc60eba",
+          "seamMeanAbsoluteX": 0.010156249999999999,
+          "seamMeanAbsoluteY": 0.010574959150326795,
+          "interiorNeighborMeanAbsoluteX": 0.010537796739700445,
+          "interiorNeighborMeanAbsoluteY": 0.010537437006766173,
+          "maxSeamToInteriorRatio": 1.0035608415534563,
+          "maxTangentNormalQuantizationLengthError": 0.004618324390354811
+        },
+        "roughness": {
+          "bytes": 126640,
+          "sha256": "7e9749f73e9731f7890ddf04adfd1c6c9d9a6ea7ff9acb16c5d72512d8308cb3",
+          "seamMeanAbsoluteX": 0.014231004901960784,
+          "seamMeanAbsoluteY": 0.013112745098039218,
+          "interiorNeighborMeanAbsoluteX": 0.01445736685084993,
+          "interiorNeighborMeanAbsoluteY": 0.013815843118069146,
+          "maxSeamToInteriorRatio": 0.9843427955294751,
+          "roughnessRange": [
+            0.5803921568627451,
+            0.9607843137254902
+          ]
+        }
+      }
+    },
+    {
+      "material": "washed-sandstone",
+      "repeatMeters": 2.65,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 262364,
+          "sha256": "fb355c6646b906fd2e712321490e31075b325c374f876480524c4a7b13e65746",
+          "seamMeanAbsoluteX": 0.0060202205882352935,
+          "seamMeanAbsoluteY": 0.006556372549019608,
+          "interiorNeighborMeanAbsoluteX": 0.006678172125014388,
+          "interiorNeighborMeanAbsoluteY": 0.005832240144916415,
+          "maxSeamToInteriorRatio": 1.1241602516546532
+        },
+        "normal": {
+          "bytes": 355592,
+          "sha256": "7af9969ca5f537509490ce973ff8cbe138c7450b4b3a6b65eef2142ff250a396",
+          "seamMeanAbsoluteX": 0.010659211601307186,
+          "seamMeanAbsoluteY": 0.010250714869281046,
+          "interiorNeighborMeanAbsoluteX": 0.0105444767804382,
+          "interiorNeighborMeanAbsoluteY": 0.010563782447910671,
+          "maxSeamToInteriorRatio": 1.010881034996619,
+          "maxTangentNormalQuantizationLengthError": 0.004608852208783598
+        },
+        "roughness": {
+          "bytes": 126063,
+          "sha256": "80884b14481b3065fea4df75d288e6ae5f1ae45e2420e675188ec56feed3a655",
+          "seamMeanAbsoluteX": 0.013947610294117648,
+          "seamMeanAbsoluteY": 0.01364123774509804,
+          "interiorNeighborMeanAbsoluteX": 0.013744451119488892,
+          "interiorNeighborMeanAbsoluteY": 0.013767474027282145,
+          "maxSeamToInteriorRatio": 1.0147811777176527,
+          "roughnessRange": [
+            0.6235294117647059,
+            0.9686274509803922
+          ]
+        }
+      }
+    },
+    {
+      "material": "moss-stained-foundation",
+      "repeatMeters": 3.4,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 210039,
+          "sha256": "69515955293ef4ccaffe76b0d5893938089588fb0494bf80496503e4b528f2eb",
+          "seamMeanAbsoluteX": 0.0034109477124183002,
+          "seamMeanAbsoluteY": 0.003112234477124183,
+          "interiorNeighborMeanAbsoluteX": 0.004589742575112236,
+          "interiorNeighborMeanAbsoluteY": 0.003360200387232518,
+          "maxSeamToInteriorRatio": 0.9262050230544252
+        },
+        "normal": {
+          "bytes": 355763,
+          "sha256": "57d1358956a91ad23c755102c90f8633587d5f33334be9dc015495f017478ce0",
+          "seamMeanAbsoluteX": 0.009653288398692809,
+          "seamMeanAbsoluteY": 0.01041156045751634,
+          "interiorNeighborMeanAbsoluteX": 0.010520684443868871,
+          "interiorNeighborMeanAbsoluteY": 0.010532430723430923,
+          "maxSeamToInteriorRatio": 0.9885239913664288,
+          "maxTangentNormalQuantizationLengthError": 0.004434611554624324
+        },
+        "roughness": {
+          "bytes": 126573,
+          "sha256": "ba00e20973298740eb37cfd43f6584a3573fcb3d692e19fd7f7bc4b45eb061d2",
+          "seamMeanAbsoluteX": 0.012584252450980393,
+          "seamMeanAbsoluteY": 0.013020833333333332,
+          "interiorNeighborMeanAbsoluteX": 0.014334173309734851,
+          "interiorNeighborMeanAbsoluteY": 0.013745125618740646,
+          "maxSeamToInteriorRatio": 0.9473055172067846,
+          "roughnessRange": [
+            0.615686274509804,
+            0.9803921568627451
+          ]
+        }
+      }
+    },
+    {
+      "material": "petrol-glazed-ceramic",
+      "repeatMeters": 1.8,
+      "metallic": 0.03,
+      "maps": {
+        "albedo": {
+          "bytes": 188783,
+          "sha256": "7f78c43dd9376fc5d86a902f3a22a9982b77fc5f4d065995def05051f99419b3",
+          "seamMeanAbsoluteX": 0.0030203227124183016,
+          "seamMeanAbsoluteY": 0.003043300653594771,
+          "interiorNeighborMeanAbsoluteX": 0.007286125780220764,
+          "interiorNeighborMeanAbsoluteY": 0.007271891347863347,
+          "maxSeamToInteriorRatio": 0.4185019423439219
+        },
+        "normal": {
+          "bytes": 363467,
+          "sha256": "258b79ce42c34caae0a2c76ac8c159bfa2cdfdf98067fcdc8a3e0285e1f2ec3a",
+          "seamMeanAbsoluteX": 0.010574959150326796,
+          "seamMeanAbsoluteY": 0.011157066993464053,
+          "interiorNeighborMeanAbsoluteX": 0.011967605249862503,
+          "interiorNeighborMeanAbsoluteY": 0.012046906376705932,
+          "maxSeamToInteriorRatio": 0.9261354446181731,
+          "maxTangentNormalQuantizationLengthError": 0.0047942683599941915
+        },
+        "roughness": {
+          "bytes": 129306,
+          "sha256": "c1e6767f3a58ef3120cdabb457057cabc31ec6b6fad8b7e751b3523aace277a0",
+          "seamMeanAbsoluteX": 0.013242953431372549,
+          "seamMeanAbsoluteY": 0.013962928921568628,
+          "interiorNeighborMeanAbsoluteX": 0.018884585084033616,
+          "interiorNeighborMeanAbsoluteY": 0.01888371572944246,
+          "maxSeamToInteriorRatio": 0.7394163903769421,
+          "roughnessRange": [
+            0.18823529411764706,
+            0.6784313725490196
+          ]
+        }
+      }
+    },
+    {
+      "material": "deep-jade-ceramic",
+      "repeatMeters": 1.8,
+      "metallic": 0.02,
+      "maps": {
+        "albedo": {
+          "bytes": 191911,
+          "sha256": "640687ac24e281bca4abe24574bdcddb7d13cf62c7d476e863c29bc15dbeeb99",
+          "seamMeanAbsoluteX": 0.003204146241830065,
+          "seamMeanAbsoluteY": 0.0033394607843137253,
+          "interiorNeighborMeanAbsoluteX": 0.006117583306153512,
+          "interiorNeighborMeanAbsoluteY": 0.006097233413913511,
+          "maxSeamToInteriorRatio": 0.5477009911894273
+        },
+        "normal": {
+          "bytes": 362745,
+          "sha256": "eaa2496a4fc4792bbcae3eeea3a3ea8f1a146c9a2fd849872180095c476456ff",
+          "seamMeanAbsoluteX": 0.010357945261437906,
+          "seamMeanAbsoluteY": 0.010797079248366011,
+          "interiorNeighborMeanAbsoluteX": 0.011975664266848289,
+          "interiorNeighborMeanAbsoluteY": 0.011967360431615566,
+          "maxSeamToInteriorRatio": 0.9022105843693078,
+          "maxTangentNormalQuantizationLengthError": 0.0048020036369751384
+        },
+        "roughness": {
+          "bytes": 129197,
+          "sha256": "f49c97f64c57ec5a9dba5e235cfad4d267e66a55d140007c5545afeb0e0d4440",
+          "seamMeanAbsoluteX": 0.013556985294117644,
+          "seamMeanAbsoluteY": 0.01441482843137255,
+          "interiorNeighborMeanAbsoluteX": 0.01886112749894478,
+          "interiorNeighborMeanAbsoluteY": 0.01883049024404282,
+          "maxSeamToInteriorRatio": 0.7655046812141707,
+          "roughnessRange": [
+            0.21568627450980393,
+            0.7411764705882353
+          ]
+        }
+      }
+    },
+    {
+      "material": "aged-ivory-ceramic",
+      "repeatMeters": 1.8,
+      "metallic": 0.02,
+      "maps": {
+        "albedo": {
+          "bytes": 231650,
+          "sha256": "6df40709fb94f5f7711bae4756625eb75fb6cedb87171ba2b9c234d55ec0457d",
+          "seamMeanAbsoluteX": 0.0056985294117647065,
+          "seamMeanAbsoluteY": 0.00552236519607843,
+          "interiorNeighborMeanAbsoluteX": 0.01466766072867503,
+          "interiorNeighborMeanAbsoluteY": 0.014698532809242418,
+          "maxSeamToInteriorRatio": 0.38850976424783107
+        },
+        "normal": {
+          "bytes": 364195,
+          "sha256": "3c4cc8db8b318f9670f7d621828b2ca994a711ac5e2636d17617a772d7fed590",
+          "seamMeanAbsoluteX": 0.011210682189542484,
+          "seamMeanAbsoluteY": 0.010802185457516338,
+          "interiorNeighborMeanAbsoluteX": 0.012049939125193454,
+          "interiorNeighborMeanAbsoluteY": 0.012077148924638348,
+          "maxSeamToInteriorRatio": 0.9303517696702475,
+          "maxTangentNormalQuantizationLengthError": 0.004856081420822389
+        },
+        "roughness": {
+          "bytes": 129569,
+          "sha256": "dfc6a59f4c93dbea48b93b70e7b7faa8bb9a32364b01f8958e02c8bd403f3db7",
+          "seamMeanAbsoluteX": 0.014001225490196079,
+          "seamMeanAbsoluteY": 0.013511029411764703,
+          "interiorNeighborMeanAbsoluteX": 0.018925189938989295,
+          "interiorNeighborMeanAbsoluteY": 0.018869821044856294,
+          "maxSeamToInteriorRatio": 0.7398195492532964,
+          "roughnessRange": [
+            0.27058823529411763,
+            0.7843137254901961
+          ]
+        }
+      }
+    },
+    {
+      "material": "ochre-copper-metal",
+      "repeatMeters": 2.2,
+      "metallic": 0.38,
+      "maps": {
+        "albedo": {
+          "bytes": 186807,
+          "sha256": "05fcee5f2aa34468757980afbe6368c86d2f971ceb6d6bd3726e06f4ba321f22",
+          "seamMeanAbsoluteX": 0.0023105596405228767,
+          "seamMeanAbsoluteY": 0.0025454452614379086,
+          "interiorNeighborMeanAbsoluteX": 0.0028835642419068087,
+          "interiorNeighborMeanAbsoluteY": 0.002477765506887687,
+          "maxSeamToInteriorRatio": 1.0273148344191916
+        },
+        "normal": {
+          "bytes": 358383,
+          "sha256": "d4ff320daa2de38b076b390b1218856fd348091d47f92721a48097a81eb9a583",
+          "seamMeanAbsoluteX": 0.010243055555555554,
+          "seamMeanAbsoluteY": 0.010294117647058822,
+          "interiorNeighborMeanAbsoluteX": 0.010812932478927643,
+          "interiorNeighborMeanAbsoluteY": 0.010717003696455752,
+          "maxSeamToInteriorRatio": 0.9605406453730362,
+          "maxTangentNormalQuantizationLengthError": 0.004495852899795372
+        },
+        "roughness": {
+          "bytes": 126625,
+          "sha256": "59d8ce0412ab7d1ac0a06d40c5077d1aea2cd70382e3a81f0f80df737a59bda9",
+          "seamMeanAbsoluteX": 0.013196997549019608,
+          "seamMeanAbsoluteY": 0.01344975490196078,
+          "interiorNeighborMeanAbsoluteX": 0.01420505916407659,
+          "interiorNeighborMeanAbsoluteY": 0.014132348144737347,
+          "maxSeamToInteriorRatio": 0.9516999414544742,
+          "roughnessRange": [
+            0.33725490196078434,
+            0.7529411764705882
+          ]
+        }
+      }
+    },
+    {
+      "material": "oxide-red-painted-metal",
+      "repeatMeters": 1.65,
+      "metallic": 0.34,
+      "maps": {
+        "albedo": {
+          "bytes": 174375,
+          "sha256": "e9d4d99dcbea320bc4afe653be91cc0bfe782babdfc20d5c9ce7ceea2b0bfa1c",
+          "seamMeanAbsoluteX": 0.0030994689542483667,
+          "seamMeanAbsoluteY": 0.0019454656862745105,
+          "interiorNeighborMeanAbsoluteX": 0.002448002602867631,
+          "interiorNeighborMeanAbsoluteY": 0.0020422238530115244,
+          "maxSeamToInteriorRatio": 1.266121592606804
+        },
+        "normal": {
+          "bytes": 359633,
+          "sha256": "466e113406ec44aead29c433392b8ffaa781f45fb0dbecc7e52d7863b2bc8af2",
+          "seamMeanAbsoluteX": 0.010133272058823528,
+          "seamMeanAbsoluteY": 0.010554534313725489,
+          "interiorNeighborMeanAbsoluteX": 0.010898394032270439,
+          "interiorNeighborMeanAbsoluteY": 0.010807406581354002,
+          "maxSeamToInteriorRatio": 0.9766019474029234,
+          "maxTangentNormalQuantizationLengthError": 0.004495852899795372
+        },
+        "roughness": {
+          "bytes": 126715,
+          "sha256": "0c712f14a65da5114434c2c81393a28fea0fec540c8fefced66b44214174cf71",
+          "seamMeanAbsoluteX": 0.014644607843137257,
+          "seamMeanAbsoluteY": 0.014675245098039216,
+          "interiorNeighborMeanAbsoluteX": 0.014176325495951806,
+          "interiorNeighborMeanAbsoluteY": 0.014132048367292123,
+          "maxSeamToInteriorRatio": 1.0384372255620278,
+          "roughnessRange": [
+            0.3764705882352941,
+            0.796078431372549
+          ]
+        }
+      }
+    },
+    {
+      "material": "oxidized-teal-metal",
+      "repeatMeters": 1.65,
+      "metallic": 0.4,
+      "maps": {
+        "albedo": {
+          "bytes": 188710,
+          "sha256": "059f9f6b456b9350534a7186a7a171b6be979fd0a8d0a6340b28206570465249",
+          "seamMeanAbsoluteX": 0.0029794730392156857,
+          "seamMeanAbsoluteY": 0.002537785947712418,
+          "interiorNeighborMeanAbsoluteX": 0.003114782585408593,
+          "interiorNeighborMeanAbsoluteY": 0.0026667202269035468,
+          "maxSeamToInteriorRatio": 0.9565589114223336
+        },
+        "normal": {
+          "bytes": 359407,
+          "sha256": "7dc7ba9e7de2318a24b7e1910c759d5baa3123ba512f7fe249324d8668136ee5",
+          "seamMeanAbsoluteX": 0.011146854575163396,
+          "seamMeanAbsoluteY": 0.010396241830065359,
+          "interiorNeighborMeanAbsoluteX": 0.010909340905311893,
+          "interiorNeighborMeanAbsoluteY": 0.010769354830973483,
+          "maxSeamToInteriorRatio": 1.0217715874783833,
+          "maxTangentNormalQuantizationLengthError": 0.004618324390354811
+        },
+        "roughness": {
+          "bytes": 126771,
+          "sha256": "c657cc0a6cb98f9568ac794869577ebf0383eb8430837a98b4f9cf222a0efc82",
+          "seamMeanAbsoluteX": 0.014736519607843137,
+          "seamMeanAbsoluteY": 0.014299938725490194,
+          "interiorNeighborMeanAbsoluteX": 0.014290810502283103,
+          "interiorNeighborMeanAbsoluteY": 0.014156465240205671,
+          "maxSeamToInteriorRatio": 1.0311885113506212,
+          "roughnessRange": [
+            0.403921568627451,
+            0.788235294117647
+          ]
+        }
+      }
+    },
+    {
+      "material": "blackened-ironwork",
+      "repeatMeters": 1.35,
+      "metallic": 0.48,
+      "maps": {
+        "albedo": {
+          "bytes": 141125,
+          "sha256": "4d2d6b94ac9ddc931ee7b37394f2ad8d58366dfc1e02a3d8da1e34bafd97f496",
+          "seamMeanAbsoluteX": 0.0018841911764705885,
+          "seamMeanAbsoluteY": 0.0013327205882352944,
+          "interiorNeighborMeanAbsoluteX": 0.00180662875880946,
+          "interiorNeighborMeanAbsoluteY": 0.001421824437537572,
+          "maxSeamToInteriorRatio": 1.042932128298589
+        },
+        "normal": {
+          "bytes": 359340,
+          "sha256": "e874a62a22eff0b016edbad2742073eea429c53dfecd6802b358ba38ad2219d4",
+          "seamMeanAbsoluteX": 0.010485600490196076,
+          "seamMeanAbsoluteY": 0.011085580065359474,
+          "interiorNeighborMeanAbsoluteX": 0.010869715323343949,
+          "interiorNeighborMeanAbsoluteY": 0.010783424385736028,
+          "maxSeamToInteriorRatio": 1.0280203828408283,
+          "maxTangentNormalQuantizationLengthError": 0.004495852899795372
+        },
+        "roughness": {
+          "bytes": 126641,
+          "sha256": "9ada5525eff825dfe03503d969671d398dcf7467471955bb7eb61082d64af1df",
+          "seamMeanAbsoluteX": 0.012829350490196078,
+          "seamMeanAbsoluteY": 0.01357230392156863,
+          "interiorNeighborMeanAbsoluteX": 0.014188361560377576,
+          "interiorNeighborMeanAbsoluteY": 0.014123564665592264,
+          "maxSeamToInteriorRatio": 0.9609687244632644,
+          "roughnessRange": [
+            0.39215686274509803,
+            0.788235294117647
+          ]
+        }
+      }
+    },
+    {
+      "material": "old-oak-painted-timber",
+      "repeatMeters": 1.6,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 195530,
+          "sha256": "088d3a77b55b218f64fcc07ae51c836d082a348af224c991b92f8b0d59ed472f",
+          "seamMeanAbsoluteX": 0.004863664215686275,
+          "seamMeanAbsoluteY": 0.0024433210784313725,
+          "interiorNeighborMeanAbsoluteX": 0.004018341783060256,
+          "interiorNeighborMeanAbsoluteY": 0.002581328621631301,
+          "maxSeamToInteriorRatio": 1.2103659863353495
+        },
+        "normal": {
+          "bytes": 360530,
+          "sha256": "bb65ac16bdc451f3ba9ca3ef41074c5cb7910dffeaefaa4d578d0d5e26942996",
+          "seamMeanAbsoluteX": 0.011042177287581697,
+          "seamMeanAbsoluteY": 0.010643892973856206,
+          "interiorNeighborMeanAbsoluteX": 0.011129982101288002,
+          "interiorNeighborMeanAbsoluteY": 0.010780871281160863,
+          "maxSeamToInteriorRatio": 0.9921109654169036,
+          "maxTangentNormalQuantizationLengthError": 0.004618324390354811
+        },
+        "roughness": {
+          "bytes": 126350,
+          "sha256": "1af424f16c4db7138c56cf8e1cc13d31b6ff33bdf39b4aecc0f52ed0b71ce118",
+          "seamMeanAbsoluteX": 0.014560355392156863,
+          "seamMeanAbsoluteY": 0.01378676470588235,
+          "interiorNeighborMeanAbsoluteX": 0.014274187842945396,
+          "interiorNeighborMeanAbsoluteY": 0.013733614164844019,
+          "maxSeamToInteriorRatio": 1.0200479041161628,
+          "roughnessRange": [
+            0.5529411764705883,
+            0.9686274509803922
+          ]
+        }
+      }
+    },
+    {
+      "material": "deep-roof-tar",
+      "repeatMeters": 2.15,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 181319,
+          "sha256": "294829b3bacfb2ac901a75258dffa19c566b3fb4cb4176c57c019f4781d430ee",
+          "seamMeanAbsoluteX": 0.0036024305555555553,
+          "seamMeanAbsoluteY": 0.002634803921568627,
+          "interiorNeighborMeanAbsoluteX": 0.0033477995935817253,
+          "interiorNeighborMeanAbsoluteY": 0.0025124247758464115,
+          "maxSeamToInteriorRatio": 1.0760592009336518
+        },
+        "normal": {
+          "bytes": 356355,
+          "sha256": "d3046b9dbf90c28604f4ee89e183625149bd0c7a81caf4b6971aded40524cc50",
+          "seamMeanAbsoluteX": 0.01087111928104575,
+          "seamMeanAbsoluteY": 0.010825163398692808,
+          "interiorNeighborMeanAbsoluteX": 0.010608544216773465,
+          "interiorNeighborMeanAbsoluteY": 0.010569623111801795,
+          "maxSeamToInteriorRatio": 1.0247512815054416,
+          "maxTangentNormalQuantizationLengthError": 0.004618324390354811
+        },
+        "roughness": {
+          "bytes": 126729,
+          "sha256": "4ec58c13b525001e32de29f35e39e8e0aa74e07b7efe466155565fb79390b7dd",
+          "seamMeanAbsoluteX": 0.014522058823529412,
+          "seamMeanAbsoluteY": 0.013832720588235294,
+          "interiorNeighborMeanAbsoluteX": 0.01442894794904263,
+          "interiorNeighborMeanAbsoluteY": 0.01377711187214612,
+          "maxSeamToInteriorRatio": 1.0064530605291262,
+          "roughnessRange": [
+            0.6039215686274509,
+            0.9803921568627451
+          ]
+        }
+      }
+    },
+    {
+      "material": "saffron-terrace-paving",
+      "repeatMeters": 2.4,
+      "metallic": 0.0,
+      "maps": {
+        "albedo": {
+          "bytes": 201920,
+          "sha256": "44abc7e7a2ca66f8d236bd978fb3e29905258f8d03ae270660e64e30635b9389",
+          "seamMeanAbsoluteX": 0.003479881535947712,
+          "seamMeanAbsoluteY": 0.0035717933006535947,
+          "interiorNeighborMeanAbsoluteX": 0.006720495703989358,
+          "interiorNeighborMeanAbsoluteY": 0.005803926165214944,
+          "maxSeamToInteriorRatio": 0.6154098448151633
+        },
+        "normal": {
+          "bytes": 361478,
+          "sha256": "af3acb9377c42d3524a0f4455198d6dd4371b1326544a1398e3f44fba493a8cb",
+          "seamMeanAbsoluteX": 0.010746017156862743,
+          "seamMeanAbsoluteY": 0.010651552287581698,
+          "interiorNeighborMeanAbsoluteX": 0.011597574960349437,
+          "interiorNeighborMeanAbsoluteY": 0.011311012704168424,
+          "maxSeamToInteriorRatio": 0.9416974913003416,
+          "maxTangentNormalQuantizationLengthError": 0.004670653754690002
+        },
+        "roughness": {
+          "bytes": 123967,
+          "sha256": "21baef96762d042394b63948c51f50dac8dcaedf947028882db2f55ac14d00f4",
+          "seamMeanAbsoluteX": 0.013993566176470587,
+          "seamMeanAbsoluteY": 0.013817401960784313,
+          "interiorNeighborMeanAbsoluteX": 0.01606580774433061,
+          "interiorNeighborMeanAbsoluteY": 0.01515428945550823,
+          "maxSeamToInteriorRatio": 0.9117815784996776,
+          "roughnessRange": [
+            0.6352941176470588,
+            0.9803921568627451
+          ]
+        }
+      }
+    }
+  ],
+  "allPass": true
+}

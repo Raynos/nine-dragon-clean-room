@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-stepped-occupied-masonry-arcade-living-block.glb",
+    "name": "Stepped occupied masonry arcade living block",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 4402108,
+    "sha256": "f0cc80e89cbe188e3cb5a056c3d82bd2beb98281f4ce132edbf246a975278a46",
+    "normalizedGeometrySHA256": "a73a78ab91c2c1a971297c175a64a4d349eda7eca1b09b27e34fa7c3d4647818",
+    "actualTriangles": 17644,
+    "actualVertexRows": 38496,
+    "localBoundsXYZ": [
+      [
+        -7.449999809265137,
+        -4.059999942779541,
+        0.0
+      ],
+      [
+        7.489999771118164,
+        3.9749999046325684,
+        11.074999809265137
+      ]
+    ],
+    "localGuardPrisms": 40,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 13,
+    "actualEmbeddedTextureCount": 39,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "02-deep-recessed-terrace-inn-arrival-envelope.glb",
+    "name": "Deep recessed terrace inn arrival envelope",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 4262912,
+    "sha256": "0e3ccd1047db8ded4894b0f46dd6558a111d0bd9f59eaf02543bb3c221aa077e",
+    "normalizedGeometrySHA256": "cbab08355c93c408b2dcb34670f8ffb08446c76fe5a1aacb6a7478454139dfee",
+    "actualTriangles": 15928,
+    "actualVertexRows": 34752,
+    "localBoundsXYZ": [
+      [
+        -7.659999847412109,
+        -4.300000190734863,
+        0.0
+      ],
+      [
+        7.699999809265137,
+        4.309999942779541,
+        11.010000228881836
+      ]
+    ],
+    "localGuardPrisms": 39,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 13,
+    "actualEmbeddedTextureCount": 39,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "03-three-tier-u-courtyard-residential-gallery.glb",
+    "name": "Three-tier U-courtyard residential gallery",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 4352164,
+    "sha256": "f567ef63f557c9c4bd5502b767df4f937fcf059d60ff0762edef0c23222c6f7a",
+    "normalizedGeometrySHA256": "8d1a7f4b12b5c97af8e52fd158ee5f850dc947dd96e63def6bdf1ff31be15a4c",
+    "actualTriangles": 23248,
+    "actualVertexRows": 50688,
+    "localBoundsXYZ": [
+      [
+        -7.159999847412109,
+        -4.204999923706055,
+        0.0
+      ],
+      [
+        7.199999809265137,
+        4.15500020980835,
+        10.359999656677246
+      ]
+    ],
+    "localGuardPrisms": 67,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 11,
+    "actualEmbeddedTextureCount": 33,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "04-paired-multi-plane-projecting-window-room-bank.glb",
+    "name": "Paired multi-plane projecting window room bank",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 3644488,
+    "sha256": "6e9168a480c6ee846a8f0ad9e1dfab5a55117d222d08ec507a93b3b29bacad62",
+    "normalizedGeometrySHA256": "b1a568a6c1c09b540ec3f0127c3d532dcac580c8f806179e3c69a33c31b53554",
+    "actualTriangles": 19756,
+    "actualVertexRows": 43104,
+    "localBoundsXYZ": [
+      [
+        -7.920000076293945,
+        -2.7149999141693115,
+        0.0
+      ],
+      [
+        7.960000038146973,
+        2.9049999713897705,
+        13.5600004196167
+      ]
+    ],
+    "localGuardPrisms": 60,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 9,
+    "actualEmbeddedTextureCount": 27,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "05-rounded-radial-masonry-residential-corner.glb",
+    "name": "Rounded radial masonry residential corner",
+    "scope": "Far LOD1B variant of same original source-neutral generic architecture assembly; not a new design family. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 3710248,
+    "sha256": "a71e093e1deaa9502ad94431232bfa972b62930c35b86e3b71e8710c3bdcb85f",
+    "normalizedGeometrySHA256": "a527ba53b558232fb43dc3dcea8455566b763d8f5217f6b2d727d69662e33b11",
+    "actualTriangles": 20932,
+    "actualVertexRows": 45552,
+    "localBoundsXYZ": [
+      [
+        -0.23499999940395355,
+        -6.876195430755615,
+        0.0
+      ],
+      [
+        6.876195430755615,
+        0.22499999403953552,
+        13.595000267028809
+      ]
+    ],
+    "localGuardPrisms": 52,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 9,
+    "actualEmbeddedTextureCount": 27,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  }
+]

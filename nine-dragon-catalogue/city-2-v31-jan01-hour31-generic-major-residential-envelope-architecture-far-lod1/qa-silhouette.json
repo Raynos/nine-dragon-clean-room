@@ -1,0 +1,161 @@
+{
+  "scope": "Actual original generic architecture design LOD0 vs single-chamfer LOD1B independent CPU actual binary geometry silhouette/depth and same large local guard prisms, not source fit, not new designs.",
+  "actualDesignCount": 5,
+  "actualLOD1BVariants": 5,
+  "actualNewDesignCount": 0,
+  "allSameLocalBoundsGuardHoles": true,
+  "minSilhouetteIoU": 0.9991060387085239,
+  "minOverlapMaterialAgreement": 0.9936156269158404,
+  "models": [
+    {
+      "file": "01-stepped-occupied-masonry-arcade-living-block.glb",
+      "actualHighTriangles": 43308,
+      "actualFarLOD1BTriangles": 17644,
+      "triangleReduction": 0.5925925925925926,
+      "originalLocalGuardPrismsExactlySame": 40,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 246772,
+          "lowOccupiedPixels": 246597,
+          "silhouetteIoU": 0.9992908433695881,
+          "materialClassAgreementOnOverlap": 0.9971329740426688,
+          "depthAbsoluteP95Meters": 0.005194664001464844,
+          "silhouetteChangedPixels": 175
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 237774,
+          "lowOccupiedPixels": 237612,
+          "silhouetteIoU": 0.9993186807640869,
+          "materialClassAgreementOnOverlap": 0.9959092975102267,
+          "depthAbsoluteP95Meters": 0.0058498382568359375,
+          "silhouetteChangedPixels": 162
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "02-deep-recessed-terrace-inn-arrival-envelope.glb",
+      "actualHighTriangles": 39096,
+      "actualFarLOD1BTriangles": 15928,
+      "triangleReduction": 0.5925925925925926,
+      "originalLocalGuardPrismsExactlySame": 39,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 268468,
+          "lowOccupiedPixels": 268228,
+          "silhouetteIoU": 0.9991060387085239,
+          "materialClassAgreementOnOverlap": 0.9951421924631284,
+          "depthAbsoluteP95Meters": 0.005707979202270508,
+          "silhouetteChangedPixels": 240
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 270825,
+          "lowOccupiedPixels": 270666,
+          "silhouetteIoU": 0.9994129050124619,
+          "materialClassAgreementOnOverlap": 0.9968854603090156,
+          "depthAbsoluteP95Meters": 0.004500221461057663,
+          "silhouetteChangedPixels": 159
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "03-three-tier-u-courtyard-residential-gallery.glb",
+      "actualHighTriangles": 57040,
+      "actualFarLOD1BTriangles": 23248,
+      "triangleReduction": 0.5924263674614305,
+      "originalLocalGuardPrismsExactlySame": 67,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 276994,
+          "lowOccupiedPixels": 276867,
+          "silhouetteIoU": 0.9995415063142162,
+          "materialClassAgreementOnOverlap": 0.9941560388200833,
+          "depthAbsoluteP95Meters": 0.004990756511688232,
+          "silhouetteChangedPixels": 127
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 261427,
+          "lowOccupiedPixels": 261284,
+          "silhouetteIoU": 0.9994530021765158,
+          "materialClassAgreementOnOverlap": 0.9940562759296397,
+          "depthAbsoluteP95Meters": 0.004738986492156982,
+          "silhouetteChangedPixels": 143
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "04-paired-multi-plane-projecting-window-room-bank.glb",
+      "actualHighTriangles": 48492,
+      "actualFarLOD1BTriangles": 19756,
+      "triangleReduction": 0.5925925925925926,
+      "originalLocalGuardPrismsExactlySame": 60,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 221539,
+          "lowOccupiedPixels": 221492,
+          "silhouetteIoU": 0.9997878477378701,
+          "materialClassAgreementOnOverlap": 0.9981760063568887,
+          "depthAbsoluteP95Meters": 0.0053887502290308475,
+          "silhouetteChangedPixels": 47
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 218257,
+          "lowOccupiedPixels": 218208,
+          "silhouetteIoU": 0.999775494027683,
+          "materialClassAgreementOnOverlap": 0.9969891113066432,
+          "depthAbsoluteP95Meters": 0.0038059428334236145,
+          "silhouetteChangedPixels": 49
+        }
+      ],
+      "sourceFitClaim": false
+    },
+    {
+      "file": "05-rounded-radial-masonry-residential-corner.glb",
+      "actualHighTriangles": 51300,
+      "actualFarLOD1BTriangles": 20932,
+      "triangleReduction": 0.5919688109161794,
+      "originalLocalGuardPrismsExactlySame": 52,
+      "originalModeledTrueThroughHolesExactlySame": 0,
+      "originalLocalBoundsExact": true,
+      "views": [
+        {
+          "view": "front",
+          "highOccupiedPixels": 142023,
+          "lowOccupiedPixels": 141909,
+          "silhouetteIoU": 0.9991973131112566,
+          "materialClassAgreementOnOverlap": 0.9936156269158404,
+          "depthAbsoluteP95Meters": 0.0057991016656160355,
+          "silhouetteChangedPixels": 114
+        },
+        {
+          "view": "rear",
+          "highOccupiedPixels": 142938,
+          "lowOccupiedPixels": 142886,
+          "silhouetteIoU": 0.9996362059074564,
+          "materialClassAgreementOnOverlap": 0.9953529387063813,
+          "depthAbsoluteP95Meters": 0.0054169222712516785,
+          "silhouetteChangedPixels": 52
+        }
+      ],
+      "sourceFitClaim": false
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-stepped-occupied-masonry-arcade-living-block.glb",
+    "name": "Stepped occupied masonry arcade living block",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10437504,
+    "sha256": "de1dec9c45dae3d51abce2ec45d843d972330ae86d3c602b468e8b3612b10283",
+    "normalizedGeometrySHA256": "3c46245d91712291a7d1e120461f98f3b8ef30d9dbea95fecf6749a5d55cca08",
+    "actualTriangles": 43308,
+    "actualVertexRows": 86616,
+    "localBoundsXYZ": [
+      [
+        -7.449999809265137,
+        -4.059999942779541,
+        0.0
+      ],
+      [
+        7.489999771118164,
+        3.9749999046325684,
+        11.074999809265137
+      ]
+    ],
+    "localGuardPrisms": 40,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 13,
+    "actualEmbeddedTextureCount": 39,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "02-deep-recessed-terrace-inn-arrival-envelope.glb",
+    "name": "Deep recessed terrace inn arrival envelope",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10391676,
+    "sha256": "f3b213b9b04a323e528f16c047fe6aae71bd481b645336506e31dbeb0969d178",
+    "normalizedGeometrySHA256": "01e390ae35e69a4233aa233a433d1184bbad277ff18a98ea0e09e86eb4b3fbb2",
+    "actualTriangles": 39096,
+    "actualVertexRows": 78192,
+    "localBoundsXYZ": [
+      [
+        -7.659999847412109,
+        -4.300000190734863,
+        0.0
+      ],
+      [
+        7.699999809265137,
+        4.309999942779541,
+        11.010000228881836
+      ]
+    ],
+    "localGuardPrisms": 39,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 13,
+    "actualEmbeddedTextureCount": 39,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "03-three-tier-u-courtyard-residential-gallery.glb",
+    "name": "Three-tier U-courtyard residential gallery",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10385840,
+    "sha256": "29978742d0fa1e278348ce18153e4afa464db651685d95964b946e9dfd0751cb",
+    "normalizedGeometrySHA256": "631674021bb31fea9f9db283f2b2aefa65f590e08b1a086874498782864b39c6",
+    "actualTriangles": 57040,
+    "actualVertexRows": 114048,
+    "localBoundsXYZ": [
+      [
+        -7.159999847412109,
+        -4.204999923706055,
+        0.0
+      ],
+      [
+        7.199999809265137,
+        4.15500020980835,
+        10.359999656677246
+      ]
+    ],
+    "localGuardPrisms": 67,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 11,
+    "actualEmbeddedTextureCount": 33,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "04-paired-multi-plane-projecting-window-room-bank.glb",
+    "name": "Paired multi-plane projecting window room bank",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10605228,
+    "sha256": "1c0634afc9d0d5cbe5b2690b0f5b59dcab23c7ccc9b76dd07394ae849e8fb9fb",
+    "normalizedGeometrySHA256": "ce9d6cb1591141711e6b81bf59ee801696cd7e208fe66692d06c4f9dd5165d1c",
+    "actualTriangles": 48492,
+    "actualVertexRows": 96984,
+    "localBoundsXYZ": [
+      [
+        -7.920000076293945,
+        -2.7149999141693115,
+        0.0
+      ],
+      [
+        7.960000038146973,
+        2.9049999713897705,
+        13.5600004196167
+      ]
+    ],
+    "localGuardPrisms": 60,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 9,
+    "actualEmbeddedTextureCount": 27,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  },
+  {
+    "file": "05-rounded-radial-masonry-residential-corner.glb",
+    "name": "Rounded radial masonry residential corner",
+    "scope": "Original source-neutral generic repeatable architecture assembly. Not source-fitted, not installed or gameplay. No source IDs, placements or source data.",
+    "status": "PASS",
+    "actualGLBBytes": 10773728,
+    "sha256": "0b0a3e29ae47a9b6de1d96f6229ccc83c788685811ad29d7b7cb09b91ec14b61",
+    "normalizedGeometrySHA256": "d85c749432262b737b4361e8770eac2fbc2fc2b03246be74b830fb2cd13c7388",
+    "actualTriangles": 51300,
+    "actualVertexRows": 102492,
+    "localBoundsXYZ": [
+      [
+        -0.23499999940395355,
+        -6.876195430755615,
+        0.0
+      ],
+      [
+        6.876195430755615,
+        0.22499999403953552,
+        13.595000267028809
+      ]
+    ],
+    "localGuardPrisms": 52,
+    "localGuardTriangleIntersections": 0,
+    "actualModeledThroughHoles": 0,
+    "actualMaterialGroups": 9,
+    "actualEmbeddedTextureCount": 27,
+    "sourceFitOrPlacementClaim": false,
+    "allActualBinaryAttributesFiniteAndNormalsUnit": true,
+    "allActualTrianglesNondegenerate": true,
+    "noSourceSpecificNodeMetadataOrExternalURI": true
+  }
+]

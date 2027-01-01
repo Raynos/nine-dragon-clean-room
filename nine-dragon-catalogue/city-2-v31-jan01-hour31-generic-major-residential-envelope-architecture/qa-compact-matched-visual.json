@@ -1,0 +1,106 @@
+{
+  "scope": "Independent actual model-only same original high-detail geometry full512 compact transfer visual verification. Original canonical actual Cycles both views passed. Original and compact matched 1280x1000 software geometry/UV/PBR texture raster (not Cycles/gameplay), both camera views reviewed. No source placement.",
+  "allThreeActualSameGeometryCompactMatchedVisualPairsPass": true,
+  "allSixMatchedNumericGuardsPass": true,
+  "models": [
+    {
+      "file": "01-stepped-occupied-masonry-arcade-living-block.glb",
+      "originalSHA256": "9ff185b6c38a777e022602ac497b5db9425ecba09052796adaad7253f331d39e",
+      "compactSHA256": "de1dec9c45dae3d51abce2ec45d843d972330ae86d3c602b468e8b3612b10283",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "6b2bef69a786b72df270f8da0c013db2d0cb99bb7d3664e3f0728c0ba02387f0",
+          "actualModelOccupiedPixels": 653677,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4387722611427307,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 30.0,
+          "modelOnlyPSNRdB": 51.22697748579281
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "45742cb4054b9a51d20a601d7497e80348532dab9a9a8dd6dbc5cc6d9bc4945f",
+          "actualModelOccupiedPixels": 603797,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.43211984634399414,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 5.0,
+          "modelOnlyPSNRdB": 51.34946916192944
+        }
+      ]
+    },
+    {
+      "file": "02-deep-recessed-terrace-inn-arrival-envelope.glb",
+      "originalSHA256": "2cefad133df1198d2cc61b9bbd239b9049e7b12f5c8202799f237a09edeb4427",
+      "compactSHA256": "f3b213b9b04a323e528f16c047fe6aae71bd481b645336506e31dbeb0969d178",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "b50be6d3b18018014cb02ebe768702b3c418cadc17a6dc2c6e25b9a660c46dde",
+          "actualModelOccupiedPixels": 711786,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4487481713294983,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 27.0,
+          "modelOnlyPSNRdB": 51.142832574413504
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "d7173b52f6ba325b037c66d601d41b121562f01929e8d4352cee5b5dae333c6b",
+          "actualModelOccupiedPixels": 689757,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.44041016697883606,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 6.0,
+          "modelOnlyPSNRdB": 51.26812908884256
+        }
+      ]
+    },
+    {
+      "file": "03-three-tier-u-courtyard-residential-gallery.glb",
+      "originalSHA256": "79926edbf8ccf9e4456e5c33ffbac153fe060b479ce322d9444228e79a64b61b",
+      "compactSHA256": "29978742d0fa1e278348ce18153e4afa464db651685d95964b946e9dfd0751cb",
+      "allDecodedPositionsNormalsUVIndicesMaterialIdsExact": true,
+      "materialParametersExact": true,
+      "views": [
+        {
+          "view": "front",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "5fe38337b5b17eddea04dd94c297525241f973024dcae3335264b95f2e1003e0",
+          "actualModelOccupiedPixels": 735792,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.4455919563770294,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 28.0,
+          "modelOnlyPSNRdB": 51.14017901694875
+        },
+        {
+          "view": "rear",
+          "sourceGeometryDepthTriangleBarycentricRastersByteExact": true,
+          "geometryDepthTriangleBarySHA256": "5e27abb89280b811655e395920a38eb7ef9b63f38144a55294886d3edd6b9ca2",
+          "actualModelOccupiedPixels": 668976,
+          "actualFull512MapsBilinearUVDecoded": true,
+          "modelOnlyMeanAbsoluteRGB": 0.441468745470047,
+          "modelOnlyP95MaximumChannelRGB": 2.0,
+          "modelOnlyP99MaximumChannelRGB": 2.0,
+          "modelOnlyMaxChannelRGB": 6.0,
+          "modelOnlyPSNRdB": 51.1849236310872
+        }
+      ]
+    }
+  ]
+}
