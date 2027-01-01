@@ -1,0 +1,523 @@
+{
+  "scope": "Optional full same original source-neutral canonical artwork baked into static consecutive opaque material runs preserving exact global triangle order. Preserves exact indexed transformed shape and original UV/material/texture bytes; no new design, runtime performance, collision fit or source installation claim. Canonical individual editor components remain authority. All independent re-verification separately.",
+  "sameArtVariants": [
+    {
+      "sameCanonicalModel": "freestanding-scenic-panel-painting-court.glb",
+      "canonicalSHA256": "7629fa50fb4400d7c9f2119ef617781713cda7256bf84f7986dedd750d4b71cb",
+      "canonicalBytes": 2059524,
+      "originalActualTriangles": 16008,
+      "originalClosedPartCount": 385,
+      "actualStaticOpaqueMeshGroups": 101,
+      "sameArtOptionalVariant": "freestanding-scenic-panel-painting-court-static-ordered-material-runs.glb",
+      "variantSHA256": "c56538bf5aaf6eb6c84935418fcd97c43da02617fa4411f7c8111eeb39ec0daa",
+      "variantBytes": 2591604,
+      "groups": [
+        {
+          "materialIndex": 0,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "2b0413cff61531e4ca2e8edc6f1139ced9db9794dac539b8d34bcbf7d93e961c"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "7c636e2246ad90b916a177a6794045696215f2f545f94fa65fe1d325f0693478"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 560,
+          "actualTransformedTriangleAttributeSHA256": "537afd992d10d2923421ebf42ab81250317a74bd6207191aa7b116add51e9179"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "613852a56833d966942e0866b9195cb61281380903eb1cf3dfd036c07ea11249"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 1456,
+          "actualTransformedTriangleAttributeSHA256": "7fc34d096820dde47f9ecd47f5060761abd83013fa33824eae63f55f198a08e2"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "ee5a51e9c931d8b4c96e085387b80e1e85eb17ca68bc6f5b72fce59737935e1a"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 560,
+          "actualTransformedTriangleAttributeSHA256": "6d9495f4219e5eac11c22ab9e03ec0c6b61ec097a4843042ac64aba678b4c982"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "127d1a6313e47129652767526201c55875c6ac7238e701cf56f222a68f3df6c1"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 364,
+          "actualTransformedTriangleAttributeSHA256": "5cb11aa1ebc6e72316cbb58505133d6b64b64f1772c1b6004d71c3dd63c59b57"
+        },
+        {
+          "materialIndex": 0,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "7c8cb2ad3c716a5c466427efffeefed8c3094625c48fe9dd791a3c0b39731024"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 476,
+          "actualTransformedTriangleAttributeSHA256": "0ccc3eae93d41e61badecdeae53e59c490133ee50d5ae75bb50bd5e876a081ac"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "8043983d0d378ce5f0d4d65d2085d14ac27a9eead1dc0fc4bcc713137588970f"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 168,
+          "actualTransformedTriangleAttributeSHA256": "f8364dc71838ad06c5ec07f6c9a934113abb74ca375d592b888f0fa31e20b74c"
+        },
+        {
+          "materialIndex": 0,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "f84a0af28f2e8b46daf339996370551f638d3e27f6ea6ce17c729827395a0141"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 364,
+          "actualTransformedTriangleAttributeSHA256": "3e74b2598ad9ec556dbcf930454809e207e7edae53a1dea901cc9e18f4b96330"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "dba366f678d57b7afd5d7492f88942dde03c5ac0b2fb425a4f3535508e07ebfe"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 280,
+          "actualTransformedTriangleAttributeSHA256": "378ed3b445889e883c75ae9f562256ee43ce33b490343e545ae0d0eb66f11885"
+        },
+        {
+          "materialIndex": 0,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "ced5de13a1238a27d620be520b43ce8b86a7026bfd8e6a674da1caa439f606af"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 672,
+          "actualTransformedTriangleAttributeSHA256": "0e5f8a61b6f46fb3536a19ee3420979a97fbb9199681d2caab3d5c7f87693fa3"
+        },
+        {
+          "materialIndex": 0,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "cbd666b9c694725e590ae35543e91865720b3380770f830e84a088c7b46bba9e"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 448,
+          "actualTransformedTriangleAttributeSHA256": "2b371cee42353ed44661cb727457ee77211c5ac1bab55eca90a17331417a2251"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "ff766780bedb9710379ac6c996248689004f97b9b40fdeb8b893b65d03df5afa"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 560,
+          "actualTransformedTriangleAttributeSHA256": "55668045f58be29237911bb16b5501390a60d6d486f74cf07f86f7a09cc718da"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "4797bb3edd677f6072bf09d37fece3f5fc7fddf948c103cea6fb11703ad5829a"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 812,
+          "actualTransformedTriangleAttributeSHA256": "5d59cd0f1ffa27173e75e5cec16ed246ae3243e1fe3fc44f439aefa73d8d49c9"
+        },
+        {
+          "materialIndex": 3,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "bee0806d272884f72e59a13da307cb24dea2f693398abbb525482632783d4912"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "a1e5fa3a010419562f720cccf3e460cbd293930e6d5c6f77126340686313d0f4"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "db9b71aa14068e53b6beb7fd26b2d4baaf7d4c0085cfdb4b95559d0fddda9647"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "662b35cfd6af9dcee305f28c8b4d21cd8bef4dfa50d936e854f2fab339c0b470"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "8ab7eb45136d544202581a70ffbe2b7768c845a70331ec363b5d53e0e0329f27"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "c21788082a9e364c8cb01dd57127b957c35ab044e5cbe173263c0ee24cceab78"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "ef0d114edaf106791d471027ecc6a8d7e549acfb5b135598a9bfb3cd5035985c"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "b3ef8f96e8b5ecc3ee7c9dd1d2b214ebda453ec5a547b7a064af4322c08ea243"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "d4e89ab22093beff307889bcb4a0132e899536cb0a9d83311d05b279fb6fcc7f"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "fcd455a0cdb33ca93381735af6535a59c173e65c644adab92ff0348eb6b9dc25"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "871e293be064fded5121f31d5a1c90a87b50f97b6e4cb59682cfba009d5d1936"
+        },
+        {
+          "materialIndex": 1,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "36e5c0606d564d189f8beb50be6fd38ab959735a6ba134f57bba7116c6417218"
+        },
+        {
+          "materialIndex": 0,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "a1b311c64386efc41fcbfed1cb05f564bf90e40b4a8b9146480732d8397f930b"
+        },
+        {
+          "materialIndex": 4,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "654e7edd32e90579a6abcb8779f440b6040d30aac3f978a29ba7f3d9219ab2f7"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "f8824ace45150d3abd01b3b93332841edfa32ea11ee291332fde3dc7e99b9727"
+        },
+        {
+          "materialIndex": 5,
+          "triangles": 56,
+          "actualTransformedTriangleAttributeSHA256": "604afcb879aec94d3a7b574f296e13f66e0e9a6e0aedc237eeed7ac5a6078337"
+        },
+        {
+          "materialIndex": 4,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "9188bf3ce483717b16ca373cb55e900ece2d3b5a6a0ba4e192b364b4efb8c843"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "c4b06d479027d851799669bd44de7739a8b51cee7f5c487121d18e6d6e868391"
+        },
+        {
+          "materialIndex": 5,
+          "triangles": 112,
+          "actualTransformedTriangleAttributeSHA256": "921d598caf278166747249bb4c361324ead7944e74e4dfd77d1da3e27f7af780"
+        },
+        {
+          "materialIndex": 6,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "30b169dda58b1921d045fe22299bd57283b4e3efcffdb2ccdb4d4572a8b2a366"
+        },
+        {
+          "materialIndex": 7,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "cff8394e9e2cc132f20683b8f9a93b981cded196b2c098df7283a5ca679fb217"
+        },
+        {
+          "materialIndex": 8,
+          "triangles": 140,
+          "actualTransformedTriangleAttributeSHA256": "d515528734b07a7435f63730df4d17c1c71804720a2261587c5a57f0420f2e46"
+        },
+        {
+          "materialIndex": 9,
+          "triangles": 80,
+          "actualTransformedTriangleAttributeSHA256": "73a46ecd2133b50700fc27fc30cbd879b0e0ae4fddafc2d19cfa24ff93620f52"
+        },
+        {
+          "materialIndex": 10,
+          "triangles": 36,
+          "actualTransformedTriangleAttributeSHA256": "91f74ef0a7976b18841b8cd23377156487ef7fc674bbd3f94d1222666e1531a6"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 32,
+          "actualTransformedTriangleAttributeSHA256": "de108542f2c8a7445164a80cc203a488e7b6c9e85a8c20bf3ceb6c9963adcfd5"
+        },
+        {
+          "materialIndex": 12,
+          "triangles": 36,
+          "actualTransformedTriangleAttributeSHA256": "fdec83c6627acab6be8d515945a208c1e8224e1ef580c8b6c582bc3aac19bc0b"
+        },
+        {
+          "materialIndex": 9,
+          "triangles": 120,
+          "actualTransformedTriangleAttributeSHA256": "014d2a8940ba9f5ef2d6a604d64592e612811aea4adba768628f3bc9c367b90a"
+        },
+        {
+          "materialIndex": 13,
+          "triangles": 84,
+          "actualTransformedTriangleAttributeSHA256": "d7d9334d79c8b046e5fcd9f31163da051ddda65ef6ac41f2d6dfec0d89e7b407"
+        },
+        {
+          "materialIndex": 0,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "efde4cb481a7f9699954572a65eb8940577fd71e86af56aedc42996f3120f367"
+        },
+        {
+          "materialIndex": 4,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "aa54a151006c790823fef0cc10092db144f939efd14778c6b8ee89cd7db86622"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "112896a5ede8fe4bbf4dcc19fafe1c9b77b047e10aa1b19d13740274e91a56c6"
+        },
+        {
+          "materialIndex": 5,
+          "triangles": 56,
+          "actualTransformedTriangleAttributeSHA256": "6a675ee6c5155f0ab871dd3ae2618d00c5dd7997df509cae4a8709fb27786b9d"
+        },
+        {
+          "materialIndex": 4,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "08a4dcecefe4f7c9506453b5fbd98e63c8b89353dc2ea1afd2c8ea5fea7854dd"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "7e1679e8523034c4db468182446706397cf52d1043dd75f39a0f0cf0ed1bb19e"
+        },
+        {
+          "materialIndex": 5,
+          "triangles": 112,
+          "actualTransformedTriangleAttributeSHA256": "da13a6f6c73daba3a9c46e8d636ee18da21ce19ea3ab05cc392e8c019913e48f"
+        },
+        {
+          "materialIndex": 10,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "9fdb45983140f97770dc1596adfd3ec1ca89418c8ca2db454a6f9167b07e8567"
+        },
+        {
+          "materialIndex": 9,
+          "triangles": 140,
+          "actualTransformedTriangleAttributeSHA256": "1fdc30ba0836392620f31afb2ed9c7d8fc1bd3e4eccb3170e2d44a8903628e2a"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 32,
+          "actualTransformedTriangleAttributeSHA256": "d7ecfe506fe0572d0a740cdaee47761464e0e0db09e81898d599642482084ab6"
+        },
+        {
+          "materialIndex": 12,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "56225edcccda292e9a844cd6e458c1836f799269035f7ccd5136d36f68093f57"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 60,
+          "actualTransformedTriangleAttributeSHA256": "e20ad6036a8f3ee2dfb9f111a6fa5332a8185e9973ced8781a6da749a3f334a6"
+        },
+        {
+          "materialIndex": 12,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "d69c274e494c67447e9fe3d5ba95e382df5996ae66fc8b481106ea7b8bd0b6c8"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 60,
+          "actualTransformedTriangleAttributeSHA256": "346a93261aa24a31896f45de17e349ba5d664c11be319a039bd1abbded346e61"
+        },
+        {
+          "materialIndex": 12,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "e6820f8354339b449c7a2a108ce51bb2d82f7a0609fc2fb7ca3ccdcde62bb51d"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 60,
+          "actualTransformedTriangleAttributeSHA256": "e56e4f1e8d8288ad2d5df522b56a371fffc02071e0a48f0df1251d152013762b"
+        },
+        {
+          "materialIndex": 12,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "5e958e96582ae893ad8e02624e6577d960b77c7f5dbfc3212ace13d4a68af8fc"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 60,
+          "actualTransformedTriangleAttributeSHA256": "ece07013c5ca8288b8dd3481b24339d44923bf4261eac88c1f70303f5e650c30"
+        },
+        {
+          "materialIndex": 12,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "18f462eec8e79c87c12538d8d2541e84a9ba42765a9b327c78f2ccd2e4dcf8ce"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 60,
+          "actualTransformedTriangleAttributeSHA256": "0b2b97ae9f1d7f50c94520f4b1cb5fb828863815f3fa149d9fe0b3b21893b5fd"
+        },
+        {
+          "materialIndex": 12,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "eae44394fb0cc4fec2c879efd6757db11c6470a22781f98e2f0d068315a4f6e5"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 60,
+          "actualTransformedTriangleAttributeSHA256": "7329c8682dbefc94512b3180875c1c1ab019e50bc9ba69d426d4daaec3612d0d"
+        },
+        {
+          "materialIndex": 13,
+          "triangles": 84,
+          "actualTransformedTriangleAttributeSHA256": "6486a501d10f22271de462602fcb8741631159157a05a90aaa721df0c7444681"
+        },
+        {
+          "materialIndex": 0,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "362ab93f8fadbab81fd8adf85aacafad835c1390ce19faced7894c7107d9a0c7"
+        },
+        {
+          "materialIndex": 4,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "80d1320624b59709da5255c62408b7e0c458d6bc1fa846134b690d1e46845dd2"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "c4589ee5383166303e99438f20b1d91d01bb776d2c2c0033624f749b6106d0e8"
+        },
+        {
+          "materialIndex": 5,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "9dfda62152dd53a2eb1ea74b57d852e409eec8dde71127bc7f7ad48ed315c389"
+        },
+        {
+          "materialIndex": 4,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "9bb814f95fc7d2b7d7659d06262e226a5ca88ca4d715c452f75a6e41bddc84ae"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "d9e231db9f5a91e0b9954bb8034661b8f28cec0d4e7e3284e8f64c9300ec56a7"
+        },
+        {
+          "materialIndex": 5,
+          "triangles": 84,
+          "actualTransformedTriangleAttributeSHA256": "54d71358ff74d9fcdec94f44bed2dda024ad4cbc2cac0b89f8a64b52387ea33b"
+        },
+        {
+          "materialIndex": 6,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "72fdece358cc7864eb58bfd927c459d35ac464b4ee4befffd0c789eb91e526a5"
+        },
+        {
+          "materialIndex": 8,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "fa076f7230e92fe6675f017ab5b8817be967f773d27a0d7a8711ab32e12d3ae1"
+        },
+        {
+          "materialIndex": 9,
+          "triangles": 180,
+          "actualTransformedTriangleAttributeSHA256": "93489dc5cc755501271b11ac983578209ed9ecd7cf532ee8b4d2cbef3dbc889a"
+        },
+        {
+          "materialIndex": 10,
+          "triangles": 36,
+          "actualTransformedTriangleAttributeSHA256": "51874245423440a2e097b767f0dfc41c7a5ba6bb2034363ad5c4b421070af49a"
+        },
+        {
+          "materialIndex": 11,
+          "triangles": 32,
+          "actualTransformedTriangleAttributeSHA256": "f83f8e25fbb031b7af8b5880e72457fafb237d2794507c321311681500cb9005"
+        },
+        {
+          "materialIndex": 6,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "3d74d442bdec8fa76de97376bfcc238cb90654dbd51dd11b7db75d1717727343"
+        },
+        {
+          "materialIndex": 13,
+          "triangles": 56,
+          "actualTransformedTriangleAttributeSHA256": "6ecf01d542da522dcbbf5a0e5cf57fe8905b4ec78240651c9dcf7a7ee1c3b305"
+        },
+        {
+          "materialIndex": 3,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "e167e39a98c406c7417ca4c71a708c960a5e4eba59f25acd79a5a67d4123ff92"
+        },
+        {
+          "materialIndex": 14,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "84f52d8fecb19a22a3a1e2fad26abd665bdcbd816b702c929d8a03c244ce82e4"
+        },
+        {
+          "materialIndex": 5,
+          "triangles": 56,
+          "actualTransformedTriangleAttributeSHA256": "efb3be404ff350714c6d157617b0c9d568e6b3f6b36b05f52b24bde80f9a1720"
+        },
+        {
+          "materialIndex": 14,
+          "triangles": 84,
+          "actualTransformedTriangleAttributeSHA256": "690a739ef7cfba1f61a11b7464d52c4f08d63156005a9e3a63297fc7ab195c56"
+        },
+        {
+          "materialIndex": 0,
+          "triangles": 56,
+          "actualTransformedTriangleAttributeSHA256": "b123aa3a1194cf05426e09bf7fd55ccfbfd2ce4d42c8f4b9083f8e142c77abee"
+        },
+        {
+          "materialIndex": 2,
+          "triangles": 28,
+          "actualTransformedTriangleAttributeSHA256": "c01ba9ffac68f4423c87ca8d1d8ffb675469753303732c6dc9fbe6588a66bb3d"
+        },
+        {
+          "materialIndex": 4,
+          "triangles": 56,
+          "actualTransformedTriangleAttributeSHA256": "2919f3f39f6f578be850c267919e32aa06eac6acc5dea69274b7f0d4c851538d"
+        },
+        {
+          "materialIndex": 15,
+          "triangles": 5292,
+          "actualTransformedTriangleAttributeSHA256": "9028d55eb316c4f963d5566d3a093dc0cf9233a18bcb86280bf9d82935ffa96e"
+        },
+        {
+          "materialIndex": 5,
+          "triangles": 196,
+          "actualTransformedTriangleAttributeSHA256": "4870fe467f6e560a7d7fd337ad96427f0aace498124daef142030d35d06d4d0e"
+        },
+        {
+          "materialIndex": 4,
+          "triangles": 56,
+          "actualTransformedTriangleAttributeSHA256": "132f3ba0422e339c0b8797bda1e2404e10ee2113462156bd022f94df4a752f32"
+        },
+        {
+          "materialIndex": 16,
+          "triangles": 56,
+          "actualTransformedTriangleAttributeSHA256": "1e5d5bd96c164d1afe4cd066c1d190f31341a900f9f583100d227b0b5e042979"
+        }
+      ]
+    }
+  ]
+}

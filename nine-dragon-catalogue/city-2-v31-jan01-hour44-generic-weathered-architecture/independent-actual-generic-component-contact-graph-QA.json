@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "massive-static-clinker-handling-retaining-court.glb",
+      "actualGLBSHA256": "b6c396efb68be557b75ee0b9a6feda2b13c1a0130e8285ba53e656b907900456",
+      "actualClosedComponentNodes": 464,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "freestanding-scenic-panel-painting-court.glb",
+      "actualGLBSHA256": "7629fa50fb4400d7c9f2119ef617781713cda7256bf84f7986dedd750d4b71cb",
+      "actualClosedComponentNodes": 385,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.01807225057220463,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "covered-washer-landing-and-clothes-frame-pavilion.glb",
+      "actualGLBSHA256": "f11b606ba396ed53a4a81cd2284aa3800bc47875d199ba1104f7c179f7bedd77",
+      "actualClosedComponentNodes": 869,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.004999999999999893,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "stepped-market-wall-stair-corner-frontage.glb",
+      "actualGLBSHA256": "a970f69d8fe1070c5dc08f6591ca94d072c9e1437332ece3efb3321a433aac96",
+      "actualClosedComponentNodes": 562,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.004999999999999893,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "vertical-inset-repair-and-rim-shop-bank.glb",
+      "actualGLBSHA256": "889827864497aac62ac2d128bf5a95881e6acacdff7d69f8b3f7f535d10d857b",
+      "actualClosedComponentNodes": 1078,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

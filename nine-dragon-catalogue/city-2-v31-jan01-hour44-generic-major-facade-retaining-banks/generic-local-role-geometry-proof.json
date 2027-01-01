@@ -1,0 +1,6965 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "three-staggered-occupied-transfer-gallery-bridge-cassette-bank.glb",
+      "actualSHA256": "b94b40dda0df0e9fef06888171d8a5950c5205d635e0db982ef8f4ea237a1c33",
+      "tests": [
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            4.45,
+            -1.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            4.37,
+            -1.62
+          ],
+          "localMax": [
+            3.5,
+            4.53,
+            -1.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            5.449999999999999,
+            -1.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            5.369999999999999,
+            -1.62
+          ],
+          "localMax": [
+            3.5,
+            5.529999999999999,
+            -1.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            6.949999999999999,
+            -1.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            6.869999999999999,
+            -1.62
+          ],
+          "localMax": [
+            3.5,
+            7.029999999999999,
+            -1.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            4.45,
+            -0.65
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            4.37,
+            -0.77
+          ],
+          "localMax": [
+            3.5,
+            4.53,
+            -0.53
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            5.449999999999999,
+            -0.65
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            5.369999999999999,
+            -0.77
+          ],
+          "localMax": [
+            3.5,
+            5.529999999999999,
+            -0.53
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            6.949999999999999,
+            -0.65
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            6.869999999999999,
+            -0.77
+          ],
+          "localMax": [
+            3.5,
+            7.029999999999999,
+            -0.53
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            4.45,
+            0.19999999999999996
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            4.37,
+            0.07999999999999996
+          ],
+          "localMax": [
+            3.5,
+            4.53,
+            0.31999999999999995
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            5.449999999999999,
+            0.19999999999999996
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            5.369999999999999,
+            0.07999999999999996
+          ],
+          "localMax": [
+            3.5,
+            5.529999999999999,
+            0.31999999999999995
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            6.949999999999999,
+            0.19999999999999996
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            6.869999999999999,
+            0.07999999999999996
+          ],
+          "localMax": [
+            3.5,
+            7.029999999999999,
+            0.31999999999999995
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            4.58,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            4.58,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            4.58,
+            0.19999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            -4.8,
+            6.5,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            4.58,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            4.58,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            4.58,
+            0.19999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            -2.5,
+            6.5,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            4.58,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            4.58,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            4.58,
+            0.19999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            0.0,
+            6.5,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            4.58,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            4.58,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            4.58,
+            0.19999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            2.5,
+            6.5,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            4.58,
+            -1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            4.58,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            4.58,
+            0.19999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            4.8,
+            6.5,
+            -0.65
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            -4.3,
+            5.529999999999999,
+            -3.6999999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            -4.3,
+            5.529999999999999,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            0.0,
+            5.529999999999999,
+            -3.6999999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            0.0,
+            5.529999999999999,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            4.3,
+            5.529999999999999,
+            -3.6999999999999997
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            4.3,
+            5.529999999999999,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            10.8,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            10.72,
+            -0.41999999999999993
+          ],
+          "localMax": [
+            3.5,
+            10.88,
+            -0.17999999999999994
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            11.8,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            11.72,
+            -0.41999999999999993
+          ],
+          "localMax": [
+            3.5,
+            11.88,
+            -0.17999999999999994
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            13.3,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            13.22,
+            -0.41999999999999993
+          ],
+          "localMax": [
+            3.5,
+            13.38,
+            -0.17999999999999994
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            10.8,
+            0.55
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            10.72,
+            0.43000000000000005
+          ],
+          "localMax": [
+            3.5,
+            10.88,
+            0.67
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            11.8,
+            0.55
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            11.72,
+            0.43000000000000005
+          ],
+          "localMax": [
+            3.5,
+            11.88,
+            0.67
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            13.3,
+            0.55
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            13.22,
+            0.43000000000000005
+          ],
+          "localMax": [
+            3.5,
+            13.38,
+            0.67
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            10.8,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            10.72,
+            1.2799999999999998
+          ],
+          "localMax": [
+            3.5,
+            10.88,
+            1.52
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            11.8,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            11.72,
+            1.2799999999999998
+          ],
+          "localMax": [
+            3.5,
+            11.88,
+            1.52
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            13.3,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            13.22,
+            1.2799999999999998
+          ],
+          "localMax": [
+            3.5,
+            13.38,
+            1.52
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            10.93,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            10.93,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            10.93,
+            1.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            -4.8,
+            12.850000000000001,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            10.93,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            10.93,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            10.93,
+            1.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            -2.5,
+            12.850000000000001,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            10.93,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            10.93,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            10.93,
+            1.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            0.0,
+            12.850000000000001,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            10.93,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            10.93,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            10.93,
+            1.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            2.5,
+            12.850000000000001,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            10.93,
+            -0.29999999999999993
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            10.93,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            10.93,
+            1.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            4.8,
+            12.850000000000001,
+            0.55
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            -4.3,
+            11.88,
+            -2.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            -4.3,
+            11.88,
+            3.5999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            0.0,
+            11.88,
+            -2.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            0.0,
+            11.88,
+            3.5999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            4.3,
+            11.88,
+            -2.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            4.3,
+            11.88,
+            3.5999999999999996
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            17.299999999999997,
+            -1.1
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            17.22,
+            -1.2200000000000002
+          ],
+          "localMax": [
+            3.5,
+            17.379999999999995,
+            -0.9800000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            18.299999999999997,
+            -1.1
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            18.22,
+            -1.2200000000000002
+          ],
+          "localMax": [
+            3.5,
+            18.379999999999995,
+            -0.9800000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            19.799999999999997,
+            -1.1
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            19.72,
+            -1.2200000000000002
+          ],
+          "localMax": [
+            3.5,
+            19.879999999999995,
+            -0.9800000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            17.299999999999997,
+            -0.25
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            17.22,
+            -0.37
+          ],
+          "localMax": [
+            3.5,
+            17.379999999999995,
+            -0.13
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            18.299999999999997,
+            -0.25
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            18.22,
+            -0.37
+          ],
+          "localMax": [
+            3.5,
+            18.379999999999995,
+            -0.13
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            19.799999999999997,
+            -0.25
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            19.72,
+            -0.37
+          ],
+          "localMax": [
+            3.5,
+            19.879999999999995,
+            -0.13
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            17.299999999999997,
+            0.6
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            17.22,
+            0.48
+          ],
+          "localMax": [
+            3.5,
+            17.379999999999995,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            18.299999999999997,
+            0.6
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            18.22,
+            0.48
+          ],
+          "localMax": [
+            3.5,
+            18.379999999999995,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed occupied bridge cassette internal through-route",
+          "localOrigin": [
+            -7.1,
+            19.799999999999997,
+            0.6
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 14.2,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open internal corridor gallery clearance",
+          "localMin": [
+            -3.5,
+            19.72,
+            0.48
+          ],
+          "localMax": [
+            3.5,
+            19.879999999999995,
+            0.72
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            17.43,
+            -1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            17.43,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -4.8,
+            17.43,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            -4.8,
+            19.349999999999998,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            17.43,
+            -1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            17.43,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            -2.5,
+            17.43,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            -2.5,
+            19.349999999999998,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            17.43,
+            -1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            17.43,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            0.0,
+            17.43,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            0.0,
+            19.349999999999998,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            17.43,
+            -1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            17.43,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            2.5,
+            17.43,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            2.5,
+            19.349999999999998,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            17.43,
+            -1.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            17.43,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bridge cassette floor surface",
+          "localOrigin": [
+            4.8,
+            17.43,
+            0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "worn-floor-cast-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual physical occupied bridge cassette ceiling and roof",
+          "localOrigin": [
+            4.8,
+            19.349999999999998,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            -4.3,
+            18.38,
+            -3.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            -4.3,
+            18.38,
+            2.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            0.0,
+            18.38,
+            -3.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            0.0,
+            18.38,
+            2.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-copper-frame",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            4.3,
+            18.38,
+            -3.3
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual opaque occupied cassette window pane or frame",
+          "localOrigin": [
+            4.3,
+            18.38,
+            2.8
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-reflective-window-pane",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "monumental-double-height-glazed-lobby-stone-and-bronze-base-module.glb",
+      "actualSHA256": "174a46f8e4c13844d3925537a442284fbf1840e0aef785eaecfc49686cb0d7c7",
+      "tests": [
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            -1.75,
+            1.12,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -1.85,
+            1.05,
+            -2.8
+          ],
+          "localMax": [
+            -1.65,
+            1.1900000000000002,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            -1.75,
+            2.6,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -1.85,
+            2.5300000000000002,
+            -2.8
+          ],
+          "localMax": [
+            -1.65,
+            2.67,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            -1.75,
+            4.62,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -1.85,
+            4.55,
+            -2.8
+          ],
+          "localMax": [
+            -1.65,
+            4.69,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall central transom opaque glazed or bronze frame",
+          "localOrigin": [
+            -1.75,
+            7.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "lobby-aged-bronze-mullion",
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            -0.8,
+            1.12,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -0.9,
+            1.05,
+            -2.8
+          ],
+          "localMax": [
+            -0.7000000000000001,
+            1.1900000000000002,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            -0.8,
+            2.6,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -0.9,
+            2.5300000000000002,
+            -2.8
+          ],
+          "localMax": [
+            -0.7000000000000001,
+            2.67,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            -0.8,
+            4.62,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -0.9,
+            4.55,
+            -2.8
+          ],
+          "localMax": [
+            -0.7000000000000001,
+            4.69,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall central transom opaque glazed or bronze frame",
+          "localOrigin": [
+            -0.8,
+            7.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lobby-smoked-slate-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            0.0,
+            1.12,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -0.1,
+            1.05,
+            -2.8
+          ],
+          "localMax": [
+            0.1,
+            1.1900000000000002,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            0.0,
+            2.6,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -0.1,
+            2.5300000000000002,
+            -2.8
+          ],
+          "localMax": [
+            0.1,
+            2.67,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            0.0,
+            4.62,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            -0.1,
+            4.55,
+            -2.8
+          ],
+          "localMax": [
+            0.1,
+            4.69,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall central transom opaque glazed or bronze frame",
+          "localOrigin": [
+            0.0,
+            7.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "lobby-aged-bronze-mullion",
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            0.8,
+            1.12,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            0.7000000000000001,
+            1.05,
+            -2.8
+          ],
+          "localMax": [
+            0.9,
+            1.1900000000000002,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            0.8,
+            2.6,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            0.7000000000000001,
+            2.5300000000000002,
+            -2.8
+          ],
+          "localMax": [
+            0.9,
+            2.67,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            0.8,
+            4.62,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            0.7000000000000001,
+            4.55,
+            -2.8
+          ],
+          "localMax": [
+            0.9,
+            4.69,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall central transom opaque glazed or bronze frame",
+          "localOrigin": [
+            0.8,
+            7.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lobby-smoked-slate-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            1.75,
+            1.12,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            1.65,
+            1.05,
+            -2.8
+          ],
+          "localMax": [
+            1.85,
+            1.1900000000000002,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            1.75,
+            2.6,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            1.65,
+            2.5300000000000002,
+            -2.8
+          ],
+          "localMax": [
+            1.85,
+            2.67,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual monumental open center lobby entry to interior clear passage",
+          "localOrigin": [
+            1.75,
+            4.62,
+            3.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 8.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large open lower lobby central volume",
+          "localMin": [
+            1.65,
+            4.55,
+            -2.8
+          ],
+          "localMax": [
+            1.85,
+            4.69,
+            1.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall central transom opaque glazed or bronze frame",
+          "localOrigin": [
+            1.75,
+            7.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "lobby-aged-bronze-mullion",
+          "passed": true
+        },
+        {
+          "test": "actual recessed lower/upper double-height lobby side pane",
+          "localOrigin": [
+            -6.7,
+            2.65,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed lower/upper double-height lobby side pane",
+          "localOrigin": [
+            -6.7,
+            6.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lobby-smoked-slate-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual recessed lower/upper double-height lobby side pane",
+          "localOrigin": [
+            -5.7,
+            2.65,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed lower/upper double-height lobby side pane",
+          "localOrigin": [
+            -5.7,
+            6.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lobby-smoked-slate-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual recessed lower/upper double-height lobby side pane",
+          "localOrigin": [
+            5.7,
+            2.65,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed lower/upper double-height lobby side pane",
+          "localOrigin": [
+            5.7,
+            6.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lobby-smoked-slate-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual recessed lower/upper double-height lobby side pane",
+          "localOrigin": [
+            6.7,
+            2.65,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual recessed lower/upper double-height lobby side pane",
+          "localOrigin": [
+            6.7,
+            6.2,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.3,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "lobby-smoked-slate-glazing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            -5.0,
+            1.52,
+            -2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            -5.0,
+            1.52,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            -5.0,
+            1.52,
+            0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            -5.0,
+            1.52,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            -2.5,
+            1.52,
+            -2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            -2.5,
+            1.52,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            -2.5,
+            1.52,
+            0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            -2.5,
+            1.52,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            0.0,
+            1.52,
+            -2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            0.0,
+            1.52,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            0.0,
+            1.52,
+            0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            0.0,
+            1.52,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            2.5,
+            1.52,
+            -2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            2.5,
+            1.52,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            2.5,
+            1.52,
+            0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            2.5,
+            1.52,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            5.0,
+            1.52,
+            -2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            5.0,
+            1.52,
+            -1.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            5.0,
+            1.52,
+            0.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        },
+        {
+          "test": "actual continuous monumental lobby floor",
+          "localOrigin": [
+            5.0,
+            1.52,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "aged-ivory-tower-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "long-clinic-utility-facade-twin-pump-room-portals-and-static-pipe-chase.glb",
+      "actualSHA256": "53279f631184c112ca61764d3868eb96c9ec8fe16664a6e434c68f06e07400d8",
+      "tests": [
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -3.25,
+            1.0,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -3.34,
+            0.91,
+            -0.95
+          ],
+          "localMax": [
+            -3.16,
+            1.09,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -3.25,
+            2.8,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -3.34,
+            2.71,
+            -0.95
+          ],
+          "localMax": [
+            -3.16,
+            2.8899999999999997,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -3.25,
+            4.3,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -3.34,
+            4.21,
+            -0.95
+          ],
+          "localMax": [
+            -3.16,
+            4.39,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -2.6,
+            1.0,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -2.69,
+            0.91,
+            -0.95
+          ],
+          "localMax": [
+            -2.5100000000000002,
+            1.09,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -2.6,
+            2.8,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -2.69,
+            2.71,
+            -0.95
+          ],
+          "localMax": [
+            -2.5100000000000002,
+            2.8899999999999997,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -2.6,
+            4.3,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -2.69,
+            4.21,
+            -0.95
+          ],
+          "localMax": [
+            -2.5100000000000002,
+            4.39,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -1.9500000000000002,
+            1.0,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -2.04,
+            0.91,
+            -0.95
+          ],
+          "localMax": [
+            -1.86,
+            1.09,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -1.9500000000000002,
+            2.8,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -2.04,
+            2.71,
+            -0.95
+          ],
+          "localMax": [
+            -1.86,
+            2.8899999999999997,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            -1.9500000000000002,
+            4.3,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            -2.04,
+            4.21,
+            -0.95
+          ],
+          "localMax": [
+            -1.86,
+            4.39,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            1.9500000000000002,
+            1.0,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            1.86,
+            0.91,
+            -0.95
+          ],
+          "localMax": [
+            2.04,
+            1.09,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            1.9500000000000002,
+            2.8,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            1.86,
+            2.71,
+            -0.95
+          ],
+          "localMax": [
+            2.04,
+            2.8899999999999997,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            1.9500000000000002,
+            4.3,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            1.86,
+            4.21,
+            -0.95
+          ],
+          "localMax": [
+            2.04,
+            4.39,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            2.6,
+            1.0,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            2.5100000000000002,
+            0.91,
+            -0.95
+          ],
+          "localMax": [
+            2.69,
+            1.09,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            2.6,
+            2.8,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            2.5100000000000002,
+            2.71,
+            -0.95
+          ],
+          "localMax": [
+            2.69,
+            2.8899999999999997,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            2.6,
+            4.3,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            2.5100000000000002,
+            4.21,
+            -0.95
+          ],
+          "localMax": [
+            2.69,
+            4.39,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            3.25,
+            1.0,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            3.16,
+            0.91,
+            -0.95
+          ],
+          "localMax": [
+            3.34,
+            1.09,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            3.25,
+            2.8,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            3.16,
+            2.71,
+            -0.95
+          ],
+          "localMax": [
+            3.34,
+            2.8899999999999997,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear lower twin clinical service-room portal openings",
+          "localOrigin": [
+            3.25,
+            4.3,
+            3.5
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open front pump-room entry clearance local volume",
+          "localMin": [
+            3.16,
+            4.21,
+            -0.95
+          ],
+          "localMax": [
+            3.34,
+            4.39,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            -8.92,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            -7.8,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            -6.68,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            -3.72,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            -2.5999999999999996,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            -1.48,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            1.48,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            2.6000000000000005,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            3.72,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            6.68,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            7.800000000000001,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual upper clinic utility pane or physical raised metal frame",
+          "localOrigin": [
+            8.92,
+            9.35,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 2.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cold-reflective-window-pane",
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            6.77,
+            1.66
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            6.869999999999999,
+            1.66
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            6.77,
+            1.76
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            6.67,
+            1.66
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            6.77,
+            1.5599999999999998
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            -8.0,
+            6.77,
+            2.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-oxidized-teal-pipe",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            -3.0,
+            6.77,
+            2.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-oxidized-teal-pipe",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            3.0,
+            6.77,
+            2.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-oxidized-teal-pipe",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            8.0,
+            6.77,
+            2.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-oxidized-teal-pipe",
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            7.38,
+            1.8299999999999998
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            7.4799999999999995,
+            1.8299999999999998
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            7.38,
+            1.93
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            7.28,
+            1.8299999999999998
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            7.38,
+            1.7299999999999998
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            -8.0,
+            7.38,
+            2.61
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-muted-brass-panel",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            -3.0,
+            7.38,
+            2.61
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-muted-brass-panel",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            3.0,
+            7.38,
+            2.61
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-muted-brass-panel",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            8.0,
+            7.38,
+            2.61
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-muted-brass-panel",
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            11.41,
+            1.66
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            11.51,
+            1.66
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            11.41,
+            1.76
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            11.31,
+            1.66
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static clinic chase pipe bore along full module",
+          "localOrigin": [
+            -11.12,
+            11.41,
+            1.5599999999999998
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 22.24,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            -8.0,
+            11.41,
+            2.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-oxidized-teal-pipe",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            -3.0,
+            11.41,
+            2.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-oxidized-teal-pipe",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            3.0,
+            11.41,
+            2.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-oxidized-teal-pipe",
+          "passed": true
+        },
+        {
+          "test": "actual hollow chase outer shell material",
+          "localOrigin": [
+            8.0,
+            11.41,
+            2.44
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "clinic-oxidized-teal-pipe",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "massive-flared-railway-tunnel-mouth-mineral-retaining-bank.glb",
+      "actualSHA256": "7a5411aa8407994e9ef1228db45e2e2ddc5605caa114c765d6dcbd016c036cd5",
+      "tests": [
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            -2.8,
+            0.84,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -2.92,
+            0.74,
+            -6.5
+          ],
+          "localMax": [
+            -2.6799999999999997,
+            0.94,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            -2.8,
+            2.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -2.92,
+            2.0,
+            -6.5
+          ],
+          "localMax": [
+            -2.6799999999999997,
+            2.2,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            -2.8,
+            3.8,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -2.92,
+            3.6999999999999997,
+            -6.5
+          ],
+          "localMax": [
+            -2.6799999999999997,
+            3.9,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            -2.8,
+            5.7,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -2.92,
+            5.6000000000000005,
+            -6.5
+          ],
+          "localMax": [
+            -2.6799999999999997,
+            5.8,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            -2.8,
+            1.02,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            -2.8,
+            0.8,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            -2.8,
+            1.02,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            -2.8,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            -2.8,
+            1.02,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            -2.8,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            -2.8,
+            1.02,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            -2.8,
+            0.8,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            -1.4,
+            0.84,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -1.52,
+            0.74,
+            -6.5
+          ],
+          "localMax": [
+            -1.2799999999999998,
+            0.94,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            -1.4,
+            2.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -1.52,
+            2.0,
+            -6.5
+          ],
+          "localMax": [
+            -1.2799999999999998,
+            2.2,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            -1.4,
+            3.8,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -1.52,
+            3.6999999999999997,
+            -6.5
+          ],
+          "localMax": [
+            -1.2799999999999998,
+            3.9,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            -1.4,
+            5.7,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -1.52,
+            5.6000000000000005,
+            -6.5
+          ],
+          "localMax": [
+            -1.2799999999999998,
+            5.8,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            -1.4,
+            1.02,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            -1.4,
+            0.8,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            -1.4,
+            1.02,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            -1.4,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            -1.4,
+            1.02,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            -1.4,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            -1.4,
+            1.02,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            -1.4,
+            0.8,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            0.0,
+            0.84,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -0.12,
+            0.74,
+            -6.5
+          ],
+          "localMax": [
+            0.12,
+            0.94,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            0.0,
+            2.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -0.12,
+            2.0,
+            -6.5
+          ],
+          "localMax": [
+            0.12,
+            2.2,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            0.0,
+            3.8,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -0.12,
+            3.6999999999999997,
+            -6.5
+          ],
+          "localMax": [
+            0.12,
+            3.9,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            0.0,
+            5.7,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            -0.12,
+            5.6000000000000005,
+            -6.5
+          ],
+          "localMax": [
+            0.12,
+            5.8,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            0.0,
+            1.02,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            0.0,
+            0.8,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            0.0,
+            1.02,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            0.0,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            0.0,
+            1.02,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            0.0,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            0.0,
+            1.02,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            0.0,
+            0.8,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            1.4,
+            0.84,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            1.2799999999999998,
+            0.74,
+            -6.5
+          ],
+          "localMax": [
+            1.52,
+            0.94,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            1.4,
+            2.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            1.2799999999999998,
+            2.0,
+            -6.5
+          ],
+          "localMax": [
+            1.52,
+            2.2,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            1.4,
+            3.8,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            1.2799999999999998,
+            3.6999999999999997,
+            -6.5
+          ],
+          "localMax": [
+            1.52,
+            3.9,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            1.4,
+            5.7,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            1.2799999999999998,
+            5.6000000000000005,
+            -6.5
+          ],
+          "localMax": [
+            1.52,
+            5.8,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            1.4,
+            1.02,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            1.4,
+            0.8,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            1.4,
+            1.02,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            1.4,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            1.4,
+            1.02,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            1.4,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            1.4,
+            1.02,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            1.4,
+            0.8,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            2.8,
+            0.84,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            2.6799999999999997,
+            0.74,
+            -6.5
+          ],
+          "localMax": [
+            2.92,
+            0.94,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            2.8,
+            2.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            2.6799999999999997,
+            2.0,
+            -6.5
+          ],
+          "localMax": [
+            2.92,
+            2.2,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            2.8,
+            3.8,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            2.6799999999999997,
+            3.6999999999999997,
+            -6.5
+          ],
+          "localMax": [
+            2.92,
+            3.9,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full-depth unobstructed independent railway-scale tunnel volume",
+          "localOrigin": [
+            2.8,
+            5.7,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tunnel central clearance below vault",
+          "localMin": [
+            2.6799999999999997,
+            5.6000000000000005,
+            -6.5
+          ],
+          "localMax": [
+            2.92,
+            5.8,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            2.8,
+            1.02,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            2.8,
+            0.8,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            2.8,
+            1.02,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            2.8,
+            0.8,
+            -2.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            2.8,
+            1.02,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            2.8,
+            0.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual physical tunnel approach/inner floor",
+          "localOrigin": [
+            2.8,
+            1.02,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "tunnel-wet-mineral-basalt",
+          "passed": true
+        },
+        {
+          "test": "actual continuous bowed physical tunnel liner overhead",
+          "localOrigin": [
+            2.8,
+            0.8,
+            2.5
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual thick flared contiguous wing retaining mass outside tunnel",
+          "localOrigin": [
+            -7.1,
+            4.1,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual thick flared contiguous wing retaining mass outside tunnel",
+          "localOrigin": [
+            -7.1,
+            4.1,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual thick flared contiguous wing retaining mass outside tunnel",
+          "localOrigin": [
+            -7.1,
+            4.1,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual thick flared contiguous wing retaining mass outside tunnel",
+          "localOrigin": [
+            7.1,
+            4.1,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual thick flared contiguous wing retaining mass outside tunnel",
+          "localOrigin": [
+            7.1,
+            4.1,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        },
+        {
+          "test": "actual thick flared contiguous wing retaining mass outside tunnel",
+          "localOrigin": [
+            7.1,
+            4.1,
+            4.0
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 9.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "tunnel-cold-weathered-rock",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "colossal-convex-drum-retaining-facade-panel-and-service-slot-sector.glb",
+      "actualSHA256": "c37f4ce085640fae0eecc7bf1f8501411fb17c6dd5f23fc8e195bba14818d8ea",
+      "tests": [
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -8.343930561190923,
+            3.8,
+            13.358193096000075
+          ],
+          "localDirection": [
+            0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -8.343930561190923,
+            6.8,
+            13.358193096000075
+          ],
+          "localDirection": [
+            0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -8.343930561190923,
+            16.6,
+            13.358193096000075
+          ],
+          "localDirection": [
+            0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -8.343930561190923,
+            19.8,
+            13.358193096000075
+          ],
+          "localDirection": [
+            0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -8.343930561190923,
+            23.4,
+            13.358193096000075
+          ],
+          "localDirection": [
+            0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual primarily opaque mid-level large curved wall bank no arbitrary new openings",
+          "localOrigin": [
+            -8.184998550501573,
+            12.0,
+            13.103751322742932
+          ],
+          "localDirection": [
+            0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -5.178114425513973,
+            3.8,
+            14.874462376714128
+          ],
+          "localDirection": [
+            0.3287691698739031,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -5.178114425513973,
+            6.8,
+            14.874462376714128
+          ],
+          "localDirection": [
+            0.3287691698739031,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -5.178114425513973,
+            16.6,
+            14.874462376714128
+          ],
+          "localDirection": [
+            0.3287691698739031,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -5.178114425513973,
+            19.8,
+            14.874462376714128
+          ],
+          "localDirection": [
+            0.3287691698739031,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -5.178114425513973,
+            23.4,
+            14.874462376714128
+          ],
+          "localDirection": [
+            0.3287691698739031,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual sparse curved structural service slot full-depth opening",
+          "localOrigin": [
+            -4.9972913820833265,
+            10.8,
+            14.355036706416174
+          ],
+          "localDirection": [
+            0.3287691698739031,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 2.85,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual sparse curved structural service slot full-depth opening",
+          "localOrigin": [
+            -4.9972913820833265,
+            12.1,
+            14.355036706416174
+          ],
+          "localDirection": [
+            0.3287691698739031,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 2.85,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual sparse curved structural service slot full-depth opening",
+          "localOrigin": [
+            -4.9972913820833265,
+            13.1,
+            14.355036706416174
+          ],
+          "localDirection": [
+            0.3287691698739031,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 2.85,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -1.7550971722777657,
+            3.8,
+            15.6519051209705
+          ],
+          "localDirection": [
+            0.111434741097001,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -1.7550971722777657,
+            6.8,
+            15.6519051209705
+          ],
+          "localDirection": [
+            0.111434741097001,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -1.7550971722777657,
+            16.6,
+            15.6519051209705
+          ],
+          "localDirection": [
+            0.111434741097001,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -1.7550971722777657,
+            19.8,
+            15.6519051209705
+          ],
+          "localDirection": [
+            0.111434741097001,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            -1.7550971722777657,
+            23.4,
+            15.6519051209705
+          ],
+          "localDirection": [
+            0.111434741097001,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual primarily opaque mid-level large curved wall bank no arbitrary new openings",
+          "localOrigin": [
+            -1.7216667499486653,
+            12.0,
+            15.353773594856778
+          ],
+          "localDirection": [
+            0.111434741097001,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            1.7550971722777662,
+            3.8,
+            15.6519051209705
+          ],
+          "localDirection": [
+            -0.11143474109700102,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            1.7550971722777662,
+            6.8,
+            15.6519051209705
+          ],
+          "localDirection": [
+            -0.11143474109700102,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            1.7550971722777662,
+            16.6,
+            15.6519051209705
+          ],
+          "localDirection": [
+            -0.11143474109700102,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            1.7550971722777662,
+            19.8,
+            15.6519051209705
+          ],
+          "localDirection": [
+            -0.11143474109700102,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            1.7550971722777662,
+            23.4,
+            15.6519051209705
+          ],
+          "localDirection": [
+            -0.11143474109700102,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual primarily opaque mid-level large curved wall bank no arbitrary new openings",
+          "localOrigin": [
+            1.7216667499486658,
+            12.0,
+            15.353773594856778
+          ],
+          "localDirection": [
+            -0.11143474109700102,
+            0.0,
+            -0.9937717537124128
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            5.178114425513974,
+            3.8,
+            14.874462376714128
+          ],
+          "localDirection": [
+            -0.32876916987390314,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            5.178114425513974,
+            6.8,
+            14.874462376714128
+          ],
+          "localDirection": [
+            -0.32876916987390314,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            5.178114425513974,
+            16.6,
+            14.874462376714128
+          ],
+          "localDirection": [
+            -0.32876916987390314,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            5.178114425513974,
+            19.8,
+            14.874462376714128
+          ],
+          "localDirection": [
+            -0.32876916987390314,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            5.178114425513974,
+            23.4,
+            14.874462376714128
+          ],
+          "localDirection": [
+            -0.32876916987390314,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual sparse curved structural service slot full-depth opening",
+          "localOrigin": [
+            4.997291382083327,
+            10.8,
+            14.355036706416174
+          ],
+          "localDirection": [
+            -0.32876916987390314,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 2.85,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual sparse curved structural service slot full-depth opening",
+          "localOrigin": [
+            4.997291382083327,
+            12.1,
+            14.355036706416174
+          ],
+          "localDirection": [
+            -0.32876916987390314,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 2.85,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual sparse curved structural service slot full-depth opening",
+          "localOrigin": [
+            4.997291382083327,
+            13.1,
+            14.355036706416174
+          ],
+          "localDirection": [
+            -0.32876916987390314,
+            0.0,
+            -0.944410309632643
+          ],
+          "localLength": 2.85,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            8.343930561190923,
+            3.8,
+            13.358193096000075
+          ],
+          "localDirection": [
+            -0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            8.343930561190923,
+            6.8,
+            13.358193096000075
+          ],
+          "localDirection": [
+            -0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            8.343930561190923,
+            16.6,
+            13.358193096000075
+          ],
+          "localDirection": [
+            -0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            8.343930561190923,
+            19.8,
+            13.358193096000075
+          ],
+          "localDirection": [
+            -0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual large mostly opaque curved weathered structural mineral wall body",
+          "localOrigin": [
+            8.343930561190923,
+            23.4,
+            13.358193096000075
+          ],
+          "localDirection": [
+            -0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual primarily opaque mid-level large curved wall bank no arbitrary new openings",
+          "localOrigin": [
+            8.184998550501573,
+            12.0,
+            13.103751322742932
+          ],
+          "localDirection": [
+            -0.5297733689645031,
+            0.0,
+            -0.848139244190481
+          ],
+          "localLength": 3.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            -6.959448545779684,
+            9.0,
+            14.40715363764283
+          ],
+          "localDirection": [
+            0.43496553411123023,
+            0.0,
+            -0.9004471023526769
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-heavy-rib-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            -6.959448545779684,
+            15.2,
+            14.40715363764283
+          ],
+          "localDirection": [
+            0.43496553411123023,
+            0.0,
+            -0.9004471023526769
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-heavy-rib-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            -6.959448545779684,
+            21.3,
+            14.40715363764283
+          ],
+          "localDirection": [
+            0.43496553411123023,
+            0.0,
+            -0.9004471023526769
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-heavy-rib-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            -1.9153953166227098,
+            9.0,
+            15.88493817366186
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-grey-olive-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            -1.9153953166227098,
+            15.2,
+            15.88493817366186
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            -1.9153953166227098,
+            21.3,
+            15.88493817366186
+          ],
+          "localDirection": [
+            0.11971220728891936,
+            0.0,
+            -0.9928086358538663
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            2.3910101195775875,
+            9.0,
+            15.820337246976676
+          ],
+          "localDirection": [
+            -0.14943813247359922,
+            0.0,
+            -0.9887710779360422
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-warm-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            2.3910101195775875,
+            15.2,
+            15.820337246976676
+          ],
+          "localDirection": [
+            -0.14943813247359922,
+            0.0,
+            -0.9887710779360422
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            2.3910101195775875,
+            21.3,
+            15.820337246976676
+          ],
+          "localDirection": [
+            -0.14943813247359922,
+            0.0,
+            -0.9887710779360422
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "drum-cool-aged-concrete",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            6.230693476938408,
+            9.0,
+            14.736975904046162
+          ],
+          "localDirection": [
+            -0.3894183423086505,
+            0.0,
+            -0.9210609940028851
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "drum-heavy-rib-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            6.230693476938408,
+            15.2,
+            14.736975904046162
+          ],
+          "localDirection": [
+            -0.3894183423086505,
+            0.0,
+            -0.9210609940028851
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "drum-heavy-rib-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual broad curved external relief/construction band preserved",
+          "localOrigin": [
+            6.230693476938408,
+            21.3,
+            14.736975904046162
+          ],
+          "localDirection": [
+            -0.3894183423086505,
+            0.0,
+            -0.9210609940028851
+          ],
+          "localLength": 3.5,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "drum-heavy-rib-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static visual external vertical chase bore",
+          "localOrigin": [
+            -1.970892487308546,
+            2.32,
+            14.571015160361021
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static visual external vertical chase bore",
+          "localOrigin": [
+            -1.3150276819392381,
+            2.32,
+            14.644780715180868
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static visual external vertical chase bore",
+          "localOrigin": [
+            1.3150276819392381,
+            2.32,
+            14.644780715180868
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual uninterrupted hollow static visual external vertical chase bore",
+          "localOrigin": [
+            1.970892487308546,
+            2.32,
+            14.571015160361021
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 12.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

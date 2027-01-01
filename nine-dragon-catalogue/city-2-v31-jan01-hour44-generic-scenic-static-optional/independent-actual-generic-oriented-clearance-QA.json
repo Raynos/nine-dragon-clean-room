@@ -1,0 +1,36 @@
+{
+  "scope": "Actual independent generic model oriented local opening/route volumes: actual whole decoded world model triangles transformed into each independently authored generic frame, conservative AABB overlap and 13x13 ray probes. Not actual source, route/collision/nav, game placement or installed proof; geometry fit must be independently validated.",
+  "models": [
+    {
+      "model": "freestanding-scenic-panel-painting-court-static-ordered-material-runs.glb",
+      "SHA256": "c56538bf5aaf6eb6c84935418fcd97c43da02617fa4411f7c8111eeb39ec0daa",
+      "guards": [
+        {
+          "genericRole": "front-open-scenic-inspection-loading-court",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "opposed-panel-genuine-front-lane",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "side-craft-room-real-open-entry",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    }
+  ],
+  "allPASS": true,
+  "totalGenericLocalGuards": 3,
+  "totalExactLocalRayProbes": 507
+}

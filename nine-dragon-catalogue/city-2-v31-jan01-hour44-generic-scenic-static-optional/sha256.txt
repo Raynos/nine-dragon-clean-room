@@ -1,0 +1,1 @@
+c56538bf5aaf6eb6c84935418fcd97c43da02617fa4411f7c8111eeb39ec0daa  models/freestanding-scenic-panel-painting-court-static-ordered-material-runs.glb

@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent fresh source-neutral GLB regenerations, exact bitwise binary correspondence after final local physical/palette revisions. No source integration or performance claim.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "three-staggered-occupied-transfer-gallery-bridge-cassette-bank.glb",
+      "canonicalSHA256": "b94b40dda0df0e9fef06888171d8a5950c5205d635e0db982ef8f4ea237a1c33",
+      "independentFreshSHA256": "b94b40dda0df0e9fef06888171d8a5950c5205d635e0db982ef8f4ea237a1c33",
+      "bytes": 2030896,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-double-height-glazed-lobby-stone-and-bronze-base-module.glb",
+      "canonicalSHA256": "174a46f8e4c13844d3925537a442284fbf1840e0aef785eaecfc49686cb0d7c7",
+      "independentFreshSHA256": "174a46f8e4c13844d3925537a442284fbf1840e0aef785eaecfc49686cb0d7c7",
+      "bytes": 728452,
+      "bitwiseExact": true
+    },
+    {
+      "file": "long-clinic-utility-facade-twin-pump-room-portals-and-static-pipe-chase.glb",
+      "canonicalSHA256": "53279f631184c112ca61764d3868eb96c9ec8fe16664a6e434c68f06e07400d8",
+      "independentFreshSHA256": "53279f631184c112ca61764d3868eb96c9ec8fe16664a6e434c68f06e07400d8",
+      "bytes": 1712936,
+      "bitwiseExact": true
+    },
+    {
+      "file": "massive-flared-railway-tunnel-mouth-mineral-retaining-bank.glb",
+      "canonicalSHA256": "7a5411aa8407994e9ef1228db45e2e2ddc5605caa114c765d6dcbd016c036cd5",
+      "independentFreshSHA256": "7a5411aa8407994e9ef1228db45e2e2ddc5605caa114c765d6dcbd016c036cd5",
+      "bytes": 767532,
+      "bitwiseExact": true
+    },
+    {
+      "file": "colossal-convex-drum-retaining-facade-panel-and-service-slot-sector.glb",
+      "canonicalSHA256": "c37f4ce085640fae0eecc7bf1f8501411fb17c6dd5f23fc8e195bba14818d8ea",
+      "independentFreshSHA256": "c37f4ce085640fae0eecc7bf1f8501411fb17c6dd5f23fc8e195bba14818d8ea",
+      "bytes": 1328184,
+      "bitwiseExact": true
+    }
+  ]
+}

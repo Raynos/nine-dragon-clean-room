@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "three-staggered-occupied-transfer-gallery-bridge-cassette-bank.glb",
+      "actualSHA256": "b94b40dda0df0e9fef06888171d8a5950c5205d635e0db982ef8f4ea237a1c33",
+      "positionWeldedActualMeshComponentCount": 442,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-double-height-glazed-lobby-stone-and-bronze-base-module.glb",
+      "actualSHA256": "174a46f8e4c13844d3925537a442284fbf1840e0aef785eaecfc49686cb0d7c7",
+      "positionWeldedActualMeshComponentCount": 81,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-clinic-utility-facade-twin-pump-room-portals-and-static-pipe-chase.glb",
+      "actualSHA256": "53279f631184c112ca61764d3868eb96c9ec8fe16664a6e434c68f06e07400d8",
+      "positionWeldedActualMeshComponentCount": 151,
+      "maxConservativeNearestOtherComponentGapMetres": 0.015000343322753906,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "massive-flared-railway-tunnel-mouth-mineral-retaining-bank.glb",
+      "actualSHA256": "7a5411aa8407994e9ef1228db45e2e2ddc5605caa114c765d6dcbd016c036cd5",
+      "positionWeldedActualMeshComponentCount": 23,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "colossal-convex-drum-retaining-facade-panel-and-service-slot-sector.glb",
+      "actualSHA256": "c37f4ce085640fae0eecc7bf1f8501411fb17c6dd5f23fc8e195bba14818d8ea",
+      "positionWeldedActualMeshComponentCount": 90,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

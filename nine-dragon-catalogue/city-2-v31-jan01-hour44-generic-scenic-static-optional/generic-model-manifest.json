@@ -1,0 +1,69 @@
+{
+  "scope": "Same-art static only, derived unchanged generic route clearance inputs from canonical local authority",
+  "models": [
+    {
+      "model": "freestanding-scenic-panel-painting-court-static-ordered-material-runs.glb",
+      "sha256": "c56538bf5aaf6eb6c84935418fcd97c43da02617fa4411f7c8111eeb39ec0daa",
+      "actualInstanceTriangleCount": 16008,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "front-open-scenic-inspection-loading-court",
+          "localMin": [
+            -14.1,
+            0.11,
+            2.34
+          ],
+          "localMax": [
+            8.19,
+            3.1,
+            7.58
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "opposed-panel-genuine-front-lane",
+          "localMin": [
+            -11.4,
+            0.11,
+            -2.8
+          ],
+          "localMax": [
+            8.0,
+            2.98,
+            -0.22
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "side-craft-room-real-open-entry",
+          "localMin": [
+            10.5,
+            0.54,
+            0.86
+          ],
+          "localMax": [
+            12.95,
+            3.22,
+            1.98
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

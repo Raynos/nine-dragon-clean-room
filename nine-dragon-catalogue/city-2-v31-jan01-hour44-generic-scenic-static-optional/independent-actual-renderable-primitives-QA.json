@@ -1,0 +1,34 @@
+{
+  "scope": "Actual independent decoded standard indexed opaque GLB renderable mesh/primitive counts across current canonical and same-art ordered static variants. Without geometry instancing/culling or batching and assuming 1 indexed draw per opaque primitive in a single pass, these are potential draw submissions. Actual renderer draw calls, multipass/shadows, occlusion, shader sorting and FPS remain untested. No source or gameplay claim.",
+  "actualTriangleOccurrences": 16008,
+  "originalPrimitiveOccurrences": 385,
+  "staticPrimitiveOccurrences": 101,
+  "potentialReduction": 284,
+  "potentialReductionPercent": 73.76623376623377,
+  "models": [
+    {
+      "canonicalModel": "freestanding-scenic-panel-painting-court.glb",
+      "sameArtStaticVariant": "freestanding-scenic-panel-painting-court-static-ordered-material-runs.glb",
+      "canonical": {
+        "actualRenderableMeshOccurrences": 385,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 385,
+        "actualTriangleOccurrences": 16008,
+        "actualVertexOccurrences": 36690,
+        "distinctMaterialCount": 17,
+        "sameArtGLBBytes": 2059524,
+        "sameArtSHA256": "7629fa50fb4400d7c9f2119ef617781713cda7256bf84f7986dedd750d4b71cb"
+      },
+      "variant": {
+        "actualRenderableMeshOccurrences": 101,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 101,
+        "actualTriangleOccurrences": 16008,
+        "actualVertexOccurrences": 26318,
+        "distinctMaterialCount": 17,
+        "sameArtGLBBytes": 2591604,
+        "sameArtSHA256": "c56538bf5aaf6eb6c84935418fcd97c43da02617fa4411f7c8111eeb39ec0daa"
+      },
+      "unbatchedSinglePassPotentialDrawReduction": 284,
+      "unbatchedSinglePassPotentialDrawReductionPercent": 73.76623376623377
+    }
+  ]
+}

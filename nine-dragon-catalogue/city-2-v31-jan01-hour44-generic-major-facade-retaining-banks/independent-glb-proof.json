@@ -1,0 +1,122 @@
+[
+  {
+    "file": "three-staggered-occupied-transfer-gallery-bridge-cassette-bank.glb",
+    "sha256": "b94b40dda0df0e9fef06888171d8a5950c5205d635e0db982ef8f4ea237a1c33",
+    "triangles": 12808,
+    "bytes": 2030896,
+    "materialPrimitives": 13,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.0600004196167,
+        0.0,
+        -4.159999847412109
+      ],
+      [
+        8.0600004196167,
+        20.905000686645508,
+        4.159999847412109
+      ]
+    ]
+  },
+  {
+    "file": "monumental-double-height-glazed-lobby-stone-and-bronze-base-module.glb",
+    "sha256": "174a46f8e4c13844d3925537a442284fbf1840e0aef785eaecfc49686cb0d7c7",
+    "triangles": 2260,
+    "bytes": 728452,
+    "materialPrimitives": 6,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.640000343322754,
+        0.0,
+        -5.355000019073486
+      ],
+      [
+        9.640000343322754,
+        10.520000457763672,
+        4.369999885559082
+      ]
+    ]
+  },
+  {
+    "file": "long-clinic-utility-facade-twin-pump-room-portals-and-static-pipe-chase.glb",
+    "sha256": "53279f631184c112ca61764d3868eb96c9ec8fe16664a6e434c68f06e07400d8",
+    "triangles": 7132,
+    "bytes": 1712936,
+    "materialPrimitives": 9,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.109999656677246,
+        0.0,
+        -1.340000033378601
+      ],
+      [
+        11.109999656677246,
+        12.569999694824219,
+        3.240000009536743
+      ]
+    ]
+  },
+  {
+    "file": "massive-flared-railway-tunnel-mouth-mineral-retaining-bank.glb",
+    "sha256": "7a5411aa8407994e9ef1228db45e2e2ddc5605caa114c765d6dcbd016c036cd5",
+    "triangles": 1000,
+    "bytes": 767532,
+    "materialPrimitives": 4,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.949999809265137,
+        0.0,
+        -8.699999809265137
+      ],
+      [
+        10.949999809265137,
+        10.8149995803833,
+        4.0
+      ]
+    ]
+  },
+  {
+    "file": "colossal-convex-drum-retaining-facade-panel-and-service-slot-sector.glb",
+    "sha256": "c37f4ce085640fae0eecc7bf1f8501411fb17c6dd5f23fc8e195bba14818d8ea",
+    "triangles": 8000,
+    "bytes": 1328184,
+    "materialPrimitives": 7,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.78782844543457,
+        0.03999999910593033,
+        9.86047649383545
+      ],
+      [
+        9.78782844543457,
+        26.3799991607666,
+        14.984999656677246
+      ]
+    ]
+  }
+]

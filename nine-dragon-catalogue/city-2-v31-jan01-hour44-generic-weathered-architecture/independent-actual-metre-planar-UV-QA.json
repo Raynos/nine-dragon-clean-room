@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "massive-static-clinker-handling-retaining-court.glb",
+      "SHA256": "b6c396efb68be557b75ee0b9a6feda2b13c1a0130e8285ba53e656b907900456",
+      "actualTriangles": 30174,
+      "sharedGeometryAccessorTuples": 51,
+      "actualPerNodeUVPrimitives": 464,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10458736821165023,
+        0.16551092490404862,
+        0.671873064946241
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "freestanding-scenic-panel-painting-court.glb",
+      "SHA256": "7629fa50fb4400d7c9f2119ef617781713cda7256bf84f7986dedd750d4b71cb",
+      "actualTriangles": 16008,
+      "sharedGeometryAccessorTuples": 25,
+      "actualPerNodeUVPrimitives": 385,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.14058781820828858,
+        0.5224557825345568,
+        1.131847205360687
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "covered-washer-landing-and-clothes-frame-pavilion.glb",
+      "SHA256": "f11b606ba396ed53a4a81cd2284aa3800bc47875d199ba1104f7c179f7bedd77",
+      "actualTriangles": 82600,
+      "sharedGeometryAccessorTuples": 23,
+      "actualPerNodeUVPrimitives": 869,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11500017397601728,
+        0.6119690596312424,
+        1.131891441626137
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "stepped-market-wall-stair-corner-frontage.glb",
+      "SHA256": "a970f69d8fe1070c5dc08f6591ca94d072c9e1437332ece3efb3321a433aac96",
+      "actualTriangles": 40780,
+      "sharedGeometryAccessorTuples": 23,
+      "actualPerNodeUVPrimitives": 562,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.11692055896788535,
+        0.5402812390704461,
+        1.1319447380820067
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "vertical-inset-repair-and-rim-shop-bank.glb",
+      "SHA256": "889827864497aac62ac2d128bf5a95881e6acacdff7d69f8b3f7f535d10d857b",
+      "actualTriangles": 89496,
+      "sharedGeometryAccessorTuples": 26,
+      "actualPerNodeUVPrimitives": 1078,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1145373494451232,
+        0.6048801202949861,
+        1.1320483970277049
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

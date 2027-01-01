@@ -1,0 +1,16 @@
+{
+  "scope": "Actual generic source-neutral ordered same-art static glTF CPU loader. PNG-header bitmap shim only; no actual GPU or source integration claim.",
+  "rows": [
+    {
+      "model": "freestanding-scenic-panel-painting-court-static-ordered-material-runs.glb",
+      "SHA256": "c56538bf5aaf6eb6c84935418fcd97c43da02617fa4411f7c8111eeb39ec0daa",
+      "actualLoadedMeshes": 101,
+      "actualLoadedTriangles": 16008,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 51,
+      "maxWorldMatrixElementDelta": 0
+    }
+  ],
+  "allPASS": true
+}

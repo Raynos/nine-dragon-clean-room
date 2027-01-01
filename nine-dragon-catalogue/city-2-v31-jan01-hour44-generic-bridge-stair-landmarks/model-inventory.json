@@ -1,0 +1,135 @@
+{
+  "scope": "Five independently authored generic original architectural bridge, occupied facade and landmark stair assemblies. Standalone models only; local geometry clearance checks are not game placement, runtime, structural engineering or collision certification.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 87276,
+  "closedPositiveConstructionComponents": 4881,
+  "localOpeningAndRouteChecks": 162,
+  "totalGLBBytes": 9425188,
+  "models": [
+    {
+      "file": "01-long-partial-tile-roof-bridge-with-open-spans.glb",
+      "sha256": "c5781c1d3fd79b66d3782c07df002c5c197660489d20bbb163bd96d57077a615",
+      "bytes": 1437528,
+      "triangles": 13840,
+      "closedPositiveConstructionComponents": 546,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 28,
+      "localBoundsM": [
+        [
+          -17.209999084472656,
+          0.0,
+          -3.2249999046325684
+        ],
+        [
+          17.16046142578125,
+          8.96500015258789,
+          3.255000114440918
+        ]
+      ],
+      "actualGeometryDigest": "ee421710adcbd23f956acabf21dbcc753041ec07946ec094aed6bc23d6ca12ca",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "02-uneven-opposed-occupied-bridge-street-and-open-dye-court.glb",
+      "sha256": "eef6f23475efa55471ad1612691e7cc6eb5d7445e9a18fab296d6870337c0317",
+      "bytes": 2334352,
+      "triangles": 24028,
+      "closedPositiveConstructionComponents": 1543,
+      "genericLocalOpeningAndRouteChecks": 74,
+      "embeddedOriginalProceduralPBRMaps": 54,
+      "localBoundsM": [
+        [
+          -15.8100004196167,
+          0.0,
+          -8.819999694824219
+        ],
+        [
+          15.800000190734863,
+          13.635000228881836,
+          8.819999694824219
+        ]
+      ],
+      "actualGeometryDigest": "8d245f5113f057cfcae9eac428366a9342570fa68499253982ef9784823a01e1",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "03-split-axis-six-occupied-cliff-galleries-and-static-bell-frames.glb",
+      "sha256": "64edae6560d76181ca5852fc0c93b7d11e8204ca8739c3ce3b2f06d2bfd121b3",
+      "bytes": 2694848,
+      "triangles": 26304,
+      "closedPositiveConstructionComponents": 1296,
+      "genericLocalOpeningAndRouteChecks": 54,
+      "embeddedOriginalProceduralPBRMaps": 44,
+      "localBoundsM": [
+        [
+          -10.112778663635254,
+          0.0,
+          -5.291340351104736
+        ],
+        [
+          15.603460311889648,
+          28.684999465942383,
+          6.996804714202881
+        ]
+      ],
+      "actualGeometryDigest": "8a90abe9138d4ffb2baea423c55cefed2e70d62924730c1f45c118eff209c4b7",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "04-opposed-industrial-workshop-bank-and-corner-descent.glb",
+      "sha256": "1492768872329b0b137d8272110c8c6c7c49db7dc89e7d71bc87c34f0af62cf1",
+      "bytes": 1475140,
+      "triangles": 9056,
+      "closedPositiveConstructionComponents": 528,
+      "genericLocalOpeningAndRouteChecks": 18,
+      "embeddedOriginalProceduralPBRMaps": 54,
+      "localBoundsM": [
+        [
+          -15.600000381469727,
+          0.0,
+          -8.640000343322754
+        ],
+        [
+          25.700000762939453,
+          9.425000190734863,
+          8.640000343322754
+        ]
+      ],
+      "actualGeometryDigest": "b880ce86d60ff82f363f1d6928673c4d91ca7b881f8c4067d787420d0aba358f",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "05-continuous-helical-stair-and-radial-head-bridge.glb",
+      "sha256": "b5e0aa765f84b0e4fede3bd5ae34fc1a79edd60ee130be8ae6d4b85ad66acfdf",
+      "bytes": 1483320,
+      "triangles": 14048,
+      "closedPositiveConstructionComponents": 968,
+      "genericLocalOpeningAndRouteChecks": 15,
+      "embeddedOriginalProceduralPBRMaps": 16,
+      "localBoundsM": [
+        [
+          -8.03499984741211,
+          -0.04500000178813934,
+          -8.154241561889648
+        ],
+        [
+          8.03499984741211,
+          26.725000381469727,
+          12.319999694824219
+        ]
+      ],
+      "actualGeometryDigest": "a406108f10310853ad11e13048c14eaa08de351116dde0f8a9a71fba65af01bc",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    }
+  ]
+}

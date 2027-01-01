@@ -1,0 +1,70 @@
+{
+  "scope": "Exact original actual canonical vs optional static actual model CPU RGB, same 1640x1200 fixed angle raster, no source/game. Global ordered triangle and material sequence preserved; any actual raw display difference remains held separately even if geometry/material equality is exact.",
+  "allByteIdentical": true,
+  "pairs": [
+    {
+      "canonicalModel": "freestanding-scenic-panel-painting-court.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "9b65b26858aad1d2c2f105f495473cd6bac6d619d8811ddf6580b5d066e30c03",
+      "variantRGBHash": "9b65b26858aad1d2c2f105f495473cd6bac6d619d8811ddf6580b5d066e30c03",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "freestanding-scenic-panel-painting-court.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "81837fd65e7a4d7a161090e6a975899a195eb9dd1cae858472edff1cad2a4cc5",
+      "variantRGBHash": "81837fd65e7a4d7a161090e6a975899a195eb9dd1cae858472edff1cad2a4cc5",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "freestanding-scenic-panel-painting-court.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "6dd04ecce1731ca0489670b51ecad9116d2ee2bb0b0aff16ab6cf8d91c9b8a1a",
+      "variantRGBHash": "6dd04ecce1731ca0489670b51ecad9116d2ee2bb0b0aff16ab6cf8d91c9b8a1a",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "freestanding-scenic-panel-painting-court.glb",
+      "angle": "literal-perspective",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "4af5ff52756beb3418798b82309b4c870148133700b9e123d46b634b60974458",
+      "variantRGBHash": "4af5ff52756beb3418798b82309b4c870148133700b9e123d46b634b60974458",
+      "exactDisplayPass": true
+    }
+  ]
+}

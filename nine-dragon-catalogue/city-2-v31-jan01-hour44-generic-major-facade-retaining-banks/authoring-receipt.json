@@ -1,0 +1,206 @@
+[
+  {
+    "file": "three-staggered-occupied-transfer-gallery-bridge-cassette-bank.glb",
+    "sha256": "b94b40dda0df0e9fef06888171d8a5950c5205d635e0db982ef8f4ea237a1c33",
+    "components": 478,
+    "componentClosedPositiveVolume": true,
+    "triangles": 12808,
+    "materialPrimitives": 13,
+    "bounds": [
+      [
+        -8.06,
+        0.0,
+        -4.16
+      ],
+      [
+        8.06,
+        20.904999999999998,
+        4.16
+      ]
+    ],
+    "bytes": 2030896,
+    "roles": {
+      "actual vertical structural host interface collar base foot": 4,
+      "continuous substantial vertical bridge cassette end-collar support": 4,
+      "large visible bronze collar structural transfer bearing head": 12,
+      "actual large occupied enclosed bridge gallery floor plate": 3,
+      "actual broad occupied enclosed bridge gallery roof slab": 3,
+      "actual long deep occupied bridge cassette floor structural girder web": 6,
+      "actual long deep occupied bridge cassette floor structural girder flange": 12,
+      "continuous broad colored bridge cassette visible outer floor fascia": 6,
+      "upper opaque masonry broad sill band": 6,
+      "upper opaque masonry broad head band": 6,
+      "actual opaque upper masonry vertical jamb": 84,
+      "recessed opaque glass appearance upper window pane": 42,
+      "real separate raised painted window frame vertical mullion": 126,
+      "real upper window frame horizontal sill/lintel": 84,
+      "deep actual projecting ceramic rain sill": 42,
+      "monumental capsule bridge room corner facade structural end post": 12,
+      "actual long upper bronze architectural roof/crown fascia": 6,
+      "actual broad transverse end collar carrying bridge room slab": 6,
+      "actual broad diagonal exterior bridge end support anchored to collar": 12,
+      "actual upper open core end interface supporting three separate bridge cassettes": 2
+    }
+  },
+  {
+    "file": "monumental-double-height-glazed-lobby-stone-and-bronze-base-module.glb",
+    "sha256": "174a46f8e4c13844d3925537a442284fbf1840e0aef785eaecfc49686cb0d7c7",
+    "components": 83,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2260,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -9.64,
+        0.0,
+        -5.355
+      ],
+      [
+        9.64,
+        10.52,
+        4.37
+      ]
+    ],
+    "bytes": 728452,
+    "roles": {
+      "wide actual dressed lobby compression foundation foot": 8,
+      "monumental tall pale stone entrance fa\u00e7ade compression pier": 8,
+      "broad jade lower dressed-stone structural pier belt": 8,
+      "actual monumental broad bronze upper bearing abacus": 8,
+      "huge continuous lobby upper stone compression header": 2,
+      "deep continuous visible dark green lobby header fascia": 2,
+      "actual cross-depth lower tower transfer beam at lobby ceiling": 4,
+      "actual large recessed opaque reflective lobby glazing panel": 4,
+      "actual structural tall lobby bronze vertical pane mullion": 12,
+      "actual structural tall lobby bronze horizontal pane rail": 6,
+      "substantial adjacent tall bronze main portal jamb": 2,
+      "actual deep upper central entry portal lintel": 1,
+      "upper central tall lobby glazing transom": 1,
+      "upper central gold structural transom mullion": 5,
+      "upper central transom gold horizontal frame rail": 2,
+      "opaque side return dressed lobby wall": 2,
+      "side outer dark jade lower stone relief": 2,
+      "continuous actual lobby floor from street through central opening": 1,
+      "wide real monumental descending entrance step": 3,
+      "solid upper lobby base ceiling transfer floor": 1,
+      "upper monumental facade copper-green cornice coping": 1
+    }
+  },
+  {
+    "file": "long-clinic-utility-facade-twin-pump-room-portals-and-static-pipe-chase.glb",
+    "sha256": "53279f631184c112ca61764d3868eb96c9ec8fe16664a6e434c68f06e07400d8",
+    "components": 151,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7132,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -11.11,
+        0.0,
+        -1.34
+      ],
+      [
+        11.11,
+        12.569999999999999,
+        3.24
+      ]
+    ],
+    "bytes": 1712936,
+    "roles": {
+      "substantial clinical fa\u00e7ade old masonry footing": 5,
+      "tall physical masonry clinic structural separation pier": 5,
+      "broad glazed ceramic lower column protection band": 5,
+      "large aged green hospital compression-pier upper collar": 5,
+      "solid clinic mineral lower opaque wall band": 2,
+      "opaque ceramic side-bay upper wall header": 2,
+      "actual recessed static side service dark panel": 2,
+      "side service panel structural vertical brace": 6,
+      "broad continuous pale upper facade mineral spandrel band": 8,
+      "actual thick dark recessed upper clinic utility window pane": 12,
+      "actual upper clinical service window raised side frame": 24,
+      "actual upper utility window horizontal frame": 24,
+      "thick physical clinical service portal front dark jamb": 4,
+      "major clinic service bay entrance structural lintel": 2,
+      "broad masonry infill above actual open service portal room": 2,
+      "actual service bay tread platform and threshold": 2,
+      "continuous hollow visual external clinic service chase conduit": 3,
+      "actual circular external visible bronze support pipe chase collar": 15,
+      "actual primary wall bracket fastening fixed pipe chase support": 15,
+      "upper tall pale mineral clinic side pier extension": 5,
+      "continuous wide upper clinic architectural roof edge slab": 1,
+      "broad visible wet jade ceramic rooftop fascia": 1,
+      "upper clinic opaque service roof crown border": 1
+    }
+  },
+  {
+    "file": "massive-flared-railway-tunnel-mouth-mineral-retaining-bank.glb",
+    "sha256": "7a5411aa8407994e9ef1228db45e2e2ddc5605caa114c765d6dcbd016c036cd5",
+    "components": 42,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1000,
+    "materialPrimitives": 4,
+    "bounds": [
+      [
+        -10.95,
+        0.0,
+        -8.7
+      ],
+      [
+        10.95,
+        10.815,
+        3.9999999999999996
+      ]
+    ],
+    "bytes": 767532,
+    "roles": {
+      "actual continuous heavy bowed railway tunnel liner vault shell": 1,
+      "deep huge stone tunnel side retaining bank footing": 2,
+      "massive vertical actual tunnel side wall continuing into rock": 2,
+      "large angular flared mineral tunnel retaining side wing structure": 2,
+      "visible broad dressed stone diagonal edge retaining wing reinforcement": 4,
+      "actual broad dark damp high retaining face structural footing at flank": 4,
+      "actual massive front dressed stone tunnel portal voussoir": 20,
+      "actual tall front stone portal jamb at tunnel opening edge": 2,
+      "large visual tunnel spring black-metal restraint collar": 2,
+      "heavy upper stone retaining crown across original clear tunnel arch": 1,
+      "long damp retaining cap broad upper coping line": 1,
+      "actual old railway-portal lower approach floor slab": 1
+    }
+  },
+  {
+    "file": "colossal-convex-drum-retaining-facade-panel-and-service-slot-sector.glb",
+    "sha256": "c37f4ce085640fae0eecc7bf1f8501411fb17c6dd5f23fc8e195bba14818d8ea",
+    "components": 96,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8000,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -9.787828907542977,
+        0.04,
+        9.860476556781084
+      ],
+      [
+        9.787828907542977,
+        26.380000000000003,
+        14.985
+      ]
+    ],
+    "bytes": 1328184,
+    "roles": {
+      "massive continuous curved dark flood-mark lower foundation ring": 1,
+      "large continuous opaque weathered curved mineral cladding panel": 22,
+      "deep opaque curved retaining wall flanking actual sparse slot": 4,
+      "solid retained horizontal lintel/below slot body": 4,
+      "actual external dark iron slot edge structural frame": 4,
+      "continuous massive raised vertical concrete structural rib": 7,
+      "broad colored structural mineral rib joint cap": 21,
+      "actual continuous heavy horizontal weathered construction relief band": 3,
+      "actual static decorative external vertical service chase hollow conduit": 4,
+      "thick fixed broad static wall pipe chase collar": 12,
+      "actual visual vertical chase attachment bracket to masonry": 12,
+      "massive curved visible concrete upper roof-edge/structural crown sector": 1,
+      "upper curved weathered dark mineral retaining coping band": 1
+    }
+  }
+]

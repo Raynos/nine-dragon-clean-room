@@ -1,0 +1,160 @@
+{
+  "scope": "Existing generic V2 model geometry, normals, colors, UVs, index, all embedded images and binary payload exactly preserved, only deliberate base-color factor shifts on visually weathered mineral/metal materials. No source, no actual game performance or material claim.",
+  "allPassed": true,
+  "allOtherThreeCanonicalUnchanged": true,
+  "models": [
+    {
+      "file": "massive-flared-railway-tunnel-mouth-mineral-retaining-bank.glb",
+      "originalSHA256": "845cf576c731efebc6711c6bc46d66e83b28943ff372ef17b16342bc6fbde1aa",
+      "paletteCandidateSHA256": "7a5411aa8407994e9ef1228db45e2e2ddc5605caa114c765d6dcbd016c036cd5",
+      "allGeometryVertexIndexEmbeddedImagesAndBinaryChunkBytesExact": true,
+      "otherGLBJSONExactAfterOnlyBaseColorFactorRestoration": true,
+      "changedMaterialFactors": [
+        {
+          "genericMaterialName": "tunnel-cold-weathered-rock",
+          "oldLinearRGBA": [
+            0.35,
+            0.36,
+            0.32,
+            1
+          ],
+          "newLinearRGBA": [
+            0.31,
+            0.35,
+            0.31,
+            1
+          ]
+        },
+        {
+          "genericMaterialName": "tunnel-dressed-amber-stone",
+          "oldLinearRGBA": [
+            0.56,
+            0.45,
+            0.3,
+            1
+          ],
+          "newLinearRGBA": [
+            0.66,
+            0.46,
+            0.28,
+            1
+          ]
+        },
+        {
+          "genericMaterialName": "tunnel-wet-mineral-basalt",
+          "oldLinearRGBA": [
+            0.23,
+            0.27,
+            0.24,
+            1
+          ],
+          "newLinearRGBA": [
+            0.2,
+            0.25,
+            0.22,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "file": "colossal-convex-drum-retaining-facade-panel-and-service-slot-sector.glb",
+      "originalSHA256": "5753ccc967b7e59803ab34952dd6a98ec7361a28f263cd10e0b7e76aacb1bc3f",
+      "paletteCandidateSHA256": "c37f4ce085640fae0eecc7bf1f8501411fb17c6dd5f23fc8e195bba14818d8ea",
+      "allGeometryVertexIndexEmbeddedImagesAndBinaryChunkBytesExact": true,
+      "otherGLBJSONExactAfterOnlyBaseColorFactorRestoration": true,
+      "changedMaterialFactors": [
+        {
+          "genericMaterialName": "drum-cool-aged-concrete",
+          "oldLinearRGBA": [
+            0.39,
+            0.44,
+            0.38,
+            1
+          ],
+          "newLinearRGBA": [
+            0.29,
+            0.4,
+            0.34,
+            1
+          ]
+        },
+        {
+          "genericMaterialName": "drum-damp-low-mineral",
+          "oldLinearRGBA": [
+            0.22,
+            0.28,
+            0.24,
+            1
+          ],
+          "newLinearRGBA": [
+            0.18,
+            0.24,
+            0.2,
+            1
+          ]
+        },
+        {
+          "genericMaterialName": "drum-dark-old-iron",
+          "oldLinearRGBA": [
+            0.095,
+            0.15,
+            0.135,
+            1
+          ],
+          "newLinearRGBA": [
+            0.075,
+            0.12,
+            0.105,
+            1
+          ]
+        },
+        {
+          "genericMaterialName": "drum-grey-olive-concrete",
+          "oldLinearRGBA": [
+            0.44,
+            0.43,
+            0.34,
+            1
+          ],
+          "newLinearRGBA": [
+            0.43,
+            0.38,
+            0.26,
+            1
+          ]
+        },
+        {
+          "genericMaterialName": "drum-heavy-rib-mineral",
+          "oldLinearRGBA": [
+            0.57,
+            0.52,
+            0.4,
+            1
+          ],
+          "newLinearRGBA": [
+            0.62,
+            0.55,
+            0.4,
+            1
+          ]
+        },
+        {
+          "genericMaterialName": "drum-warm-aged-concrete",
+          "oldLinearRGBA": [
+            0.48,
+            0.43,
+            0.34,
+            1
+          ],
+          "newLinearRGBA": [
+            0.58,
+            0.44,
+            0.29,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}
