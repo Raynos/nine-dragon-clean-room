@@ -37,7 +37,7 @@ Each reviewer scored the pinned build independently after inspecting play, pictu
 | Immersion | 8 | 7 | 8 | A hilt crossed a shopper’s back near 16.8 s on the tea approach. Make room at the ledge. |
 | Gameplay | 8 | 8 | 8 | A second photo prompt competes with the acknowledgement at 5.65 s in the portrait replay. Suppress it until the player releases the shutter. |
 | Art direction | 8 | 8 | 8 | The tray reflection and safelight swallow an edge of the picture. Separate the moving paper from the reflection. |
-| Performance | 6 | 5 | 6 | A flight sample spent 32 ms inside the shadow render. Check the caster work during the first third of a second. |
+| Performance | 6 | 5 | 6 | A 40.1 ms CPU sample about a third of a second into flight included 32 ms inside `dark.render`. Split scene submission and post-processing costs before attributing that spike to a single pass. |
 | Overall wow factor | 9 | 8 | 9 | The pair can be caught, photographed, developed, given away and found again. Put the two recognisable birds at the centre of the final shot. |
 
 The [stall comparisons](../family/README.md) show what happened when the print received light through the back. The [hand and sound checks](../contacts/README.md) follow the work at the tea counter.
