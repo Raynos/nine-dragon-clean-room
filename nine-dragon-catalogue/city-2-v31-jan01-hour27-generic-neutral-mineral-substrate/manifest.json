@@ -1,0 +1,27 @@
+{
+  "schema": "generic-material-reference-v1",
+  "name": "Neutral mineral substrate",
+  "scope": "Independent generic material-only math and synthetic CPU proof; no source mapping/models/native integration.",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2947,
+      "sha256": "50311a653e50092d02a501ad11ac78a96e946f92f6e73892792b99c64134d7c7"
+    },
+    {
+      "name": "neutral-mineral-substrate.mjs",
+      "bytes": 3190,
+      "sha256": "1085e2bfdc3215ae07343115df00a46f07d0c05b383bb03a4addd64cf973c5e4"
+    },
+    {
+      "name": "test-neutral-mineral.mjs",
+      "bytes": 2605,
+      "sha256": "216514e205307a6d582dbde0a9fd7ad7feb2a07f7883a139be9af7ee57df9349"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 382,
+      "sha256": "f49a5a00af6e87423311ca27def0523ac4e0264514ae6b79ba851f8f93f94d32"
+    }
+  ]
+}

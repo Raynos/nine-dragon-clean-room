@@ -1,0 +1,5 @@
+d98fa2e78f2e2e8747c193bcf872370179b1d2899a54233a2009cc5a3948a023  models/stepped-thermal-court-water-galleries.glb
+478fb000d64e764bf76149db74738a9e0cefa0da8b83decbab56efd27d434c3c  models/dye-wash-sluice-hanging-gallery-court.glb
+1fc7ce935d7ddc4064fbccc71627b49ead697bbdf35bed0a9affd4797a952041  models/open-radial-panoramic-civic-stair-terrace.glb
+307ace07385ddd25554631773985a4aadb235bf78501044494b815faa5c796a4  models/stepped-four-level-woodblock-printing-veranda.glb
+cc6b9a77520aa66c172a9a031b7fae2608356420c6350406b8ae3ea94ff2c48a  models/circular-updraft-kiln-rotunda-firing-hall.glb
