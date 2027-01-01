@@ -12,6 +12,26 @@ const pale: Colour = [.48,.49,.47], bill: Colour = [.037,.032,.048];
 
 function tint(c:Colour,k:number): Colour { return [c[0]*k,c[1]*k,c[2]*k]; }
 
+const rings = [
+  [.048,.006,.018,-.013],[.053,.028,.039,-.034],[.066,.040,.067,-.067],
+  [.081,.049,.081,-.099],[.10,.054,.099,-.109],[.118,.053,.105,-.094],
+  [.132,.049,.106,-.062],[.143,.044,.105,-.021],[.153,.039,.102,.003],
+  [.166,.033,.099,.026],[.179,.029,.100,.041],[.189,.029,.110,.047],
+  [.199,.030,.114,.052],[.208,.027,.111,.055],[.216,.020,.102,.060],
+  [.221,.012,.092,.067],[.223,.0001,.0801,.0799],
+];
+
+/** Width of the breast where the leading coverts lie against it. */
+function flank(y:number,z:number):number {
+  let i=1;
+  while(i<rings.length-1 && rings[i]![0]!<y) i++;
+  const b=rings[i]!,a=rings[i-1]!;
+  const t=(y-a[0]!)/(b[0]!-a[0]!);
+  const w=a[1]!+t*(b[1]!-a[1]!), f=a[2]!+t*(b[2]!-a[2]!), r=a[3]!+t*(b[3]!-a[3]!);
+  const d=(2*z-f-r)/(f-r);
+  return w*Math.sqrt(Math.max(0,1-d*d));
+}
+
 export class Cut {
   readonly pos: number[] = [];
   readonly norm: number[] = [];
@@ -39,14 +59,6 @@ export class Cut {
   /** Horizontal contours of the rump, crop, throat and crown. The
    * collar bends with the skull and has no seam across the breast. */
   private mantle(base:Colour, head:Colour, chalk:boolean):void {
-    const rings = [
-      [.048,.006,.018,-.013],[.053,.028,.039,-.034],[.066,.040,.067,-.067],
-      [.081,.049,.081,-.099],[.10,.054,.099,-.109],[.118,.053,.105,-.094],
-      [.132,.049,.106,-.062],[.143,.044,.105,-.021],[.153,.039,.102,.003],
-      [.166,.033,.099,.026],[.179,.029,.100,.041],[.189,.029,.110,.047],
-      [.199,.030,.114,.052],[.208,.027,.111,.055],[.216,.020,.102,.060],
-      [.221,.012,.092,.067],[.223,.0001,.0801,.0799],
-    ];
     const count=15;
     for(let r=0;r<rings.length;r++) {
       const [y,w,fore,back]=rings[r]!, [y0,w0,f0,b0]=rings[Math.max(0,r-1)]!, [y1,w1,f1,b1]=rings[Math.min(rings.length-1,r+1)]!;
@@ -56,11 +68,11 @@ export class Cut {
         const along = (f1-f0)*(1+z)*.5+(b1-b0)*(1-z)*.5;
         const n=new Vector3(x, -(x*x*(w1-w0)+z*along*w/d)/(y1-y0),z*w/d).normalize();
         const feather = .92 + .06*sin(a*5+r*3)+.06*cos(9*a+5*r);
-        const collar = Math.min(1,Math.max(0,(y-.113+.007*sin(a*4))/.026), Math.max(0,(.19-y)/.027));
+        const collar = Math.min(1,Math.max(0,(y-.115+.007*sin(a*4))/.026), Math.max(0,(.189-y)/.024));
         const ink=chalk ? base : r<6?base:r>=10?head:r<8?[.073,.060,.098] as const:[.04,.084,.093] as const;
         const p:P=[x*w,y,mid+z*d];
         const k=this.vertex(p,[n.x,n.y,n.z],tint(ink,feather));
-        this.surface.splice(this.surface.length-4,4, i/count*7,4.6-y*22,1,chalk ? 0 : collar);
+        this.surface.splice(this.surface.length-4,4, i/count*6,4.62-y*22+.18*Math.sin(a*3)+.063*Math.cos(a*4+y*28),1,chalk ? 0 : collar);
         if(i&&r) this.cell(k-count-2,k-1,k,k-count-1);
       }
     }
@@ -108,41 +120,63 @@ export class Cut {
         const n = new Vector3(u,.5145*v-.8575*rim,.8575*v+.5145*rim).normalize();
         const k=this.vertex([x+radius*u,.026-.009*t+radius*.5145*v,-.0082+.0054*t+radius*.8575*v],
           [n.x,n.y,n.z],brass);
-        this.surface.splice(this.surface.length-4,4,1-i/sides,t,-1,0);
+        this.surface.splice(this.surface.length-4,4,1-i/sides,(141+50*t)/192,-1,0);
         if(i&&r) this.cell(k-sides-2,k-sides-1,k,k-1);
       }
     }
   }
-  private wing(e:number,base: Colour,bar:Colour,mottled:boolean):void {
-    const edge = [0,.14,.21,.32,.36,.48,.52,.64,.69,.86,1];
+  private wing(e:number,base: Colour,bar:Colour,mottled:boolean,dye:number):void {
+    const edge = [0,.034,.105,.22,.34,.46,.53,.59,.68,.75,.86,.96,1];
     const across = [0,.16,.42,.65,.88,1];
+    const back=this.pos.length;
     for(let i=0;i<edge.length;i++) {
-      const u=edge[i]!;
+      const u=edge[i]!, arch=sin(PI*u);
+      const middle=.115+.008*arch-.025*u;
+      const half=.003+.038*Math.sqrt(arch)*(1-.26*u);
       for(let j=0;j<across.length;j++) {
-        const v=across[j]!, arch=sin(PI*u);
-        const rim = sin(v*PI);
-        const fold:P=[e*(.033-.001*u+.013*arch + (.009+.009*arch)*rim),
-          .115 + .025*arch + .006*u - v*(.024+.044*arch),
-          .068-.143*u-v*.058+.014*rim];
-        const out:P=[e*(.020+u*.153), .133+.02*arch+.008*sin(PI*v), .067+.018*arch-v*(.139+.025*arch)];
-        const stripe = (i===5||i===7) && j>=1;
+        const v=across[j]!, rim=sin(v*PI);
+        const y=middle+half*(1-2*v), z=.069-.196*u-.021*v*arch;
+        const shoulder=flank(y,z);
+        const trailing=Math.max(0,Math.min(1,(u-.31)/.33))*(.049-.022*u+.006*rim);
+        const blend=Math.max(0,.017-Math.abs(shoulder-trailing));
+        const x=Math.max(shoulder,trailing)+blend*blend/.068+.0017+.007*rim*Math.sqrt(arch);
+        const fold:P=[e*x,y,z];
+        const out:P=[e*(.020+u*.153), .133+.02*arch+.008*rim, .067+.018*arch-v*(.139+.025*arch)];
         const spot = mottled && (i+j*2)%3===0;
-        const c = tint(stripe||spot?bar:base, .77+.3*sin(PI*v)-.08*cos(11*i));
-        const k=this.vertex(fold,[-e*(.55+.51*rim),-1+1.70*v,-.42+.92*u],c,out);
+        const c = tint(spot?bar:base, .68+.24*rim+.071*cos(11*i)+.075*arch);
+        const k=this.vertex(fold,[0,0,0],c,out);
+        this.surface[k*4]=.126+.86*u-.112*v;
+        this.surface[k*4+1]=(3+128*v)/192;
+        this.surface[k*4+2]=1+dye;
         if(i&&j) this.cell(k-across.length-1,k-1,k,k-across.length,e<0);
       }
     }
-    // Each primary has a pale vane and darker outer web. Tips separate in
-    // the upstroke as the wrist turns, and stack past the rump at rest.
+    // The crossed contours follow the folded shoulder. A plane normal
+    // here would put a black triangular shadow through both wing bars.
+    const u=new Vector3(), v=new Vector3(), aux=new Vector3();
+    const node=(i:number,j:number)=>back+3*(i*across.length+j);
+    for(let i=0;i<edge.length;i++) for(let j=0;j<across.length;j++) {
+      u.fromArray(this.pos,node(Math.min(i+1,edge.length-1),j))
+        .sub(aux.fromArray(this.pos,node(Math.max(0,i-1),j)));
+      v.fromArray(this.pos,node(i,Math.min(j+1,across.length-1)))
+        .sub(aux.fromArray(this.pos,node(i,Math.max(0,j-1))));
+      u.cross(v).normalize().multiplyScalar(-e).toArray(this.norm,node(i,j));
+    }
+    // Fold the primaries into a shallow stack over the tail. Each
+    // leading vane ends just behind the trailing edge of the last.
     for(let i=0;i<10;i++) {
       const u=i/9, wing=.323-.136*u*u, tip=.058-.19*u;
-      for(let j=0;j<=3;j++) for(let side=0;side<3;side++) {
+      for(let j=0;j<4;j++) for(let side=0;side<3;side++) {
         const s=side-1, v=[0,.57,.91,1][j]!, width=.016*(1-.77*v**5);
-        const fold:P=[e*(.044-.021*v+.0009*u), .120-v*.040-.028*u+.003*s, -.054-.036*u-v*(.140-.055*u)];
+        const edge=.0058*s*(1-.57*v**5);
+        const fold:P=[e*(.040-.030*v+u*(.019*v-.006)-edge),
+          .103-.018*v-.014*u+.51*edge,-.063-.016*u-v*(.147-.041*u)+.003*Math.abs(s)];
         const out:P=[e*(.142+.017*u+(wing-.142-.017*u)*v-s*width*(.1+.8*u)),.138-.019*v+.006*u-.002*s*s,
           .057-.13*u+(tip-.057+.13*u)*v-s*width*(1-.45*u)];
-        const shade = j>=2 ? dark : side===2 ? bar : tint(base,side===1?.78:.45);
-        const n=this.vertex(fold,[e*.72,.49,-.29],shade,out);
+        const shade=tint(slate,(side===1 ? .31 : .52)+.28*(1-v)+.12*sin(i*6.89));
+        const n=this.vertex(fold,[e*(.58-.08*s),.76+.10*s,-.12],shade,out);
+        this.surface[n*4]=(i+.5+s*.39)/9;
+        this.surface[n*4+1]=v*.135;
         if(j&&side) this.cell(n-4,n-1,n,n-3,e<0);
       }
     }
@@ -191,12 +225,12 @@ export class Cut {
   private orbit(side:number, sides:number):void {
     const path: readonly [number,number,number,Colour][] = [
       // radius, distance from midline and lid travel, in millimetres
-      [8.3,26.8,0,[.053,.058,.064]],
-      [6.0,28.93,0,[.082,.08,.082]],
-      [5.12,29.61,.21,[.26,.22,.176]],
+      [7.68,26.83,0,[.083,.093,.114]],
+      [5.86,29.07,0,[.19,.16,.128]],
+      [5.13,29.67,.21,[.47,.43,.35]],
       [4.38,29.92,1,[.022,.011,.008]],
-      [3.78,30.21,1,[.46,.046,.006]],
-      [2.28,30.86,1,[.69,.181,.014]],
+      [3.87,30.21,1,[.502,.052,.006]],
+      [2.18,30.86,1,[.72,.17,.014]],
       [1.92,31,1,[.002,.001,.003]],
     ];
     const centre:P=[side*.03133,.1957,.088];
@@ -213,9 +247,10 @@ export class Cut {
       const [radius,x,travel,c]=path[r]!;
       for(let j=0;j<sides;j++){
         const a=2*PI*j/sides, o=cos(a), u=sin(a);
-        const scale=r<3 ? 1+.046*sin(7*a) : 1;
-        const light=r===4||r===5 ? .87-.17*u+.32*cos(5*a+.47*r) : .91+.08*cos(6*a-r);
+        const scale=r<3 ? 1+.054*sin(7*a) : 1;
+        const light=r===4||r===5 ? .91-.21*u+.31*cos(5*a+.47*r) : .9+.19*cos(6*a-r);
         const k=vertex(radius*u*scale,radius*o*1.05*scale,x,travel,tint(c,light),r<4?0:1);
+        if (r<3) this.surface[k*4+2]=r<1 ? 1 : .4;
         if(r>0) {
           const j1=j===sides-1?k+1-sides:k+1;
           this.cell(k-sides,j1-sides,j1,k,side>0);
@@ -246,15 +281,15 @@ export class Cut {
       this.down=1;
       this.mantle(chalk?white:red?[.17,.094,.085]:charcoal?[.04,.049,.061]:[.105,.118,.14],
         ring?[.107,.122,.138]:[.058,.072,.089],chalk);
-      for (const e of [-1,1]) this.ellipsoid([e*.018,.059,0],[.014,.022,.016],slate,8,4);
+      for (const e of [-1,1]) this.ellipsoid([e*.018,.06,0],[.014,.022,.016],(a,b)=>tint(slate,.58+.21*b),8,4);
     });
     this.part('head',()=>{
       this.down=0;
       this.beak();
     });
     this.part('eye',()=>{
-      this.orbit(-1,ring ? 15 : 12);
-      this.orbit(1,ring ? 15 : 12);
+      this.orbit(-1,ring ? 17 : 12);
+      this.orbit(1,ring ? 17 : 12);
     });
     this.part('feet',()=>{
       for(const e of [-1,1]) {
@@ -291,14 +326,17 @@ export class Cut {
         const side = (i-5)*.2;
         for(let j=0;j<4;j++) for(let edge=0;edge<2;edge++) {
           const t=[0,.58,.68,1][j]!, s=side+(edge-.5)*.25;
-          const pos:P=[s*(.022+.013*t),.095-.020*t-.004*s*s,-.061-t*(.132-.019*s*s)];
+          const pos:P=[s*(.022+.013*t),.092-.021*t-.006*s*s+.0006*edge,-.061-t*(.137-.012*s*s)+.0015*edge];
           const flight:P=[s*(.023+.080*t),.094-.037*t-.008*s*s,pos[2]];
-          const k=this.vertex(pos,[0,1,0],j>=2?bar:tint(base,(.41+.11*edge)),flight);
+          const c=tint(j>=2 ? bar : base, (j>=2 ? .88 : .35)+.22*edge+.088*sin(17*i));
+          const k=this.vertex(pos,[s*.225+.1*(edge-.5),1,-.15],c,flight);
+          this.surface[k*4]=(i+.04+.91*edge)/9;
+          this.surface[k*4+1]=t*.15;
           if(j&&edge) this.cell(k-3,k-2,k,k-1);
         }
       }
     });
     this.down=.80;
-    for(const e of [-1,1]) this.part(e<0?'left':'right',()=>this.wing(e,base,bar,variant===4 || variant===8));
+    for(const e of [-1,1]) this.part(e<0?'left':'right',()=>this.wing(e,base,bar,variant===4 || variant===8,chalk ? .16 : red ? .69 : 1));
   }
 }
