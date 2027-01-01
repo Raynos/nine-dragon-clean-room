@@ -1,5 +1,29 @@
 # Next session · Nine Dragon City
 
+## 1 January 2027 · Remaster handoff
+
+[Play the game](https://raynos.github.io/nine-dragon-clean-room/) · [Ten changes and test evidence](night/finale/verification.md) · [Before and after](night/finale/README.md) · [Independent scores](night/finale/review.md)
+
+**The final ten fixes shipped. The city remains uneven.** The opening, cable car and rooftop duel received much more attention than the rest of the map. Of 71 changed files under individual district directories since `04354e3fa`, 49 belonged to Dragon Gate. Shared systems also changed. Use the inherited game as the baseline. The December plans below are historical scope references.
+
+| Question | Working estimate | Basis and limits |
+| --- | ---: | --- |
+| How much of the gap to the requested quality did we close? | About 50% | The unweighted mean of 42 scores rose from 4.50 to 7.24 out of 10. That closes roughly half the gap to 10. The later reviews covered more scenes, so this is a rough indicator. Photorealism remains at 5–6 and performance at 5–6. |
+| [V3 remake](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md#progress) | 40–50% | The inherited survey counted 567 of 1,120 rooms. That leaves 553 against the target. The first two of four district walks have partial evidence. The older campaign run reached M19. This pass verified M8–14 through the M15 prompt following the theatre repair. Both endings, neighbourhood depth and full device checks remain open. |
+| [V3.1 whole-city graphics](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3.1-graphics-PLAN.md#production-order) | 15–25% | The survey, selected buildings and shared lighting, weather and motion systems exist. Evidence is sparse for the full height of 24 districts, their reverse views, 375 exterior sections and physical phones. |
+
+The plan ranges are low-confidence judgments about implementation. Neither plan has release sign-off. V3.1 expands V3 and the figures overlap.
+
+### What shipped and what to do next
+
+1. **Keep the fixes.** Alongside the kite flight, the work covers wet paving and foot contacts, the moving inspection, the roof duel, the blocked theatre path, crowd clearance, shop transactions, the darkroom and Nineteen. [The first roughly twelve hours](https://github.com/Raynos/nine-dragon-clean-room/compare/04354e3fa...3a009ee89) touched 477 source files and 283 test files in the shared checkout. File counts cannot establish time or quota spent per feature.
+2. **Start away from Dragon Gate.** Walk Riverside, The Well and Black Streets from street to roof and back. Use the weakest return in each to choose the first repair. Recheck the [lost West Market detail](plans/NINE-DRAGON-CITY-SAGA/v3.1/evidence/dec30.md). Prioritize playable streets over further films.
+3. **Measure the first second of takeoff and nearby faces.** One recorded release interval hit 116.6 ms. Median desktop walking performance across three runs was 51.02 fps at a 60 fps cap. Check on a real phone. Finish the campaign from retained saves through both endings and repeat the room census before claiming city coverage.
+
+The [deployed game](https://github.com/Raynos/nine-dragon-clean-room/actions/runs/53082990063) is `14ee0a2ee`. The [test correction](https://github.com/Raynos/nine-dragon-clean-room/actions/runs/53085279023) at `0a0e89c43` passed GitHub CI after the wall swap check was made to run without a district selection. All 365 focused tests passed locally. No gameplay changes followed deployment. Local ZIPs are in `dist/`, the playable site in `dist-site/`. The [viewer](night/compare.html) works from the checkout.
+
+## Historical handoff
+
 **29 December checkpoint.** [Play the one public game](https://raynos.github.io/nine-dragon-clean-room/). The [build and cleanup record](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/one-game.md) includes an earned M2 train ride and the Station Road ticket choice. The [campaign](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/journey.md) reached M19 and the [room survey](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/survey-rooms.md) counted 567 rooms. Keep the archive open.
 
 ## V3.1 whole-city graphics · 29 December 2026 UTC
