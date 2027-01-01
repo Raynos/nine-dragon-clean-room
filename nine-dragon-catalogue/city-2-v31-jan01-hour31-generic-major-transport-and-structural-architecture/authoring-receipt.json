@@ -1,0 +1,199 @@
+[
+  {
+    "file": "elevated-multi-bay-vierendeel-studio-support-chassis.glb",
+    "sha256": "ed3840ba2e3c519d13d0c3b0f2e09da4bdfbfe12734c91f3fb8647d406089671",
+    "components": 256,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5456,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -11.600328480562828,
+        0.0,
+        -5.75
+      ],
+      [
+        11.600328480562828,
+        11.209999999999999,
+        5.75
+      ]
+    ],
+    "bytes": 1211952,
+    "roles": {
+      "grounded mineral pier foundation": 10,
+      "tall stone-clad studio chassis compression pier": 10,
+      "heavy independent vertical steel studio column web": 10,
+      "heavy independent vertical steel studio column flange": 20,
+      "broad cast steel transfer haunch": 10,
+      "large decorative fastening band": 20,
+      "structural pier-head bearing knee": 20,
+      "continuous deep Vierendeel chord web": 4,
+      "continuous deep Vierendeel chord flange": 8,
+      "solid Vierendeel vertical web post web": 10,
+      "solid Vierendeel vertical web post flange": 20,
+      "upper golden edge brace shoulder": 8,
+      "long upper external raised mineral floor edge": 2,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 48,
+      "balcony newel": 4,
+      "true deep transverse studio floor bearing girder web": 5,
+      "true deep transverse studio floor bearing girder flange": 10,
+      "upper transverse structural knee": 10,
+      "large continuous upper open studio loading floor plate": 1,
+      "large upper deck individual weathering panel": 22
+    }
+  },
+  {
+    "file": "open-radial-hall-roof-bearing-ring-lantern-skeleton.glb",
+    "sha256": "83a78069b816c742eba8a0289928a83a95d082472aee6d6cf50b2ccfc273a894",
+    "components": 185,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5856,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -10.85,
+        0.0,
+        -10.85
+      ],
+      [
+        10.85,
+        9.61,
+        10.85
+      ]
+    ],
+    "bytes": 1231736,
+    "roles": {
+      "radial ground-bearing stone foot": 12,
+      "radial dressed mineral column shaft": 12,
+      "large radially turned column capital": 12,
+      "substantial open curved radial roof-bearing rib": 60,
+      "visible radial triangular under-roof bearing brace": 12,
+      "radial rib bronze castellated joining plate": 36,
+      "continuous roof-bearing circular horizontal ring": 5,
+      "individual curved pitched outer weather roof panel": 36
+    }
+  },
+  {
+    "file": "twin-wing-raised-winding-loft-and-cross-bridge-support-skeleton.glb",
+    "sha256": "fce226d0f8022e4789fbd156a41e1d6df6ebefc7244ca30313a15cf86406ac93",
+    "components": 508,
+    "componentClosedPositiveVolume": true,
+    "triangles": 12976,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -11.25,
+        0.0,
+        -6.22
+      ],
+      [
+        11.25,
+        11.217052920248124,
+        6.22
+      ]
+    ],
+    "bytes": 2059268,
+    "roles": {
+      "large grounded loft timber post masonry shoe": 20,
+      "continuous lower timber gallery compression upright": 20,
+      "heavy loft upper timber upright": 20,
+      "large upper floor post copper strap": 40,
+      "transverse raised loft structural floor joist": 20,
+      "load-bearing raised gallery end diagonal": 40,
+      "deep continuous longitudinal bearing timber": 8,
+      "independent raised continuous loft deck": 4,
+      "individual weathered loft floor plank": 108,
+      "balcony upper handrail": 8,
+      "balcony lower rail": 8,
+      "balcony baluster": 136,
+      "balcony newel": 16,
+      "large lower external loft diagonal": 8,
+      "raised cross bridge side bearing girder": 4,
+      "open upper cross-bridge timber plank deck": 2,
+      "cross-bridge separate tread plank": 20,
+      "upper loft canopy upright": 5,
+      "upper loft canopy inner upright": 5,
+      "actual shelter roof bearing rafter": 5,
+      "upper one-wing long weathered loft roof plate": 11
+    }
+  },
+  {
+    "file": "heavy-branching-y-rail-turnout-transfer-grillage.glb",
+    "sha256": "1e9767a31a6f99a3fd23a56e6849e4b6e509bb8caf0ed6f6cbd2b07dc1996a2b",
+    "components": 180,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4564,
+    "materialPrimitives": 8,
+    "bounds": [
+      [
+        -12.0695,
+        0.0,
+        -8.494812721874753
+      ],
+      [
+        13.0695,
+        6.716,
+        8.494812721874753
+      ]
+    ],
+    "bytes": 1288784,
+    "roles": {
+      "true continuous branching Y structural upper plate": 1,
+      "massive fixed turnout pier foundation": 6,
+      "heavy tapered stone compression pier": 6,
+      "deep cast transfer head": 6,
+      "large horizontal transfer bearing shoe": 6,
+      "continuous deep branch load-bearing girder web": 6,
+      "continuous deep branch load-bearing girder flange": 12,
+      "visible deep transverse bearing crossmember below plate": 18,
+      "deep structural edge coping beam": 6,
+      "route continuous bent guardrail": 12,
+      "route intermediate guardrail post": 92,
+      "route unique guardrail bend/newel": 9
+    }
+  },
+  {
+    "file": "fixed-tall-overwater-market-pile-cap-gallery-support.glb",
+    "sha256": "31e204ab72ce79f37fda04b9c2d98dad9a3a1e13ad2f30e8d6971b87966c04e9",
+    "components": 188,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4672,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -9.25,
+        0.0,
+        -4.535
+      ],
+      [
+        9.25,
+        6.69,
+        4.535
+      ]
+    ],
+    "bytes": 1306588,
+    "roles": {
+      "massive grounded stone pier footing under fixed gallery": 10,
+      "fixed tall deck-support dressed masonry pier": 10,
+      "iron-jacketed pile upper compression column": 10,
+      "iron pile reinforcing shoulder strap": 20,
+      "broad stone pile-cap bearing head": 10,
+      "great fixed side pile cross-brace": 8,
+      "secondary opposite diagonal side pile lattice": 8,
+      "continuous major wet-edge longitudinal deck bearing web": 2,
+      "continuous major wet-edge longitudinal deck bearing flange": 4,
+      "continuous heavy cross-span pile-cap deck carrier web": 5,
+      "continuous heavy cross-span pile-cap deck carrier flange": 10,
+      "substantial underdeck transverse support knee": 10,
+      "entire upper fixed timber gallery structural deck": 1,
+      "individual wide weathered timber wearing deck plank": 26,
+      "large colored edge fascia above pile bank": 2,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 44,
+      "balcony newel": 4
+    }
+  }
+]

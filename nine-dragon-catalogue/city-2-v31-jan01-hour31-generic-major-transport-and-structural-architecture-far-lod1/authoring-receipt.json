@@ -1,0 +1,46 @@
+[
+  {
+    "file": "twin-wing-raised-winding-loft-and-cross-bridge-support-skeleton.glb",
+    "sha256": "4b554a89c8ba48d326eaa3ee79da650ce51c49478c6586ea14f40bddbd186ecb",
+    "components": 508,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7184,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -11.25,
+        0.0,
+        -6.22
+      ],
+      [
+        11.25,
+        11.217052920248124,
+        6.22
+      ]
+    ],
+    "bytes": 1607472,
+    "roles": {
+      "large grounded loft timber post masonry shoe": 20,
+      "continuous lower timber gallery compression upright": 20,
+      "heavy loft upper timber upright": 20,
+      "large upper floor post copper strap": 40,
+      "transverse raised loft structural floor joist": 20,
+      "load-bearing raised gallery end diagonal": 40,
+      "deep continuous longitudinal bearing timber": 8,
+      "independent raised continuous loft deck": 4,
+      "individual weathered loft floor plank": 108,
+      "balcony upper handrail": 8,
+      "balcony lower rail": 8,
+      "balcony baluster": 136,
+      "balcony newel": 16,
+      "large lower external loft diagonal": 8,
+      "raised cross bridge side bearing girder": 4,
+      "open upper cross-bridge timber plank deck": 2,
+      "cross-bridge separate tread plank": 20,
+      "upper loft canopy upright": 5,
+      "upper loft canopy inner upright": 5,
+      "actual shelter roof bearing rafter": 5,
+      "upper one-wing long weathered loft roof plate": 11
+    }
+  }
+]

@@ -1,0 +1,2704 @@
+{
+  "scope": "Independent actual export triangle SAT and first-hit ray tests for source-independent generic intended local openings/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "elevated-multi-bay-vierendeel-studio-support-chassis.glb",
+      "actualSHA256": "ed3840ba2e3c519d13d0c3b0f2e09da4bdfbfe12734c91f3fb8647d406089671",
+      "tests": [
+        {
+          "test": "original generic full unobstructed lower studio load aisle",
+          "localMin": [
+            -10.4,
+            0.1,
+            -2.8
+          ],
+          "localMax": [
+            10.4,
+            6.45,
+            2.8
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            1.2,
+            -2.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            1.2,
+            2.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            3.4,
+            -2.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            3.4,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            3.4,
+            2.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            6.2,
+            -2.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            6.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full lower longitudinal studio corridor",
+          "localOrigin": [
+            -12.0,
+            6.2,
+            2.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 24.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            -9.0,
+            10.8,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            -9.0,
+            10.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            -9.0,
+            10.8,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            -4.5,
+            10.8,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            -4.5,
+            10.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            -4.5,
+            10.8,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            0.0,
+            10.8,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            0.0,
+            10.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            0.0,
+            10.8,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            4.5,
+            10.8,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "brown-dressed-masonry",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            4.5,
+            10.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "brown-dressed-masonry",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            4.5,
+            10.8,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "brown-dressed-masonry",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            9.0,
+            10.8,
+            -3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            9.0,
+            10.8,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        },
+        {
+          "test": "actual upper studio open loading deck surface",
+          "localOrigin": [
+            9.0,
+            10.8,
+            3.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.4,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-lime-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "open-radial-hall-roof-bearing-ring-lantern-skeleton.glb",
+      "actualSHA256": "83a78069b816c742eba8a0289928a83a95d082472aee6d6cf50b2ccfc273a894",
+      "tests": [
+        {
+          "test": "literal open central top-light aperture through complete ring structure",
+          "localMin": [
+            -1.4,
+            0.1,
+            -1.4
+          ],
+          "localMax": [
+            1.4,
+            10.1,
+            1.4
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.0,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.0,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.0,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.0,
+            10.15,
+            -0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.0,
+            10.15,
+            -0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -0.0,
+            10.15,
+            -0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -0.0,
+            10.15,
+            -0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -0.0,
+            10.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.0,
+            10.15,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.565685424949238,
+            10.15,
+            0.5656854249492381
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.8,
+            10.15,
+            4.898587196589413e-17
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.5656854249492381,
+            10.15,
+            -0.565685424949238
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            9.797174393178826e-17,
+            10.15,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -0.565685424949238,
+            10.15,
+            -0.5656854249492381
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -0.8,
+            10.15,
+            -1.4695761589768238e-16
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -0.5656854249492381,
+            10.15,
+            0.5656854249492379
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            0.0,
+            10.15,
+            1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            1.131370849898476,
+            10.15,
+            1.1313708498984762
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            1.6,
+            10.15,
+            9.797174393178826e-17
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            1.1313708498984762,
+            10.15,
+            -1.131370849898476
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            1.9594348786357652e-16,
+            10.15,
+            -1.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -1.131370849898476,
+            10.15,
+            -1.1313708498984762
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -1.6,
+            10.15,
+            -2.9391523179536476e-16
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open central overhead light shaft",
+          "localOrigin": [
+            -1.1313708498984762,
+            10.15,
+            1.1313708498984758
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 10.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            0.8386006998333565,
+            10.1,
+            8.358034988335417
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            4.905267003854803,
+            10.1,
+            6.818970275700968
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            7.657570975534324,
+            10.1,
+            3.452767984480613
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            8.358034988335417,
+            10.1,
+            -0.8386006998333567
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            6.818970275700968,
+            10.1,
+            -4.905267003854803
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            3.4527679844806154,
+            10.1,
+            -7.657570975534323
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            -0.8386006998333562,
+            10.1,
+            -8.358034988335417
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            -4.905267003854802,
+            10.1,
+            -6.818970275700968
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            -7.657570975534321,
+            10.1,
+            -3.4527679844806194
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            -8.358034988335417,
+            10.1,
+            0.838600699833352
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            -6.8189702757009725,
+            10.1,
+            4.905267003854796
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "sage-patinated-panel",
+          "passed": true
+        },
+        {
+          "test": "actual continuous outer canopy cover panels",
+          "localOrigin": [
+            -3.45276798448062,
+            10.1,
+            7.65757097553432
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "slate-roof-cladding",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "twin-wing-raised-winding-loft-and-cross-bridge-support-skeleton.glb",
+      "actualSHA256": "fce226d0f8022e4789fbd156a41e1d6df6ebefc7244ca30313a15cf86406ac93",
+      "tests": [
+        {
+          "test": "real central ground-to-loft unobstructed longitudinal avenue",
+          "localMin": [
+            -10.4,
+            0.1,
+            -1.8
+          ],
+          "localMax": [
+            10.4,
+            7.5,
+            1.8
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            -1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            4.5,
+            -1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            4.5,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            4.5,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            6.2,
+            -1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            6.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            6.2,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -9.0,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -9.0,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -9.0,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -9.0,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -4.5,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -4.5,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -4.5,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -4.5,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            0.0,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            0.0,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            0.0,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            0.0,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 8,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            4.5,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            4.5,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            4.5,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            4.5,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            9.0,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            9.0,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            9.0,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            9.0,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            -6.7,
+            9.15,
+            -1.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            -6.7,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dark-aged-oak",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            -6.7,
+            9.15,
+            1.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            6.7,
+            9.15,
+            -1.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            6.7,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "dark-aged-oak",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            6.7,
+            9.15,
+            1.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "heavy-branching-y-rail-turnout-transfer-grillage.glb",
+      "actualSHA256": "1e9767a31a6f99a3fd23a56e6849e4b6e509bb8caf0ed6f6cbd2b07dc1996a2b",
+      "tests": [
+        {
+          "test": "unobstructed central trunk load path above actual fixed deck",
+          "localMin": [
+            -11.5,
+            5.84,
+            -1.1
+          ],
+          "localMax": [
+            -0.6,
+            7.1,
+            1.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual trunk continuous load-bearing deck",
+          "localOrigin": [
+            -10.8,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual trunk continuous load-bearing deck",
+          "localOrigin": [
+            -7.2,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual trunk continuous load-bearing deck",
+          "localOrigin": [
+            -3.6,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual trunk continuous load-bearing deck",
+          "localOrigin": [
+            -0.9,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            3.88,
+            5.84,
+            -3.200909090909091
+          ],
+          "localMax": [
+            4.12,
+            7.05,
+            -2.1809090909090907
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            4.0,
+            6.5,
+            -2.690909090909091
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            3.88,
+            5.84,
+            2.1809090909090907
+          ],
+          "localMax": [
+            4.12,
+            7.05,
+            3.200909090909091
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            4.0,
+            6.5,
+            2.690909090909091
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            4.755,
+            5.84,
+            -3.6145454545454543
+          ],
+          "localMax": [
+            4.995,
+            7.05,
+            -2.5945454545454547
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            4.875,
+            6.5,
+            -3.1045454545454545
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            4.755,
+            5.84,
+            2.5945454545454547
+          ],
+          "localMax": [
+            4.995,
+            7.05,
+            3.6145454545454543
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            4.875,
+            6.5,
+            3.1045454545454545
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            5.63,
+            5.84,
+            -4.028181818181818
+          ],
+          "localMax": [
+            5.87,
+            7.05,
+            -3.008181818181818
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            5.75,
+            6.5,
+            -3.518181818181818
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            5.63,
+            5.84,
+            3.008181818181818
+          ],
+          "localMax": [
+            5.87,
+            7.05,
+            4.028181818181818
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            5.75,
+            6.5,
+            3.518181818181818
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            6.505,
+            5.84,
+            -4.441818181818181
+          ],
+          "localMax": [
+            6.745,
+            7.05,
+            -3.421818181818182
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            6.625,
+            6.5,
+            -3.9318181818181817
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            6.505,
+            5.84,
+            3.421818181818182
+          ],
+          "localMax": [
+            6.745,
+            7.05,
+            4.441818181818181
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            6.625,
+            6.5,
+            3.9318181818181817
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            7.38,
+            5.84,
+            -4.8554545454545455
+          ],
+          "localMax": [
+            7.62,
+            7.05,
+            -3.835454545454546
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            7.5,
+            6.5,
+            -4.345454545454546
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            7.38,
+            5.84,
+            3.835454545454546
+          ],
+          "localMax": [
+            7.62,
+            7.05,
+            4.8554545454545455
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            7.5,
+            6.5,
+            4.345454545454546
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            8.255,
+            5.84,
+            -5.2690909090909095
+          ],
+          "localMax": [
+            8.495,
+            7.05,
+            -4.24909090909091
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            8.375,
+            6.5,
+            -4.75909090909091
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            8.255,
+            5.84,
+            4.24909090909091
+          ],
+          "localMax": [
+            8.495,
+            7.05,
+            5.2690909090909095
+          ],
+          "broadCandidates": 48,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            8.375,
+            6.5,
+            4.75909090909091
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            9.13,
+            5.84,
+            -5.682727272727273
+          ],
+          "localMax": [
+            9.37,
+            7.05,
+            -4.662727272727273
+          ],
+          "broadCandidates": 24,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            9.25,
+            6.5,
+            -5.172727272727273
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            9.13,
+            5.84,
+            4.662727272727273
+          ],
+          "localMax": [
+            9.37,
+            7.05,
+            5.682727272727273
+          ],
+          "broadCandidates": 24,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            9.25,
+            6.5,
+            5.172727272727273
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            10.005,
+            5.84,
+            -6.096363636363636
+          ],
+          "localMax": [
+            10.245,
+            7.05,
+            -5.076363636363636
+          ],
+          "broadCandidates": 24,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            10.125,
+            6.5,
+            -5.586363636363636
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            10.005,
+            5.84,
+            5.076363636363636
+          ],
+          "localMax": [
+            10.245,
+            7.05,
+            6.096363636363636
+          ],
+          "broadCandidates": 24,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            10.125,
+            6.5,
+            5.586363636363636
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            10.88,
+            5.84,
+            -6.51
+          ],
+          "localMax": [
+            11.12,
+            7.05,
+            -5.49
+          ],
+          "broadCandidates": 24,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            11.0,
+            6.5,
+            -6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        },
+        {
+          "test": "actual fork branch clear load envelope sample",
+          "localMin": [
+            10.88,
+            5.84,
+            5.49
+          ],
+          "localMax": [
+            11.12,
+            7.05,
+            6.51
+          ],
+          "broadCandidates": 24,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual fork structural branch slab continuous",
+          "localOrigin": [
+            11.0,
+            6.5,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "dark-blue-gray-dressed-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "fixed-tall-overwater-market-pile-cap-gallery-support.glb",
+      "actualSHA256": "31e204ab72ce79f37fda04b9c2d98dad9a3a1e13ad2f30e8d6971b87966c04e9",
+      "tests": [
+        {
+          "test": "clear central lower overwater piling service volume",
+          "localMin": [
+            -8.0,
+            0.1,
+            -1.05
+          ],
+          "localMax": [
+            8.0,
+            3.35,
+            1.05
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            -7.9,
+            6.5,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            -7.9,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            -7.9,
+            6.5,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            -4.0,
+            6.5,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            -4.0,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            -4.0,
+            6.5,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            0.0,
+            6.5,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-aged-oak",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            0.0,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "dark-aged-oak",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            0.0,
+            6.5,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "dark-aged-oak",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            4.0,
+            6.5,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            4.0,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            4.0,
+            6.5,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            7.9,
+            6.5,
+            -3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            7.9,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual complete continuous upper timber gallery floor",
+          "localOrigin": [
+            7.9,
+            6.5,
+            3.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.3,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "clear full longitudinal upper pedestrian gallery",
+          "localOrigin": [
+            -9.0,
+            6.15,
+            -2.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full longitudinal upper pedestrian gallery",
+          "localOrigin": [
+            -9.0,
+            6.15,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear full longitudinal upper pedestrian gallery",
+          "localOrigin": [
+            -9.0,
+            6.15,
+            2.5
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 18.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

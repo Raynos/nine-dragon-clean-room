@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "ice-market-cold-pipe-block-workcourt.glb",
+      "actualGLBSHA256": "e9b8f5f05e886db3cf8af1f7ae137646f63440c050c1767e15568c9069dec64b",
+      "actualClosedComponentNodes": 387,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.007499999999999396,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "raised-bird-lantern-contest-arcade.glb",
+      "actualGLBSHA256": "0fc46f84996a88c2e347d7360c1938655d489df83b8d237f08f683327c254633",
+      "actualClosedComponentNodes": 671,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.010000000000000009,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "gold-leaf-guild-wind-screen-workcourt.glb",
+      "actualGLBSHA256": "7514d6a8822b4b0be72118fa23bd7edc8f5be385cd546f72a72ed8c7ac051009",
+      "actualClosedComponentNodes": 403,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.022499999999999964,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "sawtooth-mould-pattern-sorting-shed.glb",
+      "actualGLBSHA256": "8e0f06ac851bf2446f6c7614c867a156c20e62af8f4a7cf0a820689cca19f7b7",
+      "actualClosedComponentNodes": 444,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.009999999999999981,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "curtain-runner-pleating-and-folding-loft.glb",
+      "actualGLBSHA256": "2038967a214c80f40186bb2b1db2e319191d63d1af145c3faf0adb8f48e8bc94",
+      "actualClosedComponentNodes": 473,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.007499999999999396,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

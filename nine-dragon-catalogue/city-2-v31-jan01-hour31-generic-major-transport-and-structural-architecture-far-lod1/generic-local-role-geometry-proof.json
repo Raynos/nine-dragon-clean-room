@@ -1,0 +1,624 @@
+{
+  "scope": "Independent actual export triangle SAT and first-hit ray tests for source-independent generic intended local openings/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "twin-wing-raised-winding-loft-and-cross-bridge-support-skeleton.glb",
+      "actualSHA256": "4b554a89c8ba48d326eaa3ee79da650ce51c49478c6586ea14f40bddbd186ecb",
+      "tests": [
+        {
+          "test": "real central ground-to-loft unobstructed longitudinal avenue",
+          "localMin": [
+            -10.4,
+            0.1,
+            -1.8
+          ],
+          "localMax": [
+            10.4,
+            7.5,
+            1.8
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            -1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            1.2,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            4.5,
+            -1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            4.5,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            4.5,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            6.2,
+            -1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            6.2,
+            0.0
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "clear shared under-bridge aisle",
+          "localOrigin": [
+            -11.5,
+            6.2,
+            1.4
+          ],
+          "localDirection": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "localLength": 23.0,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -9.0,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -9.0,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -9.0,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -9.0,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -4.5,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -4.5,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -4.5,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            -4.5,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            0.0,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            0.0,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            0.0,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 12,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            0.0,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            4.5,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            4.5,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            4.5,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            4.5,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            9.0,
+            4.9,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            9.0,
+            9.1,
+            -4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            9.0,
+            4.9,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual timber raised wing deck first hit",
+          "localOrigin": [
+            9.0,
+            9.1,
+            4.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            -6.7,
+            9.15,
+            -1.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            -6.7,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dark-aged-oak",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            -6.7,
+            9.15,
+            1.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            6.7,
+            9.15,
+            -1.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            6.7,
+            9.15,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "dark-aged-oak",
+          "passed": true
+        },
+        {
+          "test": "actual connecting upper bridge floor first hit",
+          "localOrigin": [
+            6.7,
+            9.15,
+            1.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.15,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "weathered-river-timber",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

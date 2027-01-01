@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored standalone major planted garden landscape architecture art design families, generic local metres. No project source game data, source geometry or identity, exact source fit, navigation, placement or game integration. Standard glTF binary meshes embedded periodic PBR images. Plants and water are static visual art, no simulation.",
+  "distinctDesignFamilies": 5,
+  "triangles": 102736,
+  "bytes": 16846028,
+  "models": [
+    {
+      "file": "elevated-white-arcade-planted-lawn-deck.glb",
+      "sha256": "3c5f9e769dacdee2ebcf1c95f0c74fd22f09a3c27cd8d60072888d0df7bf4fc5",
+      "triangles": 32216,
+      "bytes": 4366232,
+      "localBounds": [
+        [
+          -14.859999656677246,
+          -0.11999999731779099,
+          -7.900000095367432
+        ],
+        [
+          14.859999656677246,
+          11.809000015258789,
+          7.900000095367432
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "ceramic-coped-round-moon-gate-entry.glb",
+      "sha256": "63a56471418a501668d928665e71cf3ffe51b332a8f84c57f6522b61717fe27b",
+      "triangles": 14744,
+      "bytes": 2495164,
+      "localBounds": [
+        [
+          -11.0,
+          -0.20000000298023224,
+          -4.599999904632568
+        ],
+        [
+          11.0,
+          5.3935980796813965,
+          4.599999904632568
+        ]
+      ],
+      "materials": 16
+    },
+    {
+      "file": "elevated-ornamental-lotus-pool-terrace.glb",
+      "sha256": "4c384274264434c39654c92a3ea6131d89b5c85703e6cf73cb11f6e29f091c04",
+      "triangles": 16484,
+      "bytes": 2945588,
+      "localBounds": [
+        [
+          -11.899999618530273,
+          -0.10000000149011612,
+          -8.0
+        ],
+        [
+          11.899999618530273,
+          7.753749847412109,
+          8.0
+        ]
+      ],
+      "materials": 19
+    },
+    {
+      "file": "stepped-cultivated-garden-trellis-bank.glb",
+      "sha256": "5e5aa70723b816a945b717b33b5f752ecc138630e9b13d15940cc23714ae23d3",
+      "triangles": 24288,
+      "bytes": 4105656,
+      "localBounds": [
+        [
+          -10.600000381469727,
+          0.019999999552965164,
+          -9.399999618530273
+        ],
+        [
+          10.600000381469727,
+          7.184122562408447,
+          9.600000381469727
+        ]
+      ],
+      "materials": 20
+    },
+    {
+      "file": "under-terrace-rain-capture-garden-court.glb",
+      "sha256": "48f28f4ef2004aa97a2f7887f656387d056526bbd6e95f0ea75249e74aa65164",
+      "triangles": 15004,
+      "bytes": 2933388,
+      "localBounds": [
+        [
+          -11.5,
+          -0.1899999976158142,
+          -7.800000190734863
+        ],
+        [
+          12.192795753479004,
+          9.40999984741211,
+          8.03950023651123
+        ]
+      ],
+      "materials": 26
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "file": "elevated-multi-bay-vierendeel-studio-support-chassis.glb",
+    "sha256": "ed3840ba2e3c519d13d0c3b0f2e09da4bdfbfe12734c91f3fb8647d406089671",
+    "triangles": 5456,
+    "bytes": 1211952,
+    "materialPrimitives": 8,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.60032844543457,
+        0.0,
+        -5.75
+      ],
+      [
+        11.60032844543457,
+        11.210000038146973,
+        5.75
+      ]
+    ]
+  },
+  {
+    "file": "open-radial-hall-roof-bearing-ring-lantern-skeleton.glb",
+    "sha256": "83a78069b816c742eba8a0289928a83a95d082472aee6d6cf50b2ccfc273a894",
+    "triangles": 5856,
+    "bytes": 1231736,
+    "materialPrimitives": 9,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.850000381469727,
+        0.0,
+        -10.850000381469727
+      ],
+      [
+        10.850000381469727,
+        9.609999656677246,
+        10.850000381469727
+      ]
+    ]
+  },
+  {
+    "file": "twin-wing-raised-winding-loft-and-cross-bridge-support-skeleton.glb",
+    "sha256": "fce226d0f8022e4789fbd156a41e1d6df6ebefc7244ca30313a15cf86406ac93",
+    "triangles": 12976,
+    "bytes": 2059268,
+    "materialPrimitives": 12,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.25,
+        0.0,
+        -6.21999979019165
+      ],
+      [
+        11.25,
+        11.217052459716797,
+        6.21999979019165
+      ]
+    ]
+  },
+  {
+    "file": "heavy-branching-y-rail-turnout-transfer-grillage.glb",
+    "sha256": "1e9767a31a6f99a3fd23a56e6849e4b6e509bb8caf0ed6f6cbd2b07dc1996a2b",
+    "triangles": 4564,
+    "bytes": 1288784,
+    "materialPrimitives": 8,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.069499969482422,
+        0.0,
+        -8.494812965393066
+      ],
+      [
+        13.069499969482422,
+        6.716000080108643,
+        8.494812965393066
+      ]
+    ]
+  },
+  {
+    "file": "fixed-tall-overwater-market-pile-cap-gallery-support.glb",
+    "sha256": "31e204ab72ce79f37fda04b9c2d98dad9a3a1e13ad2f30e8d6971b87966c04e9",
+    "triangles": 4672,
+    "bytes": 1306588,
+    "materialPrimitives": 11,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.25,
+        0.0,
+        -4.534999847412109
+      ],
+      [
+        9.25,
+        6.690000057220459,
+        4.534999847412109
+      ]
+    ]
+  }
+]

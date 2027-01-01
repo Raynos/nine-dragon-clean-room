@@ -1,0 +1,887 @@
+{
+  "scope": "Independent standard generic art actual binary opening/deck/landscape/pool/vessel surface ray/role tests and decoded periodic image edge parity. Static planting and water art only; no engineering, accessibility, simulation, source fit or navigation/gameplay.",
+  "models": [
+    {
+      "file": "elevated-white-arcade-planted-lawn-deck.glb",
+      "actualSHA256": "3c5f9e769dacdee2ebcf1c95f0c74fd22f09a3c27cd8d60072888d0df7bf4fc5",
+      "actualEmbeddedImageEdgesByteExact": 36,
+      "roleTests": {
+        "trueOpenArcadeCrossCourtRays": [
+          {
+            "x": -10.5,
+            "height": 1.7,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -10.5,
+            "height": 4.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -11.9,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -9.1,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -3.5,
+            "height": 1.7,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -3.5,
+            "height": 4.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -4.9,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -2.1,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 3.5,
+            "height": 1.7,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 3.5,
+            "height": 4.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 2.1,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 4.9,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 10.5,
+            "height": 1.7,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 10.5,
+            "height": 4.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 9.1,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 11.9,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          }
+        ],
+        "clearDeckAndLawnTop": [
+          {
+            "expectedGenericDeckY": 8.05,
+            "actualTop": {
+              "material": "ivory_arch_stone",
+              "distance": 0.34999980926513713,
+              "worldHit": [
+                0.0,
+                8.050000190734863,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 8.05,
+            "actualTop": {
+              "material": "ivory_arch_stone",
+              "distance": 0.34999980926513713,
+              "worldHit": [
+                12.7,
+                8.050000190734863,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 8.22,
+            "actualTop": {
+              "material": "garden_turf",
+              "distance": 0.34999973297119175,
+              "worldHit": [
+                -5.5,
+                8.220000267028809,
+                -3.0
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualPlantedTreeAndHedgeTriangles": 21872,
+        "solidArchSpandrelOutsideOpeningRayCount": 1513,
+        "unexpectedOpenSolidSpandrelRays": []
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "ceramic-coped-round-moon-gate-entry.glb",
+      "actualSHA256": "63a56471418a501668d928665e71cf3ffe51b332a8f84c57f6522b61717fe27b",
+      "actualEmbeddedImageEdgesByteExact": 48,
+      "roleTests": {
+        "trueUnblockedRoundMoonGateEntry": [
+          {
+            "x": 0,
+            "height": 0.85,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 0,
+            "height": 1.8,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 0,
+            "height": 3.25,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -1.05,
+            "height": 1.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 1.05,
+            "height": 1.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 0,
+            "height": 2.65,
+            "actualBlockedHit": null,
+            "pass": true
+          }
+        ],
+        "actualSolidWallControlRays": [
+          {
+            "material": "ivory_arch_stone",
+            "distance": 2.4700000286102295,
+            "worldHit": [
+              -5.5,
+              1.4,
+              -0.5299999713897705
+            ]
+          },
+          {
+            "material": "ivory_arch_stone",
+            "distance": 2.4700000286102295,
+            "worldHit": [
+              5.5,
+              1.4,
+              -0.5299999713897705
+            ]
+          },
+          {
+            "material": "garden_limewash",
+            "distance": 2.620000004768372,
+            "worldHit": [
+              0.0,
+              4.45,
+              -0.379999995231628
+            ]
+          }
+        ],
+        "actualClearStoneApproachBothSides": [
+          {
+            "expectedGenericDeckY": 0.275,
+            "actualTop": {
+              "material": "white_veined_stone",
+              "distance": 0.3499999940395355,
+              "worldHit": [
+                0.0,
+                0.2750000059604645,
+                -2.2
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.275,
+            "actualTop": {
+              "material": "white_veined_stone",
+              "distance": 0.3499999940395355,
+              "worldHit": [
+                0.0,
+                0.2750000059604645,
+                2.2
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualGlazedCopingTriangles": 4044,
+        "actualPlantedSideGardenTriangles": 8376
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "elevated-ornamental-lotus-pool-terrace.glb",
+      "actualSHA256": "4c384274264434c39654c92a3ea6131d89b5c85703e6cf73cb11f6e29f091c04",
+      "actualEmbeddedImageEdgesByteExact": 57,
+      "roleTests": {
+        "trueRecessedOpenLotusWaterSurface": {
+          "expectedGenericDeckY": 4.33,
+          "actualTop": {
+            "material": "ornamental_pool_water",
+            "distance": 0.35000007629394503,
+            "worldHit": [
+              0.0,
+              4.329999923706055,
+              0.0
+            ]
+          },
+          "pass": true
+        },
+        "perimeterClearPromenadeDecks": [
+          {
+            "expectedGenericDeckY": 4.45,
+            "actualTop": {
+              "material": "ivory_arch_stone",
+              "distance": 0.35000019073486305,
+              "worldHit": [
+                0.0,
+                4.449999809265137,
+                6.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 4.45,
+            "actualTop": {
+              "material": "ivory_arch_stone",
+              "distance": 0.35000019073486305,
+              "worldHit": [
+                0.0,
+                4.449999809265137,
+                -6.1
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 4.45,
+            "actualTop": {
+              "material": "ivory_arch_stone",
+              "distance": 0.3500001907348631,
+              "worldHit": [
+                6.0,
+                4.449999809265137,
+                0.0
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "trueOpenElevatedUndercroftCenter": true,
+        "actualLotusLilyGeometryTriangles": 3200,
+        "actualPlantedLandscapeTriangles": 13968
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "stepped-cultivated-garden-trellis-bank.glb",
+      "actualSHA256": "5e5aa70723b816a945b717b33b5f752ecc138630e9b13d15940cc23714ae23d3",
+      "actualEmbeddedImageEdgesByteExact": 60,
+      "roleTests": {
+        "actualAllGardenBankStairTreadHeadroomRays": [
+          {
+            "treadIndex": 0,
+            "expectedLocalTopM": [
+              -9.0,
+              0.9611111111111111,
+              -4.482666666666666
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999827808803,
+              "worldHit": [
+                -9.0,
+                0.9611111283302307,
+                -4.482666666666666
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 1,
+            "expectedLocalTopM": [
+              -9.0,
+              1.1722222222222223,
+              -4.2382222222222214
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999655617609,
+              "worldHit": [
+                -9.0,
+                1.1722222566604614,
+                -4.2382222222222214
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 2,
+            "expectedLocalTopM": [
+              -9.0,
+              1.3833333333333333,
+              -3.9937777777777774
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.320000007947286,
+              "worldHit": [
+                -9.0,
+                1.3833333253860474,
+                -3.9937777777777774
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 3,
+            "expectedLocalTopM": [
+              -9.0,
+              1.5944444444444446,
+              -3.749333333333333
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000005033281126,
+              "worldHit": [
+                -9.0,
+                1.5944443941116333,
+                -3.749333333333333
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 4,
+            "expectedLocalTopM": [
+              -9.0,
+              1.8055555555555556,
+              -3.5048888888888885
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999735090468,
+              "worldHit": [
+                -9.0,
+                1.8055555820465088,
+                -3.5048888888888885
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 5,
+            "expectedLocalTopM": [
+              -9.0,
+              2.0166666666666666,
+              -3.2604444444444445
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200000158945717,
+              "worldHit": [
+                -9.0,
+                2.0166666507720947,
+                -3.2604444444444445
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 6,
+            "expectedLocalTopM": [
+              -9.0,
+              2.227777777777778,
+              -3.0159999999999996
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000005828009703,
+              "worldHit": [
+                -9.0,
+                2.2277777194976807,
+                -3.0159999999999996
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 7,
+            "expectedLocalTopM": [
+              -9.0,
+              2.438888888888889,
+              -2.7715555555555556
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200001006656223,
+              "worldHit": [
+                -9.0,
+                2.4388887882232666,
+                -2.7715555555555556
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 8,
+            "expectedLocalTopM": [
+              -9.0,
+              2.6499999999999995,
+              -2.5271111111111106
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.31999990463256767,
+              "worldHit": [
+                -9.0,
+                2.6500000953674316,
+                -2.5271111111111106
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 0,
+            "expectedLocalTopM": [
+              -9.0,
+              2.861111111111111,
+              2.517333333333333
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999470180934,
+              "worldHit": [
+                -9.0,
+                2.8611111640930176,
+                2.517333333333333
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 1,
+            "expectedLocalTopM": [
+              -9.0,
+              3.072222222222222,
+              2.7617777777777777
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199999894036183,
+              "worldHit": [
+                -9.0,
+                3.0722222328186035,
+                2.7617777777777777
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 2,
+            "expectedLocalTopM": [
+              -9.0,
+              3.283333333333333,
+              3.006222222222222
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.32000003178914366,
+              "worldHit": [
+                -9.0,
+                3.2833333015441895,
+                3.006222222222222
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 3,
+            "expectedLocalTopM": [
+              -9.0,
+              3.4944444444444445,
+              3.2506666666666666
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200000741746689,
+              "worldHit": [
+                -9.0,
+                3.4944443702697754,
+                3.2506666666666666
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 4,
+            "expectedLocalTopM": [
+              -9.0,
+              3.7055555555555557,
+              3.495111111111111
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200001165601946,
+              "worldHit": [
+                -9.0,
+                3.7055554389953613,
+                3.495111111111111
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 5,
+            "expectedLocalTopM": [
+              -9.0,
+              3.9166666666666665,
+              3.7395555555555555
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.31999992052714,
+              "worldHit": [
+                -9.0,
+                3.9166667461395264,
+                3.7395555555555555
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 6,
+            "expectedLocalTopM": [
+              -9.0,
+              4.127777777777777,
+              3.984
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3200002013312444,
+              "worldHit": [
+                -9.0,
+                4.127777576446533,
+                3.984
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 7,
+            "expectedLocalTopM": [
+              -9.0,
+              4.338888888888889,
+              4.2284444444444444
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.31999976687961146,
+              "worldHit": [
+                -9.0,
+                4.338889122009277,
+                4.2284444444444444
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          },
+          {
+            "treadIndex": 8,
+            "expectedLocalTopM": [
+              -9.0,
+              4.55,
+              4.472888888888889
+            ],
+            "actualTreadTop": {
+              "material": "slate_tread",
+              "distance": 0.3199998092651368,
+              "worldHit": [
+                -9.0,
+                4.550000190734863,
+                4.472888888888889
+              ]
+            },
+            "genericHeadroomRayClear1p75M": true,
+            "headroomObstruction": null,
+            "pass": true
+          }
+        ],
+        "threeClearTerraceAccessDecks": [
+          {
+            "expectedGenericDeckY": 0.75,
+            "actualTop": {
+              "material": "weathered_sandstone",
+              "distance": 0.3500000000000001,
+              "worldHit": [
+                -9.0,
+                0.75,
+                -7.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 2.65,
+            "actualTop": {
+              "material": "weathered_sandstone",
+              "distance": 0.3499999046325683,
+              "worldHit": [
+                -9.0,
+                2.6500000953674316,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 4.55,
+            "actualTop": {
+              "material": "weathered_sandstone",
+              "distance": 0.3499998092651362,
+              "worldHit": [
+                -9.0,
+                4.550000190734863,
+                7.0
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualContinuousPlantedSlopeTops": [
+          {
+            "expectedGenericDeckY": 1.555,
+            "actualTop": {
+              "material": "garden_turf",
+              "distance": 0.34999999284744254,
+              "worldHit": [
+                3.0,
+                1.5550000071525574,
+                -3.5
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 3.455,
+            "actualTop": {
+              "material": "garden_turf",
+              "distance": 0.35000007629394553,
+              "worldHit": [
+                3.0,
+                3.4549999237060547,
+                3.5
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualVegetableCropMeshTriangles": 20000,
+        "actualRaisedSoilTriangles": 88,
+        "actualTallTrellisTriangles": 2072
+      },
+      "status": "PASS"
+    },
+    {
+      "file": "under-terrace-rain-capture-garden-court.glb",
+      "actualSHA256": "48f28f4ef2004aa97a2f7887f656387d056526bbd6e95f0ea75249e74aa65164",
+      "actualEmbeddedImageEdgesByteExact": 78,
+      "roleTests": {
+        "fiveActualOpenCeramicVesselWaterSurfaces": [
+          {
+            "expectedGenericDeckY": 1.7932000000000001,
+            "actualTop": {
+              "material": "clear_jar_water",
+              "distance": 0.34999998397827176,
+              "worldHit": [
+                -7.3,
+                1.7932000160217285,
+                -2.95
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.6366,
+            "actualTop": {
+              "material": "clear_jar_water",
+              "distance": 0.3499999824523927,
+              "worldHit": [
+                -3.1,
+                1.6366000175476074,
+                -4.1
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.8976000000000002,
+            "actualTop": {
+              "material": "clear_jar_water",
+              "distance": 0.3499999452590945,
+              "worldHit": [
+                5.0,
+                1.8976000547409058,
+                -3.7
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.6974999999999998,
+            "actualTop": {
+              "material": "clear_jar_water",
+              "distance": 0.35000000953674304,
+              "worldHit": [
+                7.8,
+                1.6974999904632568,
+                -1.4
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 1.8453999999999997,
+            "actualTop": {
+              "material": "clear_jar_water",
+              "distance": 0.35000002422332743,
+              "worldHit": [
+                6.8,
+                1.8453999757766724,
+                4.85
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualClearCenterGardenCourt": [
+          {
+            "expectedGenericDeckY": 0.49,
+            "actualTop": {
+              "material": "white_veined_stone",
+              "distance": 0.34999999046325675,
+              "worldHit": [
+                0.0,
+                0.4900000095367432,
+                -5.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.49,
+            "actualTop": {
+              "material": "white_veined_stone",
+              "distance": 0.34999999046325675,
+              "worldHit": [
+                0.0,
+                0.4900000095367432,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 0.49,
+            "actualTop": {
+              "material": "white_veined_stone",
+              "distance": 0.34999999046325675,
+              "worldHit": [
+                0.0,
+                0.4900000095367432,
+                5.0
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "clearEntryToFarCenterRoute": true,
+        "actualLargeCeramicShellTriangles": 2420,
+        "actualMossAndPlantedBorderTriangles": 9204
+      },
+      "status": "PASS"
+    }
+  ],
+  "allArtRoleChecksPassed": true
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "One optional far-only local variant of existing twin-wing winding loft. Same actual local roles/component counts, all PBR maps/material factors exact; no new design, original source city fit, motion or FPS claim.",
+  "existingDesignVariantCount": 1,
+  "newDesignCount": 0,
+  "baseSHA": "fce226d0f8022e4789fbd156a41e1d6df6ebefc7244ca30313a15cf86406ac93",
+  "lodSHA": "4b554a89c8ba48d326eaa3ee79da650ce51c49478c6586ea14f40bddbd186ecb",
+  "baseTriangles": 12976,
+  "lodTriangles": 7184,
+  "triangleReductionPercent": 44.636251541307026,
+  "all36LocalRoleTestsPassed": true,
+  "allActualMapBytesExact": true,
+  "minimumSilhouetteWeightedIoU": 0.9959322214126587,
+  "maximumUnionMeanMaxRGB8": 0.8123845458030701,
+  "maximumUnionP95RGB8": 4.0,
+  "allFixedFarVisualGatesPassed": true,
+  "actualFixedCameraProof": {
+    "file": "twin-wing-raised-winding-loft-and-cross-bridge-support-skeleton.glb",
+    "baseSHA256": "fce226d0f8022e4789fbd156a41e1d6df6ebefc7244ca30313a15cf86406ac93",
+    "lod1SHA256": "4b554a89c8ba48d326eaa3ee79da650ce51c49478c6586ea14f40bddbd186ecb",
+    "baseTriangles": 12976,
+    "lod1Triangles": 7184,
+    "triangleReductionPercent": 44.636251541307026,
+    "allFixedProjectionVisualGatesPass": true,
+    "views": [
+      {
+        "view": "front",
+        "sameBaseOriginalBounds": true,
+        "measurements": [
+          {
+            "farWidth": 240,
+            "objectSilhouetteWeightedIoU": 0.9999895095825195,
+            "weightedUnionMeanMaxRGB": 0.45974433422088623,
+            "unionP95MaxRGB": 2.0,
+            "pass": true
+          },
+          {
+            "farWidth": 120,
+            "objectSilhouetteWeightedIoU": 0.9999917149543762,
+            "weightedUnionMeanMaxRGB": 0.39895352721214294,
+            "unionP95MaxRGB": 2.0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "view": "oblique",
+        "sameBaseOriginalBounds": true,
+        "measurements": [
+          {
+            "farWidth": 240,
+            "objectSilhouetteWeightedIoU": 0.9959322214126587,
+            "weightedUnionMeanMaxRGB": 0.8123845458030701,
+            "unionP95MaxRGB": 4.0,
+            "pass": true
+          },
+          {
+            "farWidth": 120,
+            "objectSilhouetteWeightedIoU": 0.9960815906524658,
+            "weightedUnionMeanMaxRGB": 0.704730749130249,
+            "unionP95MaxRGB": 3.0,
+            "pass": true
+          }
+        ]
+      }
+    ]
+  }
+}

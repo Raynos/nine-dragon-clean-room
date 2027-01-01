@@ -1,0 +1,14 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "twin-wing-raised-winding-loft-and-cross-bridge-support-skeleton.glb",
+      "actualSHA256": "4b554a89c8ba48d326eaa3ee79da650ce51c49478c6586ea14f40bddbd186ecb",
+      "positionWeldedActualMeshComponentCount": 508,
+      "maxConservativeNearestOtherComponentGapMetres": 0.02500009536743164,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

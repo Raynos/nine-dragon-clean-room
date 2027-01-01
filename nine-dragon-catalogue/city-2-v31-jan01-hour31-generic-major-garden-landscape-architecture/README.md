@@ -1,0 +1,15 @@
+# Major planted garden landscape architecture art bank
+
+Five independently authored standalone major garden-environment visual-art families, generic local metres (+Y up). Dimensions, plant arrangements, materials and complete geometry are freely authored, not surveyed or derived from an existing project. These are static visual assemblies, not engineering, source fit, collision, accessibility, navigation, simulation, or installed gameplay.
+
+| Model | Major visual role |
+|---|---|
+| `elevated-white-arcade-planted-lawn-deck.glb` | Wide terraced garden carried by genuine open masonry arcades, continuous backing annulus with actual solid spandrels, limewashed piers, open balustrades, multiple planted lawns and shaped cloud-pine/hedge masses. |
+| `ceramic-coped-round-moon-gate-entry.glb` | Long limewashed garden wall with genuinely open circular passage, red stone annular rim, glazed green ceramic coping and clear stone approach and planted side-lawn entry court. |
+| `elevated-ornamental-lotus-pool-terrace.glb` | Raised open terrace supporting a true recessed ornamental still pool, lily leaves and lotus flowers, broad stone perimeter route and clipped greenery. |
+| `stepped-cultivated-garden-trellis-bank.glb` | Three major cultivation terraces with raised timber soil beds, distinct cabbage/leek/climbing bean geometry, dense bamboo trellises, continuous grassy slope banks and real stone side stair flights. |
+| `under-terrace-rain-capture-garden-court.glb` | Broad connected overhead terraced stone-and-green structural forms above a genuinely open garden court, five actual hollow glazed ceramic vessels with still water, moss plots, raked mineral fields, cane entry and planted border. |
+
+Standard indexed glTF 2.0 binary geometry, embedded periodic deterministic PBR base-color, tangent-normal and occlusion/roughness/metallic textures, and independently authored generic linear vertex-color mineral weathering. All plants and water are static opaque visual art; no reflection or fluid/plant/animation simulation, physics or gameplay claim. The actual binary validation checks finite accessors, positive winding/normal alignment and geometric edge parity (not global nonintersecting manifold), decoded tile boundaries, and original material resource identity. Actual model art-role ray checks verify major arch/opening routes, 1,513 sampled solid outside-arch/spandrel ray controls with zero unintended through-holes, solid wall controls, recessed water/deck heights, true 18 stair treads/headroom centres, planted slope tops, actual open ceramic water surfaces, and planted geometry. No full-width accessibility or source-world clearance certification.
+
+Rebuild `python create_models.py`; verify `python verify_models.py` and `python verify_art_roles.py`; render actual binary approximate CPU PBR/mesh-shadow studio photos `python proof/studio.py` (NumPy, Pillow). The consuming scene must independently establish placement, world geography and existing geometry/lighting/route/physics/budget guards. No integration or gameplay claim.
