@@ -9,7 +9,6 @@ import { Palm } from './hand';
 import { fed, knows, ring } from './ring';
 
 export class Welcome {
-  readonly flock: Loft;
   readonly drift=new Drift();
   private readonly ground=(p:Vec,d:number):number|null=>{
     const hit=this.o.fight.phys.cast(p.x,p.y,p.z,0,-1,0,d);
@@ -28,8 +27,7 @@ export class Welcome {
   private readonly lens = { vista:true, boom:1, rise:0, gaze:null as number|null };
   private release = 0;
   private prompt = '';
-  constructor(private readonly o: Zone, readonly site: Roost) {
-    this.flock = new Loft(site);
+  constructor(private readonly o: Zone, readonly site: Roost, readonly flock=new Loft(site)) {
     this.palm = new Palm(o.game.him);
     this.ring = new Ring(o.audio);
     this.known = knows(o.visit);

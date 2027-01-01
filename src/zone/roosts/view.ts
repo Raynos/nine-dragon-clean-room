@@ -1,19 +1,40 @@
 import * as THREE from 'three/webgpu';
+import { between } from '../../core/breath';
 import type { Vec } from '../../core/hook';
 import type { Drift } from './drift';
 import { Vanes } from './vanes';
-import { coat } from './down';
+import { coat, plumage } from './down';
 import { Cut } from './feathers';
-import type { Pigeon } from './flight';
+import { Loft, type Pigeon, type Roost } from './flight';
 
 const {sin,cos} = Math;
 const cache = new Map<number,Cut>();
+function coatId(b:Pigeon):number {
+  return b.ring ? -1 : b.coat===4 || b.coat===8 ? 4 : b.coat===2 || b.coat===7 ? 1 : b.coat;
+}
 function pattern(b: Pigeon): Cut {
-  const key=b.ring?-1:b.coat===4||b.coat===8?4:b.coat===2||b.coat===7?1:b.coat;
+  const key=coatId(b);
   let cut=cache.get(key);
   if (!cut) cache.set(key,(cut=new Cut(b.coat,b.ring)));
   return cut;
 }
+// Cut one pattern at a time as the street comes within sight. Keep
+// the cached geometry, and only allocate the mesh if he is still there.
+export async function prepare(site: Roost): Promise<Loft> {
+  const flock=new Loft(site);
+  if(!plumage.is) await plumage.soon();
+  if(flock.birds.some(b=>!cache.has(coatId(b)))) {
+    await between((function* () {
+      for(const bird of flock.birds) {
+        if(cache.has(coatId(bird))) continue;
+        pattern(bird);
+        yield;
+      }
+    })());
+  }
+  return flock;
+}
+
 const body = new THREE.Matrix4(), segment = new THREE.Matrix4(), skull = new THREE.Matrix4();
 const hinge = new THREE.Vector3(), offset = new THREE.Vector3(), angles = new THREE.Euler();
 function rotate(point: THREE.Vector3,yaw: number,pitch: number,roll: number): THREE.Matrix4 {

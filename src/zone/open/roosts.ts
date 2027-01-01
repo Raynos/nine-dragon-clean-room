@@ -6,9 +6,10 @@ import type { Welcome } from '../roosts/welcome';
 import type { LoftView } from '../roosts/view';
 
 async function meet(o:Zone,site:Roost) {
-  const [{ Welcome },{ LoftView }]=await comes(()=>Promise.all([import('../roosts/welcome'),import('../roosts/view')]));
+  const [{ Welcome },{ LoftView, prepare }]=await comes(()=>Promise.all([import('../roosts/welcome'),import('../roosts/view')]));
+  const flock=await prepare(site);
   return () => {
-    const day=new Welcome(o,site);
+    const day=new Welcome(o,site,flock);
     const view=new LoftView(day.flock.birds,site.at,day.drift);
     o.game.scene.add(view.mesh);
     return {day,view};
