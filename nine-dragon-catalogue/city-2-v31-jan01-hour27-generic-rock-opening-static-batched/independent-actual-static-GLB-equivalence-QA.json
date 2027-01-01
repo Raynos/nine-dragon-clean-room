@@ -1,0 +1,166 @@
+{
+  "scope": "Actual exact generic binary canonical and optimized static counterpart geometry/UV/material proof. Canonical world transformed f64 positions correctly rounded to exact f32, tiny rounding only; generic local guard ray tests repeated. No source/game or native performance claims.",
+  "variants": [
+    {
+      "sameCanonicalModel": "tiered-mineral-rock-opening-bank.glb",
+      "canonicalSHA256": "e6a5f1808d6206f9716b1a0187ede2c24d82a97852188ba6ada619bc1a1c9df9",
+      "staticVariantSHA256": "e734b9ec1d97b87686246c5cf859c89897e682e988c543e9bdd21720efc6962e",
+      "actualTriangleCount": 16692,
+      "actualMaterialGroups": 9,
+      "actualCanonicalNodes": 136,
+      "actualStaticNodes": 9,
+      "actualEmbeddedImagesByteIdentical": true,
+      "actualMaterialAndTextureDefinitionsExact": true,
+      "positionsCanonicalF32CorrectlyRoundedExact": true,
+      "actualMaxPositionF64DifferenceM": 4.765093333247705e-07,
+      "actualMaxUnitNormalDifference": 3.570511175610136e-08,
+      "actualDifferentUVComponents": 0,
+      "localGuardChecks": [
+        {
+          "genericRole": "through-opening",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        },
+        {
+          "genericRole": "original-fixture-clear-volume-placeholder",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        }
+      ]
+    },
+    {
+      "sameCanonicalModel": "side-anchored-rock-opening-service-ledge.glb",
+      "canonicalSHA256": "4d641d13c6833a919523c81c9ff9c1fdc03b3c5d16dce3cb7c9c38c295c189e6",
+      "staticVariantSHA256": "be9188d56bce9ffe5f651cb51ec56dc115999fe67cbc4c3387239eccb0fc8d4f",
+      "actualTriangleCount": 12644,
+      "actualMaterialGroups": 14,
+      "actualCanonicalNodes": 163,
+      "actualStaticNodes": 14,
+      "actualEmbeddedImagesByteIdentical": true,
+      "actualMaterialAndTextureDefinitionsExact": true,
+      "positionsCanonicalF32CorrectlyRoundedExact": true,
+      "actualMaxPositionF64DifferenceM": 2.3840104379502236e-07,
+      "actualMaxUnitNormalDifference": 3.578681839755404e-08,
+      "actualDifferentUVComponents": 0,
+      "localGuardChecks": [
+        {
+          "genericRole": "through-opening",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        },
+        {
+          "genericRole": "source-window-fixture-placeholder",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        },
+        {
+          "genericRole": "already-existing-route-must-remain-clear",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        }
+      ]
+    },
+    {
+      "sameCanonicalModel": "cut-face-terrace-bearing-rock-relief.glb",
+      "canonicalSHA256": "6fc79aa177ffe2b3be148e2885222ffa7b37bf56a0ae517648b0bcd1b8056c7e",
+      "staticVariantSHA256": "9d86d94be68208ab17e37788d8d4df1755e0165d66484e9de0cb89a183e1b467",
+      "actualTriangleCount": 18472,
+      "actualMaterialGroups": 10,
+      "actualCanonicalNodes": 176,
+      "actualStaticNodes": 10,
+      "actualEmbeddedImagesByteIdentical": true,
+      "actualMaterialAndTextureDefinitionsExact": true,
+      "positionsCanonicalF32CorrectlyRoundedExact": true,
+      "actualMaxPositionF64DifferenceM": 4.760622971389239e-07,
+      "actualMaxUnitNormalDifference": 3.382690272335509e-08,
+      "actualDifferentUVComponents": 0,
+      "localGuardChecks": [
+        {
+          "genericRole": "through-opening",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        },
+        {
+          "genericRole": "source-frame-fixture-clearance-placeholder",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        }
+      ]
+    },
+    {
+      "sameCanonicalModel": "tall-paired-rock-home-retaining-frame.glb",
+      "canonicalSHA256": "375acb25e1d2944c2f5f833d472c37d4f6e74bfe2973b64b96d611e202f8cee8",
+      "staticVariantSHA256": "390146ceaa0185a908dc47aa8479a85d669d7ee1ad77015483b0824e265885de",
+      "actualTriangleCount": 15856,
+      "actualMaterialGroups": 9,
+      "actualCanonicalNodes": 150,
+      "actualStaticNodes": 9,
+      "actualEmbeddedImagesByteIdentical": true,
+      "actualMaterialAndTextureDefinitionsExact": true,
+      "positionsCanonicalF32CorrectlyRoundedExact": true,
+      "actualMaxPositionF64DifferenceM": 4.751682283199443e-07,
+      "actualMaxUnitNormalDifference": 3.3734017690356666e-08,
+      "actualDifferentUVComponents": 0,
+      "localGuardChecks": [
+        {
+          "genericRole": "continuous-reserved-existing-opening-band",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        },
+        {
+          "genericRole": "source-existing-fixtures-along-band-placeholder",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        }
+      ]
+    },
+    {
+      "sameCanonicalModel": "rock-home-entry-rain-canopy-drain-frame.glb",
+      "canonicalSHA256": "db2db2572146e7eedd69391c3bb8aa0cd7b9036da87f25542b849875b8a02162",
+      "staticVariantSHA256": "277810420fe652aa9eeb2af2216893c0515782eddbdee98182b0d260a18b6b68",
+      "actualTriangleCount": 14392,
+      "actualMaterialGroups": 12,
+      "actualCanonicalNodes": 133,
+      "actualStaticNodes": 12,
+      "actualEmbeddedImagesByteIdentical": true,
+      "actualMaterialAndTextureDefinitionsExact": true,
+      "positionsCanonicalF32CorrectlyRoundedExact": true,
+      "actualMaxPositionF64DifferenceM": 2.384185791015625e-07,
+      "actualMaxUnitNormalDifference": 3.3399344845364e-08,
+      "actualDifferentUVComponents": 0,
+      "localGuardChecks": [
+        {
+          "genericRole": "through-existing-door-opening",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        },
+        {
+          "genericRole": "existing-lamp-fixture-and-approach-placeholder",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        },
+        {
+          "genericRole": "existing-route-clearance-not-new-floor",
+          "actualTriangleBoundOverlaps": 0,
+          "actualLocalRayCount": 169,
+          "actualLocalRayHits": 0
+        }
+      ]
+    }
+  ],
+  "allPASS": true,
+  "canonicalComponentNodes": 758,
+  "staticMaterialGroups": 54,
+  "triangles": 78056
+}
