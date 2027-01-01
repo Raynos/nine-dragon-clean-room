@@ -1,0 +1,18 @@
+{
+  "scope": "Actual independent static standard GLB art study, all five canonical exact model binaries visually reviewed from two angles using embedded PBR and actual geometric approximate shadow. No private source data or photographs included.",
+  "distinctNewFamilies": 5,
+  "actualBinaryModelAngles": 10,
+  "groundLocalVisualDatumChecksPassed": 97,
+  "actualLocalVisualRoleChecksPassed": 627,
+  "actualStructuralOverlapChecksPassed": 118,
+  "actualCarouselClosedComponentOverlapChecksPassed": 22,
+  "actualCarouselDeckContactChecksPassed": 6,
+  "allTrueActualModelSHA256": [
+    "126d556fd2cff30ef54777ecf2f7e66cb8723c5e4d51a76d7eea4571efff6943",
+    "58d204355e38b90f90b7f3654e7f5250c9c0a3f876111250c5fb2b2bcf21cf40",
+    "d4716818b8b791bd02503a8f09392667511258ff457578f96acbcd07d458ee2f",
+    "222da654363e9ef678ba94dda01c0ac69109810c9d887930b8c715daab40df98",
+    "edc0c2b740f0dda2c1879f1bd4d8484a5b9acbdc0dfc4d12ed141f23899dadb5"
+  ],
+  "actualTwoAnglePrivateProofReviewed": true
+}

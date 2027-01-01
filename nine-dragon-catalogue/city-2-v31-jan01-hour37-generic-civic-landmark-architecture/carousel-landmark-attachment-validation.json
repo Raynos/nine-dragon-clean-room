@@ -1,0 +1,494 @@
+{
+  "scope": "Actual independent original source-neutral static visual carousel geometry. Positive-volume overlap witnesses for independently closed animal/support and canopy components and exact deck contact, not engineering, playable ride, simulation or source fit.",
+  "status": "PASS",
+  "actualModelSHA256": "edc0c2b740f0dda2c1879f1bd4d8484a5b9acbdc0dfc4d12ed141f23899dadb5",
+  "actualClosedComponentOverlapWitnesses": 22,
+  "actualDeckMountContactWitnesses": 6,
+  "results": [
+    {
+      "role": "mounted animal toy intersects real support pole",
+      "genericInteriorXYZ": [
+        5.029634962973229,
+        2.1,
+        1.0690819141849184
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_gold"
+        ],
+        [
+          "ride_cream_gold"
+        ]
+      ]
+    },
+    {
+      "role": "same actual pole physically intersects overhead radial spoke",
+      "genericInteriorXYZ": [
+        5.029634962973229,
+        8.38,
+        1.0690819141849184
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "mounted pole base exact deck contact",
+      "genericXZ": [
+        5.0178971917644235,
+        1.0665869738951053
+      ],
+      "actualFirstUpwardDeckBaseHit": {
+        "material": "ride_wood_deck",
+        "distance": 0.019999992847442583,
+        "worldHit": [
+          5.0178971917644235,
+          0.8199999928474426,
+          1.0665869738951053
+        ]
+      }
+    },
+    {
+      "role": "mounted animal toy intersects real support pole",
+      "genericInteriorXYZ": [
+        1.5889653850759797,
+        2.1,
+        4.890332606789679
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_gold"
+        ],
+        [
+          "ride_white"
+        ]
+      ]
+    },
+    {
+      "role": "same actual pole physically intersects overhead radial spoke",
+      "genericInteriorXYZ": [
+        1.5889653850759797,
+        8.38,
+        4.890332606789679
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 3,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "mounted pole base exact deck contact",
+      "genericXZ": [
+        1.5852571811434804,
+        4.878919928594137
+      ],
+      "actualFirstUpwardDeckBaseHit": {
+        "material": "ride_gold",
+        "distance": 0.019999992847442583,
+        "worldHit": [
+          1.5852571811434804,
+          0.8199999928474426,
+          4.878919928594137
+        ]
+      }
+    },
+    {
+      "role": "mounted animal toy intersects real support pole",
+      "genericInteriorXYZ": [
+        -3.440669577897249,
+        2.1,
+        3.821250692604761
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_gold"
+        ],
+        [
+          "ride_russet"
+        ]
+      ]
+    },
+    {
+      "role": "same actual pole physically intersects overhead radial spoke",
+      "genericInteriorXYZ": [
+        -3.440669577897249,
+        8.38,
+        3.821250692604761
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "mounted pole base exact deck contact",
+      "genericXZ": [
+        -3.4326400106209425,
+        3.8123329546990323
+      ],
+      "actualFirstUpwardDeckBaseHit": {
+        "material": "ride_wood_deck",
+        "distance": 0.019999992847442565,
+        "worldHit": [
+          -3.4326400106209425,
+          0.8199999928474426,
+          3.8123329546990323
+        ]
+      }
+    },
+    {
+      "role": "mounted animal toy intersects real support pole",
+      "genericInteriorXYZ": [
+        -5.029634962973229,
+        2.1,
+        -1.069081914184917
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_gold"
+        ],
+        [
+          "ride_white"
+        ]
+      ]
+    },
+    {
+      "role": "same actual pole physically intersects overhead radial spoke",
+      "genericInteriorXYZ": [
+        -5.029634962973229,
+        8.38,
+        -1.069081914184917
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "mounted pole base exact deck contact",
+      "genericXZ": [
+        -5.0178971917644235,
+        -1.066586973895104
+      ],
+      "actualFirstUpwardDeckBaseHit": {
+        "material": "ride_wood_deck",
+        "distance": 0.019999992847442583,
+        "worldHit": [
+          -5.0178971917644235,
+          0.8199999928474426,
+          -1.066586973895104
+        ]
+      }
+    },
+    {
+      "role": "mounted animal toy intersects real support pole",
+      "genericInteriorXYZ": [
+        -1.5889653850759804,
+        2.1,
+        -4.890332606789679
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_gold"
+        ],
+        [
+          "ride_russet"
+        ]
+      ]
+    },
+    {
+      "role": "same actual pole physically intersects overhead radial spoke",
+      "genericInteriorXYZ": [
+        -1.5889653850759804,
+        8.38,
+        -4.890332606789679
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 3,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "mounted pole base exact deck contact",
+      "genericXZ": [
+        -1.585257181143481,
+        -4.878919928594137
+      ],
+      "actualFirstUpwardDeckBaseHit": {
+        "material": "ride_gold",
+        "distance": 0.019999992847442583,
+        "worldHit": [
+          -1.585257181143481,
+          0.8199999928474426,
+          -4.878919928594137
+        ]
+      }
+    },
+    {
+      "role": "mounted animal toy intersects real support pole",
+      "genericInteriorXYZ": [
+        3.4406695778972467,
+        2.1,
+        -3.821250692604763
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 3,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_gold"
+        ],
+        [
+          "ride_teal"
+        ],
+        [
+          "ride_blue"
+        ]
+      ]
+    },
+    {
+      "role": "same actual pole physically intersects overhead radial spoke",
+      "genericInteriorXYZ": [
+        3.4406695778972467,
+        8.38,
+        -3.821250692604763
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "mounted pole base exact deck contact",
+      "genericXZ": [
+        3.4326400106209403,
+        -3.812332954699034
+      ],
+      "actualFirstUpwardDeckBaseHit": {
+        "material": "ride_wood_deck",
+        "distance": 0.019999992847442565,
+        "worldHit": [
+          3.4326400106209403,
+          0.8199999928474426,
+          -3.812332954699034
+        ]
+      }
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        8.209999999999999,
+        7.37,
+        0.0
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        6.6420295238183185,
+        7.37,
+        4.825716921321204
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        2.5370295238183185,
+        7.37,
+        7.80817399878321
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 3,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        -2.5370295238183176,
+        7.37,
+        7.808173998783211
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        -6.642029523818318,
+        7.37,
+        4.825716921321205
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        -8.209999999999999,
+        7.37,
+        1.0054350220999769e-15
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        -6.642029523818319,
+        7.37,
+        -4.825716921321203
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        -2.5370295238183194,
+        7.37,
+        -7.80817399878321
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 3,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        2.5370295238183167,
+        7.37,
+        -7.808173998783211
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    },
+    {
+      "role": "outer carousel eave post physically intersects radial roof rafter",
+      "genericInteriorXYZ": [
+        6.642029523818318,
+        7.37,
+        -4.825716921321206
+      ],
+      "actualSeparateClosedComponentsContainingPoint": 2,
+      "actualMaterialsOfComponents": [
+        [
+          "ride_wood_dark"
+        ],
+        [
+          "ride_gold"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "Five original generic large independent civic architecture assemblies in conventional local metres. No project source geometry, fit, identifiers or placement; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 175532,
+  "bytes": 18539372,
+  "models": [
+    {
+      "file": "monumental-wind-bell-courtyard-and-bronze-frame.glb",
+      "sha256": "126d556fd2cff30ef54777ecf2f7e66cb8723c5e4d51a76d7eea4571efff6943",
+      "triangles": 31700,
+      "bytes": 3549084,
+      "localBounds": [
+        [
+          -13.5,
+          -0.30000001192092896,
+          -13.5
+        ],
+        [
+          13.5,
+          8.510000228881836,
+          13.5
+        ]
+      ],
+      "materials": 17
+    },
+    {
+      "file": "maritime-memory-key-mast-and-sheltered-frontage.glb",
+      "sha256": "58d204355e38b90f90b7f3654e7f5250c9c0a3f876111250c5fb2b2bcf21cf40",
+      "triangles": 23992,
+      "bytes": 2562960,
+      "localBounds": [
+        [
+          -11.25,
+          -0.30000001192092896,
+          -9.5
+        ],
+        [
+          11.25,
+          14.800000190734863,
+          9.5
+        ]
+      ],
+      "materials": 14
+    },
+    {
+      "file": "elevated-rope-loft-underterrace-crossing-frontage.glb",
+      "sha256": "d4716818b8b791bd02503a8f09392667511258ff457578f96acbcd07d458ee2f",
+      "triangles": 22148,
+      "bytes": 2039512,
+      "localBounds": [
+        [
+          -18.225000381469727,
+          -0.30000001192092896,
+          -5.840000152587891
+        ],
+        [
+          14.800000190734863,
+          11.082406997680664,
+          6.114999771118164
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "tall-machine-hall-clear-aisle-and-vent-monitor.glb",
+      "sha256": "222da654363e9ef678ba94dda01c0ac69109810c9d887930b8c715daab40df98",
+      "triangles": 39504,
+      "bytes": 2986920,
+      "localBounds": [
+        [
+          -17.917566299438477,
+          -0.30000001192092896,
+          -10.399999618530273
+        ],
+        [
+          17.917566299438477,
+          16.329999923706055,
+          10.399999618530273
+        ]
+      ],
+      "materials": 13
+    },
+    {
+      "file": "complete-static-carousel-six-original-animal-rides.glb",
+      "sha256": "edc0c2b740f0dda2c1879f1bd4d8484a5b9acbdc0dfc4d12ed141f23899dadb5",
+      "triangles": 58188,
+      "bytes": 7400896,
+      "localBounds": [
+        [
+          -10.0,
+          -0.30000001192092896,
+          -9.800000190734863
+        ],
+        [
+          9.800000190734863,
+          11.149999618530273,
+          9.800000190734863
+        ]
+      ],
+      "materials": 18
+    }
+  ]
+}

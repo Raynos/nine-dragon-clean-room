@@ -1,0 +1,2312 @@
+{
+  "scope": "Actual independent static geometry positive-volume closed primitive attachment witnesses at freely chosen generic local positions; no engineering or original source placement/gameplay claim.",
+  "actualModelCount": 4,
+  "actualClosedComponentOverlapWitnesses": 118,
+  "actualClosedComponentOverlapWitnessesPassed": 118,
+  "models": [
+    {
+      "file": "monumental-wind-bell-courtyard-and-bronze-frame.glb",
+      "actualModelSHA256": "126d556fd2cff30ef54777ecf2f7e66cb8723c5e4d51a76d7eea4571efff6943",
+      "actualPositiveVolumeWitnesses": 26,
+      "actualPositiveVolumeWitnessesPassed": 26,
+      "results": [
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            10.656591467573348,
+            7.31,
+            4.213100960820127
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            10.164424524119834,
+            7.31,
+            5.179032974504354
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            9.672257580666319,
+            7.31,
+            6.1449649881885815
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            8.833100960820127,
+            7.31,
+            7.299964988188581
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            8.066532974504355,
+            7.31,
+            8.066532974504355
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            7.299964988188581,
+            7.31,
+            8.833100960820127
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            6.144964988188581,
+            7.31,
+            9.672257580666319
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            5.179032974504354,
+            7.31,
+            10.164424524119834
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            4.213100960820128,
+            7.31,
+            10.656591467573348
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            2.855317028024515,
+            7.31,
+            11.097762210567218
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            1.7845731425153222,
+            7.31,
+            11.267351381604513
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            0.7138292570061293,
+            7.31,
+            11.436940552641806
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -0.713829257006128,
+            7.31,
+            11.436940552641806
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -1.7845731425153208,
+            7.31,
+            11.267351381604513
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -2.8553170280245137,
+            7.31,
+            11.09776221056722
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -4.213100960820126,
+            7.31,
+            10.65659146757335
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -5.179032974504353,
+            7.31,
+            10.164424524119834
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -6.14496498818858,
+            7.31,
+            9.672257580666319
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -7.299964988188579,
+            7.31,
+            8.833100960820127
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -8.066532974504353,
+            7.31,
+            8.066532974504355
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -8.833100960820127,
+            7.31,
+            7.299964988188581
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -9.672257580666319,
+            7.31,
+            6.1449649881885815
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -10.164424524119834,
+            7.31,
+            5.179032974504355
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "small suspended bell upper hanger intersects actual timber frame",
+          "genericInteriorXYZ": [
+            -10.656591467573348,
+            7.31,
+            4.213100960820128
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "trestle_darkwood"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "great bell center cap to supporting bronze pole",
+          "genericInteriorXYZ": [
+            0.035,
+            7.08,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "bell_bronze_deep"
+            ],
+            [
+              "bell_brass_warm"
+            ],
+            [
+              "bell_green_patina"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "great bell center pole into roof crossbeam",
+          "genericInteriorXYZ": [
+            0.035,
+            8.22,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "trestle_darkwood"
+            ],
+            [
+              "bell_green_patina"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "maritime-memory-key-mast-and-sheltered-frontage.glb",
+      "actualModelSHA256": "58d204355e38b90f90b7f3654e7f5250c9c0a3f876111250c5fb2b2bcf21cf40",
+      "actualPositiveVolumeWitnesses": 56,
+      "actualPositiveVolumeWitnessesPassed": 56,
+      "results": [
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.22,
+            7.0,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            4.3149999999999995,
+            7.0,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.1371677564089214,
+            7.0,
+            0.17200292614296656
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            2.690358495020435,
+            7.0,
+            3.3736028468495483
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.048954605470389156,
+            7.0,
+            0.21448414068000118
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -0.9601778300214963,
+            7.0,
+            4.206813941064569
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.1982131509385322,
+            7.0,
+            0.09545442260586282
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -3.8876806649989377,
+            7.0,
+            1.8722083342922635
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.1982131509385322,
+            7.0,
+            -0.09545442260586276
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -3.887680664998938,
+            7.0,
+            -1.8722083342922626
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.04895460547038921,
+            7.0,
+            -0.21448414068000118
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -0.9601778300214974,
+            7.0,
+            -4.206813941064569
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.13716775640892134,
+            7.0,
+            -0.17200292614296658
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            2.6903584950204342,
+            7.0,
+            -3.3736028468495487
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.22,
+            9.35,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            3.415,
+            9.35,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.1371677564089214,
+            9.35,
+            0.17200292614296656
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            2.129217673347575,
+            9.35,
+            2.6699545126283217
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.048954605470389156,
+            9.35,
+            0.21448414068000118
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -0.7599089894608134,
+            9.35,
+            3.329378820100928
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.1982131509385322,
+            9.35,
+            0.09545442260586282
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -3.076808683886761,
+            9.35,
+            1.4817129690864614
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.1982131509385322,
+            9.35,
+            -0.09545442260586276
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -3.076808683886761,
+            9.35,
+            -1.4817129690864606
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.04895460547038921,
+            9.35,
+            -0.21448414068000118
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -0.7599089894608143,
+            9.35,
+            -3.329378820100928
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.13716775640892134,
+            9.35,
+            -0.17200292614296658
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            2.1292176733475743,
+            9.35,
+            -2.669954512628322
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.22,
+            11.65,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            2.485,
+            11.65,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.1371677564089214,
+            11.65,
+            0.17200292614296656
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            1.549372157618953,
+            11.65,
+            1.942851233933054
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.048954605470389156,
+            11.65,
+            0.21448414068000118
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -0.5529645208814411,
+            11.65,
+            2.4226958617718317
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.1982131509385322,
+            11.65,
+            0.09545442260586282
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -2.2389076367375114,
+            11.65,
+            1.078201091707132
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.1982131509385322,
+            11.65,
+            -0.09545442260586276
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -2.2389076367375114,
+            11.65,
+            -1.0782010917071316
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.04895460547038921,
+            11.65,
+            -0.21448414068000118
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -0.5529645208814418,
+            11.65,
+            -2.4226958617718317
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.13716775640892134,
+            11.65,
+            -0.17200292614296658
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            1.5493721576189523,
+            11.65,
+            -1.9428512339330541
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.22,
+            13.55,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            1.5250000000000001,
+            13.55,
+            0.0
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.1371677564089214,
+            13.55,
+            0.17200292614296656
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            0.9508219478345689,
+            13.55,
+            1.1922930107637455
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.048954605470389156,
+            13.55,
+            0.21448414068000118
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -0.3393444242833794,
+            13.55,
+            1.486765066077281
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.1982131509385322,
+            13.55,
+            0.09545442260586282
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -1.373977523551189,
+            13.55,
+            0.6616727021542763
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.1982131509385322,
+            13.55,
+            -0.09545442260586276
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -1.3739775235511893,
+            13.55,
+            -0.661672702154276
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            -0.04895460547038921,
+            13.55,
+            -0.21448414068000118
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            -0.3393444242833798,
+            13.55,
+            -1.486765066077281
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory hoop spoke actually intersects old timber mast",
+          "genericInteriorXYZ": [
+            0.13716775640892134,
+            13.55,
+            -0.17200292614296658
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "key_aged_shipwood"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "memory spoke intersects actual metal annular hoop",
+          "genericInteriorXYZ": [
+            0.9508219478345685,
+            13.55,
+            -1.1922930107637457
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ],
+            [
+              "key_maritime_iron"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "elevated-rope-loft-underterrace-crossing-frontage.glb",
+      "actualModelSHA256": "d4716818b8b791bd02503a8f09392667511258ff457578f96acbcd07d458ee2f",
+      "actualPositiveVolumeWitnesses": 16,
+      "actualPositiveVolumeWitnessesPassed": 16,
+      "results": [
+        {
+          "role": "elevated rope-loft rear extension intersects sloping timber rafter",
+          "genericInteriorXYZ": [
+            -13.9,
+            10.82069943289225,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "sloped timber rafter intersects actual roof skin",
+          "genericInteriorXYZ": [
+            -13.9,
+            10.85538123982421,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "elevated rope-loft rear extension intersects sloping timber rafter",
+          "genericInteriorXYZ": [
+            -9.0,
+            10.82069943289225,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "sloped timber rafter intersects actual roof skin",
+          "genericInteriorXYZ": [
+            -9.0,
+            10.799357541899443,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "elevated rope-loft rear extension intersects sloping timber rafter",
+          "genericInteriorXYZ": [
+            -6.0,
+            10.82069943289225,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "sloped timber rafter intersects actual roof skin",
+          "genericInteriorXYZ": [
+            -6.0,
+            10.741357541899443,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "elevated rope-loft rear extension intersects sloping timber rafter",
+          "genericInteriorXYZ": [
+            -2.8,
+            10.82069943289225,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "sloped timber rafter intersects actual roof skin",
+          "genericInteriorXYZ": [
+            -2.8,
+            10.828357541899443,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "elevated rope-loft rear extension intersects sloping timber rafter",
+          "genericInteriorXYZ": [
+            2.8,
+            10.82069943289225,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "sloped timber rafter intersects actual roof skin",
+          "genericInteriorXYZ": [
+            2.8,
+            10.828357541899443,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "elevated rope-loft rear extension intersects sloping timber rafter",
+          "genericInteriorXYZ": [
+            6.0,
+            10.82069943289225,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "sloped timber rafter intersects actual roof skin",
+          "genericInteriorXYZ": [
+            6.0,
+            10.741357541899443,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "elevated rope-loft rear extension intersects sloping timber rafter",
+          "genericInteriorXYZ": [
+            9.0,
+            10.82069943289225,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "sloped timber rafter intersects actual roof skin",
+          "genericInteriorXYZ": [
+            9.0,
+            10.799357541899443,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "elevated rope-loft rear extension intersects sloping timber rafter",
+          "genericInteriorXYZ": [
+            13.9,
+            10.82069943289225,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "sloped timber rafter intersects actual roof skin",
+          "genericInteriorXYZ": [
+            13.9,
+            10.85538123982421,
+            4.76
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 3,
+          "actualMaterialsOfComponents": [
+            [
+              "rope_loft_dark"
+            ],
+            [
+              "rope_loft_gold"
+            ],
+            [
+              "key_roof_green",
+              "rope_loft_tin"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "tall-machine-hall-clear-aisle-and-vent-monitor.glb",
+      "actualModelSHA256": "222da654363e9ef678ba94dda01c0ac69109810c9d887930b8c715daab40df98",
+      "actualPositiveVolumeWitnesses": 20,
+      "actualPositiveVolumeWitnessesPassed": 20,
+      "results": [
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            -5.45,
+            2.5765499999999997,
+            -8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            -5.45,
+            4.2846,
+            -5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            -5.45,
+            2.5765499999999997,
+            8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            -5.45,
+            4.2846,
+            5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            0.0,
+            2.5765499999999997,
+            -8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            0.0,
+            4.2846,
+            -5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            0.0,
+            2.5765499999999997,
+            8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            0.0,
+            4.2846,
+            5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            5.45,
+            2.5765499999999997,
+            -8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            5.45,
+            4.2846,
+            -5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            5.45,
+            2.5765499999999997,
+            8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            5.45,
+            4.2846,
+            5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            10.9,
+            2.5765499999999997,
+            -8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            10.9,
+            4.2846,
+            -5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            10.9,
+            2.5765499999999997,
+            8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            10.9,
+            4.2846,
+            5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            16.3,
+            2.5765499999999997,
+            -8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            16.3,
+            4.2846,
+            -5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps main grounded exterior post",
+          "genericInteriorXYZ": [
+            16.3,
+            2.5765499999999997,
+            8.754850000000001
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_green_steel"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "machine hall gallery brace overlaps actual cast gallery slab",
+          "genericInteriorXYZ": [
+            16.3,
+            4.2846,
+            5.850199999999999
+          ],
+          "actualSeparateClosedComponentsContainingPoint": 2,
+          "actualMaterialsOfComponents": [
+            [
+              "firehall_tan_cast"
+            ],
+            [
+              "firehall_green_steel"
+            ]
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "status": "PASS"
+}
