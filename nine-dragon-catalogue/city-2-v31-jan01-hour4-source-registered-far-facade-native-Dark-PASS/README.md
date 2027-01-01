@@ -1,0 +1,9 @@
+# Registered physical FAR facade – actual native phone optical proof
+
+This is a separate runtime subset experiment over the existing city, not a new building, mesh, installed window, integration or gameplay claim. The original authored Tea Terraces camera, original phone-thin FAR and stock near source, actual source WebGPU MSAA4, Dark, and original grade were retained. Dressed district replacements were not loaded. The source shader intentionally replaces nominal synthetic distant apertures only within an independently verified physical source registered face/coverage scope. Original native geometry and auxiliary GPU data remained byte-exact.
+
+All 367,420 independently eligible original raw samples changed, with zero outside sample modification and no raw alpha changes. Raw stock/repeat/no-op/restore and repeated candidate matched exactly; final Dark display changes totaled 97,875 pixels, 87,892 at >=8 RGB, of which 650 extended beyond raw pixel eligibility due to postprocess neighborhoods. Final candidate repeat and original restore were identical. Original physical source window, fixture, layout, collision and potential emitter identities are preserved; this deliberately does not claim original synthetic nominal optical pixel preservation.
+
+Visual observation: the large existing distant housing facade reads substantially cleaner and lighter. The stock neighborhood retains richer accumulated weathering and accent color; the candidate is too smooth and should not be considered final art direction. Follow-up should use retained physical register with controlled original weathering, darker window reveals, stronger color accents and scalable source-cell semantic records. The far city behind is intentionally unchanged in this localized proof.
+
+No private source registry, source code, capture images, raw buffers, or source coordinates accompany this aggregate-only receipt.
