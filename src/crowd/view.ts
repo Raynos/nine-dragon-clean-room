@@ -242,12 +242,14 @@ export class CrowdView {
         }
       }
       if (!x.inSight || !kit || (PHONE && !b && figures >= FEWER)) continue;
-      // A phone needs no duplicate figure for mirrors. Keep what a close
-      // resident holds, or the buyer sees a hand cupped around empty air.
-      if (PHONE && b && this.o.night) { if (!this.o.heldOnPhone && !(player && close)) continue; }
-      else kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
+      // A phone needs no duplicate figure for mirrors. Keep small props close
+      // up. The shoulder pole and baskets span the porter's whole silhouette,
+      // even on a distant figure, so keep them on the plainer body in between.
+      const phoneBody = PHONE && b && this.o.night;
+      if (!phoneBody) kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
       if (!b) figures++;
       if (things) for (const t of a.holds ?? []) {
+        if (phoneBody && !this.o.heldOnPhone && !(player && (close || t === 'pole'))) continue;
         if (onHead(t)) {
           if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + x.beat, tall, this.palm));
         } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) {
