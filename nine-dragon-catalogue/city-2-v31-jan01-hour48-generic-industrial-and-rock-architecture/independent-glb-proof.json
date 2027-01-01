@@ -1,0 +1,122 @@
+[
+  {
+    "file": "tall-brick-industrial-engine-house-facade-shell-with-two-full-glazing-bands.glb",
+    "sha256": "2d8575a4982b63f865c0b56d8756080d04578bab4654105d9ca7131fa185088c",
+    "triangles": 4984,
+    "bytes": 1399488,
+    "materialPrimitives": 7,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.104999542236328,
+        0.0,
+        -3.4600000381469727
+      ],
+      [
+        9.104999542236328,
+        19.010000228881836,
+        3.4600000381469727
+      ]
+    ]
+  },
+  {
+    "file": "massive-soot-brick-forge-service-wall-and-fixed-deep-canopy-shaft-opening.glb",
+    "sha256": "ed518f3bd235e2e4d692e9c90417d464069e7581e239b9d7a3ada042455d50fe",
+    "triangles": 1060,
+    "bytes": 841284,
+    "materialPrimitives": 6,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999999403953552,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.489999771118164,
+        0.0,
+        -4.170000076293945
+      ],
+      [
+        10.489999771118164,
+        11.744999885559082,
+        4.364999771118164
+      ]
+    ]
+  },
+  {
+    "file": "paired-offset-rock-cut-pedestrian-stair-mouth-portal-banks-and-wet-mineral-fill.glb",
+    "sha256": "724c6d21bd0a6b90ceb99e02ab5a1d3aa9a3821c383b4821cd2f235c1901b437",
+    "triangles": 1316,
+    "bytes": 582692,
+    "materialPrimitives": 3,
+    "embeddedTextures": 6,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.800000190734863,
+        0.0,
+        -4.449999809265137
+      ],
+      [
+        9.800000190734863,
+        8.045000076293945,
+        5.039999961853027
+      ]
+    ]
+  },
+  {
+    "file": "monumental-four-aisle-rock-barrack-hall-with-open-structural-gallery-bays.glb",
+    "sha256": "5300481c2f7e25fb007934ccfd3a5cf48888de93f18fa84f32ea6d762b1769d9",
+    "triangles": 8120,
+    "bytes": 1748572,
+    "materialPrimitives": 6,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.15999984741211,
+        0.0,
+        -8.15999984741211
+      ],
+      [
+        12.15999984741211,
+        10.904999732971191,
+        8.149999618530273
+      ]
+    ]
+  },
+  {
+    "file": "fixed-heavy-cliff-edge-timber-ancillary-shed-and-cantilevered-deck-structure.glb",
+    "sha256": "0d9fb07964ce744eed6d2c384aa9cd62ddbe87686bb8e40ddba5a988919dec1d",
+    "triangles": 4396,
+    "bytes": 1000296,
+    "materialPrimitives": 6,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.199999809265137,
+        0.0,
+        -4.300000190734863
+      ],
+      [
+        8.199999809265137,
+        10.417580604553223,
+        4.300000190734863
+      ]
+    ]
+  }
+]

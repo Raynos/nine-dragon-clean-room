@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored major architecture and route art assemblies in generic local metres, no source geometry, exact source dimensions, placement or installation; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 49144,
+  "bytes": 6832316,
+  "models": [
+    {
+      "file": "suspended-lower-cellar-and-static-service-shaft-shell.glb",
+      "sha256": "9dda4ef1e244ad4bae2045158b7d728a96819c796af62dbf18f3e99bd9b6a474",
+      "triangles": 5592,
+      "bytes": 939324,
+      "localBounds": [
+        [
+          -13.100000381469727,
+          -0.30000001192092896,
+          -8.229999542236328
+        ],
+        [
+          13.100000381469727,
+          8.475000381469727,
+          8.229999542236328
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "ascending-curved-clinic-inner-route-and-recessed-bay-bank.glb",
+      "sha256": "c5e1a7618fee9dee8f1aac57a615a59da48a0c2c55148c80de0ccbc3827c28ea",
+      "triangles": 13696,
+      "bytes": 1508280,
+      "localBounds": [
+        [
+          -20.01956558227539,
+          -0.30000001192092896,
+          2.9356274604797363
+        ],
+        [
+          23.506378173828125,
+          8.3100004196167,
+          24.19770050048828
+        ]
+      ],
+      "materials": 8
+    },
+    {
+      "file": "red-gold-fixed-receiving-terminal-landing-and-terrace.glb",
+      "sha256": "67f6721cb916819ccf93dda698f4da2f9385a19664d726ca46409e5ec22de197",
+      "triangles": 9204,
+      "bytes": 1128352,
+      "localBounds": [
+        [
+          -14.100000381469727,
+          -0.30000001192092896,
+          -10.399999618530273
+        ],
+        [
+          14.100000381469727,
+          7.809999942779541,
+          10.399999618530273
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "lower-roof-loft-and-water-storage-tier-with-double-stair.glb",
+      "sha256": "7d9e6c5e705a0b3a4ce92bd70aece7365bfae51c66b21f68641082d27d8e8aaa",
+      "triangles": 11996,
+      "bytes": 1981984,
+      "localBounds": [
+        [
+          -14.600000381469727,
+          -0.30000001192092896,
+          -14.199999809265137
+        ],
+        [
+          14.600000381469727,
+          11.494999885559082,
+          14.199999809265137
+        ]
+      ],
+      "materials": 22
+    },
+    {
+      "file": "upper-hanging-transfer-platform-and-fixed-lookout-anchors.glb",
+      "sha256": "f5a14322152a6abca04a0cdddcbf577d2f8bc5df56fa2771b85761d2d03fb655",
+      "triangles": 8656,
+      "bytes": 1274376,
+      "localBounds": [
+        [
+          -11.800000190734863,
+          -0.30000001192092896,
+          -8.25
+        ],
+        [
+          11.800000190734863,
+          18.492000579833984,
+          8.890000343322754
+        ]
+      ],
+      "materials": 13
+    }
+  ]
+}

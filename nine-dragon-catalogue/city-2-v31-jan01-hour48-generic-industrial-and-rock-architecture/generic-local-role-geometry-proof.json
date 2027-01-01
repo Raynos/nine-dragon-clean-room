@@ -1,0 +1,5793 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "tall-brick-industrial-engine-house-facade-shell-with-two-full-glazing-bands.glb",
+      "actualSHA256": "2d8575a4982b63f865c0b56d8756080d04578bab4654105d9ca7131fa185088c",
+      "tests": [
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            -1.15,
+            1.2,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            -1.25,
+            1.0999999999999999,
+            -1.5
+          ],
+          "localMax": [
+            -1.0499999999999998,
+            1.3,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            -1.15,
+            2.8,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            -1.25,
+            2.6999999999999997,
+            -1.5
+          ],
+          "localMax": [
+            -1.0499999999999998,
+            2.9,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            -1.15,
+            4.15,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            -1.25,
+            4.050000000000001,
+            -1.5
+          ],
+          "localMax": [
+            -1.0499999999999998,
+            4.25,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous foundation floor under industrial entry",
+          "localOrigin": [
+            -1.15,
+            1.12,
+            -0.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            0.0,
+            1.2,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            -0.1,
+            1.0999999999999999,
+            -1.5
+          ],
+          "localMax": [
+            0.1,
+            1.3,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            0.0,
+            2.8,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            -0.1,
+            2.6999999999999997,
+            -1.5
+          ],
+          "localMax": [
+            0.1,
+            2.9,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            0.0,
+            4.15,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            -0.1,
+            4.050000000000001,
+            -1.5
+          ],
+          "localMax": [
+            0.1,
+            4.25,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous foundation floor under industrial entry",
+          "localOrigin": [
+            0.0,
+            1.12,
+            -0.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            1.15,
+            1.2,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            1.0499999999999998,
+            1.0999999999999999,
+            -1.5
+          ],
+          "localMax": [
+            1.25,
+            1.3,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            1.15,
+            2.8,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            1.0499999999999998,
+            2.6999999999999997,
+            -1.5
+          ],
+          "localMax": [
+            1.25,
+            2.9,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed deep industrial entrance to room",
+          "localOrigin": [
+            1.15,
+            4.15,
+            3.7
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual open lower industrial entry passage",
+          "localMin": [
+            1.0499999999999998,
+            4.050000000000001,
+            -1.5
+          ],
+          "localMax": [
+            1.25,
+            4.25,
+            3.02
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual continuous foundation floor under industrial entry",
+          "localOrigin": [
+            1.15,
+            1.12,
+            -0.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.92,
+            6.13,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.92,
+            7.45,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.92,
+            8.82,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.92,
+            12.99,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.92,
+            14.31,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.92,
+            15.68,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.1,
+            6.13,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.1,
+            7.45,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.1,
+            8.82,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.1,
+            12.99,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.1,
+            14.31,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -5.1,
+            15.68,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -0.64,
+            6.13,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -0.64,
+            7.45,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -0.64,
+            8.82,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -0.64,
+            12.99,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -0.64,
+            14.31,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            -0.64,
+            15.68,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            0.64,
+            6.13,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            0.64,
+            7.45,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            0.64,
+            8.82,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            0.64,
+            12.99,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            0.64,
+            14.31,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            0.64,
+            15.68,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-warm-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.1,
+            6.13,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.1,
+            7.45,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.1,
+            8.82,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.1,
+            12.99,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.1,
+            14.31,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.1,
+            15.68,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.92,
+            6.13,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.92,
+            7.45,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.92,
+            8.82,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.92,
+            12.99,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.92,
+            14.31,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual tall physical recessed industrial window pane or structural muntin",
+          "localOrigin": [
+            5.92,
+            15.68,
+            3.71
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.9,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "industrial-weathered-jade-iron",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            -5.0,
+            5.3999999999999995,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            -5.0,
+            11.66,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            -5.0,
+            17.98,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            -2.0,
+            5.3999999999999995,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            -2.0,
+            11.66,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            -2.0,
+            17.98,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            2.0,
+            5.3999999999999995,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            2.0,
+            11.66,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            2.0,
+            17.98,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            5.0,
+            5.3999999999999995,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            5.0,
+            11.66,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual full deep industrial floor bearing plate",
+          "localOrigin": [
+            5.0,
+            17.98,
+            -0.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-damp-stone",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "massive-soot-brick-forge-service-wall-and-fixed-deep-canopy-shaft-opening.glb",
+      "actualSHA256": "ed518f3bd235e2e4d692e9c90417d464069e7581e239b9d7a3ada042455d50fe",
+      "tests": [
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            -1.9,
+            1.22,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -2.0,
+            1.14,
+            -2.3
+          ],
+          "localMax": [
+            -1.7999999999999998,
+            1.3,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            -1.9,
+            3.2,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -2.0,
+            3.12,
+            -2.3
+          ],
+          "localMax": [
+            -1.7999999999999998,
+            3.2800000000000002,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            -1.9,
+            5.8,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -2.0,
+            5.72,
+            -2.3
+          ],
+          "localMax": [
+            -1.7999999999999998,
+            5.88,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            -1.9,
+            7.4,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -2.0,
+            7.32,
+            -2.3
+          ],
+          "localMax": [
+            -1.7999999999999998,
+            7.48,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true forge entry foundation floor",
+          "localOrigin": [
+            -1.9,
+            1.23,
+            -0.38
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "forge-dark-basal-stone",
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            -0.8,
+            1.22,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -0.9,
+            1.14,
+            -2.3
+          ],
+          "localMax": [
+            -0.7000000000000001,
+            1.3,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            -0.8,
+            3.2,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -0.9,
+            3.12,
+            -2.3
+          ],
+          "localMax": [
+            -0.7000000000000001,
+            3.2800000000000002,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            -0.8,
+            5.8,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -0.9,
+            5.72,
+            -2.3
+          ],
+          "localMax": [
+            -0.7000000000000001,
+            5.88,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            -0.8,
+            7.4,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -0.9,
+            7.32,
+            -2.3
+          ],
+          "localMax": [
+            -0.7000000000000001,
+            7.48,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true forge entry foundation floor",
+          "localOrigin": [
+            -0.8,
+            1.23,
+            -0.38
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "forge-dark-basal-stone",
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            0.0,
+            1.22,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -0.1,
+            1.14,
+            -2.3
+          ],
+          "localMax": [
+            0.1,
+            1.3,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            0.0,
+            3.2,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -0.1,
+            3.12,
+            -2.3
+          ],
+          "localMax": [
+            0.1,
+            3.2800000000000002,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            0.0,
+            5.8,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -0.1,
+            5.72,
+            -2.3
+          ],
+          "localMax": [
+            0.1,
+            5.88,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            0.0,
+            7.4,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            -0.1,
+            7.32,
+            -2.3
+          ],
+          "localMax": [
+            0.1,
+            7.48,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true forge entry foundation floor",
+          "localOrigin": [
+            0.0,
+            1.23,
+            -0.38
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "forge-dark-basal-stone",
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            0.8,
+            1.22,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            0.7000000000000001,
+            1.14,
+            -2.3
+          ],
+          "localMax": [
+            0.9,
+            1.3,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            0.8,
+            3.2,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            0.7000000000000001,
+            3.12,
+            -2.3
+          ],
+          "localMax": [
+            0.9,
+            3.2800000000000002,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            0.8,
+            5.8,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            0.7000000000000001,
+            5.72,
+            -2.3
+          ],
+          "localMax": [
+            0.9,
+            5.88,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            0.8,
+            7.4,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            0.7000000000000001,
+            7.32,
+            -2.3
+          ],
+          "localMax": [
+            0.9,
+            7.48,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true forge entry foundation floor",
+          "localOrigin": [
+            0.8,
+            1.23,
+            -0.38
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "forge-dark-basal-stone",
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            1.9,
+            1.22,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            1.7999999999999998,
+            1.14,
+            -2.3
+          ],
+          "localMax": [
+            2.0,
+            1.3,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            1.9,
+            3.2,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            1.7999999999999998,
+            3.12,
+            -2.3
+          ],
+          "localMax": [
+            2.0,
+            3.2800000000000002,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            1.9,
+            5.8,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            1.7999999999999998,
+            5.72,
+            -2.3
+          ],
+          "localMax": [
+            2.0,
+            5.88,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual tall forge service shaft opening architectural clearance",
+          "localOrigin": [
+            1.9,
+            7.4,
+            2.96
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 5.8,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual tall open forge central portal volume",
+          "localMin": [
+            1.7999999999999998,
+            7.32,
+            -2.3
+          ],
+          "localMax": [
+            2.0,
+            7.48,
+            2.04
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual true forge entry foundation floor",
+          "localOrigin": [
+            1.9,
+            1.23,
+            -0.38
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "forge-dark-basal-stone",
+          "passed": true
+        },
+        {
+          "test": "actual separate side recessed forge industrial pane",
+          "localOrigin": [
+            -6.42,
+            1.78,
+            2.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-dark-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate side recessed forge industrial pane",
+          "localOrigin": [
+            -6.42,
+            3.72,
+            2.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-dark-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate side recessed forge industrial pane",
+          "localOrigin": [
+            -5.2,
+            1.78,
+            2.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-dark-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate side recessed forge industrial pane",
+          "localOrigin": [
+            -5.2,
+            3.72,
+            2.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-dark-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate side recessed forge industrial pane",
+          "localOrigin": [
+            5.2,
+            1.78,
+            2.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-dark-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate side recessed forge industrial pane",
+          "localOrigin": [
+            5.2,
+            3.72,
+            2.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-dark-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate side recessed forge industrial pane",
+          "localOrigin": [
+            6.42,
+            1.78,
+            2.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-dark-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual separate side recessed forge industrial pane",
+          "localOrigin": [
+            6.42,
+            3.72,
+            2.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "industrial-dark-glazed-panel",
+          "passed": true
+        },
+        {
+          "test": "actual broad high fixed industrial canopy overhead",
+          "localOrigin": [
+            -6.0,
+            8.6,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "forge-aged-oxidized-panel",
+          "passed": true
+        },
+        {
+          "test": "actual broad high fixed industrial canopy overhead",
+          "localOrigin": [
+            -6.0,
+            8.6,
+            3.45
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "forge-aged-oxidized-panel",
+          "passed": true
+        },
+        {
+          "test": "actual broad high fixed industrial canopy overhead",
+          "localOrigin": [
+            -2.0,
+            8.6,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "forge-aged-oxidized-panel",
+          "passed": true
+        },
+        {
+          "test": "actual broad high fixed industrial canopy overhead",
+          "localOrigin": [
+            -2.0,
+            8.6,
+            3.45
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "forge-aged-oxidized-panel",
+          "passed": true
+        },
+        {
+          "test": "actual broad high fixed industrial canopy overhead",
+          "localOrigin": [
+            2.0,
+            8.6,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "forge-aged-oxidized-panel",
+          "passed": true
+        },
+        {
+          "test": "actual broad high fixed industrial canopy overhead",
+          "localOrigin": [
+            2.0,
+            8.6,
+            3.45
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "forge-aged-oxidized-panel",
+          "passed": true
+        },
+        {
+          "test": "actual broad high fixed industrial canopy overhead",
+          "localOrigin": [
+            6.0,
+            8.6,
+            2.4
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "forge-aged-oxidized-panel",
+          "passed": true
+        },
+        {
+          "test": "actual broad high fixed industrial canopy overhead",
+          "localOrigin": [
+            6.0,
+            8.6,
+            3.45
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "forge-aged-oxidized-panel",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "paired-offset-rock-cut-pedestrian-stair-mouth-portal-banks-and-wet-mineral-fill.glb",
+      "actualSHA256": "724c6d21bd0a6b90ceb99e02ab5a1d3aa9a3821c383b4821cd2f235c1901b437",
+      "tests": [
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -6.25,
+            1.15,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -6.33,
+            1.0699999999999998,
+            -3.0
+          ],
+          "localMax": [
+            -6.17,
+            1.23,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -6.25,
+            2.1,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -6.33,
+            2.02,
+            -3.0
+          ],
+          "localMax": [
+            -6.17,
+            2.18,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -6.25,
+            3.55,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -6.33,
+            3.4699999999999998,
+            -3.0
+          ],
+          "localMax": [
+            -6.17,
+            3.63,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full depth pedestrian portal floor",
+          "localOrigin": [
+            -6.25,
+            1.0,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rock-cut-dark-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous dressed stone portal arch overhead",
+          "localOrigin": [
+            -6.25,
+            2.95,
+            2.9
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -5.4,
+            1.15,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -5.48,
+            1.0699999999999998,
+            -3.0
+          ],
+          "localMax": [
+            -5.32,
+            1.23,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -5.4,
+            2.1,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -5.48,
+            2.02,
+            -3.0
+          ],
+          "localMax": [
+            -5.32,
+            2.18,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -5.4,
+            3.55,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -5.48,
+            3.4699999999999998,
+            -3.0
+          ],
+          "localMax": [
+            -5.32,
+            3.63,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full depth pedestrian portal floor",
+          "localOrigin": [
+            -5.4,
+            1.0,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rock-cut-dark-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous dressed stone portal arch overhead",
+          "localOrigin": [
+            -5.4,
+            2.95,
+            2.9
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rock-cut-wet-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -4.0,
+            1.15,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -4.08,
+            1.0699999999999998,
+            -3.0
+          ],
+          "localMax": [
+            -3.92,
+            1.23,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -4.0,
+            2.1,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -4.08,
+            2.02,
+            -3.0
+          ],
+          "localMax": [
+            -3.92,
+            2.18,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -4.0,
+            3.55,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -4.08,
+            3.4699999999999998,
+            -3.0
+          ],
+          "localMax": [
+            -3.92,
+            3.63,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full depth pedestrian portal floor",
+          "localOrigin": [
+            -4.0,
+            1.0,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rock-cut-dark-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous dressed stone portal arch overhead",
+          "localOrigin": [
+            -4.0,
+            2.95,
+            2.9
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rock-cut-wet-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -3.1500000000000004,
+            1.15,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -3.2300000000000004,
+            1.0699999999999998,
+            -3.0
+          ],
+          "localMax": [
+            -3.0700000000000003,
+            1.23,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -3.1500000000000004,
+            2.1,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -3.2300000000000004,
+            2.02,
+            -3.0
+          ],
+          "localMax": [
+            -3.0700000000000003,
+            2.18,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            -3.1500000000000004,
+            3.55,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            -3.2300000000000004,
+            3.4699999999999998,
+            -3.0
+          ],
+          "localMax": [
+            -3.0700000000000003,
+            3.63,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full depth pedestrian portal floor",
+          "localOrigin": [
+            -3.1500000000000004,
+            1.0,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "rock-cut-dark-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous dressed stone portal arch overhead",
+          "localOrigin": [
+            -3.1500000000000004,
+            2.95,
+            2.9
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            2.95,
+            2.6999999999999997,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            2.87,
+            2.6199999999999997,
+            -3.0
+          ],
+          "localMax": [
+            3.0300000000000002,
+            2.78,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            2.95,
+            3.65,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            2.87,
+            3.57,
+            -3.0
+          ],
+          "localMax": [
+            3.0300000000000002,
+            3.73,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            2.95,
+            5.1,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            2.87,
+            5.02,
+            -3.0
+          ],
+          "localMax": [
+            3.0300000000000002,
+            5.18,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full depth pedestrian portal floor",
+          "localOrigin": [
+            2.95,
+            2.55,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dark-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous dressed stone portal arch overhead",
+          "localOrigin": [
+            2.95,
+            4.5,
+            2.9
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            3.8,
+            2.6999999999999997,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            3.7199999999999998,
+            2.6199999999999997,
+            -3.0
+          ],
+          "localMax": [
+            3.88,
+            2.78,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            3.8,
+            3.65,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            3.7199999999999998,
+            3.57,
+            -3.0
+          ],
+          "localMax": [
+            3.88,
+            3.73,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            3.8,
+            5.1,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            3.7199999999999998,
+            5.02,
+            -3.0
+          ],
+          "localMax": [
+            3.88,
+            5.18,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full depth pedestrian portal floor",
+          "localOrigin": [
+            3.8,
+            2.55,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dark-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous dressed stone portal arch overhead",
+          "localOrigin": [
+            3.8,
+            4.5,
+            2.9
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rock-cut-wet-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            5.2,
+            2.6999999999999997,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            5.12,
+            2.6199999999999997,
+            -3.0
+          ],
+          "localMax": [
+            5.28,
+            2.78,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            5.2,
+            3.65,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            5.12,
+            3.57,
+            -3.0
+          ],
+          "localMax": [
+            5.28,
+            3.73,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            5.2,
+            5.1,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            5.12,
+            5.02,
+            -3.0
+          ],
+          "localMax": [
+            5.28,
+            5.18,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full depth pedestrian portal floor",
+          "localOrigin": [
+            5.2,
+            2.55,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dark-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous dressed stone portal arch overhead",
+          "localOrigin": [
+            5.2,
+            4.5,
+            2.9
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rock-cut-wet-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            6.05,
+            2.6999999999999997,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            5.97,
+            2.6199999999999997,
+            -3.0
+          ],
+          "localMax": [
+            6.13,
+            2.78,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            6.05,
+            3.65,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            5.97,
+            3.57,
+            -3.0
+          ],
+          "localMax": [
+            6.13,
+            3.73,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual deep open distinct-height pedestrian rock access portal",
+          "localOrigin": [
+            6.05,
+            5.1,
+            3.31
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 6.4,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual local portal clear volume under arch",
+          "localMin": [
+            5.97,
+            5.02,
+            -3.0
+          ],
+          "localMax": [
+            6.13,
+            5.18,
+            2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full depth pedestrian portal floor",
+          "localOrigin": [
+            6.05,
+            2.55,
+            -0.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dark-footing",
+          "passed": true
+        },
+        {
+          "test": "actual continuous dressed stone portal arch overhead",
+          "localOrigin": [
+            6.05,
+            4.5,
+            2.9
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.4,
+          "actualRayIntersections": 7,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual separate raised pedestrian stair step tread",
+          "localOrigin": [
+            4.5,
+            3.01,
+            4.85
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual separate raised pedestrian stair step tread",
+          "localOrigin": [
+            4.5,
+            3.01,
+            4.47
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual separate raised pedestrian stair step tread",
+          "localOrigin": [
+            4.5,
+            3.01,
+            4.09
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual separate raised pedestrian stair step tread",
+          "localOrigin": [
+            4.5,
+            3.01,
+            3.7099999999999995
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual separate raised pedestrian stair step tread",
+          "localOrigin": [
+            4.5,
+            3.01,
+            3.3299999999999996
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual separate raised pedestrian stair step tread",
+          "localOrigin": [
+            4.5,
+            3.01,
+            2.9499999999999997
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        },
+        {
+          "test": "actual separate raised pedestrian stair step tread",
+          "localOrigin": [
+            4.5,
+            3.01,
+            2.5699999999999994
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 2.8,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "rock-cut-dressed-amber",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "monumental-four-aisle-rock-barrack-hall-with-open-structural-gallery-bays.glb",
+      "actualSHA256": "5300481c2f7e25fb007934ccfd3a5cf48888de93f18fa84f32ea6d762b1769d9",
+      "tests": [
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            -9.0,
+            1.3,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            1.2,
+            -4.62
+          ],
+          "localMax": [
+            -8.9,
+            1.4000000000000001,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            1.2,
+            -0.12
+          ],
+          "localMax": [
+            -8.9,
+            1.4000000000000001,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            1.2,
+            4.38
+          ],
+          "localMax": [
+            -8.9,
+            1.4000000000000001,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            -9.0,
+            2.85,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            2.75,
+            -4.62
+          ],
+          "localMax": [
+            -8.9,
+            2.95,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            2.75,
+            -0.12
+          ],
+          "localMax": [
+            -8.9,
+            2.95,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            2.75,
+            4.38
+          ],
+          "localMax": [
+            -8.9,
+            2.95,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            -9.0,
+            4.9,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            4.800000000000001,
+            -4.62
+          ],
+          "localMax": [
+            -8.9,
+            5.0,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            4.800000000000001,
+            -0.12
+          ],
+          "localMax": [
+            -8.9,
+            5.0,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            4.800000000000001,
+            4.38
+          ],
+          "localMax": [
+            -8.9,
+            5.0,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            -9.0,
+            7.7,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            7.6000000000000005,
+            -4.62
+          ],
+          "localMax": [
+            -8.9,
+            7.8,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            7.6000000000000005,
+            -0.12
+          ],
+          "localMax": [
+            -8.9,
+            7.8,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -9.1,
+            7.6000000000000005,
+            4.38
+          ],
+          "localMax": [
+            -8.9,
+            7.8,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            -9.0,
+            1.2,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            -9.0,
+            8.5,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            -9.0,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            -9.0,
+            8.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            -9.0,
+            1.2,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            -9.0,
+            8.5,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            -3.0,
+            1.3,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            1.2,
+            -4.62
+          ],
+          "localMax": [
+            -2.9,
+            1.4000000000000001,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            1.2,
+            -0.12
+          ],
+          "localMax": [
+            -2.9,
+            1.4000000000000001,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            1.2,
+            4.38
+          ],
+          "localMax": [
+            -2.9,
+            1.4000000000000001,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            -3.0,
+            2.85,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            2.75,
+            -4.62
+          ],
+          "localMax": [
+            -2.9,
+            2.95,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            2.75,
+            -0.12
+          ],
+          "localMax": [
+            -2.9,
+            2.95,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            2.75,
+            4.38
+          ],
+          "localMax": [
+            -2.9,
+            2.95,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            -3.0,
+            4.9,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            4.800000000000001,
+            -4.62
+          ],
+          "localMax": [
+            -2.9,
+            5.0,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            4.800000000000001,
+            -0.12
+          ],
+          "localMax": [
+            -2.9,
+            5.0,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            4.800000000000001,
+            4.38
+          ],
+          "localMax": [
+            -2.9,
+            5.0,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            -3.0,
+            7.7,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            7.6000000000000005,
+            -4.62
+          ],
+          "localMax": [
+            -2.9,
+            7.8,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            7.6000000000000005,
+            -0.12
+          ],
+          "localMax": [
+            -2.9,
+            7.8,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            -3.1,
+            7.6000000000000005,
+            4.38
+          ],
+          "localMax": [
+            -2.9,
+            7.8,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            -3.0,
+            1.2,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            -3.0,
+            8.5,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            -3.0,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            -3.0,
+            8.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            -3.0,
+            1.2,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            -3.0,
+            8.5,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            3.0,
+            1.3,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            1.2,
+            -4.62
+          ],
+          "localMax": [
+            3.1,
+            1.4000000000000001,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            1.2,
+            -0.12
+          ],
+          "localMax": [
+            3.1,
+            1.4000000000000001,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            1.2,
+            4.38
+          ],
+          "localMax": [
+            3.1,
+            1.4000000000000001,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            3.0,
+            2.85,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            2.75,
+            -4.62
+          ],
+          "localMax": [
+            3.1,
+            2.95,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            2.75,
+            -0.12
+          ],
+          "localMax": [
+            3.1,
+            2.95,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            2.75,
+            4.38
+          ],
+          "localMax": [
+            3.1,
+            2.95,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            3.0,
+            4.9,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            4.800000000000001,
+            -4.62
+          ],
+          "localMax": [
+            3.1,
+            5.0,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            4.800000000000001,
+            -0.12
+          ],
+          "localMax": [
+            3.1,
+            5.0,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            4.800000000000001,
+            4.38
+          ],
+          "localMax": [
+            3.1,
+            5.0,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            3.0,
+            7.7,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            7.6000000000000005,
+            -4.62
+          ],
+          "localMax": [
+            3.1,
+            7.8,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            7.6000000000000005,
+            -0.12
+          ],
+          "localMax": [
+            3.1,
+            7.8,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            2.9,
+            7.6000000000000005,
+            4.38
+          ],
+          "localMax": [
+            3.1,
+            7.8,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            3.0,
+            1.2,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            3.0,
+            8.5,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            3.0,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            3.0,
+            8.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            3.0,
+            1.2,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            3.0,
+            8.5,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            9.0,
+            1.3,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            1.2,
+            -4.62
+          ],
+          "localMax": [
+            9.1,
+            1.4000000000000001,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            1.2,
+            -0.12
+          ],
+          "localMax": [
+            9.1,
+            1.4000000000000001,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            1.2,
+            4.38
+          ],
+          "localMax": [
+            9.1,
+            1.4000000000000001,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            9.0,
+            2.85,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            2.75,
+            -4.62
+          ],
+          "localMax": [
+            9.1,
+            2.95,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            2.75,
+            -0.12
+          ],
+          "localMax": [
+            9.1,
+            2.95,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            2.75,
+            4.38
+          ],
+          "localMax": [
+            9.1,
+            2.95,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            9.0,
+            4.9,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            4.800000000000001,
+            -4.62
+          ],
+          "localMax": [
+            9.1,
+            5.0,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            4.800000000000001,
+            -0.12
+          ],
+          "localMax": [
+            9.1,
+            5.0,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            4.800000000000001,
+            4.38
+          ],
+          "localMax": [
+            9.1,
+            5.0,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed longitudinal aisle volume under deep rock hall roof",
+          "localOrigin": [
+            9.0,
+            7.7,
+            7.4
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 14.5,
+          "actualRayIntersections": 0,
+          "actualFirstHitMaterial": null,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            7.6000000000000005,
+            -4.62
+          ],
+          "localMax": [
+            9.1,
+            7.8,
+            -4.38
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            7.6000000000000005,
+            -0.12
+          ],
+          "localMax": [
+            9.1,
+            7.8,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual clear longitudinal aisle volume at tier and floor local sample",
+          "localMin": [
+            8.9,
+            7.6000000000000005,
+            4.38
+          ],
+          "localMax": [
+            9.1,
+            7.8,
+            4.62
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            9.0,
+            1.2,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            9.0,
+            8.5,
+            -5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            9.0,
+            1.2,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            9.0,
+            8.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual full foundation floor beneath open interior aisle",
+          "localOrigin": [
+            9.0,
+            1.2,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "barrack-dark-damp-stone",
+          "passed": true
+        },
+        {
+          "test": "actual overhead rock hall roof/true timber support",
+          "localOrigin": [
+            9.0,
+            8.5,
+            5.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 3.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-sooted-plaster",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            -5.5,
+            5.04,
+            -4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            -5.5,
+            5.04,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            -5.5,
+            5.04,
+            4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            -5.5,
+            8.01,
+            -4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            -5.5,
+            8.01,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            -5.5,
+            8.01,
+            4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            0.55,
+            5.04,
+            -4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            0.55,
+            5.04,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            0.55,
+            5.04,
+            4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            0.55,
+            8.01,
+            -4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            0.55,
+            8.01,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            0.55,
+            8.01,
+            4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            6.6,
+            5.04,
+            -4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            6.6,
+            5.04,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            6.6,
+            5.04,
+            4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            6.6,
+            8.01,
+            -4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            6.6,
+            8.01,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        },
+        {
+          "test": "actual deep upper structural gallery floor deck strip",
+          "localOrigin": [
+            6.6,
+            8.01,
+            4.25
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "barrack-aged-timber-beam",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "fixed-heavy-cliff-edge-timber-ancillary-shed-and-cantilevered-deck-structure.glb",
+      "actualSHA256": "0d9fb07964ce744eed6d2c384aa9cd62ddbe87686bb8e40ddba5a988919dec1d",
+      "tests": [
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            -5.0,
+            6.7,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            -5.1,
+            6.5,
+            -2.75
+          ],
+          "localMax": [
+            -4.9,
+            8.4,
+            -2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            -5.0,
+            6.7,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            -5.1,
+            6.5,
+            -0.1
+          ],
+          "localMax": [
+            -4.9,
+            8.4,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            -5.0,
+            6.7,
+            2.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            -5.1,
+            6.5,
+            2.6999999999999997
+          ],
+          "localMax": [
+            -4.9,
+            8.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual overhead fixed angled ancillary shed roof",
+          "localOrigin": [
+            -5.0,
+            8.35,
+            -3.1
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-tin-roof-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual overhead fixed angled ancillary shed roof",
+          "localOrigin": [
+            -5.0,
+            8.35,
+            -1.4
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-tin-roof-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            -2.0,
+            6.7,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            -2.1,
+            6.5,
+            -2.75
+          ],
+          "localMax": [
+            -1.9,
+            8.4,
+            -2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            -2.0,
+            6.7,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            -2.1,
+            6.5,
+            -0.1
+          ],
+          "localMax": [
+            -1.9,
+            8.4,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            -2.0,
+            6.7,
+            2.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            -2.1,
+            6.5,
+            2.6999999999999997
+          ],
+          "localMax": [
+            -1.9,
+            8.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual overhead fixed angled ancillary shed roof",
+          "localOrigin": [
+            -2.0,
+            8.35,
+            -3.1
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-tin-roof-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual overhead fixed angled ancillary shed roof",
+          "localOrigin": [
+            -2.0,
+            8.35,
+            -1.4
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-tin-roof-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            1.0,
+            6.7,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            0.9,
+            6.5,
+            -2.75
+          ],
+          "localMax": [
+            1.1,
+            8.4,
+            -2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            1.0,
+            6.7,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            0.9,
+            6.5,
+            -0.1
+          ],
+          "localMax": [
+            1.1,
+            8.4,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            1.0,
+            6.7,
+            2.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            0.9,
+            6.5,
+            2.6999999999999997
+          ],
+          "localMax": [
+            1.1,
+            8.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual overhead fixed angled ancillary shed roof",
+          "localOrigin": [
+            1.0,
+            8.35,
+            -3.1
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-tin-roof-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual overhead fixed angled ancillary shed roof",
+          "localOrigin": [
+            1.0,
+            8.35,
+            -1.4
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-tin-roof-oxide",
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            5.0,
+            6.7,
+            -2.65
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            4.9,
+            6.5,
+            -2.75
+          ],
+          "localMax": [
+            5.1,
+            8.4,
+            -2.55
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            5.0,
+            6.7,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            4.9,
+            6.5,
+            -0.1
+          ],
+          "localMax": [
+            5.1,
+            8.4,
+            0.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual long continuous cantilever timber deck floor",
+          "localOrigin": [
+            5.0,
+            6.7,
+            2.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "village-sun-weathered-planks",
+          "passed": true
+        },
+        {
+          "test": "actual unobstructed local open deck walking volume",
+          "localMin": [
+            4.9,
+            6.5,
+            2.6999999999999997
+          ],
+          "localMax": [
+            5.1,
+            8.4,
+            2.9
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual stationary cantilever supporting lower structure over local floor",
+          "localOrigin": [
+            -6.7,
+            5.45,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-heavy-wet-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary cantilever supporting lower structure over local floor",
+          "localOrigin": [
+            -6.7,
+            5.45,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-heavy-wet-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary cantilever supporting lower structure over local floor",
+          "localOrigin": [
+            -2.25,
+            5.45,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-heavy-wet-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary cantilever supporting lower structure over local floor",
+          "localOrigin": [
+            -2.25,
+            5.45,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-heavy-wet-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary cantilever supporting lower structure over local floor",
+          "localOrigin": [
+            2.25,
+            5.45,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-heavy-wet-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary cantilever supporting lower structure over local floor",
+          "localOrigin": [
+            2.25,
+            5.45,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-heavy-wet-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary cantilever supporting lower structure over local floor",
+          "localOrigin": [
+            6.7,
+            5.45,
+            -2.4
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-heavy-wet-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary cantilever supporting lower structure over local floor",
+          "localOrigin": [
+            6.7,
+            5.45,
+            1.5
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 5.7,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "village-heavy-wet-timber",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

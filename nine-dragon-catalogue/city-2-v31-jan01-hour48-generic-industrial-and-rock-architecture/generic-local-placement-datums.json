@@ -1,0 +1,10 @@
+{
+ "scope":"Independent art model-local metre datums, glTF Y-up, not source transforms/route/physical installation.",
+ "models":[
+ {"file":"tall-brick-industrial-engine-house-facade-shell-with-two-full-glazing-bands.glb","front":"+Z","foundationY":0,"thresholdFloorY":0.64,"role":"Deep industrial room with true central opening, six recessed opaque glazing bands and horizontal floor spandrels."},
+ {"file":"massive-soot-brick-forge-service-wall-and-fixed-deep-canopy-shaft-opening.glb","front":"+Z","foundationY":0,"thresholdFloorY":0.66,"role":"Large masonry service wall with genuine tall open shaft and fixed deep exterior canopy, no mechanism."},
+ {"file":"paired-offset-rock-cut-pedestrian-stair-mouth-portal-banks-and-wet-mineral-fill.glb","front":"+Z","foundationY":0,"passageFloorY":[0.5,2.05],"role":"Paired separated offset-height open mineral stair-mouths with independent local stepped approach to higher portal."},
+ {"file":"monumental-four-aisle-rock-barrack-hall-with-open-structural-gallery-bays.glb","front":"+Z","foundationY":0,"floorY":0.7,"role":"Deep masonry hall with four genuine open longitudinal aisles and structural intermediate gallery strips."},
+ {"file":"fixed-heavy-cliff-edge-timber-ancillary-shed-and-cantilevered-deck-structure.glb","front":"+Z","foundationY":0,"upperDeckY":6.1,"role":"Heavy fixed timber cantilever deck and open ancillary shed with actual windscreen and inclined supports, no ride or lifting device."}
+ ]
+}

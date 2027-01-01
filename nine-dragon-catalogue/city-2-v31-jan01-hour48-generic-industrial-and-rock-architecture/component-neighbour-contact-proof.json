@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "tall-brick-industrial-engine-house-facade-shell-with-two-full-glazing-bands.glb",
+      "actualSHA256": "2d8575a4982b63f865c0b56d8756080d04578bab4654105d9ca7131fa185088c",
+      "positionWeldedActualMeshComponentCount": 167,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "massive-soot-brick-forge-service-wall-and-fixed-deep-canopy-shaft-opening.glb",
+      "actualSHA256": "ed518f3bd235e2e4d692e9c90417d464069e7581e239b9d7a3ada042455d50fe",
+      "positionWeldedActualMeshComponentCount": 35,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "paired-offset-rock-cut-pedestrian-stair-mouth-portal-banks-and-wet-mineral-fill.glb",
+      "actualSHA256": "724c6d21bd0a6b90ceb99e02ab5a1d3aa9a3821c383b4821cd2f235c1901b437",
+      "positionWeldedActualMeshComponentCount": 25,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-four-aisle-rock-barrack-hall-with-open-structural-gallery-bays.glb",
+      "actualSHA256": "5300481c2f7e25fb007934ccfd3a5cf48888de93f18fa84f32ea6d762b1769d9",
+      "positionWeldedActualMeshComponentCount": 284,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "fixed-heavy-cliff-edge-timber-ancillary-shed-and-cantilevered-deck-structure.glb",
+      "actualSHA256": "0d9fb07964ce744eed6d2c384aa9cd62ddbe87686bb8e40ddba5a988919dec1d",
+      "positionWeldedActualMeshComponentCount": 181,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

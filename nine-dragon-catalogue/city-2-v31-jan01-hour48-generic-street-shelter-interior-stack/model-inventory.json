@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic setback cliff housing/stair, long iron crossing, two-level flat and laundry, radio drying courtyard and monumental pale bronze gate architectural assemblies. Standalone models only; local geometry checks do not imply gameplay, game placement or structural engineering.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 66008,
+  "closedPositiveConstructionComponents": 3818,
+  "localOpeningAndRouteChecks": 306,
+  "totalGLBBytes": 6840248,
+  "models": [
+    {
+      "file": "01-setback-cliff-house-columns-and-switchback-gallery.glb",
+      "sha256": "d6334ef4cdbd6efe33244bc080ceb0830aeccd92b27b06867c97e87fc9721365",
+      "bytes": 2578800,
+      "triangles": 29392,
+      "closedPositiveConstructionComponents": 1742,
+      "genericLocalOpeningAndRouteChecks": 225,
+      "embeddedOriginalProceduralPBRMaps": 40,
+      "localBoundsM": [
+        [
+          -16.360000610351562,
+          -0.014999999664723873,
+          -5.800000190734863
+        ],
+        [
+          9.449999809265137,
+          31.434999465942383,
+          5.699999809265137
+        ]
+      ],
+      "actualGeometryDigest": "2231eab03aec6b347d837bc85f01596bb482f0c0bc7d8ddb726eb8882f40d8e0",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-long-red-iron-crossing-and-timber-end-spans.glb",
+      "sha256": "43c2190d170329537e704bf28ea62092a6fccc0f9ac7ff0f967fae0996d82871",
+      "bytes": 893388,
+      "triangles": 8304,
+      "closedPositiveConstructionComponents": 276,
+      "genericLocalOpeningAndRouteChecks": 3,
+      "embeddedOriginalProceduralPBRMaps": 18,
+      "localBoundsM": [
+        [
+          -26.79511833190918,
+          0.0,
+          -7.64684534072876
+        ],
+        [
+          26.64411163330078,
+          6.760000228881836,
+          7.458651065826416
+        ]
+      ],
+      "actualGeometryDigest": "b5fc00136c766a1cc9ca9311c5ce3ba54c5e263848d217fc6d04c0f5c40c8735",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-two-level-private-flat-and-service-laundry.glb",
+      "sha256": "a5998c58f2485cb7e3c9009dce9f9e029578f59e390e8c37fc8eb58ea3768ee4",
+      "bytes": 1192772,
+      "triangles": 7032,
+      "closedPositiveConstructionComponents": 434,
+      "genericLocalOpeningAndRouteChecks": 15,
+      "embeddedOriginalProceduralPBRMaps": 44,
+      "localBoundsM": [
+        [
+          -7.380000114440918,
+          0.009999999776482582,
+          -9.954999923706055
+        ],
+        [
+          7.380000114440918,
+          8.3149995803833,
+          12.199999809265137
+        ]
+      ],
+      "actualGeometryDigest": "bd796ac23b1130e9411921adcc24d221392f856cb0b091ecaa8d15d9bf8de8c8",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-opposed-radio-frontages-and-central-drying-court.glb",
+      "sha256": "8bc2a6d8c29ad3da5f5c2aec650c6afe41ed3f82d1bb1956fddc75b657acab83",
+      "bytes": 1820364,
+      "triangles": 19488,
+      "closedPositiveConstructionComponents": 1310,
+      "genericLocalOpeningAndRouteChecks": 62,
+      "embeddedOriginalProceduralPBRMaps": 42,
+      "localBoundsM": [
+        [
+          -10.800000190734863,
+          0.009999999776482582,
+          -12.300000190734863
+        ],
+        [
+          10.800000190734863,
+          11.145000457763672,
+          12.800000190734863
+        ]
+      ],
+      "actualGeometryDigest": "ca563e8a2ad132657b99099f6db414b7a10e7d26ab8d1080f3478b74b20dd043",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-monumental-bronze-stone-gate-and-approach.glb",
+      "sha256": "dd2c4c6f60155e0cb30d842546065f8f0903b93e8ae18c0eceb937c00264ffb4",
+      "bytes": 354924,
+      "triangles": 1792,
+      "closedPositiveConstructionComponents": 56,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 14,
+      "localBoundsM": [
+        [
+          -14.199999809265137,
+          -0.03999999910593033,
+          -5.699999809265137
+        ],
+        [
+          14.199999809265137,
+          10.84000015258789,
+          9.09441089630127
+        ]
+      ],
+      "actualGeometryDigest": "6f528d5bf358a20a87eee1846defce2b75398ffb3849d8c056e27cb98557e5f4",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}

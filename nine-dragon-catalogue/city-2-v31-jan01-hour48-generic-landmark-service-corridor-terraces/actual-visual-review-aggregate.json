@@ -1,0 +1,57 @@
+{
+  "scope": "Independent generic actual standard GLB binary art-only aggregate visual QA; no source fit, no live installed placement",
+  "newDistinctDesignFamilies": 5,
+  "actualAngleCount": 10,
+  "actualCanonicalTriangleTotal": 49144,
+  "actualCanonicalGLBByteTotal": 6832316,
+  "groundOrLocalBearingDatumChecks": 153,
+  "actualRoleChecks": 642,
+  "actualClosedComponentLocalContactWitnesses": 10,
+  "allGroundAndRoleChecksPassed": true,
+  "allTenActualBinaryViewsIndependentlyReviewed": true,
+  "closedGeometricEdgeParity": true,
+  "actualEmbeddedPBRMapsVerified": true,
+  "nativeOrInstalled": false,
+  "models": [
+    {
+      "file": "suspended-lower-cellar-and-static-service-shaft-shell.glb",
+      "modelSHA256": "9dda4ef1e244ad4bae2045158b7d728a96819c796af62dbf18f3e99bd9b6a474",
+      "frontVisiblePixels": 165240,
+      "obliqueVisiblePixels": 152707,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "file": "ascending-curved-clinic-inner-route-and-recessed-bay-bank.glb",
+      "modelSHA256": "c5e1a7618fee9dee8f1aac57a615a59da48a0c2c55148c80de0ccbc3827c28ea",
+      "frontVisiblePixels": 120369,
+      "obliqueVisiblePixels": 196710,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "file": "red-gold-fixed-receiving-terminal-landing-and-terrace.glb",
+      "modelSHA256": "67f6721cb916819ccf93dda698f4da2f9385a19664d726ca46409e5ec22de197",
+      "frontVisiblePixels": 158069,
+      "obliqueVisiblePixels": 137854,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "file": "lower-roof-loft-and-water-storage-tier-with-double-stair.glb",
+      "modelSHA256": "7d9e6c5e705a0b3a4ce92bd70aece7365bfae51c66b21f68641082d27d8e8aaa",
+      "frontVisiblePixels": 318685,
+      "obliqueVisiblePixels": 223815,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "file": "upper-hanging-transfer-platform-and-fixed-lookout-anchors.glb",
+      "modelSHA256": "f5a14322152a6abca04a0cdddcbf577d2f8bc5df56fa2771b85761d2d03fb655",
+      "frontVisiblePixels": 347522,
+      "obliqueVisiblePixels": 252709,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    }
+  ]
+}

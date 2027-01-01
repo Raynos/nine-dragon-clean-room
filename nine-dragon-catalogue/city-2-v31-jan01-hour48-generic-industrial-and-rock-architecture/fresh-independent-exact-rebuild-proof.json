@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent deterministic fresh source-neutral GLB regenerations, exact bitwise binary correspondence after real physical architecture revisions. No source integration/performance.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "tall-brick-industrial-engine-house-facade-shell-with-two-full-glazing-bands.glb",
+      "canonicalSHA256": "2d8575a4982b63f865c0b56d8756080d04578bab4654105d9ca7131fa185088c",
+      "independentFreshSHA256": "2d8575a4982b63f865c0b56d8756080d04578bab4654105d9ca7131fa185088c",
+      "bytes": 1399488,
+      "bitwiseExact": true
+    },
+    {
+      "file": "massive-soot-brick-forge-service-wall-and-fixed-deep-canopy-shaft-opening.glb",
+      "canonicalSHA256": "ed518f3bd235e2e4d692e9c90417d464069e7581e239b9d7a3ada042455d50fe",
+      "independentFreshSHA256": "ed518f3bd235e2e4d692e9c90417d464069e7581e239b9d7a3ada042455d50fe",
+      "bytes": 841284,
+      "bitwiseExact": true
+    },
+    {
+      "file": "paired-offset-rock-cut-pedestrian-stair-mouth-portal-banks-and-wet-mineral-fill.glb",
+      "canonicalSHA256": "724c6d21bd0a6b90ceb99e02ab5a1d3aa9a3821c383b4821cd2f235c1901b437",
+      "independentFreshSHA256": "724c6d21bd0a6b90ceb99e02ab5a1d3aa9a3821c383b4821cd2f235c1901b437",
+      "bytes": 582692,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-four-aisle-rock-barrack-hall-with-open-structural-gallery-bays.glb",
+      "canonicalSHA256": "5300481c2f7e25fb007934ccfd3a5cf48888de93f18fa84f32ea6d762b1769d9",
+      "independentFreshSHA256": "5300481c2f7e25fb007934ccfd3a5cf48888de93f18fa84f32ea6d762b1769d9",
+      "bytes": 1748572,
+      "bitwiseExact": true
+    },
+    {
+      "file": "fixed-heavy-cliff-edge-timber-ancillary-shed-and-cantilevered-deck-structure.glb",
+      "canonicalSHA256": "0d9fb07964ce744eed6d2c384aa9cd62ddbe87686bb8e40ddba5a988919dec1d",
+      "independentFreshSHA256": "0d9fb07964ce744eed6d2c384aa9cd62ddbe87686bb8e40ddba5a988919dec1d",
+      "bytes": 1000296,
+      "bitwiseExact": true
+    }
+  ]
+}

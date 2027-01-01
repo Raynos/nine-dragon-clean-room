@@ -1,0 +1,191 @@
+[
+  {
+    "file": "tall-brick-industrial-engine-house-facade-shell-with-two-full-glazing-bands.glb",
+    "sha256": "2d8575a4982b63f865c0b56d8756080d04578bab4654105d9ca7131fa185088c",
+    "components": 178,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4984,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -9.104999999999999,
+        0.0,
+        -3.46
+      ],
+      [
+        9.104999999999999,
+        19.01,
+        3.4600000000000004
+      ]
+    ],
+    "bytes": 1399488,
+    "roles": {
+      "heavy industrial damp stone foundation floor": 1,
+      "actual sectioned facade wall": 15,
+      "large actual industrial entry structural jamb": 2,
+      "actual heavy stationary industrial steel opening lintel": 1,
+      "real large separate recessed opaque industrial tall glazing panel": 6,
+      "real thick separate vertical steel industrial window mullion": 24,
+      "real separate narrow transverse industrial window muntin": 36,
+      "broad warm mineral dress stone window lintel and sill": 12,
+      "large tall external brick/iron vertical support pilaster beside tall glazing": 4,
+      "aged oxide frontal industrial structural pilaster strip": 4,
+      "massive continuous deep iron architectural floor spandrel belt": 3,
+      "actual fixed embossed industrial belt seam flange": 63,
+      "true deep opaque floor support deck behind glazed shell": 3,
+      "deep side return masonry industrial room structural shell": 2,
+      "actual deep entire industrial shell bearing roof plate": 1,
+      "actual wide dark jade steel roofline coping": 1
+    }
+  },
+  {
+    "file": "massive-soot-brick-forge-service-wall-and-fixed-deep-canopy-shaft-opening.glb",
+    "sha256": "ed518f3bd235e2e4d692e9c90417d464069e7581e239b9d7a3ada042455d50fe",
+    "components": 43,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1060,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -10.49,
+        0.0,
+        -4.17
+      ],
+      [
+        10.49,
+        11.745,
+        4.364999999999999
+      ]
+    ],
+    "bytes": 841284,
+    "roles": {
+      "deep damp structural forge floor base": 1,
+      "actual sectioned facade wall": 9,
+      "actual huge dressed dark mineral compression pier beside tall open shaft": 2,
+      "massive dark cast static base bearing block on pier": 2,
+      "actual broad fixed heavy deep tall shaft architectural header": 1,
+      "true side opaque industrial glazing in recessed large wall opening": 2,
+      "actual broad dark structural window frame stile": 6,
+      "real fixed horizontal iron frame across industrial opening": 6,
+      "solid deep actual enclosing end walls along forge room": 2,
+      "actual fixed deep high architectural canopy bearing joist": 5,
+      "actual fixed diagonal canopy load-bearing knee to solid masonry wall": 4,
+      "actual broad continuous deep high fixed metal canopy shell": 1,
+      "aged wide visible canopy outer edge structural fascia": 1,
+      "full length deep shore-side roof bearing plate behind facade": 1
+    }
+  },
+  {
+    "file": "paired-offset-rock-cut-pedestrian-stair-mouth-portal-banks-and-wet-mineral-fill.glb",
+    "sha256": "724c6d21bd0a6b90ceb99e02ab5a1d3aa9a3821c383b4821cd2f235c1901b437",
+    "components": 61,
+    "componentClosedPositiveVolume": true,
+    "triangles": 1316,
+    "materialPrimitives": 3,
+    "bounds": [
+      [
+        -9.8,
+        0.0,
+        -4.45
+      ],
+      [
+        9.8,
+        8.045,
+        5.04
+      ]
+    ],
+    "bytes": 582692,
+    "roles": {
+      "continuous large damp rock-contact foundation deck": 1,
+      "actual individual deep carved stair mouth portal voussoir": 32,
+      "actual massive wet stone portal vertical jamb and deep side wall": 4,
+      "actual dressed pale limestone outer entrance facing": 4,
+      "actual deep carved stone arch upper spandrel burden": 2,
+      "full depth actual independent stair mouth upper bearing roof": 2,
+      "actual broad raised weathered mineral crown band along offset stair portal": 2,
+      "actual deep passage floor at stair mouth": 1,
+      "actual independent stone step at raised local stair mouth approach": 7,
+      "large solid dark irregular thick rock retaining mass outside paired portal apertures": 3,
+      "prominent dark flood-mark retaining footing outside opening": 3
+    }
+  },
+  {
+    "file": "monumental-four-aisle-rock-barrack-hall-with-open-structural-gallery-bays.glb",
+    "sha256": "5300481c2f7e25fb007934ccfd3a5cf48888de93f18fa84f32ea6d762b1769d9",
+    "components": 290,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8120,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -12.16,
+        0.0,
+        -8.16
+      ],
+      [
+        12.16,
+        10.905,
+        8.15
+      ]
+    ],
+    "bytes": 1748572,
+    "roles": {
+      "deep continuous rock barrack foundation floor": 1,
+      "full depth thick exterior rock side retaining room wall": 2,
+      "continuous damp jade tile protective base skirt along hall wall": 2,
+      "actual fixed large aged stone barrack aisle bearing pier": 12,
+      "thick dark damp pier footing around actual aisle base": 12,
+      "actual weathered red iron connection collar at structural upper gallery level": 12,
+      "actual deep narrow upper structural gallery floor strip above aisle row": 6,
+      "actual long deep upper gallery side structural bearing edge": 12,
+      "balcony upper handrail": 12,
+      "balcony lower rail": 12,
+      "balcony baluster": 168,
+      "balcony newel": 24,
+      "actual sectioned facade wall": 7,
+      "actual full-width large timber cross-bearing ceiling girder across four aisles": 4,
+      "massive longitudinal ceiling girder on continuous aisle bearing pier row": 3,
+      "actual broad complete rock barrack structural overhead roof plate": 1
+    }
+  },
+  {
+    "file": "fixed-heavy-cliff-edge-timber-ancillary-shed-and-cantilevered-deck-structure.glb",
+    "sha256": "0d9fb07964ce744eed6d2c384aa9cd62ddbe87686bb8e40ddba5a988919dec1d",
+    "components": 181,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4396,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -8.2,
+        0.0,
+        -4.3
+      ],
+      [
+        8.2,
+        10.417580979515689,
+        4.3
+      ]
+    ],
+    "bytes": 1000296,
+    "roles": {
+      "actual thick timber anchored cliff-side load-bearing vertical support pier": 4,
+      "actual massive static cantilever knee from local back support to underside deck": 4,
+      "actual long fixed deck transverse joist": 4,
+      "actual broad stationary support wooden foundation foot": 4,
+      "actual continuous huge longitudinal timber platform floor beam": 5,
+      "actual continuous boarded timber ancillary cliff deck underframe": 1,
+      "actual continuous boarded timber ancillary cliff deck separate wearing board": 48,
+      "balcony upper handrail": 3,
+      "balcony lower rail": 3,
+      "balcony baluster": 43,
+      "balcony newel": 6,
+      "actual tall squared wooden shelter bearing post": 10,
+      "actual heavy shed roof side rafter under roof panel": 5,
+      "actual closely boarded tall timber rear shed windscreen": 16,
+      "actual sloping fixed ancillary shed roof weathered cladding": 1,
+      "actual independent visible standing seam roof rib": 23,
+      "actual broad exposed painted red shed eaves beam": 1
+    }
+  }
+]
