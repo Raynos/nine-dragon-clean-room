@@ -199,7 +199,7 @@ test('the hawker waves to the courier, then turns toward the silk and leaves the
   street.posts.delete(id);
 });
 
-test('a photographer can ask for the swallows without another delivery, reward or forced picture', () => {
+test('a photographer can ask for the swallows without another delivery, reward or forced picture', async () => {
   const shots: Playing[] = [];
   const a = square(new SaveShelf(), shot => { shots.push(shot); return true; }, 402 / 874);
   let launches = 0;
@@ -233,6 +233,17 @@ test('a photographer can ask for the swallows without another delivery, reward o
   expect(shot.prompt).toBeNull();
   expect(shot.tick(4.5)).toBe('on');
   expect(shot.prompt).toEqual({ press: 'photo', text: 'Take a photo' });
+  // The receipt should replace the instruction only once both birds
+  // survived the shutter. A missed shot still needs its touch button.
+  const sky = { id:'sky-only', place:'Dragon Gate', taken:2, width:402, height:874, blob:new Blob(['*'],{type:'image/jpeg'}) };
+  try {
+    await album.keep(sky);
+    expect(shot.prompt?.text).toBe('Take a photo');
+    await album.keep({ ...sky, id:'sky-pair', subject:'swallows' });
+    expect(shot.prompt).toBeNull();
+  } finally {
+    await album.remove('sky-only'); await album.remove('sky-pair');
+  }
   expect(shot.lens!(0)).toEqual(roof);
   expect(a.seller.parcel?.('red')).toBeNull();
   shot.skip!();
@@ -244,7 +255,9 @@ test('a photographer can ask for the swallows without another delivery, reward o
   a.wait(7); a.serves!.press();
   expect(launches).toBe(2);
   const next = shots.shift()!;
-  expect(next.tick(8)).toBe('done');
+  expect(next.tick(3.1)).toBe('on');
+  expect(next.prompt?.text).toBe('Take a photo');
+  expect(next.tick(5)).toBe('done');
   next.stop();
   expect(a.writes).toBe(4);
   expect(a.pays).toHaveLength(1);

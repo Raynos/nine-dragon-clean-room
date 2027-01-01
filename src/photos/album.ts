@@ -34,6 +34,18 @@ export class Album {
   private pending = Promise.resolve();
   private version = 0;
   get revision(): number { return this.version; }
+  private readonly captured = new Map<Subject,number>();
+
+  /** A successful shutter since the start of this performance. Reading
+   * an old negative or changing the print cannot dismiss a live cue. */
+  caught(subject: Subject, since: number): boolean {
+    return (this.captured.get(subject) ?? 0) > since;
+  }
+
+  private exposed(photo: Photograph): void {
+    this.version++;
+    if (photo.subject) this.captured.set(photo.subject,this.version);
+  }
 
   constructor(private readonly store: Store | null) {}
 
@@ -65,13 +77,13 @@ export class Album {
         try {
           if (!await this.store.insert(photo, EXPOSURES - this.memory.size)) return 'full';
           this.earlier.push(photo);
-          this.version++;
+          this.exposed(photo);
           return 'kept';
         } catch { await this.refresh(); }
       }
       if (this.earlier.length + this.memory.size >= EXPOSURES) return 'full';
       this.memory.set(photo.id, photo);
-      this.version++;
+      this.exposed(photo);
       return 'session';
     });
   }

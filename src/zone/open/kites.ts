@@ -143,12 +143,13 @@ export default {
           const fire = ready();
           if (!fire || offer !== encore) return;
           const shutter = { press: 'photo' as const, text: 'Take a photo' };
+          const start = album.revision;
           let age = 0;
           const end = 7.45;
           if (!o.plays({
             hands: 'none',
             lens: () => swallowView(game.camera.aspect),
-            get prompt() { return age >= 2.8 && age < 6.3 ? shutter : null; },
+            get prompt() { return age >= 2.8 && age < 6.3 && !album.caught('swallows',start) ? shutter : null; },
             tick(dt) { age += dt; return age < end ? 'on' : 'done'; },
             skip() { age = end; },
             stop() { age = end; },
