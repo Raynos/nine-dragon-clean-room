@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 135,
-  "optionalSameFamilyVariants": 94,
-  "standardGLBFilesInThisDeliveryIndex": 229,
-  "additionalGenericMaterialAndMethodReferences": 11,
-  "totalCanonicalBytes": 327602812,
-  "totalCanonicalSceneInstanceTriangles": 2842968,
+  "canonicalDesignFamilies": 160,
+  "optionalSameFamilyVariants": 107,
+  "standardGLBFilesInThisDeliveryIndex": 267,
+  "additionalGenericMaterialAndMethodReferences": 12,
+  "totalCanonicalBytes": 426498324,
+  "totalCanonicalSceneInstanceTriangles": 3510216,
   "models": [
     {
       "name": "curved-five-storey-mineral-apartment-open-envelope",
@@ -613,6 +613,95 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-major-city-landmark-transport-architecture/README.md"
     },
     {
+      "name": "double-height-recessed-freight-apron-headwall-and-transfer-portal",
+      "category": "major-city-structural-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/models/double-height-recessed-freight-apron-headwall-and-transfer-portal.glb",
+      "gitBlobSHA": "fdac47ea3b302cc3f2c9f28eca4700857aa33fb7",
+      "bytes": 1747228,
+      "indexedMeshTriangles": 4516,
+      "sceneInstanceTriangles": 4516,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/README.md"
+    },
+    {
+      "name": "fixed-open-arched-upper-approach-bridge-frame",
+      "category": "major-city-structural-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/models/fixed-open-arched-upper-approach-bridge-frame.glb",
+      "gitBlobSHA": "a224ce538c8c69a4a659de4f2a61cecbebc5e5a2",
+      "bytes": 1644388,
+      "indexedMeshTriangles": 6944,
+      "sceneInstanceTriangles": 6944,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture-far-lod1/models/fixed-open-arched-upper-approach-bridge-frame.glb",
+          "gitBlobSHA": "4e610d5076c01b7f9e40f42d20e14f5849ef3136",
+          "bytes": 1480892,
+          "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/README.md"
+    },
+    {
+      "name": "long-rising-suspended-twin-truss-stair-and-terrace-assembly",
+      "category": "major-city-structural-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/models/long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+      "gitBlobSHA": "f914e27dc8de29a160730ae0ceedce7962fa61f8",
+      "bytes": 1722340,
+      "indexedMeshTriangles": 8628,
+      "sceneInstanceTriangles": 8628,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture-far-lod1/models/long-rising-suspended-twin-truss-stair-and-terrace-assembly.glb",
+          "gitBlobSHA": "750d1c05eb335f791998edf4e1379dc79d6ffd3c",
+          "bytes": 1476464,
+          "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/README.md"
+    },
+    {
+      "name": "split-level-stone-steel-bridge-edge-transfer-bearing-deck",
+      "category": "major-city-structural-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/models/split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+      "gitBlobSHA": "69b4958bab2c1185ed849682e8d607933888735f",
+      "bytes": 1675536,
+      "indexedMeshTriangles": 5856,
+      "sceneInstanceTriangles": 5856,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture-far-lod1/models/split-level-stone-steel-bridge-edge-transfer-bearing-deck.glb",
+          "gitBlobSHA": "ce8a67a21390c2f83439b27e5c081537de69032b",
+          "bytes": 1499548,
+          "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/README.md"
+    },
+    {
+      "name": "tiered-opaque-service-spandrel-and-crown-endwall-cassette",
+      "category": "major-city-structural-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/models/tiered-opaque-service-spandrel-and-crown-endwall-cassette.glb",
+      "gitBlobSHA": "1d5f9526bdd80981f097834533b874fefeaaa0a2",
+      "bytes": 1845472,
+      "indexedMeshTriangles": 3552,
+      "sceneInstanceTriangles": 3552,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-city-structural-architecture/README.md"
+    },
+    {
       "name": "clinic-apothecary-waiting-corridor",
       "category": "major-commercial-room-systems",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-commercial-room-systems/models/clinic-apothecary-waiting-corridor.glb",
@@ -1001,6 +1090,71 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-housing-facade-assemblies/README.md"
     },
     {
+      "name": "angular-twin-wing-office-upper-crown-ventilation-lantern",
+      "category": "major-housing-facade-roof-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/models/angular-twin-wing-office-upper-crown-ventilation-lantern.glb",
+      "gitBlobSHA": "4423c893f1cfea343294d6eea2b3a8b91460b6c8",
+      "bytes": 1191632,
+      "indexedMeshTriangles": 14016,
+      "sceneInstanceTriangles": 14016,
+      "embeddedImageCount": 14,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/README.md"
+    },
+    {
+      "name": "folded-sawtooth-six-storey-lightwell-shell",
+      "category": "major-housing-facade-roof-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/models/folded-sawtooth-six-storey-lightwell-shell.glb",
+      "gitBlobSHA": "3c0268ca5337e26b31938523d76faa7b43206a24",
+      "bytes": 1959408,
+      "indexedMeshTriangles": 23100,
+      "sceneInstanceTriangles": 23100,
+      "embeddedImageCount": 22,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/README.md"
+    },
+    {
+      "name": "four-level-staggered-exterior-gallery-walkup",
+      "category": "major-housing-facade-roof-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/models/four-level-staggered-exterior-gallery-walkup.glb",
+      "gitBlobSHA": "0094e7ecf3698273174645974782d4b38f371344",
+      "bytes": 1875328,
+      "indexedMeshTriangles": 21688,
+      "sceneInstanceTriangles": 21688,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/README.md"
+    },
+    {
+      "name": "paired-angled-roof-lodging-terrace-enclosure",
+      "category": "major-housing-facade-roof-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/models/paired-angled-roof-lodging-terrace-enclosure.glb",
+      "gitBlobSHA": "5fa5c0f5fb11ab5a559dff44db88e4c9713241eb",
+      "bytes": 2423000,
+      "indexedMeshTriangles": 28832,
+      "sceneInstanceTriangles": 28832,
+      "embeddedImageCount": 28,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/README.md"
+    },
+    {
+      "name": "six-storey-chamfered-residential-corner-facade",
+      "category": "major-housing-facade-roof-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/models/six-storey-chamfered-residential-corner-facade.glb",
+      "gitBlobSHA": "69346a3716a70e12dfbc909e25b692cced594e09",
+      "bytes": 2185612,
+      "indexedMeshTriangles": 26664,
+      "sceneInstanceTriangles": 26664,
+      "embeddedImageCount": 16,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-housing-facade-roof-architecture/README.md"
+    },
+    {
       "name": "curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules",
       "category": "major-industrial-and-access-structures",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-industrial-and-access-structures/models/curved-two-tier-pressure-chamber-access-bank-and-deep-vestibules.glb",
@@ -1179,6 +1333,111 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-industrial-structural-systems/README.md"
     },
     {
+      "name": "01-uneven-three-house-party-wall-roofline",
+      "category": "major-irregular-housing-and-crown-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/models/01-uneven-three-house-party-wall-roofline.glb",
+      "gitBlobSHA": "898648ae639842f591fd9e6d088e0f94c8117660",
+      "bytes": 10439936,
+      "indexedMeshTriangles": 51144,
+      "sceneInstanceTriangles": 51144,
+      "embeddedImageCount": 45,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture-far-lod1/models/01-uneven-three-house-party-wall-roofline.glb",
+          "gitBlobSHA": "9f519df39d7bc5dd8d1dad66b03ad6a149194ee7",
+          "bytes": 5082084,
+          "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/README.md"
+    },
+    {
+      "name": "02-tall-mansard-crowned-occupied-apartment",
+      "category": "major-irregular-housing-and-crown-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/models/02-tall-mansard-crowned-occupied-apartment.glb",
+      "gitBlobSHA": "5917aeddc0072d8038273d9998960d711fab1df2",
+      "bytes": 10339804,
+      "indexedMeshTriangles": 50624,
+      "sceneInstanceTriangles": 50624,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture-far-lod1/models/02-tall-mansard-crowned-occupied-apartment.glb",
+          "gitBlobSHA": "97b02a0bbe864dff1159a3b7058877bcd9751aa3",
+          "bytes": 4447620,
+          "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/README.md"
+    },
+    {
+      "name": "03-expanding-full-floor-corbel-dwelling",
+      "category": "major-irregular-housing-and-crown-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/models/03-expanding-full-floor-corbel-dwelling.glb",
+      "gitBlobSHA": "b87a8a7d50b77010403d2c054b2d4fb73d16fb26",
+      "bytes": 9595704,
+      "indexedMeshTriangles": 28484,
+      "sceneInstanceTriangles": 28484,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture-far-lod1/models/03-expanding-full-floor-corbel-dwelling.glb",
+          "gitBlobSHA": "86bdfc5378af13a8d0c968fb5efada50c4f0baf6",
+          "bytes": 3704552,
+          "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/README.md"
+    },
+    {
+      "name": "04-layered-painted-narrow-housing-facade",
+      "category": "major-irregular-housing-and-crown-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/models/04-layered-painted-narrow-housing-facade.glb",
+      "gitBlobSHA": "519b1ec0477e58f0e925c3a2d5885ce0ae5155db",
+      "bytes": 10448392,
+      "indexedMeshTriangles": 50408,
+      "sceneInstanceTriangles": 50408,
+      "embeddedImageCount": 45,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture-far-lod1/models/04-layered-painted-narrow-housing-facade.glb",
+          "gitBlobSHA": "ccd2f5cf57fc93900f1cf38a4f7ad9f42ec379fd",
+          "bytes": 5076256,
+          "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/README.md"
+    },
+    {
+      "name": "05-stair-step-irregular-backstreet-housing-row",
+      "category": "major-irregular-housing-and-crown-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/models/05-stair-step-irregular-backstreet-housing-row.glb",
+      "gitBlobSHA": "c526162aa0ca70b0ceb336cb274fb945cd7bff80",
+      "bytes": 10427968,
+      "indexedMeshTriangles": 54000,
+      "sceneInstanceTriangles": 54000,
+      "embeddedImageCount": 45,
+      "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture-far-lod1/models/05-stair-step-irregular-backstreet-housing-row.glb",
+          "gitBlobSHA": "94255536e1a61a90a9d77b9a73e8a1e03bd65722",
+          "bytes": 5197328,
+          "firstPublishedCommit": "02a7ceb54ea51a3fa8f1c1b001be7b6185e650fa"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-irregular-housing-and-crown-architecture/README.md"
+    },
+    {
       "name": "columnar-basalt-fractured-cliff-cut",
       "category": "major-land-facade-assemblies",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/models/columnar-basalt-fractured-cliff-cut.glb",
@@ -1282,6 +1541,111 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/README.md"
+    },
+    {
+      "name": "arch-contoured-corrugated-end-screen",
+      "category": "major-market-quay-gorge-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/models/arch-contoured-corrugated-end-screen.glb",
+      "gitBlobSHA": "15460b477599d3f09ffa6f3bf048c7b00058f5e1",
+      "bytes": 1832488,
+      "indexedMeshTriangles": 15888,
+      "sceneInstanceTriangles": 15888,
+      "embeddedImageCount": 42,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture-far-lod/models/arch-contoured-corrugated-end-screen-far-lod.glb",
+          "gitBlobSHA": "d40aa21b8e85245eaa71cda91ba5fcad05ad2dea",
+          "bytes": 1503992,
+          "firstPublishedCommit": "e14702e97322d6128a2656f948107ed0bbb09895"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/README.md"
+    },
+    {
+      "name": "covered-porters-cargo-bridge",
+      "category": "major-market-quay-gorge-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/models/covered-porters-cargo-bridge.glb",
+      "gitBlobSHA": "3732f8118676d573a5e52595f125ddbc1bc3125f",
+      "bytes": 1853272,
+      "indexedMeshTriangles": 13336,
+      "sceneInstanceTriangles": 13336,
+      "embeddedImageCount": 63,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture-far-lod/models/covered-porters-cargo-bridge-far-lod.glb",
+          "gitBlobSHA": "3d3638340f31682770f18a7c79de1454ea095bf3",
+          "bytes": 1629564,
+          "firstPublishedCommit": "e14702e97322d6128a2656f948107ed0bbb09895"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/README.md"
+    },
+    {
+      "name": "flood-stained-working-quay-vault-apron",
+      "category": "major-market-quay-gorge-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/models/flood-stained-working-quay-vault-apron.glb",
+      "gitBlobSHA": "de364988e8bfe95c46db501579c80b3fc97cd81a",
+      "bytes": 1677224,
+      "indexedMeshTriangles": 10436,
+      "sceneInstanceTriangles": 10436,
+      "embeddedImageCount": 57,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture-far-lod/models/flood-stained-working-quay-vault-apron-far-lod.glb",
+          "gitBlobSHA": "7d771e5c53c6057e0c9efc365e5d1bf148843ad0",
+          "bytes": 1539580,
+          "firstPublishedCommit": "e14702e97322d6128a2656f948107ed0bbb09895"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/README.md"
+    },
+    {
+      "name": "gorge-mouth-industrial-pipe-drop-network",
+      "category": "major-market-quay-gorge-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/models/gorge-mouth-industrial-pipe-drop-network.glb",
+      "gitBlobSHA": "7a036a8287a1784ca9a269236653d32237d868ba",
+      "bytes": 3116400,
+      "indexedMeshTriangles": 33856,
+      "sceneInstanceTriangles": 33856,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture-far-lod/models/gorge-mouth-industrial-pipe-drop-network-far-lod.glb",
+          "gitBlobSHA": "2d72c6124009386d05e8ed261cdd77bf3f56aeac",
+          "bytes": 2277936,
+          "firstPublishedCommit": "e14702e97322d6128a2656f948107ed0bbb09895"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/README.md"
+    },
+    {
+      "name": "radial-tiled-ring-market-divider-sector",
+      "category": "major-market-quay-gorge-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/models/radial-tiled-ring-market-divider-sector.glb",
+      "gitBlobSHA": "bce8b8637f1ea77938fcf47057dea5d46051c333",
+      "bytes": 1992220,
+      "indexedMeshTriangles": 16964,
+      "sceneInstanceTriangles": 16964,
+      "embeddedImageCount": 51,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture-far-lod/models/radial-tiled-ring-market-divider-sector-far-lod.glb",
+          "gitBlobSHA": "c6c4394d09d838995772d376988822c054390e51",
+          "bytes": 1623448,
+          "firstPublishedCommit": "e14702e97322d6128a2656f948107ed0bbb09895"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/README.md"
     },
     {
       "name": "dry-grain-weighing-and-storage-hall",
@@ -1618,6 +1982,71 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-residential-roof-and-circulation-systems/README.md"
+    },
+    {
+      "name": "carrier-yard-multistorey-lodging-frontage",
+      "category": "major-riverside-ring-facade-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/models/carrier-yard-multistorey-lodging-frontage.glb",
+      "gitBlobSHA": "5f2cf839a4e06d8c093414fb572e1ef342e09036",
+      "bytes": 4626372,
+      "indexedMeshTriangles": 45968,
+      "sceneInstanceTriangles": 45968,
+      "embeddedImageCount": 93,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/README.md"
+    },
+    {
+      "name": "curved-ring-street-house-service-frontage-bank",
+      "category": "major-riverside-ring-facade-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/models/curved-ring-street-house-service-frontage-bank.glb",
+      "gitBlobSHA": "ab63b16d27e81a5a0a304835dd205dd88cb12bf0",
+      "bytes": 4505496,
+      "indexedMeshTriangles": 64044,
+      "sceneInstanceTriangles": 64044,
+      "embeddedImageCount": 87,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/README.md"
+    },
+    {
+      "name": "dark-gorge-two-level-pier-dwelling-frontage",
+      "category": "major-riverside-ring-facade-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/models/dark-gorge-two-level-pier-dwelling-frontage.glb",
+      "gitBlobSHA": "00cf891d0e7fb7c6d5db7f6affabd6286b50e9de",
+      "bytes": 3308036,
+      "indexedMeshTriangles": 20904,
+      "sceneInstanceTriangles": 20904,
+      "embeddedImageCount": 81,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/README.md"
+    },
+    {
+      "name": "under-house-riverside-service-pier-housing-arcade",
+      "category": "major-riverside-ring-facade-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/models/under-house-riverside-service-pier-housing-arcade.glb",
+      "gitBlobSHA": "fef2c4294f6d6455ecb172d74dbef19291f7c3e1",
+      "bytes": 3994612,
+      "indexedMeshTriangles": 38640,
+      "sceneInstanceTriangles": 38640,
+      "embeddedImageCount": 84,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/README.md"
+    },
+    {
+      "name": "weathered-blind-end-gable-caged-balcony-assembly",
+      "category": "major-riverside-ring-facade-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/models/weathered-blind-end-gable-caged-balcony-assembly.glb",
+      "gitBlobSHA": "9379e8df01ebbebbedbfdd86420dd86566d0b082",
+      "bytes": 2467644,
+      "indexedMeshTriangles": 28756,
+      "sceneInstanceTriangles": 28756,
+      "embeddedImageCount": 51,
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-riverside-ring-facade-architecture/README.md"
     },
     {
       "name": "cliff-pressure-main-crossover-bridge",
@@ -2563,6 +2992,12 @@
       "README": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-role-limited-reflectance-delta/README.md",
       "gitTreeSHA": "143677d309cefc9762214927601397e0a260b1e8",
       "firstPublishedCommit": "e8c308d913a3df5379e45cbc6b9b0ca12dcad216"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-texture-content-and-interpretation-cache-audit",
+      "README": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-texture-content-and-interpretation-cache-audit/README.md",
+      "gitTreeSHA": "283aec939df97f2ff0f89fe16546c796f2ae7796",
+      "firstPublishedCommit": "4ef6dcb45ebefdff18b01b3be9d56b0b078e4b00"
     }
   ]
 }
