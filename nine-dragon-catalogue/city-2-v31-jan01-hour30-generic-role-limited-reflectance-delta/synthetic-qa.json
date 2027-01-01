@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "synthetic_base_texels": 391,
+  "synthetic_admitted_texels": 212,
+  "mip_levels": 8,
+  "sampled_uv_lod_pairs": 8371,
+  "zero_role_samples": 179,
+  "original_reference_emission_coverage_unchanged": true,
+  "signed_positive_negative": true,
+  "zero_amount_exact": true,
+  "max_float32_linear_reconstruction_error": 5.960464477539063e-08,
+  "max_signed_half_quantization_error": 5.875527858734131e-05
+}
