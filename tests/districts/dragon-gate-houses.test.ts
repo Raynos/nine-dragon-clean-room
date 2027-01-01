@@ -2,13 +2,31 @@ import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, it } from 'vitest';
 import now from '../../pages/city/now.json';
-import { stops } from '../../src/districts/dragon-gate/square';
+import { POSTS, stops } from '../../src/districts/dragon-gate/square';
 import { floor, Hands, yard } from '../move/hands';
 import { card } from '../../src/districts/dragon-gate/card';
 import { FLOOR, HOUSES } from '../../src/districts/dragon-gate/plan';
 import type { Packed } from '../../src/page/city-file';
 import { solidsOf, type CityPiece } from '../../src/page/pieces';
 import { undress } from '../../src/zone/city/undress';
+
+it('a blade meets iron on all four lamps and stone on the gate plinths', async () => {
+  const { phys } = await yard(stops());
+  try {
+    phys.step();
+    // The recorded cut at the west lamp reached (-9.476, 251.469, 103.660).
+    for (const [x, z] of POSTS) {
+      const strike = phys.cast(x + .024, 251.469, z + .5, 0, 0, -1, .6);
+      expect(strike?.t).toBeCloseTo(.34, 3);
+      expect(strike?.floor).toBe('metal');
+    }
+    for (const x of [-12.8, -5.3]) {
+      const stone = phys.cast(x, FLOOR + .22, 84.85, 0, 0, -1, .8);
+      expect(stone?.t).toBeCloseTo(.5, 3);
+      expect(stone?.floor ?? 'stone').toBe('stone');
+    }
+  } finally { phys.world.free(); }
+});
 
 it('keeps the tea house position, height and facing while seating its footprint, once', () => {
   const house: CityPiece = { id:'3390', kind:'shell', g:'463', dist:0, shape:'homes',

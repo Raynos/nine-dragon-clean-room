@@ -125,7 +125,8 @@ export function stops(): Solid[] {
       Math.max(.07,Math.abs(f.left[0]-f.right[0])/2),Math.max(.07,Math.abs(f.left[1]-f.right[1])/2))),
     ...boardingStops(),
     { ...box((PORCH.min.x+PORCH.max.x)/2, (PORCH.min.z+PORCH.max.z+.32)/2, .55, (PORCH.max.z+.32-PORCH.min.z)/2, .09), floor:'tile' },
-    ...POSTS.map(([x, z]) => box(x, z, .16, .16, 5.8)), ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
+    ...POSTS.map(([x, z]): Solid => ({ ...box(x, z, .16, .16, 5.8), floor: 'metal' })),
+    ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
     // The table is .74 m high with a shallow tray and a heap of fruit.
     // Leave the space above it open. A missed jump used to catch a
     // second, invisible ledge immediately under the canvas.
