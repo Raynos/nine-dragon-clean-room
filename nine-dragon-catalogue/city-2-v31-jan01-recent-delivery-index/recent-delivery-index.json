@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 185,
-  "optionalSameFamilyVariants": 115,
-  "standardGLBFilesInThisDeliveryIndex": 300,
+  "canonicalDesignFamilies": 210,
+  "optionalSameFamilyVariants": 127,
+  "standardGLBFilesInThisDeliveryIndex": 337,
   "additionalGenericMaterialAndMethodReferences": 13,
-  "totalCanonicalBytes": 516066012,
-  "totalCanonicalSceneInstanceTriangles": 4285840,
+  "totalCanonicalBytes": 561026928,
+  "totalCanonicalSceneInstanceTriangles": 4745404,
   "models": [
     {
       "name": "curved-five-storey-mineral-apartment-open-envelope",
@@ -1139,6 +1139,111 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-hillside-circulation-architecture/README.md"
     },
     {
+      "name": "double-height-masonry-waterworks-hall-and-supported-pipe-gallery",
+      "category": "major-household-workshop-watercourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/models/double-height-masonry-waterworks-hall-and-supported-pipe-gallery.glb",
+      "gitBlobSHA": "170751ca302a594668b7b02b5500d40cad76118a",
+      "bytes": 717992,
+      "indexedMeshTriangles": 7792,
+      "sceneInstanceTriangles": 7792,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "f3eafb5a2a753bf504729ffc3767dd22bb6cc300",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture-far-lod1/models/double-height-masonry-waterworks-hall-and-supported-pipe-gallery.lod1.glb",
+          "gitBlobSHA": "0f15e22507826b186e4c3191b5af339b521f3e29",
+          "bytes": 595932,
+          "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/README.md"
+    },
+    {
+      "name": "open-stone-rainwater-garden-court-and-split-terrace-gate",
+      "category": "major-household-workshop-watercourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/models/open-stone-rainwater-garden-court-and-split-terrace-gate.glb",
+      "gitBlobSHA": "ca7c3d810ab89306e3f40cefb708936ce84599a1",
+      "bytes": 1516052,
+      "indexedMeshTriangles": 17220,
+      "sceneInstanceTriangles": 17220,
+      "embeddedImageCount": 34,
+      "firstPublishedCommit": "f3eafb5a2a753bf504729ffc3767dd22bb6cc300",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture-far-lod1/models/open-stone-rainwater-garden-court-and-split-terrace-gate.lod1.glb",
+          "gitBlobSHA": "46651c912b7ea401da398e279166554df91cc656",
+          "bytes": 1050176,
+          "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/README.md"
+    },
+    {
+      "name": "staggered-two-level-repair-workshop-and-slatted-acoustic-gallery",
+      "category": "major-household-workshop-watercourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/models/staggered-two-level-repair-workshop-and-slatted-acoustic-gallery.glb",
+      "gitBlobSHA": "39dbb5916d547d9175f63159317d659a27c9aff9",
+      "bytes": 682584,
+      "indexedMeshTriangles": 5076,
+      "sceneInstanceTriangles": 5076,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "f3eafb5a2a753bf504729ffc3767dd22bb6cc300",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture-far-lod1/models/staggered-two-level-repair-workshop-and-slatted-acoustic-gallery.lod1.glb",
+          "gitBlobSHA": "0bbef5802b169d2292e30c474f7c53a59833baba",
+          "bytes": 510336,
+          "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/README.md"
+    },
+    {
+      "name": "tiered-recessed-capsule-home-rack-and-timber-gallery-facade",
+      "category": "major-household-workshop-watercourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/models/tiered-recessed-capsule-home-rack-and-timber-gallery-facade.glb",
+      "gitBlobSHA": "c9831876381c5fb8adbb4b3f844abf3dff5155e1",
+      "bytes": 1140580,
+      "indexedMeshTriangles": 11248,
+      "sceneInstanceTriangles": 11248,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "f3eafb5a2a753bf504729ffc3767dd22bb6cc300",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture-far-lod1/models/tiered-recessed-capsule-home-rack-and-timber-gallery-facade.lod1.glb",
+          "gitBlobSHA": "d23f18adbaa251a681b4f49d06d490d8f779e86b",
+          "bytes": 843488,
+          "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/README.md"
+    },
+    {
+      "name": "two-level-timber-panel-fitting-warehouse-and-loading-frontage",
+      "category": "major-household-workshop-watercourt-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/models/two-level-timber-panel-fitting-warehouse-and-loading-frontage.glb",
+      "gitBlobSHA": "787dd8b27b82359c97704b029444dd5cfb8d2791",
+      "bytes": 1019020,
+      "indexedMeshTriangles": 9940,
+      "sceneInstanceTriangles": 9940,
+      "embeddedImageCount": 38,
+      "firstPublishedCommit": "f3eafb5a2a753bf504729ffc3767dd22bb6cc300",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture-far-lod1/models/two-level-timber-panel-fitting-warehouse-and-loading-frontage.lod1.glb",
+          "gitBlobSHA": "49ee454c2e58ae3b954149f86fa00027bc1056fd",
+          "bytes": 675156,
+          "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-household-workshop-watercourt-architecture/README.md"
+    },
+    {
       "name": "01-breeze-masonry-gallery",
       "category": "major-housing-facade-assemblies",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-housing-facade-assemblies/models/01-breeze-masonry-gallery.glb",
@@ -1972,6 +2077,71 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour32-generic-major-market-quay-gorge-architecture/README.md"
     },
     {
+      "name": "covered-coffin-timber-fabrication-crane-workhall",
+      "category": "major-public-craft-landmark-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/models/covered-coffin-timber-fabrication-crane-workhall.glb",
+      "gitBlobSHA": "482df030b767bf0e8633850659e5a89c54e9384e",
+      "bytes": 3114660,
+      "indexedMeshTriangles": 50448,
+      "sceneInstanceTriangles": 50448,
+      "embeddedImageCount": 66,
+      "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/README.md"
+    },
+    {
+      "name": "giant-static-lantern-game-board-civic-court",
+      "category": "major-public-craft-landmark-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/models/giant-static-lantern-game-board-civic-court.glb",
+      "gitBlobSHA": "3c415f6dbf0227d3e3ef72e93e217a8692935cb4",
+      "bytes": 2138920,
+      "indexedMeshTriangles": 25368,
+      "sceneInstanceTriangles": 25368,
+      "embeddedImageCount": 51,
+      "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/README.md"
+    },
+    {
+      "name": "high-incense-spiral-suspension-drying-loft",
+      "category": "major-public-craft-landmark-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/models/high-incense-spiral-suspension-drying-loft.glb",
+      "gitBlobSHA": "425d40df1b13cc24ecc02c3d96b0d594022f2de2",
+      "bytes": 3600740,
+      "indexedMeshTriangles": 83124,
+      "sceneInstanceTriangles": 83124,
+      "embeddedImageCount": 54,
+      "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/README.md"
+    },
+    {
+      "name": "stationary-junk-sail-tension-and-patching-workcourt",
+      "category": "major-public-craft-landmark-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/models/stationary-junk-sail-tension-and-patching-workcourt.glb",
+      "gitBlobSHA": "26923320f8c2332f59b07ffb3e29ae6aa3e34971",
+      "bytes": 2843160,
+      "indexedMeshTriangles": 28712,
+      "sceneInstanceTriangles": 28712,
+      "embeddedImageCount": 54,
+      "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/README.md"
+    },
+    {
+      "name": "walk-through-boat-form-paper-lantern-dye-pavilion",
+      "category": "major-public-craft-landmark-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/models/walk-through-boat-form-paper-lantern-dye-pavilion.glb",
+      "gitBlobSHA": "348d3f86d0bc92e0984c89c7dee1b731a67eee2f",
+      "bytes": 2451880,
+      "indexedMeshTriangles": 16052,
+      "sceneInstanceTriangles": 16052,
+      "embeddedImageCount": 63,
+      "firstPublishedCommit": "fbee01a246cff47d76e55b359ed315823f2d86e8",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-public-craft-landmark-systems/README.md"
+    },
+    {
       "name": "dry-grain-weighing-and-storage-hall",
       "category": "major-public-utility-room-architecture",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour30-generic-major-public-utility-room-architecture/models/dry-grain-weighing-and-storage-hall.glb",
@@ -2438,6 +2608,87 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour33-generic-major-specialty-trade-architecture/README.md"
     },
     {
+      "name": "colossal-paired-inclined-compression-mast-exterior-frame",
+      "category": "major-structural-role-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/models/colossal-paired-inclined-compression-mast-exterior-frame.glb",
+      "gitBlobSHA": "4b70bdd88c51bc1103618dbf17a27225fbe2055d",
+      "bytes": 1150940,
+      "indexedMeshTriangles": 2404,
+      "sceneInstanceTriangles": 2404,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "1ad3e889977f182caa20c9c821556830dbcbaed9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/README.md"
+    },
+    {
+      "name": "colossal-stacked-concrete-and-steel-dual-transfer-portal-frame",
+      "category": "major-structural-role-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/models/colossal-stacked-concrete-and-steel-dual-transfer-portal-frame.glb",
+      "gitBlobSHA": "602a10de8e34909d3b1919855ee1e761aa8e62a5",
+      "bytes": 1299132,
+      "indexedMeshTriangles": 2492,
+      "sceneInstanceTriangles": 2492,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "1ad3e889977f182caa20c9c821556830dbcbaed9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/README.md"
+    },
+    {
+      "name": "multi-storey-open-ring-floor-exoskeletal-service-bay",
+      "category": "major-structural-role-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/models/multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+      "gitBlobSHA": "18eabc8c9a684a0baab292f13d2c225afc248044",
+      "bytes": 3350528,
+      "indexedMeshTriangles": 27876,
+      "sceneInstanceTriangles": 27876,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "1ad3e889977f182caa20c9c821556830dbcbaed9",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems-far-lod1/models/multi-storey-open-ring-floor-exoskeletal-service-bay.glb",
+          "gitBlobSHA": "4509096585abfa024aba6595a2a57a76b4f625e1",
+          "bytes": 2639164,
+          "firstPublishedCommit": "1ad3e889977f182caa20c9c821556830dbcbaed9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/README.md"
+    },
+    {
+      "name": "skew-three-axis-deep-structural-crossing-transfer-node",
+      "category": "major-structural-role-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/models/skew-three-axis-deep-structural-crossing-transfer-node.glb",
+      "gitBlobSHA": "74d5af6a0136a4a5b761e30c517c6f0ab78a3d21",
+      "bytes": 1092788,
+      "indexedMeshTriangles": 1856,
+      "sceneInstanceTriangles": 1856,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "1ad3e889977f182caa20c9c821556830dbcbaed9",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/README.md"
+    },
+    {
+      "name": "two-level-curved-radial-load-bearing-arcade-edge-segment",
+      "category": "major-structural-role-systems",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/models/two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+      "gitBlobSHA": "e9c6455fa3f6532731e3383b2e8cc07b43ae015c",
+      "bytes": 2366376,
+      "indexedMeshTriangles": 13936,
+      "sceneInstanceTriangles": 13936,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "1ad3e889977f182caa20c9c821556830dbcbaed9",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems-far-lod1/models/two-level-curved-radial-load-bearing-arcade-edge-segment.glb",
+          "gitBlobSHA": "2bb7238b08ea0835a86f6e926c3c507323e9176a",
+          "bytes": 2064344,
+          "firstPublishedCommit": "1ad3e889977f182caa20c9c821556830dbcbaed9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-structural-role-systems/README.md"
+    },
+    {
       "name": "cliff-pressure-main-crossover-bridge",
       "category": "major-terrain-connected-civil-systems",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-terrain-connected-civil-systems/models/cliff-pressure-main-crossover-bridge.glb",
@@ -2541,6 +2792,71 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour29-generic-major-terrain-connected-civil-systems/README.md"
+    },
+    {
+      "name": "heavy-brass-calibration-hall-and-suspended-display-bays",
+      "category": "major-trade-waterline-casting-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/models/heavy-brass-calibration-hall-and-suspended-display-bays.glb",
+      "gitBlobSHA": "840ff381e527bdda822dec29957a8c3fe334a265",
+      "bytes": 932508,
+      "indexedMeshTriangles": 10900,
+      "sceneInstanceTriangles": 10900,
+      "embeddedImageCount": 28,
+      "firstPublishedCommit": "95003c0cde08eff4b458ef6593e7dc6571ce8c95",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/README.md"
+    },
+    {
+      "name": "low-vaulted-cellar-arcade-with-recessed-central-floor-channel",
+      "category": "major-trade-waterline-casting-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/models/low-vaulted-cellar-arcade-with-recessed-central-floor-channel.glb",
+      "gitBlobSHA": "cd6f4447961ee3084aa92c2d4b91482ae7c6ed2d",
+      "bytes": 409916,
+      "indexedMeshTriangles": 3540,
+      "sceneInstanceTriangles": 3540,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "95003c0cde08eff4b458ef6593e7dc6571ce8c95",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/README.md"
+    },
+    {
+      "name": "open-sand-casting-court-with-fixed-handling-gantry",
+      "category": "major-trade-waterline-casting-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/models/open-sand-casting-court-with-fixed-handling-gantry.glb",
+      "gitBlobSHA": "f70a4e56bcfc177bc1ddb59758d44788d8904427",
+      "bytes": 471212,
+      "indexedMeshTriangles": 3592,
+      "sceneInstanceTriangles": 3592,
+      "embeddedImageCount": 22,
+      "firstPublishedCommit": "95003c0cde08eff4b458ef6593e7dc6571ce8c95",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/README.md"
+    },
+    {
+      "name": "staggered-copperwork-lightwell-and-high-workshop-gallery",
+      "category": "major-trade-waterline-casting-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/models/staggered-copperwork-lightwell-and-high-workshop-gallery.glb",
+      "gitBlobSHA": "fcfa0849f950d276c565f79684632be17a9f052c",
+      "bytes": 959444,
+      "indexedMeshTriangles": 9844,
+      "sceneInstanceTriangles": 9844,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "95003c0cde08eff4b458ef6593e7dc6571ce8c95",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/README.md"
+    },
+    {
+      "name": "waterline-transit-locker-hall-and-raised-clerestory",
+      "category": "major-trade-waterline-casting-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/models/waterline-transit-locker-hall-and-raised-clerestory.glb",
+      "gitBlobSHA": "ad2414f76ab3a0bdcf1223a39baf86d050db132d",
+      "bytes": 1100716,
+      "indexedMeshTriangles": 12820,
+      "sceneInstanceTriangles": 12820,
+      "embeddedImageCount": 30,
+      "firstPublishedCommit": "95003c0cde08eff4b458ef6593e7dc6571ce8c95",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-major-trade-waterline-casting-architecture/README.md"
     },
     {
       "name": "curtain-runner-pleating-and-folding-loft",
@@ -2768,6 +3084,111 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour31-generic-major-transport-and-structural-architecture/README.md"
+    },
+    {
+      "name": "enclosed-stair-house-upper-aperture-and-grille",
+      "category": "major-trestle-market-stage-loft-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/models/enclosed-stair-house-upper-aperture-and-grille.glb",
+      "gitBlobSHA": "ba218b046015b864cabe5a5af8c08e1d49d80d47",
+      "bytes": 1417840,
+      "indexedMeshTriangles": 11568,
+      "sceneInstanceTriangles": 11568,
+      "embeddedImageCount": 36,
+      "firstPublishedCommit": "a21e9083ebdad8cb510d3161d7dd0dac0ef3f32f",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture-far-lod1/models/enclosed-stair-house-upper-aperture-and-grille-far-lod.glb",
+          "gitBlobSHA": "0d25d21387cf1aa1559afaeeded6d4861b8b62e8",
+          "bytes": 1207904,
+          "firstPublishedCommit": "9eb1f145fd17330e472e6340aba87539de16fdff"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
+    },
+    {
+      "name": "heavy-colored-market-undercroft-portal-bank",
+      "category": "major-trestle-market-stage-loft-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/models/heavy-colored-market-undercroft-portal-bank.glb",
+      "gitBlobSHA": "f0bd9015ed50fcfcfa676f5d1fed44ef0be5724e",
+      "bytes": 977584,
+      "indexedMeshTriangles": 5748,
+      "sceneInstanceTriangles": 5748,
+      "embeddedImageCount": 42,
+      "firstPublishedCommit": "a21e9083ebdad8cb510d3161d7dd0dac0ef3f32f",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture-far-lod1/models/heavy-colored-market-undercroft-portal-bank-far-lod.glb",
+          "gitBlobSHA": "b88b437fe57386ff1f5f25d09643bf2d68d55dae",
+          "bytes": 835740,
+          "firstPublishedCommit": "9eb1f145fd17330e472e6340aba87539de16fdff"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
+    },
+    {
+      "name": "open-bamboo-canopy-trestle-street",
+      "category": "major-trestle-market-stage-loft-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/models/open-bamboo-canopy-trestle-street.glb",
+      "gitBlobSHA": "7d0daa6ba7e71b18451efb85ab4a94af32b83cc7",
+      "bytes": 4264692,
+      "indexedMeshTriangles": 41100,
+      "sceneInstanceTriangles": 41100,
+      "embeddedImageCount": 33,
+      "firstPublishedCommit": "a21e9083ebdad8cb510d3161d7dd0dac0ef3f32f",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture-far-lod1/models/open-bamboo-canopy-trestle-street-far-lod.glb",
+          "gitBlobSHA": "6ca11d43ba10dd30f2213d82936c47c89a99716b",
+          "bytes": 2382960,
+          "firstPublishedCommit": "9eb1f145fd17330e472e6340aba87539de16fdff"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
+    },
+    {
+      "name": "outdoor-festival-proscenium-scenic-mask-rig",
+      "category": "major-trestle-market-stage-loft-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/models/outdoor-festival-proscenium-scenic-mask-rig.glb",
+      "gitBlobSHA": "74f1b38581e5f759e1ec26eb5c3ccb19fe4d8ecf",
+      "bytes": 3539316,
+      "indexedMeshTriangles": 27296,
+      "sceneInstanceTriangles": 27296,
+      "embeddedImageCount": 45,
+      "firstPublishedCommit": "a21e9083ebdad8cb510d3161d7dd0dac0ef3f32f",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture-far-lod1/models/outdoor-festival-proscenium-scenic-mask-rig-far-lod.glb",
+          "gitBlobSHA": "834ae2675a41b3190ee832dfb8b3ac1cb512a111",
+          "bytes": 1928288,
+          "firstPublishedCommit": "9eb1f145fd17330e472e6340aba87539de16fdff"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
+    },
+    {
+      "name": "overstreet-roof-rehearsal-loft-and-structural-gate",
+      "category": "major-trestle-market-stage-loft-architecture",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/models/overstreet-roof-rehearsal-loft-and-structural-gate.glb",
+      "gitBlobSHA": "b9b4e938357e498a14828a0aca103754c955771a",
+      "bytes": 2402336,
+      "indexedMeshTriangles": 29612,
+      "sceneInstanceTriangles": 29612,
+      "embeddedImageCount": 39,
+      "firstPublishedCommit": "a21e9083ebdad8cb510d3161d7dd0dac0ef3f32f",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture-far-lod1/models/overstreet-roof-rehearsal-loft-and-structural-gate-far-lod.glb",
+          "gitBlobSHA": "8be0e9d441afa4ea984d84c9c6f295053f1e7535",
+          "bytes": 1472864,
+          "firstPublishedCommit": "9eb1f145fd17330e472e6340aba87539de16fdff"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour34-generic-major-trestle-market-stage-loft-architecture/README.md"
     },
     {
       "name": "curved-opaque-mineral-parapet-coping",
