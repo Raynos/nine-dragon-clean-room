@@ -1,0 +1,46 @@
+{
+  "id": "golden/tea-hill",
+  "eye": [
+    244.08955572888217,
+    424.0698875764834,
+    -15.463199626680547
+  ],
+  "target": [
+    224.1382747236857,
+    422.6747581016009,
+    -15.463199626680549
+  ],
+  "hero": {
+    "x": 236.6548170065829,
+    "y": 422.05,
+    "z": -14.843199626680548
+  },
+  "fov": 52,
+  "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+  "sourceOriginalTarget": [
+    224.1382747236857,
+    422.6747581016009,
+    -15.463199626680549
+  ],
+  "source": "golden/tea-hill",
+  "at": [
+    224.1382747236857,
+    422.6747581016009,
+    -15.463199626680549
+  ],
+  "W": 1280,
+  "H": 800,
+  "triangles": 456414,
+  "vertices": 968622,
+  "cells": 111,
+  "taggedOwners": 534,
+  "nativeInfo": {
+    "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Actual original current stock native source geometry, per-lens near/possible-card/skyline gates; offline CPU first-hit source proof, not live gameplay."
+}

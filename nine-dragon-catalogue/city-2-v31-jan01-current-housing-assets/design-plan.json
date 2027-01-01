@@ -1,0 +1,232 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "scope": "Exact native current original housing owners, selected by actual source first-hit screen counts, not standalone architecture. Geometry variants differ in topology, direction and depth profile; paint is secondary.",
+  "designs": [
+    {
+      "name": "01-tower-mechanical-belt",
+      "description": "Three-stage deep mechanical belt and central broad relief, tier emphasis",
+      "axis": "H",
+      "depth": 0.39,
+      "variant": 1
+    },
+    {
+      "name": "02-arcade-long-gallery",
+      "description": "Long gallery fascia with repeated shallow lintel rebates",
+      "axis": "H",
+      "depth": 0.31,
+      "variant": 2
+    },
+    {
+      "name": "03-paired-vertical-piers",
+      "description": "Twin deep shaft-like pilaster reveals separated by stock pier",
+      "axis": "V",
+      "depth": 0.43,
+      "variant": 3
+    },
+    {
+      "name": "04-alternating-recessed-buttress",
+      "description": "Alternating one-sided sloping buttress channels",
+      "axis": "V",
+      "depth": 0.38,
+      "variant": 4
+    },
+    {
+      "name": "05-triple-portal-bays",
+      "description": "Three recessed bays with descending lintel ledge",
+      "axis": "G",
+      "depth": 0.41,
+      "variant": 5
+    },
+    {
+      "name": "06-cross-frame-mass",
+      "description": "Cross-frame four rectangular bay recesses around untouched masonry cross",
+      "axis": "G",
+      "depth": 0.38,
+      "variant": 6
+    },
+    {
+      "name": "07-stepped-plinth",
+      "description": "Low broad stepped plinth recess, thick upper cap",
+      "axis": "H",
+      "depth": 0.45,
+      "variant": 7
+    },
+    {
+      "name": "08-angled-rainscreen-sawtooth",
+      "description": "Asymmetric sloping sectional rain-screen bay relief",
+      "axis": "V",
+      "depth": 0.32,
+      "variant": 8
+    },
+    {
+      "name": "09-wide-terrace-coffer",
+      "description": "Deep wide terrace coffers with exposed framing",
+      "axis": "H",
+      "depth": 0.4,
+      "variant": 9
+    },
+    {
+      "name": "10-small-service-pier",
+      "description": "Compact continuous service riser reveal, stock perimeter",
+      "axis": "V",
+      "depth": 0.26,
+      "variant": 10
+    },
+    {
+      "name": "11-double-storey-band",
+      "description": "Double floor bands with unequal stepped lip sections",
+      "axis": "H",
+      "depth": 0.29,
+      "variant": 11
+    },
+    {
+      "name": "12-arched-stepped-panel",
+      "description": "Stepped broad center coffer, asymmetric depth profile",
+      "axis": "G",
+      "depth": 0.35,
+      "variant": 12
+    },
+    {
+      "name": "13-tripartite-rainscreen",
+      "description": "Three strong vertical channels across safe wider blank spans",
+      "axis": "V",
+      "depth": 0.34,
+      "variant": 13
+    },
+    {
+      "name": "14-staggered-bay-panels",
+      "description": "Staggered four panel subdivision and stock horizontal seams",
+      "axis": "G",
+      "depth": 0.32,
+      "variant": 14
+    },
+    {
+      "name": "15-stacked-facade-ledges",
+      "description": "Offset upper and lower bands, stepped deep upper reveal",
+      "axis": "H",
+      "depth": 0.34,
+      "variant": 15
+    },
+    {
+      "name": "16-slender-corner-drain",
+      "description": "Long slender drainage cassettes; asymmetric bottom kick",
+      "axis": "V",
+      "depth": 0.31,
+      "variant": 16
+    },
+    {
+      "name": "17-wide-foundation-panel",
+      "description": "Broad lower heavy cast panels with beveled returns",
+      "axis": "H",
+      "depth": 0.43,
+      "variant": 17
+    },
+    {
+      "name": "18-louver-riser-module",
+      "description": "Segmented vertical tapered riser recesses with three-step border",
+      "axis": "V",
+      "depth": 0.29,
+      "variant": 18
+    },
+    {
+      "name": "19-gallery-window-spandrel",
+      "description": "Staggered horizontal twin lintels, asymmetrical inset framing",
+      "axis": "H",
+      "depth": 0.3,
+      "variant": 19
+    },
+    {
+      "name": "20-offset-masonry-grid",
+      "description": "Offset large masonry panels with interior saddle profile",
+      "axis": "G",
+      "depth": 0.37,
+      "variant": 20
+    },
+    {
+      "name": "21-split-rail-deck",
+      "description": "Horizontal split coffer, upper shallow and lower deep",
+      "axis": "H",
+      "depth": 0.29,
+      "variant": 21
+    },
+    {
+      "name": "22-tall-insulated-cladding",
+      "description": "Vertical paired tapering large cladding channels",
+      "axis": "V",
+      "depth": 0.3,
+      "variant": 22
+    },
+    {
+      "name": "23-thin-service-slab",
+      "description": "Thin shallow envelope broad horizontal utility channel",
+      "axis": "H",
+      "depth": 0.24,
+      "variant": 23
+    },
+    {
+      "name": "24-compact-reinforced-cell",
+      "description": "Three compact opaque cells with nonplanar stepped frames",
+      "axis": "G",
+      "depth": 0.3,
+      "variant": 24
+    },
+    {
+      "name": "25-weathered-riser-bank",
+      "description": "Deep vertical central riser with alternating bevel edges",
+      "axis": "V",
+      "depth": 0.36,
+      "variant": 25
+    },
+    {
+      "name": "26-perimeter-panel-sleeve",
+      "description": "Long nested horizontal sleeve relief with offset ribs",
+      "axis": "H",
+      "depth": 0.32,
+      "variant": 26
+    },
+    {
+      "name": "27-heavy-structural-crown",
+      "description": "Long stepped tower crown mechanical panel cassette",
+      "axis": "G",
+      "depth": 0.42,
+      "variant": 27
+    },
+    {
+      "name": "28-split-shaft-utility",
+      "description": "Vertically divided asymmetric continuous enclosed shaft panel",
+      "axis": "V",
+      "depth": 0.36,
+      "variant": 28
+    }
+  ],
+  "counts": {
+    "01-tower-mechanical-belt": 3,
+    "03-paired-vertical-piers": 3,
+    "13-tripartite-rainscreen": 8,
+    "08-angled-rainscreen-sawtooth": 4,
+    "02-arcade-long-gallery": 3,
+    "18-louver-riser-module": 4,
+    "04-alternating-recessed-buttress": 3,
+    "09-wide-terrace-coffer": 4,
+    "10-small-service-pier": 67,
+    "21-split-rail-deck": 5,
+    "05-triple-portal-bays": 3,
+    "11-double-storey-band": 3,
+    "23-thin-service-slab": 6,
+    "14-staggered-bay-panels": 6,
+    "24-compact-reinforced-cell": 28,
+    "22-tall-insulated-cladding": 5,
+    "19-gallery-window-spandrel": 3,
+    "12-arched-stepped-panel": 3,
+    "16-slender-corner-drain": 37,
+    "25-weathered-riser-bank": 5,
+    "20-offset-masonry-grid": 7,
+    "28-split-shaft-utility": 5,
+    "07-stepped-plinth": 3,
+    "06-cross-frame-mass": 3,
+    "27-heavy-structural-crown": 3,
+    "26-perimeter-panel-sleeve": 3,
+    "17-wide-foundation-panel": 3,
+    "15-stacked-facade-ledges": 3
+  }
+}

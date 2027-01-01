@@ -1,0 +1,43 @@
+    // Opt-in existing original FAR code18/19 roof cap and fascia bank. No geometry, lamps, apertures, normals, stock phase, or near material change.
+    if (roofBank && !near) {
+      // One Float32 per vertex. Integer flag + quantized 0.1m dimensions; all four source face vertex tags identical.
+      const packed = floor((attribute<'float'>('roofArt','float') as unknown as F).add(.25)) as unknown as F;
+      const marker = floor(packed.div(4194304)) as unknown as F, rem = packed.sub(marker.mul(4194304));
+      const width = floor(rem.div(2048)).mul(.1) as unknown as F, length = rem.mod(2048).mul(.1) as unknown as F;
+      const u = clamp(t.z,0,1).mul(width) as unknown as F, v = clamp(high,0,1).mul(length) as unknown as F;
+      const metalFace = is(3), surface = is(2).or(metalFace);
+      const top = marker.equal(1).and(normalWorldGeometry.y.greaterThan(.6)).and(surface).and(indoors.equal(0));
+      const fascia = marker.equal(2).and(n.y.lessThan(.6)).and(surface).and(indoors.equal(0));
+      const range = p.sub(cameraPosition as unknown as V).length() as unknown as F;
+      const ray = p.sub(cameraPosition as unknown as V) as unknown as V;
+      const faceCos = abs(ray.dot(normalWorldGeometry as unknown as V).div(max(range,.01))) as unknown as F;
+      const foot = range.mul(roofPixelCone as F).div(faceCos.max(.22)).max(.08) as unknown as F;
+      // Actual metre-scale recurring drainage strips. The analytic pixel cone remains constant between fixed2 base/native sample sizes.
+      const joinLine = (m:F, span:number, w:number):F => {
+        const off=abs(fract(m.div(span).sub(.5)).sub(.5)).mul(span) as unknown as F;
+        return smoothstep(w*.5,foot.min(.85).add(w*.5),off).oneMinus().mul(smoothstep(span*.18,span*.43,foot).oneMinus()) as unknown as F;
+      };
+      const sourceSeed=fract(own.mul(.618034)) as unknown as F;
+      const dye = select(sourceSeed.lessThan(.16667),vec3(.152,.303,.221),select(sourceSeed.lessThan(.33333),vec3(.518,.384,.185),select(sourceSeed.lessThan(.5),vec3(.130,.240,.385),select(sourceSeed.lessThan(.66667),vec3(.397,.303,.168),select(sourceSeed.lessThan(.83333),vec3(.152,.325,.260),vec3(.49,.240,.116)))))) as unknown as V;
+      const steelDye = select(sourceSeed.lessThan(.16667),vec3(.09,.230,.230),select(sourceSeed.lessThan(.33333),vec3(.160,.240,.360),select(sourceSeed.lessThan(.5),vec3(.303,.102,.053),select(sourceSeed.lessThan(.66667),vec3(.230,.240,.185),select(sourceSeed.lessThan(.83333),vec3(.130,.212,.270),vec3(.230,.130,.073)))))) as unknown as V;
+      const panel=hash(floor(u.div(5.4)).mul(15).add(floor(v.div(7.1)).mul(73)).add(floor(sourceSeed.mul(997)))) as unknown as F;
+      const large=hash(floor(u.div(16.2)).mul(33).add(floor(v.div(21.3)).mul(89)).add(floor(sourceSeed.mul(541)))) as unknown as F;
+      const fineJoin=max(joinLine(u.add(.8) as F,5.4,.24),joinLine(v.add(.4) as F,7.1,.28)) as unknown as F;
+      const broadJoin=max(joinLine(u,16.2,.52),joinLine(v,21.3,.52)) as unknown as F;
+      const edgeDist=min(min(u,width.sub(u)),min(v,length.sub(v))) as unknown as F;
+      const gutter=smoothstep(.12,foot.add(.66),edgeDist).oneMinus() as unknown as F;
+      const edgeCoping=smoothstep(.62,foot.add(.86),edgeDist).oneMinus().mul(gutter.oneMinus()) as unknown as F;
+      let field=mix(c,dye,.54).mul(panel.mul(.48).add(.73)).mul(large.sub(.5).mul(.30).add(1)) as unknown as V;
+      field=mix(field,vec3(.4096,.3364,.2116),step(.83,panel).mul(step(.45,large)).mul(.45)) as unknown as V;
+      field=field.mul(fineJoin.mul(.32).oneMinus()).mul(broadJoin.mul(.34).oneMinus()).mul(gutter.mul(.46).oneMinus()).add(vec3(.035,.031,.025).mul(edgeCoping)) as unknown as V;
+      const metalPanel=hash(floor(u.div(4.2)).mul(41).add(floor(v.div(8.4)).mul(17)).add(floor(sourceSeed.mul(149)))) as unknown as F;
+      const longMetal=mix(c,steelDye,.52).mul(metalPanel.mul(.57).add(.71)).mul(joinLine(u,2.1,.19).mul(.39).oneMinus()).mul(joinLine(v,8.4,.31).mul(.38).oneMinus()).mul(gutter.mul(.43).oneMinus()) as unknown as V;
+      field=select(metalFace,longMetal,field) as unknown as V;
+      const h=clamp(high,0,1) as unknown as F;
+      const bay=hash(floor(u.div(7.2)).mul(17).add(floor(sourceSeed.mul(53)))) as unknown as F;
+      const fJoin=joinLine(u,7.2,.22), coping=smoothstep(.76,.95,h) as unknown as F, soffit=smoothstep(.05,.29,h).oneMinus() as unknown as F;
+      let fasciaField=mix(c,dye,.37).mul(bay.mul(.42).add(.64)).mul(fJoin.mul(.39).oneMinus()).mul(soffit.mul(.36).oneMinus()).add(vec3(.037,.034,.027).mul(coping)) as unknown as V;
+      fasciaField=select(metalFace,mix(c,steelDye,.23).mul(fJoin.mul(.24).oneMinus()).mul(soffit.mul(.23).oneMinus()).add(vec3(.028,.026,.021).mul(coping)),fasciaField) as unknown as V;
+      const blend=smoothstep(62,102,range).mul(roofAmount as F).mul(.98) as unknown as F;
+      c=select(top,mix(c,field,blend),select(fascia,mix(c,fasciaField,blend.mul(.9)),c)) as unknown as V;
+    }

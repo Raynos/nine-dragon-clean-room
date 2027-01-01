@@ -1,0 +1,170 @@
+[
+  {
+    "lens": "zone/golden-carp",
+    "eye": [
+      -169.7853166495336,
+      374.38948499891103,
+      -85.7378709417951
+    ],
+    "target": [
+      -155.78081131754018,
+      371.60602297970973,
+      -99.74237627378851
+    ],
+    "fov": 52,
+    "sourceTriangles": 327852,
+    "contextCells": 54,
+    "nearCells": 5,
+    "nativeTargetFirstHitOwners": 18,
+    "nativeTargetFirstHitPixels": 71784,
+    "sourceStockLitTargetPixels": 10396,
+    "sourcePhysicalFrameGuardPixels": 41585,
+    "allProtectedStockTargetPixels": 45982,
+    "opaqueAdmittedUnlitPanePixels": 25802,
+    "candidates": {
+      "A": {
+        "changed": 24414,
+        "significant": 8433,
+        "peak": 24,
+        "offTarget": 0,
+        "guard": 0,
+        "litPixelsChanged": 0
+      },
+      "B": {
+        "changed": 24884,
+        "significant": 15419,
+        "peak": 72,
+        "offTarget": 0,
+        "guard": 0,
+        "litPixelsChanged": 0
+      }
+    },
+    "scope": "Current actual original source triangles and same authored camera, CPU stock officePane material/desk/pane phase approximation, same unchanged source lamp proxy, no actual WebGPU or gameplay"
+  },
+  {
+    "lens": "zone/goodnight-bridge",
+    "eye": [
+      -49.97324614364708,
+      340.18948499891104,
+      -62.980000000000004
+    ],
+    "target": [
+      -30.167884768815675,
+      337.40602297970975,
+      -62.98
+    ],
+    "fov": 52,
+    "sourceTriangles": 352410,
+    "contextCells": 72,
+    "nearCells": 8,
+    "nativeTargetFirstHitOwners": 11,
+    "nativeTargetFirstHitPixels": 55422,
+    "sourceStockLitTargetPixels": 6326,
+    "sourcePhysicalFrameGuardPixels": 25494,
+    "allProtectedStockTargetPixels": 28822,
+    "opaqueAdmittedUnlitPanePixels": 26600,
+    "candidates": {
+      "A": {
+        "changed": 25331,
+        "significant": 9747,
+        "peak": 28,
+        "offTarget": 0,
+        "guard": 0,
+        "litPixelsChanged": 0
+      },
+      "B": {
+        "changed": 25776,
+        "significant": 17421,
+        "peak": 81,
+        "offTarget": 0,
+        "guard": 0,
+        "litPixelsChanged": 0
+      }
+    },
+    "scope": "Current actual original source triangles and same authored camera, CPU stock officePane material/desk/pane phase approximation, same unchanged source lamp proxy, no actual WebGPU or gameplay"
+  },
+  {
+    "lens": "golden/tea-hill",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      224.1382747236857,
+      422.6747581016009,
+      -15.463199626680549
+    ],
+    "fov": 52,
+    "sourceTriangles": 456414,
+    "contextCells": 111,
+    "nearCells": 3,
+    "nativeTargetFirstHitOwners": 2,
+    "nativeTargetFirstHitPixels": 267,
+    "sourceStockLitTargetPixels": 84,
+    "sourcePhysicalFrameGuardPixels": 219,
+    "allProtectedStockTargetPixels": 252,
+    "opaqueAdmittedUnlitPanePixels": 15,
+    "candidates": {
+      "A": {
+        "changed": 14,
+        "significant": 9,
+        "peak": 30,
+        "offTarget": 0,
+        "guard": 0,
+        "litPixelsChanged": 0
+      },
+      "B": {
+        "changed": 14,
+        "significant": 12,
+        "peak": 76,
+        "offTarget": 0,
+        "guard": 0,
+        "litPixelsChanged": 0
+      }
+    },
+    "scope": "Current actual original source triangles and same authored camera, CPU stock officePane material/desk/pane phase approximation, same unchanged source lamp proxy, no actual WebGPU or gameplay"
+  },
+  {
+    "lens": "golden/train-bridge",
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      0,
+      270,
+      -120
+    ],
+    "fov": 54,
+    "sourceTriangles": 498214,
+    "contextCells": 113,
+    "nearCells": 6,
+    "nativeTargetFirstHitOwners": 5,
+    "nativeTargetFirstHitPixels": 3186,
+    "sourceStockLitTargetPixels": 521,
+    "sourcePhysicalFrameGuardPixels": 3037,
+    "allProtectedStockTargetPixels": 3113,
+    "opaqueAdmittedUnlitPanePixels": 73,
+    "candidates": {
+      "A": {
+        "changed": 59,
+        "significant": 16,
+        "peak": 23,
+        "offTarget": 0,
+        "guard": 0,
+        "litPixelsChanged": 0
+      },
+      "B": {
+        "changed": 61,
+        "significant": 31,
+        "peak": 55,
+        "offTarget": 0,
+        "guard": 0,
+        "litPixelsChanged": 0
+      }
+    },
+    "scope": "Current actual original source triangles and same authored camera, CPU stock officePane material/desk/pane phase approximation, same unchanged source lamp proxy, no actual WebGPU or gameplay"
+  }
+]

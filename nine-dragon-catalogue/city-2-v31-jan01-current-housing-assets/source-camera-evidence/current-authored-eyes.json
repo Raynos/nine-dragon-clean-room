@@ -1,0 +1,646 @@
+{
+  "nativeInfo": {
+    "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "fixed": [
+    {
+      "id": "zone/still-pool",
+      "eye": [
+        241.7621290582049,
+        424.38948499891103,
+        -41.56468335046641
+      ],
+      "target": [
+        227.75762372621148,
+        421.60602297970973,
+        -55.569188682459824
+      ],
+      "hero": {
+        "x": 237.1,
+        "y": 422.05,
+        "z": -45.35
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        227.75762372621148,
+        421.60602297970973,
+        -55.569188682459824
+      ]
+    },
+    {
+      "id": "zone/hanging-village",
+      "eye": [
+        -177.40234479813813,
+        360.4693534895098,
+        -126.72115743136382
+      ],
+      "target": [
+        -167.49966411072242,
+        357.6858914703085,
+        -109.56921134962872
+      ],
+      "hero": {
+        "x": -175,
+        "y": 358.445,
+        "z": -123.8
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -167.49966411072242,
+        357.6858914703085,
+        -109.56921134962872
+      ]
+    },
+    {
+      "id": "zone/golden-carp",
+      "eye": [
+        -169.7853166495336,
+        374.38948499891103,
+        -85.7378709417951
+      ],
+      "target": [
+        -155.78081131754018,
+        371.60602297970973,
+        -99.74237627378851
+      ],
+      "hero": {
+        "x": -166,
+        "y": 372.05,
+        "z": -90.4
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -155.78081131754018,
+        371.60602297970973,
+        -99.74237627378851
+      ]
+    },
+    {
+      "id": "zone/dragon-gate",
+      "eye": [
+        -3.2199999999999993,
+        252.17457967474596,
+        82.65752134376726
+      ],
+      "target": [
+        -3.2200000000000015,
+        250.08401040939287,
+        102.54795925113272
+      ],
+      "hero": {
+        "x": -2.6,
+        "y": 250.05,
+        "z": 88.6
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -3.2200000000000015,
+        250.08401040939287,
+        102.54795925113272
+      ]
+    },
+    {
+      "id": "zone/lantern-terrace",
+      "eye": [
+        -43.97324614364708,
+        252.489484998911,
+        249.01999999999998
+      ],
+      "target": [
+        -24.167884768815675,
+        249.7060229797097,
+        249.01999999999998
+      ],
+      "hero": {
+        "x": -38,
+        "y": 250.15,
+        "z": 248.39999999999998
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -24.167884768815675,
+        249.7060229797097,
+        249.01999999999998
+      ]
+    },
+    {
+      "id": "zone/low-bridge",
+      "eye": [
+        -97.57324614364707,
+        162.439484998911,
+        -1.980000000000001
+      ],
+      "target": [
+        -77.76788476881566,
+        159.65602297970972,
+        -1.9799999999999975
+      ],
+      "hero": {
+        "x": -91.6,
+        "y": 160.10000000000002,
+        "z": -2.6
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -77.76788476881566,
+        159.65602297970972,
+        -1.9799999999999975
+      ]
+    },
+    {
+      "id": "zone/coffin-row",
+      "eye": [
+        -80.41742746659294,
+        161.379484998911,
+        -110.85566279582595
+      ],
+      "target": [
+        -94.42193279858637,
+        158.59602297970972,
+        -96.85115746383255
+      ],
+      "hero": {
+        "x": -85.00023196481773,
+        "y": 159.04000000000002,
+        "z": -106.99102158631226
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -94.42193279858637,
+        158.59602297970972,
+        -96.85115746383255
+      ]
+    },
+    {
+      "id": "zone/bird-market",
+      "eye": [
+        187.7378709417951,
+        126.419484998911,
+        187.6146833504664
+      ],
+      "target": [
+        201.74237627378852,
+        123.6360229797097,
+        201.61918868245982
+      ],
+      "hero": {
+        "x": 192.4,
+        "y": 124.08,
+        "z": 191.4
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        201.74237627378852,
+        123.6360229797097,
+        201.61918868245982
+      ]
+    },
+    {
+      "id": "zone/temple-street",
+      "eye": [
+        -122.23510576303009,
+        111.15299171622172,
+        14.207871125724155
+      ],
+      "target": [
+        -142.18638676822658,
+        112.54812119110423,
+        14.20787112572415
+      ],
+      "hero": {
+        "x": -127.91258873049328,
+        "y": 110.05,
+        "z": 14.827871125724153
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -142.18638676822658,
+        112.54812119110423,
+        14.20787112572415
+      ]
+    },
+    {
+      "id": "zone/foundry",
+      "eye": [
+        -62.905984785772795,
+        67.419484998911,
+        103.67916234759244
+      ],
+      "target": [
+        -62.905984785772795,
+        64.6360229797097,
+        123.48452372242384
+      ],
+      "hero": {
+        "x": -62.2859847857728,
+        "y": 65.08,
+        "z": 109.65240849123951
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -62.905984785772795,
+        64.6360229797097,
+        123.48452372242384
+      ]
+    },
+    {
+      "id": "zone/riverside",
+      "eye": [
+        -62.38,
+        66.389484998911,
+        -84.02675385635293
+      ],
+      "target": [
+        -62.379999999999995,
+        63.60602297970969,
+        -103.83211523118433
+      ],
+      "hero": {
+        "x": -63,
+        "y": 64.05,
+        "z": -90
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -62.379999999999995,
+        63.60602297970969,
+        -103.83211523118433
+      ]
+    },
+    {
+      "id": "zone/sail-yard",
+      "eye": [
+        -26.57483724276042,
+        66.419484998911,
+        -174.3521758855321
+      ],
+      "target": [
+        -7.070363809617927,
+        63.63602297970969,
+        -177.79134079630657
+      ],
+      "hero": {
+        "x": -20.8,
+        "y": 64.08,
+        "z": -176
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -7.070363809617927,
+        63.63602297970969,
+        -177.79134079630657
+      ]
+    },
+    {
+      "id": "golden/whole-city",
+      "eye": [
+        520,
+        330,
+        560
+      ],
+      "target": [
+        0,
+        235,
+        0
+      ],
+      "hero": null,
+      "fov": 46,
+      "kind": "current authored fixed source lens",
+      "sourceOriginalTarget": [
+        0,
+        235,
+        0
+      ]
+    },
+    {
+      "id": "golden/from-the-temple",
+      "eye": [
+        14.1,
+        260.8,
+        142.1
+      ],
+      "target": [
+        3.552196569138051,
+        258.848342004817,
+        125.21998596405396
+      ],
+      "hero": {
+        "x": 10,
+        "y": 256.5,
+        "z": 132
+      },
+      "fov": 52,
+      "kind": "current authored fixed source lens",
+      "sourceOriginalTarget": [
+        3.552196569138051,
+        258.848342004817,
+        125.21998596405396
+      ]
+    },
+    {
+      "id": "golden/square-from-above",
+      "eye": [
+        -26,
+        282,
+        60
+      ],
+      "target": [
+        6,
+        250,
+        112
+      ],
+      "hero": null,
+      "fov": 54,
+      "kind": "current authored fixed source lens",
+      "sourceOriginalTarget": [
+        6,
+        250,
+        112
+      ]
+    },
+    {
+      "id": "golden/edge-of-the-city",
+      "eye": [
+        -8.895937000291749,
+        251.67000000000002,
+        -242.3181656856336
+      ],
+      "target": [
+        -28.89593700029175,
+        251.67000000000002,
+        -242.3181656856336
+      ],
+      "hero": {
+        "x": -16.205937000291748,
+        "y": 250.17000000000002,
+        "z": -241.6981656856336
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -28.89593700029175,
+        251.67000000000002,
+        -242.3181656856336
+      ]
+    },
+    {
+      "id": "golden/own-window",
+      "eye": [
+        -12.768281661312445,
+        250.92835267769757,
+        -240.74162568167876
+      ],
+      "target": [
+        -11.677046413549323,
+        253.01892194305066,
+        -220.88114417239
+      ],
+      "hero": {
+        "x": -11.762090390153437,
+        "y": 250.17000000000002,
+        "z": -233.72996467752878
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -11.677046413549323,
+        253.01892194305066,
+        -220.88114417239
+      ]
+    },
+    {
+      "id": "golden/mills",
+      "eye": [
+        149.83761783788262,
+        467.75,
+        -159.87963881450776
+      ],
+      "target": [
+        149.83761783788262,
+        467.75,
+        -139.87963881450776
+      ],
+      "hero": {
+        "x": 150.45761783788262,
+        "y": 466.25,
+        "z": -153.85963881450775
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        149.83761783788262,
+        467.75,
+        -139.87963881450776
+      ]
+    },
+    {
+      "id": "golden/tea-hill",
+      "eye": [
+        244.08955572888217,
+        424.0698875764834,
+        -15.463199626680547
+      ],
+      "target": [
+        224.1382747236857,
+        422.6747581016009,
+        -15.463199626680549
+      ],
+      "hero": {
+        "x": 236.6548170065829,
+        "y": 422.05,
+        "z": -14.843199626680548
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        224.1382747236857,
+        422.6747581016009,
+        -15.463199626680549
+      ]
+    },
+    {
+      "id": "golden/hanging-houses",
+      "eye": [
+        -125,
+        360,
+        -60
+      ],
+      "target": [
+        -190,
+        350,
+        -110
+      ],
+      "hero": {
+        "x": -166,
+        "y": 372.05,
+        "z": -90.4
+      },
+      "fov": 54,
+      "kind": "current authored fixed source lens",
+      "sourceOriginalTarget": [
+        -190,
+        350,
+        -110
+      ]
+    },
+    {
+      "id": "golden/carp-on-cables",
+      "eye": [
+        -100,
+        392,
+        -80
+      ],
+      "target": [
+        -150,
+        378,
+        -122
+      ],
+      "hero": {
+        "x": -166,
+        "y": 372.05,
+        "z": -90.4
+      },
+      "fov": 50,
+      "kind": "current authored fixed source lens",
+      "sourceOriginalTarget": [
+        -150,
+        378,
+        -122
+      ]
+    },
+    {
+      "id": "golden/bridges",
+      "eye": [
+        -55,
+        150,
+        60
+      ],
+      "target": [
+        -40,
+        140,
+        -120
+      ],
+      "hero": null,
+      "fov": 54,
+      "kind": "current authored fixed source lens",
+      "sourceOriginalTarget": [
+        -40,
+        140,
+        -120
+      ]
+    },
+    {
+      "id": "golden/train-bridge",
+      "eye": [
+        70,
+        290,
+        60
+      ],
+      "target": [
+        0,
+        270,
+        -120
+      ],
+      "hero": null,
+      "fov": 54,
+      "kind": "current authored fixed source lens",
+      "sourceOriginalTarget": [
+        0,
+        270,
+        -120
+      ]
+    },
+    {
+      "id": "golden/masks",
+      "eye": [
+        130.1541809127216,
+        193.60000000000002,
+        -4.730993321392918
+      ],
+      "target": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ],
+      "hero": {
+        "x": 127.4,
+        "y": 192.10000000000002,
+        "z": -1.1
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ]
+    },
+    {
+      "id": "golden/swallows",
+      "eye": [
+        193.55153846153846,
+        193.10004793034426,
+        147.90035230750067
+      ],
+      "target": [
+        193.55153846153846,
+        194.49517740522677,
+        167.85163331269715
+      ],
+      "hero": {
+        "x": 194.17153846153846,
+        "y": 192.10000000000002,
+        "z": 155.05
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        193.55153846153846,
+        194.49517740522677,
+        167.85163331269715
+      ]
+    },
+    {
+      "id": "golden/river",
+      "eye": [
+        -62.38,
+        65.96638644983062,
+        -86.0383475625115
+      ],
+      "target": [
+        -62.379999999999995,
+        63.875817184477555,
+        -105.92878546987697
+      ],
+      "hero": {
+        "x": -63,
+        "y": 64.05,
+        "z": -90
+      },
+      "fov": 52,
+      "kind": "current authored mark and exact native SpringCamera settled on stock source collision",
+      "sourceOriginalTarget": [
+        -62.379999999999995,
+        63.875817184477555,
+        -105.92878546987697
+      ]
+    }
+  ]
+}

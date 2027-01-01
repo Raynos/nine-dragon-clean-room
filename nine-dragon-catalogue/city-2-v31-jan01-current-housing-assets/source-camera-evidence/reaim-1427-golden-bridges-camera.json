@@ -1,0 +1,43 @@
+{
+  "id": "reaim/1427-golden-bridges",
+  "eye": [
+    -55,
+    150,
+    60
+  ],
+  "target": [
+    -162.9139240946974,
+    156.09982977844834,
+    54.28820006288354
+  ],
+  "hero": null,
+  "fov": 54,
+  "kind": "same current authored eye/hero/FOV, target-only reaim",
+  "sourceOriginalTarget": [
+    -40,
+    140,
+    -120
+  ],
+  "sourceAuthoredLensId": "golden/bridges",
+  "source": "reaim/1427-golden-bridges",
+  "at": [
+    -162.9139240946974,
+    156.09982977844834,
+    54.28820006288354
+  ],
+  "W": 1280,
+  "H": 800,
+  "triangles": 287990,
+  "vertices": 606354,
+  "cells": 33,
+  "taggedOwners": 355,
+  "nativeInfo": {
+    "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Actual original current stock native source geometry, per-lens near/possible-card/skyline gates; offline CPU first-hit source proof, not live gameplay."
+}

@@ -1,0 +1,125 @@
+{
+  "scope": "Actual source-native current Whole/Joined render subset at unchanged authored camera, simplified lights, not game integration. Fixed single-sample 1280\u00d7800 raw output, same frame RGBA16F, deterministic derived 640\u00d7400. Independent guard raster is exact source shader predicates on identical geometry, bright green eligible, magenta original protected, blue outside selected source steep terrain. All raw diff outside exact eligible guard must be zero; derived may only differ where >=1 source sample belongs to eligible. Geometry/source bank bytes bit-exact every frame. No tolerance relaxation.",
+  "runtimeStatus": "rendered",
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "lens": "golden-train-bridge",
+  "actualFrames": 9,
+  "guardEligibleRaw": 105685,
+  "guardProtectedRaw": 11230,
+  "derivedEligibleSupport": 29130,
+  "derivedAllProtected": 2239,
+  "stockControlPass": false,
+  "controls": {
+    "stock-b": [
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      true,
+      true
+    ],
+    "retaining-noop": [
+      {
+        "changed": 5,
+        "significant8": 5,
+        "peak": 23
+      },
+      {
+        "changed": 4,
+        "significant8": 1,
+        "peak": 12
+      },
+      false,
+      false
+    ],
+    "restored-a": [
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      true,
+      true
+    ],
+    "restored-b": [
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      true,
+      true
+    ],
+    "guard-b": [
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      true,
+      true
+    ],
+    "retaining-a-repeat": [
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      true,
+      true
+    ]
+  },
+  "gpuOriginalAndTagExact": true,
+  "gpuBytes": 29504280,
+  "gpuOriginalBytes": 25523760,
+  "pipelineSamples": [
+    1
+  ],
+  "variants": {
+    "retaining-a": {
+      "raw": {
+        "changed": 101533,
+        "significant8": 92193,
+        "peak": 103
+      },
+      "derived": {
+        "changed": 28604,
+        "significant8": 24552,
+        "peak": 97
+      },
+      "rawOutsideEligibleChanged": 7,
+      "rawOutsideEligibleSignificant": 5,
+      "rawProtectedChanged": 0,
+      "derivedOutsideEligibleSupportChanged": 4,
+      "derivedOutsideEligibleSupportSignificant": 1,
+      "derivedProtectedChanged": 0,
+      "strictPass": false
+    }
+  }
+}

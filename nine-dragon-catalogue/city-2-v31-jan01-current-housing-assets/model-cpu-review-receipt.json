@@ -1,0 +1,525 @@
+{
+  "models": [
+    {
+      "file": "01-tower-mechanical-belt.glb",
+      "orthographicSourceNormalDirection": [
+        0.5351289752927909,
+        0.18935332971898755,
+        0.8232753466042937
+      ],
+      "extentM": [
+        12.800351001338571,
+        25.76950565352025
+      ],
+      "stock": {
+        "binarySHA256": "fd704dd728305027866fb311783c4d90562fa2e8e8ef78955caeb9b9683effb9",
+        "modelVisiblePixels": 58658
+      },
+      "candidate": {
+        "binarySHA256": "f62eaeae34eb8a86748076dec55c1e0c523292f2ffb903715313219d1298c680",
+        "modelVisiblePixels": 58658
+      }
+    },
+    {
+      "file": "02-arcade-long-gallery.glb",
+      "orthographicSourceNormalDirection": [
+        -0.44614179909422585,
+        0.18935332971898755,
+        -0.8747015557464727
+      ],
+      "extentM": [
+        13.41287605999871,
+        20.212634737037064
+      ],
+      "stock": {
+        "binarySHA256": "10c706ef88d013fd7d796d8f81e0e50124aef97b4b34f1686bf9d4744351d1cb",
+        "modelVisiblePixels": 77460
+      },
+      "candidate": {
+        "binarySHA256": "ad794cc27a8e5237a708f2885a11f4ab5a9cc9d5e9d7241abdffcfca60ba5f45",
+        "modelVisiblePixels": 77460
+      }
+    },
+    {
+      "file": "04-alternating-recessed-buttress.glb",
+      "orthographicSourceNormalDirection": [
+        0.8600309616287992,
+        0.18935332971898755,
+        0.4738059323860087
+      ],
+      "extentM": [
+        7.661907359465572,
+        15.687856161408488
+      ],
+      "stock": {
+        "binarySHA256": "2f2397564d650decde14182a20afddb9b01a87952337a644830a97b597dca752",
+        "modelVisiblePixels": 58008
+      },
+      "candidate": {
+        "binarySHA256": "1ea52a970a19176e02b082f284ee80654b4905f7cb4fa7c358f326a5400c14c6",
+        "modelVisiblePixels": 58008
+      }
+    },
+    {
+      "file": "05-triple-portal-bays.glb",
+      "orthographicSourceNormalDirection": [
+        0.76685923651323,
+        0.18935332971898755,
+        -0.6132472811995814
+      ],
+      "extentM": [
+        8.602012267212036,
+        11.029103380309229
+      ],
+      "stock": {
+        "binarySHA256": "43b44414c5dfa1eb3fb30fe09048f0e61c0b20e9ebec53fef47f8b23ecc8efbe",
+        "modelVisiblePixels": 88834
+      },
+      "candidate": {
+        "binarySHA256": "9d069a57cddb9bbdf06b62316bfc6c5eaa223686daf696582901023e7ee58bfb",
+        "modelVisiblePixels": 88834
+      }
+    },
+    {
+      "file": "07-stepped-plinth.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5531736877699489,
+        0.18935332971898755,
+        -0.8112608629062094
+      ],
+      "extentM": [
+        12.186652180751873,
+        24.891490546182556
+      ],
+      "stock": {
+        "binarySHA256": "4f8dd0a856a35fd3bddd378b7efdbcd30150710dc65dcfcd296d26a512c4281e",
+        "modelVisiblePixels": 57900
+      },
+      "candidate": {
+        "binarySHA256": "e58f12c6a413fee14ea20564104f68dd9503544e16f187c228cbfc29aa1b1fd9",
+        "modelVisiblePixels": 57900
+      }
+    },
+    {
+      "file": "08-angled-rainscreen-sawtooth.glb",
+      "orthographicSourceNormalDirection": [
+        -0.09119665937423255,
+        0.18935332971898755,
+        0.9776648126240979
+      ],
+      "extentM": [
+        5.345078029316329,
+        9.423185819125912
+      ],
+      "stock": {
+        "binarySHA256": "2069042401376b0a5400ece214c47a32ddd3e91ac4686a65d81666c0785c0700",
+        "modelVisiblePixels": 66912
+      },
+      "candidate": {
+        "binarySHA256": "0be2ea41f13fadc9ff1fb91c7e059065d13e613882f33586f93be8790e4b0137",
+        "modelVisiblePixels": 66912
+      }
+    },
+    {
+      "file": "09-wide-terrace-coffer.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5763176072646818,
+        0.18935332971898758,
+        -0.7949863722612133
+      ],
+      "extentM": [
+        5.057575728057247,
+        6.827780792922352
+      ],
+      "stock": {
+        "binarySHA256": "1f0603e00d20bb4f4de8eac41edce59319d07d0e2cbdf1035a24aed1ce477845",
+        "modelVisiblePixels": 84732
+      },
+      "candidate": {
+        "binarySHA256": "e228183cd0cba331ddfd3affb95ee2c7c8d696d1563d9ca82d5f55210649eddd",
+        "modelVisiblePixels": 84732
+      }
+    },
+    {
+      "file": "10-small-service-pier.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8022249006928289,
+        0.18935332971898755,
+        0.5661983091044278
+      ],
+      "extentM": [
+        4.733014254516118,
+        6.8747436649860605
+      ],
+      "stock": {
+        "binarySHA256": "40ed73f5472d32c7cbea96c888465f6977d2fa7a7182935832b0824565d21e7a",
+        "modelVisiblePixels": 79990
+      },
+      "candidate": {
+        "binarySHA256": "7787252d78e126e53716ef8af145c992b29b84046a1fbd06cf489c35a158e6ca",
+        "modelVisiblePixels": 79990
+      }
+    },
+    {
+      "file": "11-double-storey-band.glb",
+      "orthographicSourceNormalDirection": [
+        0.043791285073000584,
+        0.18935332971898758,
+        -0.9809320261241283
+      ],
+      "extentM": [
+        5.3450780686789185,
+        7.058748923880136
+      ],
+      "stock": {
+        "binarySHA256": "ac0b919c96ccc4c9addec7b25c924b888023dfd38613286200cbe0b99815ef9b",
+        "modelVisiblePixels": 87454
+      },
+      "candidate": {
+        "binarySHA256": "6fac6a94f4b2d13847d542a04c48e8c0897ff7899ceb55cec8b02a601875e405",
+        "modelVisiblePixels": 87454
+      }
+    },
+    {
+      "file": "12-arched-stepped-panel.glb",
+      "orthographicSourceNormalDirection": [
+        -0.26786778645201187,
+        0.18935332971898752,
+        0.9446651075940254
+      ],
+      "extentM": [
+        5.637359532722747,
+        6.648840025430953
+      ],
+      "stock": {
+        "binarySHA256": "ccce72e59c63c38474ccb0ac5c8c3e3704580f2dd6214d22366a4d418c0b7a57",
+        "modelVisiblePixels": 96668
+      },
+      "candidate": {
+        "binarySHA256": "6cc439076da700d595459e127d9d275860448eeee148075ea9d833f8b41f89a1",
+        "modelVisiblePixels": 96668
+      }
+    },
+    {
+      "file": "13-tripartite-rainscreen.glb",
+      "orthographicSourceNormalDirection": [
+        -0.09119651826635672,
+        0.18935332971898755,
+        0.9776648257866427
+      ],
+      "extentM": [
+        4.304150205860341,
+        7.232721160001501
+      ],
+      "stock": {
+        "binarySHA256": "86469bff8b2b3118ed05935124a8aafdd441608a499c4c3174aa925fb43fac97",
+        "modelVisiblePixels": 69970
+      },
+      "candidate": {
+        "binarySHA256": "1f4456e339960120ac819902126d2e7374837389c406b2940178de991057a63b",
+        "modelVisiblePixels": 69970
+      }
+    },
+    {
+      "file": "14-staggered-bay-panels.glb",
+      "orthographicSourceNormalDirection": [
+        -0.04379091393279575,
+        0.18935332971898755,
+        0.980932042692695
+      ],
+      "extentM": [
+        4.304149944252317,
+        6.7555135193271125
+      ],
+      "stock": {
+        "binarySHA256": "b649d1616262b531b5bc0759bbc1b3bb03562fa423639d3101a9ed5b6a05c339",
+        "modelVisiblePixels": 74354
+      },
+      "candidate": {
+        "binarySHA256": "ee707fe308fe74ef0ebb4a21dcf8a5efdbaec4c7aadca2205baf0120c36a8900",
+        "modelVisiblePixels": 74354
+      }
+    },
+    {
+      "file": "15-stacked-facade-ledges.glb",
+      "orthographicSourceNormalDirection": [
+        -0.0352935493450395,
+        0.18935332971898755,
+        -0.9812745191326235
+      ],
+      "extentM": [
+        9.122266761522686,
+        7.477970591486721
+      ],
+      "stock": {
+        "binarySHA256": "72b8b0141d8ebbe2ccb4e4ed599f61f946a33f074afa4cc68fda1eb4d28f2fac",
+        "modelVisiblePixels": 134076
+      },
+      "candidate": {
+        "binarySHA256": "6c82fe408366ab1c8eb94db53bdd0835ea5471ffab20394f038569ff5624aa88",
+        "modelVisiblePixels": 134076
+      }
+    },
+    {
+      "file": "16-slender-corner-drain.glb",
+      "orthographicSourceNormalDirection": [
+        -0.968130178701435,
+        0.18935332971898758,
+        0.1639184968570051
+      ],
+      "extentM": [
+        4.733014236825763,
+        6.8747436605578836
+      ],
+      "stock": {
+        "binarySHA256": "7c9fc4f68cbfbba3eb305c720e07c13a10ae8c9529f95d38d654b7a4b6f3a7fb",
+        "modelVisiblePixels": 79990
+      },
+      "candidate": {
+        "binarySHA256": "b9d29d08529729cc52e6a1299cfefd64c826dc6dee2215af596cf5b8326220b0",
+        "modelVisiblePixels": 79990
+      }
+    },
+    {
+      "file": "17-wide-foundation-panel.glb",
+      "orthographicSourceNormalDirection": [
+        0.12671828011054714,
+        0.18935332971898755,
+        0.9736979993869543
+      ],
+      "extentM": [
+        9.099922172617498,
+        10.22080658612618
+      ],
+      "stock": {
+        "binarySHA256": "1af37524fb30143cbc702f29463beb31f9da78e50f19a4eea8de397b5cecc033",
+        "modelVisiblePixels": 101342
+      },
+      "candidate": {
+        "binarySHA256": "0bb4d6ad065135d6ebad2b374a7edc3fe3677446f1399cb9aac6f75afbc9028c",
+        "modelVisiblePixels": 101342
+      }
+    },
+    {
+      "file": "18-louver-riser-module.glb",
+      "orthographicSourceNormalDirection": [
+        -0.04379109950292408,
+        0.18935332971898755,
+        0.9809320344084281
+      ],
+      "extentM": [
+        4.304150114763202,
+        7.232721209206787
+      ],
+      "stock": {
+        "binarySHA256": "ea6d2defd24f6a723bfcdb3de5e37e621079ea749638d1f3c3c3fbe8be7fb63c",
+        "modelVisiblePixels": 69970
+      },
+      "candidate": {
+        "binarySHA256": "96fde48994ee3bf00e7277bdf739cac831134600c4d7ae4ea4418e09e44e35d4",
+        "modelVisiblePixels": 69970
+      }
+    },
+    {
+      "file": "19-gallery-window-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        -0.18377037145157696,
+        0.18935332971898755,
+        -0.9645588458465775
+      ],
+      "extentM": [
+        8.733144960048449,
+        7.364614454064135
+      ],
+      "stock": {
+        "binarySHA256": "c8da0e31a4d27bf5928753815802403b9ca6806b79c3b45037ca3af53d140132",
+        "modelVisiblePixels": 131248
+      },
+      "candidate": {
+        "binarySHA256": "2d080c31e842c8977852b1aab32b816ae41ddb8cbd35a96d086c12c807d50c98",
+        "modelVisiblePixels": 131248
+      }
+    },
+    {
+      "file": "20-offset-masonry-grid.glb",
+      "orthographicSourceNormalDirection": [
+        -0.571896304760898,
+        0.18935332971898758,
+        -0.7981728717045966
+      ],
+      "extentM": [
+        4.275811100930781,
+        7.011391122140689
+      ],
+      "stock": {
+        "binarySHA256": "4050dfbba87af8b62f65fa4e232f0167c65b8413f0bba6f6a6a3abb6bb9b6ff8",
+        "modelVisiblePixels": 71206
+      },
+      "candidate": {
+        "binarySHA256": "fd4bf600da0541081b507e14e912723427f4a7a21c74933644453eb685f76569",
+        "modelVisiblePixels": 71206
+      }
+    },
+    {
+      "file": "21-split-rail-deck.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351864230138929,
+        0.18935332971898755,
+        -0.8232380027342804
+      ],
+      "extentM": [
+        4.291070613455456,
+        6.751703018975682
+      ],
+      "stock": {
+        "binarySHA256": "3e4588f2a234f81dbf5a1505204a9d4b61fc69a77c56465fce275c7d5cb521de",
+        "modelVisiblePixels": 74348
+      },
+      "candidate": {
+        "binarySHA256": "7af2d7c8bf13ec0b743720d8178e1c0f832cd5867d7173df80cfd792abc7f74e",
+        "modelVisiblePixels": 74348
+      }
+    },
+    {
+      "file": "22-tall-insulated-cladding.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8694625393465686,
+        0.18935332971898758,
+        -0.4562676946676689
+      ],
+      "extentM": [
+        4.30415031002025,
+        7.232721103740443
+      ],
+      "stock": {
+        "binarySHA256": "26eba753848a8a3fe52dbad66eef238ab6e2ab82275d44282dbaac8f93580b91",
+        "modelVisiblePixels": 69970
+      },
+      "candidate": {
+        "binarySHA256": "907482a8ff511c4a05374e7b25f96d10c078f26dce5404f477696ed2088a8079",
+        "modelVisiblePixels": 69970
+      }
+    },
+    {
+      "file": "23-thin-service-slab.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5856430996670808,
+        0.18935332971898758,
+        -0.7881417869499536
+      ],
+      "extentM": [
+        5.3450780416889305,
+        6.722936029094972
+      ],
+      "stock": {
+        "binarySHA256": "df59f2064545a773c633f4872ff0a5208f1c7ada9526e86e60eea2b48978b71e",
+        "modelVisiblePixels": 91710
+      },
+      "candidate": {
+        "binarySHA256": "138ba31e86ed214db5ee53903815be895f8f33f2d66ed0cd6699a39d7241e3ec",
+        "modelVisiblePixels": 91710
+      }
+    },
+    {
+      "file": "24-compact-reinforced-cell.glb",
+      "orthographicSourceNormalDirection": [
+        0.6817443956213027,
+        0.18935332971898755,
+        0.7066610896060975
+      ],
+      "extentM": [
+        6.298346467140148,
+        6.884962400096763
+      ],
+      "stock": {
+        "binarySHA256": "8a3ca3c5219c3b84fdabccff20d5fb0821e83f075245fd7c4ad0f549b7095dd7",
+        "modelVisiblePixels": 104046
+      },
+      "candidate": {
+        "binarySHA256": "e67b4817e1a35a6b1cee0646aa1aef9810fbaf3a6fbe32fee51d433608dd26a9",
+        "modelVisiblePixels": 104046
+      }
+    },
+    {
+      "file": "25-weathered-riser-bank.glb",
+      "orthographicSourceNormalDirection": [
+        -0.103248766467299,
+        0.18935332971898755,
+        -0.976465569668134
+      ],
+      "extentM": [
+        5.345078076496177,
+        7.0587489271153565
+      ],
+      "stock": {
+        "binarySHA256": "22fcee2c78a3216efd4db23de4bac1550e1033ef84b7a8f5608b67c0b996f8b3",
+        "modelVisiblePixels": 87454
+      },
+      "candidate": {
+        "binarySHA256": "92648fe698537971b6499f0a19989a20f5039b81219383cb03b633a2f5b6613f",
+        "modelVisiblePixels": 87454
+      }
+    },
+    {
+      "file": "26-perimeter-panel-sleeve.glb",
+      "orthographicSourceNormalDirection": [
+        0.9359406499068729,
+        0.18935332971898758,
+        0.29691819812236686
+      ],
+      "extentM": [
+        7.661907369405069,
+        8.372633967786207
+      ],
+      "stock": {
+        "binarySHA256": "fee6e27624c70716769c11bd67305c90519c19108c918197e38eb6141638873e",
+        "modelVisiblePixels": 104416
+      },
+      "candidate": {
+        "binarySHA256": "be333f287449d03eb8b45e439e7c8f4d6be014461a52fb58df029c2f884d1e14",
+        "modelVisiblePixels": 104416
+      }
+    },
+    {
+      "file": "27-heavy-structural-crown.glb",
+      "orthographicSourceNormalDirection": [
+        0.27634342723503225,
+        0.18935332971898755,
+        0.942220582851133
+      ],
+      "extentM": [
+        8.249740030675598,
+        9.97313765979152
+      ],
+      "stock": {
+        "binarySHA256": "8bad9868c36b5691b7ec8b1986f7b10ea57c7e3159298d0462b00ee203f71933",
+        "modelVisiblePixels": 95268
+      },
+      "candidate": {
+        "binarySHA256": "746ac7f48d007f703b28fb0ebbaa15cfbcde19b0f03b864930ed0394c47c2026",
+        "modelVisiblePixels": 95268
+      }
+    },
+    {
+      "file": "28-split-shaft-utility.glb",
+      "orthographicSourceNormalDirection": [
+        -0.9776649257080828,
+        0.18935332971898755,
+        -0.09119544706037286
+      ],
+      "extentM": [
+        3.5675806851864804,
+        7.372193397735237
+      ],
+      "stock": {
+        "binarySHA256": "bfea7bc7e209417ff90084e7319629c6abb26a9284623ddad90e3215be719118",
+        "modelVisiblePixels": 56068
+      },
+      "candidate": {
+        "binarySHA256": "c54185bcc2bc99f07a0b2ba4079371e1c65ca4dfbcc218040c9d4b04ac7c7cdc",
+        "modelVisiblePixels": 56068
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

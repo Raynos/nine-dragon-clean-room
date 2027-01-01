@@ -1,0 +1,124 @@
+{
+  "scope": "Actual current native Whole/Joined source material subset, simplified fixed lights, original Golden Masks authored FOV; no gameplay or integration. Guard-raster exact source shader safe predicates (green eligible), zero original context outside allowed. No threshold relaxation.",
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "lens": "golden-masks",
+  "actualFrames": 9,
+  "nativeSize": [
+    1280,
+    800
+  ],
+  "derivedSize": [
+    640,
+    400
+  ],
+  "guardEligiblePixels": 59291,
+  "raw": {
+    "changed": 59273,
+    "significant8": 40710,
+    "peak": 49
+  },
+  "derived": {
+    "changed": 16711,
+    "significant8": 10532,
+    "peak": 49
+  },
+  "rawOutsideGuardChanged": 0,
+  "rawOutsideGuardSignificant": 0,
+  "derivedOutsideGuardChanged": 0,
+  "controlPass": true,
+  "controls": {
+    "stock-b": {
+      "raw": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "derived": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "preToneExact": true,
+      "derivedLinearExact": true
+    },
+    "noop": {
+      "raw": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "derived": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "preToneExact": true,
+      "derivedLinearExact": true
+    },
+    "candidate-b": {
+      "raw": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "derived": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "preToneExact": true,
+      "derivedLinearExact": true
+    },
+    "guard-b": {
+      "raw": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "derived": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "preToneExact": true,
+      "derivedLinearExact": true
+    },
+    "restored-a": {
+      "raw": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "derived": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "preToneExact": true,
+      "derivedLinearExact": true
+    },
+    "restored-b": {
+      "raw": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "derived": {
+        "changed": 0,
+        "significant8": 0,
+        "peak": 0
+      },
+      "preToneExact": true,
+      "derivedLinearExact": true
+    }
+  },
+  "gpuExact": true,
+  "gpuBytes": 27108048,
+  "pipelineSamples": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "strictPass": true
+}

@@ -1,0 +1,564 @@
+{
+  "status": "rendered",
+  "images": [
+    {
+      "name": "stock-a.png",
+      "sha256": "655cea0b5fcf2c3b800bab2856b1975dd92f6482e7b7452d69fe0076d2ea9089",
+      "bytes": 1658236
+    },
+    {
+      "name": "stock-b.png",
+      "sha256": "655cea0b5fcf2c3b800bab2856b1975dd92f6482e7b7452d69fe0076d2ea9089",
+      "bytes": 1658236
+    },
+    {
+      "name": "noop.png",
+      "sha256": "655cea0b5fcf2c3b800bab2856b1975dd92f6482e7b7452d69fe0076d2ea9089",
+      "bytes": 1658236
+    },
+    {
+      "name": "candidate-a.png",
+      "sha256": "43191591887bfc17c9724390b47a93a8c36e5db65100f70f7343a842f8494fef",
+      "bytes": 1657257
+    },
+    {
+      "name": "candidate-b.png",
+      "sha256": "43191591887bfc17c9724390b47a93a8c36e5db65100f70f7343a842f8494fef",
+      "bytes": 1657257
+    },
+    {
+      "name": "guard-a.png",
+      "sha256": "4a1794d245eefe998e2e14b2c9839d4560db38dd0d680b648970063774230932",
+      "bytes": 34103
+    },
+    {
+      "name": "guard-b.png",
+      "sha256": "4a1794d245eefe998e2e14b2c9839d4560db38dd0d680b648970063774230932",
+      "bytes": 34103
+    },
+    {
+      "name": "restored-a.png",
+      "sha256": "655cea0b5fcf2c3b800bab2856b1975dd92f6482e7b7452d69fe0076d2ea9089",
+      "bytes": 1658236
+    },
+    {
+      "name": "restored-b.png",
+      "sha256": "655cea0b5fcf2c3b800bab2856b1975dd92f6482e7b7452d69fe0076d2ea9089",
+      "bytes": 1658236
+    }
+  ],
+  "events": [],
+  "scope": "Actual current source native Whole/Joined/BatchedMesh single-sample WebGPU, exact authored source projection at fixed sample scale, same-render RGBA16F and deterministic derived box resolve. Simplified private lighting, no gameplay.",
+  "state": {
+    "stage": "ready",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "linear": {
+          "format": "rgba16float",
+          "bytes": 8192000,
+          "sha256": "f7209b6d8608491244691ef9901f52a6a45ea439c0ce085b1860dc5c7a51efe7",
+          "resolve": {
+            "scale": 2,
+            "displayWidth": 640,
+            "displayHeight": 400,
+            "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+            "linearSha256": "67163f31cb43f0dda0e0e511ec8dc7cee8eb85731c0a19eec15f88f7c295c22e",
+            "rgbSha256": "020baa8387cfcf633f68ab19d7310016dd02709f1931af3ad1d647b055742470"
+          }
+        },
+        "actual": {
+          "original-source/index": {
+            "bytes": 5084112,
+            "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+          },
+          "original-source/position": {
+            "bytes": 11011968,
+            "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+          },
+          "original-source/normal": {
+            "bytes": 3670656,
+            "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+          },
+          "original-source/tone": {
+            "bytes": 3670656,
+            "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+          },
+          "original-source/concreteMacroTag": {
+            "bytes": 3670656,
+            "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+          }
+        },
+        "targetDraws": 1,
+        "retired": true
+      }
+    ],
+    "pipelineSamples": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "gpuInitial": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "cpuInitial": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "retired": true,
+    "lens": "golden-masks",
+    "pin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "admitted": 9,
+    "targetCells": 0,
+    "contextCells": 82,
+    "camera": {
+      "eye": [
+        130.1541809127216,
+        193.60000000000002,
+        -4.730993321392918
+      ],
+      "target": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ],
+      "fov": 52,
+      "near": 0.1,
+      "far": 2400,
+      "id": "golden/masks",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "hero": {
+        "x": 127.4,
+        "y": 192.10000000000002,
+        "z": -1.1
+      }
+    },
+    "backend": "WebGPU",
+    "fixedScale": 2,
+    "hardwareMSAA": false,
+    "displayVirtualHeight": 400,
+    "nativeRenderWidth": 1280,
+    "nativeRenderHeight": 800,
+    "sampleLayout": "fixed center of each single-sample actual high-res pixel; 2x2 equal coverage grid per display pixel when scale=2"
+  },
+  "stock-a": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "f7209b6d8608491244691ef9901f52a6a45ea439c0ce085b1860dc5c7a51efe7",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "67163f31cb43f0dda0e0e511ec8dc7cee8eb85731c0a19eec15f88f7c295c22e",
+        "rgbSha256": "020baa8387cfcf633f68ab19d7310016dd02709f1931af3ad1d647b055742470",
+        "rgbFile": "stock-a.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "stock-b": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "f7209b6d8608491244691ef9901f52a6a45ea439c0ce085b1860dc5c7a51efe7",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "67163f31cb43f0dda0e0e511ec8dc7cee8eb85731c0a19eec15f88f7c295c22e",
+        "rgbSha256": "020baa8387cfcf633f68ab19d7310016dd02709f1931af3ad1d647b055742470",
+        "rgbFile": "stock-b.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "noop": {
+    "mode": "retaining-noop",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "f7209b6d8608491244691ef9901f52a6a45ea439c0ce085b1860dc5c7a51efe7",
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "67163f31cb43f0dda0e0e511ec8dc7cee8eb85731c0a19eec15f88f7c295c22e",
+        "rgbSha256": "020baa8387cfcf633f68ab19d7310016dd02709f1931af3ad1d647b055742470",
+        "rgbFile": "noop.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "candidate-a": {
+    "mode": "retaining-a",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "a80ee9e0ef903f7cb9aa23aba022148098151c0da86fa026ebd2b736740a70ab",
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "95758e929d21f8bef6b9497b00cdb4ae77090c951a7d983d44298723138ef76a",
+        "rgbSha256": "566bc300757008e0f77777c43bcf02da095c77aa5b23e8508f7c859980a040e8",
+        "rgbFile": "candidate-a.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "candidate-b": {
+    "mode": "retaining-a",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "a80ee9e0ef903f7cb9aa23aba022148098151c0da86fa026ebd2b736740a70ab",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "95758e929d21f8bef6b9497b00cdb4ae77090c951a7d983d44298723138ef76a",
+        "rgbSha256": "566bc300757008e0f77777c43bcf02da095c77aa5b23e8508f7c859980a040e8",
+        "rgbFile": "candidate-b.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "guard-a": {
+    "mode": "guard",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "3ef334d427cf5ae1b3a0ea8ebd8a2256ea48def7ed4bd4c11842b01902d465cc",
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "848dc190d3f49ef3029fdb286add369e9dda66aed0d19d21eddcd038c7eb3bff",
+        "rgbSha256": "709c5360d94db51185542ab2bf88a9fa3f5b5944d6d5f74c92f0d9907d365de5",
+        "rgbFile": "guard-a.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "guard-b": {
+    "mode": "guard",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "3ef334d427cf5ae1b3a0ea8ebd8a2256ea48def7ed4bd4c11842b01902d465cc",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "848dc190d3f49ef3029fdb286add369e9dda66aed0d19d21eddcd038c7eb3bff",
+        "rgbSha256": "709c5360d94db51185542ab2bf88a9fa3f5b5944d6d5f74c92f0d9907d365de5",
+        "rgbFile": "guard-b.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "restored-a": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "f7209b6d8608491244691ef9901f52a6a45ea439c0ce085b1860dc5c7a51efe7",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "67163f31cb43f0dda0e0e511ec8dc7cee8eb85731c0a19eec15f88f7c295c22e",
+        "rgbSha256": "020baa8387cfcf633f68ab19d7310016dd02709f1931af3ad1d647b055742470",
+        "rgbFile": "restored-a.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  },
+  "restored-b": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 8192000,
+      "sha256": "f7209b6d8608491244691ef9901f52a6a45ea439c0ce085b1860dc5c7a51efe7",
+      "sameModeFirstChangedPixels": 0,
+      "sameModeFirstChangedComponents": 0,
+      "resolve": {
+        "scale": 2,
+        "displayWidth": 640,
+        "displayHeight": 400,
+        "algorithm": "fixed row-major equal-weight linear 2x2 (or identity scale1), float32 mean; CPU ACES fit and sRGB display only",
+        "linearSha256": "67163f31cb43f0dda0e0e511ec8dc7cee8eb85731c0a19eec15f88f7c295c22e",
+        "rgbSha256": "020baa8387cfcf633f68ab19d7310016dd02709f1931af3ad1d647b055742470",
+        "rgbFile": "restored-b.resolved.rgb"
+      }
+    },
+    "actual": {
+      "original-source/index": {
+        "bytes": 5084112,
+        "sha256": "9e6d741d396a2545f2c0779fd2c3ebdfbdc7381d80d5d3ee9a87790378fd4fe7"
+      },
+      "original-source/position": {
+        "bytes": 11011968,
+        "sha256": "9a2c138da2c3877c73492d4776598157c6d18817f338d15c185d8c30698c925e"
+      },
+      "original-source/normal": {
+        "bytes": 3670656,
+        "sha256": "a94bae1eec5ea0af66fe560f8d98681fabc544849c749c5cf90caea4c115bba5"
+      },
+      "original-source/tone": {
+        "bytes": 3670656,
+        "sha256": "ca5e81ebcee6b3b2927faf062a0f7bec4b938a2e9087dd3fdfe80a1f6fecb71e"
+      },
+      "original-source/concreteMacroTag": {
+        "bytes": 3670656,
+        "sha256": "ab4c41ce16dca2f7c6f04295f08f372daf3e08f764912d6fd17503f641455508"
+      }
+    },
+    "targetDraws": 1,
+    "retired": true
+  }
+}

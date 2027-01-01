@@ -1,0 +1,162 @@
+[
+  {
+    "lens": "golden/train-bridge",
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      0,
+      270,
+      -120
+    ],
+    "fov": 54,
+    "sourceTriangles": 498214,
+    "sourceContextCells": 113,
+    "sourceNearCells": 6,
+    "rasterPixelCount": 1024000,
+    "originalFirstHitOwners": 196,
+    "originalFirstHitTargetPixels": 97307,
+    "sourceProtectedStockPixels": 79849,
+    "semanticGuardPixels": 73145,
+    "opaqueAdmittedPixels": 17458,
+    "candidates": {
+      "A": {
+        "changed": 17458,
+        "significant": 17135,
+        "max": 93,
+        "offTarget": 0,
+        "protected": 0
+      },
+      "B": {
+        "changed": 17458,
+        "significant": 17421,
+        "max": 91,
+        "offTarget": 0,
+        "protected": 0
+      }
+    },
+    "scope": "Matched CPU source first-hit native geometry. Original tint, nominal window and light proxy, actual packed worker guard atlas. Same source eye/geometry/exposure all arms, no gameplay/actual WebGPU claim."
+  },
+  {
+    "lens": "zone/golden-carp",
+    "eye": [
+      -169.7853166495336,
+      374.38948499891103,
+      -85.7378709417951
+    ],
+    "target": [
+      -155.78081131754018,
+      371.60602297970973,
+      -99.74237627378851
+    ],
+    "fov": 52,
+    "sourceTriangles": 327852,
+    "sourceContextCells": 54,
+    "sourceNearCells": 5,
+    "rasterPixelCount": 1024000,
+    "originalFirstHitOwners": 120,
+    "originalFirstHitTargetPixels": 146119,
+    "sourceProtectedStockPixels": 118769,
+    "semanticGuardPixels": 105969,
+    "opaqueAdmittedPixels": 27350,
+    "candidates": {
+      "A": {
+        "changed": 27350,
+        "significant": 25878,
+        "max": 67,
+        "offTarget": 0,
+        "protected": 0
+      },
+      "B": {
+        "changed": 27350,
+        "significant": 27124,
+        "max": 64,
+        "offTarget": 0,
+        "protected": 0
+      }
+    },
+    "scope": "Matched CPU source first-hit native geometry. Original tint, nominal window and light proxy, actual packed worker guard atlas. Same source eye/geometry/exposure all arms, no gameplay/actual WebGPU claim."
+  },
+  {
+    "lens": "golden/tea-hill",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      224.1382747236857,
+      422.6747581016009,
+      -15.463199626680549
+    ],
+    "fov": 52,
+    "sourceTriangles": 456414,
+    "sourceContextCells": 111,
+    "sourceNearCells": 3,
+    "rasterPixelCount": 1024000,
+    "originalFirstHitOwners": 104,
+    "originalFirstHitTargetPixels": 47548,
+    "sourceProtectedStockPixels": 41355,
+    "semanticGuardPixels": 39198,
+    "opaqueAdmittedPixels": 6193,
+    "candidates": {
+      "A": {
+        "changed": 6193,
+        "significant": 6023,
+        "max": 76,
+        "offTarget": 0,
+        "protected": 0
+      },
+      "B": {
+        "changed": 6193,
+        "significant": 6078,
+        "max": 75,
+        "offTarget": 0,
+        "protected": 0
+      }
+    },
+    "scope": "Matched CPU source first-hit native geometry. Original tint, nominal window and light proxy, actual packed worker guard atlas. Same source eye/geometry/exposure all arms, no gameplay/actual WebGPU claim."
+  },
+  {
+    "lens": "golden/whole-city",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "fov": 46,
+    "sourceTriangles": 1425187,
+    "sourceContextCells": 327,
+    "sourceNearCells": 0,
+    "rasterPixelCount": 1024000,
+    "originalFirstHitOwners": 31,
+    "originalFirstHitTargetPixels": 429,
+    "sourceProtectedStockPixels": 420,
+    "semanticGuardPixels": 419,
+    "opaqueAdmittedPixels": 9,
+    "candidates": {
+      "A": {
+        "changed": 9,
+        "significant": 9,
+        "max": 18,
+        "offTarget": 0,
+        "protected": 0
+      },
+      "B": {
+        "changed": 9,
+        "significant": 6,
+        "max": 30,
+        "offTarget": 0,
+        "protected": 0
+      }
+    },
+    "scope": "Matched CPU source first-hit native geometry. Original tint, nominal window and light proxy, actual packed worker guard atlas. Same source eye/geometry/exposure all arms, no gameplay/actual WebGPU claim."
+  }
+]

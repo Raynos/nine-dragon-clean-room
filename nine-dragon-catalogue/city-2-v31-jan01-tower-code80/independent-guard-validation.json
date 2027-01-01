@@ -1,0 +1,14 @@
+{
+  "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "atlasSHA256": "a0508bb3ba42aca41ee77f0cdc8081a3c982e796aa5c439233dbf86a4a4f4370",
+  "exactUniqueSourceOutwardFaces": 782,
+  "allDistinctWorkerAddresses": 7653,
+  "workerPhysicalHoleChecks": 4800,
+  "workerHungFixtureRectangleChecks": 3072,
+  "workerWholeWalkOrFillBayHolds": 469,
+  "nominalSourceHoleChecks": 7274,
+  "actualGuardOverlapTexelTests": 3386534,
+  "zeroOriginalGuardTexelViolations": true,
+  "allTileEdgesAndReservedZeroTileHeld": true,
+  "scope": "Independent geometric texel-overlap checks from original public exact source front and original nominal coordinates; repeated overlap checks not unique address count."
+}

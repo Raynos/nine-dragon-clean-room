@@ -1,0 +1,117 @@
+{
+  "sourceMain": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "sourceReleaseSha256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "shaderOverlay": "peer independently strict V1 B only; no new model",
+  "browser": "Chrome for Testing headless 159.0.8154.112 Google SwiftShader",
+  "browserArchiveSha256": "698e182d4e1144476a76e1453057a7cd8b4a5532270ff8813942df620b02a802",
+  "scope": "Actual source geometry renderer with original Day, source roof atlas, source water/stair lamps, source phone tier 4x scene MSAA + FXAA; no-near source cityWalls profile; no live replacement district views or full gameplay.",
+  "modes": {
+    "evening": {
+      "query": "&lens=golden-tea-hill-retaining&fixedScale=1&light=source-day&matched=1&tier=phone&hour=evening",
+      "actualNativeImageDimensions": [
+        640,
+        400
+      ],
+      "nativeFramesVerified": 6,
+      "publishedRawFrames": [
+        "stock-a.png",
+        "candidate-a.png"
+      ],
+      "allSixSHA256InCaptureReceipt": true,
+      "actualGpuBytesIdentical": 28088136,
+      "sourceCells": 111,
+      "sourceTriangles": 445818,
+      "sourceMode": "retaining-b",
+      "difference": {
+        "actualRawPixelDimensions": [
+          640,
+          400
+        ],
+        "baseline": "stock-a",
+        "candidate": "candidate-a",
+        "anyPixels": 27737,
+        "significantRGB8": 439,
+        "peakRGB": 31,
+        "scope": "111 original source cells \u00b7 445,818 tris \u00b7 exact source Day phone profile \u00b7 no gameplay",
+        "postprocess": "source Day actual light; stock exposure held and grain phase fixed (when matched); native source temporal/FXAA remains. Image difference not independent geometry-mask proof.",
+        "actualImageControls": {
+          "initial-ready": {
+            "changed": 5,
+            "significant8": 0,
+            "peak": 3
+          },
+          "noop": {
+            "changed": 33,
+            "significant8": 8,
+            "peak": 21
+          },
+          "restored": {
+            "changed": 12,
+            "significant8": 1,
+            "peak": 10
+          },
+          "candidate-b": {
+            "changed": 9,
+            "significant8": 0,
+            "peak": 3
+          }
+        }
+      }
+    },
+    "noon": {
+      "query": "&lens=golden-tea-hill-retaining&fixedScale=2&light=source-day&matched=1&tier=phone&hour=noon",
+      "actualNativeImageDimensions": [
+        1280,
+        800
+      ],
+      "nativeFramesVerified": 6,
+      "publishedRawFrames": [
+        "stock-a.png",
+        "candidate-a.png"
+      ],
+      "allSixSHA256InCaptureReceipt": true,
+      "actualGpuBytesIdentical": 28088136,
+      "sourceCells": 111,
+      "sourceTriangles": 445818,
+      "sourceMode": "retaining-b",
+      "difference": {
+        "actualRawPixelDimensions": [
+          1280,
+          800
+        ],
+        "baseline": "stock-a",
+        "candidate": "candidate-a",
+        "anyPixels": 101121,
+        "significantRGB8": 2755,
+        "peakRGB": 33,
+        "scope": "Same authored eye/FOV \u00b7 alternate original source noon hour \u00b7 111 original source cells \u00b7 no gameplay",
+        "postprocess": "source Day actual light; stock exposure held and grain phase fixed (when matched); native source temporal/FXAA remains. Image difference not independent geometry-mask proof.",
+        "actualImageControls": {
+          "initial-ready": {
+            "changed": 412,
+            "significant8": 4,
+            "peak": 18
+          },
+          "noop": {
+            "changed": 432,
+            "significant8": 7,
+            "peak": 21
+          },
+          "restored": {
+            "changed": 79,
+            "significant8": 1,
+            "peak": 9
+          },
+          "candidate-b": {
+            "changed": 412,
+            "significant8": 3,
+            "peak": 17
+          }
+        }
+      }
+    }
+  },
+  "strictGuard": "Not an independent strict pixel-mask proof: native Day temporal/filter can move small pixels in no-op and restore. Geometry/mask GPU bytes are exact for all six frames each. Peer fixed-light proof is separate.",
+  "integration": "None, not a new model or placement.",
+  "attemptHistory": "First authentic stock frame rendered, initial proof held because unused retainingLand attribute was not uploaded under stock material. Prewarm amount-zero uploads the real attribute and returns to stock; two subsequent independent captures pass exact actual buffer proof."
+}

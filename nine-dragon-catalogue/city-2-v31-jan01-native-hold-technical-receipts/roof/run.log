@@ -1,0 +1,6 @@
+23 undefined undefined undefined
+2332 stock native shader prewarm undefined undefined
+31048 stock native shader prewarm undefined undefined
+32050 ready WebGPU undefined
+Error: Uncaught (in promise) Error: actual GPU source buffer roofArt
+    at capture.mjs:28:159

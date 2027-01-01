@@ -1,0 +1,35 @@
+{
+  "actualRawPixelDimensions": [
+    640,
+    400
+  ],
+  "baseline": "stock-a",
+  "candidate": "candidate-a",
+  "anyPixels": 27737,
+  "significantRGB8": 439,
+  "peakRGB": 31,
+  "scope": "111 original source cells \u00b7 445,818 tris \u00b7 exact source Day phone profile \u00b7 no gameplay",
+  "postprocess": "source Day actual light; stock exposure held and grain phase fixed (when matched); native source temporal/FXAA remains. Image difference not independent geometry-mask proof.",
+  "actualImageControls": {
+    "initial-ready": {
+      "changed": 5,
+      "significant8": 0,
+      "peak": 3
+    },
+    "noop": {
+      "changed": 33,
+      "significant8": 8,
+      "peak": 21
+    },
+    "restored": {
+      "changed": 12,
+      "significant8": 1,
+      "peak": 10
+    },
+    "candidate-b": {
+      "changed": 9,
+      "significant8": 0,
+      "peak": 3
+    }
+  }
+}

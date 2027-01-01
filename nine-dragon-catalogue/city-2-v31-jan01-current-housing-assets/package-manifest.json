@@ -1,0 +1,366 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "scope": "26 GLBs and independently derived source proof, opaque placement/guard archives omitted.",
+  "files": {
+    "01-1427-golden-bridges-existing-banks.jpg": {
+      "sha256": "6bff06e1a18c3f0972b45bac408df911b2e2b2dd8582a5b68f89f971b886c231",
+      "bytes": 509565
+    },
+    "01-445-zone-dragon-gate-existing-banks.jpg": {
+      "sha256": "5a48fe5687e44a365cb1f2d581affc678afc6ea50f90f2d29763d66c0742a4be",
+      "bytes": 429960
+    },
+    "01-4972-golden-bridges-existing-banks.jpg": {
+      "sha256": "fdd8f7f38c1716d3fe8be87d42513ec977f172d5c07005e674cf96b4e34cb8c5",
+      "bytes": 451252
+    },
+    "01-806-golden-masks-existing-banks.jpg": {
+      "sha256": "794b79b33728f488d00e341b6c626905e23479e76736eb8247d08129bed4649d",
+      "bytes": 307601
+    },
+    "01-low-bridge-existing-banks.jpg": {
+      "sha256": "8ccc1dd6f4d74296e8cddcd87c57d1bcce76ee130e43122482013bc1e2138c10",
+      "bytes": 379075
+    },
+    "01-tea-hill-existing-banks.jpg": {
+      "sha256": "0134c529c34c8c00499c2b59f23d25fedd4f16967bd19cd9efc7304e2944027d",
+      "bytes": 322267
+    },
+    "01-tower-mechanical-belt.glb": {
+      "sha256": "f62eaeae34eb8a86748076dec55c1e0c523292f2ffb903715313219d1298c680",
+      "bytes": 157520
+    },
+    "01-whole-city-existing-banks.jpg": {
+      "sha256": "82e8315c32327115a0d818266ddd58cf30e0df2a9538b646a049320762dca14f",
+      "bytes": 308668
+    },
+    "02-arcade-long-gallery.glb": {
+      "sha256": "ad794cc27a8e5237a708f2885a11f4ab5a9cc9d5e9d7241abdffcfca60ba5f45",
+      "bytes": 100900
+    },
+    "04-alternating-recessed-buttress.glb": {
+      "sha256": "1ea52a970a19176e02b082f284ee80654b4905f7cb4fa7c358f326a5400c14c6",
+      "bytes": 42192
+    },
+    "05-triple-portal-bays.glb": {
+      "sha256": "9d069a57cddb9bbdf06b62316bfc6c5eaa223686daf696582901023e7ee58bfb",
+      "bytes": 49772
+    },
+    "07-stepped-plinth.glb": {
+      "sha256": "e58f12c6a413fee14ea20564104f68dd9503544e16f187c228cbfc29aa1b1fd9",
+      "bytes": 139688
+    },
+    "08-angled-rainscreen-sawtooth.glb": {
+      "sha256": "0be2ea41f13fadc9ff1fb91c7e059065d13e613882f33586f93be8790e4b0137",
+      "bytes": 23796
+    },
+    "09-wide-terrace-coffer.glb": {
+      "sha256": "e228183cd0cba331ddfd3affb95ee2c7c8d696d1563d9ca82d5f55210649eddd",
+      "bytes": 44508
+    },
+    "10-small-service-pier.glb": {
+      "sha256": "7787252d78e126e53716ef8af145c992b29b84046a1fbd06cf489c35a158e6ca",
+      "bytes": 20088
+    },
+    "11-double-storey-band.glb": {
+      "sha256": "6fac6a94f4b2d13847d542a04c48e8c0897ff7899ceb55cec8b02a601875e405",
+      "bytes": 44944
+    },
+    "12-arched-stepped-panel.glb": {
+      "sha256": "6cc439076da700d595459e127d9d275860448eeee148075ea9d833f8b41f89a1",
+      "bytes": 20884
+    },
+    "13-tripartite-rainscreen.glb": {
+      "sha256": "1f4456e339960120ac819902126d2e7374837389c406b2940178de991057a63b",
+      "bytes": 38008
+    },
+    "14-staggered-bay-panels.glb": {
+      "sha256": "ee707fe308fe74ef0ebb4a21dcf8a5efdbaec4c7aadca2205baf0120c36a8900",
+      "bytes": 21120
+    },
+    "15-stacked-facade-ledges.glb": {
+      "sha256": "6c82fe408366ab1c8eb94db53bdd0835ea5471ffab20394f038569ff5624aa88",
+      "bytes": 51844
+    },
+    "16-slender-corner-drain.glb": {
+      "sha256": "b9d29d08529729cc52e6a1299cfefd64c826dc6dee2215af596cf5b8326220b0",
+      "bytes": 23540
+    },
+    "17-wide-foundation-panel.glb": {
+      "sha256": "0bb4d6ad065135d6ebad2b374a7edc3fe3677446f1399cb9aac6f75afbc9028c",
+      "bytes": 45004
+    },
+    "18-louver-riser-module.glb": {
+      "sha256": "96fde48994ee3bf00e7277bdf739cac831134600c4d7ae4ea4418e09e44e35d4",
+      "bytes": 30460
+    },
+    "19-gallery-window-spandrel.glb": {
+      "sha256": "2d080c31e842c8977852b1aab32b816ae41ddb8cbd35a96d086c12c807d50c98",
+      "bytes": 65544
+    },
+    "20-offset-masonry-grid.glb": {
+      "sha256": "fd4bf600da0541081b507e14e912723427f4a7a21c74933644453eb685f76569",
+      "bytes": 32732
+    },
+    "21-split-rail-deck.glb": {
+      "sha256": "7af2d7c8bf13ec0b743720d8178e1c0f832cd5867d7173df80cfd792abc7f74e",
+      "bytes": 44300
+    },
+    "22-tall-insulated-cladding.glb": {
+      "sha256": "907482a8ff511c4a05374e7b25f96d10c078f26dce5404f477696ed2088a8079",
+      "bytes": 27384
+    },
+    "23-thin-service-slab.glb": {
+      "sha256": "138ba31e86ed214db5ee53903815be895f8f33f2d66ed0cd6699a39d7241e3ec",
+      "bytes": 30408
+    },
+    "24-compact-reinforced-cell.glb": {
+      "sha256": "e67b4817e1a35a6b1cee0646aa1aef9810fbaf3a6fbe32fee51d433608dd26a9",
+      "bytes": 29992
+    },
+    "25-weathered-riser-bank.glb": {
+      "sha256": "92648fe698537971b6499f0a19989a20f5039b81219383cb03b633a2f5b6613f",
+      "bytes": 24296
+    },
+    "26-perimeter-panel-sleeve.glb": {
+      "sha256": "be333f287449d03eb8b45e439e7c8f4d6be014461a52fb58df029c2f884d1e14",
+      "bytes": 41172
+    },
+    "27-heavy-structural-crown.glb": {
+      "sha256": "746ac7f48d007f703b28fb0ebbaa15cfbcde19b0f03b864930ed0394c47c2026",
+      "bytes": 102692
+    },
+    "28-split-shaft-utility.glb": {
+      "sha256": "c54185bcc2bc99f07a0b2ba4079371e1c65ca4dfbcc218040c9d4b04ac7c7cdc",
+      "bytes": 16728
+    },
+    "README.md": {
+      "sha256": "e1cf1ad4d063afbdf01acaae087777ca3481ec258ffe668a40e884d66eae6194",
+      "bytes": 5694
+    },
+    "current-native-fit-independent.json": {
+      "sha256": "3ffd70df1c68d975e2382127d84ff65649dd46b889deaf997deb56812e4668d2",
+      "bytes": 2782
+    },
+    "current-register-guard-receipt.json": {
+      "sha256": "c0e65ac99e4722a28047fe2442c289fd9e24eac2a5818abee1add56da59cadbf",
+      "bytes": 53039
+    },
+    "design-plan.json": {
+      "sha256": "ee1da763473adefc135254b55cd720ecb0fe813a37d0cca1b694142e3a5173ff",
+      "bytes": 6720
+    },
+    "geometry-receipt.json": {
+      "sha256": "2e3780cc99a375b788092d56f28260139bdb2c689df579b3027d3b537b052d21",
+      "bytes": 19018
+    },
+    "glb-independent.json": {
+      "sha256": "46c03743b07a4d2c8f6e3da61ca5d7aad967c2a8201b20279a69a7e2e68532a8",
+      "bytes": 15603
+    },
+    "guard-build-receipt.json": {
+      "sha256": "3591ad8709923666d2c7c2a65e09c1f62956c7d56aa0e0e4b4b6f7ebe0807299",
+      "bytes": 5966
+    },
+    "independent-register-guard-receipt.json": {
+      "sha256": "d928d7d9080f4b5ff38ef6fc6dc6104b359e20b195251bdc97686801099f3684",
+      "bytes": 3046
+    },
+    "independent-register-owner-holds.json": {
+      "sha256": "0195b03c6a290ecaa40d6ac3045f6e76a32d6d6833cbc755b59378bee37484ad",
+      "bytes": 4058
+    },
+    "model-cpu-review-receipt.json": {
+      "sha256": "2f0ea278b1a90ed72860315a6e4b654b705e9a5e3b791295ae78f98c18f2a502",
+      "bytes": 15614
+    },
+    "models-source-remaster-01.jpg": {
+      "sha256": "2c564b3fc0293d5691d1e737ba4bee493177001b4b95a557a0bf4fe9ba287e79",
+      "bytes": 264087
+    },
+    "models-source-remaster-02.jpg": {
+      "sha256": "da9b621c6937c1a925708306c3c382886681a4c873010486653b5915bcfa1728",
+      "bytes": 248987
+    },
+    "reaim-1427-golden-bridges-matched-detail.jpg": {
+      "sha256": "65f96470377e8f450acd6a3a99a472eaea9fb840678c31bf9c7200a4c5610812",
+      "bytes": 351164
+    },
+    "reaim-4972-golden-bridges-matched-detail.jpg": {
+      "sha256": "33c69c7083abc77de3e5f4a2d9ba8b48416d930cf064471985c3351244e6c4fd",
+      "bytes": 362923
+    },
+    "reaim-806-golden-masks-matched-detail.jpg": {
+      "sha256": "dd72c7f63c37c4c7f0e95b73f6176dbef6376a1f0b31c000f1c402289c1b1073",
+      "bytes": 261656
+    },
+    "representatives.json": {
+      "sha256": "b894e69110c59c53ade2a3b8ec8b07053fbca4f3c8b0b281ec0025db6f66f7aa",
+      "bytes": 61566
+    },
+    "reproduction/append-candidate.py": {
+      "sha256": "925ad8c3801bf59dafa68ba831cac6098c85ade86f730c68fcf0b8f994dda43b",
+      "bytes": 1704
+    },
+    "reproduction/build-guarded.py": {
+      "sha256": "341dbc986011a9c46884f68286bd74a9a80f7a407b9b9f5b26e955b9a95bbd61",
+      "bytes": 15654
+    },
+    "reproduction/candidate-ledger.mjs": {
+      "sha256": "01027f04aed6e5654c8993960ec6bf57a28777403feff23c142b31f4a7c7513d",
+      "bytes": 1918
+    },
+    "reproduction/choose-source-owners.py": {
+      "sha256": "8b7c91a4de224064d1033361ba89528e082b3f52a72bb61e171aa61d9379fb8a",
+      "bytes": 6608
+    },
+    "reproduction/compose-boards.py": {
+      "sha256": "20177a1274a7f8be5d6b671444c6c21bd6d4e34e7415ebb570fe693c7dfe9ede",
+      "bytes": 3787
+    },
+    "reproduction/earcut-faces.mjs": {
+      "sha256": "f119f5b1e27608015e03cc1ed274231cebf4780d23aab2d840b8507641232201",
+      "bytes": 647
+    },
+    "reproduction/export-whole.py": {
+      "sha256": "918780401f337df648ceb7e4413d9e1a679b56067f23ad5ebffc3f383bb62cfb",
+      "bytes": 7334
+    },
+    "reproduction/hold-screen.py": {
+      "sha256": "cb35633b6fa3ac59ef1cb92fc725c63ec022025d5e1818c3bd720cfb41b1eca6",
+      "bytes": 1564
+    },
+    "reproduction/hooks.mjs": {
+      "sha256": "d040088ad4440f932795fb2069037fcd72428e08526b849d896123465ae162b4",
+      "bytes": 4169
+    },
+    "reproduction/native.mjs": {
+      "sha256": "576b9c4537577c2a207ae9f09406fe5a13f73f36614bad81b73913fc757dfc90",
+      "bytes": 2492
+    },
+    "reproduction/raster-in-place.cpp": {
+      "sha256": "55328c33406158cdce522f319eb575dbf21a00f486fa42dee7214a5932b2e0d5",
+      "bytes": 5805
+    },
+    "reproduction/raster-stock.mjs": {
+      "sha256": "dd70ad5eab794ae396e42339c9bfc749c8e009fb21bac241b224a039545aa6d7",
+      "bytes": 7171
+    },
+    "reproduction/register-addresses.mjs": {
+      "sha256": "5d5e97ae4aef373966fd7416ae37b76a02815bc36adfc3fa4c49e29453a166b4",
+      "bytes": 2991
+    },
+    "reproduction/render-glb-cpu-review.py": {
+      "sha256": "06a8b243d60ad235b5257f47035b5a5f1b12e5a986809e2699b3ec04c9d55adf",
+      "bytes": 4489
+    },
+    "reproduction/screen-cycle.sh": {
+      "sha256": "618612ab7932208c98e62d1448b0da77573b098c6d5383c1548d4068e212e576",
+      "bytes": 808
+    },
+    "reproduction/shade.py": {
+      "sha256": "244a8b128ccce6a28a3b2ddb625995711c687756c3aba20797ee247dcdd77c4a",
+      "bytes": 16052
+    },
+    "reproduction/source-faces.mjs": {
+      "sha256": "83c1945f8e37e75a13135146b8304499aa1e56624daccad6734bd9ac9030529e",
+      "bytes": 5103
+    },
+    "reproduction/triangulate.py": {
+      "sha256": "15731e3fa3ce1e728a6d0da19b774a898033ce6d3f751122783ad1eddc9fbf42",
+      "bytes": 6492
+    },
+    "reproduction/verify-glb.py": {
+      "sha256": "92d1f86f0cbb64e959c3b696119335bf193d33bf395288cffab2a4623b03bd64",
+      "bytes": 4850
+    },
+    "reproduction/verify-register.py": {
+      "sha256": "8b1377d926d8881cf06ed2e524e26ae058df1c35d85c6e81ce7085dd4641d0f9",
+      "bytes": 2358
+    },
+    "reproduction/worker-guards.mjs": {
+      "sha256": "74008c9d1b6e904f189a919208c8b112b30b0b2651a87982982d6eaf1729e059",
+      "bytes": 3333
+    },
+    "screen-hold-receipt.json": {
+      "sha256": "d19f4fae74dd474638dd19aff61684308fe53126a6bafd5cf6c4fc0bd230f587",
+      "bytes": 31234
+    },
+    "screen-positive.json": {
+      "sha256": "948b899f685b33e6a2ff00aedab506d03ffc0e39ff0029175b5f5d6d42cc59d0",
+      "bytes": 66532
+    },
+    "source-camera-evidence/current-authored-eyes.json": {
+      "sha256": "9705cde4ad2253563bf399870e0dfc0991ebbfba69b37e115aa680fb27bb57d1",
+      "bytes": 14352
+    },
+    "source-camera-evidence/golden-tea-hill-camera.json": {
+      "sha256": "14a5d0c628d17820db3766a336c4c9402c447501e00531b784b879148a6ae423",
+      "bytes": 1164
+    },
+    "source-camera-evidence/golden-tea-hill-receipt.json": {
+      "sha256": "5828fad39d8daadf157047f97905c79e92fa59f14a61c117b031cfc3698919ec",
+      "bytes": 5450
+    },
+    "source-camera-evidence/golden-whole-city-camera.json": {
+      "sha256": "a48e4b495add019899d4cb8e5da7198d9965865405549c55651221e7657151b6",
+      "bytes": 856
+    },
+    "source-camera-evidence/golden-whole-city-receipt.json": {
+      "sha256": "c4fc2c3b41313bc5e0eb9448e552217325b057c0d8eb06250d6dbb83b4e36b67",
+      "bytes": 6950
+    },
+    "source-camera-evidence/reaim-1427-golden-bridges-camera.json": {
+      "sha256": "b58295d89534d99ebf28c62755c48544e6c4da2f23de3977557d27dc8a0ce315",
+      "bytes": 1031
+    },
+    "source-camera-evidence/reaim-1427-golden-bridges-receipt.json": {
+      "sha256": "10f3e2858d6fcfb134b039f4f0681d229e08d1ca496959d56d34a681ec9ae5ac",
+      "bytes": 5096
+    },
+    "source-camera-evidence/reaim-445-zone-dragon-gate-camera.json": {
+      "sha256": "47672d6280fd8d6c1c777e6561b11797339e2cf64755d8fabf4eed09bd337fe4",
+      "bytes": 1174
+    },
+    "source-camera-evidence/reaim-445-zone-dragon-gate-receipt.json": {
+      "sha256": "58700f44a4ece2f6bc5c7cb2be183c7dcafe8e9d599fca1514c94310ff18ed3f",
+      "bytes": 3017
+    },
+    "source-camera-evidence/reaim-4972-golden-bridges-camera.json": {
+      "sha256": "505c415649920f1297907da1aba2a276c44e6a78ff693c192f83b7e980ee7102",
+      "bytes": 1033
+    },
+    "source-camera-evidence/reaim-4972-golden-bridges-receipt.json": {
+      "sha256": "21cd35432726686db44ccd5e59f7bbb8776447ce900eb75ea15b3c102657e121",
+      "bytes": 3769
+    },
+    "source-camera-evidence/reaim-806-golden-masks-camera.json": {
+      "sha256": "9762899c4f8e6b135a88df63cb33d1f046057a5dd6d2549eefa69b3ae63b238e",
+      "bytes": 1169
+    },
+    "source-camera-evidence/reaim-806-golden-masks-receipt.json": {
+      "sha256": "54409e02b41a4310fb910927efda344a8aa413b3744a46bb7b453d6d630b838d",
+      "bytes": 2681
+    },
+    "source-camera-evidence/zone-low-bridge-camera.json": {
+      "sha256": "4b34b5c7270e8b4d8d538f71bc836d9546bdb7e3dc7ab2b82f905bc0accee388",
+      "bytes": 1153
+    },
+    "source-camera-evidence/zone-low-bridge-receipt.json": {
+      "sha256": "71c20e3a330d8b2744ce9bc48d905cb53b093336b04ca9c7c3ac60ad970b2726",
+      "bytes": 4116
+    },
+    "source-receipt.json": {
+      "sha256": "0fb2bdb99db99f512b2de38c2c3260fec95a9bbf406351ea2fb0a91304ba908d",
+      "bytes": 52805
+    },
+    "whole-model-validation.json": {
+      "sha256": "fc29fd9df015c8f849c5876e16aaf60dc114f43e464d1b2e4bc7d629ee92945b",
+      "bytes": 320
+    },
+    "worker-receipt.json": {
+      "sha256": "1a4463e9052dbd14e51e4da3e241591bd58244a50621555193a6b3ca335c43a7",
+      "bytes": 52947
+    }
+  }
+}

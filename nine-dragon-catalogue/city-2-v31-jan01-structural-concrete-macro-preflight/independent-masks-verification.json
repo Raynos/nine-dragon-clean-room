@@ -1,0 +1,18 @@
+{
+  "scope": "Same source stock arrays byte exact; independent per-vertex concrete side tag verification; no land, moved geometry, noncode16, top or generated IDs; no near context or live integration claims. Area sums across different camera lenses are not unique physical coverage.",
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "unionExactRows": 204,
+  "unionVisibleCPUOwnerIDs": 196,
+  "views": [
+    {
+      "lens": "golden-masks",
+      "originalGeometryBytesExact": 22519035,
+      "taggedTriangles": 1632,
+      "taggedUprightFaces": 816,
+      "scopeExactRows": 204,
+      "scopeExactAreaM2": 10312.237,
+      "cpuFirstHitUniqueOwnerIDs": 196,
+      "sourceStockInputSha256": "60ccdd20b9622a6d1887acd340454d99b9b2d8ccca7f1e481fa32d5ba0d43d68"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "files": {
+    "README.md": {
+      "sha256": "499aa14f058101eb48890fb12c8aca3b478f9f7e3190e0c9680092c0bfdaaf85",
+      "bytes": 3481
+    },
+    "boards-masks.py": {
+      "sha256": "6f917bcea5d6f44b42f30fadab8d4d967b98e29c7d13793863a432ec448bcb9d",
+      "bytes": 1809
+    },
+    "boards.py": {
+      "sha256": "1e37aaab1647c033c8082bcdec5f08b7e247e1c7ec99c34c2cc2fbe869ebe96f",
+      "bytes": 1861
+    },
+    "build.log": {
+      "sha256": "b51b472ba820db5f3114b56ed3e3c44df04c841ae91a6cc8bb65180782ffdec3",
+      "bytes": 863
+    },
+    "capture-webgpu.mjs": {
+      "sha256": "cbf73f3a20de745282f639b48c4554a167a7f04de4ccc6b8b202179b5b688fc8",
+      "bytes": 6791
+    },
+    "cpu-masks-visible-receipt.json": {
+      "sha256": "a12e287cbdfba0e85b89be9bc045264ceac162ed7c1b7dd46633f7104471a497",
+      "bytes": 170
+    },
+    "cpu-visible-receipt.json": {
+      "sha256": "cfd134cfe19ae4f5ccc237e2fa33b5e094f7a1843e15e74640736f7b393531b1",
+      "bytes": 677
+    },
+    "current-cameras.json": {
+      "sha256": "44d41a88fca4e14a8ff781628d4d3e7acea843687764830fc7f22b5492ec183d",
+      "bytes": 773
+    },
+    "current-four-cameras.json": {
+      "sha256": "e42f2f90b380e8fae246412ae2498281d8b9108f2281f19e1e45d0ed4ca5ca34",
+      "bytes": 56695
+    },
+    "current-source-mask-receipt.json": {
+      "sha256": "65a04a199e5ece915205a9629d285edf400083b31fb8d8f9b8be831842975092",
+      "bytes": 342558
+    },
+    "extract-current.mjs": {
+      "sha256": "65cc472cc4c8dcb53cb287f05d35598f610279f3ae783c7000c402e0b238e32d",
+      "bytes": 6185
+    },
+    "extract-four.mjs": {
+      "sha256": "e6c64e538132bdb441185e908a6ca337cf63d17d2ff48707c70e7987d104cd30",
+      "bytes": 6249
+    },
+    "golden-masks-cpu-compare.jpg": {
+      "sha256": "dac17722eb780f87a90745b5495350a64851662e8d3106fe22bae7a76cefeeaa",
+      "bytes": 233810
+    },
+    "golden-tea-hill-cpu-compare.jpg": {
+      "sha256": "45dc007377e8e51b82f5e5e931af0213ca72c50d9ec18b259d9245571c2d24d4",
+      "bytes": 211790
+    },
+    "golden-train-bridge-cpu-compare.jpg": {
+      "sha256": "cd404c3acf43b5bb28cbe1df5b663c21abd9c9000b569280b37bea3bb5467fee",
+      "bytes": 265093
+    },
+    "golden-whole-city-cpu-compare.jpg": {
+      "sha256": "08b3df16e6f7896c9b4c7a14eaadb809a9095b33184ff19901661c90ff5a0b77",
+      "bytes": 228834
+    },
+    "hooks-current.mjs": {
+      "sha256": "6ffd0bdbf92f7d29b399e9c07b8fc1d5183b32a882c4501db868368144266ced",
+      "bytes": 3105
+    },
+    "independent-mask-verification.json": {
+      "sha256": "f8ef5a226702fd785f9c850f0025f5edd2383e7e7341e41b5f09c5c0ee7dee8e",
+      "bytes": 1863
+    },
+    "independent-masks-verification.json": {
+      "sha256": "8be6baf2bafe6e4484a35db4a389c8e63bda8dc4b402b2e1b747d2dc1b36455b",
+      "bytes": 779
+    },
+    "index.html": {
+      "sha256": "c12730c769bdfa865d97ad69cb312f980cf9ffb9b581bd6250c87b96394b6b32",
+      "bytes": 202
+    },
+    "look-candidate.ts": {
+      "sha256": "038460cbc2cb5910ba944a55a9a623f9a0e6a2fc7c44ad5e4ca8595fabbb768b",
+      "bytes": 32674
+    },
+    "look.patch": {
+      "sha256": "4c1d56153d19b99c42ebdcf64786e785ac7351d6d4e5adb2dd1da74bad5c9051",
+      "bytes": 6021
+    },
+    "macro-block.txt": {
+      "sha256": "17f888c02a930d31697ee602a7fd2690025c3348e9234b97602229ad1b570289",
+      "bytes": 2743
+    },
+    "masks-source-mask-receipt.json": {
+      "sha256": "18969a018f0fede340b705fd301544f4c02c550fdfb7de50f7b81ed5857fd2bc",
+      "bytes": 89490
+    },
+    "native-current.mjs": {
+      "sha256": "2316d7a3975ff685ff305c74b913c05600a0559aa9cba0f96c792a40f38e29cd",
+      "bytes": 2500
+    },
+    "native-source-receipt.json": {
+      "sha256": "d92a3eb5bd9b502561119af5e51d6f1efcfd4fe4c07904995fec64c02b07701d",
+      "bytes": 156968
+    },
+    "prepare-masks.py": {
+      "sha256": "7f7eb36f287d13f001ccf9241f705982bece255253fca0eebf3192334eb99c9d",
+      "bytes": 5127
+    },
+    "prepare.py": {
+      "sha256": "f1fc9edc711b0e772d399303bfa3fa4dc7e79801137d9b8a9aa18938e0d5d721",
+      "bytes": 4842
+    },
+    "preview.mjs": {
+      "sha256": "c705bb1fa9c643db38b9702cee78bf6bfd26d6e5039b4c11d54eac0d8d3f50cc",
+      "bytes": 10506
+    },
+    "raster.cpp": {
+      "sha256": "70aa338e2f67c803116714314faf660c05d384e8ad777796f70b0234892d403b",
+      "bytes": 4946
+    },
+    "source-compile-receipt.json": {
+      "sha256": "9ba186e74ebb3ccece7750b65715354150ae1f57bfc6d44d54131d194b001619",
+      "bytes": 2887
+    },
+    "source-modules.json": {
+      "sha256": "a5e2e20ff4651885c8b30efff18fb727fed6c6ed0d13199eeea6c055456b75c3",
+      "bytes": 918
+    },
+    "validate-gpu.py": {
+      "sha256": "a5eea67f1a1d3c70afbab80098a8bc3d74a63c49ff906760e8ab84744a4c5f9c",
+      "bytes": 9001
+    },
+    "verify-masks.py": {
+      "sha256": "abe88ef1c2a51e5732eeae6ff7932945a691ea65f9a89899eb6336d56f5704db",
+      "bytes": 3385
+    },
+    "verify.py": {
+      "sha256": "d2250d5fe0f36a727e6fc246d2052bf8585b80a6b69004e0c1f668eeb7376a97",
+      "bytes": 3359
+    },
+    "vite.config.mjs": {
+      "sha256": "2aa2d5e18051b065e8e7c05a7f93a74748ef2382e8620409378cde46e68ea7a2",
+      "bytes": 1049
+    },
+    "zone-golden-carp-cpu-compare.jpg": {
+      "sha256": "1aea54a030c16ce82e6d38795b0b2b4c06bd4591b404e0bef5174e53b02dbf1b",
+      "bytes": 135105
+    }
+  }
+}

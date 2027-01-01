@@ -1,0 +1,3871 @@
+{
+  "nativeInfo": {
+    "source": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "sourceHashValidation": {
+    "method": "local git blob hash equals official current source tree SHA",
+    "count": 670,
+    "commit": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+    "exact": true
+  },
+  "sourceHashes": {
+    "package.json": "778d212e721d634a3c52cd686249ed7513f60d8a",
+    "pages/city/day.ts": "cc5c8d935f231b9a9b06b43c1be09cc7966b2d95",
+    "pages/city/facade.ts": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+    "pages/city/harbour-light.ts": "cccc062962d14ba75253035b82b63dcfe6ad4aef",
+    "pages/city/hours.ts": "a5aa15f302ef4f8658b5c67b5e8889e89579b891",
+    "pages/city/look.ts": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+    "pages/city/now.json": "7eb2bf049fe66bbf8c8bfa693791cd72e2197fed",
+    "pages/city/places.json": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+    "pnpm-lock.yaml": "89357d863cf3224195d0bd20bad7555988006da5",
+    "src/actors/camera.ts": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+    "src/actors/steady.ts": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+    "src/combat/hurt.ts": "874a193aef517fa02e1c33aff55493e7e4e1f67c",
+    "src/core/breath.ts": "fa4081d0bed800808518b2d5a20e3b2746126f33",
+    "src/core/canvas-roof.ts": "56c06a2eed61b8768587370714d4db5362f06d6e",
+    "src/core/ends.ts": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+    "src/core/frees.ts": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+    "src/core/hands.ts": "046cb8a24c73db53042218a1950c63ea4b0ed115",
+    "src/core/hook.ts": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+    "src/core/ktx-cut.ts": "f7d44d099e12ed4ca6b635c78ffc9509f8c95a28",
+    "src/core/line.ts": "a31a05e505aaf273d6a6423b1a8233728a386ed9",
+    "src/core/moves.ts": "cd04190143c09b6d6269c817362cf887b7fb8457",
+    "src/core/physics.ts": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+    "src/core/place.ts": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+    "src/core/rides.ts": "2bb8b46f1c517eb8f8004f48da696fda49361ee1",
+    "src/core/rng.ts": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+    "src/core/space.ts": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+    "src/core/stream.ts": "9136e39d9a82e6c672f90827ce25c0f8a42e9681",
+    "src/core/sure-worker.ts": "c4d84a5b133290a887ceb631e2a4c11ee326bd00",
+    "src/core/track.ts": "f62f55fc6086cf100219197ea30062d89fe75cde",
+    "src/core/world-stamp.ts": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+    "src/districts/arch-foot/card.ts": "d8329e7373842553b025c0784a7e87f6d07450a5",
+    "src/districts/arch-foot/where.ts": "0a54016723e18bc6dffc3c2e1753b05e80ecd264",
+    "src/districts/ash-rooms/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/ash-rooms/site.ts": "280d20770d5dc3828a129a95a5849a906a1261af",
+    "src/districts/bell-round/card.ts": "d3854fb13400959649bbcea8ea7f42d31bfb0270",
+    "src/districts/bell-round/where.ts": "424e11df4e3e70fe631250feca1a4d5ebe1b1ad5",
+    "src/districts/bell-school/card.ts": "2bc7f4420fa248f5e4adddc7cebe0a9dcb754940",
+    "src/districts/bell-school/site.ts": "6fca89bf0e7116dcfc847c1c1880d96217ac987e",
+    "src/districts/bird-market/card.ts": "78a91155525af324c487702d58eb089642653c1b",
+    "src/districts/bird-market/where.ts": "adfab5635181f56d54d4c73dd310b679c1ac8804",
+    "src/districts/black-streets-west/card.ts": "357f150553a2fec9468ccb714fa3ad5a59513d8e",
+    "src/districts/black-streets-west/where.ts": "119e199999874eaf31b081f766f315f15149f9ba",
+    "src/districts/black-streets/card.ts": "282ff61eef1b0f9a64dba5846de60c975506b623",
+    "src/districts/black-streets/climb.ts": "1f0303821a8fcf61b7fa88d857694da697eda949",
+    "src/districts/black-streets/covers.json": "0a6cc6a58584936601a2dfbb08c3bb72ceaee2b2",
+    "src/districts/black-streets/gorge.json": "01e14056012d90256471cf2471d546dee9c77505",
+    "src/districts/black-streets/nest.ts": "fc469fe547cff84374aab673eab9704c99ca301f",
+    "src/districts/black-streets/where.ts": "df77d6cff3d666411c1f00d041800588b1087e0c",
+    "src/districts/boat-yards/card.ts": "44e4821ffcc001f5b3595e0530d84b912bcef1b4",
+    "src/districts/boat-yards/plan.ts": "c850bec04338c5b343aaead665fa552010862844",
+    "src/districts/boat-yards/turns.ts": "4c772535282fc76760b46f27775f48535012bd46",
+    "src/districts/boat-yards/where.ts": "2d818b64d620bd1f0ea3bce35e1fef1acb7aae2e",
+    "src/districts/boat-yards/yard.ts": "a1a6c729d74beeb188cf05c4d151f69065686b0d",
+    "src/districts/brace-ends/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/brace-ends/site.ts": "e4d956aed6bd7ac87aad2a6c960596728715a60c",
+    "src/districts/brass-bed/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/brass-bed/site.ts": "74f3ee750a4f7e3889d5df00442b0accca89166f",
+    "src/districts/carousel-yard/card.ts": "833d637b33c6ba5113ebf4b4ed07d00566a21b5c",
+    "src/districts/carousel-yard/where.ts": "e8b8730426fe8f46f86bcee86b00c4b70ab78dbf",
+    "src/districts/casting-floor/card.ts": "7eafea19f156127291cf9d3daf72e23880b49b2b",
+    "src/districts/casting-floor/where.ts": "6ce3f4fc497134dfca2c8ba1acd61c656dbaa080",
+    "src/districts/chess-yard/card.ts": "ae607f6463b9cd633b2b40d4ad77af0f16498619",
+    "src/districts/chess-yard/where.ts": "97738bd1c219d8bc2ddac36c997b4de4edc3adac",
+    "src/districts/chime-hill/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/chime-hill/site.ts": "d3a7ce946dbfab61f381233d8dba0a167f165e15",
+    "src/districts/cliff-stair/card.ts": "316d8a8ae85da07c5b6c33126aeda306eed12489",
+    "src/districts/cliff-stair/covers.json": "594e3561b8fe11e17515827ab824892459ebb648",
+    "src/districts/cliff-stair/plan.ts": "34c6e9832c5fc23e51e5e67134efd83b84ffb599",
+    "src/districts/cliff-stair/stair.json": "a85af2ad136288945e2cd1f9fc3414f2c5665992",
+    "src/districts/cliff-stair/where.ts": "b52e5bfba6ac2369a4791da9d2996a53ca2b1cd1",
+    "src/districts/cloud-gardens/card.ts": "12316ab33a6b240a5830c843f82a7049759246ed",
+    "src/districts/cloud-gardens/climb.ts": "a01c4202a78d04a1dc24a80928e3319d0be5f43d",
+    "src/districts/cloud-gardens/last.ts": "c4bee2bf1b9a71c61f8e9142f0cc69165d931113",
+    "src/districts/cloud-gardens/plants.ts": "dcb9c2ec1fc9877d340e29407d7fe4990181dae4",
+    "src/districts/cloud-gardens/stone.ts": "92c5aafa76edba001fa50a7ef40d20c9f2cbb953",
+    "src/districts/cloud-gardens/where.ts": "276e5c6ece0678cabc25c43f0d3c235cdf6e6ac0",
+    "src/districts/coffin-river/card.ts": "f7d7af8bad481a6717b8f02f6f8b0826341f9818",
+    "src/districts/coffin-river/plan.ts": "6d6c460467092ae0167a417c22f905c86b47419d",
+    "src/districts/coffin-river/where.ts": "e1e673010f38142603250dd6c07bf36020e73332",
+    "src/districts/coffin-river/yard.ts": "5a01eae2c65f5c388cb8943850b8423acbf997bf",
+    "src/districts/coffin-row/card.ts": "b13a6f119b8c77d53dbf4467e297cffdb5110e52",
+    "src/districts/coffin-row/roads.ts": "f745fff567a6a726cf266edffc015007f95e860f",
+    "src/districts/coffin-row/where.ts": "39bcf1e85fe83f178557b2f8fc3a15dcb464ca7d",
+    "src/districts/coffin-stair/card.ts": "af0a9f5fc88aa93bad73a3229919e2e119b242dd",
+    "src/districts/coffin-stair/covers.json": "4588cbc236c94afc58eb140786505a357365712c",
+    "src/districts/coffin-stair/plan.ts": "95fdf8c3530d6145c7ffc6df4c07fd07ade66f2a",
+    "src/districts/coffin-stair/stair.json": "904c979d3a4dd0914b65df46f286d93f3eeaff7d",
+    "src/districts/coffin-wall/card.ts": "39f2c800a92c3681c8584d85659d07e3a9a2b262",
+    "src/districts/coffin-wall/hall.ts": "8c5177ce1d22ed83037e270ab1563b0303b5ae49",
+    "src/districts/coffin-wall/plan.ts": "c0f980dddc5bbc537f58351e4671f6f8d14d92de",
+    "src/districts/coffin-wall/shaft.ts": "58be47d0e1b2d978cb666e1962f9c7212dcbb540",
+    "src/districts/coffin-wall/where.ts": "5d10ff9fde9bbbefdef5cc87f27c186e78743a03",
+    "src/districts/coil-houses/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/coil-houses/site.ts": "e8be26c395d8e696554c909e78501298bd5f9cec",
+    "src/districts/coil-steps/card.ts": "727c6e5ea21383e26986658732d39b7e1b0d7e2e",
+    "src/districts/coil-steps/where.ts": "5544fb939a0ba5d58cc6ff43b2aefe13991c1034",
+    "src/districts/coin-steps/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/coin-steps/site.ts": "0fc2dbc2f3207ab27bbd3f6965d30aa2c832ee27",
+    "src/districts/crane-pans/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/crane-pans/site.ts": "57fc7ba2529af154f80ecf101b501b456d2227ca",
+    "src/districts/dam-gardens/card.ts": "947f153880b3253b0d414f4aee9ab8d76addf680",
+    "src/districts/dam-gardens/where.ts": "3df6de87f2be52519ecdeb2c4bfe845b330082ee",
+    "src/districts/dam-meadow/card.ts": "ec8393e600965e5a928cdef16daba323803a926a",
+    "src/districts/dam-meadow/where.ts": "1fbe0f72aa77e57981464fa3990d509ba8268f33",
+    "src/districts/dish-run/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/dish-run/site.ts": "e875861234c0aa67e48c0689e846e5f3ee65ddf6",
+    "src/districts/door-room/card.ts": "b41ee0171d00f5fdf502413046b32bc902cf1aac",
+    "src/districts/door-stock/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/door-stock/site.ts": "1cb5291c9b0a7bf81082e9688c9d58d8c6dd5104",
+    "src/districts/dragon-gate/card.ts": "6b67d027dbf8841f97f7465d469f8c469f233e26",
+    "src/districts/dragon-gate/hall.ts": "1a93dd47fca0ceb3fbc0853bd0a410695f441bfd",
+    "src/districts/dragon-gate/plan.ts": "5efdd6285cb34ff8638ec10420288a5b1c2def3c",
+    "src/districts/drowned-market/card.ts": "4ad05fdfefa5d5ff0a3d3ea452bcc1a0e35f580b",
+    "src/districts/drowned-market/hooks.ts": "553c2f7c60682c7b937cad96e531ffea6487de2a",
+    "src/districts/drowned-market/where.ts": "bd500939c459dc23cc1fa3b2c28d541f2038daa0",
+    "src/districts/dyers-hall/card.ts": "4a2d004a82d64e950ae7f48ec75c3078b0cb3d2b",
+    "src/districts/dyers-hall/plan.ts": "627deefee979a83c274c82f424770d372cc8def5",
+    "src/districts/dyers-hall/stands.ts": "b55e1067244ffcf9c006da40abdddb311196dec3",
+    "src/districts/east-bridge/card.ts": "454d3e296cbef64e44ba1cf6cff45db4967b4b56",
+    "src/districts/east-bridge/plan.ts": "86cdc967800d3a174913e7b75cd0a125af157174",
+    "src/districts/east-stairs/card.ts": "3982001a2886806eb62187439d0610a4f0f7dbf6",
+    "src/districts/east-stairs/counter.ts": "02c8cea72a70f2f41197c7a1e0a26e0504a2251d",
+    "src/districts/east-stairs/covers.json": "60a8a3f0da66a0957516e5b0d4a96636a74f04c8",
+    "src/districts/east-stairs/where.ts": "45d227019ba3aa66ce5378faaa087a4546ca6d36",
+    "src/districts/edge-gate-yard/card.ts": "df4e0238d470c05260dc2ce9c6e723e46156fbc5",
+    "src/districts/edge-gate-yard/where.ts": "5473fab856d6c70866ce0427a3b8f2d670fbd8d0",
+    "src/districts/engine-row-last/card.ts": "9f53db593ea7126c10f584d939966411d7fbcf44",
+    "src/districts/engine-row-last/where.ts": "002b2a6ee2d7aa09cbbfa68b3a9d1705c762ab07",
+    "src/districts/engine-row/card.ts": "e15464668f9b88adee572deb83924683a55635d3",
+    "src/districts/engine-row/plate.ts": "648a703f9a2c206598c032aafcfff7d3aaa4b63f",
+    "src/districts/engine-row/where.ts": "575669523ef8928a3c38400ea189849f9bb89920",
+    "src/districts/engine-row/wind-gap.ts": "2d2cc6e7fa5f2785440960515520d13662846883",
+    "src/districts/engine-watch/card.ts": "543ea0d9b9d058639b088e58e933cfdd32e52b25",
+    "src/districts/engine-watch/site.ts": "426c0b5ef98df72d08a67a6e10f91b7a32f867de",
+    "src/districts/ferry-lockers/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/ferry-lockers/site.ts": "de73b4d4a72f1fc28ec78074701a45fa74c3ce17",
+    "src/districts/fine-wire/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/fine-wire/site.ts": "477722eab62ec2d2d1c0726f526faae060dd68d1",
+    "src/districts/fire-roofs/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/fire-roofs/site.ts": "9a1059956bc88451485513812ed4ca53a2ec63ca",
+    "src/districts/first-station-wheels/card.ts": "aa8872a4313e336359fc8385aac97e939fd2367a",
+    "src/districts/first-station-wheels/where.ts": "74838f47da3624f3e054f97be6be1d9e555669e6",
+    "src/districts/first-station/card.ts": "e220117996bc1c1a2e061e015af82d9b57065f81",
+    "src/districts/first-station/where.ts": "94e055ec06680b1280ad520f18f7dc28f59d0227",
+    "src/districts/floating-market/card.ts": "ac44f53c3c90f739edfcbd3dc442b5b02984426a",
+    "src/districts/floating-market/where.ts": "0384f074da93a8a260c8d54d971d60e9d593bc40",
+    "src/districts/foundry-homes/card.ts": "f204fec579de399bcc4f4bdeabf0a59efc199082",
+    "src/districts/foundry-homes/chimneys.ts": "af8b375b4fd26f82fe4b269df2a12947a052a326",
+    "src/districts/foundry-homes/where.ts": "27da1cc8e6354c152283abb270f629f337d94131",
+    "src/districts/foundry-homes/works.ts": "5cbb3d50c7d17bc07a5a44f96b90f5a87317eaa4",
+    "src/districts/foundry-rolls/card.ts": "3922ca91f8468cc321907c543953762cebbf92b0",
+    "src/districts/foundry-rolls/where.ts": "14d95cb724eb9c1ac539b1cde4925b23a6dc645b",
+    "src/districts/foundry-stair/card.ts": "3b239acc9daea42b483125f3c189aec645bf23cd",
+    "src/districts/foundry-stair/covers.json": "4a90b708e45632e3d0bb631400c44cb0454e508a",
+    "src/districts/foundry-stair/where.ts": "0e2f7a07a6aaee54434f14e36408bad9b5d8d53c",
+    "src/districts/foundry/card.ts": "cf60a63f814fc29877a044b444f641ea79cef9c1",
+    "src/districts/foundry/hall.ts": "37cb231eca526de0c79402554a80f5e3ff25e9e3",
+    "src/districts/foundry/where.ts": "ad0c7a499509da1bd1cb1a953a2bef0cb12a7fb5",
+    "src/districts/foundry/works.ts": "ee516fb2a82ba8cf6bfe3875eabce6c6f8988464",
+    "src/districts/four-towers/card.ts": "3f641c3e5a202b533ebf6b8a342e53bf37ca15a5",
+    "src/districts/four-towers/cradles.ts": "f329b791b44b161979f7de7fab396416081380c0",
+    "src/districts/four-towers/gallery.ts": "aebeb7fb314b767bfcbfbb6d76ed6424a2b1a7eb",
+    "src/districts/four-towers/plan.ts": "7f41d7cf873e1d976081cc1fcf8fa5fc73fa5798",
+    "src/districts/four-towers/states.json": "9e7f78ecf76540782e5cb0390e909d50ec227cc9",
+    "src/districts/four-towers/stone.ts": "88b65b6085259306d448a83594686066d7a7cbb6",
+    "src/districts/gilders-yard/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/gilders-yard/site.ts": "576bb1f6e94ddbf2945c0bd18bd10cd75b6ce286",
+    "src/districts/gold-street/card.ts": "0549f974d79ebeedb6b4b48dd624e1d4b547de02",
+    "src/districts/gold-street/covers.json": "c2448ef66e92a096ee5520a7430ba8e119a676a5",
+    "src/districts/gold-street/where.ts": "c21349ce063b17373691cb8a4c9b54744551cccd",
+    "src/districts/golden-carp/card.ts": "67255b25da92c2d81b7bed10e5c5a19e672970c5",
+    "src/districts/golden-carp/where.ts": "d8267173020b533930fabf05172a6b6e39c7a8e9",
+    "src/districts/goodnight-bridge-east/card.ts": "da2345beb3b067ad861982d49d346c85ac020483",
+    "src/districts/goodnight-bridge-east/where.ts": "dbdcbb6cc15f5acf75f5277538d544d5210e1516",
+    "src/districts/goodnight-bridge-end/card.ts": "b342bdcbcebf0bf3d976fb16e5a953ae990e4593",
+    "src/districts/goodnight-bridge-end/where.ts": "6aed2fe2ae66a20b850afb1df4600a53afe4212d",
+    "src/districts/goodnight-bridge-west/card.ts": "b4beb96b830756f62fe09ea9568863150e60f1d7",
+    "src/districts/goodnight-bridge-west/where.ts": "7d5655c52dab41271ef463435bc904d96fe12973",
+    "src/districts/goodnight-bridge/card.ts": "a4c464913139591846a8d863a988f6ba0890175b",
+    "src/districts/goodnight-bridge/high.ts": "4f228974a7481f50c197737bd0d927d3c799510c",
+    "src/districts/goodnight-bridge/loft-where.ts": "10cc1dbf076a1ed3be2aa23b45e9d152eee8f686",
+    "src/districts/goodnight-bridge/where.ts": "405f7caf97c26821659a64e784db6d03637d3278",
+    "src/districts/gorge-lift/card.ts": "a4c19d83fa7c572d9b0fe7a7e18f002d6ad6d88d",
+    "src/districts/gorge-lift/made.ts": "e7baf5324606f9994bd0955292bf808f88abeb8a",
+    "src/districts/gorge-lift/plan.ts": "f7a3e604a2e3eb34796919bc467c086281e0be65",
+    "src/districts/gorge-lift/where.ts": "a8eea198dad2bee18223d7b7cb154a67868ec3ec",
+    "src/districts/gorge-stairs/card.ts": "a0a2a4c4b629a6b33ea0af652cdb433a017ff46d",
+    "src/districts/gorge-stairs/covers.json": "38feda0f5bcd42e539b058086526ce8724e44880",
+    "src/districts/gorge-stairs/where.ts": "9f8859d838d32ecd0fbeab96efcd6380bfb502c9",
+    "src/districts/hanging-galleries/card.ts": "ca0cfe4da8ba2efa37c3bfad1d3c581067cc4aa6",
+    "src/districts/hanging-galleries/plan.ts": "ec24d21c0e605a46f048c6829ce5a56da8da1a30",
+    "src/districts/hanging-village/below.ts": "f3bf19a13779d46e4298a5861ee40bef2af7d39b",
+    "src/districts/hanging-village/card.ts": "6ebe9f0b6b7daff7dd73ac8c23493deb615fa75b",
+    "src/districts/hanging-village/cliff.json": "4b944d15424a5cc3a60d6d670c8fe587af664991",
+    "src/districts/hanging-village/deck.ts": "5fb44a31092df99e407153c6a4d7e811a1385453",
+    "src/districts/hanging-village/houses.ts": "aeb48086a8da399f1c4e3a3104d7956447b5a5f0",
+    "src/districts/hanging-village/rock.ts": "eae9c5d43bd9d1de3a2e654d3afe131a6999cdef",
+    "src/districts/hanging-village/second.ts": "1e50c6c3dadec4885e05f174d3013e13754ec605",
+    "src/districts/hanging-village/stall.ts": "700aa2b28c96ad5d3c683e579709ce7514878f17",
+    "src/districts/hanging-village/tops.ts": "90d68d835568335d222c712a87d4504de8daac9e",
+    "src/districts/hanging-village/way.ts": "908de274e1eb81bf2ad7b879f74b20ce456fc671",
+    "src/districts/hanging-village/where.ts": "4b23c7a5e8b7a5dea968f0c41f5378a82850a2fc",
+    "src/districts/hatless-street/card.ts": "39150f50e6357661ba17e4012aae3badf6dbf934",
+    "src/districts/hatless-street/states.json": "4cd197ab59856d5fbc61946128f014c209e7903e",
+    "src/districts/hatless-street/where.ts": "1c3f78a09a266933b611c6d8aea43689b5b9d5ec",
+    "src/districts/hum-stair/card.ts": "adbecbf7cb7bd3c1496eb7ad3f164ffdb51bc994",
+    "src/districts/hum-stair/covers.json": "4ea0390dd6f4f3c8bde3955ca85beb6cad94f069",
+    "src/districts/hum-stair/plan.ts": "8f3f3c975ec05d3ad2672616f0cc2b5b29a38b49",
+    "src/districts/hum-stair/stair.json": "89c1a0378f5b88026d049cd70ef7b12311f60d30",
+    "src/districts/hum-street/bridge-where.ts": "716823b2689816c88ffb99b630b913842ede18e5",
+    "src/districts/hum-street/card.ts": "dee5fa4e2c553e5a8d0560e47abe6a2b23b55edb",
+    "src/districts/hum-street/where.ts": "c8cbb6debb5a03437e81fc4f3f3bb850315c342e",
+    "src/districts/ice-yard/card.ts": "6d20dd22d01389b4ff1d1a564909f66ad7147d17",
+    "src/districts/ice-yard/where.ts": "97e09c56f18626a0ca4360abd80a779b0aba2510",
+    "src/districts/kitchen-line-arm/card.ts": "3d381765af37659a3a8cb2246a17f4031993e3b7",
+    "src/districts/kitchen-line/card.ts": "d4d1489e5d76ae254d264cb6a3a1de1df91086f7",
+    "src/districts/kite-fall/card.ts": "393aafb8c2b7a620735023bc10b48b7b56aa0003",
+    "src/districts/kite-fall/where.ts": "3a079368595361b8e449282d68e9ff2e4fc020dc",
+    "src/districts/kite-lift/card.ts": "4256cb4c776989750d6fea5903dbc7aded73192d",
+    "src/districts/kite-lift/where.ts": "761860906420c7a23ed5ded05c24e9ea3ba8f233",
+    "src/districts/kite-makers/card.ts": "86779adfae577e2f3b61c33acca31a539a18b992",
+    "src/districts/kite-makers/plan.ts": "3d3737cca201b45066a827cb79391c242d50a2a4",
+    "src/districts/kite-roofs/card.ts": "c585594c85a1809727017980e697cd88f9beb4c2",
+    "src/districts/kite-roofs/ridge.ts": "1a224b71d75250914484019bdbb45f5194e25c92",
+    "src/districts/kite-roofs/where.ts": "962b05c70fcc0bfa53873280ca22a0d753cdc0c7",
+    "src/districts/kite-stair/card.ts": "73fd743534f5e3ea0909daee6cfd0ab11ddc580f",
+    "src/districts/kite-stair/covers.json": "a61a025e79dc2e1209a75c8ea56065391c3a6bf3",
+    "src/districts/kite-stair/plan.ts": "56d1f49ae0a9078786478fb45457b3943bd75de5",
+    "src/districts/kite-stair/stair.json": "ab03328048c73d9b135d9e0eb8e2087b12ad8fd4",
+    "src/districts/kite-stair/where.ts": "f363f05545adfda424ba047c14999154f2750b88",
+    "src/districts/knot-houses/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/knot-houses/site.ts": "7a2b9d875189225f93c3cce08328de02cca1a2e6",
+    "src/districts/ladle-steps/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/ladle-steps/site.ts": "fdd3a87e0822ea4ccc4153c71f43467cc04ce4f3",
+    "src/districts/lamp-cellars/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/lamp-cellars/site.ts": "a2ea543ce1b0975c565d73700b46dc07ed70c475",
+    "src/districts/lampless-lane/card.ts": "99c90cff2d0094709e552067775b38efb7605b9f",
+    "src/districts/lampless-lane/where.ts": "2c1e9f366d96b4a7fb891d34fa4b30de3665e80f",
+    "src/districts/lantern-hoist/card.ts": "6838365fbd40956c17f783e708af8ebec605f113",
+    "src/districts/lantern-hoist/where.ts": "a67e9f35ed1d5edb2df47e95d9042d0e3287e699",
+    "src/districts/lantern-terrace/card.ts": "15b2014fae345de92e18d1bf52f94964e0b155ec",
+    "src/districts/lantern-terrace/hall.ts": "6bc8841f2750398e1b1e5f86855a15d5e9a07cbd",
+    "src/districts/lantern-terrace/plan.ts": "0830ec81d748dd17d8333ba4e3be7bd38c0e16e7",
+    "src/districts/lantern-yard/card.ts": "aa4cd55ddebc1c0b8a8856133eef7eeabbef0369",
+    "src/districts/lantern-yard/where.ts": "40701cafac720880747f9ade9212a1012e9ba361",
+    "src/districts/last-roof/card.ts": "0853d7d063a552ffe250cca7a63ab1afdacec218",
+    "src/districts/last-roof/where.ts": "fd433d77acbee18dd1caa4ed3ef3bd82c08c41c2",
+    "src/districts/last-stair/card.ts": "ca077d79c689cafb99143b1b33068ba4d51f2055",
+    "src/districts/last-stair/covers.json": "a841801630c7e406dfbeaba246a164ee9202f5d4",
+    "src/districts/last-stair/where.ts": "97c6bb442678d9be6a0f2eb74fbfe034df5d0eb1",
+    "src/districts/letter-quay/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/letter-quay/site.ts": "ac23ae25a5381417d5570a464d4196355775666e",
+    "src/districts/letter-walk/card.ts": "998a569083c40ce6599dfe8bfcf3650d0aa0c1f9",
+    "src/districts/letter-walk/plan.ts": "45926e039f1bfbb14bdb0238884de6e9b5d7ac31",
+    "src/districts/linen-walk/card.ts": "9d76d6a1b6c29d6f21e35430d2dd41b634c63900",
+    "src/districts/linen-walk/site.ts": "7aa3c5bb783fa185be36be904998e346a45656bb",
+    "src/districts/loop-steps/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/loop-steps/site.ts": "e8997f2652e8f90b479b273868f754354d600b4a",
+    "src/districts/lost-luggage/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/lost-luggage/site.ts": "f5bdd453c3e023aa8958eed5adc6aecc8825bbe1",
+    "src/districts/low-bridge/card.ts": "a16a2ae15d8b42d1f8cae00f4f42a41f210c55da",
+    "src/districts/low-bridge/where.ts": "154cb55d589ae6f4c609f9d07e6d2ecee6a4d07f",
+    "src/districts/low-road-east/card.ts": "e9f53b3d8ef9ede674ed6df23fb265bd38a7a1b9",
+    "src/districts/low-road-east/where.ts": "f042037d282475335ee201dcf6618067fa9f7111",
+    "src/districts/low-road/card.ts": "4c942f9853cb1aa649f1caa28b420a4d05bd9652",
+    "src/districts/low-road/where.ts": "1b6dbd6013924346cbe2fb31395a86aa6b22d8a9",
+    "src/districts/lunch-line/card.ts": "ebd0955d4b5cc8d696c7688a63e70a3ba186617a",
+    "src/districts/lunch-line/where.ts": "83333f76eabecf66c78e39e628f11120204e3839",
+    "src/districts/market-bank/card.ts": "a4a8a188bf129df17330271eb393000f1b2ced9b",
+    "src/districts/market-bank/plan.ts": "970c888efa946d1f009bad53b860836775c3fb04",
+    "src/districts/mask-yard/card.ts": "333ea780521c7be046a656d30d7c7631ba5d99d3",
+    "src/districts/mask-yard/where.ts": "29c306f303f45c1fb16bc57bc7e3939276536606",
+    "src/districts/meal-rail/card.ts": "dc5844500f7d32763a595fbdbb0a923fe364e918",
+    "src/districts/meal-rail/site.ts": "c05a68fa8413b902973d57d9dd3201bd6616aba1",
+    "src/districts/mill-roofs/card.ts": "1b96ac97c1ce27b58bb3fd577c0795d9d3e8693b",
+    "src/districts/mill-roofs/plan.ts": "e0252c1b5d504a926e41d31ba19416deaf408feb",
+    "src/districts/moon-yard/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/moon-yard/site.ts": "ead0ef8829250ff9db7b9ec362f48ba7ef2f2de7",
+    "src/districts/mould-court/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/mould-court/site.ts": "5d6bb22cf879e58d3e5d55ece790d35d3ca2c8f3",
+    "src/districts/new-tower/card.ts": "e9102b7c9fa3907964165e18aa6e24a2a4384e88",
+    "src/districts/new-tower/mak.ts": "e4225e55d0d7b13434a7f3b871fdd9758e8c6ba8",
+    "src/districts/new-tower/marks.ts": "e90a95a7d5954d5b467b34248dca96cd73914da2",
+    "src/districts/new-tower/plan.ts": "e6ac96a724ab3f60c606fac4daf1e7cd09e8b976",
+    "src/districts/night-market/card.ts": "29472b1ddd3fc8e2bba32455eabd4468968b9f81",
+    "src/districts/night-market/states.json": "30b09498b63831d10001abd83491eaa67ad78420",
+    "src/districts/night-porters/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/night-porters/site.ts": "39d8024b767fc89d30b038b71b9698eedb0ce08c",
+    "src/districts/noodle-yard/card.ts": "85dd3ca84ee1aa08dcbad6e46100109016c80051",
+    "src/districts/noodle-yard/where.ts": "4a0365518b94f23dd2c8ee6800c84292c2b82e90",
+    "src/districts/north-dam/card.ts": "c463adaa3597ceb2e5b5f9df7d08c86099dd8c28",
+    "src/districts/north-dam/where.ts": "cddd8e0e67f397b0504b95cea0f90625311f336c",
+    "src/districts/north-road-east/card.ts": "bb92d3565ef7a1797f11cd5b0157db18c873c997",
+    "src/districts/north-road-east/where.ts": "04ca8608317ef821b6cfce53c5bf6961bdecce01",
+    "src/districts/north-road/card.ts": "a47633b924e85e9bea1390071a81110ec263146e",
+    "src/districts/north-road/road.ts": "559b51dcb4c2a199a7505e3e79937679a854fa8b",
+    "src/districts/north-road/where.ts": "05c5bc99674e4cbe22cabf326a42a499ab9edd9a",
+    "src/districts/painters-yard/card.ts": "1da35e96e949958536b4547290b05d188f45b7ff",
+    "src/districts/painters-yard/where.ts": "7788cfaca82a190163d1fddb4340130aa6dbfdfd",
+    "src/districts/peg-houses/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/peg-houses/site.ts": "26f7adbb29154a310e058f4ff797a33777bed6f1",
+    "src/districts/porters-row/card.ts": "198d47a51f8889639ce45c3f5dd043ffd3a0e068",
+    "src/districts/porters-row/plan.ts": "a5b9a43eae93539fc30ac9c7c3a040a2969fe523",
+    "src/districts/pot-line/card.ts": "324a72b0182f00b50cd4b550eff242d7746f045f",
+    "src/districts/pot-line/where.ts": "ce1cbf8a7654edf9f188413ad77f6df41fb5a316",
+    "src/districts/pressure-hall/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/pressure-hall/site.ts": "eeaa0cf369af877c673e572bc91f041918feb919",
+    "src/districts/quarter.ts": "f3511ede95c77edd230349ac184fd74c239f030e",
+    "src/districts/radio-lane/card.ts": "2217d548f82e5185c324a27d0eb30d6800a1979a",
+    "src/districts/radio-lane/mail.ts": "636bc07fd6182baf34f8a25ca07939e2aa7bec24",
+    "src/districts/radio-lane/plan.ts": "9ab370d95c4c9b60922ca41129359daa84c02fa3",
+    "src/districts/rain-garden/card.ts": "a94a928999c16b25ca36fdc2361b87f69fbbe6ba",
+    "src/districts/rain-garden/where.ts": "8dbb86b76c1c5bbca36f9953cb62b561a71f478f",
+    "src/districts/ready-curtains/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/ready-curtains/site.ts": "c11427a088895bfcc1296e253dbccf796b29fc06",
+    "src/districts/receiving-floors/card.ts": "d7e3beefbf5e741db2ae35c8151afd8fadaec341",
+    "src/districts/receiving-floors/gate.ts": "b95128f02e6617f19fc1a84c1d8b3e4be2c014d9",
+    "src/districts/receiving-floors/plan.ts": "6ad08dda04b15f116675d69207fd32e051a90849",
+    "src/districts/red-door/afar-where.ts": "fe54f7c1021d040af699bcbe873cbf369555648e",
+    "src/districts/red-door/afar.json": "796c036a3a90744db9593acc2f7f42e97d719b82",
+    "src/districts/red-door/afar.ts": "78d531c70df2d3fd23a21e66a4c25059ffff8d7f",
+    "src/districts/red-door/binding.ts": "32d1977942ed0091afac50daaa68e27876c7526a",
+    "src/districts/red-door/card.ts": "4ad3a3c54f2e361ce596f22a6a9481ddb9b6f4cb",
+    "src/districts/red-door/covers.json": "9b4e800de2294f3d189debee1c8c79d9bc60917f",
+    "src/districts/red-door/frame.ts": "d34453be95bb7051769cd95789682055e318c598",
+    "src/districts/red-door/m6.ts": "388db2f0cf34c4061bd8fcfebe5dc469063a6207",
+    "src/districts/red-door/open.ts": "7f498fd7d9b2b3795501226507c6e264ccb8daa0",
+    "src/districts/red-door/roof-homes.ts": "db66f809a5738ab140348310be9d5ef096b64187",
+    "src/districts/red-door/trade.ts": "e375b6c085928fe10e3b75f0831bd9fa38175354",
+    "src/districts/return-flue/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/return-flue/site.ts": "59cb014303b45df6a25c615f738589939a95a19c",
+    "src/districts/ring-above/card.ts": "1cf76e5946bd194b6be03a0b5f009ca09c9c46b7",
+    "src/districts/ring-above/where.ts": "a1e4d76096c6a8f0b8b4e36fea10d17b997422d8",
+    "src/districts/ring-below/card.ts": "a9f920607fe24289f5ac1752b35e8ed730a956ea",
+    "src/districts/ring-below/where.ts": "10eb839f0348f03b29688b16e41d4f0cecb3cd36",
+    "src/districts/ring-foot/card.ts": "5f06474f7d54ecafb54ae032ab528109a5691ec2",
+    "src/districts/ring-foot/where.ts": "76cc3ac9bb3ab0768d4df6e39e443654c86cc5ba",
+    "src/districts/river-bank/card.ts": "bf35457131aa4701b314c3881d5e375e44455b7e",
+    "src/districts/river-bank/plan.ts": "4437f9ac136da9d492f3acd728595ed505e10ec2",
+    "src/districts/river-clay/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/river-clay/site.ts": "c6f386a60f5429ae78ea8384442de454defe23cc",
+    "src/districts/riverside-street/card.ts": "a3a0b6df38d9397930c4faf13f5cbeeb0eda7e36",
+    "src/districts/riverside-street/where.ts": "f88a1ab1cac504dd770bc6bf4323f4d01ac82952",
+    "src/districts/riverside/bar.ts": "9e1bcb145a4aba8d0ce63dc79265338c16813376",
+    "src/districts/riverside/bridges.ts": "fe54d8849af2578d2576ca8f56d3afc144957660",
+    "src/districts/riverside/card.ts": "123dc1e21b1c01a1d0be481fa931e1b0a8fb0917",
+    "src/districts/riverside/crossing.ts": "e8e99fe52380f3a8851d09002be78454ad8cf998",
+    "src/districts/riverside/end-wall.ts": "501644fdca83d68ba50237f2bcb7f24ac137c1f8",
+    "src/districts/riverside/tide.ts": "161f97dcb1d60aaab70f63eec7f5dc5cd6cea4c6",
+    "src/districts/riverside/where.ts": "ad722f4dca48fc7f3e8b2ed6305d2926de4681ac",
+    "src/districts/rope-lofts/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/rope-lofts/site.ts": "e8ad79ef712bea532195fe10769c794d2dd0e1da",
+    "src/districts/rope-street/card.ts": "989670dc5a7854072c30fb730046bd8842bc9b26",
+    "src/districts/rope-street/covers.json": "43d830e69741379088adae42e18e8d68ba6a4427",
+    "src/districts/rope-street/where.ts": "acd4308e1f867f99d721db55c7474b6d82e6b599",
+    "src/districts/round-hall/card.ts": "6b06d61629969d6c19af19c817b1de8c5990b36f",
+    "src/districts/round-hall/where.ts": "a783068f1c7dd8382981eefed7c744225dbccb2f",
+    "src/districts/round-tower/card.ts": "3f802af141c78b87ec4c0548c23d900c8188fd77",
+    "src/districts/round-tower/where.ts": "5a0b07590ee02f17a6295e07ea16d3fccf422d3a",
+    "src/districts/sail-yard/card.ts": "e7a6347a10c0c9557f52c94468c40cd26100928b",
+    "src/districts/sail-yard/where.ts": "a367d250c343f31a25d630ac841da41f11a23e3e",
+    "src/districts/sampan-steps/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/sampan-steps/site.ts": "2bbc6ff5ac70fa8ee71240794be55c59388e6870",
+    "src/districts/scrap-yard/card.ts": "d29abce6a7d00805360035b1c11149969819766d",
+    "src/districts/scrap-yard/where.ts": "f2637390924c58a19698282de5479f227ea608ac",
+    "src/districts/shadow-yard/card.ts": "704fc1bff6b1e4416a641a5b808c3315051f7630",
+    "src/districts/shadow-yard/where.ts": "aa99e0ce4d45044ee8031f833ba7c7dcf9a01177",
+    "src/districts/shutter-street/card.ts": "65534467b4cb57e744cb56af3e22c679b2b35e4b",
+    "src/districts/shutter-street/hooks.ts": "cb2f732d76e890106a5024231d5455ab7d24addb",
+    "src/districts/shutter-street/plan.ts": "092bc1a27ea73832e7d3969e54f59f85a2b6bdd9",
+    "src/districts/sign-yard/card.ts": "643aa6e5005f7835cb77a4f821e649a3e13b8fea",
+    "src/districts/sign-yard/where.ts": "1232ef23a3fccc44d68f64042519db25a37cbe36",
+    "src/districts/signal-stair/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/signal-stair/site.ts": "2369848027ed5e1e4232b92d098074d420e8d065",
+    "src/districts/sky-cable/card.ts": "654aef8aac41beffceead736b1e4d36e76ab3fce",
+    "src/districts/sky-cable/gap.ts": "45c060c220297c85ecd905ee6ed1ee5b9f2136f4",
+    "src/districts/sky-cable/where.ts": "29260a4c8b158ceaa1ab919a6ba9cbb05c3f6a24",
+    "src/districts/skyline/lit-door.ts": "37d392e0a7363eaedc9977106c966c9bbc0c39da",
+    "src/districts/slag-heap/card.ts": "b174f6b2cc3e6516632647528bdc93023e3fc389",
+    "src/districts/slag-heap/where.ts": "9ec10c6e404565ea3ad15f9157e307dbc25d2c23",
+    "src/districts/slag-road/card.ts": "d67e0656ec408d87794588afb404928a4397aa44",
+    "src/districts/slag-road/where.ts": "473887c00921a720e078258a6d22639f6371cd41",
+    "src/districts/sparrow-town-below/card.ts": "f08a55a387739fffeaf7b2886133fdc408dcc003",
+    "src/districts/sparrow-town-below/where.ts": "6bf09111ac478bf3f00b0251a268e1c306bab1d7",
+    "src/districts/sparrow-town-steps/card.ts": "32082c0c665a6e2b79a2e0dad0ce3e3a3d7aa361",
+    "src/districts/sparrow-town/card.ts": "bbf60b3e4b72dd216f9f6e385b8c1e3dec702247",
+    "src/districts/sparrow-town/states.json": "1180f0e3bd8af7919d4b7aa2b71db2820555aba7",
+    "src/districts/sparrow-town/where.ts": "d619bbf685cd9c3a7e6ee1d9706321183abb9cb8",
+    "src/districts/spout-court/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/spout-court/site.ts": "756406df7ee3db6d254459ae37bdc429c66bf2be",
+    "src/districts/stair-below-red-door/card.ts": "145974c57b5a419378b375c386e07539221224a4",
+    "src/districts/stair-below-red-door/covers.json": "fd09998dee29275cf4cdfb944dbb24d9e06524b0",
+    "src/districts/stair-below-red-door/plan.ts": "6b9d9fd4535746d0b94edbd7a2de88649df60d2b",
+    "src/districts/stair-below-red-door/stair.json": "5cc91458dc07b9f496c1339cb7972dd68dbd65b7",
+    "src/districts/stair-to-red-door/card.ts": "43436890b1a70cac2f53a82cb3a4de9e33fd29cf",
+    "src/districts/stair-to-red-door/covers.json": "c6a13ba316ce420c9a0bd9e668ca755d1df6bbbf",
+    "src/districts/stair-to-red-door/where.ts": "593b38f4dc98d05cb2ecad43dc30f242302a36aa",
+    "src/districts/station-road-bridge/card.ts": "8d74c00f442928d73a634077fd2886b6072487e1",
+    "src/districts/station-road-bridge/plan.ts": "99b81812ce5af3780c6cd8dc0b1c0b6625138b8d",
+    "src/districts/station-road-end/card.ts": "02a0d3abb7062e4de347cbd560efd15a1e8f5d68",
+    "src/districts/station-road-end/where.ts": "0aaff5eea1319856bafa6ee5083db8918ecec032",
+    "src/districts/station-road-north/card.ts": "c9ea726c4db3c37f072bf377c95a7cf8ebab7668",
+    "src/districts/station-road-north/covers.json": "c42e15a7c4da4c3e6a6cbcad4f2aa47ad947f3ad",
+    "src/districts/station-road-north/plan.ts": "72643ca270bb2a9ba95c3904a2857b4ef7cfe242",
+    "src/districts/station-road-south/card.ts": "7f05a3df68e36a6e6b09b6a95dfa8f557f3c7ba1",
+    "src/districts/station-road/along.ts": "dd02bdb6dba9fbd1f43b1bc773ee3b3d4314bec6",
+    "src/districts/station-road/card.ts": "22c9ff46699921ed9656a30986d8f6eea5775dd7",
+    "src/districts/station-road/covers.json": "615ae13d7bc40181d28129c97f015cbd5293a87d",
+    "src/districts/station-road/drop.ts": "68b03d5592ae614f26bf10cd9b757457f2550c94",
+    "src/districts/station-road/plan.ts": "f19b080662e457674db9da6dcf307f57e9865721",
+    "src/districts/steel-door/card.ts": "7ffa851bf8b311173f273d15f13c96cf8f0ee0fb",
+    "src/districts/steel-door/where.ts": "f943a98381765442f41dd9b7a3be540bff43869b",
+    "src/districts/sunken-court/card.ts": "98b5ac96f040f23a12bf28684e0d2c01001e5b1f",
+    "src/districts/sunken-court/plan.ts": "1f1577617a544ebff02c15ebddd0e3a8685389a2",
+    "src/districts/swallow-walk/card.ts": "8adf0617a99ec9cee4adb9d9515cbbc6d349de95",
+    "src/districts/swallow-walk/where.ts": "efe0d4976d62e12df8c9f9a53581a722dbfea781",
+    "src/districts/switch-houses/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/switch-houses/site.ts": "b689c198bf7e1182d7ba937dd750500d2158728a",
+    "src/districts/tea-knots/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/tea-knots/site.ts": "b94dc3370e8bb01abc17f7c7c2ebcde08b3042ca",
+    "src/districts/tea-terraces/card.ts": "756a10a373bcff2b6699751246fd959c4d78c114",
+    "src/districts/tea-terraces/plan.ts": "a2cde05091105a2ec1f33d4a20f74ace8de11783",
+    "src/districts/tea-terraces/stands.ts": "5cecb07f7d8dd0bdbcc74b31cb5251697ed1e208",
+    "src/districts/temple-stair-low/card.ts": "0b79a906b39bd6da482c3e316822e386a918e40b",
+    "src/districts/temple-stair-low/plan.ts": "fd049806269b5ac8d6405d506a89db7613548e14",
+    "src/districts/temple-stair/card.ts": "641bb9cc035985bbba0e6ff20003cf47b41127f7",
+    "src/districts/temple-stair/covers.json": "2443372eb9c4d5e7eb9ad44cccc45ac05065e4e4",
+    "src/districts/temple-stair/plan.ts": "cc5af819b102b136ea4c37c36db0ce2fcbf18014",
+    "src/districts/temple-stair/stair.json": "cdcc43fca58ac8f390d493a560f32667794555b7",
+    "src/districts/temple-street/card.ts": "a4363d5ca15a742f44fed4f93b96dd5453d2f834",
+    "src/districts/temple-street/loft.ts": "690abdc2b06cacd8c49c5c93bd832145280a3aa9",
+    "src/districts/temple-street/where.ts": "47a0209577f9886f73fcec3a4fec5899fcdd4458",
+    "src/districts/temple-yard/card.ts": "134cdd87f9c9b57672ca9ff043350be2a2fb7881",
+    "src/districts/temple-yard/where.ts": "6da129f3c2a9081575e9e6ca4ced578e45426c9e",
+    "src/districts/the-arches/card.ts": "fbbb2ac563129a8a7e814ffea985b6b5db1f2cd5",
+    "src/districts/the-arches/covers.json": "65739a0f2437e8f464999a0cb86b0a0276f8caae",
+    "src/districts/the-arches/where.ts": "00895e6ccdb1d45a9da076b2ad443d36116efe70",
+    "src/districts/the-drains/card.ts": "8d668c3f11b24f7ddae380811510b4c7104ccb2a",
+    "src/districts/the-drains/where.ts": "16f1fbcf6694ffc64a1c239f0b82744dd237465d",
+    "src/districts/the-well-west/card.ts": "8568b61ecf983d604face420d7bec9da33d98823",
+    "src/districts/the-well-west/where.ts": "57796b8ff14aac9dee4e5b9068f8d808d9d28fe0",
+    "src/districts/the-well/card.ts": "5a2bc241199258236682a03d7437c68a35a58413",
+    "src/districts/the-well/hen-way.ts": "6f5e1c32d63f14c90ee79907d741deeb5690ca37",
+    "src/districts/the-well/where.ts": "820e542b951ff01bbe411f5a3906772788c20825",
+    "src/districts/tile-post/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/tile-post/site.ts": "b08125dbd51dcaef2b74f6b4b3f1763dd99b7801",
+    "src/districts/tongue-court/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/tongue-court/site.ts": "fe649750622ef391e6b7d665346e2eb37475693a",
+    "src/districts/tower-bridge/card.ts": "2e48ab08ad3f2c8ea20fb97a0593b3e409a06d21",
+    "src/districts/tower-bridge/where.ts": "1eea4742b3e6a2a1463dc203e94ff826c4f463d6",
+    "src/districts/tower-lift/card.ts": "1c801bd0528fb3984fddf8e11d20edf51d4290f8",
+    "src/districts/tower-lift/where.ts": "035778582a57b12979bfa7855b9793297d429f88",
+    "src/districts/tower-rail.ts": "e6465b8da8ff2f233120e9e7fb13fb42ee8bd136",
+    "src/districts/tower-stair/card.ts": "fd5f98995cd019fa3bc8dd13a3255dd67c5c8ac4",
+    "src/districts/tower-stair/plan.ts": "5b1d2a5cefcea159fbddcc2cb060d0633db3874f",
+    "src/districts/tower-stair/stands.ts": "64885a42d5aee26b9aa684d08ee9bbd8707f2fa8",
+    "src/districts/tower-walk/card.ts": "178702409ca5be3f14bb4d44d3c746c77141e47b",
+    "src/districts/tower-walk/plan.ts": "d7579d60b5cf7d662463e0c343689e5bdd9ba485",
+    "src/districts/turnout-houses/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/turnout-houses/site.ts": "c6d22d9a9a513ac62d6dd4e79fd74adb733b3cf7",
+    "src/districts/under-market/card.ts": "2fd4d874683f2b90fbfca4db7388cfb714f5e93f",
+    "src/districts/under-market/where.ts": "91c21023aa2de972120855b8e9fde4c39dac6f58",
+    "src/districts/village-wheel/card.ts": "e1a2b78000f4d5cb86792b9a6a56841fcc7f76b7",
+    "src/districts/village-wheel/made.ts": "425398990c8910803cf532e8edd421725bc8ac95",
+    "src/districts/village-wheel/ride.ts": "c45a455f9b716f73fc82e630672158d65bee204c",
+    "src/districts/village-wheel/tall.ts": "e8ef5c5c05b69174f982904c1637eef403213af7",
+    "src/districts/village-wheel/where.ts": "32c02eff996b91fa2ae72231c3c4920db55ad1ff",
+    "src/districts/wash-steps/card.ts": "4a9ec08584afa192a7d30190abaefcdd64163f14",
+    "src/districts/wash-steps/plan.ts": "5e696c33c4d430ef5bb7af7bb7998b80c9553c9f",
+    "src/districts/wash-steps/wash.ts": "119d1091382d3eb21180b4821409cfcc9ff13b0e",
+    "src/districts/wash-steps/where.ts": "3e4d81a1bce1d6fe3a52f3c124c7871cff5ff1bf",
+    "src/districts/west-market/card.ts": "5b2bea37cbf69252a2c5065a2b1e3022f0cc1e8e",
+    "src/districts/west-market/plan.ts": "1d05eddb34ca7543feb73353dc8e0f80970a028a",
+    "src/districts/west-market/stalls.ts": "98ca2c9755ae1a8b75e276af655836197f03b420",
+    "src/districts/west-market/where.ts": "12f7afb35c1b8b7d88f5479ca280b1508ad307aa",
+    "src/districts/wheel-makers/card.ts": "920168d4c863d3bd9586ce7d0ede7bd742aa191c",
+    "src/districts/wheel-makers/where.ts": "a32f43a4c142c3987ff54b14d2515abd3758cf1b",
+    "src/districts/wheel-sheds/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/wheel-sheds/site.ts": "31704ea89a24f36ffcb1c7d92d9fc60235945057",
+    "src/districts/whistle-court/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/whistle-court/site.ts": "356022376b6382eda159039ab40bab3f7f0e0bab",
+    "src/districts/white-wards/card.ts": "5f2ea7afe49e337830f91840e697c9544d4fd09b",
+    "src/districts/white-wards/where.ts": "ec9220befd042d6c6b6c1043f3c105851c42f64e",
+    "src/districts/wicker-turn/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/wicker-turn/site.ts": "6db19111b0f7a1c7bed651b10cd348700d164503",
+    "src/districts/wind-comb/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/wind-comb/site.ts": "75c4432d63db999c41757643e2b2e401f218b247",
+    "src/districts/wind-shed/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/wind-shed/site.ts": "3a54f14a33675eda023001d3b9d19e002f303205",
+    "src/districts/winding-rooms/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/winding-rooms/site.ts": "9790e9420dfd033797be536255b1366ec3e1afbb",
+    "src/districts/wire-bridge/card.ts": "e63991ab562bcaa62b2fae12eb59356dfade3682",
+    "src/districts/wire-bridge/where.ts": "e4f360c1307278fbf44b53df16a1068aaf553606",
+    "src/districts/woven-steps/card.ts": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+    "src/districts/woven-steps/site.ts": "85427ec9f795547f43c35f52293f8e30ff30a003",
+    "src/districts/yard-stair/card.ts": "5848326765534db993b228810a57aa83a19c5b99",
+    "src/districts/yard-stair/covers.json": "b122f325032ba9809583457bfbd353b31d065492",
+    "src/districts/yard-stair/where.ts": "58cb9f6ee00b545befefb4cade3c2602c7fea3bb",
+    "src/draw/bounds.ts": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+    "src/draw/idle.ts": "97b4c0d2fb5fd808678d1ab14f0d74db11c695f8",
+    "src/draw/in-cube.ts": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+    "src/draw/indexed.ts": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+    "src/draw/one-build.ts": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+    "src/draw/shared.ts": "405ed347872805010078f630154c1599fb0cf1ec",
+    "src/draw/tiles.ts": "e03610fd662cb6028d15aa512c5ffce850140730",
+    "src/draw/uploaded.ts": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+    "src/draw/wall-tiles.ts": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+    "src/draw/whole.ts": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+    "src/dungeons/drains/deep.ts": "a472350a668d961a22364fc9941d09216a1a7726",
+    "src/dungeons/drains/look.ts": "5fb1a730de98e6d33162e9d5204042b47b051d58",
+    "src/dungeons/drains/where.ts": "72dc461928d9b406d76223c16cc7080a4f22a230",
+    "src/far/far.ts": "59823e07755a36d6e05262254fc996d0ec982b93",
+    "src/far/seen.ts": "3e8341f63a7955d8d79afeae9a4b01feb86c79a0",
+    "src/foes/data.ts": "2c1cfdceefe52515d8cab87447da2add35836a9c",
+    "src/foes/field.ts": "195e4bf396043dde759ada4c37ae8da0fcdca38a",
+    "src/foes/kinds/index.ts": "82165e8aa626c9891fa32c1a7fde3b4b185aae94",
+    "src/foes/mind.ts": "628d730882c454197b3c6e9daac822dd51ca85cd",
+    "src/kit/brought.ts": "489393851157f8437ebc95d16fc0f29a127c0c89",
+    "src/kit/grey.ts": "ebb3310f33f2b83ab4d08948b7f71b5e15cb1e57",
+    "src/kit/sergeant.ts": "86ed959842cf27bafe0f755e0059ee9a10d94354",
+    "src/kit/wreck-hall.ts": "302eca9c26ce66acc1d6c09a4578e78e9fc8e3e9",
+    "src/kit/wreck.ts": "9a07fef28b05f4b9f26be8e8c401b5ce013046e0",
+    "src/look/bitmap.ts": "d317ec70176f9315031cccb3dd324cbdc866556e",
+    "src/look/catalogue/catalogue.ts": "4536fd3b5336f3d038ee8e72c68994beee4ca16b",
+    "src/look/catalogue/few.json": "e350cb050f5f5599fe4981ed0744f3ced8c2d229",
+    "src/look/catalogue/lane.json": "ddccb23ad23612000ba60a72d382097952fd7754",
+    "src/look/catalogue/lane.ts": "aee19a9d9ff90e4c6a00fabd9f272de698027b36",
+    "src/look/catalogue/market.json": "b7f53206f8411f909c89156c1562dae679cd188e",
+    "src/look/catalogue/mourning.json": "7fcd3ccc5a304cedc3adc0cc34578ffb42bdd7ee",
+    "src/look/catalogue/mourning.ts": "4f1abdbca26a6b9ce1df76e2b220fbe61e4386d8",
+    "src/look/catalogue/posters.json": "3fd97bc5ba111f794125b712000e64b734230e1d",
+    "src/look/catalogue/posters.ts": "2c7bbeb818288e9a4fbe2badf356c30be3f3d876",
+    "src/look/catalogue/red-door-homes.json": "007fbf25742b5420ffa72d8d95aa15262db06182",
+    "src/look/catalogue/red-door-street.json": "66615cd3052a7900922c88bbaa4cf283aad70b6d",
+    "src/look/catalogue/red-door-theatre.json": "8ef80ebe24a17b21c8d03071fa439199a99e6c2f",
+    "src/look/catalogue/red-door.ts": "67e559e239b4a1aa2db3cdeb8ac2c58ebe9f8610",
+    "src/look/catalogue/ruin.json": "810db1cf17d697c1a0751007a99e4ad299feb28c",
+    "src/look/catalogue/ruin.ts": "da5512885dd20c052cd5a885e4cd17a6630b87d0",
+    "src/look/catalogue/station-road.json": "a066636371511d05c8a2a42f60c228e5ba94dde4",
+    "src/look/catalogue/station-road.ts": "cea013fb8a22d82b61a3a95a43a0e3b43514e1fa",
+    "src/look/catalogue/west-market.json": "fff1a2b219e2453e41eaed39244a99f4e1279cae",
+    "src/look/catalogue/west-market.ts": "d839dd2fdb8da961b9cc48233a02de9af61877ac",
+    "src/look/common.ts": "79229b967aa38b69b78de6c27369239f6a0310c9",
+    "src/look/decoder.ts": "864ac4515ff110347ba196950525474d7394d563",
+    "src/look/doors/doors.ts": "27948cdf919f117a735de9ff679349076fb36b3f",
+    "src/look/doors/fronts.ts": "1d9abbb6600fcb8cbc4861f1511c5f979aa49c77",
+    "src/look/doors/hanging.ts": "b25bac0de35fd5ad788ebaeb1866c47f3f53425f",
+    "src/look/doors/insides.ts": "035390df4f672d28bdd0e3e66b7bea6566deb164",
+    "src/look/doors/vestibule.ts": "e817eca61035af03180c6e062b105276d82d2900",
+    "src/look/far/cells.ts": "b74beee84edc58bf2f90cc560c775ce8c2f4c4c5",
+    "src/look/far/hand-over.ts": "c1d5f6e18fdbf5668182d239f1c5a43eaf0a5b09",
+    "src/look/finer.ts": "2e65a78c9334825b1aa047cf5d257fbe339d3fcb",
+    "src/look/green/awning.ts": "381c34936023939b0d2b6ac8db1b9c62ae6d6482",
+    "src/look/green/batch.ts": "333449c7c17058c31743d9f78b8d0fac1576d8e3",
+    "src/look/green/cliff.ts": "0fc3a8a5930ed8d39ac5e87b14c10d889825ee48",
+    "src/look/green/cloth.json": "415674a1dee85f1fee74f4a7078600237fa68e19",
+    "src/look/green/goods.json": "6f9e787f6360f77a287549d50c7dc2e8d426b521",
+    "src/look/green/goods.ts": "aed487da734672d71d6520117e5d26d1d9197b59",
+    "src/look/green/green.ts": "83348ba35b84ecebea65f0251e562de8771b5f6d",
+    "src/look/green/leaves.json": "9c50474668caf5b40fe9819df91f7b060abf9803",
+    "src/look/green/plants.ts": "3e9cbc7a9c3ea0839efab018456e6fc215589af6",
+    "src/look/green/rock-form.json": "e733cfa84808fe6842ee9738f520ec9457cc1e4a",
+    "src/look/green/washing.ts": "89b7c8e2339ec33965f4508698696e8134be287f",
+    "src/look/hall/build.ts": "e5bd13015f18cd44c0247b86dd0e3186e9222a45",
+    "src/look/hall/paints.ts": "f6624cde2fb5558486b45c7706517e99d0b33d77",
+    "src/look/kit/block.ts": "f4ba5486d2f02548c7b3f5a56065aa3b5ee5bf01",
+    "src/look/kit/wreck.ts": "de4ff15a52596e74037a005c0b7e00314cc13a91",
+    "src/look/let-go.ts": "c4fb5912ca9d8a067d64b359b6231fd505d5b574",
+    "src/look/light/hours.ts": "bb5591de18640a4d54fd745a22b5f8f4d2b75d27",
+    "src/look/noise.ts": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+    "src/look/one-text.ts": "016dbf5bd991caab6cdd6dd0c00d5edf607dae3f",
+    "src/look/parts/alcove.ts": "f92e3625b32a5d7e73106195d989b00fe8f4f291",
+    "src/look/parts/glass-water.ts": "caeb680adb57fabc9460e43abb039c858d6e71c8",
+    "src/look/parts/grad.ts": "af526559cd5023f43fed2702e687f08010a83e90",
+    "src/look/parts/neon.json": "9a3990756cfaec265639e392221ff0199ff60350",
+    "src/look/parts/opposite.ts": "a69659fbbe5a8bc03d1345fdf5679174e7bc2ff8",
+    "src/look/parts/outline.json": "051020511c4bd1e45eca317ff9c805ab3270f775",
+    "src/look/parts/panes.ts": "fa1e370c97b41d00d90709619ed4ce20d30a9a61",
+    "src/look/parts/parts.ts": "b03567006587fc70a6280fc089201e3441c4a3b0",
+    "src/look/parts/resident.ts": "7446181ffc37785eca6c745bc4c7c9e3009020e6",
+    "src/look/parts/rows.ts": "a51e3f32682d9b459993a6e02d32714b187f3ce9",
+    "src/look/parts/shape.ts": "13c54be3e17e3107c2ead99b73c3766f74d57003",
+    "src/look/parts/steam.ts": "fd147085ae36879b9f0d7d49ab8948c1173804de",
+    "src/look/pictures.ts": "792672a4fc7e6d38b22ef62e540e64cacc8659d2",
+    "src/look/plain.ts": "f53e4d5048300bc789629bd71d589a71cb2a0059",
+    "src/look/price.ts": "b75099febb867d097e60e2fa58df013654b5e53c",
+    "src/look/scans/scans.ts": "82834b4f8b4d4f1efe7fbf765f28bfbec7e81504",
+    "src/look/scans/sets.json": "e82c7dc69f2f2e76800ff376af0bd3b72f1ddf92",
+    "src/look/sheet.ts": "c543b1a301fede4d3d0bc0e0d6aab190debcffb9",
+    "src/look/signs.ts": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+    "src/look/stand/street.ts": "b1f3a329804d306eab8942979a0bf3ce4665e0ea",
+    "src/look/street/by-hand.ts": "f89ac2172b9acaf0081b86e91bc20b5ecc42c1a9",
+    "src/look/street/dark.ts": "17d16380c3233aa32ca9d66c2cb3c8e598027a58",
+    "src/look/street/dress.ts": "881ff363329fe3ff05c86149781a52c990a51a35",
+    "src/look/street/edges.ts": "293782f605990a4871af1be6bdac0523cb482e16",
+    "src/look/street/hut.ts": "6987636af6b07b3b73f7b0125ae011f51efbd8cf",
+    "src/look/street/look.ts": "7c78c158e365a7aff6835214ad4e41f706bcba29",
+    "src/look/street/over-way.ts": "c94af57b4334edb4e6b30b957c05b6b78fdc3e60",
+    "src/look/street/plan.ts": "f5bbe3566485994e631976393c58e45fa120fd32",
+    "src/look/street/rail-light.ts": "0fab4134377c194e4dda3400d73ab755e02ad79c",
+    "src/look/street/signs.ts": "f88420a09dbdff1477878dfc4da3127217b795d5",
+    "src/look/street/terrace.ts": "96409c0a44a0f101e81570f41ed486ecad28b031",
+    "src/look/street/tones.ts": "3ac780646ba644ff2a1383b50f22f9023afb7fdf",
+    "src/look/street/where.ts": "9c424b118e2046fba8a5de1ee4f0d448cc6423a1",
+    "src/look/terrace/door-gold.ts": "125102164872db44376dd176dfc0209c152e3840",
+    "src/look/terrace/hall.ts": "9611520f1f62cb23fdb28aefbf9c096af046d048",
+    "src/look/terrace/leaves.ts": "d620c3d1c103d566cd582a3a1cdac32015216084",
+    "src/look/terrace/signs.ts": "6acede6bf85e9f17a92dfbbac25bb5de598dc843",
+    "src/look/terrace/stair.ts": "93fdc864a760edeecc7818415379d0ebdbc6fe65",
+    "src/look/terrace/valley/towers.json": "b095ca0768818e6d914c1d00f32b329e03b344bf",
+    "src/look/things/all.ts": "b274d528f2f773cb7760ed949ccf3fbb2b5d38e9",
+    "src/look/things/home.ts": "74cbe67acb6d9814e1304db42e37b6c53af43121",
+    "src/look/things/make.ts": "1dc1c77e795989f57c68dfd6c11bb5a82b881410",
+    "src/look/things/market.ts": "6783272bdc9c27c96605d25d8b82f267906e1dcc",
+    "src/look/things/more.ts": "6931313956a3aacb5fd17081d99241f312a54010",
+    "src/look/things/thing.ts": "a495df6241efa2b7cad7a75778480b76e44992bf",
+    "src/look/things/work.ts": "ed16af83658b5be93e6b823f6aa93e8589a18601",
+    "src/look/towers/behind.ts": "d57c03e128ff7d200b0c6b162d441f9cf681588c",
+    "src/look/towers/facades.ts": "41e056e4002000cb8c495cfc13b94c530d5b9cb0",
+    "src/look/towers/hazed.ts": "74f20f97a3a7acd828c1e50728163146735ba800",
+    "src/look/towers/mesh.ts": "6e016605812d586c1b4e49120996e3c47351bd44",
+    "src/look/towers/paint.ts": "1fadadd95774e974acb7dcfe482e9be473ac1aa4",
+    "src/look/towers/shipped.ts": "5b3f60d26ca4116c4fb17f769ec55c6d29a20d44",
+    "src/look/tsl.ts": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+    "src/metrics.ts": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+    "src/night/loud.ts": "004cc33b13e0df26cde7ea3100e59f898b38a218",
+    "src/night/parts.ts": "10bff429e3035b622658bf5ecf6356e4c94ddd04",
+    "src/night/spots.ts": "2cdfd2d28f61058e7fd77162975d66d1d720661b",
+    "src/one/m3/where.ts": "00a0c9f985c0d504174d1b678187e1ec145c78e6",
+    "src/page/cells.ts": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+    "src/page/city-file.ts": "5af9bfb01664a67c8d5653f9c1aad79d632672cf",
+    "src/page/city-pack.ts": "50f87bfa2d7b6b35204357bfbfb828248009ff4a",
+    "src/page/draw.ts": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+    "src/page/drawn.ts": "68aae162c2ad7c33b19aa63c98b03bc171a6986e",
+    "src/page/land.ts": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+    "src/page/pieces.ts": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+    "src/page/rock.ts": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+    "src/page/water.ts": "ff1c286210eda6081cc45a8259e031ac7ddddd79",
+    "src/plan/rooms/things.ts": "317aa8df884fb0a399ad9f9fc9b0a1d54da98862",
+    "src/zone/city/again.ts": "913346f8607fc9fedfd666576a822ab114d84536",
+    "src/zone/city/before-doors.ts": "24ebf2ad209d4941fa3142e570fb5ce9331509fc",
+    "src/zone/city/blocks.ts": "b77db175428457ffab2debe0cf957a37e54e12f0",
+    "src/zone/city/bodies.ts": "a701f00f768ddea66f1ca6b7afe96cabb5f88927",
+    "src/zone/city/cut.ts": "ab51e912e1337449e38ab0290f79c5802b483fb8",
+    "src/zone/city/cuts.ts": "8b7c5768634812fa552d8612d2dfe14866afbfe9",
+    "src/zone/city/cuts/878defec.json": "953aff2e5f49911502e6531cf8982d096f8c654a",
+    "src/zone/city/district.ts": "fe2df4b04933bfba1a39492d21b1b055058245ed",
+    "src/zone/city/edges.ts": "cc720327bf65cf4f775d8c3cc9021fa3122789ec",
+    "src/zone/city/files.ts": "c41fd5b1a6b1b27fa6bd4d9a44643fc4317566ba",
+    "src/zone/city/land.ts": "45670fbf663833033203a021502be8e8f0dc13ca",
+    "src/zone/city/land/878defec.land": "d20e5b81a7fe15724e58e249cc5ae9dfadb7cdf0",
+    "src/zone/city/land/878defec.raised.json": "1bbc5ac05fa18375469c7f829421b3e56bcc161e",
+    "src/zone/city/line-cabins.ts": "55f966643e06c5f4e2977b86995f90ce626d4c77",
+    "src/zone/city/now.ts": "513b8060282b88c903e6c3b0df92c6b751bd3ffe",
+    "src/zone/city/railing.ts": "15c65caf92b558cdc7dac972494d5fc5a2d30f2b",
+    "src/zone/city/roofs.ts": "0a659cc46645459386fffd3ea40e09a41dd7efa1",
+    "src/zone/city/roofs/878defec.json": "d454d18964a485f42951b1a635cad6bcd0667d18",
+    "src/zone/city/shapes.ts": "91b75b683937e82cdf3a303c69a08f4512439208",
+    "src/zone/city/skyline.ts": "c2c160d5b99be6ceca65db52bee6657bf69c433d",
+    "src/zone/city/undress.ts": "f5d519050fcf5a29710caadaf99e0647c2e67b46",
+    "src/zone/comes.ts": "6c1cd00fda89628d65d9e2728f41924b7f0bcff1",
+    "src/zone/rooms/open/near.ts": "4be68fe921bfce5e5151db6e35151dd6c9841a6a",
+    "src/zone/rooms/street/block.ts": "f7f90146a1903b501cd5b8a3ea1388bc1758487d",
+    "src/zone/rooms/street/courts.ts": "f5ecc6f24b7cef247a02ea34784a10bd81b5b01f",
+    "src/zone/rooms/street/gallery.ts": "aff8ccc6f2a5a13f6314cc2a31e8096b2946da07",
+    "src/zone/rooms/street/plan.ts": "c4d1d5ee5f0dd417af60fd4e64ce33cae4f2b616",
+    "src/zone/rooms/street/work.ts": "a7d294b9a35f6be48ebc4d4ce397406b114ffb7a",
+    "src/zone/stories/as.ts": "8084dd721cb1d9251fd2c790be195a113d3363dd",
+    "tools/media/shots/golden.js": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+    "tools/media/shots/zone.js": "8e6ab22f8cfe1dfb61479e97796bfd282e9941cd"
+  },
+  "receipts": [
+    {
+      "name": "golden-masks",
+      "camera": {
+        "eye": [
+          130.1541809127216,
+          193.60000000000002,
+          -4.730993321392918
+        ],
+        "target": [
+          116.01204528899065,
+          193.60000000000002,
+          9.411142302338014
+        ],
+        "fov": 52,
+        "near": 0.1,
+        "far": 2400,
+        "id": "golden/masks",
+        "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+        "hero": {
+          "x": 127.4,
+          "y": 192.10000000000002,
+          "z": -1.1
+        }
+      },
+      "viewOffset": {
+        "virtualWidth": 640,
+        "virtualHeight": 400,
+        "x": 0,
+        "y": 0,
+        "width": 640,
+        "height": 400
+      },
+      "sourceCells": 82,
+      "sourceVertices": 917664,
+      "sourceTriangles": 423676,
+      "originalBoxRows": 29447,
+      "landTriangleCount": 70312,
+      "excluded": {
+        "nearCells": 19,
+        "emptyCells": 6,
+        "offFrustum": 223,
+        "riskCardIds": [
+          "dragon-gate",
+          "drowned-market",
+          "hanging-galleries",
+          "hum-stair",
+          "hum-street",
+          "letter-walk",
+          "night-market",
+          "north-road-east",
+          "red-door",
+          "stair-below-red-door",
+          "stair-to-red-door",
+          "station-road-north",
+          "station-road-south",
+          "station-road",
+          "the-well"
+        ],
+        "farThinRows": 222328,
+        "coverRows": 6374,
+        "skylineRows": 66
+      },
+      "rows": [
+        {
+          "id": "0,1,5",
+          "stockHash": "7c406e814660def86456cafa3f8b5a28b39210c7ef1c44e3378a11f0392766d8",
+          "componentBytes": {
+            "pos": {
+              "sha256": "d768dc3058f44021c24ce0d1e302270b2949fcb41c75a7f3d64428e686a942ee",
+              "bytes": 7596
+            },
+            "nrm": {
+              "sha256": "ae1a57f1705d66658234c993a27482109f3285341b4ae991f91115cd1a27c39d",
+              "bytes": 2532
+            },
+            "paint": {
+              "sha256": "1a59796d3e2b2c8f220d58c28456879d45e34f2b007f8b0c723d4fe786d819e6",
+              "bytes": 1899
+            },
+            "idx": {
+              "sha256": "aca110a7e28fd7c42140700857c077285fbda91911733c4df1ae35ad213e000f",
+              "bytes": 3108
+            }
+          },
+          "vertices": 633,
+          "triangles": 259,
+          "ownerRows": 12,
+          "landTriangleCount": 115,
+          "bounds": {
+            "min": [
+              -200.45266342163086,
+              64,
+              109.92626953125
+            ],
+            "max": [
+              -187.88039016723633,
+              129.89602279663086,
+              129.34733963012695
+            ]
+          }
+        },
+        {
+          "id": "1,0,5",
+          "stockHash": "98b7ac65f3d4ad56de036b0ee2cf4ebf6d60305c6d1ebeb8bb6390fcf1157381",
+          "componentBytes": {
+            "pos": {
+              "sha256": "1d5bc4d443984264976b4f7bc0870d719169f52fd55dcb647388922b8b95a84e",
+              "bytes": 12672
+            },
+            "nrm": {
+              "sha256": "ac8656d3df88c5d2510229dbb12003cc514f8eb2e469b855ce02ea9a116e126e",
+              "bytes": 4224
+            },
+            "paint": {
+              "sha256": "e836a6592b61d888f98fa1c96ff55e8d0196bc504c3a26f98a0a95abe3739a3c",
+              "bytes": 3168
+            },
+            "idx": {
+              "sha256": "95c10c00ae0d101ee4f0352f31059fc0d21bb16f3695af237abb9bfcb3781baa",
+              "bytes": 6336
+            }
+          },
+          "vertices": 1056,
+          "triangles": 528,
+          "ownerRows": 44,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -175.72321128845215,
+              58,
+              61.609764099121094
+            ],
+            "max": [
+              -124.05886459350586,
+              64.0099983215332,
+              131.66913604736328
+            ]
+          }
+        },
+        {
+          "id": "1,1,4",
+          "stockHash": "cb6a196124c2ae5345ffc9c97f85ad04725e816d0419365c4f839df04bd4ddfd",
+          "componentBytes": {
+            "pos": {
+              "sha256": "f6e23432a38a1c7b089b81198ea3b05561bcf691c4765e4ad17c5c72550b4ac1",
+              "bytes": 331380
+            },
+            "nrm": {
+              "sha256": "1a3b8f4384fcc4bcb5459e0e1f44820ca78dae7f2b09084ed70df3deed13ca57",
+              "bytes": 110460
+            },
+            "paint": {
+              "sha256": "90877fb3fed8472d186945d7ac1239d14ce2b7e37fdf0bc5ce45d61698069906",
+              "bytes": 82845
+            },
+            "idx": {
+              "sha256": "be22400e6d5f2aee43c4ca69ad056da167f936b237872de95ff67dd656fce2d5",
+              "bytes": 149628
+            }
+          },
+          "vertices": 27615,
+          "triangles": 12469,
+          "ownerRows": 816,
+          "landTriangleCount": 2677,
+          "bounds": {
+            "min": [
+              -172.58724975585938,
+              63.68742370605469,
+              -5.247409820556641
+            ],
+            "max": [
+              -124.32059860229492,
+              131.5999984741211,
+              71.18399047851562
+            ]
+          }
+        },
+        {
+          "id": "1,1,5",
+          "stockHash": "c0e464fdb55c8a2ce7d46c5c968b125fea3b15b7e4ca747c2e6279a84ecd230a",
+          "componentBytes": {
+            "pos": {
+              "sha256": "ef3c8307e9af993c1fde420219226b64b4398854c587d8817a4dc98feca404f0",
+              "bytes": 391320
+            },
+            "nrm": {
+              "sha256": "ebe52d175d827d2641615938d793dee05ba52231c84c48d42817e77835407db5",
+              "bytes": 130440
+            },
+            "paint": {
+              "sha256": "f820477f05e833acd750eb330bf3daecb2eb9ceb0f020a824e286b9184c35bf4",
+              "bytes": 97830
+            },
+            "idx": {
+              "sha256": "d0e636c5be94680cf4690e71d2bf124c1c6d1a3f2bf97958307d5831a2c7c3e0",
+              "bytes": 181176
+            }
+          },
+          "vertices": 32610,
+          "triangles": 15098,
+          "ownerRows": 1057,
+          "landTriangleCount": 2414,
+          "bounds": {
+            "min": [
+              -197.12389373779297,
+              63.5,
+              60.22157287597656
+            ],
+            "max": [
+              -124.57566452026367,
+              141.0999984741211,
+              132.25992584228516
+            ]
+          }
+        },
+        {
+          "id": "0,0,6",
+          "stockHash": "a6defcb22a9328afddf84efb200cd7c31277db55fbd3e3d8f74f3fba1b8d7209",
+          "componentBytes": {
+            "pos": {
+              "sha256": "47e8a3d068be40614b624c8ed69353c01a821bf3a3e93378ef14e9d49dc78e22",
+              "bytes": 4896
+            },
+            "nrm": {
+              "sha256": "8ad236a0372c0ac0f42515c2027f256f746a44c805c09e59d06f725c19fa3c60",
+              "bytes": 1632
+            },
+            "paint": {
+              "sha256": "8dae0155ed868aa423328d2209eae9956cfc475640de0ed38376565c5487951a",
+              "bytes": 1224
+            },
+            "idx": {
+              "sha256": "f35f5562035775f61ca6050a743285bb56c1145ae73fc2353cbe83ccaa04ae9d",
+              "bytes": 2448
+            }
+          },
+          "vertices": 408,
+          "triangles": 204,
+          "ownerRows": 17,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -203.92145919799805,
+              60.20000076293945,
+              150.02646732330322
+            ],
+            "max": [
+              -189.74170303344727,
+              64.0099983215332,
+              193.59413146972656
+            ]
+          }
+        },
+        {
+          "id": "0,0,7",
+          "stockHash": "6e070681168aa90ec642edaecc65f352d39b14cd9e239e4fce378516fb4feef4",
+          "componentBytes": {
+            "pos": {
+              "sha256": "0174a3059018c790978d31273f28d779c2a1ec8fec81c92869f75d74027fd3dd",
+              "bytes": 6912
+            },
+            "nrm": {
+              "sha256": "297ba4bb2b2d9b4bfec80a29c5adb8e90617f308576966bf242eeefdfcdd5b40",
+              "bytes": 2304
+            },
+            "paint": {
+              "sha256": "b76b9a10f7b6455576db76858acd101d66be5757493eb47a2a64988615bba644",
+              "bytes": 1728
+            },
+            "idx": {
+              "sha256": "101fb4cbfe2525ebf956f3befd360f6919d35313858d6bce9378bf45054fbec6",
+              "bytes": 3456
+            }
+          },
+          "vertices": 576,
+          "triangles": 288,
+          "ownerRows": 24,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -204.14999961853027,
+              61,
+              194.79329299926758
+            ],
+            "max": [
+              -190.5706329345703,
+              64.0099983215332,
+              246.39999961853027
+            ]
+          }
+        },
+        {
+          "id": "0,1,6",
+          "stockHash": "7fd68ac4ce95fdb31fdb07f18122f0835ea5217cc8bf7758b91904a6338fe97c",
+          "componentBytes": {
+            "pos": {
+              "sha256": "b3d5541779d2f769b62a4a4fdcb8928379a91ea62eef8d3b3d75ca3dc01c401f",
+              "bytes": 146124
+            },
+            "nrm": {
+              "sha256": "a6a8f32f75489099d9e4b63cd5030632e6feb1f963dcf2e6f993fe993fab0480",
+              "bytes": 48708
+            },
+            "paint": {
+              "sha256": "8756e4594f68dbdf0e9ad5cf4bf8372ec72992c0335533788f2eab6f14d153aa",
+              "bytes": 36531
+            },
+            "idx": {
+              "sha256": "ae941cc6ef44c8e0ad8463d25a8ec932425e97a83d267ace6f96678957f85678",
+              "bytes": 66516
+            }
+          },
+          "vertices": 12177,
+          "triangles": 5543,
+          "ownerRows": 371,
+          "landTriangleCount": 1091,
+          "bounds": {
+            "min": [
+              -213.3358612060547,
+              63.5004997253418,
+              125.23041152954102
+            ],
+            "max": [
+              -185.5719451904297,
+              129.8944549560547,
+              193.59413146972656
+            ]
+          }
+        },
+        {
+          "id": "0,1,7",
+          "stockHash": "9b593209d3b5e6b7d7b1ebcf91ae378804a7fa979b433a74c766bb51ed07e68c",
+          "componentBytes": {
+            "pos": {
+              "sha256": "2ab23b5513c7c29b3f56f766cc3bedca7a09ba886b5a41e66f1e5f3d42d6fb9e",
+              "bytes": 177552
+            },
+            "nrm": {
+              "sha256": "0f9d02ca2c6ef7a77bfcf4620c695db8ce69e8d4b785da7b404194afd1f825f0",
+              "bytes": 59184
+            },
+            "paint": {
+              "sha256": "f56891bde5059b98010347f8d85e9ad8c603165f88a7c2352cdef19c7fa395e2",
+              "bytes": 44388
+            },
+            "idx": {
+              "sha256": "f98dc194667debfefa04fd2092a330c836632bfe133e0d4715997edc1bbed8d2",
+              "bytes": 80112
+            }
+          },
+          "vertices": 14796,
+          "triangles": 6676,
+          "ownerRows": 436,
+          "landTriangleCount": 1444,
+          "bounds": {
+            "min": [
+              -218.82154846191406,
+              63.5004997253418,
+              191.2474136352539
+            ],
+            "max": [
+              -190.43376541137695,
+              129.89343643188477,
+              250
+            ]
+          }
+        },
+        {
+          "id": "1,0,6",
+          "stockHash": "fe09372631ccb1911722a76d5da9986eef67690cc436db100d6b44f9df5b459e",
+          "componentBytes": {
+            "pos": {
+              "sha256": "73fbf806d355fed3ecb82f06258c677168405895364bc4d514340ae8c7c7c4ca",
+              "bytes": 6912
+            },
+            "nrm": {
+              "sha256": "daceec2dc90392e95914e0398de66bb436b8128d7cf49e58be282a680432e106",
+              "bytes": 2304
+            },
+            "paint": {
+              "sha256": "31c244bd4551186065f246e6fd022e11120859fdc497eb553c642050cf061887",
+              "bytes": 1728
+            },
+            "idx": {
+              "sha256": "101fb4cbfe2525ebf956f3befd360f6919d35313858d6bce9378bf45054fbec6",
+              "bytes": 3456
+            }
+          },
+          "vertices": 576,
+          "triangles": 288,
+          "ownerRows": 24,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -194.723876953125,
+              58,
+              125.98568725585938
+            ],
+            "max": [
+              -124.05886459350586,
+              64.0099983215332,
+              193.6030158996582
+            ]
+          }
+        },
+        {
+          "id": "1,0,7",
+          "stockHash": "45866597b186846b0262da1242d82eb8108a5baeb2450459ea25076528086959",
+          "componentBytes": {
+            "pos": {
+              "sha256": "d194826b4431890d9e26bb7ec740d2f841845d46aac95ff5efe1b493a572246c",
+              "bytes": 9180
+            },
+            "nrm": {
+              "sha256": "10888a45a8836d52b32304ce6141852798cb02237cbede7d7372de5db2ab4d17",
+              "bytes": 3060
+            },
+            "paint": {
+              "sha256": "81275dc497ae4a57ee1a059714060f6d181db0cb958212ef41022962ea723dc8",
+              "bytes": 2295
+            },
+            "idx": {
+              "sha256": "8d5b616a166d9ce0325dd62c54888f947d888f0dea4081ee56fdd98508e072f5",
+              "bytes": 3876
+            }
+          },
+          "vertices": 765,
+          "triangles": 323,
+          "ownerRows": 17,
+          "landTriangleCount": 119,
+          "bounds": {
+            "min": [
+              -193.29319381713867,
+              10,
+              195.0035457611084
+            ],
+            "max": [
+              -126.1641731262207,
+              64.0099983215332,
+              250
+            ]
+          }
+        },
+        {
+          "id": "1,1,6",
+          "stockHash": "910375c01a9fb80d3d252d694657a974323bec538383e06762023191bad85486",
+          "componentBytes": {
+            "pos": {
+              "sha256": "09eb44b65044525901537aa366aedba197d6a8ddc712d22b106275e491a9e0ef",
+              "bytes": 233352
+            },
+            "nrm": {
+              "sha256": "966692b0b4d0faea0093de8612e04d8b4eda47cbdefc912a778605036fa3ec6b",
+              "bytes": 77784
+            },
+            "paint": {
+              "sha256": "341e0a106bf4009a6812c8520e67228067cd2bd5600159d15392a7dee49831ee",
+              "bytes": 58338
+            },
+            "idx": {
+              "sha256": "07751b54f04ebd2078e5c3a35a12646f3a9267070756a7f42343c5496ec4b820",
+              "bytes": 104088
+            }
+          },
+          "vertices": 19446,
+          "triangles": 8674,
+          "ownerRows": 548,
+          "landTriangleCount": 2098,
+          "bounds": {
+            "min": [
+              -195.30990982055664,
+              64,
+              125.99824905395508
+            ],
+            "max": [
+              -124.57566452026367,
+              127.20000076293945,
+              193.5935821533203
+            ]
+          }
+        },
+        {
+          "id": "1,1,7",
+          "stockHash": "5632b170b207c34427db074f77ce42c3fb3dfd5f3d50ffa192fa1139cdeb7112",
+          "componentBytes": {
+            "pos": {
+              "sha256": "ad0570b94323a58b066024cb2ee82d1c4c644e42602aa8fb5684b802c03b7df1",
+              "bytes": 144756
+            },
+            "nrm": {
+              "sha256": "534e1c4585837d67b527522f27ab05af907da33c0d5609f47b1ae0eac1443c4c",
+              "bytes": 48252
+            },
+            "paint": {
+              "sha256": "2e57dd816662a85e3ebc4be4e89ec8ce6867122f6c9ac7545c5bad7f97634470",
+              "bytes": 36189
+            },
+            "idx": {
+              "sha256": "ffde6d229803df690d08783f8a9e4933a346aa61db3edfa3f2df2ea4a6d8e429",
+              "bytes": 60348
+            }
+          },
+          "vertices": 12063,
+          "triangles": 5029,
+          "ownerRows": 252,
+          "landTriangleCount": 2005,
+          "bounds": {
+            "min": [
+              -193.81000137329102,
+              63.79999923706055,
+              191.32577896118164
+            ],
+            "max": [
+              -121.89240646362305,
+              111.10000038146973,
+              250
+            ]
+          }
+        },
+        {
+          "id": "0,2,5",
+          "stockHash": "85c6242870e59f0b3c5dba35256c0d81634caf0d701365e46aa9e8e38e5bed65",
+          "componentBytes": {
+            "pos": {
+              "sha256": "be8c62f30d0cd9c31a7e974a7eb725c95890a378622cfc55fb2375dd18a7499b",
+              "bytes": 45180
+            },
+            "nrm": {
+              "sha256": "4523cfb5b4edecab6d9e0096fc3025b24418c6b84a9ff606a4bfad028d562a9e",
+              "bytes": 15060
+            },
+            "paint": {
+              "sha256": "dea124f5af2d6999aa981a4779ce98a816266ddeb67f6eb1e18b2813c74edc34",
+              "bytes": 11295
+            },
+            "idx": {
+              "sha256": "ed282da569b391513a9001422a1faea4428890edcec6437706c20b771ba06058",
+              "bytes": 19956
+            }
+          },
+          "vertices": 3765,
+          "triangles": 1663,
+          "ownerRows": 102,
+          "landTriangleCount": 439,
+          "bounds": {
+            "min": [
+              -206.078857421875,
+              128,
+              69.36033630371094
+            ],
+            "max": [
+              -186.27343368530273,
+              193.36540603637695,
+              129.46084213256836
+            ]
+          }
+        },
+        {
+          "id": "0,3,4",
+          "stockHash": "2e4bda644987e27b8986cc1093cc5c064dbfe5e95b1c0feb4fddf41d33ea1d0c",
+          "componentBytes": {
+            "pos": {
+              "sha256": "a41f0dae1ea7a4ff81c6e08c46a52f1a8c038b0b0a66e415567536388d2e35ee",
+              "bytes": 34380
+            },
+            "nrm": {
+              "sha256": "e5f9b931a6795eb76a0b858ea60007ced6a400ba2a1e25952c22cb4a4328bf99",
+              "bytes": 11460
+            },
+            "paint": {
+              "sha256": "6e6333c3493b040a388647e31c24c11a06cd573f1c0afe3548b6d45ebe5305b6",
+              "bytes": 8595
+            },
+            "idx": {
+              "sha256": "5ad36b1168d419f68aa60ea1950ff15256a2c9c151785df5551c43a31e435240",
+              "bytes": 12180
+            }
+          },
+          "vertices": 2865,
+          "triangles": 1015,
+          "ownerRows": 15,
+          "landTriangleCount": 835,
+          "bounds": {
+            "min": [
+              -217.26011657714844,
+              217.74729919433594,
+              0
+            ],
+            "max": [
+              -187.7581443786621,
+              256.29999923706055,
+              69.29642868041992
+            ]
+          }
+        },
+        {
+          "id": "0,3,5",
+          "stockHash": "8f244486f7f74db0a36233682846e3472e72072e79e68bd842778eb21a3ba0f2",
+          "componentBytes": {
+            "pos": {
+              "sha256": "d42ad20a13071648f8b164df94e8702397badf14c0052fa98b6702f6c94782aa",
+              "bytes": 122688
+            },
+            "nrm": {
+              "sha256": "9543d896920e43bfa471d001e0fb8c456ebe9d0b65bab5009ff92fd405cdc216",
+              "bytes": 40896
+            },
+            "paint": {
+              "sha256": "f76a0276c544d4f7e87ab5e2a4224604ce56c4318be3e49c8f983fa5f5ae080f",
+              "bytes": 30672
+            },
+            "idx": {
+              "sha256": "c97615a541b82f54f666bc27c644ef7a30406c61a7aaa1efe57aa43ab9c5e0c3",
+              "bytes": 53472
+            }
+          },
+          "vertices": 10224,
+          "triangles": 4456,
+          "ownerRows": 262,
+          "landTriangleCount": 1312,
+          "bounds": {
+            "min": [
+              -239.22144222259521,
+              192,
+              64
+            ],
+            "max": [
+              -188.84729766845703,
+              256.15311431884766,
+              132.7084083557129
+            ]
+          }
+        },
+        {
+          "id": "1,2,4",
+          "stockHash": "5be5611a316104c8b524878ef040054c69873e92eeb1fdd74ae4618dab2bea89",
+          "componentBytes": {
+            "pos": {
+              "sha256": "606f7a5afb56d57d64e57c59d22f4a25e98dcee2866dc4aec5df24318539d365",
+              "bytes": 279180
+            },
+            "nrm": {
+              "sha256": "9b8c204ce4e037ad63b7abeee0e8e12cf58e6a493bc9861bdf900171407ff072",
+              "bytes": 93060
+            },
+            "paint": {
+              "sha256": "89d57eaa72545d4014995331d9c115d4a87a59f3e7c0230ea95100ee9f67d293",
+              "bytes": 69795
+            },
+            "idx": {
+              "sha256": "22084e89a5f0aa2e8921143ad5f98bad590e5ee6c56f41444f1c1f6b2e1873c6",
+              "bytes": 132180
+            }
+          },
+          "vertices": 23265,
+          "triangles": 11015,
+          "ownerRows": 815,
+          "landTriangleCount": 1235,
+          "bounds": {
+            "min": [
+              -191.666166305542,
+              128,
+              -4.836391448974609
+            ],
+            "max": [
+              -121.21300506591797,
+              196.65650177001953,
+              70.26461410522461
+            ]
+          }
+        },
+        {
+          "id": "1,2,5",
+          "stockHash": "d47cdd1e022dd08acf3fa651113462ff32e9402689a68070a8ce317746078ed1",
+          "componentBytes": {
+            "pos": {
+              "sha256": "ca1246062104099461349704c16207c61a3dc5f9548aa49892d4bca14cd3bdc6",
+              "bytes": 192744
+            },
+            "nrm": {
+              "sha256": "79a4e8f3d99ffaeead8aa9e831ce631bad3b2718406f311b72882bdc58ed2213",
+              "bytes": 64248
+            },
+            "paint": {
+              "sha256": "5722d6d3b1d17ed76127e5990cb6807997159408230a938af67ef1a438cb12bf",
+              "bytes": 48186
+            },
+            "idx": {
+              "sha256": "ae769bb48beab289e0fe7d6ee9e10825d943a083563d4ec28db6b2f09e29887f",
+              "bytes": 94200
+            }
+          },
+          "vertices": 16062,
+          "triangles": 7850,
+          "ownerRows": 624,
+          "landTriangleCount": 362,
+          "bounds": {
+            "min": [
+              -197.2005615234375,
+              120,
+              60.22157287597656
+            ],
+            "max": [
+              -124.57566452026367,
+              192.79999923706055,
+              132.17977142333984
+            ]
+          }
+        },
+        {
+          "id": "1,3,4",
+          "stockHash": "8cda501cae17fd7ca137e58d4b5d29e0eab222681c0600a6ac4d85d14f6e0b4d",
+          "componentBytes": {
+            "pos": {
+              "sha256": "1d6fa595fc24afc55e320370b669b0345154f9577e8a3c749a507fb43f6cd549",
+              "bytes": 170640
+            },
+            "nrm": {
+              "sha256": "a66b9692a698b3714528fa353b86645178ebd0d834027e4c5b91480ad4625eca",
+              "bytes": 56880
+            },
+            "paint": {
+              "sha256": "da168aaa81bc5bfed9e09b597ce02962857a95bab11df8595452888ac17f3e3e",
+              "bytes": 42660
+            },
+            "idx": {
+              "sha256": "bb47d53b18ca8061b13170a86a81053fb00e9066457866006eedf52126d4ebd0",
+              "bytes": 81792
+            }
+          },
+          "vertices": 14220,
+          "triangles": 6816,
+          "ownerRows": 519,
+          "landTriangleCount": 588,
+          "bounds": {
+            "min": [
+              -195.71752166748047,
+              191,
+              -2.6294288635253906
+            ],
+            "max": [
+              -143.95899963378906,
+              256,
+              66.42692565917969
+            ]
+          }
+        },
+        {
+          "id": "1,3,5",
+          "stockHash": "06afccdebcb1235e6b85b483610828af2705b505fdf5fcafb121c994edf926fa",
+          "componentBytes": {
+            "pos": {
+              "sha256": "98d75e873a351d1d743250e1683efd93dfd8fd031569e84033d70ecfeda0442a",
+              "bytes": 52740
+            },
+            "nrm": {
+              "sha256": "d3c5696cd6e6755339b5679f84df75fed199293d4c15283f9f4f7a152361676f",
+              "bytes": 17580
+            },
+            "paint": {
+              "sha256": "2807063ffcc06aced1f87b856ecfc5db74959f70c248ce245b1fdbe85527a4f8",
+              "bytes": 13185
+            },
+            "idx": {
+              "sha256": "3a47afa914d406a5ecd39254a14fa29126a5f38f0460f32f444e7a5dbca39137",
+              "bytes": 26316
+            }
+          },
+          "vertices": 4395,
+          "triangles": 2193,
+          "ownerRows": 182,
+          "landTriangleCount": 9,
+          "bounds": {
+            "min": [
+              -198.25096130371094,
+              191,
+              62.92927169799805
+            ],
+            "max": [
+              -178.31272315979004,
+              250,
+              117.45218276977539
+            ]
+          }
+        },
+        {
+          "id": "0,2,6",
+          "stockHash": "cf571bf32283229ed90c161b233847db6f3322ace5ed1545294671e4714f3547",
+          "componentBytes": {
+            "pos": {
+              "sha256": "2badf92755264a742f4ba8203581b5ecc49a06073de9533cf2c9e3d7dd435cd4",
+              "bytes": 152460
+            },
+            "nrm": {
+              "sha256": "cd0e253f91922267938f16477aa3c680ca6290c22b688c9dc460d8cede451c13",
+              "bytes": 50820
+            },
+            "paint": {
+              "sha256": "9ed9ceb45d597f61544c4d988f691b7cf42728c1496831e9b19db9f351a6de05",
+              "bytes": 38115
+            },
+            "idx": {
+              "sha256": "42b0588f2e2b9600aedde546dab0711ef28e2a2106f569a111d4b72b39b8d691",
+              "bytes": 72228
+            }
+          },
+          "vertices": 12705,
+          "triangles": 6019,
+          "ownerRows": 446,
+          "landTriangleCount": 667,
+          "bounds": {
+            "min": [
+              -216.3304877281189,
+              126.0984992980957,
+              124.1804313659668
+            ],
+            "max": [
+              -189.23148345947266,
+              197.5,
+              193.29420852661133
+            ]
+          }
+        },
+        {
+          "id": "0,2,7",
+          "stockHash": "d8e775ae1a89b9849eb2f603188c8e10fe7d2eef2e918a0d8a1a973a35b4e619",
+          "componentBytes": {
+            "pos": {
+              "sha256": "a4cc24ab0411195db1f5a62c58475fc9f23a0372a4537ab53d4bc2a68c2a89b6",
+              "bytes": 281664
+            },
+            "nrm": {
+              "sha256": "e24cebafd04f66db5730ac4b00c5e247f7740b0fa5e7e8da2e06d87aa49dce6a",
+              "bytes": 93888
+            },
+            "paint": {
+              "sha256": "9dd28e6aa6f5ad8b9a233ddf47c3db96b5afcaa61971e298dcce85fe22b6e7d0",
+              "bytes": 70416
+            },
+            "idx": {
+              "sha256": "f4300f9edfbcde94f2dab404d9ad99e29a61c4c10b10f124aa2f640114c4415e",
+              "bytes": 128688
+            }
+          },
+          "vertices": 23472,
+          "triangles": 10724,
+          "ownerRows": 725,
+          "landTriangleCount": 2024,
+          "bounds": {
+            "min": [
+              -226.05654907226562,
+              127.5,
+              191.0267791748047
+            ],
+            "max": [
+              -192.62643814086914,
+              192.63669967651367,
+              250
+            ]
+          }
+        },
+        {
+          "id": "0,3,6",
+          "stockHash": "5f11c17736d180f406cd9e97fde41306917740be19ec14fb385d6099cb708314",
+          "componentBytes": {
+            "pos": {
+              "sha256": "b73badfd49d2b566c259554f50ffd509e853ee47ddb91a309f6fdd70dec6cbd6",
+              "bytes": 285732
+            },
+            "nrm": {
+              "sha256": "04001637b4217ed7c6adfe1744fa87d8e1c770c289c063fd18b9b2e328fe1036",
+              "bytes": 95244
+            },
+            "paint": {
+              "sha256": "e2febe39f62a0aafe3be2af2a12d1b8ec0cdb17adaf1e9f5e8ac6b1fccb26572",
+              "bytes": 71433
+            },
+            "idx": {
+              "sha256": "8a35edf82218b6354e6818fd8f96a95f31eda82b084f4df9125b237a2cd9fabf",
+              "bytes": 131292
+            }
+          },
+          "vertices": 23811,
+          "triangles": 10941,
+          "ownerRows": 751,
+          "landTriangleCount": 1929,
+          "bounds": {
+            "min": [
+              -250,
+              187.5994987487793,
+              122.85157775878906
+            ],
+            "max": [
+              -192.54837036132812,
+              256.15311431884766,
+              192.85699081420898
+            ]
+          }
+        },
+        {
+          "id": "0,3,7",
+          "stockHash": "c39ee3a7fbf75a077ca9efade4019851327b7e7ca9d864fbff6ca66a6f99262d",
+          "componentBytes": {
+            "pos": {
+              "sha256": "95aa35e0fb77c3ffde3b2dbd109596c4e443d06d5561fbfc366babfe8db1719b",
+              "bytes": 228348
+            },
+            "nrm": {
+              "sha256": "a7eb092dd52ef65944880ba0ac3a52b31a00a2195d3fb63548971a8e2dda2575",
+              "bytes": 76116
+            },
+            "paint": {
+              "sha256": "a8a1d5758daa5aeb49b30e13fe4320fef59cbc0eca9b90e15eebfe220e7b4ce8",
+              "bytes": 57087
+            },
+            "idx": {
+              "sha256": "bc0af8412cabb7bbfb25ea3eea02c9165a3f7f015c09b6c37efeb58a04182f1b",
+              "bytes": 100596
+            }
+          },
+          "vertices": 19029,
+          "triangles": 8383,
+          "ownerRows": 510,
+          "landTriangleCount": 2263,
+          "bounds": {
+            "min": [
+              -248.3719940185547,
+              191.66699981689453,
+              191.08909606933594
+            ],
+            "max": [
+              -200.93799781799316,
+              256,
+              250
+            ]
+          }
+        },
+        {
+          "id": "1,2,6",
+          "stockHash": "a07bfb6ee01d0fd3286137793d7c85f37f2938a3818680375b4c6f34139eacc9",
+          "componentBytes": {
+            "pos": {
+              "sha256": "1e46735a673c8f99a62d834411fe2e834ab9b736dbb3f8e2f9f4b128318d34f7",
+              "bytes": 42336
+            },
+            "nrm": {
+              "sha256": "1d2d84e1bb531379840417fa65921ee70a91e3249b57f2c66cb7ef26bf2b7336",
+              "bytes": 14112
+            },
+            "paint": {
+              "sha256": "c2de0ba6cee221cc3209b9f51d64338ab11b52804b9938cbc8ce6e86f228cb41",
+              "bytes": 10584
+            },
+            "idx": {
+              "sha256": "f49b7e250c777ceeb428c9618fae2e903f9396af11c6da8b1f2e2f571a920aeb",
+              "bytes": 21168
+            }
+          },
+          "vertices": 3528,
+          "triangles": 1764,
+          "ownerRows": 147,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -190.59004592895508,
+              120,
+              125.99824905395508
+            ],
+            "max": [
+              -124.57566452026367,
+              191.36000061035156,
+              169.09004497528076
+            ]
+          }
+        },
+        {
+          "id": "1,3,6",
+          "stockHash": "688c3f11811e3ab2dbcce46539046e2df465d291d89c339812f0bcf0bb2b157b",
+          "componentBytes": {
+            "pos": {
+              "sha256": "ea546d8a8b6b9817ab6a14c0616f70138b7af1be826b7bd3ad1fc37425040e33",
+              "bytes": 4320
+            },
+            "nrm": {
+              "sha256": "ee059bedd36497b7f550694b7a3fbdc115be5298e94790fc723bf8c7bd416f49",
+              "bytes": 1440
+            },
+            "paint": {
+              "sha256": "efa515f122ed4e4bd58722e09c2ca9c8c327ab40205f9dce64cde2e30ec83fb6",
+              "bytes": 1080
+            },
+            "idx": {
+              "sha256": "c3132f3c9e61fb6af5ee9e82a0839a4b911f368ed849930d848423e40e470183",
+              "bytes": 2160
+            }
+          },
+          "vertices": 360,
+          "triangles": 180,
+          "ownerRows": 15,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -195.61836624145508,
+              188.0004997253418,
+              135.32937812805176
+            ],
+            "max": [
+              -145.45520973205566,
+              250,
+              148.36262226104736
+            ]
+          }
+        },
+        {
+          "id": "2,0,5",
+          "stockHash": "688af61b413cf6860504edfe0dfa141d22e84aa1bd6b21de572e2d6dc628bc94",
+          "componentBytes": {
+            "pos": {
+              "sha256": "cb45c76dc57d3cf8f1d017b3efe699d9977fbad2b422a6ab732e2a31be8724c6",
+              "bytes": 233172
+            },
+            "nrm": {
+              "sha256": "6821757d44c011f580336a3984b723ead4616f5ad4f736ffe145d205c0c850f7",
+              "bytes": 77724
+            },
+            "paint": {
+              "sha256": "5c90df813b8d9aaf07a90067a410e243863f336226f8e2b36e016472232b1a89",
+              "bytes": 58293
+            },
+            "idx": {
+              "sha256": "291ee00fb03798de936c8fec2b392c321ac328769c9afd9a0760b7ce8a061f6c",
+              "bytes": 110028
+            }
+          },
+          "vertices": 19431,
+          "triangles": 9169,
+          "ownerRows": 673,
+          "landTriangleCount": 1093,
+          "bounds": {
+            "min": [
+              -128,
+              8.600000381469727,
+              62.02440643310547
+            ],
+            "max": [
+              -58.27241516113281,
+              64.16650009155273,
+              131.66913604736328
+            ]
+          }
+        },
+        {
+          "id": "2,1,4",
+          "stockHash": "12700bf11c486f80d41353d807de310cdb9a1bd6792050062be39cc0a1967115",
+          "componentBytes": {
+            "pos": {
+              "sha256": "e882f45d9a68b63ca27bc56dbb01477ef9f07cb68289b8c5639b1f19c95fe79b",
+              "bytes": 128988
+            },
+            "nrm": {
+              "sha256": "50ea6c24b082270cfae7f8d704ac420f8fab6efde695ab8d54c0574b9b248b66",
+              "bytes": 42996
+            },
+            "paint": {
+              "sha256": "8e9a81f8b8ef6c710567e9937ea6367a2579ea91fcdd30c0c268a470ca74a279",
+              "bytes": 32247
+            },
+            "idx": {
+              "sha256": "8f2a1a3f8862fbd9c4fd71d2bfc5325468934903f5852772ca9b5e029870c8d5",
+              "bytes": 54756
+            }
+          },
+          "vertices": 10749,
+          "triangles": 4563,
+          "ownerRows": 245,
+          "landTriangleCount": 1623,
+          "bounds": {
+            "min": [
+              -132.10212326049805,
+              63.099998474121094,
+              -3.0044174194335938
+            ],
+            "max": [
+              -58.56333541870117,
+              132.70000076293945,
+              67.9770278930664
+            ]
+          }
+        },
+        {
+          "id": "2,1,5",
+          "stockHash": "b51ff2321e3a71afd6fe74e0697eb309123b9725e4589730610ac5f06502e15d",
+          "componentBytes": {
+            "pos": {
+              "sha256": "7881c98f9c1c69f795b2c0f634dd9ba714b9ba706b328e2b837c00dd39218201",
+              "bytes": 207216
+            },
+            "nrm": {
+              "sha256": "f1abd3f2131bdb78f3e5ef77348c357c330ffda335be3b3160fd14873cc7aed5",
+              "bytes": 69072
+            },
+            "paint": {
+              "sha256": "9ee410f6596489071c3d110da8234292767a61cf225f09f99e062d0c831178e6",
+              "bytes": 51804
+            },
+            "idx": {
+              "sha256": "c73621e833a745d5340adde9bb664ba65e509d03826c2cf9073b046074a07413",
+              "bytes": 93552
+            }
+          },
+          "vertices": 17268,
+          "triangles": 7796,
+          "ownerRows": 510,
+          "landTriangleCount": 1676,
+          "bounds": {
+            "min": [
+              -128.83573532104492,
+              63.79999923706055,
+              60.23863220214844
+            ],
+            "max": [
+              -61.46956253051758,
+              128,
+              131.1042366027832
+            ]
+          }
+        },
+        {
+          "id": "3,1,4",
+          "stockHash": "c9d2adef0f027131b00b850c4b0dd41221f6bcf01d0ebb19d8f2e5e68257349b",
+          "componentBytes": {
+            "pos": {
+              "sha256": "32b7fa98e86af0debfb858ce26f4d4c8648ce2b30b36886e9c7b7d0f4487a9f6",
+              "bytes": 193716
+            },
+            "nrm": {
+              "sha256": "1ed306813289fac1e2a8a502df9493b14f030b6438fc9280daa99b536f7d62ee",
+              "bytes": 64572
+            },
+            "paint": {
+              "sha256": "867da5e2050ed8af464c4c133ff5f4a76e64df941563437384c66058730c02c9",
+              "bytes": 48429
+            },
+            "idx": {
+              "sha256": "c1341746022bd305a4d1ad4024b3df4ea7b4b18c16bb44ec4c05a784bda92b45",
+              "bytes": 85788
+            }
+          },
+          "vertices": 16143,
+          "triangles": 7149,
+          "ownerRows": 442,
+          "landTriangleCount": 1845,
+          "bounds": {
+            "min": [
+              -64,
+              52,
+              -5.154796600341797
+            ],
+            "max": [
+              3.3738937377929688,
+              133.20000076293945,
+              66.52890396118164
+            ]
+          }
+        },
+        {
+          "id": "3,1,5",
+          "stockHash": "4af4b1396246a52e74c5c39c3f67451144664ed22ed203773ca97792e6562590",
+          "componentBytes": {
+            "pos": {
+              "sha256": "003e6148c7063a4bbb6946e955989c629ae34b9c76b4b2ee384e456c087335ed",
+              "bytes": 176724
+            },
+            "nrm": {
+              "sha256": "9b20d67d86318cf156077dd631971286c6a82ced42bdc82003134fb070ac8c1e",
+              "bytes": 58908
+            },
+            "paint": {
+              "sha256": "3deff1fb5217494b0b67211b00c21b84e099737c5c1df26a94eb500cbd799212",
+              "bytes": 44181
+            },
+            "idx": {
+              "sha256": "9e2282067c93363d3fc7a4c7407956fb13b5d1a414d53fbcf90d4cb68134ccff",
+              "bytes": 76188
+            }
+          },
+          "vertices": 14727,
+          "triangles": 6349,
+          "ownerRows": 360,
+          "landTriangleCount": 2029,
+          "bounds": {
+            "min": [
+              -70.44861602783203,
+              63.79999923706055,
+              64
+            ],
+            "max": [
+              0,
+              128,
+              132.0583152770996
+            ]
+          }
+        },
+        {
+          "id": "2,0,6",
+          "stockHash": "0d82e1cb7bc3c35094cccd2ec95f8b8310e2144b2f4f0b6e8906a5c69368e1c9",
+          "componentBytes": {
+            "pos": {
+              "sha256": "13571f598ed4ee8d9b7f38d4dcd2ca9f2498fc18b011ae7d6cbed8f1c5ffa879",
+              "bytes": 458028
+            },
+            "nrm": {
+              "sha256": "ed6c9eb9c2cdf7acc8b2d98d8efbd11f267eab35d410b75e6b52e45c9da6ccd0",
+              "bytes": 152676
+            },
+            "paint": {
+              "sha256": "51d068443f7bcf98cfc5fbb5d3bde5e7cf8f79cffb290ee09b271453f7670c7a",
+              "bytes": 114507
+            },
+            "idx": {
+              "sha256": "2dd12ce7b788cafa96001f4fb9e5fb2f71563b6c86f3e75989268d7cab1ff1c0",
+              "bytes": 222420
+            }
+          },
+          "vertices": 38169,
+          "triangles": 18535,
+          "ownerRows": 1453,
+          "landTriangleCount": 1099,
+          "bounds": {
+            "min": [
+              -128,
+              8.600000381469727,
+              125.98568725585938
+            ],
+            "max": [
+              -61.578887939453125,
+              64.33349990844727,
+              194.8736801147461
+            ]
+          }
+        },
+        {
+          "id": "2,0,7",
+          "stockHash": "8430c95688632254241ab555180e6c651d4f5d5ea6d1cc748385a00b1c8a8127",
+          "componentBytes": {
+            "pos": {
+              "sha256": "62e9b9aa8a926bbc554b508bbe481dedcc2dd45719aa98e20aa6d7fb40c4bf83",
+              "bytes": 252648
+            },
+            "nrm": {
+              "sha256": "b98c05723faade4a4b87acaaa01e1a22dc04398f874f4f7cf2d139ef02eaa406",
+              "bytes": 84216
+            },
+            "paint": {
+              "sha256": "d07dbb19ba04b94981c9ea5cce6a717da81b0a7c8a0a2eefbd97bfed93662c87",
+              "bytes": 63162
+            },
+            "idx": {
+              "sha256": "0d895d7109ebf223f9b3cbab0c26c55cbceaf5542c65675c132f4a2e50e2c45b",
+              "bytes": 119496
+            }
+          },
+          "vertices": 21054,
+          "triangles": 9958,
+          "ownerRows": 735,
+          "landTriangleCount": 1138,
+          "bounds": {
+            "min": [
+              -129.37142181396484,
+              8.600000381469727,
+              187.6823387145996
+            ],
+            "max": [
+              -60.932716369628906,
+              64.0099983215332,
+              250
+            ]
+          }
+        },
+        {
+          "id": "2,1,6",
+          "stockHash": "ad75d1772baaf01b1c7eea8b534b0ff5336b49ce1d461b8c8f1d43ed55ac3187",
+          "componentBytes": {
+            "pos": {
+              "sha256": "3e461c7703d610fd24ebb553c4ea033a0820d49ae3c5731202cdfb0e1257a59d",
+              "bytes": 211068
+            },
+            "nrm": {
+              "sha256": "7e428aa1863a054e32e9406d9ad63dcc538e0979598cc9bc79d801bdee2bbb15",
+              "bytes": 70356
+            },
+            "paint": {
+              "sha256": "ea3a5d55916d6391984f7335ae49778aadc4174ce74aa5a5adf2da9331f7d4da",
+              "bytes": 52767
+            },
+            "idx": {
+              "sha256": "aced20f98d4a82fe5aff8fbd304ff0b0682785fd4fb24bb9b67f5ae1cbf54d6f",
+              "bytes": 96468
+            }
+          },
+          "vertices": 17589,
+          "triangles": 8039,
+          "ownerRows": 544,
+          "landTriangleCount": 1511,
+          "bounds": {
+            "min": [
+              -128.59883880615234,
+              63.4995002746582,
+              124.08387756347656
+            ],
+            "max": [
+              -41.259361267089844,
+              133.20000076293945,
+              196.44586944580078
+            ]
+          }
+        },
+        {
+          "id": "2,1,7",
+          "stockHash": "f7bed3449d9e41670133c9ce845743cb037aa42a97b46d4fab8f89bf8b35903e",
+          "componentBytes": {
+            "pos": {
+              "sha256": "72d94d8640f8a69fb191cd4111f096acef4cb891952eba81f9fae1ad23e5b934",
+              "bytes": 221184
+            },
+            "nrm": {
+              "sha256": "c78257d7f7e9176dccef2f7f19c120dab7fd295137e526263dce2a1834311805",
+              "bytes": 73728
+            },
+            "paint": {
+              "sha256": "dc49df2d56adfc4f7f90bee9550e2172c3955967cd50c1411c447b9843ab5e16",
+              "bytes": 55296
+            },
+            "idx": {
+              "sha256": "3379c6d9873a1e8c0f422162cda16218fc03f2235b77658ecaee93472898a6b9",
+              "bytes": 103680
+            }
+          },
+          "vertices": 18432,
+          "triangles": 8640,
+          "ownerRows": 624,
+          "landTriangleCount": 1152,
+          "bounds": {
+            "min": [
+              -131.57369995117188,
+              63.79999923706055,
+              187.6823387145996
+            ],
+            "max": [
+              -58.35728454589844,
+              129.20050048828125,
+              250
+            ]
+          }
+        },
+        {
+          "id": "3,0,6",
+          "stockHash": "86b7ec2f534f8012d6f4b4ef79373327a5e2952ba475a95317557e552696856b",
+          "componentBytes": {
+            "pos": {
+              "sha256": "21db8fccbc825b90ee7b534825f9760f84f22bd58ae867b33544da306b3d02f6",
+              "bytes": 138816
+            },
+            "nrm": {
+              "sha256": "31f6dd3bae1fc970f5cc8007e1545b0798b686673c284bd4f6d0e43cd7b716ba",
+              "bytes": 46272
+            },
+            "paint": {
+              "sha256": "b424e36b8215f716447d664d4ff40d075f07d0d71c90c364de021c4fd0248848",
+              "bytes": 34704
+            },
+            "idx": {
+              "sha256": "8b6208fa78517a8868811d2797626ea51c5ef21ae92e79f852d1ddc94d76a063",
+              "bytes": 67536
+            }
+          },
+          "vertices": 11568,
+          "triangles": 5628,
+          "ownerRows": 443,
+          "landTriangleCount": 312,
+          "bounds": {
+            "min": [
+              -68.10784912109375,
+              8.600000381469727,
+              125.75
+            ],
+            "max": [
+              0,
+              64,
+              189.56311988830566
+            ]
+          }
+        },
+        {
+          "id": "3,0,7",
+          "stockHash": "d9880d286de2d64f19071f3a9fed7df2bd2f0cd76556fb97bad939b976f1c0e4",
+          "componentBytes": {
+            "pos": {
+              "sha256": "c28e7a1228cfd0144d18493dcd09f88b3232465e30416d19dd47d99c7a6aacac",
+              "bytes": 4032
+            },
+            "nrm": {
+              "sha256": "3fb55d0ad907a888034137063f0423f81db85f0b47d6de1454f594f9b42f356d",
+              "bytes": 1344
+            },
+            "paint": {
+              "sha256": "cc28223734ab7a2473e745c0814f72aea5e2601c5c45832adcddf62ed3bf0630",
+              "bytes": 1008
+            },
+            "idx": {
+              "sha256": "ee49293c977acfddbd9f5aa5eee6070b7a55c6c3edfba607db012937e16974fc",
+              "bytes": 2016
+            }
+          },
+          "vertices": 336,
+          "triangles": 168,
+          "ownerRows": 14,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -67.26343536376953,
+              61,
+              187.96380233764648
+            ],
+            "max": [
+              -60.45056343078613,
+              64.0099983215332,
+              244.0558853149414
+            ]
+          }
+        },
+        {
+          "id": "3,1,6",
+          "stockHash": "244192104de2e520184c067c3785e64a7a5dc11b83a540c31bc8b1917d96ded2",
+          "componentBytes": {
+            "pos": {
+              "sha256": "5c02c3bf8afbdeee8f9efcc103a44d1484554c04acf56bf48411690380576eda",
+              "bytes": 121500
+            },
+            "nrm": {
+              "sha256": "f273df66217d80c671ba279ab8388c3f6534f1e34604b68757ce23d4a0e4f830",
+              "bytes": 40500
+            },
+            "paint": {
+              "sha256": "46c8ab57f1c4b0efba3be272c43205084c96673ff2fa865fca651ae42e089122",
+              "bytes": 30375
+            },
+            "idx": {
+              "sha256": "ec6c8f8155e4d60582ea989a3d244218079561fff6a5dc565657cf4045f5a7bd",
+              "bytes": 55620
+            }
+          },
+          "vertices": 10125,
+          "triangles": 4635,
+          "ownerRows": 315,
+          "landTriangleCount": 855,
+          "bounds": {
+            "min": [
+              -69.18436050415039,
+              63.4995002746582,
+              125.2750015258789
+            ],
+            "max": [
+              0,
+              129.20000076293945,
+              192.52001190185547
+            ]
+          }
+        },
+        {
+          "id": "3,1,7",
+          "stockHash": "c151cfeab1dd4fecaf3017292c53d37ccbec3a7d6405b8ace9fdcb88e170fefe",
+          "componentBytes": {
+            "pos": {
+              "sha256": "e59bddf424a5f0f66e194b4f0f80d2d1f2c4218a618789932a37c852e722ada9",
+              "bytes": 69012
+            },
+            "nrm": {
+              "sha256": "a3c28a41abeeee7b8ef56e6be2e9a4e509b4e346f8689e145d9276f5fcf48b4a",
+              "bytes": 23004
+            },
+            "paint": {
+              "sha256": "4caaf2b0677263fc0206b940ad410d5c9c09dcd5b293c2d5d8a0cf162d041a76",
+              "bytes": 17253
+            },
+            "idx": {
+              "sha256": "99a009b8ed36d2b01f05ab135cf011a091e2161f2b9e589baf9c4c3a69e45d8a",
+              "bytes": 30636
+            }
+          },
+          "vertices": 5751,
+          "triangles": 2553,
+          "ownerRows": 159,
+          "landTriangleCount": 645,
+          "bounds": {
+            "min": [
+              -68.7397232055664,
+              64,
+              187.96381378173828
+            ],
+            "max": [
+              -55.66059112548828,
+              129.20000076293945,
+              250
+            ]
+          }
+        },
+        {
+          "id": "2,2,5",
+          "stockHash": "ece1ca93a539a5c7924db48b22fa6e74d8bb466a31655c6c56e9ba18d6b0fb0e",
+          "componentBytes": {
+            "pos": {
+              "sha256": "f8647fdcbc99308bba333228dbea64140e95753155cf7313cd3a78812cc7287f",
+              "bytes": 80928
+            },
+            "nrm": {
+              "sha256": "41eb970237ef4a0ec2e6a0875b0b4d8e47f4dfb2b5f257da64a1291ae51e8caa",
+              "bytes": 26976
+            },
+            "paint": {
+              "sha256": "1fa7cee0f9987aaa6162652120e0b5d14b8ea3c6bf6e9c3111daece80b1f7f35",
+              "bytes": 20232
+            },
+            "idx": {
+              "sha256": "0bf8caf7a50555a525ad15def36333924bf7e3a454b204970a48956dd51ff4cc",
+              "bytes": 40464
+            }
+          },
+          "vertices": 6744,
+          "triangles": 3372,
+          "ownerRows": 281,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -128.84828186035156,
+              120,
+              67
+            ],
+            "max": [
+              -86.8670711517334,
+              192.79999923706055,
+              132.1379508972168
+            ]
+          }
+        },
+        {
+          "id": "3,2,4",
+          "stockHash": "e9f7833ee2dfd96e067b0c8cebbadf0477fcd66a51a266de856bd93cd2d2395c",
+          "componentBytes": {
+            "pos": {
+              "sha256": "0109e8cd2e187172f3ff01c7b607346b7faae562169952853d5df00351d1f039",
+              "bytes": 150336
+            },
+            "nrm": {
+              "sha256": "ba1bc803bd732a7110ad3d05a772acb990ad825b3644c8d18864becc2971e756",
+              "bytes": 50112
+            },
+            "paint": {
+              "sha256": "52f2b570c76ee6f118e284c23c3049e8a509cd15e9715fc8b3ccba06bcfd65b4",
+              "bytes": 37584
+            },
+            "idx": {
+              "sha256": "5dcd3c0f6176a5cad52a8c17dbda274f6928b3b57133452a577123efcf53a23c",
+              "bytes": 75168
+            }
+          },
+          "vertices": 12528,
+          "triangles": 6264,
+          "ownerRows": 522,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -48.83828544616699,
+              120,
+              -6.183361053466797
+            ],
+            "max": [
+              3.3467979431152344,
+              186.5,
+              64.1500015258789
+            ]
+          }
+        },
+        {
+          "id": "3,2,5",
+          "stockHash": "e66c1a1118ef9e82bfb42caae7d5486e3e7b359e92b4ace5e359288e8b57fe90",
+          "componentBytes": {
+            "pos": {
+              "sha256": "31c22edf75acb16a9f8fcaa1f2eaf90b6d8c71cb497bd879edee4af6920aa6a8",
+              "bytes": 121248
+            },
+            "nrm": {
+              "sha256": "4e653b4f4e7870646f5e26fe51d6b818e0e12ad428df5a23a4ec868d24a37702",
+              "bytes": 40416
+            },
+            "paint": {
+              "sha256": "ce371d1bcaa1bc48d454e5a69a402f082b9dbd4983b3d82a60816eada12f7a39",
+              "bytes": 30312
+            },
+            "idx": {
+              "sha256": "27505b823362bd2594d217cb3235d8fd593c4633fcb2e7e4131b9e65c2917682",
+              "bytes": 58944
+            }
+          },
+          "vertices": 10104,
+          "triangles": 4912,
+          "ownerRows": 386,
+          "landTriangleCount": 280,
+          "bounds": {
+            "min": [
+              -30.5625,
+              124.5999984741211,
+              54.02799987792969
+            ],
+            "max": [
+              0,
+              195.97999954223633,
+              130.0999984741211
+            ]
+          }
+        },
+        {
+          "id": "3,3,4",
+          "stockHash": "aac47ad94cf6261668af7f0b89c92fd6571d9d0300c85d327549164c09ab1717",
+          "componentBytes": {
+            "pos": {
+              "sha256": "1ae9af1e23e018151e263a0a5c0c25e9a68a8216e2b0aaaa772274bca93e1f79",
+              "bytes": 1728
+            },
+            "nrm": {
+              "sha256": "4960393fd5460c90238a5e0ff312939e11fc3f42c24739d2d60fab2ab539a628",
+              "bytes": 576
+            },
+            "paint": {
+              "sha256": "ec3c0b7c1c0532cbf2e5dec9444d25a3468700f4ad7e0a06fda1c39da06777cd",
+              "bytes": 432
+            },
+            "idx": {
+              "sha256": "609d071889b8ec8712ee5f6dff39071f5ece6e133a13405fce587371f933c431",
+              "bytes": 864
+            }
+          },
+          "vertices": 144,
+          "triangles": 72,
+          "ownerRows": 6,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -50.69806098937988,
+              214.41344451904297,
+              0.8500003814697266
+            ],
+            "max": [
+              -6.348041534423828,
+              271.3865547180176,
+              21.73303985595703
+            ]
+          }
+        },
+        {
+          "id": "3,3,5",
+          "stockHash": "f7c4eb147c6ed2bc75fde2d7614948ef750199681a988479610024009c22b191",
+          "componentBytes": {
+            "pos": {
+              "sha256": "e7a4aa2e84a2b37918a79dbabd433e200a882f4fd4aaec327202d2584476b96d",
+              "bytes": 65880
+            },
+            "nrm": {
+              "sha256": "496ba3022913e64d0edaea7c3d172cffd7b01b404c8a35b8557ca1772fae5991",
+              "bytes": 21960
+            },
+            "paint": {
+              "sha256": "13ed554638394654b3e945ac734c998bb1cdaa62971440652511ffa232ac8d84",
+              "bytes": 16470
+            },
+            "idx": {
+              "sha256": "01a18fa1d1f8ea9481e0f4431c18c25d956757b973cc99d22ea9baead6bb995b",
+              "bytes": 32664
+            }
+          },
+          "vertices": 5490,
+          "triangles": 2722,
+          "ownerRows": 223,
+          "landTriangleCount": 46,
+          "bounds": {
+            "min": [
+              -30.5,
+              192,
+              74.69686126708984
+            ],
+            "max": [
+              0,
+              250.01000022888184,
+              128.25
+            ]
+          }
+        },
+        {
+          "id": "2,2,6",
+          "stockHash": "5bde2f493074a1d668d5922eb2c973646cc8615541fe026b6a9b2be441774f9a",
+          "componentBytes": {
+            "pos": {
+              "sha256": "cc07c2d1025496064a2c00031eb469a72a0da1baf7241a8ee40b8bc1f2dfb3fa",
+              "bytes": 67104
+            },
+            "nrm": {
+              "sha256": "bfaad8a7381b6fccf56b6d45ef9744d4ecc4bbd77cb47045955a3000982e9fa8",
+              "bytes": 22368
+            },
+            "paint": {
+              "sha256": "c026f68723358fc8ab0d47673a6bcfa49a08d79f5347a960f6e94a774a8d05b9",
+              "bytes": 16776
+            },
+            "idx": {
+              "sha256": "a606f7587b3133ea75721465dc197e98887b7e88eef2424ec1b6e63bd08b3659",
+              "bytes": 33552
+            }
+          },
+          "vertices": 5592,
+          "triangles": 2796,
+          "ownerRows": 233,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -127.42433547973633,
+              120,
+              125.99824905395508
+            ],
+            "max": [
+              -52.862918853759766,
+              192.79999923706055,
+              192.10404586791992
+            ]
+          }
+        },
+        {
+          "id": "2,2,7",
+          "stockHash": "a68ebe95df2fc4b189516dc2c764bb440897a1313f591f18e98bec5de6a9932d",
+          "componentBytes": {
+            "pos": {
+              "sha256": "b6bcfb1061c3a4e21723d8f95618ced3f3580a7a9e27bfab0939eb5fb8a99171",
+              "bytes": 23040
+            },
+            "nrm": {
+              "sha256": "960bc4fe6cf8ee30fc5a8372deafe384de93b9d93eaebd95313e9bce8f28bb51",
+              "bytes": 7680
+            },
+            "paint": {
+              "sha256": "5b2f6c352c15ac89e3a06820c639c8245ed300a506ca4acf230774c456b77db1",
+              "bytes": 5760
+            },
+            "idx": {
+              "sha256": "2361f6193e903239370e3cfbd0be4f47e70b782aa3b771b04e52fed9558ca21b",
+              "bytes": 11520
+            }
+          },
+          "vertices": 1920,
+          "triangles": 960,
+          "ownerRows": 80,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -73.73669242858887,
+              127.05060958862305,
+              187.68175888061523
+            ],
+            "max": [
+              -56.52768325805664,
+              134.35000038146973,
+              247.44750022888184
+            ]
+          }
+        },
+        {
+          "id": "2,3,6",
+          "stockHash": "b6075833b73158f9232d24175a7a0986ed05f62d3558e0ca3786826f986c558a",
+          "componentBytes": {
+            "pos": {
+              "sha256": "5b72f6e1ff24b782ad48ec7f81aa3677bf245f1d49235a6e1faa0625a9b351b6",
+              "bytes": 4896
+            },
+            "nrm": {
+              "sha256": "1651e0ab9ff3e6ae8e91df118a78b670f209e9208b4442b062857618d7d50a95",
+              "bytes": 1632
+            },
+            "paint": {
+              "sha256": "0e5578d3fdfde4850a96327f4e50749130f75feb15d118057e06ae9087c3430a",
+              "bytes": 1224
+            },
+            "idx": {
+              "sha256": "f35f5562035775f61ca6050a743285bb56c1145ae73fc2353cbe83ccaa04ae9d",
+              "bytes": 2448
+            }
+          },
+          "vertices": 408,
+          "triangles": 204,
+          "ownerRows": 17,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -151.4905014038086,
+              188.0004997253418,
+              135.32937812805176
+            ],
+            "max": [
+              -47.01076126098633,
+              250,
+              148.36262226104736
+            ]
+          }
+        },
+        {
+          "id": "3,2,6",
+          "stockHash": "e4778003e33269e0469b5edb2cb9f75b2b2fdd7fbebb936ad4b096698a209487",
+          "componentBytes": {
+            "pos": {
+              "sha256": "241bb79a0b20fec9f937cfb4d164bdd6328447e35c7b34b39fb3ae46c54eb80d",
+              "bytes": 130824
+            },
+            "nrm": {
+              "sha256": "bdf7789187870de0b2e2550700a202e5badabaa498ca070b0dc7eb86691fa77a",
+              "bytes": 43608
+            },
+            "paint": {
+              "sha256": "31ab414e655e1b512a2a10cc9084248fbccfc59adf69577579bd1071fa684ce5",
+              "bytes": 32706
+            },
+            "idx": {
+              "sha256": "8536f2766b390ed7cccc2382313d98f671d9815906243eb74c57cb97de00cdef",
+              "bytes": 59112
+            }
+          },
+          "vertices": 10902,
+          "triangles": 4926,
+          "ownerRows": 323,
+          "landTriangleCount": 1050,
+          "bounds": {
+            "min": [
+              -64.89630126953125,
+              113.29999923706055,
+              124.5999984741211
+            ],
+            "max": [
+              0,
+              195.97999954223633,
+              193.51802444458008
+            ]
+          }
+        },
+        {
+          "id": "3,2,7",
+          "stockHash": "c95f7f9fa86bf885efbdbb85565dfdca9e1d71c20f47d5c0e0c67b14783c3702",
+          "componentBytes": {
+            "pos": {
+              "sha256": "797cd3616b33f3129c331b04b111c0e169a516d64f0c147694797e28fef24df2",
+              "bytes": 153252
+            },
+            "nrm": {
+              "sha256": "186940f3d4f7ced2ecc92b2e91e8e86706caabb7dab41a04c2edac78f1feda72",
+              "bytes": 51084
+            },
+            "paint": {
+              "sha256": "151bba45ea68209ba319542b48a74f3c17c9d45757dedb82ca39f607a472bca0",
+              "bytes": 38313
+            },
+            "idx": {
+              "sha256": "80fd682605b3ec512e23ba0138fad562672ebb162ed6b50fb3513a090b0af2e2",
+              "bytes": 71292
+            }
+          },
+          "vertices": 12771,
+          "triangles": 5941,
+          "ownerRows": 421,
+          "landTriangleCount": 889,
+          "bounds": {
+            "min": [
+              -65.03804397583008,
+              127.79999923706055,
+              188.55303955078125
+            ],
+            "max": [
+              -46.148362159729004,
+              192,
+              250
+            ]
+          }
+        },
+        {
+          "id": "3,3,6",
+          "stockHash": "f5f5af0cfc27969f131ab31be624d3428d77a0c35d13c5f4213425ca8ca366fb",
+          "componentBytes": {
+            "pos": {
+              "sha256": "0ab0bc0aa56091c03abb692a00151a5b9e4cdec9767df7b7128cd34109d35501",
+              "bytes": 256752
+            },
+            "nrm": {
+              "sha256": "2752f753763ae5d33823658c3a16e57a4e3b37d3076c6d8b95d2ab0e45d7a911",
+              "bytes": 85584
+            },
+            "paint": {
+              "sha256": "fd5ef4a802ff2f52db339a4724cdc86c370462c43900d167c144805daa549aeb",
+              "bytes": 64188
+            },
+            "idx": {
+              "sha256": "2503b039c30184ecc52e48a016c08f4cfe2480b867996feb1f7b99f810dc8dc4",
+              "bytes": 106800
+            }
+          },
+          "vertices": 21396,
+          "triangles": 8900,
+          "ownerRows": 442,
+          "landTriangleCount": 3596,
+          "bounds": {
+            "min": [
+              -54.665910720825195,
+              187.23350143432617,
+              124.5895004272461
+            ],
+            "max": [
+              9.349998474121094,
+              259.5999984741211,
+              195.0124969482422
+            ]
+          }
+        },
+        {
+          "id": "3,3,7",
+          "stockHash": "a14fc7a2b9056cbf7e77507b1af675b2435d190bd4bc0ecd7b79693d6c9d452b",
+          "componentBytes": {
+            "pos": {
+              "sha256": "955436d66012d09e2df8b51075356971f14355e6a5ea7adddac5605f0f27a48f",
+              "bytes": 165096
+            },
+            "nrm": {
+              "sha256": "c449a40954fd5ad3af76bbad331f4dd7372e9a8a6dca84a33ce8ff4eddde4e01",
+              "bytes": 55032
+            },
+            "paint": {
+              "sha256": "83a7f7d70e8fb7b089e681105bf51feb668b6ac696e5eea514a53434a3f76793",
+              "bytes": 41274
+            },
+            "idx": {
+              "sha256": "3e289ed2adb1948e4d0e1ff2751974363995b14f4f2aa3e555a7cc59410f2839",
+              "bytes": 72744
+            }
+          },
+          "vertices": 13758,
+          "triangles": 6062,
+          "ownerRows": 369,
+          "landTriangleCount": 1634,
+          "bounds": {
+            "min": [
+              -56.4539680480957,
+              189.9995002746582,
+              185.60000610351562
+            ],
+            "max": [
+              8.200000762939453,
+              259.5999984741211,
+              250
+            ]
+          }
+        },
+        {
+          "id": "0,4,4",
+          "stockHash": "183ef636c5da5934d640fd8b772800b99112f0c93d98bc0aa12e775dd8a64769",
+          "componentBytes": {
+            "pos": {
+              "sha256": "9d619b8ca59219b70a2c88444f0dbc8df15fad01800038063b887d67a5c288e5",
+              "bytes": 62676
+            },
+            "nrm": {
+              "sha256": "6e9ab49ddf2b66f75acf46e80157d217b2c486423206a9adabe3d3b523708af4",
+              "bytes": 20892
+            },
+            "paint": {
+              "sha256": "112fd2205a101711affef31dd037be626f5eb74338b038d5a74eed77cb380490",
+              "bytes": 15669
+            },
+            "idx": {
+              "sha256": "c10e27c8022e2e75efc9da34419525c1e645e75c378e9d2143ec2e7951b3006e",
+              "bytes": 28620
+            }
+          },
+          "vertices": 5223,
+          "triangles": 2385,
+          "ownerRows": 161,
+          "landTriangleCount": 453,
+          "bounds": {
+            "min": [
+              -250,
+              255.66568756103516,
+              -4.5
+            ],
+            "max": [
+              -192,
+              320,
+              64
+            ]
+          }
+        },
+        {
+          "id": "0,4,5",
+          "stockHash": "fe0e0f6712cbc2e1026d04071cfe9186621f253317945e76bb2da8ac5185bbb5",
+          "componentBytes": {
+            "pos": {
+              "sha256": "36f33ae7259d4638a68c57993166176c48a886ba9ba671d3fea185ab227b16cb",
+              "bytes": 214524
+            },
+            "nrm": {
+              "sha256": "6838876ef6162f2c22a62261b50010c2500e1cf035f2ab274268247326f331bb",
+              "bytes": 71508
+            },
+            "paint": {
+              "sha256": "b7f41470b7bf952603b5798b82d82e8d8174eb9e010c6dff0b557d8400ff022d",
+              "bytes": 53631
+            },
+            "idx": {
+              "sha256": "4d9c004da29914932b747af21c39b3c4ddfd8ef2b70a2457c273cf2cc0d32302",
+              "bytes": 105396
+            }
+          },
+          "vertices": 17877,
+          "triangles": 8783,
+          "ownerRows": 706,
+          "landTriangleCount": 311,
+          "bounds": {
+            "min": [
+              -242.87192916870117,
+              250,
+              64
+            ],
+            "max": [
+              -216.86182737350464,
+              320,
+              130.98529434204102
+            ]
+          }
+        },
+        {
+          "id": "0,5,4",
+          "stockHash": "18cccd253a76c06ada07b42fe89b651c0d269d1ea35cb5cfda0baf4b0d7f2414",
+          "componentBytes": {
+            "pos": {
+              "sha256": "ff893abd2ec469d1cb56b67848cfad1613140614833d1a471516dedf4eb2d8d2",
+              "bytes": 92412
+            },
+            "nrm": {
+              "sha256": "a2137ed566348378e24ee4117249a7a5d27419cc795d8f6ad68dbcb47f704e0a",
+              "bytes": 30804
+            },
+            "paint": {
+              "sha256": "8ffd1805b95a6c5753839979ac46a25b3579b58d987cc4bfe2d9c5d4b6d348cc",
+              "bytes": 23103
+            },
+            "idx": {
+              "sha256": "0c35e8970715a7d9848db1899e93151d34aecea76346a9419d41cac887241c2b",
+              "bytes": 39300
+            }
+          },
+          "vertices": 7701,
+          "triangles": 3275,
+          "ownerRows": 177,
+          "landTriangleCount": 1151,
+          "bounds": {
+            "min": [
+              -244.38015747070312,
+              320,
+              -4.862274169921875
+            ],
+            "max": [
+              -206.1866455078125,
+              384,
+              68.0137939453125
+            ]
+          }
+        },
+        {
+          "id": "0,5,5",
+          "stockHash": "0e0f4fa4495f939d579f3d30366509cefb40e06f4c88e0e924de768a06ab5afa",
+          "componentBytes": {
+            "pos": {
+              "sha256": "2ce44356ae089f586b60b06cf47205024cfa932e6145fd5e8634a504947d274e",
+              "bytes": 76140
+            },
+            "nrm": {
+              "sha256": "63b89dfca1e4bf6702e1a7bd4f525e093d11268e4b93bae986ad163603f5a09d",
+              "bytes": 25380
+            },
+            "paint": {
+              "sha256": "8f2090dfde687547dccd05a240d9d91ffa2ee8ac71e79900ea16bdf33bd8d26d",
+              "bytes": 19035
+            },
+            "idx": {
+              "sha256": "92e59d125876c6cfbf8dd75762faaa847fe94c46e0052a6ab0062bf23ab0cbcb",
+              "bytes": 32628
+            }
+          },
+          "vertices": 6345,
+          "triangles": 2719,
+          "ownerRows": 151,
+          "landTriangleCount": 907,
+          "bounds": {
+            "min": [
+              -250,
+              318.75,
+              60.068206787109375
+            ],
+            "max": [
+              -220.73927307128906,
+              384.2781181335449,
+              129.4943618774414
+            ]
+          }
+        },
+        {
+          "id": "0,4,6",
+          "stockHash": "74bb10d09b3c4096d4127da57648df311a38b1ee3c9227da4311063a69a4dd52",
+          "componentBytes": {
+            "pos": {
+              "sha256": "40a36d97e9712563ef96224b6571d230f7d8c1b59aa73a54d603b697d1c91240",
+              "bytes": 217980
+            },
+            "nrm": {
+              "sha256": "4d1da30a25fd516fd37489f557cf20c65e2ca2ad0ba10229468784de8e36fffc",
+              "bytes": 72660
+            },
+            "paint": {
+              "sha256": "c2598f0d225996d58e1360f09635c9687ed47e4e84137ca1993d846374e28ce1",
+              "bytes": 54495
+            },
+            "idx": {
+              "sha256": "e9272ed23189fc374b3df5bd115eb259c857bdec963d52c1cab6d38bfc98d306",
+              "bytes": 105780
+            }
+          },
+          "vertices": 18165,
+          "triangles": 8815,
+          "ownerRows": 690,
+          "landTriangleCount": 535,
+          "bounds": {
+            "min": [
+              -250,
+              250,
+              127.77656173706055
+            ],
+            "max": [
+              -228.3747329711914,
+              320,
+              193.04894256591797
+            ]
+          }
+        },
+        {
+          "id": "0,4,7",
+          "stockHash": "0c1f9e9bdaaaa8e3ea4c402c396f74bcd65d459cd0edf1fd8e51654aedbbb30f",
+          "componentBytes": {
+            "pos": {
+              "sha256": "1276e7760fad46ba226552fc17f8aa2c693e2e182b70e0fa321888e71803e850",
+              "bytes": 8568
+            },
+            "nrm": {
+              "sha256": "8bdc0bdd1e65d802c75a8e3a8281cdadcf74524cd6eafb37d79335182cbd0bb3",
+              "bytes": 2856
+            },
+            "paint": {
+              "sha256": "38bc7d2f27d66bf9780086d7470fced3759f26115114c9f619436e75479f26f2",
+              "bytes": 2142
+            },
+            "idx": {
+              "sha256": "b3b2740c86fe790ef69db716ce66b7eb4f081d6d58c542a410ea5ff9a710b925",
+              "bytes": 3048
+            }
+          },
+          "vertices": 714,
+          "triangles": 254,
+          "ownerRows": 4,
+          "landTriangleCount": 206,
+          "bounds": {
+            "min": [
+              -250,
+              250,
+              191.37855911254883
+            ],
+            "max": [
+              -231.89792203903198,
+              320,
+              250
+            ]
+          }
+        },
+        {
+          "id": "0,5,6",
+          "stockHash": "29aabdbb76226675b65bc5792ace2ff944ad21294d86d8d77aabe003d436540b",
+          "componentBytes": {
+            "pos": {
+              "sha256": "73d531824a92e08e75f6a54d8458afe6752ee566d9a85613fd86b06d0d82e36f",
+              "bytes": 18720
+            },
+            "nrm": {
+              "sha256": "f0e99c7ac7134c35d1014e5682614b325585daec119800c7c3b036f6ed998353",
+              "bytes": 6240
+            },
+            "paint": {
+              "sha256": "e37abac7a96cf663fc7ffb391948aa80f4455cc2c90207a31a6544911cf775de",
+              "bytes": 4680
+            },
+            "idx": {
+              "sha256": "22b0904c86260f9693efaf2040ee2b3f031ecc3002be647a25c7fdf5ecdbb90d",
+              "bytes": 7152
+            }
+          },
+          "vertices": 1560,
+          "triangles": 596,
+          "ownerRows": 19,
+          "landTriangleCount": 368,
+          "bounds": {
+            "min": [
+              -250,
+              318.75,
+              128
+            ],
+            "max": [
+              -238.32122611999512,
+              329.04000091552734,
+              192
+            ]
+          }
+        },
+        {
+          "id": "0,5,7",
+          "stockHash": "ebd1b1047f5f8ab92f80106cf86278f3b87f8400cb13f1f1bbf757b7223254aa",
+          "componentBytes": {
+            "pos": {
+              "sha256": "e9d699b3e9ffbbf5bd3837adb0e62bfa3cf60f4f0fc06d52628b978e5546276c",
+              "bytes": 2772
+            },
+            "nrm": {
+              "sha256": "dc1e4859617256729fac2ff0170739a9235faf5f7f9b53d2be6ec1051e69afe4",
+              "bytes": 924
+            },
+            "paint": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            },
+            "idx": {
+              "sha256": "b5b76089ec0c05c2b322c5c526fd4fb917d92709acae3062c532494fd87a4ce9",
+              "bytes": 924
+            }
+          },
+          "vertices": 231,
+          "triangles": 77,
+          "ownerRows": 0,
+          "landTriangleCount": 77,
+          "bounds": {
+            "min": [
+              -250,
+              320,
+              192
+            ],
+            "max": [
+              -248.60671997070312,
+              325,
+              214.99276733398438
+            ]
+          }
+        },
+        {
+          "id": "3,4,6",
+          "stockHash": "8e6af51e7c46ce30bc005ee5df2dd671ebb064615d7953d48fcd084800d97df3",
+          "componentBytes": {
+            "pos": {
+              "sha256": "2a8847b025aba0f64ea97237c4e76685d0a1a6813416fd7e9c9e6e68186dd483",
+              "bytes": 2880
+            },
+            "nrm": {
+              "sha256": "43f3060c6a3b454e04465dddbae81525ad2fdba2f28742b5240953e300bcbc30",
+              "bytes": 960
+            },
+            "paint": {
+              "sha256": "105985ad913d4557caea0e90b580760aa1f54d26eb03fbdb119882bb4d9fe818",
+              "bytes": 720
+            },
+            "idx": {
+              "sha256": "175d0d64ffbb19ae42b2602fdd2699af5a78545163bf3bb608dd4aebbe2f6585",
+              "bytes": 1440
+            }
+          },
+          "vertices": 240,
+          "triangles": 120,
+          "ownerRows": 10,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -30.75,
+              250,
+              158.25
+            ],
+            "max": [
+              -6.100000381469727,
+              281.55999994277954,
+              192.01861190795898
+            ]
+          }
+        },
+        {
+          "id": "3,4,7",
+          "stockHash": "b1a59e705babbbb4f3ac6742ce69d245650dc665a63d77e38946fa11a7140a52",
+          "componentBytes": {
+            "pos": {
+              "sha256": "91e36eb1084abb18dedb4a6fef9225e764d91349c3e2b33e159d9d8a61ac7de2",
+              "bytes": 8064
+            },
+            "nrm": {
+              "sha256": "2dadd2bfc110fb2887f940a77c8c2add794b0a5a6837861d74a6041d4c06eac1",
+              "bytes": 2688
+            },
+            "paint": {
+              "sha256": "6c5d54330c2fe8e55483a55d0bf338087cb4fdfdde0da4a2e821eb9980168534",
+              "bytes": 2016
+            },
+            "idx": {
+              "sha256": "ce05d335e1bde8154472ab84f1a09e18d9c98cad1c344b08200edb0f57989ff4",
+              "bytes": 4032
+            }
+          },
+          "vertices": 672,
+          "triangles": 336,
+          "ownerRows": 28,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              -33.5,
+              250,
+              199.20000076293945
+            ],
+            "max": [
+              -6.100000381469727,
+              286.89999997615814,
+              237.10000038146973
+            ]
+          }
+        },
+        {
+          "id": "4,1,4",
+          "stockHash": "efd1ba473b1a2250b8eb59d800837ce013126cacba22d94f21b09868cb33b5da",
+          "componentBytes": {
+            "pos": {
+              "sha256": "7fe6b703d13f3a84a4d1760095610f8b47d0b7d55291b73513f35ec97079b267",
+              "bytes": 269424
+            },
+            "nrm": {
+              "sha256": "8ec96be5f1d2a91ff219cb234ab7e4058a1189fa7297c5a3d1612f048625deac",
+              "bytes": 89808
+            },
+            "paint": {
+              "sha256": "77064ffbf7842c686a6df0f276a9464ab8ee91101d4a3b776f0bb1a3cd4c8587",
+              "bytes": 67356
+            },
+            "idx": {
+              "sha256": "7e753c2e82abe72ebe8848aea27f2cc52571a186ecd40087d2753b9a47ea80ab",
+              "bytes": 124032
+            }
+          },
+          "vertices": 22452,
+          "triangles": 10336,
+          "ownerRows": 713,
+          "landTriangleCount": 1780,
+          "bounds": {
+            "min": [
+              0,
+              52,
+              -5.154796600341797
+            ],
+            "max": [
+              67.06553268432617,
+              128,
+              64.74288177490234
+            ]
+          }
+        },
+        {
+          "id": "4,1,5",
+          "stockHash": "869b8a264dba6e433a8d531854937565e3e973018b337fad135788d716635b88",
+          "componentBytes": {
+            "pos": {
+              "sha256": "35ff3da88740011921b707294b21f27f3b2be94a3dbb5bb89146422465d5636e",
+              "bytes": 314676
+            },
+            "nrm": {
+              "sha256": "319416f6040c36fb5a1c9fb64896ebe070302f5a89cb9449acbf03c56785efa0",
+              "bytes": 104892
+            },
+            "paint": {
+              "sha256": "c0453e85b80b1369f0ae080c067a92808a46cb27c7ae498468ebdea6426118ae",
+              "bytes": 78669
+            },
+            "idx": {
+              "sha256": "55d1a6eda837f40ed8a5c55c8fdfea39a9f35b10ad4a9fd29c1814195e75494f",
+              "bytes": 143196
+            }
+          },
+          "vertices": 26223,
+          "triangles": 11933,
+          "ownerRows": 798,
+          "landTriangleCount": 2357,
+          "bounds": {
+            "min": [
+              0,
+              62,
+              54.45000076293945
+            ],
+            "max": [
+              66.43153762817383,
+              128.07029342651367,
+              130.1267852783203
+            ]
+          }
+        },
+        {
+          "id": "5,1,5",
+          "stockHash": "9e371909ea2785c742843a5610a5c2a3a52a4247e390f46ed309fa97ea2d4e55",
+          "componentBytes": {
+            "pos": {
+              "sha256": "9ae49533b13420cc8b71bbb6b11d4172404ba7ae695e9fba513a99456008e06f",
+              "bytes": 100656
+            },
+            "nrm": {
+              "sha256": "16bb8f9dda2295a268ac9041aa5b35098621909379f533f4bc6dd44fb13ae3ad",
+              "bytes": 33552
+            },
+            "paint": {
+              "sha256": "18e5014da09b7ead68fe2dcb1f3289437871e00cd4d66abe9ad7b0fb2fc5c1a1",
+              "bytes": 25164
+            },
+            "idx": {
+              "sha256": "478054f61745a11df23dd4119cb0de2429cb704cae90084b569e8f763dd80e92",
+              "bytes": 36672
+            }
+          },
+          "vertices": 8388,
+          "triangles": 3056,
+          "ownerRows": 65,
+          "landTriangleCount": 2276,
+          "bounds": {
+            "min": [
+              56.44607162475586,
+              62,
+              61.290828704833984
+            ],
+            "max": [
+              128,
+              126,
+              131.47612380981445
+            ]
+          }
+        },
+        {
+          "id": "4,1,6",
+          "stockHash": "4ca7f4963992cc2a20a81a4aae95b0fa9b360706f4eef55969846dcae2a0dcca",
+          "componentBytes": {
+            "pos": {
+              "sha256": "a3ac2559891d439b0d79f3506585074d2265fe99fdcffd953e1416645bc17a96",
+              "bytes": 124740
+            },
+            "nrm": {
+              "sha256": "7a307bc3f56ed2778802b48a5d9aba35e91a58aaf435238465f58b67df7bc8b7",
+              "bytes": 41580
+            },
+            "paint": {
+              "sha256": "88d382afeb437ca0adcc8efae8892f515b01406a1a253bbf1715dda1759bc784",
+              "bytes": 31185
+            },
+            "idx": {
+              "sha256": "aa67c39f04444fbaf12bf0f5d2ae669d9e432cf411427bf572f5c7c46cff7059",
+              "bytes": 55260
+            }
+          },
+          "vertices": 10395,
+          "triangles": 4605,
+          "ownerRows": 285,
+          "landTriangleCount": 1185,
+          "bounds": {
+            "min": [
+              0,
+              63.4995002746582,
+              125.2755012512207
+            ],
+            "max": [
+              66.99639511108398,
+              142.29999923706055,
+              192.38619232177734
+            ]
+          }
+        },
+        {
+          "id": "4,1,7",
+          "stockHash": "18837ffb2fd36f7802edc13ad7b6bc543f020d975d9fcd14949a0799a8e0879e",
+          "componentBytes": {
+            "pos": {
+              "sha256": "5067212f93b635826c3b432bd584a9bcbb8144a314b9ae039958b5799aa0a617",
+              "bytes": 64080
+            },
+            "nrm": {
+              "sha256": "4d0f9d88042956e8cc415199f80ccd946b07f2baadab38c409aafc507b8dbd4f",
+              "bytes": 21360
+            },
+            "paint": {
+              "sha256": "b257aeab78856aabf42469893c0a7579e53912c6eb68abf53ad88de4c4ceb72d",
+              "bytes": 16020
+            },
+            "idx": {
+              "sha256": "289f0d405365df4b3af77b5cf57e8d66a853499b50809787ef9d815dbeb2036f",
+              "bytes": 28080
+            }
+          },
+          "vertices": 5340,
+          "triangles": 2340,
+          "ownerRows": 140,
+          "landTriangleCount": 660,
+          "bounds": {
+            "min": [
+              55.66103744506836,
+              64,
+              188.54994583129883
+            ],
+            "max": [
+              68.51471328735352,
+              129.20000076293945,
+              250
+            ]
+          }
+        },
+        {
+          "id": "5,1,6",
+          "stockHash": "4a1465006c96a97e1272a426f0131f34bb99fe8a8667223847a6718048c10f7c",
+          "componentBytes": {
+            "pos": {
+              "sha256": "d07eef5fcc706170e2e00d3583f28da20eb419724d85290566fe9b51a511d397",
+              "bytes": 141984
+            },
+            "nrm": {
+              "sha256": "406987a8337063e7e0d6ef2eb5e0bf43aa2a175839bcee0295eb12ec617c9575",
+              "bytes": 47328
+            },
+            "paint": {
+              "sha256": "82341b811707f73cb87763e03a74f7cf69688a1a7fb99e6e96551b0a4fa2fc80",
+              "bytes": 35496
+            },
+            "idx": {
+              "sha256": "3ec83908dfd487aabd0eb345e76a0d19e157e718b191f853dcd9fae0637da4af",
+              "bytes": 58128
+            }
+          },
+          "vertices": 11832,
+          "triangles": 4844,
+          "ownerRows": 225,
+          "landTriangleCount": 2144,
+          "bounds": {
+            "min": [
+              62.76951217651367,
+              64,
+              128
+            ],
+            "max": [
+              128,
+              128.7147216796875,
+              192
+            ]
+          }
+        },
+        {
+          "id": "5,1,7",
+          "stockHash": "f861c4ece399479dd251a8c7902bd2a3286d48b03771f9882ff45ef656efd5e4",
+          "componentBytes": {
+            "pos": {
+              "sha256": "253e23fb95b56b1989ce03043f7bf6db4fa6c271753ca887faf27e2792774087",
+              "bytes": 241344
+            },
+            "nrm": {
+              "sha256": "0fd60852a16e2404f1dc66a79c197b495835bb4d9a9de0939ebe2eaed14a0cc8",
+              "bytes": 80448
+            },
+            "paint": {
+              "sha256": "25e42a7eea99d3631d65c369c5d4269ec4993af02f86832607f1db570618b90f",
+              "bytes": 60336
+            },
+            "idx": {
+              "sha256": "1288b884e665b89f6c0d37d158fd4b2576a6383ecff36722441ae83ba1b43771",
+              "bytes": 109536
+            }
+          },
+          "vertices": 20112,
+          "triangles": 9128,
+          "ownerRows": 606,
+          "landTriangleCount": 1856,
+          "bounds": {
+            "min": [
+              59.81301498413086,
+              64,
+              187.79474258422852
+            ],
+            "max": [
+              129.7518768310547,
+              129.20000076293945,
+              250
+            ]
+          }
+        },
+        {
+          "id": "4,2,5",
+          "stockHash": "87307695c983a17f1ee9ac83784aa335d1fdb35595ecb9d1f893b43ada593156",
+          "componentBytes": {
+            "pos": {
+              "sha256": "8a86e63f1da07030e1ac51edefe6733ed14fecd75a45569551cc8096b735f227",
+              "bytes": 201096
+            },
+            "nrm": {
+              "sha256": "22d6a71a00fd7b761642aaff53f8eecb46aea993fd7bc250a11e8d2c13cebd0f",
+              "bytes": 67032
+            },
+            "paint": {
+              "sha256": "6ebc419fb838a66b2ed3135320ded118bbe4eb365100b14923c753723e58c7c3",
+              "bytes": 50274
+            },
+            "idx": {
+              "sha256": "964c7d6959d02ae3852eee8a99aa8a0d70e216015bc48d8d619ce908d3f75371",
+              "bytes": 98616
+            }
+          },
+          "vertices": 16758,
+          "triangles": 8218,
+          "ownerRows": 658,
+          "landTriangleCount": 322,
+          "bounds": {
+            "min": [
+              0,
+              124.5999984741211,
+              82.47150039672852
+            ],
+            "max": [
+              32.5625,
+              195.97999954223633,
+              129.1002540588379
+            ]
+          }
+        },
+        {
+          "id": "4,3,5",
+          "stockHash": "a87f6489d982fd4dec55167decafe509b124eee7d7f4d61f7a5c2fce8769a2de",
+          "componentBytes": {
+            "pos": {
+              "sha256": "8ea702a7cfa8c92cb42b70e23cde48328a0541587183d9d9395280e78dc03c05",
+              "bytes": 80604
+            },
+            "nrm": {
+              "sha256": "8b3414a7ed6ab367dbcf8313d0d12f6d57f11ebb143ef8086b4f65732c6c16eb",
+              "bytes": 26868
+            },
+            "paint": {
+              "sha256": "00c11fc7c79206ae67d99006e3b9996fe41503696543e5238324a14bfc01ff87",
+              "bytes": 20151
+            },
+            "idx": {
+              "sha256": "7a237aa985cf731051ad207e2327e56e4f4db00835fedc741431341b4bbf54d7",
+              "bytes": 40020
+            }
+          },
+          "vertices": 6717,
+          "triangles": 3335,
+          "ownerRows": 274,
+          "landTriangleCount": 47,
+          "bounds": {
+            "min": [
+              0,
+              191.4377670288086,
+              81.69999980926514
+            ],
+            "max": [
+              32.5,
+              250.01000022888184,
+              129.25205612182617
+            ]
+          }
+        },
+        {
+          "id": "5,2,5",
+          "stockHash": "3f442f6eda25cf87a64f8ac9af8ae4fe62049793186ca37bf72953a26e8050f4",
+          "componentBytes": {
+            "pos": {
+              "sha256": "cd89f390d591af8c9b43cae972eb08655287ac97cec12220b0be28d14395025d",
+              "bytes": 210240
+            },
+            "nrm": {
+              "sha256": "1221664f7f7f66c43db50351552e22b258c89080f3653c5ad859c560c41000d9",
+              "bytes": 70080
+            },
+            "paint": {
+              "sha256": "cb1559ef65b6adb19362f574ced86565f6aa000bd418122b9b81cebf2a153960",
+              "bytes": 52560
+            },
+            "idx": {
+              "sha256": "3d738a603eca02ddeeb75f4004613ca6525865edbf00d1618a5ba26baedfaf06",
+              "bytes": 105120
+            }
+          },
+          "vertices": 17520,
+          "triangles": 8760,
+          "ownerRows": 730,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              70.55699157714844,
+              126,
+              93.92974901199341
+            ],
+            "max": [
+              129.81961059570312,
+              196,
+              132.31121444702148
+            ]
+          }
+        },
+        {
+          "id": "5,3,5",
+          "stockHash": "f78df5dfed8b468e0bdd00563ce46499a2c8e6e218715571160d7d43fe596cec",
+          "componentBytes": {
+            "pos": {
+              "sha256": "13e7744c75fabb7d51858a5ab131cd823cabab57c31d4da1d1dccece174c357e",
+              "bytes": 89280
+            },
+            "nrm": {
+              "sha256": "8fcab444b6b70b3717c91af5c54a1a0f5b5590326fb0356e69014777894dc459",
+              "bytes": 29760
+            },
+            "paint": {
+              "sha256": "e9a8904d4fd38f5534f1fdc70a9212c5390891f7fe2b68b8c9b4d5f192b65b91",
+              "bytes": 22320
+            },
+            "idx": {
+              "sha256": "eb5348e1260d7745e6432667e942ef3062ceffb989d2231d5df34dbd8fd2d39b",
+              "bytes": 44640
+            }
+          },
+          "vertices": 7440,
+          "triangles": 3720,
+          "ownerRows": 310,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              75.58553886413574,
+              190.6004981994629,
+              93.57554030418396
+            ],
+            "max": [
+              130.52484512329102,
+              256,
+              132.70762252807617
+            ]
+          }
+        },
+        {
+          "id": "4,2,6",
+          "stockHash": "3b533ba4119fd41f5e9a76909e6f766f558d3652b2a63448ec4095d42a668b30",
+          "componentBytes": {
+            "pos": {
+              "sha256": "ea02c53ed2e2566069eb43a8ddc8e9cb1fd800c1d8b4f43753c917e46887f76e",
+              "bytes": 149256
+            },
+            "nrm": {
+              "sha256": "e56601698f6149c2eab72ac6f4219df874a22e488e75faeb6f2f1f9c2619ea0e",
+              "bytes": 49752
+            },
+            "paint": {
+              "sha256": "286c3ec17dae8a31b3cbe8eee1f26b4ca3db521aa602ca6fac226e6e995db8d3",
+              "bytes": 37314
+            },
+            "idx": {
+              "sha256": "d558cc6ba65ea944251bb09c9ec59d278f0aa699cd948b9233781993e50d6e54",
+              "bytes": 66504
+            }
+          },
+          "vertices": 12438,
+          "triangles": 5542,
+          "ownerRows": 349,
+          "landTriangleCount": 1354,
+          "bounds": {
+            "min": [
+              0,
+              116.29999923706055,
+              124.5999984741211
+            ],
+            "max": [
+              74.87083053588867,
+              221.0999984741211,
+              193.74047088623047
+            ]
+          }
+        },
+        {
+          "id": "4,2,7",
+          "stockHash": "c8252e16c30493aa2078d5100681bcf75b2b24ed7bc6e89ccc886a4908e7e0dd",
+          "componentBytes": {
+            "pos": {
+              "sha256": "b541c4f0a9b54e730a3efba0cd9126772a376401407a0421dc347f1b23b8c524",
+              "bytes": 122040
+            },
+            "nrm": {
+              "sha256": "66eba0caf94f5b22bb609d6d95c3ea31ab101d7f56045fdc647ae1ab16c5169e",
+              "bytes": 40680
+            },
+            "paint": {
+              "sha256": "2cd79bcf9d05584c58984f2f2eb036915f1c3a5391a3eb544b228751866ac8e6",
+              "bytes": 30510
+            },
+            "idx": {
+              "sha256": "979a4ca92173a1445425d0abca8a0941eb0c08cf72a12dd40b883f78c8919c19",
+              "bytes": 55560
+            }
+          },
+          "vertices": 10170,
+          "triangles": 4630,
+          "ownerRows": 310,
+          "landTriangleCount": 910,
+          "bounds": {
+            "min": [
+              46.08653259277344,
+              127.79999923706055,
+              190.64944458007812
+            ],
+            "max": [
+              64.30765533447266,
+              192,
+              250
+            ]
+          }
+        },
+        {
+          "id": "4,3,6",
+          "stockHash": "13fb720589a75a586ebf2fbeeb465f2a6d9a43fa2772ad828689addd18a7c5e0",
+          "componentBytes": {
+            "pos": {
+              "sha256": "c4e70dfa97670c611ca9019070d91b9ff1051eb3b395735a6b1f4cb147debb68",
+              "bytes": 245772
+            },
+            "nrm": {
+              "sha256": "8c65cd8945604e7ed7f75f331c369bdfa4ba2ed35cdd47c0f9a16f667ce412a5",
+              "bytes": 81924
+            },
+            "paint": {
+              "sha256": "296aa6398480ecb9ed62daab5008726dd418275405b2038e84e5a7cbc5b63a76",
+              "bytes": 61443
+            },
+            "idx": {
+              "sha256": "82f90a4a8be7d9a826224e59803da72fb6e10d99557c477f2215f64aef57a135",
+              "bytes": 100692
+            }
+          },
+          "vertices": 20481,
+          "triangles": 8391,
+          "ownerRows": 391,
+          "landTriangleCount": 3699,
+          "bounds": {
+            "min": [
+              -16.200000762939453,
+              187.23350143432617,
+              124.5895004272461
+            ],
+            "max": [
+              73.9995002746582,
+              259.5999984741211,
+              204.4250030517578
+            ]
+          }
+        },
+        {
+          "id": "4,3,7",
+          "stockHash": "363d427f94c076dcc4089c1b17e90896953f2261af1f4807444e417de9ef10d6",
+          "componentBytes": {
+            "pos": {
+              "sha256": "8197bd6b6b7f7879f0e84effae7d81f266a552c7c8df18181c5450faf07dbb64",
+              "bytes": 147420
+            },
+            "nrm": {
+              "sha256": "bc9a23a37e4216d023f33fb276ed085006f810e68bcfdc80643cd5c20f50b508",
+              "bytes": 49140
+            },
+            "paint": {
+              "sha256": "cbe6e1600c1bb2debe3d590b9fa6d3889ccd40e2bece5bf93d4177d36b2d4d2b",
+              "bytes": 36855
+            },
+            "idx": {
+              "sha256": "3344f9d2be903a73bc571b6ba92e7388d68ef5187637aaf3882c1b58cc64f755",
+              "bytes": 64020
+            }
+          },
+          "vertices": 12285,
+          "triangles": 5335,
+          "ownerRows": 310,
+          "landTriangleCount": 1615,
+          "bounds": {
+            "min": [
+              -16.200000762939453,
+              189.9995002746582,
+              191.27923583984375
+            ],
+            "max": [
+              56.2598819732666,
+              259.5999984741211,
+              250
+            ]
+          }
+        },
+        {
+          "id": "5,2,6",
+          "stockHash": "7a2ab893021ccc96f1a3ab8b3d701030052ca91ea016b19247185481f6c0150d",
+          "componentBytes": {
+            "pos": {
+              "sha256": "7e04665bc899f4c3f5f7d936e8b72d3897d0d57e59824a8259d8daac83bd2b8a",
+              "bytes": 332640
+            },
+            "nrm": {
+              "sha256": "693f8ace6607369b3f0316da470748292f62574801956176b048977501075962",
+              "bytes": 110880
+            },
+            "paint": {
+              "sha256": "9c093be19b3047124ea192cd6d4e43c4926d665a682490a10f9e908ce2341715",
+              "bytes": 83160
+            },
+            "idx": {
+              "sha256": "9654f1f5b2c25dda7d69a851b072dc279ee2255fe4a0c05f093411c41f0ba959",
+              "bytes": 166320
+            }
+          },
+          "vertices": 27720,
+          "triangles": 13860,
+          "ownerRows": 1155,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              63.20370101928711,
+              126,
+              123.97573471069336
+            ],
+            "max": [
+              129.71920776367188,
+              196,
+              193.41802215576172
+            ]
+          }
+        },
+        {
+          "id": "5,2,7",
+          "stockHash": "03b2cb6c04ccff1b33d288000f3c9813e00af11aab3215dd3db04c5d534cc039",
+          "componentBytes": {
+            "pos": {
+              "sha256": "996ccb0b6cb5c84967d62d49e395baa92f606d927616b17614a280ac28b12bd0",
+              "bytes": 18144
+            },
+            "nrm": {
+              "sha256": "6f4771c285e3fea75983fccea34f250da0766f728ce2aaf4aa0931c615fb7a26",
+              "bytes": 6048
+            },
+            "paint": {
+              "sha256": "30f657242afd30d9b9071bdc2549b218772f6547dd6db3bad3c097105a339c8a",
+              "bytes": 4536
+            },
+            "idx": {
+              "sha256": "f146a98c26318466e9e31041cb366d21f14a1a7c1e3b589c06305b988b5f5798",
+              "bytes": 9072
+            }
+          },
+          "vertices": 1512,
+          "triangles": 756,
+          "ownerRows": 63,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              56.567405700683594,
+              127.05060958862305,
+              188.26625442504883
+            ],
+            "max": [
+              73.5116195678711,
+              134.35000038146973,
+              238.87132835388184
+            ]
+          }
+        },
+        {
+          "id": "5,3,6",
+          "stockHash": "f75db10f182dece4f2eead054513e2ade12ae99442579368bdb3757ee740b2b1",
+          "componentBytes": {
+            "pos": {
+              "sha256": "d7774c6f4704d77212e1b847ca50b429b29b7325717a123b2121b9ad853e1e32",
+              "bytes": 250848
+            },
+            "nrm": {
+              "sha256": "cb61d125ccb0f964e23cc2558571c5c3da512a0b0a3a9969c94007129a0cbf49",
+              "bytes": 83616
+            },
+            "paint": {
+              "sha256": "0fec751fecda825394e70c5afe758befffd5891023871ca2ad502872ba8570b7",
+              "bytes": 62712
+            },
+            "idx": {
+              "sha256": "118a3a0e4f3c8bf5256602a42ca94fec7b0fb2f71f1ceaaae534abb3aeb4317b",
+              "bytes": 125424
+            }
+          },
+          "vertices": 20904,
+          "triangles": 10452,
+          "ownerRows": 871,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              54.644775390625,
+              191.18000030517578,
+              122.22566986083984
+            ],
+            "max": [
+              130.52484512329102,
+              256.5,
+              186.42445945739746
+            ]
+          }
+        },
+        {
+          "id": "5,4,5",
+          "stockHash": "bfddf04ec492e6997cee2027c0361be04d3111aad9660c72ce0a93dc2247853a",
+          "componentBytes": {
+            "pos": {
+              "sha256": "7a51766486cfb402ae5a0b6c87c09422b808070d86246b2da3a7d57c3485f9d9",
+              "bytes": 165024
+            },
+            "nrm": {
+              "sha256": "76072eac0469e2c56c8739594d4aba338e34689b9a6c6e3bc44e651ecda47f2b",
+              "bytes": 55008
+            },
+            "paint": {
+              "sha256": "24e73cc6753eb1010b88bc62affed0a82fac5218a690e72169b94d3190e32926",
+              "bytes": 41256
+            },
+            "idx": {
+              "sha256": "3d26256487108581746434813c3c5f436ea1da31e5259558b9aa539b7a7fdd9e",
+              "bytes": 82512
+            }
+          },
+          "vertices": 13752,
+          "triangles": 6876,
+          "ownerRows": 573,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              78.2203540802002,
+              255,
+              94.78126621246338
+            ],
+            "max": [
+              128.83079528808594,
+              320.96064376831055,
+              132.60327911376953
+            ]
+          }
+        },
+        {
+          "id": "4,4,6",
+          "stockHash": "dbacc374295cc8f31d965c04b1fc481c90f1a89af2ca4d7e23c7c5291e92e71a",
+          "componentBytes": {
+            "pos": {
+              "sha256": "1ab5c3d5e656f5551de85ec9e23b34367eabe73f323c58a94aed350f156485cd",
+              "bytes": 5472
+            },
+            "nrm": {
+              "sha256": "1a6905c37894cc6bfa768d8bb6c836f4ba3a3b93a88d5900e0678d745430755c",
+              "bytes": 1824
+            },
+            "paint": {
+              "sha256": "98552e6a93e31558de8f123c54c4e5020a7c63d28414be758835875f200e7b38",
+              "bytes": 1368
+            },
+            "idx": {
+              "sha256": "12e689078e30a9e53b78e9c70f12bfd87e8c58f745871ae5f8710640a7648a78",
+              "bytes": 2736
+            }
+          },
+          "vertices": 456,
+          "triangles": 228,
+          "ownerRows": 19,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              8.100000381469727,
+              250,
+              164.1206340789795
+            ],
+            "max": [
+              29.362001657485962,
+              275.4099998474121,
+              179.60000038146973
+            ]
+          }
+        },
+        {
+          "id": "4,4,7",
+          "stockHash": "0165aa736e4c47dd7040e5a9c6c213230f2de1ae72934d6e174b9916b6b5d032",
+          "componentBytes": {
+            "pos": {
+              "sha256": "c17f2497d612186683b933fc98e55e3908bdb28fcb6831192ce9f0ff161d3db2",
+              "bytes": 9792
+            },
+            "nrm": {
+              "sha256": "01806df8f6f4ea4a21db501e13fb2fa5411db5da863b831c7f543074a90911ca",
+              "bytes": 3264
+            },
+            "paint": {
+              "sha256": "bea9e597d0da9c45c72841607db05a80111a758a192d1a121f7ebd2abf927efe",
+              "bytes": 2448
+            },
+            "idx": {
+              "sha256": "aa4de3fbe74684a4ddc8d2a515d1e37117be9e58ef89ac45fa95115db1667562",
+              "bytes": 4896
+            }
+          },
+          "vertices": 816,
+          "triangles": 408,
+          "ownerRows": 34,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              8.100000381469727,
+              250,
+              189.5999984741211
+            ],
+            "max": [
+              35.5,
+              289.5700000524521,
+              246.79999923706055
+            ]
+          }
+        },
+        {
+          "id": "5,4,6",
+          "stockHash": "088ac558b0071bc4dd6f23d6724dc71cbfbf4b47eb1cd3d79cc49c2d567534a7",
+          "componentBytes": {
+            "pos": {
+              "sha256": "d0b996f79472505d7b9f37dadcecc04e6617a183ec7cb3c406dbde463a8a2f57",
+              "bytes": 20448
+            },
+            "nrm": {
+              "sha256": "546b47c837029ba46cef9c95db2147df53a6167dfa1c23af577c8d38392c6d0e",
+              "bytes": 6816
+            },
+            "paint": {
+              "sha256": "6811c47ebe64db6b71a59a57b7dfad8cd35594cdc20d760083c330d11c4f5dcb",
+              "bytes": 5112
+            },
+            "idx": {
+              "sha256": "3c32140b828c29ce7f2a1bf34380cddbc95132bbdacb9380e3db2b3225991c8b",
+              "bytes": 10224
+            }
+          },
+          "vertices": 1704,
+          "triangles": 852,
+          "ownerRows": 71,
+          "landTriangleCount": 0,
+          "bounds": {
+            "min": [
+              74.7812671661377,
+              255,
+              122.68724060058594
+            ],
+            "max": [
+              128.83079528808594,
+              316.58349990844727,
+              185.2187328338623
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

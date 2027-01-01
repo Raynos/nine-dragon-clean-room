@@ -1,0 +1,34 @@
+[
+  {
+    "lens": "golden-train-bridge",
+    "selectedStockPixels": 16967,
+    "changed": 16631,
+    "significant": 8472,
+    "offMask": 0,
+    "visibleExactOwners": 44
+  },
+  {
+    "lens": "golden-tea-hill",
+    "selectedStockPixels": 4266,
+    "changed": 4216,
+    "significant": 2155,
+    "offMask": 0,
+    "visibleExactOwners": 54
+  },
+  {
+    "lens": "zone-golden-carp",
+    "selectedStockPixels": 1876,
+    "changed": 1876,
+    "significant": 1208,
+    "offMask": 0,
+    "visibleExactOwners": 20
+  },
+  {
+    "lens": "golden-whole-city",
+    "selectedStockPixels": 7266,
+    "changed": 7090,
+    "significant": 3737,
+    "offMask": 0,
+    "visibleExactOwners": 178
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "models": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "2413891257259c53a3612e622956767a34715ace1e681df1ae33125d6ac7c35a",
+        "file": "arbour.glb",
+        "bytes": 291616,
+        "sha256": "98ec4a9c1a607d06253ce1a6464773332964b1cd79acba229060e513227772ae",
+        "triangles": 2200,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00011085044491318443
+      },
+      {
+        "normalized_geometry_sha256": "07aefbffec22dd5af4bc87e7cbf236737f8a6d19772a194b2e16da82a7b260b1",
+        "file": "awning.glb",
+        "bytes": 158556,
+        "sha256": "c8dce5e89b294972ee15d68aac949e5bd9aba2225cfb2e355bc23733ac8f939e",
+        "triangles": 1192,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00011085045351634271
+      },
+      {
+        "normalized_geometry_sha256": "934c48b672bad428fb8fc549f24f318f5dfdb906f021adbefbdc5dad22e0d235",
+        "file": "coolers.glb",
+        "bytes": 141680,
+        "sha256": "91180190d398efc7f0b456449b8f9f1fdf0a4803976e099a8b35c61fc9a4e87e",
+        "triangles": 1064,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00017067453917288394
+      },
+      {
+        "normalized_geometry_sha256": "723314dbd07f7d53220747855f3ca988fd51ebf8a9925f9d95b2999487fc31d8",
+        "file": "garden.glb",
+        "bytes": 331216,
+        "sha256": "0e9512e7f95dca7f8bded7e47336f79078d674c6a2f415b6ac966497820e2d96",
+        "triangles": 2500,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00017320485793435324
+      },
+      {
+        "normalized_geometry_sha256": "3cb46a9958bdd92b3df2d59839b9cf72cb09df3c1bcac8c4adbae11004a78258",
+        "file": "loft.glb",
+        "bytes": 124748,
+        "sha256": "a9657110579a41cc57b516c1b2d7522d22af43b2c2c64d72aa02fdf398926f19",
+        "triangles": 936,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 6.235346237067261e-05
+      },
+      {
+        "normalized_geometry_sha256": "0f23986d4b3c55f5dee6d1adcc9517cdc3bab85ebcc7d9239219931b3bf6c503",
+        "file": "parapet.glb",
+        "bytes": 82524,
+        "sha256": "da1663669820ca9331b3c4bc70b167da335744d31ff0e7ebb4737b342c00a702",
+        "triangles": 616,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 4.297077479991729e-05
+      },
+      {
+        "normalized_geometry_sha256": "232d43a54b17fbe247be1071071265007b2fb281f454bfaaf2969e4fcad67993",
+        "file": "pipes.glb",
+        "bytes": 80412,
+        "sha256": "43573652a5acde6fb1b963b6c4a3ac584645334f8ea3ae9f5feff0bcef5e83e0",
+        "triangles": 600,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00033948092535095035
+      },
+      {
+        "normalized_geometry_sha256": "ce8f6321a57632619b227e94d25eac81a021b0654603ce526dcca1bac5dd958f",
+        "file": "roof-light.glb",
+        "bytes": 48212,
+        "sha256": "22e3f21556940939bb7459208c8b684fed5c28fd22937da54ebc4265680fc4bb",
+        "triangles": 356,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0006928203780879644
+      },
+      {
+        "normalized_geometry_sha256": "fb703e84d1b4a2bb38f55c9d14002892eb0c81a9426c57c3f2baff58f0b824e3",
+        "file": "sign.glb",
+        "bytes": 99412,
+        "sha256": "fbd7d1c9fc292112a89ac91abac5effee0c9aca0916dba1aaea42d4217a153d6",
+        "triangles": 744,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00011084922326809727
+      },
+      {
+        "normalized_geometry_sha256": "01006adc74d1fd14bf4c6924c3b3f6c1aa5ca196be7822ae63cd506d50b9e554",
+        "file": "stair-head.glb",
+        "bytes": 62464,
+        "sha256": "e741955f52e4ad0ad971f1e27a3d5cd0dec8cfbb93ee74ef9e6c21deeb2fb38f",
+        "triangles": 464,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00017320475039457129
+      }
+    ],
+    "glb_count": 10,
+    "triangles_sum_across_exports": 10672,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 10
+  },
+  "_audit": {
+    "count": 10,
+    "priorH22Count": 70,
+    "normalizedOrBinaryOverlapH22": [],
+    "zeroArea": 0,
+    "repeatedIndices": 0,
+    "triangles": 10672,
+    "scope": "independent parser matches root normalized geometry hash algorithm; H22 prior receipt comparison only, root may verify entire prior art cohort."
+  }
+}

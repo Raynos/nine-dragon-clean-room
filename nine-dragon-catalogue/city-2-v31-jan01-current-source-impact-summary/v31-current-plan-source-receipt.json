@@ -1,0 +1,97 @@
+{
+  "sourcePin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+  "files": [
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3.1-graphics-PLAN.md",
+      "gitBlobSha1": "54ccc6bdc273c54d04a9dc3904964267b0c40593",
+      "sha256": "e012fef715a8f0cb0a027964976e0c19daec114bec504bcabcb1a2fed4f79131",
+      "bytes": 25850,
+      "lines": 149
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/BUILD.md",
+      "gitBlobSha1": "916d7d269d8f70da8008c9fdf6b5bf4ea1c5dab6",
+      "sha256": "2cdee70f69315e56c8ca512f9b3a18c7aba228613720c3b7547869a44a338105",
+      "bytes": 5165,
+      "lines": 26
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/BUILDINGS.md",
+      "gitBlobSha1": "43a52ba013e19666e94c2a75dcb88c227f06172d",
+      "sha256": "39ba9acbedae1cd1e31c853b546212c376f730b60f73c735ec1d44781ca6fad2",
+      "bytes": 44550,
+      "lines": 205
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/COST.md",
+      "gitBlobSha1": "74e336870c6f5ef559c83aa20c09216564144d17",
+      "sha256": "f81a33dd9a65837be2e6e6679c1ee9b55e9e8dc0360c55cd9451d8ba58bc8af7",
+      "bytes": 17674,
+      "lines": 114
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/CROSSINGS.md",
+      "gitBlobSha1": "a217ad62ebe8b664a21b97036cdd6a05066d5c7f",
+      "sha256": "0ed2efcb962aa01773b58f14ec1245bc73513054ef077c6833bb3b3eb963e008",
+      "bytes": 29721,
+      "lines": 222
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/DISTRICTS.md",
+      "gitBlobSha1": "1088a9449038ed7e9d6421e35979ac0faa704cb2",
+      "sha256": "d096c1fba5d84f1f4fc9ceb2a152e46df35bdb79a394ff15bb99aa49f29967e6",
+      "bytes": 51997,
+      "lines": 437
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/HEIGHTS.md",
+      "gitBlobSha1": "d0157795b6ea4bf693c9b95da464406bb280d4d7",
+      "sha256": "2e9ccb52de42d5a47ade60c7ff721d4e94acfab35b812d256a922ee2f6afdc2c",
+      "bytes": 22285,
+      "lines": 104
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/LIGHT.md",
+      "gitBlobSha1": "2c110f3446732d4907da473766e5b0fb7c38178f",
+      "sha256": "4466424253f486348bf19aeead65e0d6b7a8f0438506a39781c119850787c5cc",
+      "bytes": 25040,
+      "lines": 110
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/LIVING.md",
+      "gitBlobSha1": "379dd401117c39bc2cae34407943551fea200f4f",
+      "sha256": "685e79b52fe085bcb22aec7d019dad1805d30c27fc16e350d9a495ef913f0f10",
+      "bytes": 33396,
+      "lines": 179
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/MATERIALS.md",
+      "gitBlobSha1": "1c6c6eeed2731d651580bb9929b636c0c6bc82f5",
+      "sha256": "1223df558ceb49ec5b7493292d19f73109705a7072b56a80c7f5f40f3786cb47",
+      "bytes": 24333,
+      "lines": 121
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/MOTION.md",
+      "gitBlobSha1": "15296f111e72c971273758bc6a71b1f503516de5",
+      "sha256": "56424ce212c1568dd16856148682341d877792a081766f7700532062250950e8",
+      "bytes": 22484,
+      "lines": 102
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/OPENING.md",
+      "gitBlobSha1": "5dccce78edf33bcc961bb7c0eecdde5811e5861c",
+      "sha256": "8407ad45c25398382f0f69cc2ea884d311a009ab7a8c8e4d39de22c2d8d44a28",
+      "bytes": 19977,
+      "lines": 101
+    },
+    {
+      "path": "docs/plans/NINE-DRAGON-CITY-SAGA/v3.1/PROOF.md",
+      "gitBlobSha1": "fc80dcbfcaee6626239ee12f6e7d9f49e1f7219e",
+      "sha256": "fafb21a41d82188f607c6931db39406cb0211762877f4e8a545757836d9b1d4d",
+      "bytes": 25006,
+      "lines": 154
+    }
+  ],
+  "scope": "Current V3.1 art plan provenance. Do not misread historical census or camera captures as live. Key surveyed chapters BUILDINGS/DISTRICTS/HEIGHTS/COST/PROOF/MATERIALS/LIGHT/CROSSINGS reviewed for audit recommendations."
+}
