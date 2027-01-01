@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic round glazed ballroom, overhead fixed grated gantry, lower rotated shed/garden terrace, full under-stair tea terrace, and upper boarded hidden masonry arch shelter architectural assemblies. Standalone models only; local geometry checks do not imply gameplay, game placement or structural engineering.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 54852,
+  "closedPositiveConstructionComponents": 3207,
+  "localOpeningAndRouteChecks": 102,
+  "totalGLBBytes": 5811484,
+  "models": [
+    {
+      "file": "01-round-glazed-ballroom-and-peripheral-architecture.glb",
+      "sha256": "3a0dc02535982fe89027bcaf6582e9c60836631614229a0be48830f12e0c9930",
+      "bytes": 1788760,
+      "triangles": 20616,
+      "closedPositiveConstructionComponents": 1342,
+      "genericLocalOpeningAndRouteChecks": 40,
+      "embeddedOriginalProceduralPBRMaps": 22,
+      "localBoundsM": [
+        [
+          -16.20918083190918,
+          0.009999999776482582,
+          -16.20918083190918
+        ],
+        [
+          16.20918083190918,
+          7.239999771118164,
+          16.20918083190918
+        ]
+      ],
+      "actualGeometryDigest": "f72ad5a14ac0d5a6906683dc66dfe160b221bb78891190582ce2f629390b2c12",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-overhead-industrial-grated-gantry-and-bearing-frame.glb",
+      "sha256": "2b25dfc98d80b6639399d2faf1d9d94590cb205e81105c18a42b5b31e8276a98",
+      "bytes": 882400,
+      "triangles": 10212,
+      "closedPositiveConstructionComponents": 531,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 10,
+      "localBoundsM": [
+        [
+          -4.414999961853027,
+          4.690000057220459,
+          -22.540000915527344
+        ],
+        [
+          4.414999961853027,
+          13.604999542236328,
+          22.540000915527344
+        ]
+      ],
+      "actualGeometryDigest": "6235bfc7148566367decb06d2779b6531ad279bf5a6175a736e6e0faeb72f222",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-rotated-shed-banks-and-lower-garden-terraces.glb",
+      "sha256": "517f4a7fa2701d88e826471c013b7689a61ce2a23ab91f5be8b603e431362f0d",
+      "bytes": 2052668,
+      "triangles": 17676,
+      "closedPositiveConstructionComponents": 957,
+      "genericLocalOpeningAndRouteChecks": 34,
+      "embeddedOriginalProceduralPBRMaps": 40,
+      "localBoundsM": [
+        [
+          -25.200000762939453,
+          -2.7100000381469727,
+          -7.849999904632568
+        ],
+        [
+          29.18512725830078,
+          6.1858978271484375,
+          5.579999923706055
+        ]
+      ],
+      "actualGeometryDigest": "3d2f581d913745da0b39566eba8ad5f9e58c14d54be3595f888d4beadf67fb78",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-under-stair-tea-terrace-and-arrival-steps.glb",
+      "sha256": "ffd796ae1c6319235a0e9689d8bfc156b2fe79f9ed9148763537045702a480ae",
+      "bytes": 366376,
+      "triangles": 1056,
+      "closedPositiveConstructionComponents": 80,
+      "genericLocalOpeningAndRouteChecks": 21,
+      "embeddedOriginalProceduralPBRMaps": 20,
+      "localBoundsM": [
+        [
+          -7.96999979019165,
+          -0.1899999976158142,
+          -3.619999885559082
+        ],
+        [
+          7.96999979019165,
+          8.063315391540527,
+          5.099999904632568
+        ]
+      ],
+      "actualGeometryDigest": "407528337925b027c65ba9f2585169d323e76ac179549596400ec3cb3bd21279",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-upper-hidden-boarded-arch-shelter-and-lower-structure.glb",
+      "sha256": "86e38eb0479dcc8a8211a31909f5d4108e89435ccc711c78300d8e7f7cab048f",
+      "bytes": 721280,
+      "triangles": 5292,
+      "closedPositiveConstructionComponents": 297,
+      "genericLocalOpeningAndRouteChecks": 6,
+      "embeddedOriginalProceduralPBRMaps": 22,
+      "localBoundsM": [
+        [
+          -7.5,
+          0.019999999552965164,
+          -4.375
+        ],
+        [
+          7.5,
+          20.079999923706055,
+          3.119999885559082
+        ]
+      ],
+      "actualGeometryDigest": "430b73129fe6adc428ed7488fcf9f3507220889138ef95d8b6a4f295a9609cfd",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}
