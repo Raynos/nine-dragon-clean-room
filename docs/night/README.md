@@ -51,6 +51,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [Two swallows](swallows/README.md) | Both kite returns, the family’s answer in the sky, the mountain survey and the eleventh review |
 | [At eye level](viewfinder/README.md) | The first-person flight, market lights, street camera, photographs and twelfth review |
 | [Above the market](silver/README.md) | Paired skylines, silver fireworks, upstairs residents, frame timings and thirteenth review |
+| [The way past the fallen theatre](terrace/README.md) | Mission eight before and after, the loading pictures, roof yards, two trials of the hand-tinted photograph and the measured costs |
 | [The bucket and the two swallows](handover/README.md) | Four pairs of pictures, 37 stereo recordings indexed, frame intervals and the fifteenth council |
 | [Hands, feet and steel](contacts/README.md) | Landings, a foot over a rail, a measured reach at the tea counter and what happens to the sword |
 | [Upstairs in Dragon Gate Square](occupants/README.md) | Matched views, the fourteenth review, the three independent scorecards and repeat frame timings |
