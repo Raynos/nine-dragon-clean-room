@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic long studio/round office, radial inhabited galleries, roof bridge, garden service slot, and monumental interior supper hall assemblies. Standalone models only; local geometry checks do not imply gameplay, game placement or structural engineering.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 93092,
+  "closedPositiveConstructionComponents": 5571,
+  "localOpeningAndRouteChecks": 281,
+  "totalGLBBytes": 8993544,
+  "models": [
+    {
+      "file": "01-long-theatre-studio-shell-and-rounded-office.glb",
+      "sha256": "a65c66552d852565ee4f9ce0448e8dc85147bb1d5233da7956a781d4fce17f08",
+      "bytes": 2062044,
+      "triangles": 25232,
+      "closedPositiveConstructionComponents": 1724,
+      "genericLocalOpeningAndRouteChecks": 99,
+      "embeddedOriginalProceduralPBRMaps": 24,
+      "localBoundsM": [
+        [
+          -21.280000686645508,
+          0.019999999552965164,
+          -7.0
+        ],
+        [
+          21.280000686645508,
+          33.02998352050781,
+          7.0
+        ]
+      ],
+      "actualGeometryDigest": "d2fe98c9ea448f51fabe966489ce99b4b9576d8218521297cd1485acf1c5745d",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-four-tier-inhabited-radial-gallery-architecture.glb",
+      "sha256": "a23ad89a2f9a64ff22902d68ea80e3cd1236a52f4ead35d6db39c4916f50075c",
+      "bytes": 3040724,
+      "triangles": 32732,
+      "closedPositiveConstructionComponents": 1901,
+      "genericLocalOpeningAndRouteChecks": 96,
+      "embeddedOriginalProceduralPBRMaps": 46,
+      "localBoundsM": [
+        [
+          -15.455193519592285,
+          -0.05000000074505806,
+          5.593517303466797
+        ],
+        [
+          15.455193519592285,
+          27.84000015258789,
+          18.15999984741211
+        ]
+      ],
+      "actualGeometryDigest": "3625ba129d77984fcb441be33cc49a0b00866ffbab1b1e52b2ad99d4c16f0f97",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-stair-tower-and-rooftop-house-bridge.glb",
+      "sha256": "df3e1803998c610a95da81840dcd3e8b43fd076879d3f27a4d980a383dd65695",
+      "bytes": 1673160,
+      "triangles": 17012,
+      "closedPositiveConstructionComponents": 939,
+      "genericLocalOpeningAndRouteChecks": 39,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -13.199999809265137,
+          0.009999999776482582,
+          -4.900000095367432
+        ],
+        [
+          13.199999809265137,
+          18.045000076293945,
+          4.909999847412109
+        ]
+      ],
+      "actualGeometryDigest": "ae6be7871ff67370f806acb7df73bafb5c8fcc9b3062d98725618dc0a5d309d5",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-twin-base-garden-service-court.glb",
+      "sha256": "af8679886cdd9efdd95a4ddc6bcd43a98c6bc7f2a9c20b991f2c2056999b40bd",
+      "bytes": 1107556,
+      "triangles": 8000,
+      "closedPositiveConstructionComponents": 484,
+      "genericLocalOpeningAndRouteChecks": 26,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -12.770000457763672,
+          0.009999999776482582,
+          -8.5
+        ],
+        [
+          12.770000457763672,
+          11.824999809265137,
+          7.300000190734863
+        ]
+      ],
+      "actualGeometryDigest": "36e7f6f32f6e7419c748d6540db5440a31cae2ebe282df2a37fae42532ac8401",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-monumental-supper-hall-and-peripheral-rooms.glb",
+      "sha256": "94a838e3395c5082acc19b239f79dc11a4e100b05ed713605b55a1ecd9e4d467",
+      "bytes": 1110060,
+      "triangles": 10116,
+      "closedPositiveConstructionComponents": 523,
+      "genericLocalOpeningAndRouteChecks": 21,
+      "embeddedOriginalProceduralPBRMaps": 28,
+      "localBoundsM": [
+        [
+          -13.649999618530273,
+          0.009999999776482582,
+          -18.649999618530273
+        ],
+        [
+          13.649999618530273,
+          11.895000457763672,
+          18.649999618530273
+        ]
+      ],
+      "actualGeometryDigest": "70a46bf3548623d2a8137e0b1c4bcd29e64d143646c36869e5369930fa012a97",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}
