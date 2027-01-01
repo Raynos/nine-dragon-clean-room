@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic paired occupied tower masses and garden transfer, triple cane rooftop lofts, three-tier open curved trade-room bank, descending occupied stairs, and closed-shutter canyon lane",
+  "newDesignFamilies": 5,
+  "triangleTotal": 132432,
+  "closedPositiveConstructionComponents": 9110,
+  "localOpeningAndRouteChecks": 636,
+  "totalGLBBytes": 10351444,
+  "models": [
+    {
+      "file": "01-two-occupied-tower-masses-open-garden-transfer.glb",
+      "sha256": "61b70351746e528f2f72785c174477cb09c451064eea7c5b1b4f3263d183ffcc",
+      "bytes": 4559172,
+      "triangles": 72348,
+      "closedPositiveConstructionComponents": 5005,
+      "genericLocalOpeningAndRouteChecks": 340,
+      "embeddedOriginalProceduralPBRMaps": 22,
+      "localBoundsM": [
+        [
+          -7.704999923706055,
+          0.25999999046325684,
+          -7.704999923706055
+        ],
+        [
+          7.704999923706055,
+          51.0,
+          7.704999923706055
+        ]
+      ],
+      "actualGeometryDigest": "423f16921e79f9ca0dc705a35044c9e624ca5475042b37c47de733d2def2aaff",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-three-stepped-cane-lofts-and-pitched-tile-roofs.glb",
+      "sha256": "a8c6ad3797a46aae5446b273fde2a2be8fcf56a84b42f97ca5a4dacc1f53d1d1",
+      "bytes": 760568,
+      "triangles": 3708,
+      "closedPositiveConstructionComponents": 279,
+      "genericLocalOpeningAndRouteChecks": 18,
+      "embeddedOriginalProceduralPBRMaps": 32,
+      "localBoundsM": [
+        [
+          -11.21257209777832,
+          0.0,
+          -4.286937236785889
+        ],
+        [
+          10.874192237854004,
+          7.59499979019165,
+          4.985994338989258
+        ]
+      ],
+      "actualGeometryDigest": "53bc50af0d2cd1158ee7dd72808d3d50874e929f6e969af9e373bf94cad31092",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-three-tier-curved-recessed-trade-room-arcades.glb",
+      "sha256": "5a05dd528509342ead8882d7e4b9d862fdf8bc1936443809e01386d92adba097",
+      "bytes": 1350368,
+      "triangles": 12252,
+      "closedPositiveConstructionComponents": 741,
+      "genericLocalOpeningAndRouteChecks": 45,
+      "embeddedOriginalProceduralPBRMaps": 28,
+      "localBoundsM": [
+        [
+          -15.059890747070312,
+          -0.8700000047683716,
+          13.175743103027344
+        ],
+        [
+          15.059890747070312,
+          15.6899995803833,
+          22.81999969482422
+        ]
+      ],
+      "actualGeometryDigest": "15d8517901fa11c068bb1129794c3856fcb26320c20b633482cff9417960a403",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-stepped-descending-occupied-stair-terraces.glb",
+      "sha256": "e2dc786192c59d718c0af3ff7c4199b75c75681ffc9247e77d5428ebe11f7fee",
+      "bytes": 1369392,
+      "triangles": 13320,
+      "closedPositiveConstructionComponents": 870,
+      "genericLocalOpeningAndRouteChecks": 100,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -7.400000095367432,
+          -3.549999952316284,
+          -20.774999618530273
+        ],
+        [
+          7.400000095367432,
+          16.604999542236328,
+          21.0
+        ]
+      ],
+      "actualGeometryDigest": "7f7b3b12d3995582feacb3a94f0b92f2c800a269acd04011b6b172a88fc011e1",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-opposed-closed-shutter-gorge-floor-house-lane.glb",
+      "sha256": "67232c721552613516d77421ddce3ae57f64210458690767d94abbd9863af004",
+      "bytes": 2311944,
+      "triangles": 30804,
+      "closedPositiveConstructionComponents": 2215,
+      "genericLocalOpeningAndRouteChecks": 133,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -11.149999618530273,
+          -0.029999999329447746,
+          -8.744999885559082
+        ],
+        [
+          11.149999618530273,
+          15.664999961853027,
+          8.744999885559082
+        ]
+      ],
+      "actualGeometryDigest": "0a955ae92ad8cae2fcfd4d66ea0443b4a4c958e86985f8d63d23ba685fe6d348",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+[
+  {
+    "file": "six-occupied-stepped-market-houses-with-deep-open-shops-and-weathered-double-elevation-roofline.glb",
+    "sha256": "de07b803c1cc9acc840a0bd8b2f4c3e38d39fd64b4e7e4c1fe99913362623a3e",
+    "components": 752,
+    "componentClosedPositiveVolume": true,
+    "triangles": 20896,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -20.35,
+        0.0,
+        -4.59
+      ],
+      [
+        20.35,
+        25.880000000000003,
+        3.865
+      ]
+    ],
+    "bytes": 3155328,
+    "roles": {
+      "actual continuous common low bearing tie under six independent house footprints": 1,
+      "actual distinct raised mineral house platform": 6,
+      "actual sectioned facade wall": 210,
+      "actual heavy worn timber shop entry bearing jamb": 12,
+      "actual projecting closed broad market shop weather hood lintel": 6,
+      "actual recessed opaque reflective pane": 46,
+      "actual separate window vertical frame": 138,
+      "actual separate window horizontal sill head trim": 92,
+      "actual projecting ceramic rain sill": 46,
+      "actual coherent storey-height exterior masonry weather belt": 23,
+      "actual separate opposite long elevation opaque recessed housing pane": 46,
+      "actual generous rear weather sill projecting from each actual opening": 46,
+      "actual full depth independent house side return structural skin": 12,
+      "actual deep complete varied-height roof bearing deck": 6,
+      "actual wide side roof parapet volume": 12,
+      "actual continuous projecting colorful rear roof edge fascia": 6,
+      "actual enclosed rooftop service dormer shell on individual existing-demand house": 3,
+      "actual small attached raised roof ridge crown only pitched panel": 6,
+      "actual small attached raised roof ridge crown only continuous ridge coping": 3,
+      "actual separate deep raised occupied gallery slab": 2,
+      "actual fixed projecting gallery knee brace": 4,
+      "balcony upper handrail": 2,
+      "balcony lower rail": 2,
+      "balcony baluster": 18,
+      "balcony newel": 4
+    }
+  },
+  {
+    "file": "five-sector-curved-middle-tower-occupied-facade-cassettes-with-deep-window-rhythm-and-tier-bands.glb",
+    "sha256": "58c663040bcf0e3f45b38cb14598f3ebf1eb8fe4b0ded4741cca3533b3101d65",
+    "components": 1364,
+    "componentClosedPositiveVolume": true,
+    "triangles": 38192,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -13.453462463191658,
+        0.0,
+        -5.080466137164777
+      ],
+      [
+        13.453462463191658,
+        19.75,
+        1.9561257652493431
+      ]
+    ],
+    "bytes": 4259376,
+    "roles": {
+      "actual local mid-elevation mounting slab of individual sector": 5,
+      "actual sectioned facade wall": 510,
+      "actual recessed opaque reflective pane": 90,
+      "actual separate window vertical frame": 270,
+      "actual separate window horizontal sill head trim": 180,
+      "actual projecting ceramic rain sill": 90,
+      "actual deep distinct mid-ring floor-level exterior spandrel belt": 30,
+      "actual solid individual sector floor bearing strip arch-space closure": 30,
+      "actual opposite sector opaque recessed commercial/residential pane": 60,
+      "actual opposite structural sill projecting from window aperture": 60,
+      "actual continuous deep structural side return of ring middle cassette": 10,
+      "actual broad deep continuous rounded facade structural vertical pier reveal": 20,
+      "actual capped upper bearing level of middle facade only, not roof crown": 5,
+      "actual low connecting mounting bearing bar between separate middle sectors": 4
+    }
+  },
+  {
+    "file": "three-tall-cliff-restaurant-frontages-with-projecting-red-wood-galleries-and-stepped-decorative-rooflines.glb",
+    "sha256": "af642797eae12be64b5a2a3f8a765c7ce9b7397ad6e4bea32d9e9945895da9ca",
+    "components": 664,
+    "componentClosedPositiveVolume": true,
+    "triangles": 18144,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -15.2,
+        0.0,
+        -4.95
+      ],
+      [
+        15.344999999999999,
+        20.97,
+        4.95
+      ]
+    ],
+    "bytes": 3134800,
+    "roles": {
+      "actual long bearing plinth and deep common restaurant frontage foundation": 1,
+      "actual sectioned facade wall": 119,
+      "actual monumental painted red timber restaurant arrival column": 6,
+      "actual deep heavy gold-edged restaurant entry lintel canopy": 3,
+      "actual recessed opaque reflective pane": 33,
+      "actual separate window vertical frame": 99,
+      "actual separate window horizontal sill head trim": 66,
+      "actual projecting ceramic rain sill": 33,
+      "actual deep projecting upper restaurant viewing gallery deck": 11,
+      "actual substantial triangular upper restaurant gallery bearing knee": 22,
+      "balcony upper handrail": 11,
+      "balcony lower rail": 11,
+      "balcony baluster": 154,
+      "balcony newel": 22,
+      "actual overhanging painted red timber gallery weather fascia": 8,
+      "actual back elevation fitted opaque amber/dark housing window": 22,
+      "actual projecting rear elevation substantial stone sill": 22,
+      "actual full deep occupied restaurant side structural return": 6,
+      "actual broad complete roof bearing platform with visible decorative fascia": 3,
+      "actual ridge roof over independent tall restaurant envelope pitched panel": 6,
+      "actual ridge roof over independent tall restaurant envelope continuous ridge coping": 3,
+      "actual long deep outer rain eave dark red timber edge": 3
+    }
+  },
+  {
+    "file": "four-deep-architectural-arched-bay-chambers-with-one-true-through-passage-and-three-rear-shop-recesses.glb",
+    "sha256": "cb3037c87bd9c58657d5aee66f72ffddbecaeff088d512f3a515c9f489ca2a45",
+    "components": 121,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2652,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -12.612478190071977,
+        0.0,
+        -6.842404116678816
+      ],
+      [
+        12.612478190071977,
+        8.83,
+        2.5120164891715646
+      ]
+    ],
+    "bytes": 1206232,
+    "roles": {
+      "actual full base mineral floor of individual deep chamber": 4,
+      "actual independent deep decorative stone arch voussoir": 60,
+      "actual deep genuine open arched mouth jamb mineral column": 8,
+      "actual heavy upper arched entrance structural spandrel": 4,
+      "actual massive full-depth side room structural masonry return": 8,
+      "actual broad deep outside arch framing return pier": 8,
+      "actual solid rear shop chamber wall at end of true deep recess": 3,
+      "actual large back-of-chamber fixed opaque storefront bay panel": 6,
+      "actual warm opaque shop pane inset in rear shop shelter": 6,
+      "actual entire broad rear shop counter-wall upper structural fascia": 3,
+      "actual strong deep weathered green iron exterior upper architectural fascia": 4,
+      "actual separate broad closed chamber roof plate": 4,
+      "actual low connecting bearing sill at chamber rear edge between separate units": 3
+    }
+  },
+  {
+    "file": "broad-four-level-shopping-arcade-podium-base-with-true-deep-lower-bays-and-roof-terrace.glb",
+    "sha256": "4b0dce3b2d0b9da3cf099f3da59eaeb2c6114da137020296a2e8890752edab13",
+    "components": 825,
+    "componentClosedPositiveVolume": true,
+    "triangles": 23100,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -17.525000000000002,
+        0.0,
+        -7.67
+      ],
+      [
+        17.525000000000002,
+        16.399765353799125,
+        7.56
+      ]
+    ],
+    "bytes": 3394664,
+    "roles": {
+      "actual complete broad raised retail podium foundation slab": 1,
+      "actual sectioned facade wall": 273,
+      "actual substantial structural lower arcade entry pier": 14,
+      "actual complete deep shop entrance lintel and projecting canopy lip": 7,
+      "actual independent opaque interior rear shop structural room wall": 7,
+      "actual separate back-of-recess broad opaque amber retail pane": 7,
+      "actual opaque recessed independently framed multi-storey arcade podium upper pane": 84,
+      "actual separate aged bronze upper retail window vertical frame": 168,
+      "actual broad stone projected window drip sill": 84,
+      "actual wide strong continuous ceramic horizontal spandrel belt": 6,
+      "actual broad complete upper retail structural floor plate": 3,
+      "actual full-depth upper arcade podium side wall return": 6,
+      "actual full continuous lower arcade end wall structural return": 2,
+      "actual structurally complete rear retail wall with closed service recesses": 22,
+      "actual deeply recessed opaque lowered service shutter panel": 7,
+      "actual static visual horizontal closed metal shutter relief ribs": 63,
+      "actual separate aged bronze lower shutter jamb": 14,
+      "actual warm ceramic heavy lower service lintel fascia": 7,
+      "actual broad lower upper replacement floor bearing deck": 1,
+      "actual huge upper terrace mounting slab of shopping arcade base only": 1,
+      "actual substantial lower podium rooftop parapet structural edge": 2,
+      "actual separate podium roof parapet side return": 2,
+      "actual retaining low roof perimeter planted terrace masonry trough": 2,
+      "actual fixed broad clipped planting mass retained in podium terrace edge": 42
+    }
+  }
+]

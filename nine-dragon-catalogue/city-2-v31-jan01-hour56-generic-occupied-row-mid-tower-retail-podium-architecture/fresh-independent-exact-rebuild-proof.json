@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent deterministic fresh source-neutral actual GLB regenerations exact binary correspondence after physical revisions. No source integration/performance.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "broad-four-level-shopping-arcade-podium-base-with-true-deep-lower-bays-and-roof-terrace.glb",
+      "canonicalSHA256": "4b0dce3b2d0b9da3cf099f3da59eaeb2c6114da137020296a2e8890752edab13",
+      "independentFreshSHA256": "4b0dce3b2d0b9da3cf099f3da59eaeb2c6114da137020296a2e8890752edab13",
+      "bytes": 3394664,
+      "bitwiseExact": true
+    },
+    {
+      "file": "five-sector-curved-middle-tower-occupied-facade-cassettes-with-deep-window-rhythm-and-tier-bands.glb",
+      "canonicalSHA256": "58c663040bcf0e3f45b38cb14598f3ebf1eb8fe4b0ded4741cca3533b3101d65",
+      "independentFreshSHA256": "58c663040bcf0e3f45b38cb14598f3ebf1eb8fe4b0ded4741cca3533b3101d65",
+      "bytes": 4259376,
+      "bitwiseExact": true
+    },
+    {
+      "file": "four-deep-architectural-arched-bay-chambers-with-one-true-through-passage-and-three-rear-shop-recesses.glb",
+      "canonicalSHA256": "cb3037c87bd9c58657d5aee66f72ffddbecaeff088d512f3a515c9f489ca2a45",
+      "independentFreshSHA256": "cb3037c87bd9c58657d5aee66f72ffddbecaeff088d512f3a515c9f489ca2a45",
+      "bytes": 1206232,
+      "bitwiseExact": true
+    },
+    {
+      "file": "six-occupied-stepped-market-houses-with-deep-open-shops-and-weathered-double-elevation-roofline.glb",
+      "canonicalSHA256": "de07b803c1cc9acc840a0bd8b2f4c3e38d39fd64b4e7e4c1fe99913362623a3e",
+      "independentFreshSHA256": "de07b803c1cc9acc840a0bd8b2f4c3e38d39fd64b4e7e4c1fe99913362623a3e",
+      "bytes": 3155328,
+      "bitwiseExact": true
+    },
+    {
+      "file": "three-tall-cliff-restaurant-frontages-with-projecting-red-wood-galleries-and-stepped-decorative-rooflines.glb",
+      "canonicalSHA256": "af642797eae12be64b5a2a3f8a765c7ce9b7397ad6e4bea32d9e9945895da9ca",
+      "independentFreshSHA256": "af642797eae12be64b5a2a3f8a765c7ce9b7397ad6e4bea32d9e9945895da9ca",
+      "bytes": 3134800,
+      "bitwiseExact": true
+    }
+  ]
+}

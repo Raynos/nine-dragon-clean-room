@@ -1,0 +1,122 @@
+[
+  {
+    "file": "six-occupied-stepped-market-houses-with-deep-open-shops-and-weathered-double-elevation-roofline.glb",
+    "sha256": "de07b803c1cc9acc840a0bd8b2f4c3e38d39fd64b4e7e4c1fe99913362623a3e",
+    "triangles": 20896,
+    "bytes": 3155328,
+    "materialPrimitives": 12,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -20.350000381469727,
+        0.0,
+        -4.590000152587891
+      ],
+      [
+        20.350000381469727,
+        25.8799991607666,
+        3.865000009536743
+      ]
+    ]
+  },
+  {
+    "file": "five-sector-curved-middle-tower-occupied-facade-cassettes-with-deep-window-rhythm-and-tier-bands.glb",
+    "sha256": "58c663040bcf0e3f45b38cb14598f3ebf1eb8fe4b0ded4741cca3533b3101d65",
+    "triangles": 38192,
+    "bytes": 4259376,
+    "materialPrimitives": 9,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.453462600708008,
+        0.0,
+        -5.080466270446777
+      ],
+      [
+        13.453462600708008,
+        19.75,
+        1.9561257362365723
+      ]
+    ]
+  },
+  {
+    "file": "three-tall-cliff-restaurant-frontages-with-projecting-red-wood-galleries-and-stepped-decorative-rooflines.glb",
+    "sha256": "af642797eae12be64b5a2a3f8a765c7ce9b7397ad6e4bea32d9e9945895da9ca",
+    "triangles": 18144,
+    "bytes": 3134800,
+    "materialPrimitives": 11,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.199999809265137,
+        0.0,
+        -4.949999809265137
+      ],
+      [
+        15.345000267028809,
+        20.969999313354492,
+        4.949999809265137
+      ]
+    ]
+  },
+  {
+    "file": "four-deep-architectural-arched-bay-chambers-with-one-true-through-passage-and-three-rear-shop-recesses.glb",
+    "sha256": "cb3037c87bd9c58657d5aee66f72ffddbecaeff088d512f3a515c9f489ca2a45",
+    "triangles": 2652,
+    "bytes": 1206232,
+    "materialPrimitives": 7,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.612478256225586,
+        0.0,
+        -6.842403888702393
+      ],
+      [
+        12.612478256225586,
+        8.829999923706055,
+        2.512016534805298
+      ]
+    ]
+  },
+  {
+    "file": "broad-four-level-shopping-arcade-podium-base-with-true-deep-lower-bays-and-roof-terrace.glb",
+    "sha256": "4b0dce3b2d0b9da3cf099f3da59eaeb2c6114da137020296a2e8890752edab13",
+    "triangles": 23100,
+    "bytes": 3394664,
+    "materialPrimitives": 10,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -17.524999618530273,
+        0.0,
+        -7.670000076293945
+      ],
+      [
+        17.524999618530273,
+        16.399765014648438,
+        7.559999942779541
+      ]
+    ]
+  }
+]
