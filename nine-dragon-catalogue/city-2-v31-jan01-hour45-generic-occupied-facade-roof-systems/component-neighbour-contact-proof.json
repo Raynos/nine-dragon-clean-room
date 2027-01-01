@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "three-storey-ivory-and-jade-clinic-street-skin-open-and-closed-bays.glb",
+      "actualSHA256": "fe4059520542e6a86291c0dc92d06d31d17717c09c380541057acb54611db956",
+      "positionWeldedActualMeshComponentCount": 165,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "four-tier-stepped-amber-occupied-tower-facade-cassette-with-gold-cross-spandrel.glb",
+      "actualSHA256": "5a3c10805d2c563a36de74c608850407d5bb869d72d023f7a78f1b8fea4d8160",
+      "positionWeldedActualMeshComponentCount": 108,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "seven-stepped-tiled-roof-banks-with-structural-eaves-and-red-ridges.glb",
+      "actualSHA256": "d371ec2c59b359f60a4b8382d9fe40c4da566845cce6894ef7dc30a209444abf",
+      "positionWeldedActualMeshComponentCount": 903,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "deep-twin-masonry-arch-workshop-arcade-four-recessed-rooms.glb",
+      "actualSHA256": "28e01ad341e868421f797c18fca5c0161c7df89ef1775b4327108f0739134bb1",
+      "positionWeldedActualMeshComponentCount": 49,
+      "maxConservativeNearestOtherComponentGapMetres": 0.015000343322753906,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "angular-two-wing-occupied-maker-shop-front-corner-and-covered-production-room.glb",
+      "actualSHA256": "cb04e98e91739447a681ae0a0150776a818b449cae46d1179c9041c799344ceb",
+      "positionWeldedActualMeshComponentCount": 147,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

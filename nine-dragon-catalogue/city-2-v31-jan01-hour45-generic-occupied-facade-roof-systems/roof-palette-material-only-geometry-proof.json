@@ -1,0 +1,40 @@
+{
+  "scope": "Generic source-independent model palette assignment only: actual triangle position, normal, UV and color tuples numerically exact after canonicalizing IEEE signed zero (raw tuple bytes may vary by material-index dedup grouping). Exact embedded map payload. No new family or installation.",
+  "before": {
+    "binary": "aa468d914f48ee77e3e18a7cd28dbbe70625c535d5c2e1d2f37bfad858d197ce",
+    "rawOrderedTriangleAttributeMultisetSHA256": "5e2dceeb0d008d0df9c920e31c172a694e8d477d776ddeaa85f6300e9dbc2275",
+    "numericallyExactOrderedTriangleAttributeMultisetSHA256CanonicalSignedZero": "25cecedc87c2f4d2cecf35cc94635dea01a287cf3f3f1bdf5e42cbe4f31a4ae4",
+    "exactPositionsTriangleMultisetSHA256": "56f032f6b8feea744d7596d5444fdd42243dcfcadfd944d1c00306a2870b0ec8",
+    "triangles": 30408,
+    "embeddedMapSHA256Set": [
+      "0760883a13c1bfe535e81dc59dcae2d1a78390e837059950721ba5825395e1ce",
+      "3de409767e01d1ea4ff24dab1eb367454b61e6ed81db5637c4023a4664ebab71",
+      "6c3510910527e6df0f2393138d77f4318f3ff10ac40e061a71c05276115d0875",
+      "7e44abdab8c0dbd19ee4d2ef4dc1dc5d1aea0cd04dd0b71ffd6707547bcf3abd",
+      "90d1a8a78d2980f8231190c9524021605d8587faff8344b54e364b658bafc21a",
+      "adfd4eb1e517a5a10b886387dd072be9d5759db01b9cdad5929461e2d25631e3",
+      "e50a9807ae0bbaf5efa9e48678cb6ba628ead050137f18376d068cd5ea90f5f6",
+      "e7047bed637819f969ff05ec334a0a6c58aeee04cddd0506c612243133e01b51",
+      "e9dc63e63352e9de3c59952da7b0e821056e2145bb8837a99020722324765f56"
+    ]
+  },
+  "after": {
+    "binary": "d371ec2c59b359f60a4b8382d9fe40c4da566845cce6894ef7dc30a209444abf",
+    "rawOrderedTriangleAttributeMultisetSHA256": "eb669e32b500f046fbfef2e7a014998ca1900c5b98c1d8e0a3988fda67d4d5fb",
+    "numericallyExactOrderedTriangleAttributeMultisetSHA256CanonicalSignedZero": "25cecedc87c2f4d2cecf35cc94635dea01a287cf3f3f1bdf5e42cbe4f31a4ae4",
+    "exactPositionsTriangleMultisetSHA256": "56f032f6b8feea744d7596d5444fdd42243dcfcadfd944d1c00306a2870b0ec8",
+    "triangles": 30408,
+    "embeddedMapSHA256Set": [
+      "0760883a13c1bfe535e81dc59dcae2d1a78390e837059950721ba5825395e1ce",
+      "3de409767e01d1ea4ff24dab1eb367454b61e6ed81db5637c4023a4664ebab71",
+      "6c3510910527e6df0f2393138d77f4318f3ff10ac40e061a71c05276115d0875",
+      "7e44abdab8c0dbd19ee4d2ef4dc1dc5d1aea0cd04dd0b71ffd6707547bcf3abd",
+      "90d1a8a78d2980f8231190c9524021605d8587faff8344b54e364b658bafc21a",
+      "adfd4eb1e517a5a10b886387dd072be9d5759db01b9cdad5929461e2d25631e3",
+      "e50a9807ae0bbaf5efa9e48678cb6ba628ead050137f18376d068cd5ea90f5f6",
+      "e7047bed637819f969ff05ec334a0a6c58aeee04cddd0506c612243133e01b51",
+      "e9dc63e63352e9de3c59952da7b0e821056e2145bb8837a99020722324765f56"
+    ]
+  },
+  "allTriangleAttributesNumericallyExactAndMapBytesExact": true
+}

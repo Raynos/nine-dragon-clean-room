@@ -1,0 +1,10 @@
+# Optional distance-contrast transport for existing city and existing bank
+
+Two independent material alternatives for an existing rendered scene, not new buildings, silhouettes, meshes, textures, or a game modification. This implementation is original generic math.
+
+- **Existing upper city**: derive a stable optical-path average from two smooth altitude-density profiles, gate 170–260m in, 720–900m out, and 175–190m minimum endpoint altitude. Keep the original emitted RGB contribution transported at the original effective transmission. Recompute the source's non-emitting atmospheric color at alternate base transmission; apply the original effective-transmission burn weight, and modify only non-emitting atmosphere/surface transport, preserving original stock exactly when amount is zero or outside scope.
+- **Existing distant static architecture**: at 300–800m smoothly reduce the original extinction exponent toward 0.12. Preserve the original transported additive emitting terms from both atmosphere and surface. Leave terminal/moving/decorative/non-static roles and foreground entirely untouched.
+- **Integration**: use only one alternate per original draw-role, with independent native-mask proof; do not infer a material role from final image RGB. Preserve original geometry, depth, near objects, native instance and batching data, original emitted terms, and untouched materials. Never apply these formulas to an undifferentiated screen-space image.
+- **Verification**: run node test.mjs to check the generic math on deterministic artificial data. An implementation in a game needs an actual original-source native stock A/B control, both amount-zero, candidate A/B, original restoration, independent actual role marker and original emitted-term audits. For two independent materials together, compare the combined exact raw native output to the disjoint union of independently tested raw replacements on an identical original stock frame.
+
+The generic test is not an actual game render, implementation, visual proof, performance benchmark, or license to activate a previously failed role.

@@ -1,0 +1,4 @@
+# One same-family corrective art revision
+This release contains only the revised lantern-stair structure. The other four generic canonical models remain byte-identical in the previous full bank; no additional design family is counted. The four vertical support columns are each one closed full-height component instead of geometrically overlapping pieces; actual front/oblique and 96-sample CPU render inspection verified the correction. Static visual art only: no project source data, placement, installed behavior or engineering claim.
+
+Reproduce all five models with Python 3, NumPy and Pillow via `python create_models.py`. The generator writes a full five-model manifest; then run `python verify_models.py` and `python verify_art_roles.py` for full-bank validation. The supplied canonical-full-bank-manifest records the expected full set. Only the revised GLB is supplied here.

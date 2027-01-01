@@ -1,0 +1,10 @@
+{
+  "scope": "Source-independent model-local design references, metres, right-handed glTF Y-up; not map placement, source fit, collision or navigation approval.",
+  "models": [
+    {"file": "three-storey-ivory-and-jade-clinic-street-skin-open-and-closed-bays.glb", "frontAxis": "+Z", "foundationDatumY": 0.0, "lowerEntryFloorY": 0.48, "intendedRole": "Three separate adjacent architectural street frontage bays with actual open left entry and central full-height gate; right entrance deliberately closed"},
+    {"file": "four-tier-stepped-amber-occupied-tower-facade-cassette-with-gold-cross-spandrel.glb", "frontAxis": "+Z", "foundationDatumY": 0.0, "floorRise": 4.82, "intendedRole": "Four setback complete local occupied floor cassette facings; do not treat rear openings as exterior windows or filled route"},
+    {"file": "seven-stepped-tiled-roof-banks-with-structural-eaves-and-red-ridges.glb", "roofAxis": "X", "supportDatumY": 0.01, "intendedRole": "Seven gabled roof panel banks, actual tile geometry over closed slope backing and timber framing"},
+    {"file": "deep-twin-masonry-arch-workshop-arcade-four-recessed-rooms.glb", "frontAxis": "+Z", "foundationDatumY": 0.0, "floorSurfaceY": 0.5, "intendedRole": "Two open masonry arch bays and clear covered workshop arcade before four open rear room portals"},
+    {"file": "angular-two-wing-occupied-maker-shop-front-corner-and-covered-production-room.glb", "frontAxis": "Mostly +Z, two independently angled wings", "foundationDatumY": 0.0, "localFloorY": 0.48, "intendedRole": "Two independent inhabited wing shells and open lower maker-shop front bays with fixed canopy and corner link"}
+  ]
+}

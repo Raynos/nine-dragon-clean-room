@@ -1,0 +1,22 @@
+{
+  "scope": "Generic same-family roof detail only: exact non-tile structural backing, framing, caps and eaves, verified as actual ordered position triangle multiset included in both actual exported binaries; exact bounds. Tile curvature and segmentation reduced. Vertex-color phase and material categorization may vary; no actual game integration/FPS.",
+  "canonicalSHA256": "d371ec2c59b359f60a4b8382d9fe40c4da566845cce6894ef7dc30a209444abf",
+  "lodSHA256": "338cf5e25db6b89c7a21251a816d200d34b2a53f7c230efecc63a52f99470f3c",
+  "canonicalTriangles": 30408,
+  "lodTriangles": 13776,
+  "trianglesReductionFraction": 0.5469613259668509,
+  "exactNonTileStructuralTriangles": 3192,
+  "allNonTileStructuralPositionTrianglesExactInBothActualGLBs": true,
+  "exactLocalBounds": [
+    [
+      -13.27,
+      0.010000000000000009,
+      -4.369702971369659
+    ],
+    [
+      13.27,
+      4.81,
+      4.347446036828714
+    ]
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic gorge housing, suspended walk, brick street terminal and station architectural assemblies. Standalone models only; local geometry checks do not imply gameplay, game placement or structural engineering.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 63672,
+  "closedPositiveConstructionComponents": 3868,
+  "localOpeningAndRouteChecks": 240,
+  "totalGLBBytes": 6366340,
+  "models": [
+    {
+      "file": "01-staggered-weathered-gorge-rear-housing-row.glb",
+      "sha256": "8e0ef832e8a48698260b425e43840ed7e705638ae19e6256539ad924904ea867",
+      "bytes": 3011636,
+      "triangles": 39012,
+      "closedPositiveConstructionComponents": 2465,
+      "genericLocalOpeningAndRouteChecks": 132,
+      "embeddedOriginalProceduralPBRMaps": 40,
+      "localBoundsM": [
+        [
+          -18.100000381469727,
+          0.0,
+          -4.800000190734863
+        ],
+        [
+          17.799999237060547,
+          24.104999542236328,
+          3.799999952316284
+        ]
+      ],
+      "actualGeometryDigest": "96d2d366784f2380ec031810d155b33f5cfbc9fe8613f676ba1492c888f7983d",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-upper-timber-houses-and-suspended-boardwalk.glb",
+      "sha256": "a26ec8381321159c6a7727f4826be3519c2fedae02591a9715a164b1f019f71f",
+      "bytes": 1218248,
+      "triangles": 9264,
+      "closedPositiveConstructionComponents": 476,
+      "genericLocalOpeningAndRouteChecks": 25,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -13.600000381469727,
+          0.0,
+          -5.800000190734863
+        ],
+        [
+          13.600000381469727,
+          10.4350004196167,
+          3.369999885559082
+        ]
+      ],
+      "actualGeometryDigest": "7642d65f9807171a7cdaf59678e37fe08ba3791ebcb8791264dd9198098c9b13",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-broad-brick-street-terminal-and-deep-rain-hood.glb",
+      "sha256": "ccfb061c0ced50201c4b32729ce593154924bf0420b176077266c221d6df9655",
+      "bytes": 422736,
+      "triangles": 1352,
+      "closedPositiveConstructionComponents": 54,
+      "genericLocalOpeningAndRouteChecks": 1,
+      "embeddedOriginalProceduralPBRMaps": 20,
+      "localBoundsM": [
+        [
+          -14.100000381469727,
+          0.0,
+          -4.539999961853027
+        ],
+        [
+          14.100000381469727,
+          8.274999618530273,
+          4.579999923706055
+        ]
+      ],
+      "actualGeometryDigest": "aa93fe55c4dc6d90ce7b7913846da2b4ebd0ee3d36c0d6806cf3b92ccf08b78c",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-rock-cut-hall-three-shafts-and-open-descent.glb",
+      "sha256": "c816baa1c17ccccdf45cdd5890fe7540710b4573110221b12510982c264cc02b",
+      "bytes": 491416,
+      "triangles": 2404,
+      "closedPositiveConstructionComponents": 145,
+      "genericLocalOpeningAndRouteChecks": 45,
+      "embeddedOriginalProceduralPBRMaps": 20,
+      "localBoundsM": [
+        [
+          -10.399999618530273,
+          0.0,
+          -7.309999942779541
+        ],
+        [
+          9.744999885559082,
+          8.200485229492188,
+          7.875
+        ]
+      ],
+      "actualGeometryDigest": "bde6661f558b31b6af071dbba52ad1a8c5b363721d166515a443391d5a04b176",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-monumental-glazed-ceramic-station-frontage.glb",
+      "sha256": "735059ac7abd1031432a00f6e7a272d6d5c81e5d7a95773af6671bda167968e1",
+      "bytes": 1222304,
+      "triangles": 11640,
+      "closedPositiveConstructionComponents": 728,
+      "genericLocalOpeningAndRouteChecks": 37,
+      "embeddedOriginalProceduralPBRMaps": 30,
+      "localBoundsM": [
+        [
+          -10.699999809265137,
+          0.0,
+          -5.425000190734863
+        ],
+        [
+          10.699999809265137,
+          24.325000762939453,
+          5.75
+        ]
+      ],
+      "actualGeometryDigest": "019eb24906a3985534586e2842f6af3a120d824549291d1dac1760b18f30dc6f",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "file": "seven-stepped-tiled-roof-banks-with-structural-eaves-and-red-ridges-lod2.glb",
+    "sha256": "338cf5e25db6b89c7a21251a816d200d34b2a53f7c230efecc63a52f99470f3c",
+    "components": 532,
+    "componentClosedPositiveVolume": true,
+    "triangles": 13776,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -13.27,
+        0.010000000000000009,
+        -4.369702971369659
+      ],
+      [
+        13.27,
+        4.81,
+        4.347446036828714
+      ]
+    ],
+    "bytes": 2093096,
+    "roles": {
+      "actual loadbearing lower tiled roof bank wall head": 14,
+      "actual eaves support structural timber plate": 14,
+      "actual solid continuous pitched tile backing shell": 14,
+      "actual separate slightly overlapping rounded closed fired-clay roof tile": 378,
+      "actual structural eave rain board at lower edge": 14,
+      "actual single mitered gable-end weathered timber fascia": 14,
+      "actual raised rounded clay ridge finishing roll": 7,
+      "actual weathered oxblood-painted horizontal ridge board": 14,
+      "actual heavy roof bearing rafter member under tile plane": 42,
+      "actual triangular roof lower tie member": 21
+    }
+  }
+]

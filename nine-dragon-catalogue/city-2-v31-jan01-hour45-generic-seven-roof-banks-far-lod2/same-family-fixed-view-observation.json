@@ -1,0 +1,37 @@
+{
+  "scope": "Observed actual standalone fixed local texture-aware CPU raster comparison. Native 720x600 RGB JPEGs independently downsampled with Lanczos to 260x216. Conservative estimated mask threshold max RGB difference from same-row corner background >18; this is not exact renderer coverage, no game FPS or source fit. Observed metrics, no retrospectively invented pass threshold.",
+  "views": [
+    {
+      "fixedLocalCamera": "front",
+      "maskedPixelsUnion": 4883,
+      "estimatedSilhouetteIoU": 0.9856645504812616,
+      "unionMeanMaximumRGB8Difference": 3.152570141306574,
+      "unionP95MaximumRGB8Difference": 8.0,
+      "unionP99MaximumRGB8Difference": 18.0
+    },
+    {
+      "fixedLocalCamera": "oblique",
+      "maskedPixelsUnion": 4965,
+      "estimatedSilhouetteIoU": 0.9856998992950654,
+      "unionMeanMaximumRGB8Difference": 3.4837865055387716,
+      "unionP95MaximumRGB8Difference": 9.0,
+      "unionP99MaximumRGB8Difference": 23.0
+    },
+    {
+      "fixedLocalCamera": "side",
+      "maskedPixelsUnion": 2273,
+      "estimatedSilhouetteIoU": 0.9863616366036075,
+      "unionMeanMaximumRGB8Difference": 4.377034755829301,
+      "unionP95MaximumRGB8Difference": 12.0,
+      "unionP99MaximumRGB8Difference": 19.2800000000002
+    },
+    {
+      "fixedLocalCamera": "rear",
+      "maskedPixelsUnion": 4852,
+      "estimatedSilhouetteIoU": 0.9717642209398186,
+      "unionMeanMaximumRGB8Difference": 3.4905193734542457,
+      "unionP95MaximumRGB8Difference": 9.0,
+      "unionP99MaximumRGB8Difference": 22.0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "seven-stepped-tiled-roof-banks-with-structural-eaves-and-red-ridges-lod2.glb",
+    "sha256": "338cf5e25db6b89c7a21251a816d200d34b2a53f7c230efecc63a52f99470f3c",
+    "triangles": 13776,
+    "bytes": 2093096,
+    "materialPrimitives": 12,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.270000457763672,
+        0.009999999776482582,
+        -4.3697028160095215
+      ],
+      [
+        13.270000457763672,
+        4.809999942779541,
+        4.347445964813232
+      ]
+    ]
+  }
+]

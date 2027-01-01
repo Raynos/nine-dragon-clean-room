@@ -1,0 +1,10 @@
+{
+  "cases": 16384,
+  "coveredCity": 994,
+  "coveredBank": 3570,
+  "untouched": 11820,
+  "nonzero": 4564,
+  "maxResidual": 4.440892098500626e-16,
+  "allNoopAndAlphaExact": true,
+  "scope": "Generic numerical test only; artificial inputs, no scene or original source data."
+}

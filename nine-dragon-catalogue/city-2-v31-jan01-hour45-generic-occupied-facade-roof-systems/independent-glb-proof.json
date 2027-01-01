@@ -1,0 +1,122 @@
+[
+  {
+    "file": "three-storey-ivory-and-jade-clinic-street-skin-open-and-closed-bays.glb",
+    "sha256": "fe4059520542e6a86291c0dc92d06d31d17717c09c380541057acb54611db956",
+    "triangles": 6120,
+    "bytes": 1175296,
+    "materialPrimitives": 6,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -9.414999961853027,
+        0.0,
+        -2.1050000190734863
+      ],
+      [
+        9.414999961853027,
+        12.800000190734863,
+        2.180000066757202
+      ]
+    ]
+  },
+  {
+    "file": "four-tier-stepped-amber-occupied-tower-facade-cassette-with-gold-cross-spandrel.glb",
+    "sha256": "5a3c10805d2c563a36de74c608850407d5bb869d72d023f7a78f1b8fea4d8160",
+    "triangles": 3760,
+    "bytes": 1216292,
+    "materialPrimitives": 7,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.994999885559082,
+        0.0,
+        -2.7899999618530273
+      ],
+      [
+        8.994999885559082,
+        19.280000686645508,
+        3.0450000762939453
+      ]
+    ]
+  },
+  {
+    "file": "seven-stepped-tiled-roof-banks-with-structural-eaves-and-red-ridges.glb",
+    "sha256": "d371ec2c59b359f60a4b8382d9fe40c4da566845cce6894ef7dc30a209444abf",
+    "triangles": 30408,
+    "bytes": 3966988,
+    "materialPrimitives": 12,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998211860657,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.270000457763672,
+        0.009999999776482582,
+        -4.3697028160095215
+      ],
+      [
+        13.270000457763672,
+        4.809999942779541,
+        4.347445964813232
+      ]
+    ]
+  },
+  {
+    "file": "deep-twin-masonry-arch-workshop-arcade-four-recessed-rooms.glb",
+    "sha256": "28e01ad341e868421f797c18fca5c0161c7df89ef1775b4327108f0739134bb1",
+    "triangles": 2124,
+    "bytes": 921388,
+    "materialPrimitives": 6,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -8.78499984741211,
+        0.0,
+        -4.125
+      ],
+      [
+        8.78499984741211,
+        9.375,
+        3.809999942779541
+      ]
+    ]
+  },
+  {
+    "file": "angular-two-wing-occupied-maker-shop-front-corner-and-covered-production-room.glb",
+    "sha256": "cb04e98e91739447a681ae0a0150776a818b449cae46d1179c9041c799344ceb",
+    "triangles": 5044,
+    "bytes": 2000368,
+    "materialPrimitives": 12,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.061540603637695,
+        0.0,
+        -7.067208290100098
+      ],
+      [
+        12.006084442138672,
+        13.5,
+        3.9587152004241943
+      ]
+    ]
+  }
+]

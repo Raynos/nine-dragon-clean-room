@@ -1,0 +1,2785 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "seven-stepped-tiled-roof-banks-with-structural-eaves-and-red-ridges-lod2.glb",
+      "actualSHA256": "338cf5e25db6b89c7a21251a816d200d34b2a53f7c230efecc63a52f99470f3c",
+      "tests": [
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -12.24,
+            5.5,
+            -2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -12.34,
+            0.25,
+            -2.7
+          ],
+          "localMax": [
+            -12.14,
+            1.02,
+            -2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -12.24,
+            5.5,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-patched-red-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -12.34,
+            0.25,
+            -1.3
+          ],
+          "localMax": [
+            -12.14,
+            1.02,
+            -1.0999999999999999
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -12.24,
+            5.5,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -12.34,
+            0.25,
+            1.0999999999999999
+          ],
+          "localMax": [
+            -12.14,
+            1.02,
+            1.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -12.24,
+            5.5,
+            2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -12.34,
+            0.25,
+            2.5
+          ],
+          "localMax": [
+            -12.14,
+            1.02,
+            2.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -11.34,
+            5.5,
+            -2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -11.44,
+            0.25,
+            -2.7
+          ],
+          "localMax": [
+            -11.24,
+            1.02,
+            -2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -11.34,
+            5.5,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -11.44,
+            0.25,
+            -1.3
+          ],
+          "localMax": [
+            -11.24,
+            1.02,
+            -1.0999999999999999
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -11.34,
+            5.5,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -11.44,
+            0.25,
+            1.0999999999999999
+          ],
+          "localMax": [
+            -11.24,
+            1.02,
+            1.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -11.34,
+            5.5,
+            2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -11.44,
+            0.25,
+            2.5
+          ],
+          "localMax": [
+            -11.24,
+            1.02,
+            2.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -10.44,
+            5.5,
+            -2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -10.54,
+            0.25,
+            -2.7
+          ],
+          "localMax": [
+            -10.34,
+            1.02,
+            -2.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -10.44,
+            5.5,
+            -1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -10.54,
+            0.25,
+            -1.3
+          ],
+          "localMax": [
+            -10.34,
+            1.02,
+            -1.0999999999999999
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -10.44,
+            5.5,
+            1.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -10.54,
+            0.25,
+            1.0999999999999999
+          ],
+          "localMax": [
+            -10.34,
+            1.02,
+            1.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -10.44,
+            5.5,
+            2.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -10.54,
+            0.25,
+            2.5
+          ],
+          "localMax": [
+            -10.34,
+            1.02,
+            2.7
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -8.459999999999999,
+            5.5,
+            -2.2583654879884634
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -8.559999999999999,
+            0.25,
+            -2.3583654879884635
+          ],
+          "localMax": [
+            -8.36,
+            1.02,
+            -2.1583654879884633
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -8.459999999999999,
+            5.5,
+            -0.858365487988463
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-deep-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -8.559999999999999,
+            0.25,
+            -0.958365487988463
+          ],
+          "localMax": [
+            -8.36,
+            1.02,
+            -0.758365487988463
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -8.459999999999999,
+            5.5,
+            1.541634512011537
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -8.559999999999999,
+            0.25,
+            1.4416345120115368
+          ],
+          "localMax": [
+            -8.36,
+            1.02,
+            1.641634512011537
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -8.459999999999999,
+            5.5,
+            2.941634512011537
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -8.559999999999999,
+            0.25,
+            2.8416345120115367
+          ],
+          "localMax": [
+            -8.36,
+            1.02,
+            3.041634512011537
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -7.56,
+            5.5,
+            -2.2583654879884634
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -7.659999999999999,
+            0.25,
+            -2.3583654879884635
+          ],
+          "localMax": [
+            -7.46,
+            1.02,
+            -2.1583654879884633
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -7.56,
+            5.5,
+            -0.858365487988463
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -7.659999999999999,
+            0.25,
+            -0.958365487988463
+          ],
+          "localMax": [
+            -7.46,
+            1.02,
+            -0.758365487988463
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -7.56,
+            5.5,
+            1.541634512011537
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -7.659999999999999,
+            0.25,
+            1.4416345120115368
+          ],
+          "localMax": [
+            -7.46,
+            1.02,
+            1.641634512011537
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -7.56,
+            5.5,
+            2.941634512011537
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -7.659999999999999,
+            0.25,
+            2.8416345120115367
+          ],
+          "localMax": [
+            -7.46,
+            1.02,
+            3.041634512011537
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -6.659999999999999,
+            5.5,
+            -2.2583654879884634
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-deep-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -6.759999999999999,
+            0.25,
+            -2.3583654879884635
+          ],
+          "localMax": [
+            -6.56,
+            1.02,
+            -2.1583654879884633
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -6.659999999999999,
+            5.5,
+            -0.858365487988463
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-deep-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -6.759999999999999,
+            0.25,
+            -0.958365487988463
+          ],
+          "localMax": [
+            -6.56,
+            1.02,
+            -0.758365487988463
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -6.659999999999999,
+            5.5,
+            1.541634512011537
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -6.759999999999999,
+            0.25,
+            1.4416345120115368
+          ],
+          "localMax": [
+            -6.56,
+            1.02,
+            1.641634512011537
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -6.659999999999999,
+            5.5,
+            2.941634512011537
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -6.759999999999999,
+            0.25,
+            2.8416345120115367
+          ],
+          "localMax": [
+            -6.56,
+            1.02,
+            3.041634512011537
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -4.68,
+            5.9,
+            -2.202553963171286
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -4.779999999999999,
+            0.65,
+            -2.302553963171286
+          ],
+          "localMax": [
+            -4.58,
+            1.42,
+            -2.1025539631712857
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -4.68,
+            5.9,
+            -0.8025539631712859
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -4.779999999999999,
+            0.65,
+            -0.9025539631712859
+          ],
+          "localMax": [
+            -4.58,
+            1.42,
+            -0.7025539631712859
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -4.68,
+            5.9,
+            1.597446036828714
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -4.779999999999999,
+            0.65,
+            1.497446036828714
+          ],
+          "localMax": [
+            -4.58,
+            1.42,
+            1.697446036828714
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -4.68,
+            5.9,
+            2.9974460368287144
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -4.779999999999999,
+            0.65,
+            2.8974460368287143
+          ],
+          "localMax": [
+            -4.58,
+            1.42,
+            3.0974460368287144
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -3.78,
+            5.9,
+            -2.202553963171286
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -3.88,
+            0.65,
+            -2.302553963171286
+          ],
+          "localMax": [
+            -3.6799999999999997,
+            1.42,
+            -2.1025539631712857
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -3.78,
+            5.9,
+            -0.8025539631712859
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -3.88,
+            0.65,
+            -0.9025539631712859
+          ],
+          "localMax": [
+            -3.6799999999999997,
+            1.42,
+            -0.7025539631712859
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -3.78,
+            5.9,
+            1.597446036828714
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -3.88,
+            0.65,
+            1.497446036828714
+          ],
+          "localMax": [
+            -3.6799999999999997,
+            1.42,
+            1.697446036828714
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -3.78,
+            5.9,
+            2.9974460368287144
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -3.88,
+            0.65,
+            2.8974460368287143
+          ],
+          "localMax": [
+            -3.6799999999999997,
+            1.42,
+            3.0974460368287144
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -2.88,
+            5.9,
+            -2.202553963171286
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -2.98,
+            0.65,
+            -2.302553963171286
+          ],
+          "localMax": [
+            -2.78,
+            1.42,
+            -2.1025539631712857
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -2.88,
+            5.9,
+            -0.8025539631712859
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -2.98,
+            0.65,
+            -0.9025539631712859
+          ],
+          "localMax": [
+            -2.78,
+            1.42,
+            -0.7025539631712859
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -2.88,
+            5.9,
+            1.597446036828714
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -2.98,
+            0.65,
+            1.497446036828714
+          ],
+          "localMax": [
+            -2.78,
+            1.42,
+            1.697446036828714
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -2.88,
+            5.9,
+            2.9974460368287144
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -2.98,
+            0.65,
+            2.8974460368287143
+          ],
+          "localMax": [
+            -2.78,
+            1.42,
+            3.0974460368287144
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -0.9,
+            5.9,
+            -2.4792592348161313
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -1.0,
+            0.65,
+            -2.5792592348161314
+          ],
+          "localMax": [
+            -0.8,
+            1.42,
+            -2.379259234816131
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -0.9,
+            5.9,
+            -1.0792592348161312
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -1.0,
+            0.65,
+            -1.1792592348161313
+          ],
+          "localMax": [
+            -0.8,
+            1.42,
+            -0.9792592348161312
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -0.9,
+            5.9,
+            1.3207407651838687
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -1.0,
+            0.65,
+            1.2207407651838686
+          ],
+          "localMax": [
+            -0.8,
+            1.42,
+            1.4207407651838688
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            -0.9,
+            5.9,
+            2.720740765183869
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -1.0,
+            0.65,
+            2.620740765183869
+          ],
+          "localMax": [
+            -0.8,
+            1.42,
+            2.820740765183869
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            0.0,
+            5.9,
+            -2.4792592348161313
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 13,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -0.1,
+            0.65,
+            -2.5792592348161314
+          ],
+          "localMax": [
+            0.1,
+            1.42,
+            -2.379259234816131
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            0.0,
+            5.9,
+            -1.0792592348161312
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 13,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -0.1,
+            0.65,
+            -1.1792592348161313
+          ],
+          "localMax": [
+            0.1,
+            1.42,
+            -0.9792592348161312
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            0.0,
+            5.9,
+            1.3207407651838687
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 13,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -0.1,
+            0.65,
+            1.2207407651838686
+          ],
+          "localMax": [
+            0.1,
+            1.42,
+            1.4207407651838688
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            0.0,
+            5.9,
+            2.720740765183869
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 13,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            -0.1,
+            0.65,
+            2.620740765183869
+          ],
+          "localMax": [
+            0.1,
+            1.42,
+            2.820740765183869
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            0.9,
+            5.9,
+            -2.4792592348161313
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-deep-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            0.8,
+            0.65,
+            -2.5792592348161314
+          ],
+          "localMax": [
+            1.0,
+            1.42,
+            -2.379259234816131
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            0.9,
+            5.9,
+            -1.0792592348161312
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-deep-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            0.8,
+            0.65,
+            -1.1792592348161313
+          ],
+          "localMax": [
+            1.0,
+            1.42,
+            -0.9792592348161312
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            0.9,
+            5.9,
+            1.3207407651838687
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            0.8,
+            0.65,
+            1.2207407651838686
+          ],
+          "localMax": [
+            1.0,
+            1.42,
+            1.4207407651838688
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            0.9,
+            5.9,
+            2.720740765183869
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-jade-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            0.8,
+            0.65,
+            2.620740765183869
+          ],
+          "localMax": [
+            1.0,
+            1.42,
+            2.820740765183869
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            2.88,
+            6.3,
+            -2.8569803141959422
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            2.78,
+            1.05,
+            -2.9569803141959423
+          ],
+          "localMax": [
+            2.98,
+            1.82,
+            -2.756980314195942
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            2.88,
+            6.3,
+            -1.4569803141959419
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-patched-red-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            2.78,
+            1.05,
+            -1.556980314195942
+          ],
+          "localMax": [
+            2.98,
+            1.82,
+            -1.3569803141959418
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            2.88,
+            6.3,
+            0.943019685804058
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            2.78,
+            1.05,
+            0.8430196858040581
+          ],
+          "localMax": [
+            2.98,
+            1.82,
+            1.0430196858040581
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            2.88,
+            6.3,
+            2.343019685804058
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            2.78,
+            1.05,
+            2.243019685804058
+          ],
+          "localMax": [
+            2.98,
+            1.82,
+            2.443019685804058
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            3.78,
+            6.3,
+            -2.8569803141959422
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            3.6799999999999997,
+            1.05,
+            -2.9569803141959423
+          ],
+          "localMax": [
+            3.88,
+            1.82,
+            -2.756980314195942
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            3.78,
+            6.3,
+            -1.4569803141959419
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            3.6799999999999997,
+            1.05,
+            -1.556980314195942
+          ],
+          "localMax": [
+            3.88,
+            1.82,
+            -1.3569803141959418
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            3.78,
+            6.3,
+            0.943019685804058
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            3.6799999999999997,
+            1.05,
+            0.8430196858040581
+          ],
+          "localMax": [
+            3.88,
+            1.82,
+            1.0430196858040581
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            3.78,
+            6.3,
+            2.343019685804058
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            3.6799999999999997,
+            1.05,
+            2.243019685804058
+          ],
+          "localMax": [
+            3.88,
+            1.82,
+            2.443019685804058
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            4.68,
+            6.3,
+            -2.8569803141959422
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-patched-red-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            4.58,
+            1.05,
+            -2.9569803141959423
+          ],
+          "localMax": [
+            4.779999999999999,
+            1.82,
+            -2.756980314195942
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            4.68,
+            6.3,
+            -1.4569803141959419
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-patched-red-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            4.58,
+            1.05,
+            -1.556980314195942
+          ],
+          "localMax": [
+            4.779999999999999,
+            1.82,
+            -1.3569803141959418
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            4.68,
+            6.3,
+            0.943019685804058
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            4.58,
+            1.05,
+            0.8430196858040581
+          ],
+          "localMax": [
+            4.779999999999999,
+            1.82,
+            1.0430196858040581
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            4.68,
+            6.3,
+            2.343019685804058
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-old-russet-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            4.58,
+            1.05,
+            2.243019685804058
+          ],
+          "localMax": [
+            4.779999999999999,
+            1.82,
+            2.443019685804058
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            6.659999999999999,
+            6.3,
+            -3.019702971369659
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            6.56,
+            1.05,
+            -3.119702971369659
+          ],
+          "localMax": [
+            6.759999999999999,
+            1.82,
+            -2.919702971369659
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            6.659999999999999,
+            6.3,
+            -1.6197029713696587
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-worn-ocher-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            6.56,
+            1.05,
+            -1.7197029713696588
+          ],
+          "localMax": [
+            6.759999999999999,
+            1.82,
+            -1.5197029713696586
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            6.659999999999999,
+            6.3,
+            0.7802970286303412
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            6.56,
+            1.05,
+            0.6802970286303412
+          ],
+          "localMax": [
+            6.759999999999999,
+            1.82,
+            0.8802970286303412
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            6.659999999999999,
+            6.3,
+            2.180297028630341
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            6.56,
+            1.05,
+            2.080297028630341
+          ],
+          "localMax": [
+            6.759999999999999,
+            1.82,
+            2.2802970286303412
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            7.56,
+            6.3,
+            -3.019702971369659
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            7.46,
+            1.05,
+            -3.119702971369659
+          ],
+          "localMax": [
+            7.659999999999999,
+            1.82,
+            -2.919702971369659
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            7.56,
+            6.3,
+            -1.6197029713696587
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            7.46,
+            1.05,
+            -1.7197029713696588
+          ],
+          "localMax": [
+            7.659999999999999,
+            1.82,
+            -1.5197029713696586
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            7.56,
+            6.3,
+            0.7802970286303412
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            7.46,
+            1.05,
+            0.6802970286303412
+          ],
+          "localMax": [
+            7.659999999999999,
+            1.82,
+            0.8802970286303412
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            7.56,
+            6.3,
+            2.180297028630341
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-worn-ocher-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            7.46,
+            1.05,
+            2.080297028630341
+          ],
+          "localMax": [
+            7.659999999999999,
+            1.82,
+            2.2802970286303412
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            8.459999999999999,
+            6.3,
+            -3.019702971369659
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            8.36,
+            1.05,
+            -3.119702971369659
+          ],
+          "localMax": [
+            8.559999999999999,
+            1.82,
+            -2.919702971369659
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            8.459999999999999,
+            6.3,
+            -1.6197029713696587
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            8.36,
+            1.05,
+            -1.7197029713696588
+          ],
+          "localMax": [
+            8.559999999999999,
+            1.82,
+            -1.5197029713696586
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            8.459999999999999,
+            6.3,
+            0.7802970286303412
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            8.36,
+            1.05,
+            0.6802970286303412
+          ],
+          "localMax": [
+            8.559999999999999,
+            1.82,
+            0.8802970286303412
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            8.459999999999999,
+            6.3,
+            2.180297028630341
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-aged-honey-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            8.36,
+            1.05,
+            2.080297028630341
+          ],
+          "localMax": [
+            8.559999999999999,
+            1.82,
+            2.2802970286303412
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            10.44,
+            6.7,
+            -2.831287927891008
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            10.34,
+            1.4500000000000002,
+            -2.9312879278910082
+          ],
+          "localMax": [
+            10.54,
+            2.22,
+            -2.731287927891008
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            10.44,
+            6.7,
+            -1.431287927891008
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            10.34,
+            1.4500000000000002,
+            -1.531287927891008
+          ],
+          "localMax": [
+            10.54,
+            2.22,
+            -1.331287927891008
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            10.44,
+            6.7,
+            0.9687120721089919
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            10.34,
+            1.4500000000000002,
+            0.8687120721089919
+          ],
+          "localMax": [
+            10.54,
+            2.22,
+            1.068712072108992
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            10.44,
+            6.7,
+            2.368712072108992
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-deep-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            10.34,
+            1.4500000000000002,
+            2.268712072108992
+          ],
+          "localMax": [
+            10.54,
+            2.22,
+            2.468712072108992
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            11.34,
+            6.7,
+            -2.831287927891008
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            11.24,
+            1.4500000000000002,
+            -2.9312879278910082
+          ],
+          "localMax": [
+            11.44,
+            2.22,
+            -2.731287927891008
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            11.34,
+            6.7,
+            -1.431287927891008
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            11.24,
+            1.4500000000000002,
+            -1.531287927891008
+          ],
+          "localMax": [
+            11.44,
+            2.22,
+            -1.331287927891008
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            11.34,
+            6.7,
+            0.9687120721089919
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            11.24,
+            1.4500000000000002,
+            0.8687120721089919
+          ],
+          "localMax": [
+            11.44,
+            2.22,
+            1.068712072108992
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            11.34,
+            6.7,
+            2.368712072108992
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 10,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            11.24,
+            1.4500000000000002,
+            2.268712072108992
+          ],
+          "localMax": [
+            11.44,
+            2.22,
+            2.468712072108992
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            12.24,
+            6.7,
+            -2.831287927891008
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-deep-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            12.14,
+            1.4500000000000002,
+            -2.9312879278910082
+          ],
+          "localMax": [
+            12.34,
+            2.22,
+            -2.731287927891008
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            12.24,
+            6.7,
+            -1.431287927891008
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-deep-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            12.14,
+            1.4500000000000002,
+            -1.531287927891008
+          ],
+          "localMax": [
+            12.34,
+            2.22,
+            -1.331287927891008
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            12.24,
+            6.7,
+            0.9687120721089919
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            12.14,
+            1.4500000000000002,
+            0.8687120721089919
+          ],
+          "localMax": [
+            12.34,
+            2.22,
+            1.068712072108992
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual weathered closed roof slopes overhead across each bank",
+          "localOrigin": [
+            12.24,
+            6.7,
+            2.368712072108992
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.8,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "roof-weathered-blue-tile",
+          "passed": true
+        },
+        {
+          "test": "actual open roof-bay volume below lower tie",
+          "localMin": [
+            12.14,
+            1.4500000000000002,
+            2.268712072108992
+          ],
+          "localMax": [
+            12.34,
+            2.22,
+            2.468712072108992
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

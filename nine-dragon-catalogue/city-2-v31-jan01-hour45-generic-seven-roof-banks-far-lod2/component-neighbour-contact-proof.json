@@ -1,0 +1,14 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "seven-stepped-tiled-roof-banks-with-structural-eaves-and-red-ridges-lod2.glb",
+      "actualSHA256": "338cf5e25db6b89c7a21251a816d200d34b2a53f7c230efecc63a52f99470f3c",
+      "positionWeldedActualMeshComponentCount": 525,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}
