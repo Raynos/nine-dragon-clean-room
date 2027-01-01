@@ -1,0 +1,121 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "testedExactCurrentSourceEyesReaims": 11,
+  "testedOriginalAuthoredControls": 4,
+  "allProtectedSampleGeometryLampRGBExact": true,
+  "allOffTargetNativePositionRGBExact": true,
+  "sumAcrossSeparateFrames": {
+    "stockTargetVisiblePixels": 81247,
+    "exactGuardScreenPixels": 59670,
+    "recessGeomPixels": 7448,
+    "fullFrameSignificantChangePixels": 4333
+  },
+  "finalEvidence": [
+    {
+      "source": "reaim/1059-zone-bird-market",
+      "stockTargetVisiblePixels": 8175,
+      "exactGuardScreenPixels": 5601,
+      "recessGeomPixels": 816,
+      "fullFrameSignificantChangePixels": 615
+    },
+    {
+      "source": "reaim/1425-golden-bridges",
+      "stockTargetVisiblePixels": 11319,
+      "exactGuardScreenPixels": 8308,
+      "recessGeomPixels": 1176,
+      "fullFrameSignificantChangePixels": 717
+    },
+    {
+      "source": "reaim/1425-zone-foundry",
+      "stockTargetVisiblePixels": 5133,
+      "exactGuardScreenPixels": 3423,
+      "recessGeomPixels": 725,
+      "fullFrameSignificantChangePixels": 352
+    },
+    {
+      "source": "reaim/1427-golden-bridges",
+      "stockTargetVisiblePixels": 23396,
+      "exactGuardScreenPixels": 17257,
+      "recessGeomPixels": 2202,
+      "fullFrameSignificantChangePixels": 1208
+    },
+    {
+      "source": "reaim/1443-golden-bridges",
+      "stockTargetVisiblePixels": 15461,
+      "exactGuardScreenPixels": 11491,
+      "recessGeomPixels": 1247,
+      "fullFrameSignificantChangePixels": 825
+    },
+    {
+      "source": "reaim/1668-zone-floating-market",
+      "stockTargetVisiblePixels": 1468,
+      "exactGuardScreenPixels": 1145,
+      "recessGeomPixels": 53,
+      "fullFrameSignificantChangePixels": 15
+    },
+    {
+      "source": "reaim/5052-golden-bridges",
+      "stockTargetVisiblePixels": 10265,
+      "exactGuardScreenPixels": 7839,
+      "recessGeomPixels": 763,
+      "fullFrameSignificantChangePixels": 376
+    },
+    {
+      "source": "reaim/5053-zone-coffin-row",
+      "stockTargetVisiblePixels": 5851,
+      "exactGuardScreenPixels": 4473,
+      "recessGeomPixels": 460,
+      "fullFrameSignificantChangePixels": 209
+    },
+    {
+      "source": "reaim/805-golden-train-bridge",
+      "stockTargetVisiblePixels": 87,
+      "exactGuardScreenPixels": 63,
+      "recessGeomPixels": 3,
+      "fullFrameSignificantChangePixels": 9
+    },
+    {
+      "source": "reaim/806-zone-red-door",
+      "stockTargetVisiblePixels": 30,
+      "exactGuardScreenPixels": 19,
+      "recessGeomPixels": 1,
+      "fullFrameSignificantChangePixels": 4
+    },
+    {
+      "source": "reaim/895-golden-train-bridge",
+      "stockTargetVisiblePixels": 62,
+      "exactGuardScreenPixels": 51,
+      "recessGeomPixels": 2,
+      "fullFrameSignificantChangePixels": 3
+    },
+    {
+      "source": "zone/bird-market",
+      "stockTargetVisiblePixels": 0,
+      "exactGuardScreenPixels": 0,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 0
+    },
+    {
+      "source": "golden/bridges",
+      "stockTargetVisiblePixels": 0,
+      "exactGuardScreenPixels": 0,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 0
+    },
+    {
+      "source": "zone/coffin-row",
+      "stockTargetVisiblePixels": 0,
+      "exactGuardScreenPixels": 0,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 0
+    },
+    {
+      "source": "zone/foundry",
+      "stockTargetVisiblePixels": 0,
+      "exactGuardScreenPixels": 0,
+      "recessGeomPixels": 0,
+      "fullFrameSignificantChangePixels": 0
+    }
+  ],
+  "scope": "Offline CPU current source native base mesh and shade proxies; target-only reaim retains exact authored eye/hero/original FOV, no zoom. Original controls zero selected targets. Not gameplay."
+}

@@ -1,0 +1,58 @@
+{
+  "source": "reaim/805-golden-train-bridge",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "reaim/805-golden-train-bridge",
+    "kind": "same current source authored eye/hero and original FOV, target-only reaim",
+    "hero": null,
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      142.92158467450045,
+      95.47868597543881,
+      52.564327578274934
+    ],
+    "fov": 54,
+    "sourceOriginalTarget": [
+      0,
+      270,
+      -120
+    ],
+    "sourceAuthoredLensId": "golden/train-bridge"
+  },
+  "eye": [
+    70,
+    290,
+    60
+  ],
+  "at": [
+    142.92158467450045,
+    95.47868597543881,
+    52.564327578274934
+  ],
+  "fov": 54,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 393869,
+  "vertices": 852711,
+  "cells": 70,
+  "nearTarget": 0,
+  "farTarget": 424,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Same current authored source eye/hero target-only reaim + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

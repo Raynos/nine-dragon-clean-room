@@ -1,0 +1,81 @@
+{
+  "source": "reaim/806-zone-red-door",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "reaim/806-zone-red-door",
+    "kind": "same current source authored eye/hero and original FOV, target-only reaim",
+    "mark": "red-door/south",
+    "feet": {
+      "x": 176.34545000000003,
+      "y": 192.05,
+      "z": 62.721450000000004
+    },
+    "headingDegrees": 90,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      170.37220385635294,
+      194.389484998911,
+      63.34144345136152
+    ],
+    "target": [
+      112.27217729962047,
+      95.41393129285466,
+      17.83428233655559
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,2,4",
+      "6,2,5",
+      "6,3,4",
+      "6,3,5",
+      "7,2,5",
+      "7,3,4",
+      "7,3,5"
+    ],
+    "stockSolids": 10949,
+    "fov": 52,
+    "sourceOriginalTarget": [
+      190.17756523118436,
+      191.6060229797097,
+      63.34144345136153
+    ],
+    "sourceAuthoredLensId": "zone/red-door"
+  },
+  "eye": [
+    170.37220385635294,
+    194.389484998911,
+    63.34144345136152
+  ],
+  "at": [
+    112.27217729962047,
+    95.41393129285466,
+    17.83428233655559
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 469495,
+  "vertices": 1024689,
+  "cells": 65,
+  "nearTarget": 0,
+  "farTarget": 480,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Same current authored source eye/hero target-only reaim + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

@@ -1,0 +1,2 @@
+84609 triangles, 5599 raster candidates
+{'scope': 'Source stock raw SHA exact; all 26 H22 actual full CPU guard significant pixel centres mapped to exact selected source owners/faces. Edge differences are diagnostic (not promoted), no thresholds/holds broadened.', 'H22FullGuardSignificantPixels': 26, 'H23HeldFacePriorFullGuardSignificantPixels': 5, 'remainingUnheldPriorEdgeGuardSignificantPixels': 21, 'allPriorInteriorPixelsOnExactFourHeldFaces': True}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": 8,
+    "source": {
+      "piece": "12698",
+      "row": 248655,
+      "activePieceIndex": 12614,
+      "group": "1427",
+      "cell": "1,2,4",
+      "center": [
+        -160.594,
+        133.488,
+        47.723
+      ],
+      "half": [
+        1.589,
+        2.4875,
+        1.905
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.866801030184109,
+        "z": 0,
+        "w": 0.4986541627939823
+      },
+      "face": 0,
+      "paint": {
+        "as": 72,
+        "tint": 205,
+        "pitch": 2.9
+      },
+      "meshHash": "e96b7548a9f6d899563546ff64762d0fcfd878100e31d4e94fbfb2e804239ce9",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 146
+    },
+    "rejectedPocketCount": 3,
+    "minimumProjectedLocalArea": 0.0,
+    "reason": "Constrained triangulation zero/tiny projected local area or duplicate triangle; entire geometry held stock"
+  },
+  {
+    "id": 9,
+    "source": {
+      "piece": "12698",
+      "row": 248655,
+      "activePieceIndex": 12614,
+      "group": "1427",
+      "cell": "1,2,4",
+      "center": [
+        -160.594,
+        133.488,
+        47.723
+      ],
+      "half": [
+        1.589,
+        2.4875,
+        1.905
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.866801030184109,
+        "z": 0,
+        "w": 0.4986541627939823
+      },
+      "face": 1,
+      "paint": {
+        "as": 72,
+        "tint": 205,
+        "pitch": 2.9
+      },
+      "meshHash": "e96b7548a9f6d899563546ff64762d0fcfd878100e31d4e94fbfb2e804239ce9",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 146
+    },
+    "rejectedPocketCount": 3,
+    "minimumProjectedLocalArea": 0.0,
+    "reason": "Constrained triangulation zero/tiny projected local area or duplicate triangle; entire geometry held stock"
+  },
+  {
+    "id": 72,
+    "source": {
+      "piece": "12795",
+      "row": 248752,
+      "activePieceIndex": 12711,
+      "group": "1427",
+      "cell": "1,2,4",
+      "center": [
+        -164.957,
+        133.488,
+        55.512
+      ],
+      "half": [
+        1.587,
+        2.4875,
+        1.905
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.861283490456826,
+        "z": 0,
+        "w": 0.5081247377037519
+      },
+      "face": 0,
+      "paint": {
+        "as": 72,
+        "tint": 205,
+        "pitch": 2.9
+      },
+      "meshHash": "d78d68cb83b434f980d0800f7f1e9b62c5341bf081176ce121ac64318b8df321",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 152
+    },
+    "rejectedPocketCount": 3,
+    "minimumProjectedLocalArea": 0.0,
+    "reason": "Constrained triangulation zero/tiny projected local area or duplicate triangle; entire geometry held stock"
+  },
+  {
+    "id": 73,
+    "source": {
+      "piece": "12795",
+      "row": 248752,
+      "activePieceIndex": 12711,
+      "group": "1427",
+      "cell": "1,2,4",
+      "center": [
+        -164.957,
+        133.488,
+        55.512
+      ],
+      "half": [
+        1.587,
+        2.4875,
+        1.905
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.861283490456826,
+        "z": 0,
+        "w": 0.5081247377037519
+      },
+      "face": 1,
+      "paint": {
+        "as": 72,
+        "tint": 205,
+        "pitch": 2.9
+      },
+      "meshHash": "d78d68cb83b434f980d0800f7f1e9b62c5341bf081176ce121ac64318b8df321",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 152
+    },
+    "rejectedPocketCount": 3,
+    "minimumProjectedLocalArea": 0.0,
+    "reason": "Constrained triangulation zero/tiny projected local area or duplicate triangle; entire geometry held stock"
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "scope": "Synthetic finite half-float CPU arithmetic only; same browser fixed resolve function, no actual GPU observation.",
+  "exactMeanExample": [
+    0.4375,
+    0.5,
+    0.25,
+    1,
+    0.4375,
+    0.5,
+    0.25,
+    1,
+    0.4375,
+    0.5,
+    0.25,
+    1,
+    0.4375,
+    0.5,
+    0.25,
+    1
+  ],
+  "exampleLinearSHA256": "fac1ddea91ac6b9e566e189df90bf348a63bb97a2c483f6599d342ba60b24126",
+  "exampleRGBSHA256": "3d72e3b1f32934521c97070d2a69081ee69bafcf904c39506364a75663114bfc",
+  "largerSyntheticCases": [
+    {
+      "scale": 1,
+      "linearSHA256": "6afd3cc5cdeba6974bc1963a9d4772deb9c67e28b0e314cbc9f145315b9fd92f",
+      "rgbSHA256": "7b9d2338a8f6404d5707044fdadffeee63126777d21b772aadcb41e816907f9c",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "scale": 2,
+      "linearSHA256": "1fba791219812663478f3b494b383c5abb8dead3e8320d599d026d2e4c79b649",
+      "rgbSHA256": "c1556b54898a90b85fddac1c35ca5ca2e31d9bd80f9aa07d3eb1c480909d0daa",
+      "width": 32,
+      "height": 24
+    }
+  ],
+  "sourceWidth": 64,
+  "sourceHeight": 48,
+  "rawHalfSHA256": "48b77d5f7598789606f8d94fb311c08c6ba8ebc13594cfceece2b6a44d6b0c6e",
+  "nativeFixed2SampleCenters": [
+    [
+      0.25,
+      0.25
+    ],
+    [
+      0.75,
+      0.25
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.75,
+      0.75
+    ]
+  ],
+  "independentPythonFloat32AndRGBByteExact": true
+}

@@ -1,0 +1,243 @@
+{
+  "scope": "Source stock raw SHA exact; all 26 H22 actual full CPU guard significant pixel centres mapped to exact selected source owners/faces. Edge differences are diagnostic (not promoted), no thresholds/holds broadened.",
+  "H22FullGuardSignificantPixels": 26,
+  "H23HeldFacePriorFullGuardSignificantPixels": 5,
+  "remainingUnheldPriorEdgeGuardSignificantPixels": 21,
+  "allPriorInteriorPixelsOnExactFourHeldFaces": true,
+  "rows": [
+    {
+      "row": 194,
+      "column": 210,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 16,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 195,
+      "column": 210,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 23,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 196,
+      "column": 210,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 39,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 202,
+      "column": 257,
+      "piece": "27788",
+      "face": 5,
+      "peakChannelDelta": 15,
+      "priorInterior": false,
+      "H23FullFaceFallback": true
+    },
+    {
+      "row": 204,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 14,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 205,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 11,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 206,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 23,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 207,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 20,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 208,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 26,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 209,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 43,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 210,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 32,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 211,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 18,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 212,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 29,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 213,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 14,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 214,
+      "column": 211,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 9,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 224,
+      "column": 324,
+      "piece": "27781",
+      "face": 5,
+      "peakChannelDelta": 11,
+      "priorInterior": true,
+      "H23FullFaceFallback": true
+    },
+    {
+      "row": 226,
+      "column": 276,
+      "piece": "27788",
+      "face": 5,
+      "peakChannelDelta": 12,
+      "priorInterior": true,
+      "H23FullFaceFallback": true
+    },
+    {
+      "row": 231,
+      "column": 212,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 8,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 232,
+      "column": 212,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 10,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 234,
+      "column": 105,
+      "piece": "27869",
+      "face": 5,
+      "peakChannelDelta": 51,
+      "priorInterior": true,
+      "H23FullFaceFallback": true
+    },
+    {
+      "row": 235,
+      "column": 212,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 11,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 236,
+      "column": 212,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 10,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 237,
+      "column": 212,
+      "piece": "27788",
+      "face": 0,
+      "peakChannelDelta": 8,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 254,
+      "column": 11,
+      "piece": "27869",
+      "face": 0,
+      "peakChannelDelta": 15,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 255,
+      "column": 11,
+      "piece": "27869",
+      "face": 0,
+      "peakChannelDelta": 14,
+      "priorInterior": false,
+      "H23FullFaceFallback": false
+    },
+    {
+      "row": 279,
+      "column": 512,
+      "piece": "27672",
+      "face": 5,
+      "peakChannelDelta": 8,
+      "priorInterior": true,
+      "H23FullFaceFallback": true
+    }
+  ]
+}

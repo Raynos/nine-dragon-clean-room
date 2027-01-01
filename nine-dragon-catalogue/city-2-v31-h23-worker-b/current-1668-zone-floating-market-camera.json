@@ -1,0 +1,78 @@
+{
+  "source": "reaim/1668-zone-floating-market",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "reaim/1668-zone-floating-market",
+    "kind": "same current source authored eye/hero and original FOV, target-only reaim",
+    "mark": "floating-market/stop",
+    "feet": {
+      "x": -34.2,
+      "y": 64.08,
+      "z": -76.7
+    },
+    "headingDegrees": 119.99999999999999,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 5.235987755982988,
+    "eyes": [
+      -38.3473888342063,
+      66.30335076137531,
+      -73.58967196728217
+    ],
+    "target": [
+      69.53444990955747,
+      108.7260882703686,
+      -75.2754083933805
+    ],
+    "arm": 5.1974801521946254,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,0,2",
+      "3,0,3",
+      "3,1,2",
+      "3,1,3"
+    ],
+    "stockSolids": 3792,
+    "fov": 52,
+    "sourceOriginalTarget": [
+      -21.195442752471195,
+      63.519888742174004,
+      -83.49235265469787
+    ],
+    "sourceAuthoredLensId": "zone/floating-market"
+  },
+  "eye": [
+    -38.3473888342063,
+    66.30335076137531,
+    -73.58967196728217
+  ],
+  "at": [
+    69.53444990955747,
+    108.7260882703686,
+    -75.2754083933805
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 563524,
+  "vertices": 1210440,
+  "cells": 88,
+  "nearTarget": 24,
+  "farTarget": 260,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Same current authored source eye/hero target-only reaim + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

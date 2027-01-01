@@ -1,0 +1,65 @@
+{
+  "currentPin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "priorAuthoredEyesAndAimsExact": true,
+  "priorCameraHashes": [
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-a/publish/current-tea-hill-camera.json",
+      "sha256": "61c0c7712aafe8e0fffc8e8922537d7aef2b803bfa0ed6df073cd8fdd616969d"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-a/publish/current-carp-on-cables-camera.json",
+      "sha256": "33dbee0eaf5651100250a94bdbb0b8243902d90e92aed0f5ea09a21d5bdc915f"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-a/publish/current-goodnight-bridge-camera.json",
+      "sha256": "abf397cba656c5574ad220303c3a3f7c06c3fd670a01b85ef0248b2a78154076"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-a/publish/current-square-from-above-camera.json",
+      "sha256": "cc2ae976e7d22fef785bf2f7eaa785ab5af37da5ffe61a7ed05afeffb14fa66a"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-a/publish/current-whole-city-camera.json",
+      "sha256": "92efbef32e3d6ce9b0cc0b5edabfc42d1be5ac14ec244e6b4feb3bd483286e77"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-b/publish/current-tea-hill-camera.json",
+      "sha256": "457e3d357a3b0fdd9b111a28bc47f132aeb15d7583b4b32233d5c7315624718b"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-b/publish/current-carp-on-cables-camera.json",
+      "sha256": "21b60622c9f564bd07dd405a5f3c3ea7b2e1aeed8fbe9b4ce33ed7ee38a9bc0d"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-b/publish/current-own-window-camera.json",
+      "sha256": "4558edcfcfc7f454ab8fe93751f5dad044006249631bdd68714958ea493cfe0d"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-b/publish/current-goodnight-bridge-camera.json",
+      "sha256": "8f9d2292d50dcf175d530184b88f889de83a27959a12b250acc34f28547fd054"
+    },
+    {
+      "file": "/workspace/scratch/9d7164ac4279/nd2-v31-hour21-worker-b/publish/current-whole-city-camera.json",
+      "sha256": "a75c08e0836a9a53bc8d9c780fa254678cec238ee2c63d0a7c9a84bf20675c66"
+    }
+  ],
+  "rankHashes": {
+    "golden-whole-city.json": "7bbe34514b1f18426dea6a4af4447c75bc48294972215809b73a425cfb1b2934",
+    "zone-goodnight-bridge.json": "d55c6c0158a303b2d5fffa53ed74b21bf0df6f2b18758f40919af9bd28c5c4c4",
+    "golden-tea-hill.json": "e6314c45eae4963533c836d6e07a8ac173200043b0ca0cc702c433757ec59137"
+  },
+  "lenses": [
+    "inspection/whole-city-1889-1910",
+    "inspection/goodnight-bridge-3752-3764",
+    "inspection/tea-hill-2564-2696",
+    "golden/whole-city"
+  ],
+  "contextCells": [
+    "6,5,6",
+    "6,4,6",
+    "6,6,1",
+    "6,5,1",
+    "4,5,1",
+    "4,5,2"
+  ]
+}

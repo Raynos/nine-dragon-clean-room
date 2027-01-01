@@ -1,0 +1,38 @@
+{
+  "1427": {
+    "faces": 264,
+    "geometryFaces": 166,
+    "pockets": 371,
+    "pocketSurfaceM2": 805.4463256609317
+  },
+  "1443": {
+    "faces": 160,
+    "geometryFaces": 46,
+    "pockets": 84,
+    "pocketSurfaceM2": 117.91549702756679
+  },
+  "1668": {
+    "faces": 144,
+    "geometryFaces": 60,
+    "pockets": 114,
+    "pocketSurfaceM2": 210.74800922788748
+  },
+  "1425": {
+    "faces": 140,
+    "geometryFaces": 68,
+    "pockets": 152,
+    "pocketSurfaceM2": 289.5099015869242
+  },
+  "1059": {
+    "faces": 156,
+    "geometryFaces": 111,
+    "pockets": 199,
+    "pocketSurfaceM2": 331.2542481295109
+  },
+  "5053": {
+    "faces": 140,
+    "geometryFaces": 58,
+    "pockets": 75,
+    "pocketSurfaceM2": 71.2075012335701
+  }
+}
