@@ -1,0 +1,87 @@
+{
+  "scope": "Source-neutral model-local placement datums only; no source placement binding, game collision, or engineering approval.",
+  "up": "Y",
+  "unit": "m",
+  "models": [
+    {
+      "file": "four-low-industrial-shop-home-blocks-and-keeper-house-with-stepped-tin-roof-bank.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -21.75,
+          0.0,
+          -7.1000000000000005
+        ],
+        [
+          21.75,
+          12.475,
+          6.943123411572949
+        ]
+      ]
+    },
+    {
+      "file": "long-shallow-rock-cut-crafts-and-home-frontage-bank-with-two-true-recessed-passage-breaks.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -29.0,
+          0.0,
+          -3.815
+        ],
+        [
+          29.0,
+          8.855,
+          3.21
+        ]
+      ]
+    },
+    {
+      "file": "seven-narrow-stepped-occupied-cliff-street-homes-with-alternating-roofline-and-balcony-rhythm.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -26.95,
+          0.0,
+          -5.8999999999999995
+        ],
+        [
+          26.95,
+          23.065,
+          6.416378004134077
+        ]
+      ]
+    },
+    {
+      "file": "three-level-industrial-occupied-workers-wing-with-open-front-galleries-and-two-fixed-cross-links.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -14.64,
+          0.0,
+          -5.594999999999999
+        ],
+        [
+          14.64,
+          13.485,
+          9.25
+        ]
+      ]
+    },
+    {
+      "file": "curving-five-cassette-occupied-cliff-end-street-with-deep-terraced-stone-arcade-base.glb",
+      "originDatum": "local common mounting center on ground plane",
+      "localAABB": [
+        [
+          -25.2,
+          0.0,
+          -6.85
+        ],
+        [
+          25.2,
+          14.78,
+          6.0
+        ]
+      ]
+    }
+  ]
+}

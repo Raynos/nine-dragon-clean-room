@@ -1,0 +1,57 @@
+{
+  "scope": "Ten actual GLB visual views using embedded PBR, approximate CPU studio lighting and geometry shadows, no gameplay or photos included.",
+  "modelCount": 5,
+  "viewsReviewed": 10,
+  "reviewedActualBinaryHashes": [
+    {
+      "file": "jointed-coastal-promenade-and-mineral-seawall.glb",
+      "sha256": "e66ee53826034f996f5f33104285204758e8815865d2ddd1fab24f2260459918",
+      "frontVisiblePixels": 85925,
+      "obliqueVisiblePixels": 85985,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Weathered coastal promenade with connected retaining mineral wall, paved pedestrian route, drains and guarded lamp-bearing edge"
+    },
+    {
+      "file": "stacked-four-tier-civic-landmark-envelope.glb",
+      "sha256": "f677ba87e839e631e3123e99c567c776686913f10737f0035164e2aa1a266edb",
+      "frontVisiblePixels": 65322,
+      "obliqueVisiblePixels": 77724,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Vertically articulated four-tier civic landmark with terraced roof setbacks and static upper crown"
+    },
+    {
+      "file": "long-low-occupied-street-base-block-bank.glb",
+      "sha256": "6852733b3cf5fac8b106903615350c9d8b9adf88bda85a59cd23c673c954a002",
+      "frontVisiblePixels": 180411,
+      "obliqueVisiblePixels": 214240,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Long connected low occupied urban block bank with real vertical facade piers, projecting supported balconies and weathered mixed wall finishes"
+    },
+    {
+      "file": "tapered-static-hillside-relay-service-plinth.glb",
+      "sha256": "5cce234d8fab711c9043b5bfd14621254c5f5f46d7e89128289a8056ba7bf324",
+      "frontVisiblePixels": 56738,
+      "obliqueVisiblePixels": 61734,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Pair of tapered stationary service lattice masts on grounded mineral plinths beside service shelter"
+    },
+    {
+      "file": "static-port-container-apron-and-handling-yard.glb",
+      "sha256": "6644ad551a21d6a3c2dec0a119355f745809c87e67111dee15f51f5f5269ba42",
+      "frontVisiblePixels": 158546,
+      "obliqueVisiblePixels": 137893,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Fixed paved cargo apron with separated static container rows, supported modules and clear lanes"
+    }
+  ]
+}

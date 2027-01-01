@@ -1,0 +1,5 @@
+# Five independent occupied city-envelope systems
+
+This source-neutral original architecture bank contains a linked low industrial house row with a keeper dwelling, a rock-cut crafts frontage with true passage breaks, a seven-wing tall narrow occupied row, a three-level workers' wing with open galleries and fixed crossing decks, and a bent five-cassette cliff-end mixed-use row. Each is a complete independently authored modular local composition, not an original game source instance, copied geometry, or a new standalone city placement.
+
+Meshes use local metre units, opaque reflective panes physically inset in true segmented walls, deliberately varied facade colors, substantial weather coping, embedded procedural base color/normal/roughness-metallic textures and closed positive-volume individual structural elements. The independent QA proofs refer to actual GLB byte contents and local geometric apertures/first hits, not source placement, structural engineering, collision, hardware performance, installation or gameplay validation.

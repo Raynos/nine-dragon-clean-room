@@ -1,0 +1,122 @@
+[
+  {
+    "file": "four-low-industrial-shop-home-blocks-and-keeper-house-with-stepped-tin-roof-bank.glb",
+    "sha256": "2c3d0b587bdfdb469ba5a371c205b845b3c9bbbf6d7b795092952d25ec3f68dc",
+    "triangles": 17324,
+    "bytes": 2915780,
+    "materialPrimitives": 12,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -21.75,
+        0.0,
+        -7.099999904632568
+      ],
+      [
+        21.75,
+        12.475000381469727,
+        6.9431233406066895
+      ]
+    ]
+  },
+  {
+    "file": "long-shallow-rock-cut-crafts-and-home-frontage-bank-with-two-true-recessed-passage-breaks.glb",
+    "sha256": "785f8582b457c8f997078543c3001021f84a64bd46bf3d5cb2bb85ee35065dd8",
+    "triangles": 5732,
+    "bytes": 1668232,
+    "materialPrimitives": 11,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -29.0,
+        0.0,
+        -3.815000057220459
+      ],
+      [
+        29.0,
+        8.854999542236328,
+        3.2100000381469727
+      ]
+    ]
+  },
+  {
+    "file": "seven-narrow-stepped-occupied-cliff-street-homes-with-alternating-roofline-and-balcony-rhythm.glb",
+    "sha256": "54e505f52a45f6c324c922c39d0a47fd5f3f9dfc7d365f37826580be6d5eaa8a",
+    "triangles": 51876,
+    "bytes": 5748148,
+    "materialPrimitives": 14,
+    "embeddedTextures": 18,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -26.950000762939453,
+        0.0,
+        -5.900000095367432
+      ],
+      [
+        26.950000762939453,
+        23.065000534057617,
+        6.416378021240234
+      ]
+    ]
+  },
+  {
+    "file": "three-level-industrial-occupied-workers-wing-with-open-front-galleries-and-two-fixed-cross-links.glb",
+    "sha256": "7948b75641119dbb80c3679fe0371c96c7ed7639baa258273568cf8577e909cb",
+    "triangles": 13520,
+    "bytes": 2182560,
+    "materialPrimitives": 10,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.640000343322754,
+        0.0,
+        -5.59499979019165
+      ],
+      [
+        14.640000343322754,
+        13.484999656677246,
+        9.25
+      ]
+    ]
+  },
+  {
+    "file": "curving-five-cassette-occupied-cliff-end-street-with-deep-terraced-stone-arcade-base.glb",
+    "sha256": "54b8a3f3e68f5533a1fca37fba91158c5640f8002fbd49eb232ded342ccd83bd",
+    "triangles": 22548,
+    "bytes": 3304228,
+    "materialPrimitives": 16,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -25.200000762939453,
+        0.0,
+        -6.849999904632568
+      ],
+      [
+        25.200000762939453,
+        14.779999732971191,
+        6.0
+      ]
+    ]
+  }
+]

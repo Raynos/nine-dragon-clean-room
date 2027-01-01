@@ -1,0 +1,243 @@
+[
+  {
+    "file": "four-low-industrial-shop-home-blocks-and-keeper-house-with-stepped-tin-roof-bank.glb",
+    "sha256": "2c3d0b587bdfdb469ba5a371c205b845b3c9bbbf6d7b795092952d25ec3f68dc",
+    "components": 629,
+    "componentClosedPositiveVolume": true,
+    "triangles": 17324,
+    "materialPrimitives": 12,
+    "bounds": [
+      [
+        -21.75,
+        0.0,
+        -7.1000000000000005
+      ],
+      [
+        21.75,
+        12.475,
+        6.943123411572949
+      ]
+    ],
+    "bytes": 2915780,
+    "roles": {
+      "actual full common substrate under linked low street envelopes": 1,
+      "actual separate occupied building mounting floor base": 4,
+      "actual sectioned facade wall": 154,
+      "actual deep opaque lower street service door/shutter": 8,
+      "actual lower separate thick jamb": 16,
+      "actual independent wide projecting lower weather hood slab": 4,
+      "actual broad colored hood fascia directly over ground trade bay": 4,
+      "actual continuous lower-to-upper facade color belt": 4,
+      "actual opaque recessed rear ground service shutter": 8,
+      "actual physical inset opaque reflective pane": 28,
+      "actual separate thick vertical window mullion": 84,
+      "actual deep distinct horizontal top window head": 28,
+      "actual thick projected weather sill": 28,
+      "actual exterior continuous floor separation cast sill band": 14,
+      "actual separate structural side wall aperture partition": 68,
+      "actual separate externally visible side inset pane": 28,
+      "actual separate end-wall mullion": 84,
+      "actual separate end-wall sill": 28,
+      "actual full upper roof supporting concrete slab": 4,
+      "actual distinct complete weather roof physically closed pitched panel": 8,
+      "actual distinct complete weather roof actual continuous ridge trim": 4,
+      "actual closed opaque occupied envelope gable end below pitched roof": 8,
+      "actual contrasting projecting roof edge board": 8,
+      "actual fixed rectangular roof ventilation housing on upper slope": 2,
+      "actual heavy weathered roof vent hood cap": 2
+    }
+  },
+  {
+    "file": "long-shallow-rock-cut-crafts-and-home-frontage-bank-with-two-true-recessed-passage-breaks.glb",
+    "sha256": "785f8582b457c8f997078543c3001021f84a64bd46bf3d5cb2bb85ee35065dd8",
+    "components": 207,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5732,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -29.0,
+        0.0,
+        -3.815
+      ],
+      [
+        29.0,
+        8.855,
+        3.21
+      ]
+    ],
+    "bytes": 1668232,
+    "roles": {
+      "actual continuous wet mineral bearing foot to cliff frontage": 1,
+      "actual thick back mineral retaining cheek enclosing rock-cut front bay": 5,
+      "actual sectioned facade wall": 70,
+      "actual deep separate opaque crafts shop closure or household door": 10,
+      "actual integral separate heavy rear-cut frontage timber jamb": 20,
+      "actual projecting upper crafts shop header facia": 10,
+      "actual physical inset opaque reflective pane": 10,
+      "actual separate thick vertical window mullion": 30,
+      "actual deep distinct horizontal top window head": 10,
+      "actual thick projected weather sill": 10,
+      "actual closed stone return cheek supporting roof of rock-cut bay": 10,
+      "actual broad continuous mineral slab overcut roof": 5,
+      "actual deep upper colored roof edging and exposed occupied wall weather belt": 5,
+      "actual full colored projecting trade weather canopy": 5,
+      "actual fixed over-passage mineral load transfer slab": 2,
+      "actual diagonal structural tie of passage over-head slab": 2,
+      "actual opposite diagonal structural tie of passage over-head slab": 2
+    }
+  },
+  {
+    "file": "seven-narrow-stepped-occupied-cliff-street-homes-with-alternating-roofline-and-balcony-rhythm.glb",
+    "sha256": "54e505f52a45f6c324c922c39d0a47fd5f3f9dfc7d365f37826580be6d5eaa8a",
+    "components": 1863,
+    "componentClosedPositiveVolume": true,
+    "triangles": 51876,
+    "materialPrimitives": 14,
+    "bounds": [
+      [
+        -26.95,
+        0.0,
+        -5.8999999999999995
+      ],
+      [
+        26.95,
+        23.065,
+        6.416378004134077
+      ]
+    ],
+    "bytes": 5748148,
+    "roles": {
+      "actual long common stone mounting plate beneath close tall narrow house row": 1,
+      "actual separate occupied building mounting floor base": 7,
+      "actual sectioned facade wall": 518,
+      "actual deep opaque lower street service door/shutter": 14,
+      "actual lower separate thick jamb": 28,
+      "actual independent wide projecting lower weather hood slab": 7,
+      "actual broad colored hood fascia directly over ground trade bay": 7,
+      "actual continuous lower-to-upper facade color belt": 7,
+      "actual opaque recessed rear ground service shutter": 14,
+      "actual physical inset opaque reflective pane": 120,
+      "actual separate thick vertical window mullion": 360,
+      "actual deep distinct horizontal top window head": 120,
+      "actual thick projected weather sill": 120,
+      "actual exterior continuous floor separation cast sill band": 60,
+      "actual broad occupied external gallery balcony bearing plate": 16,
+      "balcony upper handrail": 16,
+      "balcony lower rail": 16,
+      "balcony baluster": 122,
+      "balcony newel": 32,
+      "actual separate structural side wall aperture partition": 52,
+      "actual separate externally visible side inset pane": 32,
+      "actual separate end-wall mullion": 96,
+      "actual separate end-wall sill": 32,
+      "actual full upper roof supporting concrete slab": 7,
+      "actual distinct complete weather roof physically closed pitched panel": 8,
+      "actual distinct complete weather roof actual continuous ridge trim": 4,
+      "actual closed opaque occupied envelope gable end below pitched roof": 8,
+      "actual contrasting projecting roof edge board": 8,
+      "actual solid opaque internal party wall": 10,
+      "actual raised colored weather parapet edge": 6,
+      "actual upper occupied house roof utility enclosure on existing generic local cap": 3,
+      "actual opaque narrow roof service louver panel": 9,
+      "actual colored closed utility roof cap": 3
+    }
+  },
+  {
+    "file": "three-level-industrial-occupied-workers-wing-with-open-front-galleries-and-two-fixed-cross-links.glb",
+    "sha256": "7948b75641119dbb80c3679fe0371c96c7ed7639baa258273568cf8577e909cb",
+    "components": 484,
+    "componentClosedPositiveVolume": true,
+    "triangles": 13520,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -14.64,
+        0.0,
+        -5.594999999999999
+      ],
+      [
+        14.64,
+        13.485,
+        9.25
+      ]
+    ],
+    "bytes": 2182560,
+    "roles": {
+      "actual broad local industrial workers wing mounting foundation": 1,
+      "actual fully continuous industrial work-gallery level bearing slab": 3,
+      "actual sectioned facade wall": 99,
+      "actual physically recessed opaque worker room pane": 12,
+      "actual separate painted industry front frame jamb": 36,
+      "actual separate substantial lower weather sill": 18,
+      "actual deep opaque workroom entry leaf within real wall recess": 6,
+      "actual physical inset opaque reflective pane": 15,
+      "actual separate thick vertical window mullion": 45,
+      "actual deep distinct horizontal top window head": 15,
+      "actual thick projected weather sill": 15,
+      "actual solid deep external wing end wall": 6,
+      "actual external open work-gallery front walkway bearing floor": 3,
+      "actual continuous broad colored underside of front workers gallery transfer beam": 3,
+      "actual fixed open front gallery vertical steel bearing support": 15,
+      "balcony upper handrail": 9,
+      "balcony lower rail": 9,
+      "balcony baluster": 149,
+      "balcony newel": 18,
+      "actual fixed industrial worker crossing link deck extending out of gallery": 2,
+      "actual resting foundation stripe under low fixed worker crossing link": 1,
+      "actual fixed diagonal elevated link strut from occupied front structure": 2,
+      "actual broad occupied whole wing flat roof plate": 1,
+      "actual coherent raised industrial wing colored roof screen parapet": 1
+    }
+  },
+  {
+    "file": "curving-five-cassette-occupied-cliff-end-street-with-deep-terraced-stone-arcade-base.glb",
+    "sha256": "54b8a3f3e68f5533a1fca37fba91158c5640f8002fbd49eb232ded342ccd83bd",
+    "components": 805,
+    "componentClosedPositiveVolume": true,
+    "triangles": 22548,
+    "materialPrimitives": 16,
+    "bounds": [
+      [
+        -25.2,
+        0.0,
+        -6.85
+      ],
+      [
+        25.2,
+        14.78,
+        6.0
+      ]
+    ],
+    "bytes": 3304228,
+    "roles": {
+      "actual continuous curving heavy structural roadway terrace mounting plate": 1,
+      "actual separate occupied building mounting floor base": 5,
+      "actual sectioned facade wall": 238,
+      "actual deep opaque lower street service door/shutter": 10,
+      "actual lower separate thick jamb": 20,
+      "actual continuous lower-to-upper facade color belt": 5,
+      "actual opaque recessed rear ground service shutter": 10,
+      "actual physical inset opaque reflective pane": 48,
+      "actual separate thick vertical window mullion": 144,
+      "actual deep distinct horizontal top window head": 48,
+      "actual thick projected weather sill": 48,
+      "actual exterior continuous floor separation cast sill band": 24,
+      "actual broad occupied external gallery balcony bearing plate": 7,
+      "balcony upper handrail": 7,
+      "balcony lower rail": 7,
+      "balcony baluster": 68,
+      "balcony newel": 14,
+      "actual separate structural side wall aperture partition": 18,
+      "actual separate externally visible side inset pane": 8,
+      "actual separate end-wall mullion": 24,
+      "actual separate end-wall sill": 8,
+      "actual solid opaque internal party wall": 8,
+      "actual full upper roof supporting concrete slab": 5,
+      "actual raised colored weather parapet edge": 10,
+      "actual broad opaque roof inset ceramic upper front wall band": 5,
+      "actual continuous raised cream stone weather coping above ceramic roof edge": 5,
+      "actual thick independent stone pier head at outer front terrace mounting edge": 10
+    }
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "four-low-industrial-shop-home-blocks-and-keeper-house-with-stepped-tin-roof-bank.glb",
+      "actualSHA256": "2c3d0b587bdfdb469ba5a371c205b845b3c9bbbf6d7b795092952d25ec3f68dc",
+      "positionWeldedActualMeshComponentCount": 445,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-shallow-rock-cut-crafts-and-home-frontage-bank-with-two-true-recessed-passage-breaks.glb",
+      "actualSHA256": "785f8582b457c8f997078543c3001021f84a64bd46bf3d5cb2bb85ee35065dd8",
+      "positionWeldedActualMeshComponentCount": 147,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "seven-narrow-stepped-occupied-cliff-street-homes-with-alternating-roofline-and-balcony-rhythm.glb",
+      "actualSHA256": "54e505f52a45f6c324c922c39d0a47fd5f3f9dfc7d365f37826580be6d5eaa8a",
+      "positionWeldedActualMeshComponentCount": 1391,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "three-level-industrial-occupied-workers-wing-with-open-front-galleries-and-two-fixed-cross-links.glb",
+      "actualSHA256": "7948b75641119dbb80c3679fe0371c96c7ed7639baa258273568cf8577e909cb",
+      "positionWeldedActualMeshComponentCount": 391,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "curving-five-cassette-occupied-cliff-end-street-with-deep-terraced-stone-arcade-base.glb",
+      "actualSHA256": "54b8a3f3e68f5533a1fca37fba91158c5640f8002fbd49eb232ded342ccd83bd",
+      "positionWeldedActualMeshComponentCount": 589,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}
