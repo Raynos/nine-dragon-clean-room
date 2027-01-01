@@ -1,0 +1,7 @@
+# Five compact same-family far geometry alternatives
+
+Five lower-detail variants of the existing independent bamboo street, masonry market, stair-house, festival and rehearsal loft structures; **zero new design families**. Exact embedded albedo/normal/ORM texture image bytes are identical to their canonical GLBs. Actual canonical fixed 128×108 and 256×192 projections, two angles, approximate CPU PBR geometric shadows. All 20 fixed-view silhouette/common-pixel tests passed. Original canonical model geometry remains immutable.
+
+The same 239 independent physical local opening, stair tread, headroom, deck, roof and support probes passed. The two broad canonical material triangle-count presence checks are replaced by tessellation-independent actual closed component area comparison for the variant only (at least 97% retained area, original canonical checks still required). All total and role counts and exact canonical hashes in validation. This is standalone art QA, not source placement, rendering engine LOD, collision, navigation, source fit or installed game integration. No images included.
+
+Reproduce with Python, NumPy and Pillow: `python create_models.py`, `python verify_models.py`, `python verify_art_roles.py /path/to/canonical-package`, `python verify_far_visual.py /path/to/canonical-package`. The canonical package must contain the matching canonical manifests, validated original GLBs and `proof/studio.py`.

@@ -1,0 +1,103 @@
+{
+  "scope": "Five lower-detail alternatives to existing independently authored generic environment assemblies; zero new design family count. No project source geometry, fit, identifiers or placement; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 62860,
+  "bytes": 7827756,
+  "models": [
+    {
+      "file": "open-bamboo-canopy-trestle-street-far-lod.glb",
+      "sha256": "d8050f04ad4ee20d47ad159fe990a47c4016a38c02356d234c89a242afe961e6",
+      "triangles": 24140,
+      "bytes": 2382960,
+      "localBounds": [
+        [
+          -15.8100004196167,
+          -0.18000000715255737,
+          -4.599999904632568
+        ],
+        [
+          15.8100004196167,
+          12.390000343322754,
+          4.599999904632568
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "heavy-colored-market-undercroft-portal-bank-far-lod.glb",
+      "sha256": "e26a1b9b7a0fa231baac6b35008955929ce056e178cfcb99252df9b9d49102c9",
+      "triangles": 2996,
+      "bytes": 835740,
+      "localBounds": [
+        [
+          -17.200000762939453,
+          -0.25,
+          -6.364999771118164
+        ],
+        [
+          17.200000762939453,
+          11.15999984741211,
+          5.800000190734863
+        ]
+      ],
+      "materials": 14
+    },
+    {
+      "file": "enclosed-stair-house-upper-aperture-and-grille-far-lod.glb",
+      "sha256": "c16327222d99e2496d520735848f6b2ce8d8e38f2a56efa9ec8f45ec4dfcb338",
+      "triangles": 8952,
+      "bytes": 1207904,
+      "localBounds": [
+        [
+          -8.979999542236328,
+          -0.6600000262260437,
+          -5.269999980926514
+        ],
+        [
+          9.460000038146973,
+          7.198971271514893,
+          5.380000114440918
+        ]
+      ],
+      "materials": 12
+    },
+    {
+      "file": "outdoor-festival-proscenium-scenic-mask-rig-far-lod.glb",
+      "sha256": "da4fbeea20a65b76f9e3f4d17201ed203f90e09811dec4fef4d74bd8d90c13dc",
+      "triangles": 14288,
+      "bytes": 1928288,
+      "localBounds": [
+        [
+          -14.149999618530273,
+          -0.25,
+          -7.650000095367432
+        ],
+        [
+          14.149999618530273,
+          14.039999961853027,
+          6.199999809265137
+        ]
+      ],
+      "materials": 15
+    },
+    {
+      "file": "overstreet-roof-rehearsal-loft-and-structural-gate-far-lod.glb",
+      "sha256": "8f91470147f8d967ea82a4132973250daa22ca56a7633e513b12e11a41956375",
+      "triangles": 12484,
+      "bytes": 1472864,
+      "localBounds": [
+        [
+          -13.539999961853027,
+          -0.32139673829078674,
+          -6.119999885559082
+        ],
+        [
+          13.539999961853027,
+          18.059999465942383,
+          6.119999885559082
+        ]
+      ],
+      "materials": 13
+    }
+  ]
+}

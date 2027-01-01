@@ -1,0 +1,93 @@
+{
+  "scope": "Five actual lower-triangle variants of existing standalone generic art. Zero new distinct designs; no source-specific content, identity, placement or photos.",
+  "newDistinctDesignFamilies": 0,
+  "validatedSameFamilyVariants": 5,
+  "canonicalTriangles": 115324,
+  "farVariantTriangles": 62860,
+  "triangleReductionPercent": 45.492698831119284,
+  "minimumSameCanonicalProjectionSilhouetteIoU": 0.986734693877551,
+  "worstCommonPixelP95MaxRGB": 19.0,
+  "allExactTextureBytesIdentical": true,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "da949acfb3d0fdb98686e35a4e8a1bc9f5d817c3e669ce150b71b98a0c883bb0",
+      "bytes": 1433
+    },
+    {
+      "path": "create_models.py",
+      "sha256": "db1e9d0d35886322ad5685954af72d6612fa22ac3e73926d875dc8d838729483",
+      "bytes": 45782
+    },
+    {
+      "path": "verify_models.py",
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8",
+      "bytes": 5897
+    },
+    {
+      "path": "verify_art_roles.py",
+      "sha256": "6304ae37b82ce7355b5827d83762dc3f03c89bbffd0afb31a0ef35dddcb16adc",
+      "bytes": 11499
+    },
+    {
+      "path": "verify_far_visual.py",
+      "sha256": "469d017d3f7f881065e9ee5999623983763bfa485e843209e9fc2c15102e0117",
+      "bytes": 5796
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "72a34281f41c3936cfbae24691bb9521df314c22d027ceb34d703fd341c81e6e",
+      "bytes": 2752
+    },
+    {
+      "path": "validation.json",
+      "sha256": "db015c0e4d2bf32d86a0822576304ac09fbdff7e138d7daa6dff1121026d38d5",
+      "bytes": 87846
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "sha256": "2e1acf56f9f6476130c59201bea64c9a75da4253c2d674eada73568182746564",
+      "bytes": 19013
+    },
+    {
+      "path": "art-role-geometry-validation.json",
+      "sha256": "7757c65bec9a50af3922c4a9809278bbd2cdc6fd42e63e5aa2688ffe9b95f41c",
+      "bytes": 104572
+    },
+    {
+      "path": "far-visual-validation.json",
+      "sha256": "2ae8ad5acb6935499320e500e048980f215fdf7c7b0be2d8b2bb35b779ab606d",
+      "bytes": 10351
+    },
+    {
+      "path": "proof/studio.py",
+      "sha256": "39bc2af09a0c25f18bd2066931406217919c648d16bf1b3fdb7f2861648d1276",
+      "bytes": 9309
+    },
+    {
+      "path": "models/open-bamboo-canopy-trestle-street-far-lod.glb",
+      "sha256": "d8050f04ad4ee20d47ad159fe990a47c4016a38c02356d234c89a242afe961e6",
+      "bytes": 2382960
+    },
+    {
+      "path": "models/heavy-colored-market-undercroft-portal-bank-far-lod.glb",
+      "sha256": "e26a1b9b7a0fa231baac6b35008955929ce056e178cfcb99252df9b9d49102c9",
+      "bytes": 835740
+    },
+    {
+      "path": "models/enclosed-stair-house-upper-aperture-and-grille-far-lod.glb",
+      "sha256": "c16327222d99e2496d520735848f6b2ce8d8e38f2a56efa9ec8f45ec4dfcb338",
+      "bytes": 1207904
+    },
+    {
+      "path": "models/outdoor-festival-proscenium-scenic-mask-rig-far-lod.glb",
+      "sha256": "da4fbeea20a65b76f9e3f4d17201ed203f90e09811dec4fef4d74bd8d90c13dc",
+      "bytes": 1928288
+    },
+    {
+      "path": "models/overstreet-roof-rehearsal-loft-and-structural-gate-far-lod.glb",
+      "sha256": "8f91470147f8d967ea82a4132973250daa22ca56a7633e513b12e11a41956375",
+      "bytes": 1472864
+    }
+  ]
+}
