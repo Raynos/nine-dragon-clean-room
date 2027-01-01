@@ -42,7 +42,7 @@ export class Serving {
     this.cos = Math.cos(this.facing);
     this.scale = him.body.s;
     this.blade = him.anim.swordInHand;
-    if (shelf && !pastry) {
+    if (shelf && (!pastry || pastry.pinched)) {
       // Slide the pickup along the counter within the two uprights.
       // Outside arm's reach the dish still arrives in his hands.
       const { at, facing } = shelf, tx = Math.cos(facing), tz = -Math.sin(facing);
@@ -51,12 +51,13 @@ export class Serving {
       if (Math.abs(across)<.04) return;
       const reach = (dx0*tz-dz0*tx) / across;
       const u = clamp((dx0+reach*this.sin)*tx+(dz0+reach*this.cos)*tz,-.45,.45);
-      const dx = at.x + u*tx - feet.x, dz = at.z + u*tz - feet.z;
+      const inset = pastry ? .017 : 0;
+      const dx = at.x + u*tx - inset*tz - feet.x, dz = at.z + u*tz + inset*tx - feet.z;
       const x = (dx*this.cos-dz*this.sin)/this.scale;
       const y = (at.y-this.origin.y)/this.scale;
       const z = (dx*this.sin+dz*this.cos)/this.scale;
-      if (Math.abs(x)<.095 && y>.98 && y<1.15 && z>.26 && z+.53*Math.abs(x)<.725) {
-        this.rest = {x,y,z};
+      if (Math.abs(x)<.095 && y>.98 && y<1.15 && z>.26 && z+.53*Math.abs(x)<(pastry ? .85 : .725)) {
+        this.rest = {x,y:y-(pastry?.foot ?? 0),z};
         this.supported = true;
       }
     }
@@ -70,10 +71,12 @@ export class Serving {
     const extra = .038*smooth(.62,.725,this.rest.z);
     const lift = smooth(TAKES,1.21+extra,t) * (1-smooth(3.53-extra,RETURNS,t));
     const fill = DIPS.reduce((sum,at)=>sum+smooth(at-.08,at+.135,t),0);
-    let sip=0, swallow=0, next=0;
+    let sip=0, swallow=0, next=0, close=0, chew=0;
     this.eaten=0;
     for (const at of DIPS) {
       if(t>=at-.062) this.eaten++;
+      if (pastry) close+=smooth(at-.112,at-.044,t)*(1-smooth(at+.015,at+.135,t));
+      if (pastry) chew+=smooth(at+.052,at+.165,t)*(1-smooth(at+.21,at+.55,t))*(.5+.5*Math.cos(22*(t-at-.18)));
       if(t>=at+.464) next++;
       sip += smooth(at-.435,at-.083,t) * (1-smooth(at+.125,at+.492,t));
       swallow += smooth(at+.07,at+.185,t) * (1-smooth(at+.185,at+.33,t));
@@ -88,10 +91,11 @@ export class Serving {
     // Reposition only between lifts, while the bread is clear of his face.
     const height=pastry?.height ?? .066, radius=pastry?.radius(next) ?? .068;
     const rise=co*height-si*radius, front=si*height+co*radius;
-    const from=this.rest;
+    // Once the last piece is gone, relax the empty hand near the waist.
+    const from=pastry && t>=3.5 ? { x:-.071,y:1.042,z:.342 } : this.rest;
     // Fold through the hips during the reach. Both palms must meet the
     // low counter even when the last walking step ends a little short.
-    const lean=clamp((from.z-.39)*2.25+Math.abs(from.x)*.58,0,.72)*(1-lift);
+    const lean=clamp((from.z-.39)*2.25+Math.abs(from.x)*.58,0,pastry?.pinched ? .866 : .72)*(1-lift);
     const x=lerp(from.x,-.043,lift), y=lerp(from.y,1.24,lift), z=lerp(from.z,.33,lift);
     const here=this.centre.set(p.x+(c*x+s*z)*scale,p.y+y*scale,p.z+(c*z-s*x)*scale);
     here.x=lerp(here.x,this.mouth.x+front*s*scale,sip);
@@ -105,13 +109,30 @@ export class Serving {
       // while the bread turns, ready to catch falling flakes.
       if (pastry && side>0) {
         const across=.093-.031*sip;
-        const reach=.018+.062*sip;
+        const reach=.018+.062*sip-(this.supported ? .192*(1-lift) : 0);
         return {
           x:here.x+(across*c+reach*s)*scale,
           y:here.y-(.079+.037*sip-.012*swallow)*scale,
           z:here.z+(reach*c-across*s)*scale,
           palm:{ fingers:turn(-.89,.118,.32), back:turn(-.124,-.94,.17) },
           elbow:turn(.65,-.61,-.38), curl:.16+.08*swallow,
+        };
+      }
+      if (pastry?.pinched) {
+        // Let the index and thumb take the right edge from above.
+        // As his forearm rises, turn the back of the hand over before
+        // the crust reaches his mouth. Keep the same point on the rim.
+        const above=1-smooth(.63,TAKES,t);
+        const d=.027*co-.033*si-.092*above;
+        const up=.033*co+.027*si+.113*above;
+        return {
+          x:here.x+(-.024*c+d*s)*scale, y:here.y+up*scale, z:here.z+(d*c+.024*s)*scale,
+          pinch:true, curl:.67,
+          palm:{
+            fingers:turn(.52,-.32+.82*lift+.7*sip,.91-.35*lift-1.16*sip),
+            back:turn(.44-.85*lift-.055*sip,.896-.06*lift-1.06*sip,.063-.427*lift-.49*sip),
+          },
+          elbow:turn(-.48,-.81,-.12),
         };
       }
       return {
@@ -132,7 +153,8 @@ export class Serving {
         right:palm(-1), left:palm(1),
       }:undefined,
       lookAt:lift>.01 ? null : { x:this.cook.x,y:this.cook.y+1.51,z:this.cook.z },
-      face:{jaw:(bowl ? .095:.18)*sip,round:(bowl ? .32:.18)*sip,press:.31*swallow,
+      face:{jaw:bowl ? .095*sip : .23*sip*(1-.87*close)+.079*chew,round:(bowl ? .32:.18)*sip,
+        press:.31*swallow+(bowl ? 0 : .4*close),
         squint:.29*sip,shut:.34*swallow,smile:.24*smooth(3.46,3.99,t)},
     };
   }
@@ -151,7 +173,7 @@ export class Serving {
     const t = this.elapsed, last = this.drawn;
     this.drawn = t;
     if (t<=last || t-last>.28) return;
-    if (this.supported) {
+    if (this.supported && !this.pastry) {
       if (last<TAKES && t>=TAKES) sound('dish-lift',this.centre.clone());
       if (last<RETURNS && t>=RETURNS) sound('dish-down',this.centre.clone());
     }

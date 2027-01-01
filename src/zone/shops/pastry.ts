@@ -9,16 +9,21 @@ export class Pastry extends BufferGeometry {
   private readonly starts: number[] = [];
   private readonly edge: number[] = [];
   readonly grip: number;
+  readonly pinched: boolean;
+  readonly foot: number;
   readonly height: number;
 
   constructor(id: string) {
     super();
     const bun=id==='steamed-buns', stick=id==='fried-dough';
     const start=stick ? -.081 : -.037, length=stick ? .131 : .074;
+    this.pinched = !stick && !bun;
     this.grip = stick ? .029 : .021;
     this.height = bun ? .034 : stick ? .024 : .031;
     const p:number[]=[], colors:number[]=[], triangles:number[]=[];
+    let foot=Infinity;
     const point = (x:number,y:number,z:number,r:number,g:number,b:number,k:number): number => {
+      foot=Math.min(foot,this.height+y);
       colors.push(r*k,g*k,b*k);
       return p.push(x,this.height+y,z)/3-1;
     };
@@ -80,6 +85,7 @@ export class Pastry extends BufferGeometry {
     }
     close(LONG,true);
     this.starts.push(triangles.length);
+    this.foot=foot;
     this.setAttribute('position',new Float32BufferAttribute(p,3));
     this.setAttribute('color',new Float32BufferAttribute(colors,3));
     this.setIndex(triangles);
