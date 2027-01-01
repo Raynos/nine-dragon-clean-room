@@ -1,6 +1,6 @@
 # Nine Dragon City · The lantern wind
 
-**[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)** · [Watch a full flight](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · [See the changes side by side](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-dragon-gate-before-and-after.mp4)
+**[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)** · [Watch You can still come back](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-you-can-still-come-back.mp4) · [Watch a full flight](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · [See the changes side by side](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-dragon-gate-before-and-after.mp4)
 
 [![Ren Tao on the second ascent, above the lanterns of Dragon Gate Square](flight.jpg)](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4)
 
@@ -25,6 +25,7 @@ At [the darkroom at No. 20](darkroom/README.md), choose a photograph from the li
 
 | Film | What to look for |
 |---|---|
+| [You can still come back](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-you-can-still-come-back.mp4) · 58 s · 77.8 MB | Zhen’s offer, tea in the rain, a bird, two flights and a family photograph. [English captions](finale/homeward.vtt) |
 | [Nineteen](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-nineteen.mp4) · 59 s · 79.3 MB | A pigeon gets to know Tao. Watch the distance between the bill and his hand. The camera is lined up at the rail after map travel. |
 | [When Ho slips](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-when-ho-slips.mp4) · 18 s · 23.6 MB | A collar catch and a bucket rolling across a moving roof, with stereo game sound. The capture starts from a guided roof checkpoint and plays through the rescue. |
 | [The family print](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-family-print.mp4) · 57 s · 68.8 MB | Two kites, one shutter press and a photograph you can visit again. Five cuts from one game, with travel and placement shortcuts at the shops. |
@@ -32,6 +33,8 @@ At [the darkroom at No. 20](darkroom/README.md), choose a photograph from the li
 | [The lantern wind](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · 26 s · 75.7 MB | One take from the opening step to the landing. Watch the ribs shed rain as Ren dives at 11 seconds. The picture above comes from 16.28 seconds. |
 | [Dragon Gate, before and after](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-dragon-gate-before-and-after.mp4) · 24 s · 76.2 MB | Same starting point and controls. The first pair follows the boarding ramp. The second stops at the brass viewer. |
 | [Cable car roof, before and after](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v03-night-cable-car-roof.mp4) · 32 s · 56.5 MB | Doors, boarding, the inspection and a fight on a moving roof. The two runs line up on the key actions. |
+
+**You can still come back** uses nine excerpts from five desktop recordings of [415cd18c](https://github.com/Raynos/nine-dragon-clean-room/tree/415cd18c). The sound comes from the game. The roof uses a checkpoint. Some shots use travel, camera alignment or positioning at the shops. From 0:30 to 0:43 you can follow the green kite from high over the well to the seller in one take.
 
 The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with stereo game audio. The paired films put the inherited game on the left and play the sound of the right side. The browser draws the controls, dialogue and prompts separately from the canvas. The stills in the reviews include these overlays. The original flight and the Dragon Gate comparison predate the new cloud and puddle work.
 
