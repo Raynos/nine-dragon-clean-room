@@ -1,0 +1,8 @@
+{
+  "scope": "Offline Naga CPU syntax/semantic validation of generic WGSL with synthetic compute entry. No native adapter execution or production render.",
+  "nagaVersion": "31.0.1",
+  "sourceSHA256": "9fa92a777f21cf1b0636228c4f39672d936d7bd7a8b364eaf97e1491622fbef6",
+  "parse": true,
+  "semantic": true,
+  "computeEntryValidation": true
+}

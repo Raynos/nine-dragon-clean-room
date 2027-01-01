@@ -1,0 +1,10 @@
+{
+  "analyticReferenceComparisons": 8192,
+  "numericIntegrationStepsPerRay": 4096,
+  "maxAbsoluteDensityError": 4.167467293567789e-10,
+  "maxRelativeDensityError": 0.7593082253195478,
+  "transmissionInvariantCases": 10000,
+  "stockOptOutBitExact": true,
+  "monotonicClearTransmission": true,
+  "sourceNeutral": true
+}

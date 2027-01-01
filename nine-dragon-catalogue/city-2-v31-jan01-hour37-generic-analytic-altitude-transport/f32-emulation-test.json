@@ -1,0 +1,7 @@
+{
+  "scope": "CPU Math.fround emulation of generic WGSL arithmetic; not GPU execution.",
+  "cases": 40000,
+  "maxAbsoluteDensityError": 1.841922976511881e-8,
+  "maxRelativeErrorForDensityAbove1eMinus5": 0.000010308563226543597,
+  "allFiniteAndBounded": true
+}

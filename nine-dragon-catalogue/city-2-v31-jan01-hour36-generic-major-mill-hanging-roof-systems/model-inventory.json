@@ -1,0 +1,753 @@
+{
+  "scope": "Original freely authored generic architecture only. Self-contained glTF 2.0 with original procedural PBR. Exact local model geometry/clearance, no physical load suitability, source-world fit, placement, collision or gameplay claim. Counts represent five distinct design families.",
+  "designFamilies": 5,
+  "actualTriangles": 33628,
+  "actualClosedPositiveComponents": 1621,
+  "actualVerifiedLocalClearancePrisms": 38,
+  "actualModelBytes": 4171932,
+  "models": [
+    {
+      "file": "01-segmented-octagonal-mill-plinth-collar.glb",
+      "role": "Segmented octagonal structural collar with open core and real articulated load-path appearance",
+      "sha256": "d808350171f1e64d528dd9560120c2a180e1d13424d06c24d6e1f66c73c8b3e8",
+      "actualGenericModelTriangles": 4384,
+      "actualClosedPositiveConstructionComponents": 216,
+      "actualBinaryBytes": 555576,
+      "originalEmbeddedPBRMapCount": 14,
+      "actualGenericLocalBoundsMeters": [
+        [
+          -6.6655192375183105,
+          0.0,
+          -6.694262981414795
+        ],
+        [
+          6.6655192375183105,
+          5.119999885559082,
+          6.694262981414795
+        ]
+      ],
+      "actualVerifiedGenericLocalClearancePrisms": 1,
+      "actualGenericLocalClearanceChecks": [
+        {
+          "label": "clear pre-existing-core envelope",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "clear pre-existing-core envelope",
+          "strictLocalMinXYZ": [
+            -2.65,
+            0.08,
+            -2.65
+          ],
+          "strictLocalMaxXYZ": [
+            2.65,
+            5.25,
+            2.65
+          ]
+        }
+      ],
+      "actualNoExternalURIOrSourceMetadata": true,
+      "actualGenericConstructionGeometryByteMatch": true,
+      "sourceFitPlacementOrGameplayClaim": false
+    },
+    {
+      "file": "02-linked-rooftop-double-workshop-and-high-aisle.glb",
+      "role": "Two open-front roof workshop banks with raised shared roof and an unobstructed central aisle",
+      "sha256": "3a802075d648e951352053dd0aaf34f7e991d282267e688a2caf9599681a3f1a",
+      "actualGenericModelTriangles": 7728,
+      "actualClosedPositiveConstructionComponents": 420,
+      "actualBinaryBytes": 929512,
+      "originalEmbeddedPBRMapCount": 24,
+      "actualGenericLocalBoundsMeters": [
+        [
+          -10.199999809265137,
+          0.0,
+          -6.114999771118164
+        ],
+        [
+          10.199999809265137,
+          5.445000171661377,
+          6.114999771118164
+        ]
+      ],
+      "actualVerifiedGenericLocalClearancePrisms": 11,
+      "actualGenericLocalClearanceChecks": [
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            -9.450000000000001,
+            0.25,
+            -2.2800000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            -6.23,
+            2.72,
+            -1.9200000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            -5.530000000000001,
+            0.25,
+            -2.2800000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            -2.31,
+            2.72,
+            -1.9200000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            -1.6099999999999999,
+            0.25,
+            -2.2800000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            1.6100000000000008,
+            2.72,
+            -1.9200000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            2.310000000000001,
+            0.25,
+            -2.2800000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            5.530000000000001,
+            2.72,
+            -1.9200000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            6.23,
+            0.25,
+            -2.2800000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            9.450000000000001,
+            2.72,
+            -1.9200000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            -9.450000000000001,
+            0.25,
+            1.9200000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            -6.23,
+            2.72,
+            2.2800000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            -5.530000000000001,
+            0.25,
+            1.9200000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            -2.31,
+            2.72,
+            2.2800000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            -1.6099999999999999,
+            0.25,
+            1.9200000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            1.6100000000000008,
+            2.72,
+            2.2800000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            2.310000000000001,
+            0.25,
+            1.9200000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            5.530000000000001,
+            2.72,
+            2.2800000000000002
+          ]
+        },
+        {
+          "label": "open workshop mouth",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open workshop mouth",
+          "strictLocalMinXYZ": [
+            6.23,
+            0.25,
+            1.9200000000000002
+          ],
+          "strictLocalMaxXYZ": [
+            9.450000000000001,
+            2.72,
+            2.2800000000000002
+          ]
+        },
+        {
+          "label": "open central through aisle",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open central through aisle",
+          "strictLocalMinXYZ": [
+            -10.1,
+            0.24,
+            -1.45
+          ],
+          "strictLocalMaxXYZ": [
+            10.1,
+            2.9,
+            1.45
+          ]
+        }
+      ],
+      "actualNoExternalURIOrSourceMetadata": true,
+      "actualGenericConstructionGeometryByteMatch": true,
+      "sourceFitPlacementOrGameplayClaim": false
+    },
+    {
+      "file": "03-deep-cable-braced-suspended-roof-link.glb",
+      "role": "Deep cable-braced, shallow-sag roof link with timber deck and separated local side rails",
+      "sha256": "811b8fd39309dc2d8b573e0a8e3025e91fbf49ada53817fc01926b2ccfd4076d",
+      "actualGenericModelTriangles": 8268,
+      "actualClosedPositiveConstructionComponents": 457,
+      "actualBinaryBytes": 924852,
+      "originalEmbeddedPBRMapCount": 16,
+      "actualGenericLocalBoundsMeters": [
+        [
+          -12.260000228881836,
+          0.0,
+          -2.119999885559082
+        ],
+        [
+          12.260000228881836,
+          5.275000095367432,
+          2.119999885559082
+        ]
+      ],
+      "actualVerifiedGenericLocalClearancePrisms": 12,
+      "actualGenericLocalClearanceChecks": [
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            -11.9,
+            2.9099999999999997,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            -10.1,
+            5.17,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            -9.9,
+            2.457777777777778,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            -8.1,
+            4.717777777777778,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            -7.9,
+            2.0877777777777777,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            -6.1,
+            4.347777777777778,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            -5.9,
+            1.7999999999999998,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            -4.1,
+            4.0600000000000005,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            -3.9,
+            1.5944444444444443,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            -2.1,
+            3.854444444444445,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            -1.9,
+            1.471111111111111,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            -0.1,
+            3.7311111111111113,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            0.1,
+            1.471111111111111,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            1.9,
+            3.7311111111111113,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            2.1,
+            1.5944444444444443,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            3.9,
+            3.854444444444445,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            4.1,
+            1.7999999999999998,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            5.9,
+            4.0600000000000005,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            6.1,
+            2.0877777777777777,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            7.9,
+            4.347777777777778,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            8.1,
+            2.457777777777778,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            9.9,
+            4.717777777777778,
+            1.31
+          ]
+        },
+        {
+          "label": "suspended walkway headroom",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "suspended walkway headroom",
+          "strictLocalMinXYZ": [
+            10.1,
+            2.9099999999999997,
+            -1.31
+          ],
+          "strictLocalMaxXYZ": [
+            11.9,
+            5.17,
+            1.31
+          ]
+        }
+      ],
+      "actualNoExternalURIOrSourceMetadata": true,
+      "actualGenericConstructionGeometryByteMatch": true,
+      "sourceFitPlacementOrGameplayClaim": false
+    },
+    {
+      "file": "04-fixed-roof-water-service-bypass-gantry.glb",
+      "role": "Fixed decorative water-service gantry with open side access and a genuine bypass",
+      "sha256": "3edee7bbb1ca7940f1eae5d3426e732cdc2e7199c00a77c1036076fcaeaae3f4",
+      "actualGenericModelTriangles": 4752,
+      "actualClosedPositiveConstructionComponents": 156,
+      "actualBinaryBytes": 693500,
+      "originalEmbeddedPBRMapCount": 20,
+      "actualGenericLocalBoundsMeters": [
+        [
+          -7.150000095367432,
+          0.0,
+          -4.300000190734863
+        ],
+        [
+          7.150000095367432,
+          6.09499979019165,
+          4.300000190734863
+        ]
+      ],
+      "actualVerifiedGenericLocalClearancePrisms": 2,
+      "actualGenericLocalClearanceChecks": [
+        {
+          "label": "open roof circulation bypass",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open roof circulation bypass",
+          "strictLocalMinXYZ": [
+            -6.8,
+            0.25,
+            -3.48
+          ],
+          "strictLocalMaxXYZ": [
+            6.8,
+            2.72,
+            -0.52
+          ]
+        },
+        {
+          "label": "service shed open entry",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "service shed open entry",
+          "strictLocalMinXYZ": [
+            -6.3,
+            0.25,
+            0.94
+          ],
+          "strictLocalMaxXYZ": [
+            -3.63,
+            2.91,
+            1.25
+          ]
+        }
+      ],
+      "actualNoExternalURIOrSourceMetadata": true,
+      "actualGenericConstructionGeometryByteMatch": true,
+      "sourceFitPlacementOrGameplayClaim": false
+    },
+    {
+      "file": "05-three-tier-cliff-rain-shelter-frontage.glb",
+      "role": "Three-tier stepped rain-shelter frontage with continuous masonry and steel structural backing",
+      "sha256": "cc1c6432eee39abe18c0cc7d1bdc5e4dd791d1689252c22943fc53771fd7170d",
+      "actualGenericModelTriangles": 8496,
+      "actualClosedPositiveConstructionComponents": 372,
+      "actualBinaryBytes": 1068492,
+      "originalEmbeddedPBRMapCount": 28,
+      "actualGenericLocalBoundsMeters": [
+        [
+          -9.619999885559082,
+          -0.03970400243997574,
+          -3.4749999046325684
+        ],
+        [
+          9.619999885559082,
+          10.862349510192871,
+          5.355000019073486
+        ]
+      ],
+      "actualVerifiedGenericLocalClearancePrisms": 12,
+      "actualGenericLocalClearanceChecks": [
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            -8.399999999999999,
+            0.81,
+            2.32
+          ],
+          "strictLocalMaxXYZ": [
+            -4.6499999999999995,
+            2.43,
+            2.98
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            -4.05,
+            0.81,
+            2.32
+          ],
+          "strictLocalMaxXYZ": [
+            -0.3,
+            2.43,
+            2.98
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            0.3,
+            0.81,
+            2.32
+          ],
+          "strictLocalMaxXYZ": [
+            4.05,
+            2.43,
+            2.98
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            4.6499999999999995,
+            0.81,
+            2.32
+          ],
+          "strictLocalMaxXYZ": [
+            8.399999999999999,
+            2.43,
+            2.98
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            -7.3,
+            4.59,
+            -0.11000000000000001
+          ],
+          "strictLocalMaxXYZ": [
+            -4.1,
+            6.21,
+            0.55
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            -3.5,
+            4.59,
+            -0.11000000000000001
+          ],
+          "strictLocalMaxXYZ": [
+            -0.3,
+            6.21,
+            0.55
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            0.3,
+            4.59,
+            -0.11000000000000001
+          ],
+          "strictLocalMaxXYZ": [
+            3.499999999999999,
+            6.21,
+            0.55
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            4.099999999999999,
+            4.59,
+            -0.11000000000000001
+          ],
+          "strictLocalMaxXYZ": [
+            7.3,
+            6.21,
+            0.55
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            -6.15,
+            8.35,
+            -2.44
+          ],
+          "strictLocalMaxXYZ": [
+            -3.525,
+            9.97,
+            -1.7799999999999998
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            -2.9250000000000003,
+            8.35,
+            -2.44
+          ],
+          "strictLocalMaxXYZ": [
+            -0.3,
+            9.97,
+            -1.7799999999999998
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            0.3,
+            8.35,
+            -2.44
+          ],
+          "strictLocalMaxXYZ": [
+            2.9250000000000007,
+            9.97,
+            -1.7799999999999998
+          ]
+        },
+        {
+          "label": "open facade aperture",
+          "strictInteriorTriangleCrossings": 0,
+          "centerStrictContainedInClosedConvexComponents": 0,
+          "name": "open facade aperture",
+          "strictLocalMinXYZ": [
+            3.5250000000000004,
+            8.35,
+            -2.44
+          ],
+          "strictLocalMaxXYZ": [
+            6.15,
+            9.97,
+            -1.7799999999999998
+          ]
+        }
+      ],
+      "actualNoExternalURIOrSourceMetadata": true,
+      "actualGenericConstructionGeometryByteMatch": true,
+      "sourceFitPlacementOrGameplayClaim": false
+    }
+  ]
+}
