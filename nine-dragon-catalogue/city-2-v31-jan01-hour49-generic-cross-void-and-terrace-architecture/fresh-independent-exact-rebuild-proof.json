@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent deterministic fresh source-neutral GLB regenerations, exact bitwise binary correspondence after real physical architecture revisions. No source integration/performance.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "monumental-rock-shaft-twin-reversing-exposed-stair-flights-and-bearing-gallery.glb",
+      "canonicalSHA256": "c2a79bd749fd41bf875d98af457ea93015178094e505d5a71fd75e62547e6967",
+      "independentFreshSHA256": "c2a79bd749fd41bf875d98af457ea93015178094e505d5a71fd75e62547e6967",
+      "bytes": 1800148,
+      "bitwiseExact": true
+    },
+    {
+      "file": "long-deep-oxide-steel-cross-void-truss-with-fixed-suspended-occupied-room.glb",
+      "canonicalSHA256": "c974e04d530e4d3e6da52d081b434ec6464e5b0cb4af4f95a084e584ae5f7691",
+      "independentFreshSHA256": "c974e04d530e4d3e6da52d081b434ec6464e5b0cb4af4f95a084e584ae5f7691",
+      "bytes": 1546440,
+      "bitwiseExact": true
+    },
+    {
+      "file": "broad-open-rooftop-cinema-terrace-and-fixed-screen-bearing-architecture.glb",
+      "canonicalSHA256": "0d910c880040058243730db5a86e6ecc5219d15432d408eee081ec680644c383",
+      "independentFreshSHA256": "0d910c880040058243730db5a86e6ecc5219d15432d408eee081ec680644c383",
+      "bytes": 1272988,
+      "bitwiseExact": true
+    },
+    {
+      "file": "large-open-radial-mineral-viewing-platform-on-fanned-structural-ribs.glb",
+      "canonicalSHA256": "0168f552975c41522ba5374e931e1f9a0fdb76ba69f5c0c78af4acd36f2cad5b",
+      "independentFreshSHA256": "0168f552975c41522ba5374e931e1f9a0fdb76ba69f5c0c78af4acd36f2cad5b",
+      "bytes": 1377164,
+      "bitwiseExact": true
+    },
+    {
+      "file": "very-tall-splayed-lattice-legged-bay-rail-bearing-span-and-service-edge.glb",
+      "canonicalSHA256": "8f3cfbc927485365680a7ef1f04da330acb0b3a9aa406c12d16a9f92f1eddbab",
+      "independentFreshSHA256": "8f3cfbc927485365680a7ef1f04da330acb0b3a9aa406c12d16a9f92f1eddbab",
+      "bytes": 1233652,
+      "bitwiseExact": true
+    }
+  ]
+}

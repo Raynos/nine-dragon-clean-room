@@ -1,0 +1,7 @@
+# Five independent large old-city kitchen, pier and civic architectures
+
+Five standard GLB original independent visual designs: complete commercial cooking hall with nonfunctional wok-shaped fixtures, tiled preparation banks and hood structures; monumental opaque masonry underbridge-style support mass with layered inhabited-style house facade and substantial projecting ledges; two-material covered public rest pavilion; elevated craft workshop with genuine open lightwell and static paper hoop sculptures; tall tiled market hall with adjacent switchback stairwell, laminated home frontage and suspended basket ornament.
+
+All geometry, dimensions, materials, arrangement and static decoration are independently authored. No copied source geometry, textures, dimensions, identifiers, coordinates, source game installation, source fit, source households, working mechanical equipment, actual cooking, structural load certification, collision/nav claims, or gameplay imagery. All materials embed independently generated periodic base-color, normal and metallic-roughness maps; any paper/pane effects are deliberately opaque visual artwork.
+
+Independent verifier scripts decode actual GLB topology/indices/matrices, metre-oriented UV, periodic original PBR maps, conservative component-proximity graph and declared local route clearance volumes with independent sampled rays. These are standalone local art metrics only. Build regeneration uses Python 3, NumPy and Pillow.

@@ -1,0 +1,5 @@
+b6ae31e767aa9768097dfb08a70b9308020a90c02a49284e2206aee1a775a4e6  models/large-dedicated-wok-and-preparation-kitchen-hall.glb
+b83c69e80f105b4a0f96b3f9ff3ababce5f24ec86101232ce4fea93980e99927  models/monumental-underbridge-pier-and-occupied-home-bank.glb
+76a5d88de18d142ba39192ae5919c0b5b9ce6be961df28267f74d337eeb89ffc  models/two-material-shared-bridge-rest-pavilion.glb
+99a5729dc33bccabbb92bc4c6dd841e116442065cdf4fbb1eb95cd9fe3d84d4c  models/elevated-paper-hoop-workshop-and-open-lightwell.glb
+f1cc00f10f67943197dfd508fed001aec562b492b1322c528d1ee5bfe7ec8493  models/towering-tiled-hoisting-hall-and-occupied-stairwell.glb

@@ -1,0 +1,5549 @@
+{
+  "scope": "Independent actual exported triangle SAT and first-hit ray tests for source-independent structural apertures/work volumes/deck and support surfaces. No source collision, route, engineering or installation claim.",
+  "allPassed": true,
+  "models": [
+    {
+      "file": "monumental-rock-shaft-twin-reversing-exposed-stair-flights-and-bearing-gallery.glb",
+      "actualSHA256": "c2a79bd749fd41bf875d98af457ea93015178094e505d5a71fd75e62547e6967",
+      "tests": [
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -3.5333333333333337,
+            1.4633333333333334,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -3.6033333333333335,
+            1.2333333333333332,
+            -1.81
+          ],
+          "localMax": [
+            -3.463333333333334,
+            2.8633333333333333,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -2.12,
+            2.038333333333333,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -2.19,
+            1.8083333333333331,
+            -1.81
+          ],
+          "localMax": [
+            -2.0500000000000003,
+            3.4383333333333335,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -0.706666666666667,
+            2.6133333333333333,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -0.7766666666666671,
+            2.3833333333333333,
+            -1.81
+          ],
+          "localMax": [
+            -0.6366666666666669,
+            4.013333333333334,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            0.706666666666667,
+            3.1883333333333335,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            0.6366666666666669,
+            2.9583333333333335,
+            -1.81
+          ],
+          "localMax": [
+            0.7766666666666671,
+            4.588333333333334,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            2.12,
+            3.7633333333333336,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            2.0500000000000003,
+            3.5333333333333337,
+            -1.81
+          ],
+          "localMax": [
+            2.19,
+            5.163333333333334,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            3.533333333333334,
+            4.338333333333334,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            3.4633333333333343,
+            4.108333333333334,
+            -1.81
+          ],
+          "localMax": [
+            3.603333333333334,
+            5.738333333333334,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            -4.69,
+            1.02,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            -4.69,
+            1.02,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            -4.69,
+            1.02,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            3.5333333333333337,
+            4.913333333333334,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            3.463333333333334,
+            4.6833333333333345,
+            1.4100000000000001
+          ],
+          "localMax": [
+            3.6033333333333335,
+            6.313333333333334,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            2.12,
+            5.488333333333333,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            2.0500000000000003,
+            5.258333333333334,
+            1.4100000000000001
+          ],
+          "localMax": [
+            2.19,
+            6.888333333333334,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            0.706666666666667,
+            6.0633333333333335,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            0.6366666666666669,
+            5.833333333333334,
+            1.4100000000000001
+          ],
+          "localMax": [
+            0.7766666666666671,
+            7.463333333333334,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -0.706666666666667,
+            6.638333333333334,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -0.7766666666666671,
+            6.408333333333334,
+            1.4100000000000001
+          ],
+          "localMax": [
+            -0.6366666666666669,
+            8.038333333333334,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -2.12,
+            7.213333333333334,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -2.19,
+            6.983333333333334,
+            1.4100000000000001
+          ],
+          "localMax": [
+            -2.0500000000000003,
+            8.613333333333333,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -3.533333333333334,
+            7.788333333333334,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -3.603333333333334,
+            7.5583333333333345,
+            1.4100000000000001
+          ],
+          "localMax": [
+            -3.4633333333333343,
+            9.188333333333334,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            4.69,
+            4.470000000000001,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            4.69,
+            4.470000000000001,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            4.69,
+            4.470000000000001,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -3.5333333333333337,
+            8.363333333333333,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -3.6033333333333335,
+            8.133333333333333,
+            -1.81
+          ],
+          "localMax": [
+            -3.463333333333334,
+            9.763333333333334,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -2.12,
+            8.938333333333334,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -2.19,
+            8.708333333333334,
+            -1.81
+          ],
+          "localMax": [
+            -2.0500000000000003,
+            10.338333333333333,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -0.706666666666667,
+            9.513333333333334,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -0.7766666666666671,
+            9.283333333333333,
+            -1.81
+          ],
+          "localMax": [
+            -0.6366666666666669,
+            10.913333333333332,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            0.706666666666667,
+            10.088333333333333,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            0.6366666666666669,
+            9.858333333333333,
+            -1.81
+          ],
+          "localMax": [
+            0.7766666666666671,
+            11.488333333333332,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            2.12,
+            10.663333333333334,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            2.0500000000000003,
+            10.433333333333334,
+            -1.81
+          ],
+          "localMax": [
+            2.19,
+            12.063333333333333,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            3.533333333333334,
+            11.238333333333335,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            3.4633333333333343,
+            11.008333333333335,
+            -1.81
+          ],
+          "localMax": [
+            3.603333333333334,
+            12.638333333333334,
+            -1.4100000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            -4.69,
+            7.92,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            -4.69,
+            7.92,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            -4.69,
+            7.92,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            3.5333333333333337,
+            11.813333333333334,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            3.463333333333334,
+            11.583333333333334,
+            1.4100000000000001
+          ],
+          "localMax": [
+            3.6033333333333335,
+            13.213333333333333,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            2.12,
+            12.388333333333335,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            2.0500000000000003,
+            12.158333333333335,
+            1.4100000000000001
+          ],
+          "localMax": [
+            2.19,
+            13.788333333333334,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            0.706666666666667,
+            12.963333333333335,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            0.6366666666666669,
+            12.733333333333334,
+            1.4100000000000001
+          ],
+          "localMax": [
+            0.7766666666666671,
+            14.363333333333333,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -0.706666666666667,
+            13.538333333333336,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -0.7766666666666671,
+            13.308333333333335,
+            1.4100000000000001
+          ],
+          "localMax": [
+            -0.6366666666666669,
+            14.938333333333334,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -2.12,
+            14.113333333333335,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -2.19,
+            13.883333333333335,
+            1.4100000000000001
+          ],
+          "localMax": [
+            -2.0500000000000003,
+            15.513333333333334,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual individual rising shaft stair near center of tread",
+          "localOrigin": [
+            -3.533333333333334,
+            14.688333333333334,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual clear stair-route local headroom immediately above tread",
+          "localMin": [
+            -3.603333333333334,
+            14.458333333333334,
+            1.4100000000000001
+          ],
+          "localMax": [
+            -3.4633333333333343,
+            16.088333333333335,
+            1.81
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            4.69,
+            11.370000000000001,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            4.69,
+            11.370000000000001,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual transverse return landing surface",
+          "localOrigin": [
+            4.69,
+            11.370000000000001,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.8,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-amber-edge",
+          "passed": true
+        },
+        {
+          "test": "actual stair/return landing region intersects both genuine structural material volumes",
+          "localOrigin": [
+            -4.2,
+            1.25,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.25,
+          "actualIntersectingMaterials": [
+            "shaft-aged-cream",
+            "shaft-amber-edge",
+            "shaft-deep-mineral"
+          ],
+          "requiredMaterials": [
+            "shaft-aged-cream",
+            "shaft-amber-edge"
+          ],
+          "actualRayIntersections": 5,
+          "passed": true
+        },
+        {
+          "test": "actual stair/return landing region intersects both genuine structural material volumes",
+          "localOrigin": [
+            4.2,
+            4.7,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.25,
+          "actualIntersectingMaterials": [
+            "shaft-aged-cream",
+            "shaft-amber-edge"
+          ],
+          "requiredMaterials": [
+            "shaft-aged-cream",
+            "shaft-amber-edge"
+          ],
+          "actualRayIntersections": 4,
+          "passed": true
+        },
+        {
+          "test": "actual stair/return landing region intersects both genuine structural material volumes",
+          "localOrigin": [
+            -4.2,
+            8.15,
+            -1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.25,
+          "actualIntersectingMaterials": [
+            "shaft-aged-cream",
+            "shaft-amber-edge"
+          ],
+          "requiredMaterials": [
+            "shaft-aged-cream",
+            "shaft-amber-edge"
+          ],
+          "actualRayIntersections": 4,
+          "passed": true
+        },
+        {
+          "test": "actual stair/return landing region intersects both genuine structural material volumes",
+          "localOrigin": [
+            4.2,
+            11.600000000000001,
+            1.61
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.25,
+          "actualIntersectingMaterials": [
+            "shaft-aged-cream",
+            "shaft-amber-edge"
+          ],
+          "requiredMaterials": [
+            "shaft-aged-cream",
+            "shaft-amber-edge"
+          ],
+          "actualRayIntersections": 4,
+          "passed": true
+        },
+        {
+          "test": "actual central stair shaft unfilled void",
+          "localMin": [
+            -0.3,
+            2.0,
+            -0.3
+          ],
+          "localMax": [
+            0.3,
+            2.2,
+            0.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central stair shaft unfilled void",
+          "localMin": [
+            -0.3,
+            5.3,
+            -0.3
+          ],
+          "localMax": [
+            0.3,
+            5.5,
+            0.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central stair shaft unfilled void",
+          "localMin": [
+            -0.3,
+            8.9,
+            -0.3
+          ],
+          "localMax": [
+            0.3,
+            9.1,
+            0.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual central stair shaft unfilled void",
+          "localMin": [
+            -0.3,
+            12.3,
+            -0.3
+          ],
+          "localMax": [
+            0.3,
+            12.5,
+            0.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "long-deep-oxide-steel-cross-void-truss-with-fixed-suspended-occupied-room.glb",
+      "actualSHA256": "c974e04d530e4d3e6da52d081b434ec6464e5b0cb4af4f95a084e584ae5f7691",
+      "tests": [
+        {
+          "test": "actual open cross-void space below paired trusses",
+          "localMin": [
+            -8.12,
+            4.0,
+            -0.5700000000000001
+          ],
+          "localMax": [
+            -7.88,
+            9.6,
+            -0.33
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open cross-void space below paired trusses",
+          "localMin": [
+            -8.12,
+            4.0,
+            0.33
+          ],
+          "localMax": [
+            -7.88,
+            9.6,
+            0.5700000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open cross-void space below paired trusses",
+          "localMin": [
+            -5.12,
+            4.0,
+            -0.5700000000000001
+          ],
+          "localMax": [
+            -4.88,
+            9.6,
+            -0.33
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open cross-void space below paired trusses",
+          "localMin": [
+            -5.12,
+            4.0,
+            0.33
+          ],
+          "localMax": [
+            -4.88,
+            9.6,
+            0.5700000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open cross-void space below paired trusses",
+          "localMin": [
+            5.88,
+            4.0,
+            -0.5700000000000001
+          ],
+          "localMax": [
+            6.12,
+            9.6,
+            -0.33
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open cross-void space below paired trusses",
+          "localMin": [
+            5.88,
+            4.0,
+            0.33
+          ],
+          "localMax": [
+            6.12,
+            9.6,
+            0.5700000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open cross-void space below paired trusses",
+          "localMin": [
+            8.88,
+            4.0,
+            -0.5700000000000001
+          ],
+          "localMax": [
+            9.12,
+            9.6,
+            -0.33
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual open cross-void space below paired trusses",
+          "localMin": [
+            8.88,
+            4.0,
+            0.33
+          ],
+          "localMax": [
+            9.12,
+            9.6,
+            0.5700000000000001
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            -0.75,
+            5.1,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            -0.75,
+            6.5,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            -0.8200000000000001,
+            5.3,
+            -0.92
+          ],
+          "localMax": [
+            -0.6799999999999999,
+            7.7,
+            -0.68
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            -0.75,
+            5.1,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            -0.75,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            -0.8200000000000001,
+            5.3,
+            -0.12
+          ],
+          "localMax": [
+            -0.6799999999999999,
+            7.7,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            -0.75,
+            5.1,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            -0.75,
+            6.5,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            -0.8200000000000001,
+            5.3,
+            0.68
+          ],
+          "localMax": [
+            -0.6799999999999999,
+            7.7,
+            0.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            1.0499999999999998,
+            5.1,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            1.0499999999999998,
+            6.5,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            0.9799999999999998,
+            5.3,
+            -0.92
+          ],
+          "localMax": [
+            1.1199999999999999,
+            7.7,
+            -0.68
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            1.0499999999999998,
+            5.1,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            1.0499999999999998,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            0.9799999999999998,
+            5.3,
+            -0.12
+          ],
+          "localMax": [
+            1.1199999999999999,
+            7.7,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            1.0499999999999998,
+            5.1,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            1.0499999999999998,
+            6.5,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            0.9799999999999998,
+            5.3,
+            0.68
+          ],
+          "localMax": [
+            1.1199999999999999,
+            7.7,
+            0.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            2.8499999999999996,
+            5.1,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            2.8499999999999996,
+            6.5,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            2.78,
+            5.3,
+            -0.92
+          ],
+          "localMax": [
+            2.9199999999999995,
+            7.7,
+            -0.68
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            2.8499999999999996,
+            5.1,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            2.8499999999999996,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            2.78,
+            5.3,
+            -0.12
+          ],
+          "localMax": [
+            2.9199999999999995,
+            7.7,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            2.8499999999999996,
+            5.1,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            2.8499999999999996,
+            6.5,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            2.78,
+            5.3,
+            0.68
+          ],
+          "localMax": [
+            2.9199999999999995,
+            7.7,
+            0.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            4.449999999999999,
+            5.1,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            4.449999999999999,
+            6.5,
+            -0.8
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            4.379999999999999,
+            5.3,
+            -0.92
+          ],
+          "localMax": [
+            4.52,
+            7.7,
+            -0.68
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            4.449999999999999,
+            5.1,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            4.449999999999999,
+            6.5,
+            0.0
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            4.379999999999999,
+            5.3,
+            -0.12
+          ],
+          "localMax": [
+            4.52,
+            7.7,
+            0.12
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual suspended floorplate under occupied room interior",
+          "localOrigin": [
+            4.449999999999999,
+            5.1,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.9,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual solid separate roof of occupied room",
+          "localOrigin": [
+            4.449999999999999,
+            6.5,
+            0.8
+          ],
+          "localDirection": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "localLength": 2.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "void-sienna-roof",
+          "passed": true
+        },
+        {
+          "test": "actual clear occupied central room volume",
+          "localMin": [
+            4.379999999999999,
+            5.3,
+            0.68
+          ],
+          "localMax": [
+            4.52,
+            7.7,
+            0.92
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual opaque recessed room window panel or trim",
+          "localOrigin": [
+            -0.3999999999999999,
+            5.9,
+            2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual opaque recessed room window panel or trim",
+          "localOrigin": [
+            -0.3999999999999999,
+            6.5,
+            2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual opaque recessed room window panel or trim",
+          "localOrigin": [
+            1.9,
+            5.9,
+            2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual opaque recessed room window panel or trim",
+          "localOrigin": [
+            1.9,
+            6.5,
+            2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual opaque recessed room window panel or trim",
+          "localOrigin": [
+            4.0,
+            5.9,
+            2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual opaque recessed room window panel or trim",
+          "localOrigin": [
+            4.0,
+            6.5,
+            2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual upper beam and pier top overlapping bearing region",
+          "localOrigin": [
+            -11.5,
+            10.09,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.55,
+          "actualIntersectingMaterials": [
+            "shaft-aged-cream",
+            "void-dark-steel"
+          ],
+          "requiredMaterials": [
+            "shaft-aged-cream",
+            "void-dark-steel"
+          ],
+          "actualRayIntersections": 3,
+          "passed": true
+        },
+        {
+          "test": "actual upper beam and pier top overlapping bearing region",
+          "localOrigin": [
+            -11.5,
+            10.09,
+            2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualIntersectingMaterials": [
+            "shaft-aged-cream",
+            "void-dark-steel"
+          ],
+          "requiredMaterials": [
+            "shaft-aged-cream",
+            "void-dark-steel"
+          ],
+          "actualRayIntersections": 3,
+          "passed": true
+        },
+        {
+          "test": "actual elevated massive truss end bearing pier",
+          "localOrigin": [
+            -11.47,
+            10.38,
+            -0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual elevated massive truss end bearing pier",
+          "localOrigin": [
+            -11.47,
+            10.38,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual upper beam and pier top overlapping bearing region",
+          "localOrigin": [
+            11.5,
+            10.09,
+            -2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.55,
+          "actualIntersectingMaterials": [
+            "shaft-aged-cream",
+            "void-dark-steel"
+          ],
+          "requiredMaterials": [
+            "shaft-aged-cream",
+            "void-dark-steel"
+          ],
+          "actualRayIntersections": 3,
+          "passed": true
+        },
+        {
+          "test": "actual upper beam and pier top overlapping bearing region",
+          "localOrigin": [
+            11.5,
+            10.09,
+            2.25
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.55,
+          "actualIntersectingMaterials": [
+            "shaft-aged-cream",
+            "void-dark-steel"
+          ],
+          "requiredMaterials": [
+            "shaft-aged-cream",
+            "void-dark-steel"
+          ],
+          "actualRayIntersections": 3,
+          "passed": true
+        },
+        {
+          "test": "actual elevated massive truss end bearing pier",
+          "localOrigin": [
+            12.53,
+            10.38,
+            -0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        },
+        {
+          "test": "actual elevated massive truss end bearing pier",
+          "localOrigin": [
+            12.53,
+            10.38,
+            0.7
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-aged-cream",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "broad-open-rooftop-cinema-terrace-and-fixed-screen-bearing-architecture.glb",
+      "actualSHA256": "0d910c880040058243730db5a86e6ecc5219d15432d408eee081ec680644c383",
+      "tests": [
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            -8.0,
+            5.1,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -8.12,
+            5.15,
+            -2.3000000000000003
+          ],
+          "localMax": [
+            -7.88,
+            6.85,
+            -2.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            -8.0,
+            5.1,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -8.12,
+            5.15,
+            -0.4
+          ],
+          "localMax": [
+            -7.88,
+            6.85,
+            -0.19999999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            -8.0,
+            5.1,
+            2.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -8.12,
+            5.15,
+            2.0
+          ],
+          "localMax": [
+            -7.88,
+            6.85,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            -8.0,
+            5.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -8.12,
+            5.15,
+            4.1000000000000005
+          ],
+          "localMax": [
+            -7.88,
+            6.85,
+            4.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            -4.0,
+            5.1,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -4.12,
+            5.15,
+            -2.3000000000000003
+          ],
+          "localMax": [
+            -3.88,
+            6.85,
+            -2.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            -4.0,
+            5.1,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -4.12,
+            5.15,
+            -0.4
+          ],
+          "localMax": [
+            -3.88,
+            6.85,
+            -0.19999999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            -4.0,
+            5.1,
+            2.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -4.12,
+            5.15,
+            2.0
+          ],
+          "localMax": [
+            -3.88,
+            6.85,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            -4.0,
+            5.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -4.12,
+            5.15,
+            4.1000000000000005
+          ],
+          "localMax": [
+            -3.88,
+            6.85,
+            4.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            0.0,
+            5.1,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -0.12,
+            5.15,
+            -2.3000000000000003
+          ],
+          "localMax": [
+            0.12,
+            6.85,
+            -2.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            0.0,
+            5.1,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -0.12,
+            5.15,
+            -0.4
+          ],
+          "localMax": [
+            0.12,
+            6.85,
+            -0.19999999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            0.0,
+            5.1,
+            2.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -0.12,
+            5.15,
+            2.0
+          ],
+          "localMax": [
+            0.12,
+            6.85,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            0.0,
+            5.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            -0.12,
+            5.15,
+            4.1000000000000005
+          ],
+          "localMax": [
+            0.12,
+            6.85,
+            4.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            4.0,
+            5.1,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            3.88,
+            5.15,
+            -2.3000000000000003
+          ],
+          "localMax": [
+            4.12,
+            6.85,
+            -2.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            4.0,
+            5.1,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            3.88,
+            5.15,
+            -0.4
+          ],
+          "localMax": [
+            4.12,
+            6.85,
+            -0.19999999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            4.0,
+            5.1,
+            2.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            3.88,
+            5.15,
+            2.0
+          ],
+          "localMax": [
+            4.12,
+            6.85,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            4.0,
+            5.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            3.88,
+            5.15,
+            4.1000000000000005
+          ],
+          "localMax": [
+            4.12,
+            6.85,
+            4.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            8.0,
+            5.1,
+            -2.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            7.88,
+            5.15,
+            -2.3000000000000003
+          ],
+          "localMax": [
+            8.12,
+            6.85,
+            -2.1
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            8.0,
+            5.1,
+            -0.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            7.88,
+            5.15,
+            -0.4
+          ],
+          "localMax": [
+            8.12,
+            6.85,
+            -0.19999999999999998
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            8.0,
+            5.1,
+            2.1
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            7.88,
+            5.15,
+            2.0
+          ],
+          "localMax": [
+            8.12,
+            6.85,
+            2.2
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual broad open viewing terrace and separate step slab",
+          "localOrigin": [
+            8.0,
+            5.1,
+            4.2
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.1,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-aged-deck",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor audience clear standing volume",
+          "localMin": [
+            7.88,
+            5.15,
+            4.1000000000000005
+          ],
+          "localMax": [
+            8.12,
+            6.85,
+            4.3
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            -6.0,
+            5.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            -6.0,
+            7.55,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            -6.0,
+            9.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            -3.0,
+            5.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            -3.0,
+            7.55,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            -3.0,
+            9.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            0.0,
+            5.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            0.0,
+            7.55,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            0.0,
+            9.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            3.0,
+            5.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            3.0,
+            7.55,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            3.0,
+            9.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            6.0,
+            5.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            6.0,
+            7.55,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual blank fixed cinema cloth panel",
+          "localOrigin": [
+            6.0,
+            9.6,
+            -3.85
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "cinema-backdrop",
+          "passed": true
+        },
+        {
+          "test": "actual continuous loadbearing terrace standing pier",
+          "localOrigin": [
+            -9.1,
+            3.4,
+            -4.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-deep-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous loadbearing terrace standing pier",
+          "localOrigin": [
+            -9.1,
+            3.4,
+            4.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-deep-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous loadbearing terrace standing pier",
+          "localOrigin": [
+            -3.0,
+            3.4,
+            -4.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-deep-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous loadbearing terrace standing pier",
+          "localOrigin": [
+            -3.0,
+            3.4,
+            4.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-deep-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous loadbearing terrace standing pier",
+          "localOrigin": [
+            3.0,
+            3.4,
+            -4.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-deep-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous loadbearing terrace standing pier",
+          "localOrigin": [
+            3.0,
+            3.4,
+            4.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-deep-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous loadbearing terrace standing pier",
+          "localOrigin": [
+            9.1,
+            3.4,
+            -4.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "shaft-deep-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual continuous loadbearing terrace standing pier",
+          "localOrigin": [
+            9.1,
+            3.4,
+            4.9
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 3.6,
+          "actualRayIntersections": 1,
+          "actualFirstHitMaterial": "shaft-deep-mineral",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "large-open-radial-mineral-viewing-platform-on-fanned-structural-ribs.glb",
+      "actualSHA256": "0168f552975c41522ba5374e931e1f9a0fdb76ba69f5c0c78af4acd36f2cad5b",
+      "tests": [
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -3.4685029729899797,
+            7.85,
+            1.552252275359798
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -3.5385029729899795,
+            7.62,
+            1.482252275359798
+          ],
+          "localMax": [
+            -3.39850297298998,
+            9.24,
+            1.622252275359798
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -5.476583641563126,
+            7.85,
+            2.4509246453049442
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -5.546583641563126,
+            7.62,
+            2.3809246453049444
+          ],
+          "localMax": [
+            -5.406583641563126,
+            9.24,
+            2.520924645304944
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -7.84976988624048,
+            7.85,
+            3.5129919916037533
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -7.919769886240481,
+            7.62,
+            3.4429919916037535
+          ],
+          "localMax": [
+            -7.77976988624048,
+            9.24,
+            3.582991991603753
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -2.885990889117453,
+            7.85,
+            2.472055134484474
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -2.955990889117453,
+            7.62,
+            2.402055134484474
+          ],
+          "localMax": [
+            -2.815990889117453,
+            9.24,
+            2.5420551344844737
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -4.556827719659136,
+            7.85,
+            3.9032449491860115
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -4.626827719659136,
+            7.62,
+            3.8332449491860117
+          ],
+          "localMax": [
+            -4.486827719659136,
+            9.24,
+            3.9732449491860113
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -6.531453064844762,
+            7.85,
+            5.594651093833283
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -6.601453064844763,
+            7.62,
+            5.524651093833283
+          ],
+          "localMax": [
+            -6.461453064844762,
+            9.24,
+            5.6646510938332835
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -2.0665722045978416,
+            7.85,
+            3.1889307491984855
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -2.1365722045978415,
+            7.62,
+            3.1189307491984857
+          ],
+          "localMax": [
+            -1.9965722045978416,
+            9.24,
+            3.2589307491984854
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -3.263008744101856,
+            7.85,
+            5.035153814523925
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -3.3330087441018557,
+            7.62,
+            4.965153814523925
+          ],
+          "localMax": [
+            -3.193008744101856,
+            9.24,
+            5.105153814523925
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -4.676979199879326,
+            7.85,
+            7.2170538008176255
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -4.746979199879326,
+            7.62,
+            7.147053800817625
+          ],
+          "localMax": [
+            -4.6069791998793255,
+            9.24,
+            7.287053800817626
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -1.0775117523827185,
+            7.85,
+            3.6440318911169154
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -1.1475117523827185,
+            7.62,
+            3.5740318911169155
+          ],
+          "localMax": [
+            -1.0075117523827184,
+            9.24,
+            3.7140318911169152
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -1.7013343458674504,
+            7.85,
+            5.753734564921445
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -1.7713343458674504,
+            7.62,
+            5.683734564921445
+          ],
+          "localMax": [
+            -1.6313343458674503,
+            9.24,
+            5.823734564921446
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            -2.438579229076679,
+            7.85,
+            8.247019543054071
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -2.5085792290766786,
+            7.62,
+            8.17701954305407
+          ],
+          "localMax": [
+            -2.368579229076679,
+            9.24,
+            8.317019543054071
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            0.0,
+            7.85,
+            3.8
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -0.07,
+            7.62,
+            3.73
+          ],
+          "localMax": [
+            0.07,
+            9.24,
+            3.8699999999999997
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            0.0,
+            7.85,
+            6.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -0.07,
+            7.62,
+            5.93
+          ],
+          "localMax": [
+            0.07,
+            9.24,
+            6.07
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            0.0,
+            7.85,
+            8.6
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 5,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            -0.07,
+            7.62,
+            8.53
+          ],
+          "localMax": [
+            0.07,
+            9.24,
+            8.67
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            1.077511752382719,
+            7.85,
+            3.6440318911169154
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            1.0075117523827188,
+            7.62,
+            3.5740318911169155
+          ],
+          "localMax": [
+            1.147511752382719,
+            9.24,
+            3.7140318911169152
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            1.7013343458674508,
+            7.85,
+            5.753734564921445
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            1.6313343458674507,
+            7.62,
+            5.683734564921445
+          ],
+          "localMax": [
+            1.7713343458674509,
+            9.24,
+            5.823734564921446
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            2.4385792290766797,
+            7.85,
+            8.247019543054071
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            2.36857922907668,
+            7.62,
+            8.17701954305407
+          ],
+          "localMax": [
+            2.5085792290766795,
+            9.24,
+            8.317019543054071
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            2.0665722045978416,
+            7.85,
+            3.1889307491984855
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            1.9965722045978416,
+            7.62,
+            3.1189307491984857
+          ],
+          "localMax": [
+            2.1365722045978415,
+            9.24,
+            3.2589307491984854
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            3.263008744101856,
+            7.85,
+            5.035153814523925
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            3.193008744101856,
+            7.62,
+            4.965153814523925
+          ],
+          "localMax": [
+            3.3330087441018557,
+            9.24,
+            5.105153814523925
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            4.676979199879326,
+            7.85,
+            7.2170538008176255
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            4.6069791998793255,
+            7.62,
+            7.147053800817625
+          ],
+          "localMax": [
+            4.746979199879326,
+            9.24,
+            7.287053800817626
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            2.885990889117453,
+            7.85,
+            2.4720551344844743
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            2.815990889117453,
+            7.62,
+            2.4020551344844745
+          ],
+          "localMax": [
+            2.955990889117453,
+            9.24,
+            2.542055134484474
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            4.556827719659136,
+            7.85,
+            3.9032449491860124
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            4.486827719659136,
+            7.62,
+            3.8332449491860126
+          ],
+          "localMax": [
+            4.626827719659136,
+            9.24,
+            3.9732449491860122
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            6.531453064844762,
+            7.85,
+            5.594651093833284
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            6.461453064844762,
+            7.62,
+            5.524651093833284
+          ],
+          "localMax": [
+            6.601453064844763,
+            9.24,
+            5.664651093833284
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            3.4685029729899797,
+            7.85,
+            1.552252275359798
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            3.39850297298998,
+            7.62,
+            1.482252275359798
+          ],
+          "localMax": [
+            3.5385029729899795,
+            9.24,
+            1.622252275359798
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            5.476583641563126,
+            7.85,
+            2.4509246453049442
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            5.406583641563126,
+            7.62,
+            2.3809246453049444
+          ],
+          "localMax": [
+            5.546583641563126,
+            9.24,
+            2.520924645304944
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual curved fan viewing platform slab",
+          "localOrigin": [
+            7.84976988624048,
+            7.85,
+            3.5129919916037533
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.95,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "terrace-white-mineral",
+          "passed": true
+        },
+        {
+          "test": "actual outdoor viewing platform unobstructed upper passage",
+          "localMin": [
+            7.77976988624048,
+            7.62,
+            3.4429919916037535
+          ],
+          "localMax": [
+            7.919769886240481,
+            9.24,
+            3.582991991603753
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            -6.597421613521883,
+            6.91,
+            2.339664089871518
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            -5.829031675371527,
+            6.91,
+            3.875872769779139
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            -4.7096673884395575,
+            6.91,
+            5.17870959702018
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            -3.3067272802233045,
+            6.91,
+            6.169728899573059
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            -1.7046843847159199,
+            6.91,
+            6.789259985337556
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            0.0,
+            6.91,
+            7.0
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            1.7046843847159199,
+            6.91,
+            6.789259985337556
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            3.3067272802233045,
+            6.91,
+            6.169728899573059
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            4.7096673884395575,
+            6.91,
+            5.17870959702018
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            5.829031675371527,
+            6.91,
+            3.875872769779139
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        },
+        {
+          "test": "actual radial structural upper rib beneath stone slab",
+          "localOrigin": [
+            6.597421613521883,
+            6.91,
+            2.339664089871518
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 4.4,
+          "actualRayIntersections": 3,
+          "actualFirstHitMaterial": "terrace-jade-ribs",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    },
+    {
+      "file": "very-tall-splayed-lattice-legged-bay-rail-bearing-span-and-service-edge.glb",
+      "actualSHA256": "8f3cfbc927485365680a7ef1f04da330acb0b3a9aa406c12d16a9f92f1eddbab",
+      "tests": [
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            -10.14,
+            0.89,
+            -3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            -9.059999999999999,
+            0.89,
+            -3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            -10.14,
+            0.89,
+            3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            -9.059999999999999,
+            0.89,
+            3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            -9.012852345679011,
+            4.0,
+            -3.8349382716049383
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            -9.012852345679011,
+            4.0,
+            3.8349382716049383
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            -9.069494320987655,
+            10.0,
+            -3.291728395061728
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            -9.069494320987655,
+            10.0,
+            3.291728395061728
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            -9.126136296296297,
+            16.0,
+            -2.748518518518518
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            -9.126136296296297,
+            16.0,
+            2.748518518518518
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            -9.173337942386832,
+            21.0,
+            -2.2958436213991766
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            -9.173337942386832,
+            21.0,
+            2.2958436213991766
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            -0.54,
+            0.89,
+            -3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            0.54,
+            0.89,
+            -3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            -0.54,
+            0.89,
+            3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            0.54,
+            0.89,
+            3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            0.5871476543209877,
+            4.0,
+            -3.8349382716049383
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            0.5871476543209877,
+            4.0,
+            3.8349382716049383
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            0.5305056790123457,
+            10.0,
+            -3.291728395061728
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            0.5305056790123457,
+            10.0,
+            3.291728395061728
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            0.4738637037037037,
+            16.0,
+            -2.748518518518518
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            0.4738637037037037,
+            16.0,
+            2.748518518518518
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            0.4266620576131687,
+            21.0,
+            -2.2958436213991766
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            0.4266620576131687,
+            21.0,
+            2.2958436213991766
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            9.059999999999999,
+            0.89,
+            -3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            10.14,
+            0.89,
+            -3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            9.059999999999999,
+            0.89,
+            3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual wide splayed tall lattice leg mineral foundation",
+          "localOrigin": [
+            10.14,
+            0.89,
+            3.84
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-damp-deck",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            10.187147654320988,
+            4.0,
+            -3.8349382716049383
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            10.187147654320988,
+            4.0,
+            3.8349382716049383
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            10.130505679012344,
+            10.0,
+            -3.291728395061728
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            10.130505679012344,
+            10.0,
+            3.291728395061728
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            10.073863703703703,
+            16.0,
+            -2.748518518518518
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            10.073863703703703,
+            16.0,
+            2.748518518518518
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 2,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            10.026662057613168,
+            21.0,
+            -2.2958436213991766
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual splayed tower primary leg/chord across lateral section",
+          "localOrigin": [
+            10.026662057613168,
+            21.0,
+            2.2958436213991766
+          ],
+          "localDirection": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "localLength": 1.2,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual cap/longitudinal chord region direct material span",
+          "localOrigin": [
+            -9.25,
+            25.4,
+            -1.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualIntersectingMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "requiredMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "actualRayIntersections": 6,
+          "passed": true
+        },
+        {
+          "test": "actual cap/longitudinal chord region direct material span",
+          "localOrigin": [
+            -9.25,
+            25.4,
+            1.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualIntersectingMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze",
+            "void-truss-warm-oxide"
+          ],
+          "requiredMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "actualRayIntersections": 8,
+          "passed": true
+        },
+        {
+          "test": "actual cap/longitudinal chord region direct material span",
+          "localOrigin": [
+            0.35,
+            25.4,
+            -1.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualIntersectingMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "requiredMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "actualRayIntersections": 6,
+          "passed": true
+        },
+        {
+          "test": "actual cap/longitudinal chord region direct material span",
+          "localOrigin": [
+            0.35,
+            25.4,
+            1.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualIntersectingMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze",
+            "void-truss-warm-oxide"
+          ],
+          "requiredMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "actualRayIntersections": 8,
+          "passed": true
+        },
+        {
+          "test": "actual cap/longitudinal chord region direct material span",
+          "localOrigin": [
+            9.95,
+            25.4,
+            -1.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualIntersectingMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "requiredMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "actualRayIntersections": 6,
+          "passed": true
+        },
+        {
+          "test": "actual cap/longitudinal chord region direct material span",
+          "localOrigin": [
+            9.95,
+            25.4,
+            1.3
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.85,
+          "actualIntersectingMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze",
+            "void-truss-warm-oxide"
+          ],
+          "requiredMaterials": [
+            "bridge-dark-steel",
+            "bridge-warm-bronze"
+          ],
+          "actualRayIntersections": 8,
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            -11.0,
+            26.0,
+            -0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            -11.0,
+            26.0,
+            0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual clear static rail deck corridor above rails",
+          "localMin": [
+            -11.08,
+            26.0,
+            -0.5
+          ],
+          "localMax": [
+            -10.92,
+            27.5,
+            0.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full continuous service edge wooden deck",
+          "localOrigin": [
+            -11.0,
+            26.0,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            -7.0,
+            26.0,
+            -0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            -7.0,
+            26.0,
+            0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual clear static rail deck corridor above rails",
+          "localMin": [
+            -7.08,
+            26.0,
+            -0.5
+          ],
+          "localMax": [
+            -6.92,
+            27.5,
+            0.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full continuous service edge wooden deck",
+          "localOrigin": [
+            -7.0,
+            26.0,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            -3.0,
+            26.0,
+            -0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            -3.0,
+            26.0,
+            0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual clear static rail deck corridor above rails",
+          "localMin": [
+            -3.08,
+            26.0,
+            -0.5
+          ],
+          "localMax": [
+            -2.92,
+            27.5,
+            0.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full continuous service edge wooden deck",
+          "localOrigin": [
+            -3.0,
+            26.0,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            1.0,
+            26.0,
+            -0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            1.0,
+            26.0,
+            0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual clear static rail deck corridor above rails",
+          "localMin": [
+            0.92,
+            26.0,
+            -0.5
+          ],
+          "localMax": [
+            1.08,
+            27.5,
+            0.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full continuous service edge wooden deck",
+          "localOrigin": [
+            1.0,
+            26.0,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            5.0,
+            26.0,
+            -0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            5.0,
+            26.0,
+            0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual clear static rail deck corridor above rails",
+          "localMin": [
+            4.92,
+            26.0,
+            -0.5
+          ],
+          "localMax": [
+            5.08,
+            27.5,
+            0.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full continuous service edge wooden deck",
+          "localOrigin": [
+            5.0,
+            26.0,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            9.0,
+            26.0,
+            -0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            9.0,
+            26.0,
+            0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual clear static rail deck corridor above rails",
+          "localMin": [
+            8.92,
+            26.0,
+            -0.5
+          ],
+          "localMax": [
+            9.08,
+            27.5,
+            0.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full continuous service edge wooden deck",
+          "localOrigin": [
+            9.0,
+            26.0,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            12.0,
+            26.0,
+            -0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual stationary rail profile above structural deck",
+          "localOrigin": [
+            12.0,
+            26.0,
+            0.67
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 0.6,
+          "actualRayIntersections": 4,
+          "actualFirstHitMaterial": "bridge-dark-steel",
+          "passed": true
+        },
+        {
+          "test": "actual clear static rail deck corridor above rails",
+          "localMin": [
+            11.92,
+            26.0,
+            -0.5
+          ],
+          "localMax": [
+            12.08,
+            27.5,
+            0.5
+          ],
+          "broadCandidates": 0,
+          "actualIntersectingTriangles": 0,
+          "passed": true
+        },
+        {
+          "test": "actual full continuous service edge wooden deck",
+          "localOrigin": [
+            12.0,
+            26.0,
+            2.18
+          ],
+          "localDirection": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "localLength": 1.0,
+          "actualRayIntersections": 6,
+          "actualFirstHitMaterial": "void-timber",
+          "passed": true
+        }
+      ],
+      "allPassed": true
+    }
+  ]
+}

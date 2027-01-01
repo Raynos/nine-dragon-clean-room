@@ -1,0 +1,122 @@
+[
+  {
+    "file": "monumental-rock-shaft-twin-reversing-exposed-stair-flights-and-bearing-gallery.glb",
+    "sha256": "c2a79bd749fd41bf875d98af457ea93015178094e505d5a71fd75e62547e6967",
+    "triangles": 7180,
+    "bytes": 1800148,
+    "materialPrimitives": 7,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -7.239999771118164,
+        -0.4265521466732025,
+        -4.40500020980835
+      ],
+      [
+        7.239999771118164,
+        17.329999923706055,
+        4.300000190734863
+      ]
+    ]
+  },
+  {
+    "file": "long-deep-oxide-steel-cross-void-truss-with-fixed-suspended-occupied-room.glb",
+    "sha256": "c974e04d530e4d3e6da52d081b434ec6464e5b0cb4af4f95a084e584ae5f7691",
+    "triangles": 2792,
+    "bytes": 1546440,
+    "materialPrimitives": 9,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.074999809265137,
+        0.0,
+        -2.0999999046325684
+      ],
+      [
+        13.074999809265137,
+        13.640000343322754,
+        2.430000066757202
+      ]
+    ]
+  },
+  {
+    "file": "broad-open-rooftop-cinema-terrace-and-fixed-screen-bearing-architecture.glb",
+    "sha256": "0d910c880040058243730db5a86e6ecc5219d15432d408eee081ec680644c383",
+    "triangles": 2904,
+    "bytes": 1272988,
+    "materialPrimitives": 6,
+    "embeddedTextures": 15,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.899999618530273,
+        0.0,
+        -6.300000190734863
+      ],
+      [
+        10.899999618530273,
+        11.029999732971191,
+        6.300000190734863
+      ]
+    ]
+  },
+  {
+    "file": "large-open-radial-mineral-viewing-platform-on-fanned-structural-ribs.glb",
+    "sha256": "0168f552975c41522ba5374e931e1f9a0fdb76ba69f5c0c78af4acd36f2cad5b",
+    "triangles": 6128,
+    "bytes": 1377164,
+    "materialPrimitives": 5,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.655865669250488,
+        0.0,
+        -1.2999999523162842
+      ],
+      [
+        10.655865669250488,
+        8.545999526977539,
+        11.0
+      ]
+    ]
+  },
+  {
+    "file": "very-tall-splayed-lattice-legged-bay-rail-bearing-span-and-service-edge.glb",
+    "sha256": "8f3cfbc927485365680a7ef1f04da330acb0b3a9aa406c12d16a9f92f1eddbab",
+    "triangles": 4100,
+    "bytes": 1233652,
+    "materialPrimitives": 5,
+    "embeddedTextures": 12,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -12.75,
+        0.0,
+        -4.110000133514404
+      ],
+      [
+        12.75,
+        26.59000015258789,
+        4.110000133514404
+      ]
+    ]
+  }
+]

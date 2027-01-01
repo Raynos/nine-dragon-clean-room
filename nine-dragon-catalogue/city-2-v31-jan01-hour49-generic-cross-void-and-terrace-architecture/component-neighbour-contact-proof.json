@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "monumental-rock-shaft-twin-reversing-exposed-stair-flights-and-bearing-gallery.glb",
+      "actualSHA256": "c2a79bd749fd41bf875d98af457ea93015178094e505d5a71fd75e62547e6967",
+      "positionWeldedActualMeshComponentCount": 285,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "long-deep-oxide-steel-cross-void-truss-with-fixed-suspended-occupied-room.glb",
+      "actualSHA256": "c974e04d530e4d3e6da52d081b434ec6464e5b0cb4af4f95a084e584ae5f7691",
+      "positionWeldedActualMeshComponentCount": 116,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "broad-open-rooftop-cinema-terrace-and-fixed-screen-bearing-architecture.glb",
+      "actualSHA256": "0d910c880040058243730db5a86e6ecc5219d15432d408eee081ec680644c383",
+      "positionWeldedActualMeshComponentCount": 110,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "large-open-radial-mineral-viewing-platform-on-fanned-structural-ribs.glb",
+      "actualSHA256": "0168f552975c41522ba5374e931e1f9a0fdb76ba69f5c0c78af4acd36f2cad5b",
+      "positionWeldedActualMeshComponentCount": 175,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "very-tall-splayed-lattice-legged-bay-rail-bearing-span-and-service-edge.glb",
+      "actualSHA256": "8f3cfbc927485365680a7ef1f04da330acb0b3a9aa406c12d16a9f92f1eddbab",
+      "positionWeldedActualMeshComponentCount": 223,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

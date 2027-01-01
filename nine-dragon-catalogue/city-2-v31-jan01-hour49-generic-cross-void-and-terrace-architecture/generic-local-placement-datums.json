@@ -1,0 +1,10 @@
+{
+ "scope":"Independent art model-local metre datums, glTF Y-up. No source transforms, actual game route or installation.",
+ "models":[
+ {"file":"monumental-rock-shaft-twin-reversing-exposed-stair-flights-and-bearing-gallery.glb","front":"+Z","foundationY":0,"firstLandingY":0.7,"highestLandingY":14.5,"role":"Open-front large stone shaft and four alternating return stair flights with lateral landings."},
+ {"file":"long-deep-oxide-steel-cross-void-truss-with-fixed-suspended-occupied-room.glb","front":"+Z","foundationY":0,"mainLowerTrussY":10.25,"fixedRoomFloorY":4.7,"role":"Deep paired truss supported by mineral piers, fixed structural sling and one complete occupied-window room."},
+ {"file":"broad-open-rooftop-cinema-terrace-and-fixed-screen-bearing-architecture.glb","front":"+Z","foundationY":0,"mainDeckY":4.4,"role":"Broad open terrace with real underlying supports, fixed blank cloth screen and step viewing tiers."},
+ {"file":"large-open-radial-mineral-viewing-platform-on-fanned-structural-ribs.glb","front":"+Z","foundationY":0,"mainDeckY":7.4,"role":"Open radial fan deck with broad stone trim and actual fixed underdeck structural ribs."},
+ {"file":"very-tall-splayed-lattice-legged-bay-rail-bearing-span-and-service-edge.glb","front":"+Z","foundationY":0,"mainRailTopY":25.73,"role":"Three substantial splayed lattice leg towers and static rail-bearing deck, no operation."}
+ ]
+}

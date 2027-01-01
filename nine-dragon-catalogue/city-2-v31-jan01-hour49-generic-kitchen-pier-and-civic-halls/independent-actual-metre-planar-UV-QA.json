@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "large-dedicated-wok-and-preparation-kitchen-hall.glb",
+      "SHA256": "b6ae31e767aa9768097dfb08a70b9308020a90c02a49284e2206aee1a775a4e6",
+      "actualTriangles": 96500,
+      "sharedGeometryAccessorTuples": 31,
+      "actualPerNodeUVPrimitives": 1386,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.17199757127667412,
+        0.6400032907519935,
+        1.1319465128450978
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "monumental-underbridge-pier-and-occupied-home-bank.glb",
+      "SHA256": "b83c69e80f105b4a0f96b3f9ff3ababce5f24ec86101232ce4fea93980e99927",
+      "actualTriangles": 114692,
+      "sharedGeometryAccessorTuples": 23,
+      "actualPerNodeUVPrimitives": 1415,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13764984989312753,
+        0.6389630639932101,
+        1.1325662056206023
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "two-material-shared-bridge-rest-pavilion.glb",
+      "SHA256": "76a5d88de18d142ba39192ae5919c0b5b9ce6be961df28267f74d337eeb89ffc",
+      "actualTriangles": 52152,
+      "sharedGeometryAccessorTuples": 17,
+      "actualPerNodeUVPrimitives": 560,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366608312663888,
+        0.6399990975364452,
+        1.1317650841439342
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "elevated-paper-hoop-workshop-and-open-lightwell.glb",
+      "SHA256": "99a5729dc33bccabbb92bc4c6dd841e116442065cdf4fbb1eb95cd9fe3d84d4c",
+      "actualTriangles": 72208,
+      "sharedGeometryAccessorTuples": 31,
+      "actualPerNodeUVPrimitives": 966,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13451504040364354,
+        0.6617172797019475,
+        1.562582788320616
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "towering-tiled-hoisting-hall-and-occupied-stairwell.glb",
+      "SHA256": "f1cc00f10f67943197dfd508fed001aec562b492b1322c528d1ee5bfe7ec8493",
+      "actualTriangles": 153380,
+      "sharedGeometryAccessorTuples": 25,
+      "actualPerNodeUVPrimitives": 3349,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13366804379310712,
+        0.6389934559943424,
+        1.5625854513859372
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

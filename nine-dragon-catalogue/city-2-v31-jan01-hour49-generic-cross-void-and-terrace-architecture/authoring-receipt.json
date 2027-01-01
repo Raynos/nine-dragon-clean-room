@@ -1,0 +1,193 @@
+[
+  {
+    "file": "monumental-rock-shaft-twin-reversing-exposed-stair-flights-and-bearing-gallery.glb",
+    "sha256": "c2a79bd749fd41bf875d98af457ea93015178094e505d5a71fd75e62547e6967",
+    "components": 285,
+    "componentClosedPositiveVolume": true,
+    "triangles": 7180,
+    "materialPrimitives": 7,
+    "bounds": [
+      [
+        -7.24,
+        -0.4265521425149788,
+        -4.404999999999999
+      ],
+      [
+        7.24,
+        17.33,
+        4.3
+      ]
+    ],
+    "bytes": 1800148,
+    "roles": {
+      "continuous thick stone foundation": 1,
+      "monumental full height lateral mineral retaining pier wall": 2,
+      "actual sandstone compression pier in shaft": 4,
+      "continuous rock rear shaft bearing wall": 1,
+      "actual lateral landing deck wide enough across both shaft lanes": 5,
+      "tall masonry shaft landing slab end fascia": 10,
+      "diagonal masonry landing support strut": 10,
+      "actual paired shaft staircase individual solid step": 72,
+      "actual paired shaft staircase exposed tread nosing": 72,
+      "actual paired shaft staircase load bearing stringer web": 8,
+      "actual paired shaft staircase load bearing stringer flange": 16,
+      "actual paired shaft staircase continuous handrail": 16,
+      "actual paired shaft staircase sloped rail upright": 56,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 5,
+      "balcony newel": 2,
+      "strong sandstone head threshold upright": 2,
+      "actual transverse top bearing header": 1
+    }
+  },
+  {
+    "file": "long-deep-oxide-steel-cross-void-truss-with-fixed-suspended-occupied-room.glb",
+    "sha256": "c974e04d530e4d3e6da52d081b434ec6464e5b0cb4af4f95a084e584ae5f7691",
+    "components": 134,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2792,
+    "materialPrimitives": 9,
+    "bounds": [
+      [
+        -13.075,
+        0.0,
+        -2.1
+      ],
+      [
+        13.075,
+        13.639999999999999,
+        2.43
+      ]
+    ],
+    "bytes": 1546440,
+    "roles": {
+      "full depth wide mineral end bearing foundation pier": 2,
+      "wide tall dressed end pier bearing collar": 2,
+      "continuous deep crossed-void structural steel chord": 4,
+      "large regular lattice panel upright": 18,
+      "actual warm-oxide full diagonal lattice member": 16,
+      "transverse actual tie separating paired trusses": 18,
+      "actual full suspended room floorplate": 1,
+      "actual structural room end-wall shell": 2,
+      "actual sectioned facade wall": 20,
+      "actual recessed opaque reflective pane": 6,
+      "actual separate window vertical frame": 18,
+      "actual separate window horizontal sill head trim": 12,
+      "actual projecting ceramic rain sill": 6,
+      "actual fixed room roof bearing plate": 1,
+      "fixed structural hanging rod strut from occupied room to primary chord": 4,
+      "actual mounting collar at attachment to floorplate": 4
+    }
+  },
+  {
+    "file": "broad-open-rooftop-cinema-terrace-and-fixed-screen-bearing-architecture.glb",
+    "sha256": "0d910c880040058243730db5a86e6ecc5219d15432d408eee081ec680644c383",
+    "components": 110,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2904,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -10.9,
+        0.0,
+        -6.3
+      ],
+      [
+        10.9,
+        11.03,
+        6.3
+      ]
+    ],
+    "bytes": 1272988,
+    "roles": {
+      "broad existing-rooftop scale weathered mineral deck": 1,
+      "actual massive rooftop terrace support pier": 8,
+      "broad rooftop terrace support capital": 8,
+      "true full deep transverse rooftop deck bearing joist": 4,
+      "true continuous rooftop deck edge structural beam": 2,
+      "actual tall fixed screen support post anchored terrace": 5,
+      "true rear screen tall diagonal wind bearing stay": 5,
+      "fixed screen upper/lower weathered timber frame": 2,
+      "blank old cinema textile sheet with no image or content": 1,
+      "deep projecting fixed screen rain cap": 1,
+      "route continuous bent guardrail": 6,
+      "route intermediate guardrail post": 57,
+      "route unique guardrail bend/newel": 4,
+      "actual built-in low stepped viewing terrace riser": 3,
+      "wide dark warm terrace step nosing": 3
+    }
+  },
+  {
+    "file": "large-open-radial-mineral-viewing-platform-on-fanned-structural-ribs.glb",
+    "sha256": "0168f552975c41522ba5374e931e1f9a0fdb76ba69f5c0c78af4acd36f2cad5b",
+    "components": 252,
+    "componentClosedPositiveVolume": true,
+    "triangles": 6128,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -10.655866101300917,
+        0.0,
+        -1.2999999999999998
+      ],
+      [
+        10.655866101300917,
+        8.546,
+        11.0
+      ]
+    ],
+    "bytes": 1377164,
+    "roles": {
+      "actual broad pie-sector stone viewing deck slab": 24,
+      "actual deep green curved mineral spandrel edge band": 24,
+      "actual continuous broad dressed coping rim": 24,
+      "actual massive inner mineral bearing masonry block": 1,
+      "true continuous inner platform bearing tie deck": 1,
+      "actual massive weathered fanned steel knee-rib": 11,
+      "actual radial upper supporting steel rib chord": 11,
+      "actual rib anchor dressed mineral block": 11,
+      "route continuous bent guardrail": 66,
+      "route intermediate guardrail post": 45,
+      "route unique guardrail bend/newel": 34
+    }
+  },
+  {
+    "file": "very-tall-splayed-lattice-legged-bay-rail-bearing-span-and-service-edge.glb",
+    "sha256": "8f3cfbc927485365680a7ef1f04da330acb0b3a9aa406c12d16a9f92f1eddbab",
+    "components": 223,
+    "componentClosedPositiveVolume": true,
+    "triangles": 4100,
+    "materialPrimitives": 5,
+    "bounds": [
+      [
+        -12.75,
+        0.0,
+        -4.11
+      ],
+      [
+        12.75,
+        26.59,
+        4.11
+      ]
+    ],
+    "bytes": 1233652,
+    "roles": {
+      "actual tall weathered splayed lattice leg structural chord": 12,
+      "large separate mineral bearing foot at splayed leg base": 12,
+      "actual two independent crossed lateral lattice diagonals": 72,
+      "actual transverse horizontal tower lattice tie": 36,
+      "actual broad steel upper bearing cap plate beneath rail deck": 3,
+      "continuous actual long primary upper rail-deck longitudinal beam": 2,
+      "actual separate heavy weathered transverse static deck sleeper": 38,
+      "two actual fixed steel rail head profiles": 2,
+      "full continuous wooden exterior service route strip": 1,
+      "continuous side route load-bearing outer stringer": 1,
+      "balcony upper handrail": 1,
+      "balcony lower rail": 1,
+      "balcony baluster": 31,
+      "balcony newel": 2,
+      "actual projecting fixed service route support knee": 9
+    }
+  }
+]
