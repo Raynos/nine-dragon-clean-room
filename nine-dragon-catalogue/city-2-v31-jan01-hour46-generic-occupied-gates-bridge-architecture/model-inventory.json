@@ -1,0 +1,140 @@
+{
+  "scope": "Five independently authored original generic waterline housing, monumental occupied gate, wedge-shaped house, projecting bay stair and covered arch bridge assemblies. Standalone models only; local geometry checks do not imply gameplay, game placement or structural engineering.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 50580,
+  "closedPositiveConstructionComponents": 2897,
+  "localOpeningAndRouteChecks": 182,
+  "totalGLBBytes": 6559848,
+  "models": [
+    {
+      "file": "01-tiered-waterline-houses-and-vent-crown.glb",
+      "sha256": "8d4d0351b7d573cdc59f19af7b53e867da38b2f6ae8f3e8b9276db5949d64c18",
+      "bytes": 1847600,
+      "triangles": 15768,
+      "closedPositiveConstructionComponents": 848,
+      "genericLocalOpeningAndRouteChecks": 42,
+      "embeddedOriginalProceduralPBRMaps": 52,
+      "localBoundsM": [
+        [
+          -6.900000095367432,
+          -0.029999999329447746,
+          -5.125
+        ],
+        [
+          6.900000095367432,
+          28.235000610351562,
+          3.1700000762939453
+        ]
+      ],
+      "actualGeometryDigest": "bf4192a894344f9ccb093312ee0c8547c18d6bb7ca276178e608a4a47eaeace5",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "02-red-occupied-gate-house-with-lantern-roof.glb",
+      "sha256": "2af5d668ce0b1447f33fe5d21c8004f5effe2a8982655306ef93ff35a80de6c5",
+      "bytes": 1304760,
+      "triangles": 10052,
+      "closedPositiveConstructionComponents": 631,
+      "genericLocalOpeningAndRouteChecks": 29,
+      "embeddedOriginalProceduralPBRMaps": 42,
+      "localBoundsM": [
+        [
+          -8.600000381469727,
+          0.009999999776482582,
+          -7.599999904632568
+        ],
+        [
+          8.600000381469727,
+          18.0049991607666,
+          7.599999904632568
+        ]
+      ],
+      "actualGeometryDigest": "0178a40cacb1f03ad362876cb3ecfe12f0fddb94a6a1483b468a713f49b71f2c",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "03-skewed-wedge-corner-mixed-use-house.glb",
+      "sha256": "81fe50e8bce02b9599029a712b6de207bb254e88e88456dd50a1625c0cdacc05",
+      "bytes": 1389636,
+      "triangles": 12252,
+      "closedPositiveConstructionComponents": 801,
+      "genericLocalOpeningAndRouteChecks": 53,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -9.0,
+          0.0,
+          -5.550000190734863
+        ],
+        [
+          10.199999809265137,
+          14.69825267791748,
+          6.420000076293945
+        ]
+      ],
+      "actualGeometryDigest": "48423a139737ba850bf5beb0fcfc27a60655adcc7eb4d330dd90a7629d26a4c9",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "04-projecting-bay-window-exterior-stair-bypass.glb",
+      "sha256": "4cac610498d2abbaf0854d10d755cd290a8359f1cf5f5abce26261aa53d1a776",
+      "bytes": 1065656,
+      "triangles": 6040,
+      "closedPositiveConstructionComponents": 356,
+      "genericLocalOpeningAndRouteChecks": 34,
+      "embeddedOriginalProceduralPBRMaps": 42,
+      "localBoundsM": [
+        [
+          -9.449999809265137,
+          0.0,
+          -4.400000095367432
+        ],
+        [
+          11.229999542236328,
+          13.199999809265137,
+          3.9200000762939453
+        ]
+      ],
+      "actualGeometryDigest": "3aad8458cf46918bc28d5da6baa1e3dd6fd6f955387e765ac57be54618582526",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    },
+    {
+      "file": "05-covered-stone-arch-timber-crossing-and-quay-stair.glb",
+      "sha256": "8df0a5594c86e02ab0acdf7ad0a9ca1099e7d870c45974821a4eeb66a39a608a",
+      "bytes": 952196,
+      "triangles": 6468,
+      "closedPositiveConstructionComponents": 261,
+      "genericLocalOpeningAndRouteChecks": 24,
+      "embeddedOriginalProceduralPBRMaps": 30,
+      "localBoundsM": [
+        [
+          -19.700000762939453,
+          0.0,
+          -2.6600000858306885
+        ],
+        [
+          11.279999732971191,
+          11.0649995803833,
+          2.6700000762939453
+        ]
+      ],
+      "actualGeometryDigest": "60c9e4d58714f74caeb608cb62e5db08b54bb226b7f600152bd581f692ecefc3",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true,
+      "exactDuplicateCompleteComponents": 0
+    }
+  ]
+}

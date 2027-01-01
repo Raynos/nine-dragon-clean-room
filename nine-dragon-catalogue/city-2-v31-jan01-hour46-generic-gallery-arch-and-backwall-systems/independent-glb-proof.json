@@ -1,0 +1,122 @@
+[
+  {
+    "file": "monumental-long-glazed-garden-gallery-floor-and-three-open-service-portals.glb",
+    "sha256": "7a378c93fcb821c1a0730702d5fdf6666c5fca20dbcb4dfc0448138727dbbc37",
+    "triangles": 2576,
+    "bytes": 753052,
+    "materialPrimitives": 6,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -15.020000457763672,
+        0.0,
+        -4.429999828338623
+      ],
+      [
+        15.020000457763672,
+        8.1850004196167,
+        4.059999942779541
+      ]
+    ]
+  },
+  {
+    "file": "four-storey-monumental-stone-arch-bank-with-open-bays-and-roof-square-bearing-deck.glb",
+    "sha256": "8550c6f30410b6f4da8f2e957702910a0fce492446a44b7e0ae6bab7414a9c7c",
+    "triangles": 5496,
+    "bytes": 1186328,
+    "materialPrimitives": 6,
+    "embeddedTextures": 9,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -11.75,
+        0.0,
+        -3.4800000190734863
+      ],
+      [
+        11.75,
+        22.959999084472656,
+        2.390000104904175
+      ]
+    ]
+  },
+  {
+    "file": "five-bay-curved-former-booking-hall-occupied-storefront-and-gallery-sector.glb",
+    "sha256": "0351717717e0ef6ff2bc5dd8ab00b47545e8e26ca3becb80086364b951c6fe6f",
+    "triangles": 8160,
+    "bytes": 2072324,
+    "materialPrimitives": 11,
+    "embeddedTextures": 21,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -10.715001106262207,
+        0.019999999552965164,
+        7.8789238929748535
+      ],
+      [
+        10.715001106262207,
+        10.34000015258789,
+        16.969999313354492
+      ]
+    ]
+  },
+  {
+    "file": "monumental-nine-column-industrial-underhall-and-deep-coffer-bearing-deck.glb",
+    "sha256": "d6352b775a3c106c1c160c187234504d604ba76222223a4ea430b3293ef33140",
+    "triangles": 2500,
+    "bytes": 665304,
+    "materialPrimitives": 10,
+    "embeddedTextures": 6,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -14.90999984741211,
+        0.0,
+        -10.329999923706055
+      ],
+      [
+        14.90999984741211,
+        14.428999900817871,
+        10.329999923706055
+      ]
+    ]
+  },
+  {
+    "file": "three-staggered-rock-contact-occupied-rear-facade-banks-with-shared-corner-roof.glb",
+    "sha256": "dce016421dafe2a5cd7557928598a3372e6bbedf46042320ff083ee0889fd974",
+    "triangles": 8196,
+    "bytes": 2290700,
+    "materialPrimitives": 14,
+    "embeddedTextures": 24,
+    "minimumNormalAlignment": 0.9999998807907104,
+    "finiteAndValidIndices": true,
+    "sourceAgnosticLocalOrigin": true,
+    "allMaterialBaseColorNormalORMTriples": true,
+    "bounds": [
+      [
+        -13.036468505859375,
+        0.0,
+        -6.36047887802124
+      ],
+      [
+        12.271507263183594,
+        17.690000534057617,
+        1.6962435245513916
+      ]
+    ]
+  }
+]

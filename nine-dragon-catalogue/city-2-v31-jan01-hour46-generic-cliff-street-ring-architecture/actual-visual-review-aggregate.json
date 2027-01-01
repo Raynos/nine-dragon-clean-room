@@ -1,0 +1,57 @@
+{
+  "scope": "Aggregate independent actual binary visual QA for standalone source-neutral architecture, no simulation or source fit",
+  "newDistinctDesignFamilies": 5,
+  "modelCount": 5,
+  "actualAngleCount": 10,
+  "actualCanonicalTriangleTotal": 104432,
+  "actualCanonicalGLBByteTotal": 13068592,
+  "groundChecks": 131,
+  "actualRoleChecks": 744,
+  "allGroundAndRoleChecksPassed": true,
+  "allTenActualBinaryViewsIndependentlyReviewed": true,
+  "closedGeometricEdgeParity": true,
+  "actualEmbeddedPBRMapsVerified": true,
+  "nativeOrInstalled": false,
+  "models": [
+    {
+      "name": "cliff-housing-three-open-cross-street-bands.glb",
+      "modelSHA256": "0155a0546e7d8145bdc8f11d2aaa367a34210a6c8e4d0bc9a8e37f5c87cc0e64",
+      "frontVisiblePixels": 355771,
+      "obliqueVisiblePixels": 258295,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "name": "curved-fitting-gallery-occupied-frontage-and-textile-shelters.glb",
+      "modelSHA256": "bfbfdbfb82e39c67278d8e3a4815ac803de0c4437e6958ebe47de5dc2937fa9b",
+      "frontVisiblePixels": 127907,
+      "obliqueVisiblePixels": 170299,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "name": "curved-ring-road-over-lower-occupied-stair-and-wire-ledge.glb",
+      "modelSHA256": "7d28c67ee79a6ccaf4e3ca3444924b8f67ab6d687d98813207e4ed67b2fdf99b",
+      "frontVisiblePixels": 111652,
+      "obliqueVisiblePixels": 211615,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "name": "enclosed-vertical-shuttered-stairwell-and-closed-portals.glb",
+      "modelSHA256": "d9311b0da8e7bbb8c5d1b8b8fa0aa6a9ecad1b0b8b6726d6159fdb2ebf35be81",
+      "frontVisiblePixels": 182520,
+      "obliqueVisiblePixels": 192292,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    },
+    {
+      "name": "concave-two-plane-stratified-mineral-retaining-corner-and-coping.glb",
+      "modelSHA256": "6fa2eb09e092f0a8a9570369365f82a1e61415aed7bede18ede68a278ab18034",
+      "frontVisiblePixels": 299312,
+      "obliqueVisiblePixels": 306665,
+      "embeddedBaseNormalORMRead": true,
+      "visualPass": true
+    }
+  ]
+}

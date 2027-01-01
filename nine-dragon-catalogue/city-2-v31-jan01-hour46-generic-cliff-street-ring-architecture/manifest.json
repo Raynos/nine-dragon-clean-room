@@ -1,0 +1,103 @@
+{
+  "scope": "Five original generic large independent civic architecture assemblies in conventional local metres. No project source geometry, fit, identifiers or placement; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 104432,
+  "bytes": 13068592,
+  "models": [
+    {
+      "file": "cliff-housing-three-open-cross-street-bands.glb",
+      "sha256": "0155a0546e7d8145bdc8f11d2aaa367a34210a6c8e4d0bc9a8e37f5c87cc0e64",
+      "triangles": 29092,
+      "bytes": 3471820,
+      "localBounds": [
+        [
+          -15.800000190734863,
+          -0.30000001192092896,
+          -6.75
+        ],
+        [
+          15.800000190734863,
+          25.568683624267578,
+          6.75
+        ]
+      ],
+      "materials": 24
+    },
+    {
+      "file": "curved-fitting-gallery-occupied-frontage-and-textile-shelters.glb",
+      "sha256": "bfbfdbfb82e39c67278d8e3a4815ac803de0c4437e6958ebe47de5dc2937fa9b",
+      "triangles": 24012,
+      "bytes": 3471672,
+      "localBounds": [
+        [
+          -19.970447540283203,
+          -0.30000001192092896,
+          -4.581169605255127
+        ],
+        [
+          19.985383987426758,
+          10.528764724731445,
+          10.399993896484375
+        ]
+      ],
+      "materials": 27
+    },
+    {
+      "file": "curved-ring-road-over-lower-occupied-stair-and-wire-ledge.glb",
+      "sha256": "7d28c67ee79a6ccaf4e3ca3444924b8f67ab6d687d98813207e4ed67b2fdf99b",
+      "triangles": 21196,
+      "bytes": 2789916,
+      "localBounds": [
+        [
+          -20.67218589782715,
+          -0.30000001192092896,
+          -10.072425842285156
+        ],
+        [
+          26.731416702270508,
+          9.904999732971191,
+          15.699758529663086
+        ]
+      ],
+      "materials": 22
+    },
+    {
+      "file": "enclosed-vertical-shuttered-stairwell-and-closed-portals.glb",
+      "sha256": "d9311b0da8e7bbb8c5d1b8b8fa0aa6a9ecad1b0b8b6726d6159fdb2ebf35be81",
+      "triangles": 24612,
+      "bytes": 2610340,
+      "localBounds": [
+        [
+          -7.900000095367432,
+          -0.30000001192092896,
+          -6.25
+        ],
+        [
+          7.900000095367432,
+          24.13893699645996,
+          6.25
+        ]
+      ],
+      "materials": 15
+    },
+    {
+      "file": "concave-two-plane-stratified-mineral-retaining-corner-and-coping.glb",
+      "sha256": "6fa2eb09e092f0a8a9570369365f82a1e61415aed7bede18ede68a278ab18034",
+      "triangles": 5520,
+      "bytes": 724844,
+      "localBounds": [
+        [
+          -17.149999618530273,
+          -0.30000001192092896,
+          -6.900000095367432
+        ],
+        [
+          6.699999809265137,
+          18.46500015258789,
+          17.149999618530273
+        ]
+      ],
+      "materials": 6
+    }
+  ]
+}

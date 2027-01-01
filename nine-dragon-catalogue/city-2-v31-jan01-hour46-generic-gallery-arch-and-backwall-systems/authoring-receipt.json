@@ -1,0 +1,197 @@
+[
+  {
+    "file": "monumental-long-glazed-garden-gallery-floor-and-three-open-service-portals.glb",
+    "sha256": "7a378c93fcb821c1a0730702d5fdf6666c5fca20dbcb4dfc0448138727dbbc37",
+    "components": 92,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2576,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -15.02,
+        0.0,
+        -4.430000000000001
+      ],
+      [
+        15.02,
+        8.184999999999999,
+        4.06
+      ]
+    ],
+    "bytes": 753052,
+    "roles": {
+      "continuous deep dressed stone gallery foundation floor deck": 1,
+      "structural deep dark green continuous gallery lower spandrel": 1,
+      "structural deep continuous upper gallery stone spandrel": 1,
+      "actual tall full-height recessed opaque architectural glazing pane": 11,
+      "actual separate broad bronze glazing transom across bay": 11,
+      "deep narrow continuous bronze framing post at joint": 11,
+      "thin fixed tall narrow bronze glazing mullion": 22,
+      "actual final outer bronze glazing jamb": 1,
+      "heavy large stone gallery bearing pilaster between glass bays": 5,
+      "actual dark-green structural gallery bearing plinth": 5,
+      "long integrated bronze glazing track and architectural relief": 2,
+      "deep stone return wall of occupied gallery shell": 2,
+      "actual sectioned facade wall": 7,
+      "true rear service portal bronze jamb": 6,
+      "true major rear service portal bronze lintel": 3,
+      "full-depth solid gallery roof support plate": 1,
+      "deep dark jade exterior roof edge structural belt": 1,
+      "silhouette-defining warm bronze coping line across long gallery": 1
+    }
+  },
+  {
+    "file": "four-storey-monumental-stone-arch-bank-with-open-bays-and-roof-square-bearing-deck.glb",
+    "sha256": "8550c6f30410b6f4da8f2e957702910a0fce492446a44b7e0ae6bab7414a9c7c",
+    "components": 270,
+    "componentClosedPositiveVolume": true,
+    "triangles": 5496,
+    "materialPrimitives": 6,
+    "bounds": [
+      [
+        -11.75,
+        0.0,
+        -3.48
+      ],
+      [
+        11.75,
+        22.959999999999997,
+        2.39
+      ]
+    ],
+    "bytes": 1186328,
+    "roles": {
+      "deep foundation under multi-storey arch bank retaining structure": 1,
+      "actual full depth large vertical structural pier beside true arch bay": 16,
+      "actual continuous upper compression pier between adjacent arch spandrels": 16,
+      "raised weathered pier face broad structural impost": 16,
+      "actual individual dressed structural arch voussoir": 168,
+      "actual opaque upper arch spandrel mass": 12,
+      "actual deep masonry arch jamb buttress side return": 24,
+      "actual dark interior roof/deck support across arch bay": 9,
+      "continuous raised jade aged-metal floor separation belt": 3,
+      "continuous real lower floor slab beneath actual arch tier": 3,
+      "full-depth massive roof square bearing slab": 1,
+      "continuous deep roof square edge aged sandstone structural coping": 1
+    }
+  },
+  {
+    "file": "five-bay-curved-former-booking-hall-occupied-storefront-and-gallery-sector.glb",
+    "sha256": "0351717717e0ef6ff2bc5dd8ab00b47545e8e26ca3becb80086364b951c6fe6f",
+    "components": 144,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8160,
+    "materialPrimitives": 11,
+    "bounds": [
+      [
+        -10.715000919536438,
+        0.02,
+        7.878924041396581
+      ],
+      [
+        10.715000919536438,
+        10.34,
+        16.97
+      ]
+    ],
+    "bytes": 2072324,
+    "roles": {
+      "true curved deep foundation sector under occupied booking hall row": 1,
+      "deep radial occupied room separator wall between adjacent bays": 10,
+      "actual thick curved lower shop jamb sector": 10,
+      "actual curved shop head spandrel above open lower door": 5,
+      "actual broad upper curved residential opaque wall course": 10,
+      "actual physical upper masonry jamb flanking pane": 20,
+      "actual curved recessed opaque upper pane": 10,
+      "actual separate tall painted upper mullion": 30,
+      "raised curved timber pane header sill and frame": 20,
+      "actual deep weathered curved architectural shop canopy": 5,
+      "true wall-attached diagonal shop canopy bracket": 10,
+      "real deep curved upper occupied gallery floor plate": 5,
+      "real upper roof-bearing enclosed occupied sector ceiling": 5,
+      "actual continuous projecting curved elevation band structural belt": 2,
+      "continuous curved dark coping along entire five-family sector": 1
+    }
+  },
+  {
+    "file": "monumental-nine-column-industrial-underhall-and-deep-coffer-bearing-deck.glb",
+    "sha256": "d6352b775a3c106c1c160c187234504d604ba76222223a4ea430b3293ef33140",
+    "components": 103,
+    "componentClosedPositiveVolume": true,
+    "triangles": 2500,
+    "materialPrimitives": 10,
+    "bounds": [
+      [
+        -14.91,
+        0.0,
+        -10.33
+      ],
+      [
+        14.91,
+        14.429000000000002,
+        10.33
+      ]
+    ],
+    "bytes": 665304,
+    "roles": {
+      "continuous aged mineral industrial ground slab": 1,
+      "broad low damp structural column footing": 9,
+      "actual tall tapered cast concrete industrial pier": 9,
+      "deep structural column top flared block capital": 9,
+      "weathered oxide structural bearing collar actually encasing column top": 9,
+      "actual deep stationary diagonal bearing haunch at pier head": 12,
+      "actual transverse concrete bearing haunch at pier head": 12,
+      "actual continuous massive longitudinal cast girder above column row": 3,
+      "actual continuous massive transverse cast bearing beam": 3,
+      "deep cast underside coffer rib across clear industrial work aisle": 6,
+      "deep cast underside transverse coffer rib over open industrial floor": 4,
+      "actual continuous full upper urban load-bearing deck slab": 1,
+      "actual large individually cast upper deck concrete surface panel": 15,
+      "actual dark stained deck edge surface coping strip": 2,
+      "continuous transverse deep warm mineral top edge strip": 2,
+      "heavy broad continuous edge spandrel defining external large deck silhouette": 2,
+      "continuous exposed dark metal edge-bearing weather band": 2,
+      "heavy cast deck return spandrel at end wall": 2
+    }
+  },
+  {
+    "file": "three-staggered-rock-contact-occupied-rear-facade-banks-with-shared-corner-roof.glb",
+    "sha256": "dce016421dafe2a5cd7557928598a3372e6bbedf46042320ff083ee0889fd974",
+    "components": 335,
+    "componentClosedPositiveVolume": true,
+    "triangles": 8196,
+    "materialPrimitives": 14,
+    "bounds": [
+      [
+        -13.03646848471486,
+        0.0,
+        -6.360478988575396
+      ],
+      [
+        12.271506861965015,
+        17.689999999999998,
+        1.6962435374622578
+      ]
+    ],
+    "bytes": 2290700,
+    "roles": {
+      "actual broad rock-contact low rear facade foundation sill": 3,
+      "actual sectioned facade wall": 67,
+      "actual recessed opaque reflective pane": 19,
+      "actual separate window vertical frame": 57,
+      "actual separate window horizontal sill head trim": 38,
+      "actual projecting ceramic rain sill": 19,
+      "actual fixed weathered timber side shutter screen beside rear pane": 19,
+      "deep faded jade ceramic sill box under recessed window bay": 5,
+      "actual continuous lower aged mineral wall course visible floor edge": 10,
+      "true shallow inhabited floor plate behind rear elevation": 10,
+      "deep weathered side return masonry fixed against rock-contact bank": 6,
+      "true top continuous occupied wall roof base structure": 3,
+      "actual independently covered rear-bank roof pitched panel": 6,
+      "actual independently covered rear-bank roof continuous ridge coping": 3,
+      "actual narrow weathered standing seam sheet roof rib": 66,
+      "actual fixed roof link backing structural beam across old wall bank corner": 2,
+      "actual broad sheet weather cover bridging occupied rear banks": 2
+    }
+  }
+]

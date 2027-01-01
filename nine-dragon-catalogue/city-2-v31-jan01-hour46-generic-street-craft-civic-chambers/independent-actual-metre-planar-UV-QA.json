@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "warm-grate-occupied-worker-street-frontage.glb",
+      "SHA256": "5fc2098fa070e20233c6f2205fd6d0cb2275be0acb217108370ad045952002fc",
+      "actualTriangles": 68240,
+      "sharedGeometryAccessorTuples": 27,
+      "actualPerNodeUVPrimitives": 828,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13412086244730687,
+        0.6339290827713366,
+        1.131944689458852
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "large-woven-shade-court-and-timber-home-bank.glb",
+      "SHA256": "7bbeac6745a301dc5553a6d5f00dd5807d62f96a39da1631007044cd6b27c63b",
+      "actualTriangles": 38748,
+      "sharedGeometryAccessorTuples": 16,
+      "actualPerNodeUVPrimitives": 1173,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.15252280145303418,
+        1.1043176440886047,
+        1.5625435810183903
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "three-recessed-rail-street-shop-and-home-bank.glb",
+      "SHA256": "0a2fc49b1fa40d9b4d8734dda0c2cf5974b87b520fc384125221e2a50e7d63c4",
+      "actualTriangles": 68840,
+      "sharedGeometryAccessorTuples": 32,
+      "actualPerNodeUVPrimitives": 1012,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10750871231301593,
+        0.5592583127995603,
+        1.1319450541361014
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "tall-votive-paper-column-and-stone-door-arcade.glb",
+      "SHA256": "2b1556860bf1eb12a98d947fdc06b7847945451ecd8cebb38e51dcac10148420",
+      "actualTriangles": 51572,
+      "sharedGeometryAccessorTuples": 27,
+      "actualPerNodeUVPrimitives": 588,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336677909286038,
+        0.6349765916902869,
+        1.1318985713543774
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "monumental-static-dial-wall-observation-chamber.glb",
+      "SHA256": "8497952afc79576d4db3ef6fac25cc0356924df9647425d7a772008218e33705",
+      "actualTriangles": 62480,
+      "sharedGeometryAccessorTuples": 27,
+      "actualPerNodeUVPrimitives": 984,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1336677391690533,
+        0.6400001645186227,
+        1.131946512845098
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

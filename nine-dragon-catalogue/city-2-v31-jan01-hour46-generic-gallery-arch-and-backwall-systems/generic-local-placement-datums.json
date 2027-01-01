@@ -1,0 +1,10 @@
+{
+ "scope":"Source-independent local model art datums, right-handed glTF Y-up in metres, not source transforms, collision or level integration.",
+ "models":[
+  {"file":"monumental-long-glazed-garden-gallery-floor-and-three-open-service-portals.glb","front":"+Z","foundationY":0,"localFloorY":0.58,"role":"Long recessed opaque glass occupied gallery frontage, three actual rear service openings; full structural shell"},
+  {"file":"four-storey-monumental-stone-arch-bank-with-open-bays-and-roof-square-bearing-deck.glb","front":"+Z","foundationY":0,"firstOpenFloorY":0.52,"storeyRise":5.5,"role":"Four-storey deep open arch structural bearing bank with continuous full-depth piers and roof bearing square"},
+  {"file":"five-bay-curved-former-booking-hall-occupied-storefront-and-gallery-sector.glb","front":"Radial outer-facing +Z arc","foundationY":0.02,"lowerOpenFloorY":0.52,"role":"Five-bay occupied curved storefront frontage with true lower open entries, upper window panels and rear fit interface"},
+  {"file":"monumental-nine-column-industrial-underhall-and-deep-coffer-bearing-deck.glb","front":"Open all sides","foundationY":0,"floorSurfaceY":0.64,"role":"Nine-pier industrial underhall deep coffer deck and actual upper segmented cast surface, genuine open lower aisle"},
+  {"file":"three-staggered-rock-contact-occupied-rear-facade-banks-with-shared-corner-roof.glb","front":"Three separately angled elevations facing roughly +Z","foundationY":0,"role":"Staggered rear occupied house-facing wall banks with fixed corner roof connectors and open rear fit interface"}
+ ]
+}

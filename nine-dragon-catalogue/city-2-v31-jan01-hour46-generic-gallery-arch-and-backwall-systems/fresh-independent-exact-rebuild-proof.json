@@ -1,0 +1,41 @@
+{
+  "scope": "Five independent fresh source-neutral GLB regenerations, exact bitwise binary correspondence after final physical/palette revisions. No source integration or performance claim.",
+  "allFiveExact": true,
+  "models": [
+    {
+      "file": "monumental-long-glazed-garden-gallery-floor-and-three-open-service-portals.glb",
+      "canonicalSHA256": "7a378c93fcb821c1a0730702d5fdf6666c5fca20dbcb4dfc0448138727dbbc37",
+      "independentFreshSHA256": "7a378c93fcb821c1a0730702d5fdf6666c5fca20dbcb4dfc0448138727dbbc37",
+      "bytes": 753052,
+      "bitwiseExact": true
+    },
+    {
+      "file": "four-storey-monumental-stone-arch-bank-with-open-bays-and-roof-square-bearing-deck.glb",
+      "canonicalSHA256": "8550c6f30410b6f4da8f2e957702910a0fce492446a44b7e0ae6bab7414a9c7c",
+      "independentFreshSHA256": "8550c6f30410b6f4da8f2e957702910a0fce492446a44b7e0ae6bab7414a9c7c",
+      "bytes": 1186328,
+      "bitwiseExact": true
+    },
+    {
+      "file": "five-bay-curved-former-booking-hall-occupied-storefront-and-gallery-sector.glb",
+      "canonicalSHA256": "0351717717e0ef6ff2bc5dd8ab00b47545e8e26ca3becb80086364b951c6fe6f",
+      "independentFreshSHA256": "0351717717e0ef6ff2bc5dd8ab00b47545e8e26ca3becb80086364b951c6fe6f",
+      "bytes": 2072324,
+      "bitwiseExact": true
+    },
+    {
+      "file": "monumental-nine-column-industrial-underhall-and-deep-coffer-bearing-deck.glb",
+      "canonicalSHA256": "d6352b775a3c106c1c160c187234504d604ba76222223a4ea430b3293ef33140",
+      "independentFreshSHA256": "d6352b775a3c106c1c160c187234504d604ba76222223a4ea430b3293ef33140",
+      "bytes": 665304,
+      "bitwiseExact": true
+    },
+    {
+      "file": "three-staggered-rock-contact-occupied-rear-facade-banks-with-shared-corner-roof.glb",
+      "canonicalSHA256": "dce016421dafe2a5cd7557928598a3372e6bbedf46042320ff083ee0889fd974",
+      "independentFreshSHA256": "dce016421dafe2a5cd7557928598a3372e6bbedf46042320ff083ee0889fd974",
+      "bytes": 2290700,
+      "bitwiseExact": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Generic source-independent top deck coherent weathered cast-surface material assignment only. Actual triangle position, normal, UV and color tuples numerically exact after canonicalizing IEEE signed zero; primitive/material grouping differs, embedded map payload exact. No new family or source integration.",
+  "before": {
+    "binary": "5a557a5c75afd44f8ec5cd30a568f1bd708425f166cafc0ad48a3f0a9d4d55f5",
+    "numericallyExactOrderedTriangleAttributeMultisetSHA256CanonicalSignedZero": "6f9201b6162348e92177af2f3bd5d34d3008f08f9b871300bea9b4d237255192",
+    "exactPositionsTriangleMultisetSHA256": "e8fb8c1b1fd67e751c4b2e62b7ef7bf57f8ab77fcd6127b89dff3c0db0967c4c",
+    "triangles": 2500,
+    "embeddedMapSHA256Set": [
+      "1321d2450010d92c613d8a8a05a4a3c9e43c9c42a2a7ced42349bffe81a8ac02",
+      "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+      "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+      "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+      "822636553981227b19a25c3045dfde837238ef021389ce40967ab168b10b1a52",
+      "d7b50cc133c6c55f6d9de9406373a597304e53e6e7be6ca86c0b95cdfbaa12fa"
+    ]
+  },
+  "after": {
+    "binary": "d6352b775a3c106c1c160c187234504d604ba76222223a4ea430b3293ef33140",
+    "numericallyExactOrderedTriangleAttributeMultisetSHA256CanonicalSignedZero": "6f9201b6162348e92177af2f3bd5d34d3008f08f9b871300bea9b4d237255192",
+    "exactPositionsTriangleMultisetSHA256": "e8fb8c1b1fd67e751c4b2e62b7ef7bf57f8ab77fcd6127b89dff3c0db0967c4c",
+    "triangles": 2500,
+    "embeddedMapSHA256Set": [
+      "1321d2450010d92c613d8a8a05a4a3c9e43c9c42a2a7ced42349bffe81a8ac02",
+      "27cde0cd0b8eef8a579bd151e57cca6bc7d9dd998e299848de7f4b1ee5d6d47f",
+      "3550a194df5642ec55289fdb77672edd6481b7053d8b88f849a721483c056a4b",
+      "557b153d9bf7f3cec15e9cfc6cef4c48e4052c838b3d3259edb475f714c3cbb1",
+      "822636553981227b19a25c3045dfde837238ef021389ce40967ab168b10b1a52",
+      "d7b50cc133c6c55f6d9de9406373a597304e53e6e7be6ca86c0b95cdfbaa12fa"
+    ]
+  },
+  "allTriangleAttributesNumericallyExactAndMapBytesExact": true
+}

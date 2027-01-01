@@ -1,0 +1,46 @@
+{
+  "scope": "Actual exported triangle position-welded component AABB nearest gap. AABB separation is a conservative lower bound and detects gross detached pieces, not exact contact or source integration; visual multi-angle QA separate.",
+  "allModelsNoGrossDetachedComponentAABBGaps": true,
+  "models": [
+    {
+      "file": "monumental-long-glazed-garden-gallery-floor-and-three-open-service-portals.glb",
+      "actualSHA256": "7a378c93fcb821c1a0730702d5fdf6666c5fca20dbcb4dfc0448138727dbbc37",
+      "positionWeldedActualMeshComponentCount": 86,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "four-storey-monumental-stone-arch-bank-with-open-bays-and-roof-square-bearing-deck.glb",
+      "actualSHA256": "8550c6f30410b6f4da8f2e957702910a0fce492446a44b7e0ae6bab7414a9c7c",
+      "positionWeldedActualMeshComponentCount": 114,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "five-bay-curved-former-booking-hall-occupied-storefront-and-gallery-sector.glb",
+      "actualSHA256": "0351717717e0ef6ff2bc5dd8ab00b47545e8e26ca3becb80086364b951c6fe6f",
+      "positionWeldedActualMeshComponentCount": 109,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "monumental-nine-column-industrial-underhall-and-deep-coffer-bearing-deck.glb",
+      "actualSHA256": "d6352b775a3c106c1c160c187234504d604ba76222223a4ea430b3293ef33140",
+      "positionWeldedActualMeshComponentCount": 103,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    },
+    {
+      "file": "three-staggered-rock-contact-occupied-rear-facade-banks-with-shared-corner-roof.glb",
+      "actualSHA256": "dce016421dafe2a5cd7557928598a3372e6bbedf46042320ff083ee0889fd974",
+      "positionWeldedActualMeshComponentCount": 268,
+      "maxConservativeNearestOtherComponentGapMetres": 0.0,
+      "grossPotentialDetachedComponentsGapAbove020m": [],
+      "noGrossDetachedComponentAABBGaps": true
+    }
+  ]
+}

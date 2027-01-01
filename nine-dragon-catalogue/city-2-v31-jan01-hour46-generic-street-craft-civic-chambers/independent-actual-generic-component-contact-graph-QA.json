@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "warm-grate-occupied-worker-street-frontage.glb",
+      "actualGLBSHA256": "5fc2098fa070e20233c6f2205fd6d0cb2275be0acb217108370ad045952002fc",
+      "actualClosedComponentNodes": 828,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "large-woven-shade-court-and-timber-home-bank.glb",
+      "actualGLBSHA256": "7bbeac6745a301dc5553a6d5f00dd5807d62f96a39da1631007044cd6b27c63b",
+      "actualClosedComponentNodes": 1173,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 1.3877787807814457e-17,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "three-recessed-rail-street-shop-and-home-bank.glb",
+      "actualGLBSHA256": "0a2fc49b1fa40d9b4d8734dda0c2cf5974b87b520fc384125221e2a50e7d63c4",
+      "actualClosedComponentNodes": 1012,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.019999999999999907,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "tall-votive-paper-column-and-stone-door-arcade.glb",
+      "actualGLBSHA256": "2b1556860bf1eb12a98d947fdc06b7847945451ecd8cebb38e51dcac10148420",
+      "actualClosedComponentNodes": 588,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.016000000000000014,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "monumental-static-dial-wall-observation-chamber.glb",
+      "actualGLBSHA256": "8497952afc79576d4db3ef6fac25cc0356924df9647425d7a772008218e33705",
+      "actualClosedComponentNodes": 984,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}
