@@ -1,0 +1,1366 @@
+{
+  "scope": "Actual independent generic model oriented local opening/route volumes: actual whole decoded world model triangles transformed into each independently authored generic frame, conservative AABB overlap and 13x13 ray probes. Not actual source, route/collision/nav, game placement or installed proof; geometry fit must be independently validated.",
+  "models": [
+    {
+      "model": "crooked-raised-thermal-shield-workshop-passage.glb",
+      "SHA256": "edf0687268fedeb121acbaf76b5acff6e00e970bb7646ac4c3c3dbdffa2723bd",
+      "guards": [
+        {
+          "genericRole": "long-independent-lower-worker-bypass",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-bay-0-open-workshop-entry",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-01",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-02",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-03",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-04",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-05",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-06",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-07",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-08",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-09",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-10",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-11",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-12",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-13",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-14",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-15",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-16",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-17",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-18",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-19",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-20",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-21",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-0-access-tread-22",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-bay-1-open-workshop-entry",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-01",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-02",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-03",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-04",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-05",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-06",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-07",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-08",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-09",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-10",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-11",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-12",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-13",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-14",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-15",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-16",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-17",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-18",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-19",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-20",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-21",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-1-access-tread-22",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-bay-2-open-workshop-entry",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-01",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-02",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-03",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-04",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-05",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-06",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-07",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-08",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-09",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-10",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-11",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-12",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-13",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-14",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-15",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-16",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-17",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-18",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-19",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-20",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-21",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "angled-workshop-2-access-tread-22",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "layered-timber-artisan-practice-room-bank.glb",
+      "SHA256": "811e61f4545736f31ebecb42d9712cd820f36611ca576644593f261924c9cf0c",
+      "guards": [
+        {
+          "genericRole": "long-clear-covered-public-lane",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "true-artisan-room-entry-0",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "true-artisan-room-entry-1",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "true-artisan-room-entry-2",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "raised-porter-observation-exercise-court.glb",
+      "SHA256": "81ce65a1b78583f10f70578f66e707aa544f787cb5fac93b6a158ad7d68e44b3",
+      "guards": [
+        {
+          "genericRole": "broad-independent-court-open-floor",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-clear-observation-gallery",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-01",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-02",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-03",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-04",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-05",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-06",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-07",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-08",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-09",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-10",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-11",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-12",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-13",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-14",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-15",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-16",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-17",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-0-tread-18",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-01",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-02",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-03",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-04",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-05",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-06",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-07",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-08",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-09",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-10",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-11",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-12",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-13",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-14",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-15",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-16",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-17",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "porter-gallery-access-1-tread-18",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "layered-domestic-windscreen-rim-balcony.glb",
+      "SHA256": "aa2d0ee59436c13bc98b8eecaf643e727e81b469099660b6f29639ec62bd6931",
+      "guards": [
+        {
+          "genericRole": "central-independent-domestic-through-route",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-domestic-door-0",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-domestic-balcony-clear-0",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-01",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-02",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-03",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-04",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-05",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-06",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-07",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-08",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-09",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-10",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-11",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-12",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-13",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-14",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-15",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-16",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-17",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-18",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-19",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-20",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-21",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-0-tread-22",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-domestic-door-1",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-domestic-balcony-clear-1",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-01",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-02",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-03",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-04",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-05",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-06",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-07",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-08",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-09",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-10",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-11",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-12",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-13",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-14",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-15",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-16",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-17",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-18",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-19",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-20",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-21",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "domestic-rim-access-1-tread-22",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    },
+    {
+      "model": "stepped-foundry-worker-through-lodging-row.glb",
+      "SHA256": "cae09ac57c102fc95b31179576c2c4923ca89725674edfe8a5e10fefb24c7644",
+      "guards": [
+        {
+          "genericRole": "left-actual-lower-through-corridor",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "right-actual-lower-through-corridor",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "upper-worker-long-shared-walk",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "true-upper-lodging-entry-0",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "true-upper-lodging-entry-1",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "true-upper-lodging-entry-2",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-01",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-02",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-03",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-04",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-05",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-06",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-07",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-08",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-09",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-10",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-11",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-12",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-13",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-14",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-15",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-16",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-17",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-18",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-19",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-20",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-21",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        },
+        {
+          "genericRole": "left-side-upper-lodging-access-tread-22",
+          "actualConservativeTriangleAABBOverlap": 0,
+          "actualLocalIndependentRayHits": 0,
+          "actualLocalIndependentRayCount": 169,
+          "actualOverlapNodes": []
+        }
+      ],
+      "allLocalClearancePASS": true
+    }
+  ],
+  "allPASS": true,
+  "totalGenericLocalGuards": 189,
+  "totalExactLocalRayProbes": 31941
+}

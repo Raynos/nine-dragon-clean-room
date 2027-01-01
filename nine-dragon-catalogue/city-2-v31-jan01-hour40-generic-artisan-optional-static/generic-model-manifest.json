@@ -1,0 +1,88 @@
+{
+  "scope": "Same-art static only, derived unchanged generic route clearance inputs from canonical local authority",
+  "models": [
+    {
+      "model": "layered-timber-artisan-practice-room-bank-static-ordered-material-runs.glb",
+      "sha256": "02cb0b02aff6f24d9a8e48f35f5849de852b43b880dfb5874428662837ceab60",
+      "actualInstanceTriangleCount": 53212,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "long-clear-covered-public-lane",
+          "localMin": [
+            -11.95,
+            0.245,
+            1.18
+          ],
+          "localMax": [
+            11.95,
+            2.68,
+            3.34
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "true-artisan-room-entry-0",
+          "localMin": [
+            -9.675,
+            0.25,
+            -2.82
+          ],
+          "localMax": [
+            -6.575,
+            2.92,
+            0.93
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "true-artisan-room-entry-1",
+          "localMin": [
+            -1.485,
+            0.25,
+            -2.82
+          ],
+          "localMax": [
+            1.615,
+            2.92,
+            0.93
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "true-artisan-room-entry-2",
+          "localMin": [
+            6.64,
+            0.25,
+            -2.82
+          ],
+          "localMax": [
+            9.74,
+            2.92,
+            0.93
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

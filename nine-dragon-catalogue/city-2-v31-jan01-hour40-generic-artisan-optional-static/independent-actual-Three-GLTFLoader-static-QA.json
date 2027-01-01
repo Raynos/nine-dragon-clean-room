@@ -1,0 +1,16 @@
+{
+  "scope": "Actual generic source-neutral ordered same-art static glTF CPU loader. PNG-header bitmap shim only; no actual GPU or source integration claim.",
+  "rows": [
+    {
+      "model": "layered-timber-artisan-practice-room-bank-static-ordered-material-runs.glb",
+      "SHA256": "02cb0b02aff6f24d9a8e48f35f5849de852b43b880dfb5874428662837ceab60",
+      "actualLoadedMeshes": 141,
+      "actualLoadedTriangles": 53212,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 48,
+      "maxWorldMatrixElementDelta": 0
+    }
+  ],
+  "allPASS": true
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "crooked-raised-thermal-shield-workshop-passage.glb",
+      "actualGLBSHA256": "edf0687268fedeb121acbaf76b5acff6e00e970bb7646ac4c3c3dbdffa2723bd",
+      "actualClosedComponentNodes": 1069,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "layered-timber-artisan-practice-room-bank.glb",
+      "actualGLBSHA256": "811e61f4545736f31ebecb42d9712cd820f36611ca576644593f261924c9cf0c",
+      "actualClosedComponentNodes": 637,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.017999999999999794,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "raised-porter-observation-exercise-court.glb",
+      "actualGLBSHA256": "81ce65a1b78583f10f70578f66e707aa544f787cb5fac93b6a158ad7d68e44b3",
+      "actualClosedComponentNodes": 789,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "layered-domestic-windscreen-rim-balcony.glb",
+      "actualGLBSHA256": "aa2d0ee59436c13bc98b8eecaf643e727e81b469099660b6f29639ec62bd6931",
+      "actualClosedComponentNodes": 913,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "stepped-foundry-worker-through-lodging-row.glb",
+      "actualGLBSHA256": "cae09ac57c102fc95b31179576c2c4923ca89725674edfe8a5e10fefb24c7644",
+      "actualClosedComponentNodes": 744,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.0,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 5,
+  "models": [
+    {
+      "model": "crooked-raised-thermal-shield-workshop-passage.glb",
+      "SHA256": "edf0687268fedeb121acbaf76b5acff6e00e970bb7646ac4c3c3dbdffa2723bd",
+      "actualTriangles": 78196,
+      "sharedGeometryAccessorTuples": 25,
+      "actualPerNodeUVPrimitives": 1069,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10585360132284587,
+        0.5503587615797847,
+        1.1319539380622876
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "layered-timber-artisan-practice-room-bank.glb",
+      "SHA256": "811e61f4545736f31ebecb42d9712cd820f36611ca576644593f261924c9cf0c",
+      "actualTriangles": 53212,
+      "sharedGeometryAccessorTuples": 19,
+      "actualPerNodeUVPrimitives": 637,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.13705101696493854,
+        0.5691378758939094,
+        1.1319450541361014
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "raised-porter-observation-exercise-court.glb",
+      "SHA256": "81ce65a1b78583f10f70578f66e707aa544f787cb5fac93b6a158ad7d68e44b3",
+      "actualTriangles": 63976,
+      "sharedGeometryAccessorTuples": 22,
+      "actualPerNodeUVPrimitives": 789,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.1242308287138704,
+        0.5960511829264612,
+        1.1318285044853893
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "layered-domestic-windscreen-rim-balcony.glb",
+      "SHA256": "aa2d0ee59436c13bc98b8eecaf643e727e81b469099660b6f29639ec62bd6931",
+      "actualTriangles": 67644,
+      "sharedGeometryAccessorTuples": 26,
+      "actualPerNodeUVPrimitives": 913,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10946254394992785,
+        0.6140377416201841,
+        1.1319636185175095
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "stepped-foundry-worker-through-lodging-row.glb",
+      "SHA256": "cae09ac57c102fc95b31179576c2c4923ca89725674edfe8a5e10fefb24c7644",
+      "actualTriangles": 54548,
+      "sharedGeometryAccessorTuples": 23,
+      "actualPerNodeUVPrimitives": 744,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10586391091272859,
+        0.6362606185876901,
+        1.1319448609552407
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

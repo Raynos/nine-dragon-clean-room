@@ -1,0 +1,70 @@
+{
+  "scope": "Exact original actual canonical vs optional static actual model CPU RGB, same 1640x1200 fixed angle raster, no source/game. Global ordered triangle and material sequence preserved; any actual raw display difference remains held separately even if geometry/material equality is exact.",
+  "allByteIdentical": true,
+  "pairs": [
+    {
+      "canonicalModel": "layered-timber-artisan-practice-room-bank.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "10e26a8cdb20881a9bbd10267d268e6d0a7f48eaf0f171293af93399df24c7d7",
+      "variantRGBHash": "10e26a8cdb20881a9bbd10267d268e6d0a7f48eaf0f171293af93399df24c7d7",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "layered-timber-artisan-practice-room-bank.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "ba307468098b73242dc26437160c621602191bfeecc8cdffb6505541359cafc5",
+      "variantRGBHash": "ba307468098b73242dc26437160c621602191bfeecc8cdffb6505541359cafc5",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "layered-timber-artisan-practice-room-bank.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "de38b4e361441b5da79ffe8b43201109d0ebab8ad1e6a9b45d802908e6cb8c96",
+      "variantRGBHash": "de38b4e361441b5da79ffe8b43201109d0ebab8ad1e6a9b45d802908e6cb8c96",
+      "exactDisplayPass": true
+    },
+    {
+      "canonicalModel": "layered-timber-artisan-practice-room-bank.glb",
+      "angle": "literal-perspective",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "472bf243805148388cb74c8ead135c778f85aa5c96db37287dff3bdf925192ab",
+      "variantRGBHash": "472bf243805148388cb74c8ead135c778f85aa5c96db37287dff3bdf925192ab",
+      "exactDisplayPass": true
+    }
+  ]
+}

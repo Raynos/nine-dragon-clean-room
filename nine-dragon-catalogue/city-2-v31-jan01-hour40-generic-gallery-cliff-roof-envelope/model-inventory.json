@@ -1,0 +1,135 @@
+{
+  "scope": "Five independently authored generic original architectural gallery, fa\u00e7ade, roofline and support assemblies. Standalone models only; local geometry clearance checks are not game placement, runtime, structural engineering or collision certification.",
+  "newDesignFamilies": 5,
+  "triangleTotal": 73628,
+  "closedPositiveConstructionComponents": 3691,
+  "localOpeningAndRouteChecks": 185,
+  "totalGLBBytes": 7810768,
+  "models": [
+    {
+      "file": "01-opposed-occupied-gallery-wings-crosslinks.glb",
+      "sha256": "ab04a5ded288f6b2313a83e19379dc0c97c982c670a90849a3e2296683493cb5",
+      "bytes": 2809012,
+      "triangles": 34504,
+      "closedPositiveConstructionComponents": 1714,
+      "genericLocalOpeningAndRouteChecks": 93,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -11.800000190734863,
+          0.0,
+          -9.100000381469727
+        ],
+        [
+          11.800000190734863,
+          13.484999656677246,
+          9.100000381469727
+        ]
+      ],
+      "actualGeometryDigest": "3d1f4bf45d271c103ecd56ea649f626e53d93eae851b27c9fcbf1f4af5e7f349",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "02-skewed-corner-shophouse-pair-terrace.glb",
+      "sha256": "80ecd9e367e936f74c871b710f706e765cfa904cbc63082ec70633b494dfc5f4",
+      "bytes": 1497052,
+      "triangles": 11464,
+      "closedPositiveConstructionComponents": 658,
+      "genericLocalOpeningAndRouteChecks": 32,
+      "embeddedOriginalProceduralPBRMaps": 44,
+      "localBoundsM": [
+        [
+          -14.5,
+          0.0,
+          -7.400000095367432
+        ],
+        [
+          14.100000381469727,
+          10.475000381469727,
+          7.849999904632568
+        ]
+      ],
+      "actualGeometryDigest": "da1300621ce8b32143286e8530dc1fe19fabb8cc4e8d013284370dfd947a62e9",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "03-staggered-gorge-edge-timber-fronts.glb",
+      "sha256": "5aa2673b92a3a327b531cee3ca955ed66744d3d50d4cf04aad6e4bb8903c077b",
+      "bytes": 1113260,
+      "triangles": 8968,
+      "closedPositiveConstructionComponents": 490,
+      "genericLocalOpeningAndRouteChecks": 25,
+      "embeddedOriginalProceduralPBRMaps": 34,
+      "localBoundsM": [
+        [
+          -13.5,
+          0.0,
+          -1.625
+        ],
+        [
+          13.5,
+          7.465000152587891,
+          3.2699999809265137
+        ]
+      ],
+      "actualGeometryDigest": "96d4bee47c631b9d7f3259422098bc77fce0eb8428bb137d0eac3d06bbb4f8d1",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "04-four-tier-cliff-loading-terrace-envelope.glb",
+      "sha256": "e348043a937fcc5c8238f37366574f7092510f52462c3cb90d486b3fa375beb3",
+      "bytes": 1487620,
+      "triangles": 12936,
+      "closedPositiveConstructionComponents": 556,
+      "genericLocalOpeningAndRouteChecks": 24,
+      "embeddedOriginalProceduralPBRMaps": 38,
+      "localBoundsM": [
+        [
+          -9.800000190734863,
+          0.0,
+          -2.5999999046325684
+        ],
+        [
+          9.800000190734863,
+          17.385000228881836,
+          5.159999847412109
+        ]
+      ],
+      "actualGeometryDigest": "c29c1775af18c3e269a522555f4a6a515e3c3c07808f0a814ca69453f4cdd8db",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    },
+    {
+      "file": "05-curved-maintenance-collar-twin-screen-houses.glb",
+      "sha256": "a651ff3c8196d3be947e7d5954fc92997cacc0f926e3cb9ebff8526a71eb5aa1",
+      "bytes": 903824,
+      "triangles": 5756,
+      "closedPositiveConstructionComponents": 273,
+      "genericLocalOpeningAndRouteChecks": 11,
+      "embeddedOriginalProceduralPBRMaps": 28,
+      "localBoundsM": [
+        [
+          -10.898926734924316,
+          0.0,
+          3.7921087741851807
+        ],
+        [
+          10.898926734924316,
+          7.684999942779541,
+          12.748258590698242
+        ]
+      ],
+      "actualGeometryDigest": "2669c6e8dffe0e9d8209dda1893f6c0463a35167095b5fcbb096b0ad1b048b29",
+      "independentActualBinaryAndBlenderImportVerified": true,
+      "externalURIOrSourceMetadata": false,
+      "actualStandaloneTwoAngleCPUVisualVerified": true
+    }
+  ]
+}

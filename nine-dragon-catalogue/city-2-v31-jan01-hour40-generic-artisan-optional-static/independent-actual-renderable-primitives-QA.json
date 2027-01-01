@@ -1,0 +1,34 @@
+{
+  "scope": "Actual independent decoded standard indexed opaque GLB renderable mesh/primitive counts across current canonical and same-art ordered static variants. Without geometry instancing/culling or batching and assuming 1 indexed draw per opaque primitive in a single pass, these are potential draw submissions. Actual renderer draw calls, multipass/shadows, occlusion, shader sorting and FPS remain untested. No source or gameplay claim.",
+  "actualTriangleOccurrences": 53212,
+  "originalPrimitiveOccurrences": 637,
+  "staticPrimitiveOccurrences": 141,
+  "potentialReduction": 496,
+  "potentialReductionPercent": 77.86499215070644,
+  "models": [
+    {
+      "canonicalModel": "layered-timber-artisan-practice-room-bank.glb",
+      "sameArtStaticVariant": "layered-timber-artisan-practice-room-bank-static-ordered-material-runs.glb",
+      "canonical": {
+        "actualRenderableMeshOccurrences": 637,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 637,
+        "actualTriangleOccurrences": 53212,
+        "actualVertexOccurrences": 113324,
+        "distinctMaterialCount": 16,
+        "sameArtGLBBytes": 2710900,
+        "sameArtSHA256": "811e61f4545736f31ebecb42d9712cd820f36611ca576644593f261924c9cf0c"
+      },
+      "variant": {
+        "actualRenderableMeshOccurrences": 141,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 141,
+        "actualTriangleOccurrences": 53212,
+        "actualVertexOccurrences": 83460,
+        "distinctMaterialCount": 16,
+        "sameArtGLBBytes": 4766368,
+        "sameArtSHA256": "02cb0b02aff6f24d9a8e48f35f5849de852b43b880dfb5874428662837ceab60"
+      },
+      "unbatchedSinglePassPotentialDrawReduction": 496,
+      "unbatchedSinglePassPotentialDrawReductionPercent": 77.86499215070644
+    }
+  ]
+}

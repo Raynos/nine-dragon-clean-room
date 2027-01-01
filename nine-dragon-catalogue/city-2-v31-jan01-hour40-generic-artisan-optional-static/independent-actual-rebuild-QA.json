@@ -1,0 +1,14 @@
+{
+  "scope": "Rebuilt source-neutral same-art static variant in new output directory from exact canonical GLB; independent actual full variant bytes and complete ordered material manifest identical. Reproducible duplicate regenerated scratch binary removed only after byte comparison.",
+  "completeManifestIdentical": true,
+  "rows": [
+    {
+      "sameArtVariant": "layered-timber-artisan-practice-room-bank-static-ordered-material-runs.glb",
+      "originalSHA256": "02cb0b02aff6f24d9a8e48f35f5849de852b43b880dfb5874428662837ceab60",
+      "actualRebuiltSHA256": "02cb0b02aff6f24d9a8e48f35f5849de852b43b880dfb5874428662837ceab60",
+      "size": 4766368,
+      "byteIdentical": true
+    }
+  ],
+  "pass": true
+}
