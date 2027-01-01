@@ -1,0 +1,474 @@
+{
+  "scope": "Five new original generic standard-dimension complete architectural systems; no game data/placement. Embedded original procedural PBR maps.",
+  "distinctModelDesigns": 5,
+  "models": [
+    {
+      "model": "braced-spiral-stair-support-mast.glb",
+      "description": "Full high-rise suspended stair support and layered stone footing",
+      "sha256": "e02bd6c7d15557321df9c726d2e2ce138236576df2c22b84dbbc8e08a8d6154f",
+      "bytes": 218612,
+      "actualInstanceTriangleCount": 1756,
+      "uniqueMeshTriangleCount": 1180,
+      "closedComponents": 6,
+      "styleCounts": {
+        "braced-mast-column": 1,
+        "mast-stone-footing": 1,
+        "mast-tension-tie": 4
+      },
+      "bounds": [
+        [
+          -0.28,
+          0.0,
+          -0.28
+        ],
+        [
+          5.208932953124972,
+          61.0,
+          0.28
+        ]
+      ],
+      "styleMeshQA": {
+        "braced-mast-column": {
+          "triangles": 960,
+          "weldedVertices": 482,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5880269999999962,
+          "bounds": [
+            [
+              -0.48296291314453416,
+              -0.5,
+              -0.4829629131445342
+            ],
+            [
+              0.48296291314453416,
+              0.5,
+              0.48296291314453416
+            ]
+          ]
+        },
+        "mast-stone-footing": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.955,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "mast-tension-tie": {
+          "triangles": 192,
+          "weldedVertices": 98,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5326473219523106,
+          "bounds": [
+            [
+              -0.4619397662556434,
+              -0.5,
+              -0.4619397662556433
+            ],
+            [
+              0.46193976625564337,
+              0.5,
+              0.46193976625564337
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model": "double-warren-lattice-bridge-girder.glb",
+      "description": "Modular twin iron lattice with recessed rod profiles",
+      "sha256": "d1014ef4130eb426586abd47698f1ac94388ef16de2d2741c0c5bd69fea73208",
+      "bytes": 92820,
+      "actualInstanceTriangleCount": 2800,
+      "uniqueMeshTriangleCount": 188,
+      "closedComponents": 24,
+      "styleCounts": {
+        "lattice-boom": 4,
+        "lattice-diagonal": 20
+      },
+      "bounds": [
+        [
+          -0.013224894980424784,
+          -1.06,
+          -1.56
+        ],
+        [
+          12.013224894980425,
+          0.06,
+          1.56
+        ]
+      ],
+      "styleMeshQA": {
+        "lattice-boom": {
+          "triangles": 60,
+          "weldedVertices": 32,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5726474881911202,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "lattice-diagonal": {
+          "triangles": 128,
+          "weldedVertices": 66,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.529540200474873,
+          "bounds": [
+            [
+              -0.4619397662556434,
+              -0.5,
+              -0.4619397662556433
+            ],
+            [
+              0.46193976625564337,
+              0.5,
+              0.46193976625564337
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model": "cast-stone-granite-parapet-section.glb",
+      "description": "Weathered course relief and separate granite capping with joint pier",
+      "sha256": "df5cf12c6556f661f1a080fb248e7873eabaa4229b83c92bc46a3099fc703dc0",
+      "bytes": 126964,
+      "actualInstanceTriangleCount": 328,
+      "uniqueMeshTriangleCount": 328,
+      "closedComponents": 5,
+      "styleCounts": {
+        "coursed-stone-panel": 1,
+        "granite-water-table": 1,
+        "granite-coping": 1,
+        "weathered-pier": 1,
+        "pier-head-coping": 1
+      },
+      "bounds": [
+        [
+          -0.3,
+          -0.6000000000000001,
+          -0.48
+        ],
+        [
+          7.0,
+          1.34,
+          0.15000000000000002
+        ]
+      ],
+      "styleMeshQA": {
+        "coursed-stone-panel": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9084999999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "granite-water-table": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9902000000000001,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "granite-coping": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9712,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "weathered-pier": {
+          "triangles": 176,
+          "weldedVertices": 90,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5381855708243726,
+          "bounds": [
+            [
+              -0.4619397662556434,
+              -0.5,
+              -0.4619397662556433
+            ],
+            [
+              0.46193976625564337,
+              0.5,
+              0.46193976625564337
+            ]
+          ]
+        },
+        "pier-head-coping": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9488,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model": "counterbraced-cantilever-lift-gantry.glb",
+      "description": "Complete stationary lift gantry and collared traction wheel",
+      "sha256": "1458f4da8ac16b3df173a9f93bd3faf232c7f7f005276f9c626861284728eabd",
+      "bytes": 179080,
+      "actualInstanceTriangleCount": 1220,
+      "uniqueMeshTriangleCount": 816,
+      "closedComponents": 8,
+      "styleCounts": {
+        "riveted-gantry-post": 2,
+        "gantry-cantilever-chord": 3,
+        "gantry-angle-stay": 2,
+        "traction-sheave-wheel": 1
+      },
+      "bounds": [
+        [
+          -3.46,
+          0.0,
+          -2.3499999999999996
+        ],
+        [
+          0.16000000000000014,
+          4.5,
+          2.3499999999999996
+        ]
+      ],
+      "styleMeshQA": {
+        "riveted-gantry-post": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9608000000000002,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gantry-cantilever-chord": {
+          "triangles": 68,
+          "weldedVertices": 36,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9084999999999996,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "gantry-angle-stay": {
+          "triangles": 240,
+          "weldedVertices": 122,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5534564383460014,
+          "bounds": [
+            [
+              -0.4755282581475768,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.47552825814757677,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "traction-sheave-wheel": {
+          "triangles": 480,
+          "weldedVertices": 242,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.6290296661124436,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model": "inclined-gorge-bridge-truss.glb",
+      "description": "Twin rising lattice chords, cross ties, original-style support struts",
+      "sha256": "b3f86a0b435df1404eb7b6e7866d4ac798a88f6c114ba2361d537d4e831dacbb",
+      "bytes": 156540,
+      "actualInstanceTriangleCount": 6244,
+      "uniqueMeshTriangleCount": 408,
+      "closedComponents": 55,
+      "styleCounts": {
+        "inclined-truss-chord": 14,
+        "inclined-truss-lace": 36,
+        "inclined-cross-tie": 4,
+        "inclined-footing": 1
+      },
+      "bounds": [
+        [
+          0.0,
+          -1.4,
+          -1.355
+        ],
+        [
+          12.0,
+          4.4350000000000005,
+          1.355
+        ]
+      ],
+      "styleMeshQA": {
+        "inclined-truss-chord": {
+          "triangles": 60,
+          "weldedVertices": 32,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5726474881911202,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "inclined-truss-lace": {
+          "triangles": 128,
+          "weldedVertices": 66,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.529540200474873,
+          "bounds": [
+            [
+              -0.4619397662556434,
+              -0.5,
+              -0.4619397662556433
+            ],
+            [
+              0.46193976625564337,
+              0.5,
+              0.46193976625564337
+            ]
+          ]
+        },
+        "inclined-cross-tie": {
+          "triangles": 192,
+          "weldedVertices": 98,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.5326473219523106,
+          "bounds": [
+            [
+              -0.4619397662556434,
+              -0.5,
+              -0.4619397662556433
+            ],
+            [
+              0.46193976625564337,
+              0.5,
+              0.46193976625564337
+            ]
+          ]
+        },
+        "inclined-footing": {
+          "triangles": 28,
+          "weldedVertices": 16,
+          "allEdgesTwoOpposite": true,
+          "volume": 0.9712,
+          "bounds": [
+            [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "totalBytes": 774016
+}
