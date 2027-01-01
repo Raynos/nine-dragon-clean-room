@@ -1,0 +1,15 @@
+{
+  "scope": "Actual original source room CPU same-camera source-matched visual review; no source details or images included. No game integration.",
+  "actualSourceOfflineFramesVerified": 2,
+  "perFrameResolution": [
+    1000,
+    650
+  ],
+  "offlineCPUSamplesPerFrame": 96,
+  "unchangedOriginalSourceTriangleAttributes": 4152,
+  "previouslyCountedDistinctModels": 5,
+  "originalSourceFixtureFits": 14,
+  "additionalModels": 0,
+  "sameOriginalLampCameraAndLight": true,
+  "allExactSourceVisualReceiptHashesVerified": true
+}
