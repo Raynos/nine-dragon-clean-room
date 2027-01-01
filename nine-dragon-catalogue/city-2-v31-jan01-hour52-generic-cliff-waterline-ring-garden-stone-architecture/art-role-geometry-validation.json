@@ -1,0 +1,6659 @@
+{
+  "scope": "Actual exported generic GLB triangle-ray physical local architectural roles and independently freely selected metre datum, not engineering certification, navigation, source fit or game installation.",
+  "designs": 5,
+  "bearingTests": 67,
+  "roleTests": 298,
+  "closedVolumeContactTests": 19,
+  "failureCount": 0,
+  "models": [
+    {
+      "file": "large-stratified-cliff-and-anchored-edge-walk.glb",
+      "sha256": "df7e801507a7ce7578fc83feba691ff62105e4d0f08be9f0b7f29e23569ada0f",
+      "bearingTests": 12,
+      "independentRoleTests": 36,
+      "closedVolumeContactTests": 6,
+      "failures": [],
+      "checks": [
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -13,
+            -1.1
+          ],
+          "actual": {
+            "material": "geology_mineral_edge",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -13.0,
+              -0.30000001192092896,
+              -1.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -13,
+            -6.5
+          ],
+          "actual": {
+            "material": "geology_deep_joint",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -13.0,
+              -0.30000001192092896,
+              -6.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -8.4,
+            -1.1
+          ],
+          "actual": {
+            "material": "geology_mineral_edge",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -8.4,
+              -0.30000001192092896,
+              -1.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -8.4,
+            -6.5
+          ],
+          "actual": {
+            "material": "geology_deep_joint",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -8.4,
+              -0.30000001192092896,
+              -6.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -3.6,
+            -1.1
+          ],
+          "actual": {
+            "material": "geology_mineral_edge",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -3.6,
+              -0.30000001192092896,
+              -1.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -3.6,
+            -6.5
+          ],
+          "actual": {
+            "material": "geology_deep_joint",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -3.6,
+              -0.30000001192092896,
+              -6.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            2.2,
+            -1.1
+          ],
+          "actual": {
+            "material": "geology_mineral_edge",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              2.2,
+              -0.30000001192092896,
+              -1.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            2.2,
+            -6.5
+          ],
+          "actual": {
+            "material": "geology_deep_joint",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              2.2,
+              -0.30000001192092896,
+              -6.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.7,
+            -1.1
+          ],
+          "actual": {
+            "material": "geology_mineral_edge",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              7.7,
+              -0.30000001192092896,
+              -1.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.7,
+            -6.5
+          ],
+          "actual": {
+            "material": "geology_deep_joint",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              7.7,
+              -0.30000001192092896,
+              -6.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            12.9,
+            -1.1
+          ],
+          "actual": {
+            "material": "geology_mineral_edge",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              12.9,
+              -0.30000001192092896,
+              -1.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            12.9,
+            -6.5
+          ],
+          "actual": {
+            "material": "geology_deep_joint",
+            "distance": 0.09999998807907108,
+            "worldHit": [
+              12.9,
+              -0.30000001192092896,
+              -6.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -12.82,
+            1.38,
+            -1.15
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              -12.82,
+              1.3799999952316284,
+              -1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            -12.82,
+            1.55,
+            -1.15
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -12.82,
+            1.38,
+            -0.6
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              -12.82,
+              1.3799999952316284,
+              -0.6
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            -12.82,
+            1.55,
+            -0.6
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -12.975,
+            0.22,
+            -4.85
+          ],
+          "materials": [
+            "geology_deep_joint",
+            "anchor_rust_red"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -15.0,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    -12.699999809265137,
+                    1.7777777910232544,
+                    -3.221082925796509
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -13.095000267028809,
+                    0.03345588594675064,
+                    -5.028591632843018
+                  ],
+                  [
+                    -12.904999732971191,
+                    1.3165440559387207,
+                    -0.6914085745811462
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual continuous mineral backing behind independent greenery/anchors",
+          "origin": [
+            -13,
+            2.52,
+            -1.7
+          ],
+          "actual": {
+            "material": "geology_strata",
+            "distance": 1.3044952648146533,
+            "worldHit": [
+              -13.0,
+              2.52,
+              -3.0044952648146532
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -8.22,
+            1.38,
+            -1.15
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              -8.22,
+              1.3799999952316284,
+              -1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            -8.22,
+            1.55,
+            -1.15
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -8.22,
+            1.38,
+            -0.6
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              -8.22,
+              1.3799999952316284,
+              -0.6
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            -8.22,
+            1.55,
+            -0.6
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -8.375,
+            0.22,
+            -4.85
+          ],
+          "materials": [
+            "geology_deep_joint",
+            "anchor_rust_red"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -10.100000381469727,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    -7.550000190734863,
+                    1.7333333492279053,
+                    -3.7995924949645996
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -8.494999885559082,
+                    0.03345588594675064,
+                    -5.028591632843018
+                  ],
+                  [
+                    -8.305000305175781,
+                    1.3165440559387207,
+                    -0.6914085745811462
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual continuous mineral backing behind independent greenery/anchors",
+          "origin": [
+            -8.4,
+            2.52,
+            -1.7
+          ],
+          "actual": {
+            "material": "geology_strata",
+            "distance": 1.883074792821454,
+            "worldHit": [
+              -8.4,
+              2.52,
+              -3.5830747928214537
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -3.42,
+            1.38,
+            -1.15
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              -3.42,
+              1.3799999952316284,
+              -1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            -3.42,
+            1.55,
+            -1.15
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -3.42,
+            1.38,
+            -0.6
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              -3.42,
+              1.3799999952316284,
+              -0.6
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            -3.42,
+            1.55,
+            -0.6
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -3.575,
+            0.22,
+            -4.85
+          ],
+          "materials": [
+            "geology_deep_joint",
+            "anchor_rust_red"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -5.050000190734863,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    -2.5999999046325684,
+                    1.6888889074325562,
+                    -3.3301517963409424
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -3.694999933242798,
+                    0.03345588594675064,
+                    -5.028591632843018
+                  ],
+                  [
+                    -3.505000114440918,
+                    1.3165440559387207,
+                    -0.6914085745811462
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual continuous mineral backing behind independent greenery/anchors",
+          "origin": [
+            -3.6,
+            2.52,
+            -1.7
+          ],
+          "actual": {
+            "material": "geology_strata",
+            "distance": 0.9466108496582128,
+            "worldHit": [
+              -3.6,
+              2.52,
+              -2.646610849658213
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            2.3800000000000003,
+            1.38,
+            -1.15
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              2.3800000000000003,
+              1.3799999952316284,
+              -1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            2.3800000000000003,
+            1.55,
+            -1.15
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            2.3800000000000003,
+            1.38,
+            -0.6
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              2.3800000000000003,
+              1.3799999952316284,
+              -0.6
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            2.3800000000000003,
+            1.55,
+            -0.6
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            2.225,
+            0.22,
+            -4.85
+          ],
+          "materials": [
+            "geology_deep_joint",
+            "anchor_rust_red"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -15.0,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    15.0,
+                    18.799999237060547,
+                    -2.6268563270568848
+                  ]
+                ],
+                "componentTriangles": 1728,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    2.200000047683716,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    4.800000190734863,
+                    1.7222222089767456,
+                    -2.851773500442505
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    2.1050000190734863,
+                    0.03345588594675064,
+                    -5.028591632843018
+                  ],
+                  [
+                    2.2950000762939453,
+                    1.3165440559387207,
+                    -0.6914085745811462
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual continuous mineral backing behind independent greenery/anchors",
+          "origin": [
+            2.2,
+            2.52,
+            -1.7
+          ],
+          "actual": {
+            "material": "geology_strata",
+            "distance": 0.6717761497083711,
+            "worldHit": [
+              2.2,
+              2.52,
+              -2.371776149708371
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            7.88,
+            1.38,
+            -1.15
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              7.88,
+              1.3799999952316284,
+              -1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            7.88,
+            1.55,
+            -1.15
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            7.88,
+            1.38,
+            -0.6
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              7.88,
+              1.3799999952316284,
+              -0.6
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            7.88,
+            1.55,
+            -0.6
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            7.7250000000000005,
+            0.22,
+            -4.85
+          ],
+          "materials": [
+            "geology_deep_joint",
+            "anchor_rust_red"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -15.0,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    15.0,
+                    18.799999237060547,
+                    -2.6268563270568848
+                  ]
+                ],
+                "componentTriangles": 1728,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    7.300000190734863,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    9.600000381469727,
+                    1.744444489479065,
+                    -3.434802532196045
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    7.605000019073486,
+                    0.03345588594675064,
+                    -5.028591632843018
+                  ],
+                  [
+                    7.795000076293945,
+                    1.3165440559387207,
+                    -0.6914085745811462
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual continuous mineral backing behind independent greenery/anchors",
+          "origin": [
+            7.7,
+            2.52,
+            -1.7
+          ],
+          "actual": {
+            "material": "geology_strata",
+            "distance": 1.7894281357843156,
+            "worldHit": [
+              7.7,
+              2.52,
+              -3.4894281357843155
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            13.08,
+            1.38,
+            -1.15
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              13.08,
+              1.3799999952316284,
+              -1.15
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            13.08,
+            1.55,
+            -1.15
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            13.08,
+            1.38,
+            -0.6
+          ],
+          "actual": {
+            "material": "geology_wet_stone",
+            "distance": 0.3000000047683715,
+            "worldHit": [
+              13.08,
+              1.3799999952316284,
+              -0.6
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "edge-walk head clearance",
+          "origin": [
+            13.08,
+            1.55,
+            -0.6
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            12.925,
+            0.22,
+            -4.85
+          ],
+          "materials": [
+            "geology_deep_joint",
+            "anchor_rust_red"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -15.0,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    15.0,
+                    18.799999237060547,
+                    -2.6268563270568848
+                  ]
+                ],
+                "componentTriangles": 1728,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    12.399999618530273,
+                    -0.30000001192092896,
+                    -7.349999904632568
+                  ],
+                  [
+                    15.0,
+                    1.5555555820465088,
+                    -3.9092719554901123
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    12.805000305175781,
+                    0.03345588594675064,
+                    -5.028591632843018
+                  ],
+                  [
+                    12.994999885559082,
+                    1.3165440559387207,
+                    -0.6914085745811462
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual continuous mineral backing behind independent greenery/anchors",
+          "origin": [
+            12.9,
+            2.52,
+            -1.7
+          ],
+          "actual": {
+            "material": "geology_strata",
+            "distance": 2.280488170268698,
+            "worldHit": [
+              12.9,
+              2.52,
+              -3.980488170268698
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "actualEmbeddedTextures": 30
+    },
+    {
+      "file": "underdeck-waterline-workshop-apron-and-stair.glb",
+      "sha256": "1aa86a1d3e224609ecaf5560ccee66f3d38f4439cb014ccf048154054b5d6d3e",
+      "bearingTests": 15,
+      "independentRoleTests": 106,
+      "closedVolumeContactTests": 5,
+      "failures": [],
+      "checks": [
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -14.25,
+            1.65
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -14.25,
+              -0.30000001192092896,
+              1.65
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -14.25,
+            -7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -14.25,
+              -0.30000001192092896,
+              -7.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -14.25,
+            3.7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -14.25,
+              -0.30000001192092896,
+              3.7
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -7.15,
+            1.65
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -7.15,
+              -0.30000001192092896,
+              1.65
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -7.15,
+            -7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -7.15,
+              -0.30000001192092896,
+              -7.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -7.15,
+            3.7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -7.15,
+              -0.30000001192092896,
+              3.7
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            0,
+            1.65
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              0.0,
+              -0.30000001192092896,
+              1.65
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            0,
+            -7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              0.0,
+              -0.30000001192092896,
+              -7.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            0,
+            3.7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              0.0,
+              -0.30000001192092896,
+              3.7
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.25,
+            1.65
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              7.25,
+              -0.30000001192092896,
+              1.65
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.25,
+            -7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              7.25,
+              -0.30000001192092896,
+              -7.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.25,
+            3.7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              7.25,
+              -0.30000001192092896,
+              3.7
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            14.3,
+            1.65
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              14.3,
+              -0.30000001192092896,
+              1.65
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            14.3,
+            -7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              14.3,
+              -0.30000001192092896,
+              -7.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            14.3,
+            3.7
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              14.3,
+              -0.30000001192092896,
+              3.7
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -13.9,
+            8.05,
+            -1.75
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 0.2999998092651381,
+            "worldHit": [
+              -13.9,
+              8.050000190734863,
+              -1.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "upper apron sky clearance",
+          "origin": [
+            -13.9,
+            8.2,
+            -1.75
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "lower waterfront route headroom",
+          "origin": [
+            -13.9,
+            0.26,
+            3.7
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -14.25,
+            0.62,
+            1.65
+          ],
+          "materials": [
+            "waterline_slate",
+            "waterline_green_steel"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -15.074999809265137,
+                    0.11999999731779099,
+                    0.7350000143051147
+                  ],
+                  [
+                    -13.425000190734863,
+                    0.6800000071525574,
+                    2.565000057220459
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -14.489999771118164,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    -14.010000228881836,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -14.489999771118164,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    -14.010000228881836,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -6.800000000000001,
+            8.05,
+            -1.75
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 0.2999998092651381,
+            "worldHit": [
+              -6.800000000000001,
+              8.050000190734863,
+              -1.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "upper apron sky clearance",
+          "origin": [
+            -6.800000000000001,
+            8.2,
+            -1.75
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "lower waterfront route headroom",
+          "origin": [
+            -6.800000000000001,
+            0.26,
+            3.7
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -7.15,
+            0.62,
+            1.65
+          ],
+          "materials": [
+            "waterline_slate",
+            "waterline_green_steel"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -7.974999904632568,
+                    0.11999999731779099,
+                    0.7350000143051147
+                  ],
+                  [
+                    -6.324999809265137,
+                    0.6800000071525574,
+                    2.565000057220459
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -7.389999866485596,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    -6.909999847412109,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -7.389999866485596,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    -6.909999847412109,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            0.35,
+            8.05,
+            -1.75
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 0.2999998092651381,
+            "worldHit": [
+              0.35,
+              8.050000190734863,
+              -1.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "upper apron sky clearance",
+          "origin": [
+            0.35,
+            8.2,
+            -1.75
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "lower waterfront route headroom",
+          "origin": [
+            0.35,
+            0.26,
+            3.7
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            0,
+            0.62,
+            1.65
+          ],
+          "materials": [
+            "waterline_slate",
+            "waterline_green_steel"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -0.824999988079071,
+                    0.11999999731779099,
+                    0.7350000143051147
+                  ],
+                  [
+                    0.824999988079071,
+                    0.6800000071525574,
+                    2.565000057220459
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -0.23999999463558197,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    0.23999999463558197,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -0.23999999463558197,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    0.23999999463558197,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            7.6,
+            8.05,
+            -1.75
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 0.2999998092651381,
+            "worldHit": [
+              7.6,
+              8.050000190734863,
+              -1.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "upper apron sky clearance",
+          "origin": [
+            7.6,
+            8.2,
+            -1.75
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "lower waterfront route headroom",
+          "origin": [
+            7.6,
+            0.26,
+            3.7
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            7.25,
+            0.62,
+            1.65
+          ],
+          "materials": [
+            "waterline_slate",
+            "waterline_green_steel"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    6.425000190734863,
+                    0.11999999731779099,
+                    0.7350000143051147
+                  ],
+                  [
+                    8.074999809265137,
+                    0.6800000071525574,
+                    2.565000057220459
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    7.010000228881836,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    7.489999771118164,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    7.010000228881836,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    7.489999771118164,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            14.65,
+            8.05,
+            -1.75
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 0.2999998092651381,
+            "worldHit": [
+              14.65,
+              8.050000190734863,
+              -1.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "upper apron sky clearance",
+          "origin": [
+            14.65,
+            8.2,
+            -1.75
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "lower waterfront route headroom",
+          "origin": [
+            14.65,
+            0.26,
+            3.7
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            14.3,
+            0.62,
+            1.65
+          ],
+          "materials": [
+            "waterline_slate",
+            "waterline_green_steel"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    13.475000381469727,
+                    0.11999999731779099,
+                    0.7350000143051147
+                  ],
+                  [
+                    15.125,
+                    0.6800000071525574,
+                    2.565000057220459
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    14.0600004196167,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    14.539999961853027,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    14.0600004196167,
+                    0.5799999833106995,
+                    1.409999966621399
+                  ],
+                  [
+                    14.539999961853027,
+                    7.730000019073486,
+                    1.8799999952316284
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -14.611764705882353,
+            0.3532352941176471,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999999897620258,
+            "worldHit": [
+              -14.611764705882353,
+              0.35323530435562134,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -14.611764705882353,
+            0.5032352941176471,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -13.802941176470588,
+            0.5864705882352941,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.299999984292423,
+            "worldHit": [
+              -13.802941176470588,
+              0.5864706039428711,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -13.802941176470588,
+            0.7364705882352941,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -12.994117647058824,
+            0.8197058823529413,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999999788228205,
+            "worldHit": [
+              -12.994117647058824,
+              0.8197059035301208,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -12.994117647058824,
+            0.9697058823529413,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -12.185294117647059,
+            1.0529411764705883,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999999733532177,
+            "worldHit": [
+              -12.185294117647059,
+              1.0529412031173706,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -12.185294117647059,
+            1.2029411764705882,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -11.376470588235293,
+            1.2861764705882353,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.3000000274882597,
+            "worldHit": [
+              -11.376470588235293,
+              1.2861764430999756,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -11.376470588235293,
+            1.4361764705882352,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -10.567647058823528,
+            1.5194117647058825,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999999624140124,
+            "worldHit": [
+              -10.567647058823528,
+              1.5194118022918701,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -10.567647058823528,
+            1.6694117647058824,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -9.758823529411764,
+            1.7526470588235297,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.30000001654905445,
+            "worldHit": [
+              -9.758823529411764,
+              1.752647042274475,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -9.758823529411764,
+            1.9026470588235296,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -8.95,
+            1.9858823529411764,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999999514748066,
+            "worldHit": [
+              -8.95,
+              1.9858824014663696,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -8.95,
+            2.1358823529411763,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -8.141176470588235,
+            2.2191176470588236,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.30000000560984885,
+            "worldHit": [
+              -8.141176470588235,
+              2.2191176414489746,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -8.141176470588235,
+            2.3691176470588236,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -7.332352941176471,
+            2.452352941176471,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.29999994053560153,
+            "worldHit": [
+              -7.332352941176471,
+              2.452353000640869,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -7.332352941176471,
+            2.6023529411764708,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -6.523529411764706,
+            2.685588235294118,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.3000001138799333,
+            "worldHit": [
+              -6.523529411764706,
+              2.6855881214141846,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -6.523529411764706,
+            2.835588235294118,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -5.714705882352941,
+            2.9188235294117653,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.300000048805686,
+            "worldHit": [
+              -5.714705882352941,
+              2.918823480606079,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -5.714705882352941,
+            3.068823529411765,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -4.905882352941177,
+            3.152058823529412,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999999837314382,
+            "worldHit": [
+              -4.905882352941177,
+              3.1520588397979736,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -4.905882352941177,
+            3.302058823529412,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -4.097058823529412,
+            3.3852941176470592,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999999186571909,
+            "worldHit": [
+              -4.097058823529412,
+              3.385294198989868,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -4.097058823529412,
+            3.535294117647059,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -3.288235294117648,
+            3.618529411764706,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.30000009200152217,
+            "worldHit": [
+              -3.288235294117648,
+              3.6185293197631836,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -3.288235294117648,
+            3.768529411764706,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -2.4794117647058833,
+            3.851764705882353,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.30000002692727534,
+            "worldHit": [
+              -2.4794117647058833,
+              3.851764678955078,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -2.4794117647058833,
+            4.001764705882353,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -1.6705882352941188,
+            4.085,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.29999996185302713,
+            "worldHit": [
+              -1.6705882352941188,
+              4.085000038146973,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -1.6705882352941188,
+            4.235,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -0.8617647058823525,
+            4.318235294117647,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999998967787798,
+            "worldHit": [
+              -0.8617647058823525,
+              4.318235397338867,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -0.8617647058823525,
+            4.4682352941176475,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -0.05294117647058805,
+            4.551470588235294,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999998317045325,
+            "worldHit": [
+              -0.05294117647058805,
+              4.551470756530762,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            -0.05294117647058805,
+            4.701470588235295,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            0.7558823529411782,
+            4.784705882352942,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.29999976663028516,
+            "worldHit": [
+              0.7558823529411782,
+              4.784706115722656,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            0.7558823529411782,
+            4.934705882352942,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            1.5647058823529427,
+            5.017941176470589,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.30000017839319604,
+            "worldHit": [
+              1.5647058823529427,
+              5.017940998077393,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            1.5647058823529427,
+            5.167941176470589,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            2.373529411764707,
+            5.251176470588236,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.3000001133189487,
+            "worldHit": [
+              2.373529411764707,
+              5.251176357269287,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            2.373529411764707,
+            5.401176470588236,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            3.1823529411764717,
+            5.484411764705883,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.30000004824470144,
+            "worldHit": [
+              3.1823529411764717,
+              5.484411716461182,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            3.1823529411764717,
+            5.634411764705884,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            3.991176470588236,
+            5.71764705882353,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.29999998317045407,
+            "worldHit": [
+              3.991176470588236,
+              5.717647075653076,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            3.991176470588236,
+            5.867647058823531,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            4.800000000000001,
+            5.950882352941178,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.29999991809620674,
+            "worldHit": [
+              4.800000000000001,
+              5.950882434844971,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            4.800000000000001,
+            6.100882352941178,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            5.608823529411765,
+            6.184117647058824,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.29999985302195853,
+            "worldHit": [
+              5.608823529411765,
+              6.184117794036865,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            5.608823529411765,
+            6.334117647058824,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            6.41764705882353,
+            6.417352941176471,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999997879477112,
+            "worldHit": [
+              6.41764705882353,
+              6.41735315322876,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            6.41764705882353,
+            6.5673529411764715,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            7.226470588235294,
+            6.650588235294118,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.3000001997106221,
+            "worldHit": [
+              7.226470588235294,
+              6.650588035583496,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            7.226470588235294,
+            6.800588235294119,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.035294117647059,
+            6.883823529411766,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.30000013463637476,
+            "worldHit": [
+              8.035294117647059,
+              6.883823394775391,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            8.035294117647059,
+            7.033823529411766,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.844117647058823,
+            7.117058823529412,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.3000000695621266,
+            "worldHit": [
+              8.844117647058823,
+              7.117058753967285,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            8.844117647058823,
+            7.267058823529412,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.652941176470591,
+            7.350294117647059,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.3000000044878793,
+            "worldHit": [
+              9.652941176470591,
+              7.35029411315918,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            9.652941176470591,
+            7.5002941176470594,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.461764705882356,
+            7.583529411764706,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999999394136319,
+            "worldHit": [
+              10.461764705882356,
+              7.583529472351074,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            10.461764705882356,
+            7.733529411764707,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            11.270588235294117,
+            7.816764705882353,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.2999998743393846,
+            "worldHit": [
+              11.270588235294117,
+              7.816764831542969,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            11.270588235294117,
+            7.966764705882353,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            12.079411764705881,
+            8.049999999999999,
+            6.92
+          ],
+          "actual": {
+            "material": "slate_tread",
+            "distance": 0.29999980926513636,
+            "worldHit": [
+              12.079411764705881,
+              8.050000190734863,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stair headroom",
+          "origin": [
+            12.079411764705881,
+            8.2,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            14.11,
+            8.05,
+            3.0
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.29999980926513814,
+            "worldHit": [
+              14.11,
+              8.050000190734863,
+              3.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "continuous upper connector headroom",
+          "origin": [
+            14.11,
+            8.2,
+            3.0
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            14.11,
+            8.05,
+            4.0
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.29999980926513814,
+            "worldHit": [
+              14.11,
+              8.050000190734863,
+              4.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "continuous upper connector headroom",
+          "origin": [
+            14.11,
+            8.2,
+            4.0
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            14.11,
+            8.05,
+            5.5
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.29999980926513814,
+            "worldHit": [
+              14.11,
+              8.050000190734863,
+              5.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "continuous upper connector headroom",
+          "origin": [
+            14.11,
+            8.2,
+            5.5
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            14.11,
+            8.05,
+            6.92
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.29999980926513814,
+            "worldHit": [
+              14.11,
+              8.050000190734863,
+              6.92
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "continuous upper connector headroom",
+          "origin": [
+            14.11,
+            8.2,
+            6.92
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            14.11,
+            8.05,
+            7.65
+          ],
+          "actual": {
+            "material": "waterline_old_granite",
+            "distance": 0.29999980926513814,
+            "worldHit": [
+              14.11,
+              8.050000190734863,
+              7.65
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "continuous upper connector headroom",
+          "origin": [
+            14.11,
+            8.2,
+            7.65
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual recessed workshop access",
+          "origin": [
+            -12.5,
+            9.25,
+            -5.25
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "real recess back wall",
+          "origin": [
+            -12.5,
+            9.25,
+            -5.25
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 2.5,
+            "worldHit": [
+              -12.5,
+              9.25,
+              -7.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual recessed workshop access",
+          "origin": [
+            -4.2,
+            9.25,
+            -5.25
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "real recess back wall",
+          "origin": [
+            -4.2,
+            9.25,
+            -5.25
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 2.5,
+            "worldHit": [
+              -4.2,
+              9.25,
+              -7.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual recessed workshop access",
+          "origin": [
+            4.2,
+            9.25,
+            -5.25
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "real recess back wall",
+          "origin": [
+            4.2,
+            9.25,
+            -5.25
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 2.5,
+            "worldHit": [
+              4.2,
+              9.25,
+              -7.75
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual recessed workshop access",
+          "origin": [
+            12.5,
+            9.25,
+            -5.25
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "real recess back wall",
+          "origin": [
+            12.5,
+            9.25,
+            -5.25
+          ],
+          "actual": {
+            "material": "waterline_damp_cast",
+            "distance": 2.5,
+            "worldHit": [
+              12.5,
+              9.25,
+              -7.75
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "actualEmbeddedTextures": 33
+    },
+    {
+      "file": "segmented-round-tower-rim-stair-and-landings.glb",
+      "sha256": "aaaea2a92a289a29901b3420a36974efeef5acc49f9d0eaff949374d60482c53",
+      "bearingTests": 9,
+      "independentRoleTests": 95,
+      "closedVolumeContactTests": 0,
+      "failures": [],
+      "checks": [
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            0.964022154938933,
+            -7.941703928300708
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              0.964022154938933,
+              -0.30000001192092896,
+              -7.941703928300708
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            3.673258175138433,
+            -7.106839971378184
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              3.673258175138433,
+              -0.30000001192092896,
+              -7.106839971378184
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            5.921215752317253,
+            -5.379517080046315
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              5.921215752317253,
+              -0.30000001192092896,
+              -5.379517080046315
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.425602076730674,
+            -2.976648080988598
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              7.425602076730674,
+              -0.30000001192092896,
+              -2.976648080988598
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.997500130205621,
+            -0.1999791673176997
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907104,
+            "worldHit": [
+              7.997500130205621,
+              -0.30000001192092896,
+              -0.1999791673176997
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.565092406023132,
+            2.6018026228619138
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              7.565092406023132,
+              -0.30000001192092896,
+              2.6018026228619138
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            6.182679569219774,
+            5.076856640122153
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              6.182679569219774,
+              -0.30000001192092896,
+              5.076856640122153
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            4.023861516826584,
+            6.914371879889167
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              4.023861516826584,
+              -0.30000001192092896,
+              6.914371879889167
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            1.3597371432019283,
+            7.883597839907681
+          ],
+          "actual": {
+            "material": "rim_mineral_damp",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              1.3597371432019283,
+              -0.30000001192092896,
+              7.883597839907681
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            0.5641365292180716,
+            1.1014285714285714,
+            -10.434761615695962
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.299999943460737,
+            "worldHit": [
+              0.5641365292180716,
+              1.1014286279678345,
+              -10.434761615695962
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            0.5641365292180716,
+            1.2514285714285713,
+            -10.434761615695962
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            1.0478256471045226,
+            1.252857142857143,
+            -10.397334341708454
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000000538144793,
+            "worldHit": [
+              1.0478256471045226,
+              1.2528570890426636,
+              -10.397334341708454
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            1.0478256471045226,
+            1.4028571428571428,
+            -10.397334341708454
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            1.5292564649075602,
+            1.4042857142857144,
+            -10.337498472287114
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000004495893207,
+            "worldHit": [
+              1.5292564649075602,
+              1.4042856693267822,
+              -10.337498472287114
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            1.5292564649075602,
+            1.5542857142857143,
+            -10.337498472287114
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            2.0073913908684724,
+            1.5557142857142856,
+            -10.255382967196647
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000000361033847,
+            "worldHit": [
+              2.0073913908684724,
+              1.5557142496109009,
+              -10.255382967196647
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            2.0073913908684724,
+            1.7057142857142855,
+            -10.255382967196647
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            2.4811999366172075,
+            1.7071428571428573,
+            -10.15116480383068
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000002724783753,
+            "worldHit": [
+              2.4811999366172075,
+              1.7071428298950195,
+              -10.15116480383068
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            2.4811999366172075,
+            1.8571428571428572,
+            -10.15116480383068
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            2.9496609381067325,
+            1.8585714285714285,
+            -10.025068595785632
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000001839229007,
+            "worldHit": [
+              2.9496609381067325,
+              1.8585714101791382,
+              -10.025068595785632
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            2.9496609381067325,
+            2.0085714285714285,
+            -10.025068595785632
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            3.4117647564513565,
+            2.01,
+            -9.877366108767884
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000000095367428,
+            "worldHit": [
+              3.4117647564513565,
+              2.009999990463257,
+              -9.877366108767884
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            3.4117647564513565,
+            2.1599999999999997,
+            -9.877366108767884
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            3.8665154539257522,
+            2.1614285714285715,
+            -9.708375674877509
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999988147190615,
+            "worldHit": [
+              3.8665154539257522,
+              2.161428689956665,
+              -9.708375674877509
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            3.8665154539257522,
+            2.3114285714285714,
+            -9.708375674877509
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            4.312932940434903,
+            2.312857142857143,
+            -9.518461506530954
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999999182564885,
+            "worldHit": [
+              4.312932940434903,
+              2.312857151031494,
+              -9.518461506530954
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            4.312932940434903,
+            2.462857142857143,
+            -9.518461506530954
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            4.750055085828802,
+            2.4642857142857144,
+            -9.308032911501328
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000001021793914,
+            "worldHit": [
+              4.750055085828802,
+              2.464285612106323,
+              -9.308032911501328
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            4.750055085828802,
+            2.6142857142857143,
+            -9.308032911501328
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            5.176939793509484,
+            2.6157142857142857,
+            -9.077543410768024
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999997411455426,
+            "worldHit": [
+              5.176939793509484,
+              2.6157143115997314,
+              -9.077543410768024
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            5.176939793509484,
+            2.7657142857142856,
+            -9.077543410768024
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            5.592667030861188,
+            2.767142857142857,
+            -8.827489761076944
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000008446829596,
+            "worldHit": [
+              5.592667030861188,
+              2.7671427726745605,
+              -8.827489761076944
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            5.592667030861188,
+            2.917142857142857,
+            -8.827489761076944
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            5.996340812127712,
+            2.9185714285714286,
+            -8.558410884317928
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.2999999564034597,
+            "worldHit": [
+              5.996340812127712,
+              2.9185714721679688,
+              -8.558410884317928
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            5.996340812127712,
+            3.0685714285714285,
+            -8.558410884317928
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            6.387091129463357,
+            3.0700000000000003,
+            -8.270886706026777
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000000667572023,
+            "worldHit": [
+              6.387091129463357,
+              3.069999933242798,
+              -8.270886706026777
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            6.387091129463357,
+            3.22,
+            -8.270886706026777
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            7.12921161615556,
+            3.0700000000000003,
+            -7.640473920646062
+          ],
+          "actual": {
+            "material": "rim_mineral_light",
+            "distance": 0.3000000667572022,
+            "worldHit": [
+              7.12921161615556,
+              3.069999933242798,
+              -7.640473920646062
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "real curved intermediate landing",
+          "origin": [
+            7.12921161615556,
+            3.22,
+            -7.640473920646062
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual joined architectural contact neighborhood",
+          "point": [
+            0.8823794922985455,
+            0.22999999999999998,
+            -8.755649971965015
+          ],
+          "materials": [
+            "rim_mineral_damp",
+            "rim_oxide_red"
+          ],
+          "actual": [
+            {
+              "material": "rim_mineral_damp",
+              "distance": 0.0934288874069125,
+              "worldHit": [
+                0.8823794922985455,
+                0.22999999999999998,
+                -8.902221084558104
+              ]
+            },
+            {
+              "material": "rim_oxide_red",
+              "distance": 0.14879450249730797,
+              "worldHit": [
+                0.7911739947958535,
+                0.22999999999999998,
+                -8.755649971965015
+              ]
+            }
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            7.809431914085721,
+            3.2214285714285715,
+            -6.943721853534991
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.2999999386923653,
+            "worldHit": [
+              7.809431914085721,
+              3.221428632736206,
+              -6.943721853534991
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            7.809431914085721,
+            3.3714285714285714,
+            -6.943721853534991
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.123287647387366,
+            3.372857142857143,
+            -6.573788694337826
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000000490461079,
+            "worldHit": [
+              8.123287647387366,
+              3.372857093811035,
+              -6.573788694337826
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            8.123287647387366,
+            3.522857142857143,
+            -6.573788694337826
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.419635867657258,
+            3.5242857142857145,
+            -6.1896875410685634
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999992098127093,
+            "worldHit": [
+              8.419635867657258,
+              3.5242857933044434,
+              -6.1896875410685634
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            8.419635867657258,
+            3.6742857142857144,
+            -6.1896875410685634
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.697837877787336,
+            3.675714285714286,
+            -5.792246218154738
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000003133501335,
+            "worldHit": [
+              8.697837877787336,
+              3.6757142543792725,
+              -5.792246218154738
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            8.697837877787336,
+            3.825714285714286,
+            -5.792246218154738
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.957294089836214,
+            3.8271428571428574,
+            -5.382321301091678
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999990327017645,
+            "worldHit": [
+              8.957294089836214,
+              3.8271429538726807,
+              -5.382321301091678
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            8.957294089836214,
+            3.9771428571428573,
+            -5.382321301091678
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.19744531727612,
+            3.9785714285714286,
+            -4.960796270329547
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000000136239187,
+            "worldHit": [
+              9.19744531727612,
+              3.9785714149475098,
+              -4.960796270329547
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.19744531727612,
+            4.128571428571429,
+            -4.960796270329547
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.41777398016572,
+            4.130000000000001,
+            -4.528579607174145
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999988555908286,
+            "worldHit": [
+              9.41777398016572,
+              4.130000114440918,
+              -4.528579607174145
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.41777398016572,
+            4.280000000000001,
+            -4.528579607174145
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.617805220651361,
+            4.281428571428572,
+            -4.086602835805238
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000002343314039,
+            "worldHit": [
+              9.617805220651361,
+              4.281428337097168,
+              -4.086602835805238
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.617805220651361,
+            4.431428571428572,
+            -4.086602835805238
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.797107926392627,
+            4.432857142857143,
+            -3.6358185156323093
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000010626656687,
+            "worldHit": [
+              9.797107926392627,
+              4.432857036590576,
+              -3.6358185156323093
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.797107926392627,
+            4.582857142857144,
+            -3.6358185156323093
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.955295659706447,
+            4.5842857142857145,
+            -3.1771981883146636
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999997820173,
+            "worldHit": [
+              9.955295659706447,
+              4.584285736083984,
+              -3.1771981883146636
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.955295659706447,
+            4.734285714285715,
+            -3.1771981883146636
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.092027490427263,
+            4.735714285714286,
+            -2.711730283870499
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.2999998501368931,
+            "worldHit": [
+              10.092027490427263,
+              4.735714435577393,
+              -2.711730283870499
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.092027490427263,
+            4.885714285714286,
+            -2.711730283870499
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.207008730688282,
+            4.887142857142857,
+            -2.2404179903877735
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000019890921426,
+            "worldHit": [
+              10.207008730688282,
+              4.887142658233643,
+              -2.2404179903877735
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.207008730688282,
+            5.037142857142857,
+            -2.2404179903877735
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.299991570040127,
+            5.038571428571429,
+            -1.7642770919281077
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000000708443781,
+            "worldHit": [
+              10.299991570040127,
+              5.038571357727051,
+              -1.7642770919281077
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.299991570040127,
+            5.1885714285714295,
+            -1.7642770919281077
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.370775609538144,
+            5.19,
+            -1.2843337792835297
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.2999999427795413,
+            "worldHit": [
+              10.370775609538144,
+              5.190000057220459,
+              -1.2843337792835297
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.370775609538144,
+            5.340000000000001,
+            -1.2843337792835297
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.44529785267692,
+            5.19,
+            -0.31345297711607933
+          ],
+          "actual": {
+            "material": "rim_mineral_light",
+            "distance": 0.29999994277954123,
+            "worldHit": [
+              10.44529785267692,
+              5.190000057220459,
+              -0.31345297711607933
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "real curved intermediate landing",
+          "origin": [
+            10.44529785267692,
+            5.340000000000001,
+            -0.31345297711607933
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual joined architectural contact neighborhood",
+          "point": [
+            6.840663282010414,
+            1.7428571428571433,
+            -5.5358220583897495
+          ],
+          "materials": [
+            "rim_mineral_damp",
+            "rim_oxide_red"
+          ],
+          "actual": [
+            {
+              "material": "rim_mineral_damp",
+              "distance": 0.41771553139432344,
+              "worldHit": [
+                7.018378813404738,
+                1.7428571428571433,
+                -5.5358220583897495
+              ]
+            },
+            {
+              "material": "rim_oxide_red",
+              "distance": 0.09671084912093483,
+              "worldHit": [
+                6.697374131131349,
+                1.7428571428571433,
+                -5.5358220583897495
+              ]
+            }
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.42912761205055,
+            5.341428571428572,
+            0.6601494160906296
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999981471470427,
+            "worldHit": [
+              10.42912761205055,
+              5.341428756713867,
+              0.6601494160906296
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.42912761205055,
+            5.491428571428572,
+            0.6601494160906296
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.387250269514018,
+            5.492857142857143,
+            1.1434735845138388
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000001634870255,
+            "worldHit": [
+              10.387250269514018,
+              5.492856979370117,
+              1.1434735845138388
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.387250269514018,
+            5.642857142857143,
+            1.1434735845138388
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.322986064988662,
+            5.644285714285715,
+            1.6243333100228812
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000000354221894,
+            "worldHit": [
+              10.322986064988662,
+              5.644285678863525,
+              1.6243333100228812
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.322986064988662,
+            5.794285714285715,
+            1.6243333100228812
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.236473502297935,
+            5.795714285714286,
+            2.1016922316914637
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.2999999073573525,
+            "worldHit": [
+              10.236473502297935,
+              5.795714378356934,
+              2.1016922316914637
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.236473502297935,
+            5.945714285714287,
+            2.1016922316914637
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            10.127899035484148,
+            5.9471428571428575,
+            2.5745215336134266
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.2999997792925156,
+            "worldHit": [
+              10.127899035484148,
+              5.947143077850342,
+              2.5745215336134266
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            10.127899035484148,
+            6.097142857142858,
+            2.5745215336134266
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.99749666695805,
+            6.098571428571429,
+            3.041802162232559
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.3000001280648368,
+            "worldHit": [
+              9.99749666695805,
+              6.098571300506592,
+              3.041802162232559
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.99749666695805,
+            6.248571428571429,
+            3.041802162232559
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.845547443170956,
+            6.25,
+            3.5025270226323517
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.2999999999999998,
+            "worldHit": [
+              9.845547443170956,
+              6.25,
+              3.5025270226323517
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.845547443170956,
+            6.4,
+            3.5025270226323517
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.672378848896408,
+            6.401428571428572,
+            3.955703149052186
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.29999987193516375,
+            "worldHit": [
+              9.672378848896408,
+              6.401428699493408,
+              3.955703149052186
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.672378848896408,
+            6.5514285714285725,
+            3.955703149052186
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.478364101426783,
+            6.552857142857143,
+            4.40035384495202
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000022070748505,
+            "worldHit": [
+              9.478364101426783,
+              6.552856922149658,
+              4.40035384495202
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.478364101426783,
+            6.702857142857144,
+            4.40035384495202
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.263921346206036,
+            6.704285714285715,
+            4.835520788013234
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000009264264815,
+            "worldHit": [
+              9.263921346206036,
+              6.704285621643066,
+              4.835520788013234
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.263921346206036,
+            6.854285714285715,
+            4.835520788013234
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9.029512755632158,
+            6.855714285714286,
+            5.260266095538907
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.2999999645778109,
+            "worldHit": [
+              9.029512755632158,
+              6.855714321136475,
+              5.260266095538907
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            9.029512755632158,
+            7.005714285714286,
+            5.260266095538907
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.775643532971658,
+            7.007142857142858,
+            5.673674345802083
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.299999836512975,
+            "worldHit": [
+              8.775643532971658,
+              7.007143020629883,
+              5.673674345802083
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            8.775643532971658,
+            7.157142857142858,
+            5.673674345802083
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.502860823532815,
+            7.158571428571429,
+            6.074854550985631
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000018528529615,
+            "worldHit": [
+              8.502860823532815,
+              7.158571243286133,
+              6.074854550985631
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            8.502860823532815,
+            7.30857142857143,
+            6.074854550985631
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            8.211752535444415,
+            7.3100000000000005,
+            6.462942077461487
+          ],
+          "actual": {
+            "material": "rim_dark_granite",
+            "distance": 0.30000005722045886,
+            "worldHit": [
+              8.211752535444415,
+              7.309999942779541,
+              6.462942077461487
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual tower-rim stair headroom",
+          "origin": [
+            8.211752535444415,
+            7.460000000000001,
+            6.462942077461487
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            7.574536312242459,
+            7.3100000000000005,
+            7.199229101405261
+          ],
+          "actual": {
+            "material": "rim_mineral_light",
+            "distance": 0.30000005722045936,
+            "worldHit": [
+              7.574536312242459,
+              7.309999942779541,
+              7.199229101405261
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "real curved intermediate landing",
+          "origin": [
+            7.574536312242459,
+            7.460000000000001,
+            7.199229101405261
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual joined architectural contact neighborhood",
+          "point": [
+            8.747158121696017,
+            3.862857142857143,
+            0.9629251238011276
+          ],
+          "materials": [
+            "rim_mineral_damp",
+            "rim_oxide_red"
+          ],
+          "actual": [
+            {
+              "material": "rim_mineral_damp",
+              "distance": 0.37655930571229096,
+              "worldHit": [
+                8.883717427408309,
+                3.862857142857143,
+                0.9629251238011276
+              ]
+            },
+            {
+              "material": "rim_oxide_red",
+              "distance": 0.12794183101450976,
+              "worldHit": [
+                8.635099952710528,
+                3.862857142857143,
+                0.9629251238011276
+              ]
+            }
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -0.20066605082268818,
+            0.95,
+            -10.448073178153338
+          ],
+          "actual": {
+            "material": "rim_mineral_light",
+            "distance": 0.30000001192092896,
+            "worldHit": [
+              -0.20066605082268818,
+              0.949999988079071,
+              -10.448073178153338
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            5.733809043077589,
+            7.31,
+            8.736471476375439
+          ],
+          "actual": {
+            "material": "rim_mineral_light",
+            "distance": 0.3000000572204584,
+            "worldHit": [
+              5.733809043077589,
+              7.309999942779541,
+              8.736471476375439
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "actualEmbeddedTextures": 18
+    },
+    {
+      "file": "white-garden-service-wall-and-recessed-room-bank.glb",
+      "sha256": "5675d83bceb8810f60a4d46d8002b8413609da9de47468f0cdf85c5ad4554345",
+      "bearingTests": 21,
+      "independentRoleTests": 35,
+      "closedVolumeContactTests": 0,
+      "failures": [],
+      "checks": [
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -13.8,
+            -5.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -13.8,
+              -0.30000001192092896,
+              -5.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -13.8,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -13.8,
+              -0.30000001192092896,
+              0.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -13.8,
+            4.3
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -13.8,
+              -0.30000001192092896,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -10.3,
+            -5.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -10.3,
+              -0.30000001192092896,
+              -5.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -10.3,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -10.3,
+              -0.30000001192092896,
+              0.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -10.3,
+            4.3
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -10.3,
+              -0.30000001192092896,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -4.45,
+            -5.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -4.45,
+              -0.30000001192092896,
+              -5.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -4.45,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -4.45,
+              -0.30000001192092896,
+              0.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -4.45,
+            4.3
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -4.45,
+              -0.30000001192092896,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            1.22,
+            -5.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              1.22,
+              -0.30000001192092896,
+              -5.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            1.22,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              1.22,
+              -0.30000001192092896,
+              0.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            1.22,
+            4.3
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              1.22,
+              -0.30000001192092896,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.1,
+            -5.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              7.1,
+              -0.30000001192092896,
+              -5.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.1,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              7.1,
+              -0.30000001192092896,
+              0.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            7.1,
+            4.3
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              7.1,
+              -0.30000001192092896,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            12.0,
+            -5.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              12.0,
+              -0.30000001192092896,
+              -5.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            12.0,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              12.0,
+              -0.30000001192092896,
+              0.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            12.0,
+            4.3
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              12.0,
+              -0.30000001192092896,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            13.8,
+            -5.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              13.8,
+              -0.30000001192092896,
+              -5.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            13.8,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              13.8,
+              -0.30000001192092896,
+              0.2
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            13.8,
+            4.3
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              13.8,
+              -0.30000001192092896,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual open service room entry",
+          "origin": [
+            -4.45,
+            1.6,
+            0.3
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -4.45,
+            0.155,
+            -2.8
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.29999999880790706,
+            "worldHit": [
+              -4.45,
+              0.1550000011920929,
+              -2.8
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual room recess back",
+          "origin": [
+            -4.45,
+            1.6,
+            0.3
+          ],
+          "actual": {
+            "material": "garden_wall_damp",
+            "distance": 4.8,
+            "worldHit": [
+              -4.45,
+              1.6,
+              -4.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual open service room entry",
+          "origin": [
+            7.1,
+            1.6,
+            0.3
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            7.1,
+            0.155,
+            -2.8
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.2999999988079071,
+            "worldHit": [
+              7.1,
+              0.15500000119209284,
+              -2.8
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual room recess back",
+          "origin": [
+            7.1,
+            1.6,
+            0.3
+          ],
+          "actual": {
+            "material": "garden_wall_damp",
+            "distance": 4.8,
+            "worldHit": [
+              7.1,
+              1.6,
+              -4.5
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual closed opaque door",
+          "origin": [
+            -10.3,
+            1.6,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_oiled_timber",
+            "distance": 1.4180000543594362,
+            "worldHit": [
+              -10.3,
+              1.6,
+              -1.2180000543594363
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual closed opaque door",
+          "origin": [
+            1.22,
+            1.6,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_oiled_timber",
+            "distance": 1.418000054359436,
+            "worldHit": [
+              1.22,
+              1.6,
+              -1.218000054359436
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual closed opaque door",
+          "origin": [
+            12.01,
+            1.6,
+            0.2
+          ],
+          "actual": {
+            "material": "garden_oiled_timber",
+            "distance": 1.4180000543594362,
+            "worldHit": [
+              12.01,
+              1.6,
+              -1.2180000543594363
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -12,
+            0.12,
+            4.4
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.30000000268220894,
+            "worldHit": [
+              -12.0,
+              0.11999999731779104,
+              4.4
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "open garden front route",
+          "origin": [
+            -12,
+            0.25,
+            4.4
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual open roof cover",
+          "origin": [
+            -12,
+            4.56,
+            -3
+          ],
+          "actual": {
+            "material": "garden_tile_roof",
+            "distance": 0.3511594049538935,
+            "worldHit": [
+              -12.0,
+              4.911159404953893,
+              -3.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -8,
+            0.12,
+            4.4
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.30000000268220894,
+            "worldHit": [
+              -8.0,
+              0.11999999731779104,
+              4.4
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "open garden front route",
+          "origin": [
+            -8,
+            0.25,
+            4.4
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual open roof cover",
+          "origin": [
+            -8,
+            4.56,
+            -3
+          ],
+          "actual": {
+            "material": "garden_tile_roof",
+            "distance": 0.3511594049538934,
+            "worldHit": [
+              -8.0,
+              4.911159404953893,
+              -3.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -3,
+            0.12,
+            4.4
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.30000000268220894,
+            "worldHit": [
+              -3.0,
+              0.11999999731779104,
+              4.4
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "open garden front route",
+          "origin": [
+            -3,
+            0.25,
+            4.4
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual open roof cover",
+          "origin": [
+            -3,
+            4.56,
+            -3
+          ],
+          "actual": {
+            "material": "garden_tile_roof",
+            "distance": 0.3511594049538935,
+            "worldHit": [
+              -3.0,
+              4.911159404953893,
+              -3.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            1,
+            0.12,
+            4.4
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.30000000268220894,
+            "worldHit": [
+              1.0,
+              0.11999999731779104,
+              4.4
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "open garden front route",
+          "origin": [
+            1,
+            0.25,
+            4.4
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual open roof cover",
+          "origin": [
+            1,
+            4.56,
+            -3
+          ],
+          "actual": {
+            "material": "garden_tile_roof",
+            "distance": 0.3511594049538934,
+            "worldHit": [
+              1.0,
+              4.911159404953893,
+              -3.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            5,
+            0.12,
+            4.4
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.30000000268220894,
+            "worldHit": [
+              5.0,
+              0.11999999731779104,
+              4.4
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "open garden front route",
+          "origin": [
+            5,
+            0.25,
+            4.4
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual open roof cover",
+          "origin": [
+            5,
+            4.56,
+            -3
+          ],
+          "actual": {
+            "material": "garden_tile_roof",
+            "distance": 0.3511594049538936,
+            "worldHit": [
+              5.0,
+              4.911159404953893,
+              -3.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            9,
+            0.12,
+            4.4
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.30000000268220894,
+            "worldHit": [
+              9.0,
+              0.11999999731779104,
+              4.4
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "open garden front route",
+          "origin": [
+            9,
+            0.25,
+            4.4
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual open roof cover",
+          "origin": [
+            9,
+            4.56,
+            -3
+          ],
+          "actual": {
+            "material": "garden_tile_roof",
+            "distance": 0.3511594049538934,
+            "worldHit": [
+              9.0,
+              4.911159404953893,
+              -3.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            13,
+            0.12,
+            4.4
+          ],
+          "actual": {
+            "material": "garden_stone",
+            "distance": 0.30000000268220894,
+            "worldHit": [
+              13.0,
+              0.11999999731779104,
+              4.4
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "open garden front route",
+          "origin": [
+            13,
+            0.25,
+            4.4
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual open roof cover",
+          "origin": [
+            13,
+            4.56,
+            -3
+          ],
+          "actual": {
+            "material": "garden_tile_roof",
+            "distance": 0.3511594049538935,
+            "worldHit": [
+              13.0,
+              4.911159404953893,
+              -3.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual joined architectural contact neighborhood",
+          "point": [
+            -13.8,
+            4.52,
+            -5.78
+          ],
+          "materials": [
+            "garden_wall_lime",
+            "garden_oiled_timber"
+          ],
+          "actual": [
+            {
+              "material": "garden_wall_lime",
+              "distance": 0.1999999809265143,
+              "worldHit": [
+                -13.8,
+                4.519999980926514,
+                -5.78
+              ]
+            },
+            {
+              "material": "garden_oiled_timber",
+              "distance": 0.1099996566772461,
+              "worldHit": [
+                -13.890000343322754,
+                4.52,
+                -5.78
+              ]
+            }
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual joined architectural contact neighborhood",
+          "point": [
+            -8.4,
+            4.52,
+            -5.78
+          ],
+          "materials": [
+            "garden_wall_lime",
+            "garden_oiled_timber"
+          ],
+          "actual": [
+            {
+              "material": "garden_wall_lime",
+              "distance": 0.1999999809265143,
+              "worldHit": [
+                -8.4,
+                4.519999980926514,
+                -5.78
+              ]
+            },
+            {
+              "material": "garden_oiled_timber",
+              "distance": 0.11000022888183558,
+              "worldHit": [
+                -8.489999771118164,
+                4.52,
+                -5.78
+              ]
+            }
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual joined architectural contact neighborhood",
+          "point": [
+            3.27,
+            4.52,
+            -5.78
+          ],
+          "materials": [
+            "garden_wall_lime",
+            "garden_oiled_timber"
+          ],
+          "actual": [
+            {
+              "material": "garden_wall_lime",
+              "distance": 0.1999999809265143,
+              "worldHit": [
+                3.27,
+                4.519999980926514,
+                -5.78
+              ]
+            },
+            {
+              "material": "garden_oiled_timber",
+              "distance": 0.11000006675720231,
+              "worldHit": [
+                3.180000066757202,
+                4.52,
+                -5.78
+              ]
+            }
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual joined architectural contact neighborhood",
+          "point": [
+            9.11,
+            4.52,
+            -5.78
+          ],
+          "materials": [
+            "garden_wall_lime",
+            "garden_oiled_timber"
+          ],
+          "actual": [
+            {
+              "material": "garden_wall_lime",
+              "distance": 0.1999999809265143,
+              "worldHit": [
+                9.11,
+                4.519999980926514,
+                -5.78
+              ]
+            },
+            {
+              "material": "garden_oiled_timber",
+              "distance": 0.11000045776367173,
+              "worldHit": [
+                9.020000457763672,
+                4.52,
+                -5.78
+              ]
+            }
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual joined architectural contact neighborhood",
+          "point": [
+            13.8,
+            4.52,
+            -5.78
+          ],
+          "materials": [
+            "garden_wall_lime",
+            "garden_oiled_timber"
+          ],
+          "actual": [
+            {
+              "material": "garden_wall_lime",
+              "distance": 0.1999999809265143,
+              "worldHit": [
+                13.8,
+                4.519999980926514,
+                -5.78
+              ]
+            },
+            {
+              "material": "garden_oiled_timber",
+              "distance": 0.11000003814697124,
+              "worldHit": [
+                13.710000038146973,
+                4.52,
+                -5.78
+              ]
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "actualEmbeddedTextures": 42
+    },
+    {
+      "file": "stone-cutters-mineral-quay-and-static-bearing-court.glb",
+      "sha256": "af6c97a9087781a48bdf1e216ea1f101540faae4bd17b35693bc6bafac468781",
+      "bearingTests": 10,
+      "independentRoleTests": 26,
+      "closedVolumeContactTests": 8,
+      "failures": [],
+      "checks": [
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -13.0,
+            0.9
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -13.0,
+              -0.30000001192092896,
+              0.9
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -13.0,
+            -5.1
+          ],
+          "actual": {
+            "material": "yard_mineral",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -13.0,
+              -0.30000001192092896,
+              -5.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -6.5,
+            0.9
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              -6.5,
+              -0.30000001192092896,
+              0.9
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            -6.5,
+            -5.1
+          ],
+          "actual": {
+            "material": "yard_mineral",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              -6.5,
+              -0.30000001192092896,
+              -5.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            0,
+            0.9
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              0.0,
+              -0.30000001192092896,
+              0.9
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            0,
+            -5.1
+          ],
+          "actual": {
+            "material": "yard_mineral",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              0.0,
+              -0.30000001192092896,
+              -5.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            6.5,
+            0.9
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              6.5,
+              -0.30000001192092896,
+              0.9
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            6.5,
+            -5.1
+          ],
+          "actual": {
+            "material": "yard_mineral",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              6.5,
+              -0.30000001192092896,
+              -5.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            13.0,
+            0.9
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.09999998807907107,
+            "worldHit": [
+              13.0,
+              -0.30000001192092896,
+              0.9
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual common ground contact",
+          "expectedXZ": [
+            13.0,
+            -5.1
+          ],
+          "actual": {
+            "material": "yard_mineral",
+            "distance": 0.09999998807907105,
+            "worldHit": [
+              13.0,
+              -0.30000001192092896,
+              -5.1
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -13.0,
+            4.25,
+            4.3
+          ],
+          "actual": {
+            "material": "yard_wet_paving",
+            "distance": 0.2999999999999998,
+            "worldHit": [
+              -13.0,
+              4.25,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "stone yard free corridor",
+          "origin": [
+            -13.0,
+            4.4,
+            4.3
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -13.0,
+            0.56,
+            0.9
+          ],
+          "materials": [
+            "yard_granite_dark",
+            "yard_mineral"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -14.074999809265137,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    -11.925000190734863,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -14.074999809265137,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    -11.925000190734863,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -13.729999542236328,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    -12.270000457763672,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -13.729999542236328,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    -12.270000457763672,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            -6.5,
+            4.25,
+            4.3
+          ],
+          "actual": {
+            "material": "yard_wet_paving",
+            "distance": 0.2999999999999998,
+            "worldHit": [
+              -6.5,
+              4.25,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "stone yard free corridor",
+          "origin": [
+            -6.5,
+            4.4,
+            4.3
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -6.5,
+            0.56,
+            0.9
+          ],
+          "materials": [
+            "yard_granite_dark",
+            "yard_mineral"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -7.574999809265137,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    -5.425000190734863,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -7.574999809265137,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    -5.425000190734863,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -7.230000019073486,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    -5.769999980926514,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -7.230000019073486,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    -5.769999980926514,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            0,
+            4.25,
+            4.3
+          ],
+          "actual": {
+            "material": "yard_wet_paving",
+            "distance": 0.2999999999999998,
+            "worldHit": [
+              0.0,
+              4.25,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "stone yard free corridor",
+          "origin": [
+            0,
+            4.4,
+            4.3
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            0,
+            0.56,
+            0.9
+          ],
+          "materials": [
+            "yard_granite_dark",
+            "yard_mineral"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -1.0750000476837158,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    1.0750000476837158,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -1.0750000476837158,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    1.0750000476837158,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -0.7300000190734863,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    0.7300000190734863,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -0.7300000190734863,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    0.7300000190734863,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            6.5,
+            4.25,
+            4.3
+          ],
+          "actual": {
+            "material": "yard_wet_paving",
+            "distance": 0.2999999999999998,
+            "worldHit": [
+              6.5,
+              4.25,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "stone yard free corridor",
+          "origin": [
+            6.5,
+            4.4,
+            4.3
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            6.5,
+            0.56,
+            0.9
+          ],
+          "materials": [
+            "yard_granite_dark",
+            "yard_mineral"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    5.425000190734863,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    7.574999809265137,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    5.425000190734863,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    7.574999809265137,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    5.769999980926514,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    7.230000019073486,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    5.769999980926514,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    7.230000019073486,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual deck/wet surface",
+          "expectedXYZ": [
+            13.0,
+            4.25,
+            4.3
+          ],
+          "actual": {
+            "material": "yard_wet_paving",
+            "distance": 0.2999999999999998,
+            "worldHit": [
+              13.0,
+              4.25,
+              4.3
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "stone yard free corridor",
+          "origin": [
+            13.0,
+            4.4,
+            4.3
+          ],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            13.0,
+            0.56,
+            0.9
+          ],
+          "materials": [
+            "yard_granite_dark",
+            "yard_mineral"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    11.925000190734863,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    14.074999809265137,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    11.925000190734863,
+                    -0.30000001192092896,
+                    -1.399999976158142
+                  ],
+                  [
+                    14.074999809265137,
+                    0.6000000238418579,
+                    3.200000047683716
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    12.270000457763672,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    13.729999542236328,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    12.270000457763672,
+                    0.5400000214576721,
+                    -0.9200000166893005
+                  ],
+                  [
+                    13.729999542236328,
+                    3.5999999046325684,
+                    2.7300000190734863
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            1.0937035843619527,
+            4.45,
+            1.7821916021002704
+          ],
+          "materials": [
+            "yard_granite_ochre",
+            "yard_wood_dark"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    0.6739734411239624,
+                    4.199999809265137,
+                    1.3553684949874878
+                  ],
+                  [
+                    1.5339734554290771,
+                    4.46999979019165,
+                    2.2153685092926025
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    0.6739734411239624,
+                    4.199999809265137,
+                    1.3553684949874878
+                  ],
+                  [
+                    1.5339734554290771,
+                    4.46999979019165,
+                    2.2153685092926025
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -1.0686004161834717,
+                    4.322485446929932,
+                    0.9729973673820496
+                  ],
+                  [
+                    1.2607873678207397,
+                    9.677515029907227,
+                    1.9741919040679932
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -2.5193457796589933,
+            4.45,
+            2.6038034208126293
+          ],
+          "materials": [
+            "yard_granite_ochre",
+            "yard_wood_dark"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -2.9572319984436035,
+                    4.199999809265137,
+                    2.1811089515686035
+                  ],
+                  [
+                    -2.097231864929199,
+                    4.46999979019165,
+                    3.0411088466644287
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -2.9572319984436035,
+                    4.199999809265137,
+                    2.1811089515686035
+                  ],
+                  [
+                    -2.097231864929199,
+                    4.46999979019165,
+                    3.0411088466644287
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -2.6944329738616943,
+                    4.307820796966553,
+                    0.9934907555580139
+                  ],
+                  [
+                    -0.8121427297592163,
+                    9.692178726196289,
+                    2.794801712036133
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual same-point two distinct solid material volumes",
+          "point": [
+            -1.4243578047029595,
+            4.45,
+            -0.9359950229128997
+          ],
+          "materials": [
+            "yard_granite_ochre",
+            "yard_wood_dark"
+          ],
+          "actual": [
+            [
+              {
+                "bounds": [
+                  [
+                    -1.8567415475845337,
+                    4.199999809265137,
+                    -1.3764773607254028
+                  ],
+                  [
+                    -0.996741533279419,
+                    4.46999979019165,
+                    -0.5164774060249329
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              },
+              {
+                "bounds": [
+                  [
+                    -1.8567415475845337,
+                    4.199999809265137,
+                    -1.3764773607254028
+                  ],
+                  [
+                    -0.996741533279419,
+                    4.46999979019165,
+                    -0.5164774060249329
+                  ]
+                ],
+                "componentTriangles": 16,
+                "insideAllThreeActualRays": true
+              }
+            ],
+            [
+              {
+                "bounds": [
+                  [
+                    -1.5923402309417725,
+                    4.316281795501709,
+                    -1.1232467889785767
+                  ],
+                  [
+                    -0.7932708263397217,
+                    9.68371868133545,
+                    1.2877651453018188
+                  ]
+                ],
+                "componentTriangles": 12,
+                "insideAllThreeActualRays": true
+              }
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "role": "actual stored stone slab",
+          "origin": [
+            -11.87,
+            5.2,
+            -1.7
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.7000000953674316,
+            "worldHit": [
+              -11.87,
+              5.2,
+              -2.4000000953674316
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual fixed sheltered work canopy",
+          "origin": [
+            -12.2,
+            6.5,
+            -1.0
+          ],
+          "actual": {
+            "material": "waterline_green_steel",
+            "distance": 1.4549857971190758,
+            "worldHit": [
+              -12.2,
+              7.954985797119075,
+              -1.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stored stone slab",
+          "origin": [
+            -7.77,
+            5.2,
+            -1.7
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.7000000953674316,
+            "worldHit": [
+              -7.77,
+              5.2,
+              -2.4000000953674316
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual fixed sheltered work canopy",
+          "origin": [
+            -8.1,
+            6.5,
+            -1.0
+          ],
+          "actual": {
+            "material": "waterline_green_steel",
+            "distance": 1.4549857971190758,
+            "worldHit": [
+              -8.1,
+              7.954985797119075,
+              -1.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stored stone slab",
+          "origin": [
+            6.13,
+            5.2,
+            -1.7
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.7000000953674316,
+            "worldHit": [
+              6.13,
+              5.2,
+              -2.4000000953674316
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual fixed sheltered work canopy",
+          "origin": [
+            5.8,
+            6.5,
+            -1.0
+          ],
+          "actual": {
+            "material": "waterline_green_steel",
+            "distance": 1.4549857971190758,
+            "worldHit": [
+              5.8,
+              7.954985797119075,
+              -1.0
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual stored stone slab",
+          "origin": [
+            10.23,
+            5.2,
+            -1.7
+          ],
+          "actual": {
+            "material": "yard_granite_dark",
+            "distance": 0.7000000953674316,
+            "worldHit": [
+              10.23,
+              5.2,
+              -2.4000000953674316
+            ]
+          },
+          "pass": true
+        },
+        {
+          "role": "actual fixed sheltered work canopy",
+          "origin": [
+            9.9,
+            6.5,
+            -1.0
+          ],
+          "actual": {
+            "material": "waterline_green_steel",
+            "distance": 1.454985797119076,
+            "worldHit": [
+              9.9,
+              7.954985797119076,
+              -1.0
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "actualEmbeddedTextures": 27
+    }
+  ]
+}

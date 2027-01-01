@@ -1,0 +1,78 @@
+{
+  "scope": "Exact independently authored source-neutral canonical static visual art; no original source files/geometry/records, photos or installed placement.",
+  "distinctNewFamilies": 5,
+  "canonicalTriangleTotal": 39376,
+  "canonicalGLBByteTotal": 5736940,
+  "canonicalFiles": [
+    {
+      "path": "README.md",
+      "bytes": 1935,
+      "sha256": "7ffcf5451f40e7af2a329057bef57db3287b01c3ba1ff320d6f0d37a85c92517"
+    },
+    {
+      "path": "actual-visual-review-aggregate.json",
+      "bytes": 2182,
+      "sha256": "2e78055ac9c68389df087956883cba4c2c3ded0ecab8df8ef763febd211e2b5d"
+    },
+    {
+      "path": "art-role-geometry-validation.json",
+      "bytes": 167284,
+      "sha256": "914c6b2a66ea6627101e3858e8535e471c71671ee9eb44f2e8c1252794915186"
+    },
+    {
+      "path": "create_models.py",
+      "bytes": 55220,
+      "sha256": "4c1752154eec170d925804ce369bf80fd85932f997b96726b8d59389a7c375a1"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2715,
+      "sha256": "21e74b1a98df9ea8bbeb82522afc5492f811ac1818d19674ae3ae49d5c4ac3ae"
+    },
+    {
+      "path": "models/large-stratified-cliff-and-anchored-edge-walk.glb",
+      "bytes": 1734544,
+      "sha256": "df7e801507a7ce7578fc83feba691ff62105e4d0f08be9f0b7f29e23569ada0f"
+    },
+    {
+      "path": "models/segmented-round-tower-rim-stair-and-landings.glb",
+      "bytes": 1051256,
+      "sha256": "aaaea2a92a289a29901b3420a36974efeef5acc49f9d0eaff949374d60482c53"
+    },
+    {
+      "path": "models/stone-cutters-mineral-quay-and-static-bearing-court.glb",
+      "bytes": 784384,
+      "sha256": "af6c97a9087781a48bdf1e216ea1f101540faae4bd17b35693bc6bafac468781"
+    },
+    {
+      "path": "models/underdeck-waterline-workshop-apron-and-stair.glb",
+      "bytes": 1207624,
+      "sha256": "1aa86a1d3e224609ecaf5560ccee66f3d38f4439cb014ccf048154054b5d6d3e"
+    },
+    {
+      "path": "models/white-garden-service-wall-and-recessed-room-bank.glb",
+      "bytes": 959132,
+      "sha256": "5675d83bceb8810f60a4d46d8002b8413609da9de47468f0cdf85c5ad4554345"
+    },
+    {
+      "path": "pbr-material-repeat-validation.json",
+      "bytes": 57793,
+      "sha256": "cdc726059667b669ffc4c436816803327ebcecf442a1112294fca6b6da07c1d4"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 68419,
+      "sha256": "1ea6ec15569a742baf9868789099e652b2f05b59c6960d457bb49186fc908df9"
+    },
+    {
+      "path": "verify_art_roles.py",
+      "bytes": 12144,
+      "sha256": "f003f26b05a0b9537f619efd2dec0d75807d577498694e307751ebb6bd1c7d97"
+    },
+    {
+      "path": "verify_models.py",
+      "bytes": 5897,
+      "sha256": "be7f775196633e6aa9fecf05a75075b280eb37f1eb75ff29b86f7032c032c9f8"
+    }
+  ]
+}

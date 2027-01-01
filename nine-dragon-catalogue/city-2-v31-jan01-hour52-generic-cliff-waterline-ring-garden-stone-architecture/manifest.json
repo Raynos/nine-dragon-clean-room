@@ -1,0 +1,103 @@
+{
+  "scope": "Five independently authored cliff/waterline and public mineral architecture in freely chosen generic local metres, no original source geometry, dimensions, placements or installation; static visual art only.",
+  "distinctDesignFamilies": 5,
+  "triangles": 39376,
+  "bytes": 5736940,
+  "models": [
+    {
+      "file": "large-stratified-cliff-and-anchored-edge-walk.glb",
+      "sha256": "df7e801507a7ce7578fc83feba691ff62105e4d0f08be9f0b7f29e23569ada0f",
+      "triangles": 11812,
+      "bytes": 1734544,
+      "localBounds": [
+        [
+          -15.035898208618164,
+          -0.30000001192092896,
+          -7.349999904632568
+        ],
+        [
+          15.07709789276123,
+          18.799999237060547,
+          0.05000000074505806
+        ]
+      ],
+      "materials": 10
+    },
+    {
+      "file": "underdeck-waterline-workshop-apron-and-stair.glb",
+      "sha256": "1aa86a1d3e224609ecaf5560ccee66f3d38f4439cb014ccf048154054b5d6d3e",
+      "triangles": 9328,
+      "bytes": 1207624,
+      "localBounds": [
+        [
+          -17.096567153930664,
+          -0.30000001192092896,
+          -8.5
+        ],
+        [
+          17.14656639099121,
+          10.800000190734863,
+          8.5
+        ]
+      ],
+      "materials": 11
+    },
+    {
+      "file": "segmented-round-tower-rim-stair-and-landings.glb",
+      "sha256": "aaaea2a92a289a29901b3420a36974efeef5acc49f9d0eaff949374d60482c53",
+      "triangles": 9924,
+      "bytes": 1051256,
+      "localBounds": [
+        [
+          -0.9743415713310242,
+          -0.30000001192092896,
+          -12.359476089477539
+        ],
+        [
+          12.359724998474121,
+          9.199999809265137,
+          11.28176212310791
+        ]
+      ],
+      "materials": 6
+    },
+    {
+      "file": "white-garden-service-wall-and-recessed-room-bank.glb",
+      "sha256": "5675d83bceb8810f60a4d46d8002b8413609da9de47468f0cdf85c5ad4554345",
+      "triangles": 3012,
+      "bytes": 959132,
+      "localBounds": [
+        [
+          -14.75,
+          -0.30000001192092896,
+          -6.400000095367432
+        ],
+        [
+          14.729999542236328,
+          5.548672676086426,
+          6.400000095367432
+        ]
+      ],
+      "materials": 14
+    },
+    {
+      "file": "stone-cutters-mineral-quay-and-static-bearing-court.glb",
+      "sha256": "af6c97a9087781a48bdf1e216ea1f101540faae4bd17b35693bc6bafac468781",
+      "triangles": 5300,
+      "bytes": 784384,
+      "localBounds": [
+        [
+          -14.90999984741211,
+          -0.30000001192092896,
+          -6.110000133514404
+        ],
+        [
+          14.90999984741211,
+          9.739999771118164,
+          6.099999904632568
+        ]
+      ],
+      "materials": 9
+    }
+  ]
+}

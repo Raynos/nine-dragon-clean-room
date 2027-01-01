@@ -1,0 +1,52 @@
+{
+  "scope": "Actual independently authored standalone binary GLB CPU approximate PBR and geometric shadow visual review. No original source images, placements, native gameplay or source fit. Four unchanged exact-byte models reuse verified earlier binary studio images.",
+  "canonicalModels": 5,
+  "actualBinaryViewCount": 10,
+  "allReviewed": true,
+  "modelQA": [
+    {
+      "file": "large-stratified-cliff-and-anchored-edge-walk.glb",
+      "actualModelSha256": "df7e801507a7ce7578fc83feba691ff62105e4d0f08be9f0b7f29e23569ada0f",
+      "frontVisiblePixels": 322737,
+      "obliqueVisiblePixels": 274956,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "underdeck-waterline-workshop-apron-and-stair.glb",
+      "actualModelSha256": "1aa86a1d3e224609ecaf5560ccee66f3d38f4439cb014ccf048154054b5d6d3e",
+      "frontVisiblePixels": 221919,
+      "obliqueVisiblePixels": 201506,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "segmented-round-tower-rim-stair-and-landings.glb",
+      "actualModelSha256": "aaaea2a92a289a29901b3420a36974efeef5acc49f9d0eaff949374d60482c53",
+      "frontVisiblePixels": 185105,
+      "obliqueVisiblePixels": 230033,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "white-garden-service-wall-and-recessed-room-bank.glb",
+      "actualModelSha256": "5675d83bceb8810f60a4d46d8002b8413609da9de47468f0cdf85c5ad4554345",
+      "frontVisiblePixels": 150014,
+      "obliqueVisiblePixels": 152058,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    },
+    {
+      "file": "stone-cutters-mineral-quay-and-static-bearing-court.glb",
+      "actualModelSha256": "af6c97a9087781a48bdf1e216ea1f101540faae4bd17b35693bc6bafac468781",
+      "frontVisiblePixels": 174598,
+      "obliqueVisiblePixels": 172818,
+      "actualEmbeddedBaseNormalORMRead": true,
+      "actualGeometryShadowMap": true
+    }
+  ],
+  "localGroundDatumAndBearingTests": 67,
+  "actualLocalGeometryRoleTests": 298,
+  "actualClosedMemberContactTests": 19,
+  "failed": 0
+}
