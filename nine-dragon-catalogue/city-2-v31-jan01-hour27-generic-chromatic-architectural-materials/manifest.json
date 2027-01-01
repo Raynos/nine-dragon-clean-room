@@ -1,0 +1,325 @@
+{
+  "scope": "Original generic procedural opaque material textures; no existing city source geometry or mappings, no game installation. All textures exact periodic sampling.",
+  "materials": [
+    {
+      "material": "cinnabar-lime-render",
+      "role": "Aged warm cinnabar limewash with muted chalk repairs and deep narrow rain streaks",
+      "width": 768,
+      "height": 768,
+      "repeatMetres": [
+        4.8,
+        4.8
+      ],
+      "relativeHeightMinM": -0.002828088941306049,
+      "relativeHeightMaxM": 0.0021992007848724068,
+      "heightUsage": "relative material-only; do not displace world geometry",
+      "mapFiles": [
+        {
+          "path": "materials/cinnabar-lime-render/albedo-srgb.png",
+          "sha256": "4f7660f19ce65f56a172a17a56cb8e08f389dc48c612dbed833a7602b9cd4322",
+          "bytes": 273358
+        },
+        {
+          "path": "materials/cinnabar-lime-render/normal-linear.png",
+          "sha256": "92fcdacf30baf34d045229331d78fc4f62c368eae34a36a2c64571d612703542",
+          "bytes": 377876
+        },
+        {
+          "path": "materials/cinnabar-lime-render/orm-linear.png",
+          "sha256": "cafe5cae8306e0e83edd2c1b131fa0ec4f65572d9ebaed8b952a88b604c8acbd",
+          "bytes": 269412
+        },
+        {
+          "path": "materials/cinnabar-lime-render/height-relative-linear.png",
+          "sha256": "a62bb301f28670591665015de374ce813547f0abc33533116d3ac7e8a2dd173b",
+          "bytes": 255240
+        }
+      ],
+      "opaque": true,
+      "baseColorColorSpace": "sRGB",
+      "normalColorSpace": "linear",
+      "ormChannels": "R ambient occlusion, G roughness, B metallic",
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "material": "jade-salt-glazed-tile",
+      "role": "Muted jade green rectangular ceramic and fine mineral mortar, water streaks and periodic salt",
+      "width": 768,
+      "height": 768,
+      "repeatMetres": [
+        4.8,
+        4.8
+      ],
+      "relativeHeightMinM": -0.000875,
+      "relativeHeightMaxM": 0.005454175422341949,
+      "heightUsage": "relative material-only; do not displace world geometry",
+      "mapFiles": [
+        {
+          "path": "materials/jade-salt-glazed-tile/albedo-srgb.png",
+          "sha256": "6f35b19434e1b5529b3d4623a925fb52408bb83c6cc28df47914f00eff3df351",
+          "bytes": 276226
+        },
+        {
+          "path": "materials/jade-salt-glazed-tile/normal-linear.png",
+          "sha256": "39dc5e3a831a7daf8f4125edb52101adb273c75917c408ae927dd6dda70f1960",
+          "bytes": 341303
+        },
+        {
+          "path": "materials/jade-salt-glazed-tile/orm-linear.png",
+          "sha256": "8fb8567d4d55cb9df7679651562e274765cf49627c483738246fd73aedcc7a3e",
+          "bytes": 201388
+        },
+        {
+          "path": "materials/jade-salt-glazed-tile/height-relative-linear.png",
+          "sha256": "a8c55aed548a7f7c57528811ef7dd99698c6f0737468976ba3e615248c3df2b5",
+          "bytes": 235502
+        }
+      ],
+      "opaque": true,
+      "baseColorColorSpace": "sRGB",
+      "normalColorSpace": "linear",
+      "ormChannels": "R ambient occlusion, G roughness, B metallic",
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "material": "kiln-fired-red-brick",
+      "role": "Running-bond original warm brick, independently fired tiles, recess mortar and micro grain",
+      "width": 768,
+      "height": 768,
+      "repeatMetres": [
+        4.8,
+        4.8
+      ],
+      "relativeHeightMinM": 0.0,
+      "relativeHeightMaxM": 0.013938076660561679,
+      "heightUsage": "relative material-only; do not displace world geometry",
+      "mapFiles": [
+        {
+          "path": "materials/kiln-fired-red-brick/albedo-srgb.png",
+          "sha256": "b1af5c8d530f163831480b576864d1f6febf1a947a92bb8ded8da427b6e6e6f3",
+          "bytes": 258833
+        },
+        {
+          "path": "materials/kiln-fired-red-brick/normal-linear.png",
+          "sha256": "373ab099019131f89536a228cefbade2af4d8d757191c4d1c39fb4c41242fb69",
+          "bytes": 558260
+        },
+        {
+          "path": "materials/kiln-fired-red-brick/orm-linear.png",
+          "sha256": "ca8e6bbff2e1a65f38bff76a8525ad9006025e36b36e95526aef19e3333b59f5",
+          "bytes": 193517
+        },
+        {
+          "path": "materials/kiln-fired-red-brick/height-relative-linear.png",
+          "sha256": "9b8640f1094e22161f06dd0caf9a4ec5fc7e87a4b8b10ce04eca143e76e24f0b",
+          "bytes": 243156
+        }
+      ],
+      "opaque": true,
+      "baseColorColorSpace": "sRGB",
+      "normalColorSpace": "linear",
+      "ormChannels": "R ambient occlusion, G roughness, B metallic",
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "material": "ochre-rolled-enamel",
+      "role": "Aged golden ochre rolled-sheet opaque metal with shaped vertical folds and oxidation",
+      "width": 768,
+      "height": 768,
+      "repeatMetres": [
+        4.8,
+        4.8
+      ],
+      "relativeHeightMinM": -0.0020010270560150453,
+      "relativeHeightMaxM": 0.01032846401989987,
+      "heightUsage": "relative material-only; do not displace world geometry",
+      "mapFiles": [
+        {
+          "path": "materials/ochre-rolled-enamel/albedo-srgb.png",
+          "sha256": "437bb0c2aa133ec6a33be3f7fc6c5a5dac5c81606aefa84a133407088e2eddfd",
+          "bytes": 250749
+        },
+        {
+          "path": "materials/ochre-rolled-enamel/normal-linear.png",
+          "sha256": "2bf076f7535156d947e128e251070568ddf482ac05fd56736ffd3edfb6356e8d",
+          "bytes": 319660
+        },
+        {
+          "path": "materials/ochre-rolled-enamel/orm-linear.png",
+          "sha256": "ec2ed7539e36fb82641b2b1d226e722bd1669555e7cd88083e37c11f811f1062",
+          "bytes": 211655
+        },
+        {
+          "path": "materials/ochre-rolled-enamel/height-relative-linear.png",
+          "sha256": "13cc198e24e41fb26880a462a4d5743dac8df95a39c959135e328cb88c117efc",
+          "bytes": 181495
+        }
+      ],
+      "opaque": true,
+      "baseColorColorSpace": "sRGB",
+      "normalColorSpace": "linear",
+      "ormChannels": "R ambient occlusion, G roughness, B metallic",
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "material": "indigo-ribbed-spandrel",
+      "role": "Opaque indigo blue narrow-rib enamel steel, oxidized joints, not simulated glass",
+      "width": 768,
+      "height": 768,
+      "repeatMetres": [
+        4.8,
+        4.8
+      ],
+      "relativeHeightMinM": -0.0019484871939039348,
+      "relativeHeightMaxM": 0.010286387477887977,
+      "heightUsage": "relative material-only; do not displace world geometry",
+      "mapFiles": [
+        {
+          "path": "materials/indigo-ribbed-spandrel/albedo-srgb.png",
+          "sha256": "6a499e9d59dc9c10b1b4c17990530c2587dfb782f4340a67d7e4eedd78cfcfbf",
+          "bytes": 249747
+        },
+        {
+          "path": "materials/indigo-ribbed-spandrel/normal-linear.png",
+          "sha256": "51215e8981d54e55e345c6d8fd68685e4fb2b8f2cf6b1d431ae289ae33c25d08",
+          "bytes": 310615
+        },
+        {
+          "path": "materials/indigo-ribbed-spandrel/orm-linear.png",
+          "sha256": "d212bf69fc0079690f094bdc1ad916fa69dbc7e679700f1b5af2c76db81c238f",
+          "bytes": 213077
+        },
+        {
+          "path": "materials/indigo-ribbed-spandrel/height-relative-linear.png",
+          "sha256": "9c084a6d5c7cd22f245402355eecafbd59d2a415dfc1ea9b768ac5757286f186",
+          "bytes": 175671
+        }
+      ],
+      "opaque": true,
+      "baseColorColorSpace": "sRGB",
+      "normalColorSpace": "linear",
+      "ormChannels": "R ambient occlusion, G roughness, B metallic",
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "material": "peach-cream-repaired-render",
+      "role": "Warm peach cream aged render with restrained repair regions and weathered chalk",
+      "width": 768,
+      "height": 768,
+      "repeatMetres": [
+        4.8,
+        4.8
+      ],
+      "relativeHeightMinM": -0.002704211693209286,
+      "relativeHeightMaxM": 0.002113723366019138,
+      "heightUsage": "relative material-only; do not displace world geometry",
+      "mapFiles": [
+        {
+          "path": "materials/peach-cream-repaired-render/albedo-srgb.png",
+          "sha256": "28274169e16ddaa43e236f87b2069d44ce8184a511beb3149bca9d7efaf05227",
+          "bytes": 276106
+        },
+        {
+          "path": "materials/peach-cream-repaired-render/normal-linear.png",
+          "sha256": "cf6e46313a7b8f18763631935a2f84a1a34f5f26e472e473ec064771103eb3b4",
+          "bytes": 377242
+        },
+        {
+          "path": "materials/peach-cream-repaired-render/orm-linear.png",
+          "sha256": "5ca57c793ceb1814a88e64d152b90de68a91ce04c7a00a29c215f04258ae12c7",
+          "bytes": 268803
+        },
+        {
+          "path": "materials/peach-cream-repaired-render/height-relative-linear.png",
+          "sha256": "cb35ae17e9050646453ccd784b82a596f06423a32e6073294ff7df53ca1c5d98",
+          "bytes": 258346
+        }
+      ],
+      "opaque": true,
+      "baseColorColorSpace": "sRGB",
+      "normalColorSpace": "linear",
+      "ormChannels": "R ambient occlusion, G roughness, B metallic",
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "material": "plum-fine-glazed-ceramic",
+      "role": "Warm dusty plum opaque ceramic masonry, alternating firing shade and dark mortar",
+      "width": 768,
+      "height": 768,
+      "repeatMetres": [
+        4.8,
+        4.8
+      ],
+      "relativeHeightMinM": -0.000875,
+      "relativeHeightMaxM": 0.005476440998292718,
+      "heightUsage": "relative material-only; do not displace world geometry",
+      "mapFiles": [
+        {
+          "path": "materials/plum-fine-glazed-ceramic/albedo-srgb.png",
+          "sha256": "7fbedbd882254783178892dba25b986eef4a9999c6486ac442a3afb60536f653",
+          "bytes": 278901
+        },
+        {
+          "path": "materials/plum-fine-glazed-ceramic/normal-linear.png",
+          "sha256": "a6b3f37562f0191cffee4687db043bf974232644b65f4102c1488a9ab7532146",
+          "bytes": 347905
+        },
+        {
+          "path": "materials/plum-fine-glazed-ceramic/orm-linear.png",
+          "sha256": "d95dce19cf0b5f8a2c333e9c6e619d45b698b0d95ffb99ef96a036d8ac04a71b",
+          "bytes": 206433
+        },
+        {
+          "path": "materials/plum-fine-glazed-ceramic/height-relative-linear.png",
+          "sha256": "e04ffbb8fc4936e48840d3ab0f83ac4a54a6cbd9ffe5a259147737443d1ed715",
+          "bytes": 238933
+        }
+      ],
+      "opaque": true,
+      "baseColorColorSpace": "sRGB",
+      "normalColorSpace": "linear",
+      "ormChannels": "R ambient occlusion, G roughness, B metallic",
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "material": "olive-aggregate-cast-stone",
+      "role": "Olive mineral coarse aggregate, muted old gold grain and dark rain aging",
+      "width": 768,
+      "height": 768,
+      "repeatMetres": [
+        4.8,
+        4.8
+      ],
+      "relativeHeightMinM": -0.0021555454102963802,
+      "relativeHeightMaxM": 0.003946326890272179,
+      "heightUsage": "relative material-only; do not displace world geometry",
+      "mapFiles": [
+        {
+          "path": "materials/olive-aggregate-cast-stone/albedo-srgb.png",
+          "sha256": "237f146ce4b998b44ea8947eaa5794d8ae150aa65071c89d3883d344b62c2273",
+          "bytes": 406880
+        },
+        {
+          "path": "materials/olive-aggregate-cast-stone/normal-linear.png",
+          "sha256": "44bbc3550a677ab2ce0ac8e53a0e229f47cdd49abe3be702d74d4cb034214491",
+          "bytes": 517208
+        },
+        {
+          "path": "materials/olive-aggregate-cast-stone/orm-linear.png",
+          "sha256": "fb3779c47a379b0c9ca5cea90ad2008a5b45f1038cfb0e83666fe1d03e1b1217",
+          "bytes": 336216
+        },
+        {
+          "path": "materials/olive-aggregate-cast-stone/height-relative-linear.png",
+          "sha256": "8ba40c3b7e76516dbae75ec80cb111390fc71cb56c3680324e37e3d590e2f990",
+          "bytes": 312578
+        }
+      ],
+      "opaque": true,
+      "baseColorColorSpace": "sRGB",
+      "normalColorSpace": "linear",
+      "ormChannels": "R ambient occlusion, G roughness, B metallic",
+      "normalConvention": "OpenGL +Y"
+    }
+  ]
+}
