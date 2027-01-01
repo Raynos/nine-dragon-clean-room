@@ -120,9 +120,31 @@
     look(dx, secs = 0.6) { const x = innerWidth * 0.72, y = innerHeight * 0.42; S._finger(13, 'pointerdown', x, y); S.on((t) => { const k = S.ease(t / secs); S._finger(13, 'pointermove', x + dx * k, y); if (t < secs) return true; S._finger(13, 'pointerup', x + dx, y); return false; }); },
 
     // ------------------------------------------------------- what else moves
-    /** the paper dragon of the square: its own clock `t`; and the founder's iron flower */
+    /** the founder of the iron flower, and whoever else can be told by what he is made of */
     thing: (is) => [...A.g.extras].find((e) => e && is(e)),
-    get dragon() { return S.thing((e) => e.drums && e.head && 't' in e); },
+    /**
+     * The dragon is a part of what moves on the square, and out of reach: its head is caught as the square puts it in its place. `head.pos`: where it is;
+     * `t` = so many seconds into its round: the square goes on until the head is there (51 s it rests and is lifted, then it walks the ring, 1.02 m a second)
+     */
+    get dragon() {
+      const g = A.g; if (g.__dragon) return g.__dragon;
+      const RING = [[-8.4, 146.5], [-11.1, 145.3], [-12.1, 142], [-12, 134], [-11.8, 126], [-11.6, 115], [-11.5, 104.4], [-10.9, 100.7], [-8.2, 98.95], [-2, 98.9], [4.4, 98.85], [8.7, 98.74], [10.8, 99.8], [11.7, 102.4], [13, 105.6], [13.2, 115], [13.2, 126], [13.6, 134], [13.7, 142], [12.8, 145.3], [10.2, 146.5], [1, 146.6], [-8.4, 146.5]];
+      const own = Object.assign; let head = null, square = null;
+      for (const e of g.extras) {
+        if (!e || typeof e.tick !== 'function' || typeof e.draw !== 'function' || e.game) continue; const seen = [];
+        Object.assign = (a, ...b) => { if (a && b.length === 1 && b[0] && typeof a.x === 'number' && typeof b[0].z === 'number') seen.push(a); return own(a, ...b); };
+        try { e.tick(1e-4); } finally { Object.assign = own; }
+        const p = seen.find((v) => Math.abs(v.y - 250) < 3 && RING.some(([x, z]) => Math.hypot(v.x - x, v.z - z) < 7)); if (p) { head = p; square = e; break; }
+      }
+      if (!head) throw new Error('no dragon on the square');
+      return (g.__dragon = { head: { pos: head }, set t(v) {
+        let s = Math.max(0, (v - 51) * 1.02), i = 0; for (; i < RING.length - 2; i++) { const d = Math.hypot(RING[i + 1][0] - RING[i][0], RING[i + 1][1] - RING[i][1]); if (s <= d) { s /= d; break; } s -= d; }
+        const [x, z] = [0, 1].map((k) => RING[i][k] + (RING[i + 1][k] - RING[i][k]) * s), sound = g.sound; g.sound = () => {};
+        // (at most one round and its rest)
+        for (let n = 0; n < 60 * 220 && Math.hypot(head.x - x, head.z - z) > 0.6; n++) square.tick(1 / 60); g.sound = sound;
+        if (Math.hypot(head.x - x, head.z - z) > 0.7) window.MEDIA.note('the dragon is at ' + head.x.toFixed(1) + ', ' + head.z.toFixed(1));
+      } });
+    },
 
     /**
      * The founder of the iron flower, thrown for as he is for who brings him iron: one after the other, without his long rests and `quick` times as fast. Gives back
