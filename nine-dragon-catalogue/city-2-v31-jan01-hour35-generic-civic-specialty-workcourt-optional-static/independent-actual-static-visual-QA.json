@@ -1,0 +1,152 @@
+{
+  "scope": "Actual independently authored generic canonical GLB vs selected ordered static GLB rendered with identical fixed analytical CPU camera parameters. All original indexed float32 world position/normal/UV and global material/triangle order preserved by independent binary test. No original source or native gameplay. Raw final RGB exact at all eight comparisons.",
+  "allByteIdentical": true,
+  "matchedComparisonCount": 8,
+  "individualActualFrameCount": 16,
+  "pairs": [
+    {
+      "canonicalModel": "twin-shadow-screen-staged-public-theater-court.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "1f0a715aa9d85b9d747a865af9c9b9975bfdbaa0e8cc580c69c2c97ee9dc47f5",
+      "variantRGBHash": "1f0a715aa9d85b9d747a865af9c9b9975bfdbaa0e8cc580c69c2c97ee9dc47f5",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "4ba6db77e0d4052ee3e1996c62a7733be7325ff59a9d24c01505ab9d878ae05d",
+      "variantSHA256": "df7556bb826b00650af6aed1d1b6dd6b5a72c7e2fa6031aeb7857d666a36958c"
+    },
+    {
+      "canonicalModel": "twin-shadow-screen-staged-public-theater-court.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "2f38d3d6df4be883c33040bb77c6051e5ed0567f2ecf1ebd052249e733f287bc",
+      "variantRGBHash": "2f38d3d6df4be883c33040bb77c6051e5ed0567f2ecf1ebd052249e733f287bc",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "4ba6db77e0d4052ee3e1996c62a7733be7325ff59a9d24c01505ab9d878ae05d",
+      "variantSHA256": "df7556bb826b00650af6aed1d1b6dd6b5a72c7e2fa6031aeb7857d666a36958c"
+    },
+    {
+      "canonicalModel": "twin-shadow-screen-staged-public-theater-court.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "1a38a45c2e63a7ca77ab96a324b21856a1282db22d7677e787d6c9532e1af8ea",
+      "variantRGBHash": "1a38a45c2e63a7ca77ab96a324b21856a1282db22d7677e787d6c9532e1af8ea",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "4ba6db77e0d4052ee3e1996c62a7733be7325ff59a9d24c01505ab9d878ae05d",
+      "variantSHA256": "df7556bb826b00650af6aed1d1b6dd6b5a72c7e2fa6031aeb7857d666a36958c"
+    },
+    {
+      "canonicalModel": "twin-shadow-screen-staged-public-theater-court.glb",
+      "angle": "literal-perspective",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "f2a07e21c0f5cd004bb16c229029d8ac020e0d89818a637d332ac7b6f67e0065",
+      "variantRGBHash": "f2a07e21c0f5cd004bb16c229029d8ac020e0d89818a637d332ac7b6f67e0065",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "4ba6db77e0d4052ee3e1996c62a7733be7325ff59a9d24c01505ab9d878ae05d",
+      "variantSHA256": "df7556bb826b00650af6aed1d1b6dd6b5a72c7e2fa6031aeb7857d666a36958c"
+    },
+    {
+      "canonicalModel": "covered-ceramic-tile-imprint-and-repair-workcourt.glb",
+      "angle": "front",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "8540a2bc85a4769309894b57b4c4045374b7bae12a6b86e27c0e387ecace7e20",
+      "variantRGBHash": "8540a2bc85a4769309894b57b4c4045374b7bae12a6b86e27c0e387ecace7e20",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "9546b71fbd9d713f15580debfd7f39b3978d5bbbebb0766484a9d4ee2f5c51cc",
+      "variantSHA256": "918575ef28b5176a51fd966e1bbfcc4ade8228a93f094dac272440070a8d81ad"
+    },
+    {
+      "canonicalModel": "covered-ceramic-tile-imprint-and-repair-workcourt.glb",
+      "angle": "room",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "ba197bcfcd86f7d01f54b569895c9349b11f7fd69869578cde5bd8e984280faf",
+      "variantRGBHash": "ba197bcfcd86f7d01f54b569895c9349b11f7fd69869578cde5bd8e984280faf",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "9546b71fbd9d713f15580debfd7f39b3978d5bbbebb0766484a9d4ee2f5c51cc",
+      "variantSHA256": "918575ef28b5176a51fd966e1bbfcc4ade8228a93f094dac272440070a8d81ad"
+    },
+    {
+      "canonicalModel": "covered-ceramic-tile-imprint-and-repair-workcourt.glb",
+      "angle": "reverse",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "270ead0a465a42bc15f7802b3f17057a6a2477a75ad16f207b6b6f0d3915f6eb",
+      "variantRGBHash": "270ead0a465a42bc15f7802b3f17057a6a2477a75ad16f207b6b6f0d3915f6eb",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "9546b71fbd9d713f15580debfd7f39b3978d5bbbebb0766484a9d4ee2f5c51cc",
+      "variantSHA256": "918575ef28b5176a51fd966e1bbfcc4ade8228a93f094dac272440070a8d81ad"
+    },
+    {
+      "canonicalModel": "covered-ceramic-tile-imprint-and-repair-workcourt.glb",
+      "angle": "literal-perspective",
+      "shape": [
+        1200,
+        1640,
+        3
+      ],
+      "actualChangedAnyRGB": 0,
+      "actualChanged8RGB": 0,
+      "meanMaxChannelDifference": 0.0,
+      "maxChannelDifference": 0,
+      "canonicalRGBHash": "1485eb52545d92666f8c6d5285faea01bff73735f0564cca0f9e19cbef66b671",
+      "variantRGBHash": "1485eb52545d92666f8c6d5285faea01bff73735f0564cca0f9e19cbef66b671",
+      "exactDisplayPass": true,
+      "canonicalSHA256": "9546b71fbd9d713f15580debfd7f39b3978d5bbbebb0766484a9d4ee2f5c51cc",
+      "variantSHA256": "918575ef28b5176a51fd966e1bbfcc4ade8228a93f094dac272440070a8d81ad"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Independent deterministic rerun of selected source-neutral generator from canonical binaries; all actual GLB bytes exactly identical. Reproduced duplicate scratch binaries removed after complete byte comparison. No source/game data.",
+  "allByteIdentical": true,
+  "variants": [
+    {
+      "sameArtVariant": "twin-shadow-screen-staged-public-theater-court-static-ordered-material-runs.glb",
+      "canonicalSHA256": "4ba6db77e0d4052ee3e1996c62a7733be7325ff59a9d24c01505ab9d878ae05d",
+      "exactRebuiltVariantSHA256": "df7556bb826b00650af6aed1d1b6dd6b5a72c7e2fa6031aeb7857d666a36958c",
+      "exactRebuiltVariantByteCount": 3503524,
+      "byteIdentical": true
+    },
+    {
+      "sameArtVariant": "covered-ceramic-tile-imprint-and-repair-workcourt-static-ordered-material-runs.glb",
+      "canonicalSHA256": "9546b71fbd9d713f15580debfd7f39b3978d5bbbebb0766484a9d4ee2f5c51cc",
+      "exactRebuiltVariantSHA256": "918575ef28b5176a51fd966e1bbfcc4ade8228a93f094dac272440070a8d81ad",
+      "exactRebuiltVariantByteCount": 4596696,
+      "byteIdentical": true
+    }
+  ]
+}

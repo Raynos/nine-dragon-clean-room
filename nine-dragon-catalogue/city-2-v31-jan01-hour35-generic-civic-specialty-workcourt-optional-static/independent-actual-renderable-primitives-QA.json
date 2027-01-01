@@ -1,0 +1,58 @@
+{
+  "scope": "Actual independent decoded standard indexed opaque GLB renderable mesh/primitive counts across current canonical and same-art ordered static variants. Without geometry instancing/culling or batching and assuming 1 indexed draw per opaque primitive in a single pass, these are potential draw submissions. Actual renderer draw calls, multipass/shadows, occlusion, shader sorting and FPS remain untested. No source or gameplay claim.",
+  "actualTriangleOccurrences": 67700,
+  "originalPrimitiveOccurrences": 1356,
+  "staticPrimitiveOccurrences": 636,
+  "potentialReduction": 720,
+  "potentialReductionPercent": 53.09734513274337,
+  "models": [
+    {
+      "canonicalModel": "twin-shadow-screen-staged-public-theater-court.glb",
+      "sameArtStaticVariant": "twin-shadow-screen-staged-public-theater-court-static-ordered-material-runs.glb",
+      "canonical": {
+        "actualRenderableMeshOccurrences": 376,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 376,
+        "actualTriangleOccurrences": 29160,
+        "actualVertexOccurrences": 65376,
+        "distinctMaterialCount": 16,
+        "sameArtGLBBytes": 2461804,
+        "sameArtSHA256": "4ba6db77e0d4052ee3e1996c62a7733be7325ff59a9d24c01505ab9d878ae05d"
+      },
+      "variant": {
+        "actualRenderableMeshOccurrences": 98,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 98,
+        "actualTriangleOccurrences": 29160,
+        "actualVertexOccurrences": 52340,
+        "distinctMaterialCount": 16,
+        "sameArtGLBBytes": 3503524,
+        "sameArtSHA256": "df7556bb826b00650af6aed1d1b6dd6b5a72c7e2fa6031aeb7857d666a36958c"
+      },
+      "unbatchedSinglePassPotentialDrawReduction": 278,
+      "unbatchedSinglePassPotentialDrawReductionPercent": 73.93617021276596
+    },
+    {
+      "canonicalModel": "covered-ceramic-tile-imprint-and-repair-workcourt.glb",
+      "sameArtStaticVariant": "covered-ceramic-tile-imprint-and-repair-workcourt-static-ordered-material-runs.glb",
+      "canonical": {
+        "actualRenderableMeshOccurrences": 980,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 980,
+        "actualTriangleOccurrences": 38540,
+        "actualVertexOccurrences": 88988,
+        "distinctMaterialCount": 18,
+        "sameArtGLBBytes": 2847492,
+        "sameArtSHA256": "9546b71fbd9d713f15580debfd7f39b3978d5bbbebb0766484a9d4ee2f5c51cc"
+      },
+      "variant": {
+        "actualRenderableMeshOccurrences": 538,
+        "actualSingleIndexedOpaquePrimitiveOccurrences": 538,
+        "actualTriangleOccurrences": 38540,
+        "actualVertexOccurrences": 63958,
+        "distinctMaterialCount": 18,
+        "sameArtGLBBytes": 4596696,
+        "sameArtSHA256": "918575ef28b5176a51fd966e1bbfcc4ade8228a93f094dac272440070a8d81ad"
+      },
+      "unbatchedSinglePassPotentialDrawReduction": 442,
+      "unbatchedSinglePassPotentialDrawReductionPercent": 45.102040816326536
+    }
+  ]
+}

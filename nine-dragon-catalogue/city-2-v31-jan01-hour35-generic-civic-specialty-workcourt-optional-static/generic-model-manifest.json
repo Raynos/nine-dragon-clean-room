@@ -1,0 +1,228 @@
+{
+  "scope": "Same-art static only, derived unchanged generic route clearance inputs from canonical local authority",
+  "models": [
+    {
+      "model": "twin-shadow-screen-staged-public-theater-court-static-ordered-material-runs.glb",
+      "sha256": "df7556bb826b00650af6aed1d1b6dd6b5a72c7e2fa6031aeb7857d666a36958c",
+      "actualInstanceTriangleCount": 29160,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "longitudinal-clear-public-court",
+          "localMin": [
+            -10.34,
+            0.1,
+            -1.65
+          ],
+          "localMax": [
+            10.34,
+            2.52,
+            1.65
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "central-spectator-entry",
+          "localMin": [
+            -0.91,
+            0.075,
+            2.77
+          ],
+          "localMax": [
+            0.91,
+            2.42,
+            6.98
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "shadow-left-stage-access-tread-01",
+          "localMin": [
+            -0.42000000000000004,
+            0.19125,
+            1.1244999999999998
+          ],
+          "localMax": [
+            0.42000000000000004,
+            2.05625,
+            1.413
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            -8.73,
+            0,
+            -3.37
+          ]
+        },
+        {
+          "genericRole": "shadow-left-stage-access-tread-02",
+          "localMin": [
+            -0.42000000000000004,
+            0.3125,
+            0.7619999999999999
+          ],
+          "localMax": [
+            0.42000000000000004,
+            2.1774999999999998,
+            1.0505
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            -8.73,
+            0,
+            -3.37
+          ]
+        },
+        {
+          "genericRole": "shadow-left-stage-access-tread-03",
+          "localMin": [
+            -0.42000000000000004,
+            0.4337500000000001,
+            0.39949999999999997
+          ],
+          "localMax": [
+            0.42000000000000004,
+            2.29875,
+            0.688
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            -8.73,
+            0,
+            -3.37
+          ]
+        },
+        {
+          "genericRole": "shadow-left-stage-access-tread-04",
+          "localMin": [
+            -0.42000000000000004,
+            0.555,
+            0.037000000000000054
+          ],
+          "localMax": [
+            0.42000000000000004,
+            2.42,
+            0.32550000000000007
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            -8.73,
+            0,
+            -3.37
+          ]
+        },
+        {
+          "genericRole": "shadow-right-stage-access-tread-01",
+          "localMin": [
+            -0.42000000000000004,
+            0.19125,
+            1.1244999999999998
+          ],
+          "localMax": [
+            0.42000000000000004,
+            2.05625,
+            1.413
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            8.73,
+            0,
+            -3.37
+          ]
+        },
+        {
+          "genericRole": "shadow-right-stage-access-tread-02",
+          "localMin": [
+            -0.42000000000000004,
+            0.3125,
+            0.7619999999999999
+          ],
+          "localMax": [
+            0.42000000000000004,
+            2.1774999999999998,
+            1.0505
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            8.73,
+            0,
+            -3.37
+          ]
+        },
+        {
+          "genericRole": "shadow-right-stage-access-tread-03",
+          "localMin": [
+            -0.42000000000000004,
+            0.4337500000000001,
+            0.39949999999999997
+          ],
+          "localMax": [
+            0.42000000000000004,
+            2.29875,
+            0.688
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            8.73,
+            0,
+            -3.37
+          ]
+        },
+        {
+          "genericRole": "shadow-right-stage-access-tread-04",
+          "localMin": [
+            -0.42000000000000004,
+            0.555,
+            0.037000000000000054
+          ],
+          "localMax": [
+            0.42000000000000004,
+            2.42,
+            0.32550000000000007
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            8.73,
+            0,
+            -3.37
+          ]
+        }
+      ]
+    },
+    {
+      "model": "covered-ceramic-tile-imprint-and-repair-workcourt-static-ordered-material-runs.glb",
+      "sha256": "918575ef28b5176a51fd966e1bbfcc4ade8228a93f094dac272440070a8d81ad",
+      "actualInstanceTriangleCount": 38540,
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "central-continuous-repair-court-route",
+          "localMin": [
+            -10.52,
+            0.12,
+            -1.69
+          ],
+          "localMax": [
+            10.52,
+            2.83,
+            2.3
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
