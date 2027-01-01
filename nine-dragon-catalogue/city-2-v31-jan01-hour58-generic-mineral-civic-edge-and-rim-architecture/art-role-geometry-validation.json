@@ -1,0 +1,50 @@
+{
+  "scope": "Actual exported generic GLB triangle-ray local architectural roles and independently freely selected metre datum; not engineering certification, navigation, source fit or game installation.",
+  "designs": 5,
+  "bearingTests": 62,
+  "roleTests": 627,
+  "closedVolumeContactTests": 47,
+  "failureCount": 0,
+  "models": [
+    {
+      "file": "riverside-copper-wash-court-and-timber-stage.glb",
+      "sha256": "0d84117ae93141b4de7513650af332e41e353bf0b7d09554525cb2e4d8862854",
+      "bearingTests": 9,
+      "independentRoleTests": 144,
+      "closedVolumeContactTests": 17,
+      "failures": []
+    },
+    {
+      "file": "angular-roofed-trade-fronts-and-canyon-rim-bank.glb",
+      "sha256": "a57001831056ffa55f632f827814aeca35b73f462ab6ededa7c91f7d407ddfb8",
+      "bearingTests": 21,
+      "independentRoleTests": 60,
+      "closedVolumeContactTests": 12,
+      "failures": []
+    },
+    {
+      "file": "jointed-mineral-roadside-protection-wall-deck.glb",
+      "sha256": "dc7d23890e0b3d296c0e320027c056a482251444dfce0181a42755f3103f824a",
+      "bearingTests": 9,
+      "independentRoleTests": 135,
+      "closedVolumeContactTests": 9,
+      "failures": []
+    },
+    {
+      "file": "twin-void-processional-slate-civic-deck.glb",
+      "sha256": "a9e65e00fa8e74ef3d725ce2d801f9f5333492db945efe9428a5a91c7bb5d804",
+      "bearingTests": 10,
+      "independentRoleTests": 128,
+      "closedVolumeContactTests": 0,
+      "failures": []
+    },
+    {
+      "file": "continuous-weathered-cliff-flagstone-ledge.glb",
+      "sha256": "9dc48715d2adcb9e35c4ff4263e338ae5f7f16fc8182036157b843e338a92f58",
+      "bearingTests": 13,
+      "independentRoleTests": 160,
+      "closedVolumeContactTests": 9,
+      "failures": []
+    }
+  ]
+}

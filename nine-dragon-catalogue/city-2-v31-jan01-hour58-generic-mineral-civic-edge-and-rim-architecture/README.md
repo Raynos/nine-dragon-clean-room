@@ -1,0 +1,9 @@
+# Mineral civic edges and roofed trade architecture
+
+Five independently crafted static architectural studies in conventional freely chosen local metres. Includes a copper-vat wash court with true timber landing stage, a three-part roofed occupied trade frontage with colored fabric canopies, a curved segmented mineral roadside protection wall and deck, a supported civic slate deck with two real open apertures and a brass-lined route, and a wet stone cliff ledge with separate flagstone coping and substantial tapered support members.
+
+All embedded geometry, colors, surface textures, local proportions and names are independently authored. There is no source-derived model, original asset imagery, project coordinate or placement data, physical fit, source integration, gameplay capture, collision device, moving or functioning infrastructure.
+
+Each binary has self-contained periodic 128×128 base color, normal and ORM maps, with true world-scale structures rather than color-only quads. Closed geometric edge parity is checked; independent closed components may meet and overlap intentionally at architectural joints. The role validation casts rays into the actual exported GLB triangles with independent local witness coordinates: bearing datum, clear routes, deck and roof surfaces, genuinely open holes, and actual intersecting material volumes. This is visual geometry QA, not engineering or gameplay navigation certification.
+
+Reproduction: Python 3 with NumPy and Pillow, run `python create_models.py`, `python verify_models.py`, `python verify_art_roles.py`. The independent local geometry and embedded texture validations are separate from actual binary visual assessment. Ten actual binary views were visually checked under approximate CPU PBR neutral studio shading; images are not included. Only these five distinct canonical models are counted.

@@ -1,0 +1,57 @@
+{
+  "scope": "Visual review of ten actual exported standalone binary views using embedded PBR maps and CPU geometric shadows; not gameplay; no photos included.",
+  "modelCount": 5,
+  "viewsReviewed": 10,
+  "reviewedActualBinaryHashes": [
+    {
+      "file": "riverside-copper-wash-court-and-timber-stage.glb",
+      "sha256": "0d84117ae93141b4de7513650af332e41e353bf0b7d09554525cb2e4d8862854",
+      "frontVisiblePixels": 203489,
+      "obliqueVisiblePixels": 185209,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Covered masonry copper-vat wash court with grounded stage and opaque recessed basins"
+    },
+    {
+      "file": "angular-roofed-trade-fronts-and-canyon-rim-bank.glb",
+      "sha256": "a57001831056ffa55f632f827814aeca35b73f462ab6ededa7c91f7d407ddfb8",
+      "frontVisiblePixels": 139786,
+      "obliqueVisiblePixels": 172972,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Three single-level roofed trade-front sections, colored fabric shade, deep recessed door and display apertures, supported rim base"
+    },
+    {
+      "file": "jointed-mineral-roadside-protection-wall-deck.glb",
+      "sha256": "dc7d23890e0b3d296c0e320027c056a482251444dfce0181a42755f3103f824a",
+      "frontVisiblePixels": 108765,
+      "obliqueVisiblePixels": 126953,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Continuous segmented mineral road wall, protected deck and true clear route"
+    },
+    {
+      "file": "twin-void-processional-slate-civic-deck.glb",
+      "sha256": "a9e65e00fa8e74ef3d725ce2d801f9f5333492db945efe9428a5a91c7bb5d804",
+      "frontVisiblePixels": 241410,
+      "obliqueVisiblePixels": 160362,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Supported civic deck with two genuine open voids, colored slate fields and marked processional path"
+    },
+    {
+      "file": "continuous-weathered-cliff-flagstone-ledge.glb",
+      "sha256": "9dc48715d2adcb9e35c4ff4263e338ae5f7f16fc8182036157b843e338a92f58",
+      "frontVisiblePixels": 165846,
+      "obliqueVisiblePixels": 173400,
+      "readEmbeddedPBR": true,
+      "geometryShadowMap": true,
+      "visualReview": "PASS",
+      "visibleRole": "Irregular weathered cliff base with distinct mineral layers, rooted coping and supported broad ledge"
+    }
+  ]
+}
