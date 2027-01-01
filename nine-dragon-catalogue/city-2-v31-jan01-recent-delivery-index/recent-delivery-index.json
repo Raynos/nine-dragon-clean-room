@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 70,
-  "optionalSameFamilyVariants": 43,
-  "standardGLBFilesInThisDeliveryIndex": 113,
-  "additionalGenericMaterialAndMethodReferences": 7,
-  "totalCanonicalBytes": 100445112,
-  "totalCanonicalSceneInstanceTriangles": 1390804,
+  "canonicalDesignFamilies": 75,
+  "optionalSameFamilyVariants": 48,
+  "standardGLBFilesInThisDeliveryIndex": 123,
+  "additionalGenericMaterialAndMethodReferences": 8,
+  "totalCanonicalBytes": 105492908,
+  "totalCanonicalSceneInstanceTriangles": 1451408,
   "models": [
     {
       "name": "curved-five-storey-mineral-apartment-open-envelope",
@@ -611,6 +611,111 @@
       "firstPublishedCommit": "9753052b5e90ae8dc6322f8c05670466e2bbf098",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour27-generic-major-city-landmark-transport-architecture/README.md"
+    },
+    {
+      "name": "columnar-basalt-fractured-cliff-cut",
+      "category": "major-land-facade-assemblies",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/models/columnar-basalt-fractured-cliff-cut.glb",
+      "gitBlobSHA": "02ee2be37a5a822558bd2de6b76c5c6814ee8eb8",
+      "bytes": 1073556,
+      "indexedMeshTriangles": 9456,
+      "sceneInstanceTriangles": 9456,
+      "embeddedImageCount": 12,
+      "firstPublishedCommit": "c2a3d15d988fe6ee193026f0e302df9171f53b12",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-far-lod/models/columnar-basalt-fractured-cliff-cut-far-lod.glb",
+          "gitBlobSHA": "621581d3b8ac4982cd559ed21d1564009d65c471",
+          "bytes": 951796,
+          "firstPublishedCommit": "bc2e95cae5840a32b28bb733a63cfd1e924897d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/README.md"
+    },
+    {
+      "name": "cyclopean-polygonal-gravity-masonry-wall",
+      "category": "major-land-facade-assemblies",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/models/cyclopean-polygonal-gravity-masonry-wall.glb",
+      "gitBlobSHA": "bd1c13599e0231d9e512328da575dec2de7e7a1e",
+      "bytes": 678344,
+      "indexedMeshTriangles": 5840,
+      "sceneInstanceTriangles": 5840,
+      "embeddedImageCount": 18,
+      "firstPublishedCommit": "c2a3d15d988fe6ee193026f0e302df9171f53b12",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-far-lod/models/cyclopean-polygonal-gravity-masonry-wall-far-lod.glb",
+          "gitBlobSHA": "3f2ff16beccd825b4533c13f7d2afad13d31277f",
+          "bytes": 577364,
+          "firstPublishedCommit": "bc2e95cae5840a32b28bb733a63cfd1e924897d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/README.md"
+    },
+    {
+      "name": "gravity-retaining-rain-collection-shelves",
+      "category": "major-land-facade-assemblies",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/models/gravity-retaining-rain-collection-shelves.glb",
+      "gitBlobSHA": "32949b1a0faa7b725f7f34a6512444e0dcc4f7e2",
+      "bytes": 598832,
+      "indexedMeshTriangles": 8332,
+      "sceneInstanceTriangles": 8332,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "c2a3d15d988fe6ee193026f0e302df9171f53b12",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-far-lod/models/gravity-retaining-rain-collection-shelves-far-lod.glb",
+          "gitBlobSHA": "0025b3f5f7cbd43b49f22fc6c742a778216a7acb",
+          "bytes": 458676,
+          "firstPublishedCommit": "bc2e95cae5840a32b28bb733a63cfd1e924897d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/README.md"
+    },
+    {
+      "name": "layered-calcareous-tufa-seep-face",
+      "category": "major-land-facade-assemblies",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/models/layered-calcareous-tufa-seep-face.glb",
+      "gitBlobSHA": "3b1cf67098b5d970c52d2e45fe45d60b192caf28",
+      "bytes": 1745048,
+      "indexedMeshTriangles": 25028,
+      "sceneInstanceTriangles": 25028,
+      "embeddedImageCount": 24,
+      "firstPublishedCommit": "c2a3d15d988fe6ee193026f0e302df9171f53b12",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-far-lod/models/layered-calcareous-tufa-seep-face-far-lod.glb",
+          "gitBlobSHA": "a2e00092305f2e11b297a6472b10637586a5fdfe",
+          "bytes": 1320744,
+          "firstPublishedCommit": "bc2e95cae5840a32b28bb733a63cfd1e924897d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/README.md"
+    },
+    {
+      "name": "sparse-anchor-folded-shotcrete-stabilization-face",
+      "category": "major-land-facade-assemblies",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/models/sparse-anchor-folded-shotcrete-stabilization-face.glb",
+      "gitBlobSHA": "43e3d110d6486f31fc2f1ef75c27c086f11082a9",
+      "bytes": 952016,
+      "indexedMeshTriangles": 11948,
+      "sceneInstanceTriangles": 11948,
+      "embeddedImageCount": 21,
+      "firstPublishedCommit": "c2a3d15d988fe6ee193026f0e302df9171f53b12",
+      "variants": [
+        {
+          "kind": "lower-detail",
+          "path": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-far-lod/models/sparse-anchor-folded-shotcrete-stabilization-face-far-lod.glb",
+          "gitBlobSHA": "584a09ba4403456d12824d48af619614eb2b1b4f",
+          "bytes": 611144,
+          "firstPublishedCommit": "bc2e95cae5840a32b28bb733a63cfd1e924897d9"
+        }
+      ],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-major-land-facade-assemblies/README.md"
     },
     {
       "name": "angular-stepped-apartment-gable-and-return-facade",
@@ -1289,6 +1394,12 @@
       "README": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-architectural-module-clearance-tool/README.md",
       "gitTreeSHA": "fb0156d642274cea44471a9fca10c7f915997b47",
       "firstPublishedCommit": "3ff46846e9193c7607dd1f14dc12863c77fbce31"
+    },
+    {
+      "bankPath": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-shared-texture-gltf-packer",
+      "README": "nine-dragon-catalogue/city-2-v31-jan01-hour28-generic-shared-texture-gltf-packer/README.md",
+      "gitTreeSHA": "6655bb5d56543e7cf411403eadd30c1005880ab1",
+      "firstPublishedCommit": "bc2e95cae5840a32b28bb733a63cfd1e924897d9"
     }
   ]
 }
