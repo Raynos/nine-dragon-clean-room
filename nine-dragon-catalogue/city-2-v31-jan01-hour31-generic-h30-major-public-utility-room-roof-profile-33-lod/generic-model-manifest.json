@@ -1,0 +1,1171 @@
+{
+  "scope": "Optional same-art generic roof-only lower-detail candidates. Three original existing design families, no new design count, source fit, route or installation claim. Canonical untouched; separate local geometry and actual 240/120px image QA required.",
+  "modelCount": 3,
+  "models": [
+    {
+      "model": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "description": "Complete original double-height receiving/records inspection gallery with real open rear and return upper walkway, integrated check-in counters/shelves and separate service stair.",
+      "sha256": "2a0974b9d41568668e3cb03d525a3d4ef03146fc86ef5af8d209287cd853d342",
+      "bytes": 2543172,
+      "actualInstanceTriangleCount": 40780,
+      "closedComponents": 811,
+      "styleCounts": {
+        "foundation": 1,
+        "cream-floor": 112,
+        "wall-solid": 29,
+        "oxblood-timber": 124,
+        "rust-timber": 30,
+        "jade-panel": 17,
+        "dark-timber": 29,
+        "red-post": 5,
+        "bronze": 32,
+        "ochre-floor": 60,
+        "stair-stone": 20,
+        "stair-edge": 20,
+        "bronze-rail": 7,
+        "green-rail": 20,
+        "rail-foot": 60,
+        "carbon-steel": 2,
+        "dark-rail": 50,
+        "weather-roof": 17,
+        "red-i": 4,
+        "oxide-roof": 17,
+        "pale-cabinet": 32,
+        "record-paper": 120,
+        "bronze-lamp": 3
+      },
+      "bounds": [
+        [
+          -9.165000000000001,
+          -0.365,
+          -5.255000000000001
+        ],
+        [
+          9.165000000000001,
+          7.008600001335145,
+          5.24
+        ]
+      ],
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "lower-open-receiving-public-court",
+          "localMin": [
+            -4.6,
+            0.095,
+            -2.03
+          ],
+          "localMax": [
+            6.55,
+            2.65,
+            4.42
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-rear-open-record-retrieval-aisle",
+          "localMin": [
+            -5.08,
+            3.44,
+            -4.13
+          ],
+          "localMax": [
+            8.48,
+            5.3,
+            -3.4
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-receiving-stair-head-access",
+          "localMin": [
+            -8.19,
+            3.44,
+            -4.05
+          ],
+          "localMax": [
+            -5.6,
+            5.3,
+            -3.27
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-open-right-return-gallery",
+          "localMin": [
+            7.2,
+            3.44,
+            -3.13
+          ],
+          "localMax": [
+            8.5,
+            5.4,
+            2.77
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "upper-front-open-record-gallery",
+          "localMin": [
+            -4.52,
+            3.44,
+            3.14
+          ],
+          "localMax": [
+            6.82,
+            5.32,
+            4.43
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-01",
+          "localMin": [
+            -8.2,
+            0.2005,
+            3.8950000000000005
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.0655,
+            4.1930000000000005
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-02",
+          "localMin": [
+            -8.2,
+            0.366,
+            3.5230000000000006
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.231,
+            3.8210000000000006
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-03",
+          "localMin": [
+            -8.2,
+            0.5315000000000001,
+            3.1510000000000007
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.3965,
+            3.4490000000000007
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-04",
+          "localMin": [
+            -8.2,
+            0.6970000000000001,
+            2.7790000000000004
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.562,
+            3.0770000000000004
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-05",
+          "localMin": [
+            -8.2,
+            0.8625,
+            2.4070000000000005
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.7275,
+            2.7050000000000005
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-06",
+          "localMin": [
+            -8.2,
+            1.028,
+            2.0350000000000006
+          ],
+          "localMax": [
+            -5.569999999999999,
+            2.893,
+            2.3330000000000006
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-07",
+          "localMin": [
+            -8.2,
+            1.1935,
+            1.6630000000000003
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.0585,
+            1.9610000000000003
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-08",
+          "localMin": [
+            -8.2,
+            1.359,
+            1.2910000000000004
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.224,
+            1.5890000000000004
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-09",
+          "localMin": [
+            -8.2,
+            1.5245,
+            0.9190000000000005
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.3895,
+            1.2170000000000005
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-10",
+          "localMin": [
+            -8.2,
+            1.69,
+            0.5470000000000006
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.5549999999999997,
+            0.8450000000000005
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-11",
+          "localMin": [
+            -8.2,
+            1.8555,
+            0.17500000000000068
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.7205,
+            0.4730000000000007
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-12",
+          "localMin": [
+            -8.2,
+            2.0210000000000004,
+            -0.1969999999999992
+          ],
+          "localMax": [
+            -5.569999999999999,
+            3.886,
+            0.10100000000000078
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-13",
+          "localMin": [
+            -8.2,
+            2.1865,
+            -0.569
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.0515,
+            -0.27099999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-14",
+          "localMin": [
+            -8.2,
+            2.3520000000000003,
+            -0.9409999999999998
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.2170000000000005,
+            -0.6429999999999999
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-15",
+          "localMin": [
+            -8.2,
+            2.5175,
+            -1.3129999999999997
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.3825,
+            -1.0149999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-16",
+          "localMin": [
+            -8.2,
+            2.6830000000000003,
+            -1.6849999999999996
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.548,
+            -1.3869999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-17",
+          "localMin": [
+            -8.2,
+            2.8485000000000005,
+            -2.0569999999999995
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.7135,
+            -1.7589999999999995
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-18",
+          "localMin": [
+            -8.2,
+            3.0140000000000002,
+            -2.4289999999999994
+          ],
+          "localMax": [
+            -5.569999999999999,
+            4.879,
+            -2.1309999999999993
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-19",
+          "localMin": [
+            -8.2,
+            3.1795000000000004,
+            -2.8009999999999993
+          ],
+          "localMax": [
+            -5.569999999999999,
+            5.0445,
+            -2.5029999999999992
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "receiving-records-open-stair-tread-20",
+          "localMin": [
+            -8.2,
+            3.345,
+            -3.172999999999999
+          ],
+          "localMax": [
+            -5.569999999999999,
+            5.21,
+            -2.874999999999999
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "canonicalSHA256": "f626162b506711d558679ec760a22654c0793aafddcf0abed2f866b5fa9f2081",
+      "sameArtNoNewModelCount": true,
+      "originalTriangleCount": 49484,
+      "originalRoofProfilePoints": 65,
+      "variantRoofProfilePoints": 33,
+      "authorizedChangedRoofComponents": 34,
+      "actualOriginalRoofTrianglesPerComponent": 516,
+      "actualVariantRoofTrianglesPerComponent": 260,
+      "roofMaximumProfileSurfaceDeviationMetres": 0.0044942171517482
+    },
+    {
+      "model": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "description": "Complete original heavy wheel-pin servicing grease shop, real open rail-hung front leaves, brick/ribbed metal enclosure, fixed structural gantry and nonfunctional decorative actual annular wheel cradle. No rail tracks.",
+      "sha256": "7492fb75f4adab21f01ad5d2c6fa53c0e25ba1589f282da5339ee32294a2a20b",
+      "bytes": 1854804,
+      "actualInstanceTriangleCount": 28520,
+      "closedComponents": 522,
+      "styleCounts": {
+        "foundation": 1,
+        "walk-stone": 126,
+        "brick-plinth": 27,
+        "zinc-iron": 46,
+        "carbon-steel": 103,
+        "oxide-red": 52,
+        "red-i": 30,
+        "carbon-i": 8,
+        "zinc-drum": 5,
+        "bronze": 6,
+        "weather-roof": 32,
+        "oxide-roof": 6,
+        "rail-foot": 4,
+        "machine-steel": 7,
+        "wheel-metal": 18,
+        "wheel-rim": 2,
+        "machined-rim": 2,
+        "axle-drum": 3,
+        "rust-timber": 30,
+        "dark-drum": 4,
+        "zinc-channel": 2,
+        "ivory-lamp": 4,
+        "dark-rail": 4
+      },
+      "bounds": [
+        [
+          -8.39,
+          -0.41000000000000003,
+          -5.484999999999999
+        ],
+        [
+          8.39,
+          6.51,
+          5.53
+        ]
+      ],
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "grease-service-main-front-open-sliding-door",
+          "localMin": [
+            -2.85,
+            0.11,
+            0.82
+          ],
+          "localMax": [
+            2.85,
+            3.35,
+            4.9
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "grease-service-left-mechanic-route",
+          "localMin": [
+            -6.45,
+            0.11,
+            -2.42
+          ],
+          "localMax": [
+            -2.75,
+            2.65,
+            4.3
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "grease-service-right-mechanic-route",
+          "localMin": [
+            2.75,
+            0.11,
+            -2.42
+          ],
+          "localMax": [
+            6.45,
+            2.65,
+            4.3
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "canonicalSHA256": "fcfe964e0e8d7ed7d99c3c8cc4fc1838eb3b9d617d53dc0f575c375734435ee9",
+      "sameArtNoNewModelCount": true,
+      "originalTriangleCount": 38248,
+      "originalRoofProfilePoints": 65,
+      "variantRoofProfilePoints": 33,
+      "authorizedChangedRoofComponents": 38,
+      "actualOriginalRoofTrianglesPerComponent": 516,
+      "actualVariantRoofTrianglesPerComponent": 260,
+      "roofMaximumProfileSurfaceDeviationMetres": 0.004494218088397987
+    },
+    {
+      "model": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "description": "Complete original dry grain goods architecture with elevated bin service gallery, tapered bin/chute physical art, weighing areas, bag handling ledges and open public approach, no mill/actual source placement.",
+      "sha256": "5099d767162b2c8c62a1fb82e9a657a9595511041288f659ccb9d545eed7f063",
+      "bytes": 2694276,
+      "actualInstanceTriangleCount": 37572,
+      "closedComponents": 665,
+      "styleCounts": {
+        "foundation": 3,
+        "ochre-floor": 192,
+        "brick-plinth": 25,
+        "wall-plaster": 23,
+        "dark-timber": 77,
+        "oxblood-timber": 49,
+        "jade-panel": 7,
+        "timber-post": 8,
+        "bronze": 40,
+        "stair-stone": 20,
+        "stair-edge": 20,
+        "bronze-rail": 5,
+        "green-rail": 28,
+        "rail-foot": 36,
+        "carbon-steel": 2,
+        "dark-rail": 23,
+        "grain-hopper": 2,
+        "pale-cabinet": 9,
+        "rust-timber": 22,
+        "zinc-channel": 4,
+        "enamel-hopper": 2,
+        "jute-sack": 18,
+        "timber-deck": 2,
+        "machine-steel": 2,
+        "green-i": 4,
+        "green-roof": 17,
+        "red-i": 4,
+        "oxide-roof": 17,
+        "ivory-lamp": 4
+      },
+      "bounds": [
+        [
+          -9.1,
+          -0.405,
+          -5.31
+        ],
+        [
+          9.1,
+          6.888600001335145,
+          5.34
+        ]
+      ],
+      "independentGenericLocalClearanceBoxes": [
+        {
+          "genericRole": "dry-goods-public-front-approach",
+          "localMin": [
+            -5.3,
+            0.095,
+            0.9
+          ],
+          "localMax": [
+            5.3,
+            2.64,
+            4.88
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-clear-central-weigh-approach",
+          "localMin": [
+            -2.12,
+            0.095,
+            -2.25
+          ],
+          "localMax": [
+            2.12,
+            2.64,
+            4.88
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-raised-grain-service-aisle",
+          "localMin": [
+            -8.35,
+            3.44,
+            -3.01
+          ],
+          "localMax": [
+            8.24,
+            5.5,
+            -1.99
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-upper-stair-head-service-access",
+          "localMin": [
+            5.9,
+            3.44,
+            -2.85
+          ],
+          "localMax": [
+            8.18,
+            5.32,
+            -1.99
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-01",
+          "localMin": [
+            5.89,
+            0.2005,
+            3.9539999999999997
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.0655,
+            4.183
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-02",
+          "localMin": [
+            5.89,
+            0.366,
+            3.651
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.231,
+            3.88
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-03",
+          "localMin": [
+            5.89,
+            0.5315000000000001,
+            3.348
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.3965,
+            3.577
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-04",
+          "localMin": [
+            5.89,
+            0.6970000000000001,
+            3.045
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.562,
+            3.274
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-05",
+          "localMin": [
+            5.89,
+            0.8625,
+            2.742
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.7275,
+            2.971
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-06",
+          "localMin": [
+            5.89,
+            1.028,
+            2.439
+          ],
+          "localMax": [
+            8.149999999999999,
+            2.893,
+            2.668
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-07",
+          "localMin": [
+            5.89,
+            1.1935,
+            2.1359999999999997
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.0585,
+            2.3649999999999998
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-08",
+          "localMin": [
+            5.89,
+            1.359,
+            1.8329999999999997
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.224,
+            2.062
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-09",
+          "localMin": [
+            5.89,
+            1.5245,
+            1.5299999999999998
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.3895,
+            1.759
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-10",
+          "localMin": [
+            5.89,
+            1.69,
+            1.2269999999999999
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.5549999999999997,
+            1.456
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-11",
+          "localMin": [
+            5.89,
+            1.8555,
+            0.924
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.7205,
+            1.153
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-12",
+          "localMin": [
+            5.89,
+            2.0210000000000004,
+            0.6210000000000001
+          ],
+          "localMax": [
+            8.149999999999999,
+            3.886,
+            0.85
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-13",
+          "localMin": [
+            5.89,
+            2.1865,
+            0.3179999999999996
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.0515,
+            0.5469999999999996
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-14",
+          "localMin": [
+            5.89,
+            2.3520000000000003,
+            0.014999999999999701
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.2170000000000005,
+            0.2439999999999997
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-15",
+          "localMin": [
+            5.89,
+            2.5175,
+            -0.28800000000000026
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.3825,
+            -0.05900000000000024
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-16",
+          "localMin": [
+            5.89,
+            2.6830000000000003,
+            -0.5910000000000001
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.548,
+            -0.36200000000000015
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-17",
+          "localMin": [
+            5.89,
+            2.8485000000000005,
+            -0.894
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.7135,
+            -0.6650000000000001
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-18",
+          "localMin": [
+            5.89,
+            3.0140000000000002,
+            -1.197
+          ],
+          "localMax": [
+            8.149999999999999,
+            4.879,
+            -0.9680000000000001
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-19",
+          "localMin": [
+            5.89,
+            3.1795000000000004,
+            -1.5
+          ],
+          "localMax": [
+            8.149999999999999,
+            5.0445,
+            -1.271
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "genericRole": "dry-goods-open-upper-stair-tread-20",
+          "localMin": [
+            5.89,
+            3.345,
+            -1.803
+          ],
+          "localMax": [
+            8.149999999999999,
+            5.21,
+            -1.5739999999999998
+          ],
+          "genericYawDegrees": 0,
+          "genericLocalFrameTranslation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "canonicalSHA256": "6ff5cc602dddc16e134af85571770955f0fd71ac45355545106fd98b522bf189",
+      "sameArtNoNewModelCount": true,
+      "originalTriangleCount": 46276,
+      "originalRoofProfilePoints": 65,
+      "variantRoofProfilePoints": 33,
+      "authorizedChangedRoofComponents": 34,
+      "actualOriginalRoofTrianglesPerComponent": 516,
+      "actualVariantRoofTrianglesPerComponent": 260,
+      "roofMaximumProfileSurfaceDeviationMetres": 0.0044942171517482
+    }
+  ]
+}

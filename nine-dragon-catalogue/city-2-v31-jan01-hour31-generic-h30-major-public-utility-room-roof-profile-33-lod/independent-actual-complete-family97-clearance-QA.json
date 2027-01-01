@@ -1,0 +1,51 @@
+{
+  "scope": "Original five complete generic H30 family coverage: three independent roof-only optional LOD local guard retests and other two unchanged canonical original binary SHA-retained exact prior local clearance. All original local guards retained; no source game/collision/nav/installation proof.",
+  "sameArtLowerDetailRetestedLocalGuards": 52,
+  "sameArtLowerDetailRetestedRayProbes": 8788,
+  "untouchedCanonicalGuards": 45,
+  "untouchedCanonicalRayProbes": 7605,
+  "allOriginal97LocalGuardRolesCoveredPASS": true,
+  "allOriginal16393LocalRayProbesCoveredPASS": true,
+  "rows": [
+    {
+      "canonicalFamily": "riverside-tiered-washing-gallery.glb",
+      "actualValidatedModel": "riverside-tiered-washing-gallery.glb",
+      "actualValidatedSHA256": "7713a6a7e42a95d40a86373eef716354024a529b473cd478dfbdd51ba54d3114",
+      "status": "unchanged canonical model retained byte exact",
+      "actualIndependentLocalClearanceVolumes": 21,
+      "actualRayCount": 3549
+    },
+    {
+      "canonicalFamily": "two-level-receiving-records-inspection-gallery.glb",
+      "actualValidatedModel": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "actualValidatedSHA256": "2a0974b9d41568668e3cb03d525a3d4ef03146fc86ef5af8d209287cd853d342",
+      "status": "new actual roof-only variant retested",
+      "actualIndependentLocalClearanceVolumes": 25,
+      "actualRayCount": 4225
+    },
+    {
+      "canonicalFamily": "stepped-school-service-teaching-courtyard.glb",
+      "actualValidatedModel": "stepped-school-service-teaching-courtyard.glb",
+      "actualValidatedSHA256": "8ddda1b0903ed5196749e7dacef2c85ff709beb96a9453a7ee348827e9ef07dd",
+      "status": "unchanged canonical model retained byte exact",
+      "actualIndependentLocalClearanceVolumes": 24,
+      "actualRayCount": 4056
+    },
+    {
+      "canonicalFamily": "wheel-pin-grease-service-gantry-shop.glb",
+      "actualValidatedModel": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "actualValidatedSHA256": "7492fb75f4adab21f01ad5d2c6fa53c0e25ba1589f282da5339ee32294a2a20b",
+      "status": "new actual roof-only variant retested",
+      "actualIndependentLocalClearanceVolumes": 3,
+      "actualRayCount": 507
+    },
+    {
+      "canonicalFamily": "dry-grain-weighing-and-storage-hall.glb",
+      "actualValidatedModel": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "actualValidatedSHA256": "5099d767162b2c8c62a1fb82e9a657a9595511041288f659ccb9d545eed7f063",
+      "status": "new actual roof-only variant retested",
+      "actualIndependentLocalClearanceVolumes": 24,
+      "actualRayCount": 4056
+    }
+  ]
+}

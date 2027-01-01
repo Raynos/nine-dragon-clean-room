@@ -1,0 +1,48 @@
+{
+  "scope": "Actual independently authored generic binary metric UV checks. Every triangle projected onto dominant physical face plane, no original game coordinates or source data.",
+  "modelCount": 3,
+  "models": [
+    {
+      "model": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "SHA256": "2a0974b9d41568668e3cb03d525a3d4ef03146fc86ef5af8d209287cd853d342",
+      "actualTriangles": 40780,
+      "sharedGeometryAccessorTuples": 22,
+      "actualPerNodeUVPrimitives": 811,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.10921961367219242,
+        0.683009627221479,
+        1.2627343759626326
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "SHA256": "7492fb75f4adab21f01ad5d2c6fa53c0e25ba1589f282da5339ee32294a2a20b",
+      "actualTriangles": 28520,
+      "sharedGeometryAccessorTuples": 22,
+      "actualPerNodeUVPrimitives": 522,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12803760347912424,
+        0.6591809925811049,
+        1.2624888379132628
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    },
+    {
+      "model": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "SHA256": "5099d767162b2c8c62a1fb82e9a657a9595511041288f659ccb9d545eed7f063",
+      "actualTriangles": 37572,
+      "sharedGeometryAccessorTuples": 28,
+      "actualPerNodeUVPrimitives": 665,
+      "UVAreaToActualPhysicalAreaMinMedianMax": [
+        0.12485901175949948,
+        0.656624023709631,
+        1.2626523626246173
+      ],
+      "zeroDegenerateUVTriangle": true,
+      "consistentPositiveUVOrientation": true
+    }
+  ]
+}

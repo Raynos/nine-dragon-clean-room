@@ -1,0 +1,36 @@
+{
+  "scope": "Actual generic source-neutral public utility room same-art roof LOD glTF CPU loader. PNG-header bitmap shim only; no actual GPU or source integration claim.",
+  "rows": [
+    {
+      "model": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "SHA256": "2a0974b9d41568668e3cb03d525a3d4ef03146fc86ef5af8d209287cd853d342",
+      "actualLoadedMeshes": 811,
+      "actualLoadedTriangles": 40780,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 48,
+      "maxWorldMatrixElementDelta": 0.000002076088798278667
+    },
+    {
+      "model": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "SHA256": "7492fb75f4adab21f01ad5d2c6fa53c0e25ba1589f282da5339ee32294a2a20b",
+      "actualLoadedMeshes": 522,
+      "actualLoadedTriangles": 28520,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 33,
+      "maxWorldMatrixElementDelta": 4.369989792252227e-7
+    },
+    {
+      "model": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "SHA256": "5099d767162b2c8c62a1fb82e9a657a9595511041288f659ccb9d545eed7f063",
+      "actualLoadedMeshes": 665,
+      "actualLoadedTriangles": 37572,
+      "allLoadedGeometryArraysAndIndicesExact": true,
+      "allLoadedMaterialNamesExact": true,
+      "actualPNGDimensionsDecodedByShim": 57,
+      "maxWorldMatrixElementDelta": 0.000003100281753543044
+    }
+  ],
+  "allPASS": true
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "One independently authored standalone generic art geometry visual refinement of existing family. No source placement or game integration.",
+  "distinctDesignFamilies": 0,
+  "variantFamilies": 1,
+  "triangles": 31032,
+  "bytes": 4312664,
+  "models": [
+    {
+      "file": "elevated-white-arcade-planted-lawn-deck.glb",
+      "sha256": "3ea693360acf3e35821587ffb746c656da2f1f714b38dc131005b376cad1c6fe",
+      "triangles": 31032,
+      "bytes": 4312664,
+      "localBounds": [
+        [
+          -14.859999656677246,
+          -0.11999999731779099,
+          -7.900000095367432
+        ],
+        [
+          14.859999656677246,
+          11.809000015258789,
+          7.900000095367432
+        ]
+      ],
+      "materials": 12
+    }
+  ]
+}

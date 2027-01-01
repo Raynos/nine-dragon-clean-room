@@ -1,0 +1,14 @@
+{
+  "scope": "Independently authored standalone same-family artwork. Exact numerical float32 attributes on all triangles outside narrow changed upper arcade spandrel volume (only signed zero canonicalized), identical bounds and embedded PBR texture payloads. No source-game placement or integration.",
+  "priorImmutableCanonicalSha256": "3c5f9e769dacdee2ebcf1c95f0c74fd22f09a3c27cd8d60072888d0df7bf4fc5",
+  "refinementCanonicalSha256": "3ea693360acf3e35821587ffb746c656da2f1f714b38dc131005b376cad1c6fe",
+  "identicalOutsideSpandrelTriangles": 25164,
+  "oldTotalTriangles": 32216,
+  "newTotalTriangles": 31032,
+  "oldRemovedTriangles": 7032,
+  "newAddedTriangles": 5848,
+  "allSameBounds": true,
+  "allEmbeddedPBRMapBytesIdentical": 36,
+  "allOriginalMaterialsIdenticalNames": 12,
+  "newDistinctDesignFamilies": 0
+}

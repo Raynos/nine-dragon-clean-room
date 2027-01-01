@@ -1,0 +1,36 @@
+{
+  "scope": "Actual independent binary transformed component AABB proximity graph (2.5cm). This can detect detached clusters, but AABB proximity is conservative and not a structural/contact-engineering proof. No source/game/collision/navigation claims.",
+  "allConservativeProximityPASS": true,
+  "models": [
+    {
+      "model": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "actualGLBSHA256": "2a0974b9d41568668e3cb03d525a3d4ef03146fc86ef5af8d209287cd853d342",
+      "actualClosedComponentNodes": 811,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.020000000000000018,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "actualGLBSHA256": "7492fb75f4adab21f01ad5d2c6fa53c0e25ba1589f282da5339ee32294a2a20b",
+      "actualClosedComponentNodes": 522,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.004999999999999977,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    },
+    {
+      "model": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "actualGLBSHA256": "5099d767162b2c8c62a1fb82e9a657a9595511041288f659ccb9d545eed7f063",
+      "actualClosedComponentNodes": 665,
+      "declaredMaxAABBProximityM": 0.025,
+      "actualConnectedConservativeProximityGraphGroups": 1,
+      "maxNearestComponentAABBGapM": 0.009999999999999787,
+      "unattachedGroupNodes": [],
+      "actualEveryComponentInOneConservativeProximityGraph": true
+    }
+  ]
+}

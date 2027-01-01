@@ -1,0 +1,159 @@
+{
+  "scope": "Independent standard generic art actual binary opening/deck/landscape/pool/vessel surface ray/role tests and decoded periodic image edge parity. Static planting and water art only; no engineering, accessibility, simulation, source fit or navigation/gameplay.",
+  "models": [
+    {
+      "file": "elevated-white-arcade-planted-lawn-deck.glb",
+      "actualSHA256": "3ea693360acf3e35821587ffb746c656da2f1f714b38dc131005b376cad1c6fe",
+      "actualEmbeddedImageEdgesByteExact": 36,
+      "roleTests": {
+        "trueOpenArcadeCrossCourtRays": [
+          {
+            "x": -10.5,
+            "height": 1.7,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -10.5,
+            "height": 4.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -11.9,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -9.1,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -3.5,
+            "height": 1.7,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -3.5,
+            "height": 4.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -4.9,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": -2.1,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 3.5,
+            "height": 1.7,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 3.5,
+            "height": 4.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 2.1,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 4.9,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 10.5,
+            "height": 1.7,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 10.5,
+            "height": 4.6,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 9.1,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          },
+          {
+            "x": 11.9,
+            "height": 4.5,
+            "actualBlockedHit": null,
+            "pass": true
+          }
+        ],
+        "clearDeckAndLawnTop": [
+          {
+            "expectedGenericDeckY": 8.05,
+            "actualTop": {
+              "material": "ivory_arch_stone",
+              "distance": 0.34999980926513713,
+              "worldHit": [
+                0.0,
+                8.050000190734863,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 8.05,
+            "actualTop": {
+              "material": "ivory_arch_stone",
+              "distance": 0.34999980926513713,
+              "worldHit": [
+                12.7,
+                8.050000190734863,
+                0.0
+              ]
+            },
+            "pass": true
+          },
+          {
+            "expectedGenericDeckY": 8.22,
+            "actualTop": {
+              "material": "garden_turf",
+              "distance": 0.34999973297119175,
+              "worldHit": [
+                -5.5,
+                8.220000267028809,
+                -3.0
+              ]
+            },
+            "pass": true
+          }
+        ],
+        "actualPlantedTreeAndHedgeTriangles": 21872,
+        "solidArchSpandrelOutsideOpeningRayCount": 1513,
+        "unexpectedOpenSolidSpandrelRays": [],
+        "solidRearSpandrelOutsideOpeningRayCount": 1513,
+        "unexpectedOpenRearSolidSpandrelRays": [],
+        "trueFrontAndRearFaceDepthMaxM": 1.25
+      },
+      "status": "PASS"
+    }
+  ],
+  "allArtRoleChecksPassed": true
+}

@@ -1,0 +1,644 @@
+{
+  "scope": "Actual decoded original generic canonical vs optional roof LOD binary real geometry, same exact original per-view frozen camera, 1640x1200 analytical base-color CPU supersampling reduced to fixed 240/120px projected silhouette. No source-specific, game, native PBR or GPU runtime proof.",
+  "allPASS": true,
+  "fixedPredeclaredGates": {
+    "silhouetteIoUMin": 0.99,
+    "maxSilhouetteExteriorDistancePx": 1,
+    "maxSilhouetteWidthHeightErrorPx": 1,
+    "meanMaxRGBChannelErrorMax": 2,
+    "p95MaxRGBChannelErrorMax": 8,
+    "fractionMaxRGB8Max": 0.05
+  },
+  "pairs": [
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "sameArtVariant": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "view": "front",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "c6775fbfd69fdd5d9f7f694e8b93053778cf8583e3603c9c95c786a890ae4b91",
+      "rawDisplaySize": [
+        287,
+        210
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        24,
+        8,
+        239,
+        194
+      ],
+      "variantProjectedSilhouetteBox": [
+        24,
+        8,
+        239,
+        194
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 29449,
+      "meanMaxRGBChannelDifference": 0.4552616387653231,
+      "p95MaxRGBChannelDifference": 3.0,
+      "fractionMaxRGB8": 0.007470542293456484,
+      "canonicalRawRGBSHA256": "09577df32cd891469b74557e7513fcb7b06efd35061d7ca93ae288c5a2f02193",
+      "variantRawRGBSHA256": "d7bdc57ef670bb1d9d25975001ae56ed38c6bbc16aeef4cfe1837ad98681f802",
+      "canonicalMaskSHA256": "9d8c1c48cf68e5c4396c687bd4f3ef8b32e6160209ec1252fcc5cae15fc728b4",
+      "variantMaskSHA256": "9d8c1c48cf68e5c4396c687bd4f3ef8b32e6160209ec1252fcc5cae15fc728b4",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "sameArtVariant": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "view": "front",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "c6775fbfd69fdd5d9f7f694e8b93053778cf8583e3603c9c95c786a890ae4b91",
+      "rawDisplaySize": [
+        144,
+        105
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        12,
+        4,
+        120,
+        97
+      ],
+      "variantProjectedSilhouetteBox": [
+        12,
+        4,
+        120,
+        97
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 7387,
+      "meanMaxRGBChannelDifference": 0.4227697306078246,
+      "p95MaxRGBChannelDifference": 3.0,
+      "fractionMaxRGB8": 0.006497901719236496,
+      "canonicalRawRGBSHA256": "27202768dd0558765edb769bd413d8912c4e5709d1916f62dd279d1e422bcd34",
+      "variantRawRGBSHA256": "3c1c2988232306d3167bf368a825966cf70409cfcf47e236c66ce680841a7b82",
+      "canonicalMaskSHA256": "672258d8865e57d35d79df90c57c66fad2947160cf939eef3369abad39eeb824",
+      "variantMaskSHA256": "672258d8865e57d35d79df90c57c66fad2947160cf939eef3369abad39eeb824",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "sameArtVariant": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "view": "room",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "977ceacb1c25cae6e20e464a74cd92375286498aa3005c44624a6cdfef4b78c3",
+      "rawDisplaySize": [
+        256,
+        187
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        8,
+        20,
+        240,
+        147
+      ],
+      "variantProjectedSilhouetteBox": [
+        8,
+        20,
+        240,
+        147
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 30290,
+      "meanMaxRGBChannelDifference": 0.37058435127104655,
+      "p95MaxRGBChannelDifference": 3.0,
+      "fractionMaxRGB8": 0.005117200396170353,
+      "canonicalRawRGBSHA256": "26143421181d23edd0a0317e203274daa12adf15d6596d2a43f3a603d986fe38",
+      "variantRawRGBSHA256": "21e750b43f8a72e7bb8059a7aa8e79c671aa5a660ca46f54865c614d631c5db9",
+      "canonicalMaskSHA256": "38ea70ce52b0c8015b40bca49e29b59ce753452185a01e3bd6f927a642e65312",
+      "variantMaskSHA256": "38ea70ce52b0c8015b40bca49e29b59ce753452185a01e3bd6f927a642e65312",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "sameArtVariant": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "view": "room",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "977ceacb1c25cae6e20e464a74cd92375286498aa3005c44624a6cdfef4b78c3",
+      "rawDisplaySize": [
+        128,
+        94
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        4,
+        10,
+        120,
+        74
+      ],
+      "variantProjectedSilhouetteBox": [
+        4,
+        10,
+        120,
+        74
+      ],
+      "actualSilhouetteIoU": 0.9998683344305465,
+      "maximumExteriorSilhouetteDistancePixels": 1.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 7595,
+      "meanMaxRGBChannelDifference": 0.3283739302172482,
+      "p95MaxRGBChannelDifference": 2.0,
+      "fractionMaxRGB8": 0.003028308097432521,
+      "canonicalRawRGBSHA256": "afdb4b0f79b49663bf313d6cc83048881856e287117070a5825241a6bd1602cc",
+      "variantRawRGBSHA256": "a27e5aac2a15625e9bb2c0929afa2e3c58497a735511d3f2e6fb76808cd1ba64",
+      "canonicalMaskSHA256": "693a1abf0211794d8ad3e9db44405520bb2d0070809cdd6319cc2d9603edcf34",
+      "variantMaskSHA256": "7f83ecf9cef1ce3ac2316aad7d9da3ffc0c8d243a50c846d7e0762a0ce951461",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "sameArtVariant": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "view": "secondary",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "54c1530058d2df4430379bf5d1649a38ef8c5058da278a69f6786b2bc2954d7e",
+      "rawDisplaySize": [
+        290,
+        212
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        25,
+        8,
+        240,
+        196
+      ],
+      "variantProjectedSilhouetteBox": [
+        25,
+        8,
+        240,
+        196
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 26810,
+      "meanMaxRGBChannelDifference": 0.5587094367773219,
+      "p95MaxRGBChannelDifference": 4.0,
+      "fractionMaxRGB8": 0.004214845207012309,
+      "canonicalRawRGBSHA256": "aed3602ae973d06fd02a4757d66eff000a9c2637a947ed5fc831f2fa34896045",
+      "variantRawRGBSHA256": "21283e842e410bb1176b9522a89af1e80d4815a24f0616cb94ad01d1caf3daa8",
+      "canonicalMaskSHA256": "9b4fd814ff6598d13b5c20eea4c8bbafd6e3cfa9912b71f3ee0244994326aaad",
+      "variantMaskSHA256": "9b4fd814ff6598d13b5c20eea4c8bbafd6e3cfa9912b71f3ee0244994326aaad",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "two-level-receiving-records-inspection-gallery.glb",
+      "sameArtVariant": "two-level-receiving-records-inspection-gallery-roof-profile-33.glb",
+      "view": "secondary",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "54c1530058d2df4430379bf5d1649a38ef8c5058da278a69f6786b2bc2954d7e",
+      "rawDisplaySize": [
+        145,
+        106
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        13,
+        4,
+        119,
+        98
+      ],
+      "variantProjectedSilhouetteBox": [
+        13,
+        4,
+        119,
+        98
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 6711,
+      "meanMaxRGBChannelDifference": 0.5336015496945313,
+      "p95MaxRGBChannelDifference": 4.0,
+      "fractionMaxRGB8": 0.0007450454477723141,
+      "canonicalRawRGBSHA256": "1b4d0d4246c12439b5e8148ebe07245ed2bcdeb52ed4a8277136ef9559bd72b9",
+      "variantRawRGBSHA256": "5466842f91af5c14caba5647a7645b85f87afcf1d75cbdef76eeda7b84a32aef",
+      "canonicalMaskSHA256": "e23c396b1cd626e6d0c05cb7f8bc3022e74a67f0697b98581b0faa1ea44a2d72",
+      "variantMaskSHA256": "e23c396b1cd626e6d0c05cb7f8bc3022e74a67f0697b98581b0faa1ea44a2d72",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "sameArtVariant": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "view": "front",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "ef9d61a75efa24e59ae1a64286a432ed064598312d0da9c14b561b963567252e",
+      "rawDisplaySize": [
+        268,
+        196
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        14,
+        7,
+        240,
+        182
+      ],
+      "variantProjectedSilhouetteBox": [
+        14,
+        7,
+        240,
+        182
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 27959,
+      "meanMaxRGBChannelDifference": 1.017704495868951,
+      "p95MaxRGBChannelDifference": 6.0,
+      "fractionMaxRGB8": 0.021066561751135592,
+      "canonicalRawRGBSHA256": "328b11cd4fdae78ded5cca753756bcacc115d72a5816df770f5f21a46281d4e4",
+      "variantRawRGBSHA256": "1512511bbff61e44c60c3e38dd0596ad2e35f0b6ae2e5c08929ba416c08755f9",
+      "canonicalMaskSHA256": "d1d06527ebaaa79484b34dcfb2b03ace61459f88e169a0d453c3fe09df134843",
+      "variantMaskSHA256": "d1d06527ebaaa79484b34dcfb2b03ace61459f88e169a0d453c3fe09df134843",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "sameArtVariant": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "view": "front",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "ef9d61a75efa24e59ae1a64286a432ed064598312d0da9c14b561b963567252e",
+      "rawDisplaySize": [
+        134,
+        98
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        7,
+        4,
+        120,
+        90
+      ],
+      "variantProjectedSilhouetteBox": [
+        7,
+        4,
+        120,
+        90
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 6972,
+      "meanMaxRGBChannelDifference": 0.9460699942627654,
+      "p95MaxRGBChannelDifference": 5.0,
+      "fractionMaxRGB8": 0.013912794033275961,
+      "canonicalRawRGBSHA256": "4d0a7999e55c38ecacb177f1f2afe4672c13432715e3daef73ea705dd6bb0fa2",
+      "variantRawRGBSHA256": "8ad60725af4d5698c727bd0537ee030bdd739065baeaf9c4373b787e2e5ac0d7",
+      "canonicalMaskSHA256": "5814d5184b429816715b86d41ba8d7694cc2b411793dd3806fbeb48260d4c1e1",
+      "variantMaskSHA256": "5814d5184b429816715b86d41ba8d7694cc2b411793dd3806fbeb48260d4c1e1",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "sameArtVariant": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "view": "room",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "32b2a17db714273136a44a3213f97dfbafbfe660558b98bb16f21adde486c964",
+      "rawDisplaySize": [
+        256,
+        187
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        8,
+        24,
+        240,
+        139
+      ],
+      "variantProjectedSilhouetteBox": [
+        8,
+        24,
+        240,
+        139
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 28393,
+      "meanMaxRGBChannelDifference": 0.8199204029162117,
+      "p95MaxRGBChannelDifference": 5.0,
+      "fractionMaxRGB8": 0.017469094495122038,
+      "canonicalRawRGBSHA256": "875c9aa6663d9410a645185de57ad73bcfa70149ca7b44083359ed27530c5a6a",
+      "variantRawRGBSHA256": "a2d99563e400c86515240e0be224490d331f98f75cde78773970e7414c0e7390",
+      "canonicalMaskSHA256": "98997d7d5c3cd9de835477187ac0f29c3d0acb5c6995c72c9d09f6a6ed9feec0",
+      "variantMaskSHA256": "98997d7d5c3cd9de835477187ac0f29c3d0acb5c6995c72c9d09f6a6ed9feec0",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "sameArtVariant": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "view": "room",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "32b2a17db714273136a44a3213f97dfbafbfe660558b98bb16f21adde486c964",
+      "rawDisplaySize": [
+        128,
+        94
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        4,
+        12,
+        120,
+        70
+      ],
+      "variantProjectedSilhouetteBox": [
+        4,
+        12,
+        120,
+        70
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 7146,
+      "meanMaxRGBChannelDifference": 0.7874335292471313,
+      "p95MaxRGBChannelDifference": 5.0,
+      "fractionMaxRGB8": 0.012314581584102995,
+      "canonicalRawRGBSHA256": "80d3b199421e66fd61724859eee9db8042437b6825d4af55a76cc0081645aa96",
+      "variantRawRGBSHA256": "c469576b034a5cff6bcd65d8a199bf286b9e77522e7505da53f77834dcd8825b",
+      "canonicalMaskSHA256": "22b630e74961c728496343afabbcfd53828188a1036e77b53b51e7d215a3bfd5",
+      "variantMaskSHA256": "22b630e74961c728496343afabbcfd53828188a1036e77b53b51e7d215a3bfd5",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "sameArtVariant": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "view": "secondary",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "247d89d644e66ce2a7957ca988694cf64b1928773301ff1444b8668a9ad1d886",
+      "rawDisplaySize": [
+        266,
+        195
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        13,
+        7,
+        240,
+        181
+      ],
+      "variantProjectedSilhouetteBox": [
+        13,
+        7,
+        240,
+        181
+      ],
+      "actualSilhouetteIoU": 0.9999621713637223,
+      "maximumExteriorSilhouetteDistancePixels": 1.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 26435,
+      "meanMaxRGBChannelDifference": 1.0584074144127105,
+      "p95MaxRGBChannelDifference": 6.0,
+      "fractionMaxRGB8": 0.023340268583317572,
+      "canonicalRawRGBSHA256": "8dd4bc31f4654a2cc565dee726da83aa5a920aa4b7aa7a381901a300e59be25f",
+      "variantRawRGBSHA256": "f4b3e4ba2b53d38404731aa16399e9cf961444a9e829eb5442988b808f06a91c",
+      "canonicalMaskSHA256": "437e5dd74ab7abb7b4aaa91426e6887ad84dc1a3109e1b64ffab1f5bcc6f3764",
+      "variantMaskSHA256": "3c635b420f4b6e27e7e68489a3c2c6ec516e6270426a84ff12d462a352214af4",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "wheel-pin-grease-service-gantry-shop.glb",
+      "sameArtVariant": "wheel-pin-grease-service-gantry-shop-roof-profile-33.glb",
+      "view": "secondary",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "247d89d644e66ce2a7957ca988694cf64b1928773301ff1444b8668a9ad1d886",
+      "rawDisplaySize": [
+        133,
+        97
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        7,
+        4,
+        119,
+        89
+      ],
+      "variantProjectedSilhouetteBox": [
+        7,
+        4,
+        119,
+        89
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 6553,
+      "meanMaxRGBChannelDifference": 0.983518998931787,
+      "p95MaxRGBChannelDifference": 5.0,
+      "fractionMaxRGB8": 0.013428963833358768,
+      "canonicalRawRGBSHA256": "418dd0408cefcbba50c6a9516d2dfc673a3b0a2dd55df5852da92a9138546fa1",
+      "variantRawRGBSHA256": "d6e8b3820233cb3ac5316f5a7bdb710380753e8b3e3186cebd6eb0f41794bd85",
+      "canonicalMaskSHA256": "330a69ea0945e2091f0b39e09987f81cc497637c24743e90534869941af510d8",
+      "variantMaskSHA256": "330a69ea0945e2091f0b39e09987f81cc497637c24743e90534869941af510d8",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "sameArtVariant": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "view": "front",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "588f997102642d54402faac6e0674ed3d5f4ad09a699274f370dfe57d9450d3a",
+      "rawDisplaySize": [
+        284,
+        208
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        22,
+        8,
+        240,
+        192
+      ],
+      "variantProjectedSilhouetteBox": [
+        22,
+        8,
+        240,
+        192
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 28740,
+      "meanMaxRGBChannelDifference": 0.4055323590814196,
+      "p95MaxRGBChannelDifference": 3.0,
+      "fractionMaxRGB8": 0.0019832985386221296,
+      "canonicalRawRGBSHA256": "b49a4a93702f8f3b0f66aca04c76ce0edc6a48053b75ce80e0f9ab538b724647",
+      "variantRawRGBSHA256": "4315d431d1c8570258c5232f750b61915ae3c0ca6ca2e006cf52dbdf40f22a17",
+      "canonicalMaskSHA256": "6e4c9c3a4fa9e1c763101ca39ed1caf7a667bb84d78a630261a224302ab40758",
+      "variantMaskSHA256": "6e4c9c3a4fa9e1c763101ca39ed1caf7a667bb84d78a630261a224302ab40758",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "sameArtVariant": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "view": "front",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "588f997102642d54402faac6e0674ed3d5f4ad09a699274f370dfe57d9450d3a",
+      "rawDisplaySize": [
+        142,
+        104
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        11,
+        4,
+        120,
+        96
+      ],
+      "variantProjectedSilhouetteBox": [
+        11,
+        4,
+        120,
+        96
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 7205,
+      "meanMaxRGBChannelDifference": 0.37737682165163083,
+      "p95MaxRGBChannelDifference": 3.0,
+      "fractionMaxRGB8": 0.00041637751561415684,
+      "canonicalRawRGBSHA256": "4e69cc82523d8b28d96c2b2abdd922f0348fb9de49a44365493092974df35637",
+      "variantRawRGBSHA256": "48d81c522430ec4394eda6ef24f83defa128bf94f4cd0ed09b759083ec7e5cb6",
+      "canonicalMaskSHA256": "57afbfe587b0cdaf5cf5bef519699985f8068d4e22d44ba5ef7070dded449b9b",
+      "variantMaskSHA256": "57afbfe587b0cdaf5cf5bef519699985f8068d4e22d44ba5ef7070dded449b9b",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "sameArtVariant": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "view": "room",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "a3b018add1f52cf5913b3cac8a44ffaae53dc61f2f83ab4c736a59c02e1ef54d",
+      "rawDisplaySize": [
+        256,
+        187
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        8,
+        21,
+        240,
+        146
+      ],
+      "variantProjectedSilhouetteBox": [
+        8,
+        21,
+        240,
+        146
+      ],
+      "actualSilhouetteIoU": 0.9999663922029911,
+      "maximumExteriorSilhouetteDistancePixels": 1.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 29755,
+      "meanMaxRGBChannelDifference": 0.2929591665266342,
+      "p95MaxRGBChannelDifference": 2.0,
+      "fractionMaxRGB8": 0.0010754495042849942,
+      "canonicalRawRGBSHA256": "3d51c47bff3c6e0b9612f9bfd6a6a7355b39f88d656e837b801c0142acd9e609",
+      "variantRawRGBSHA256": "f8a7e51c7be01fc09246a353b344634c916931c2bc48c0d1d11dbdb3f79f73e0",
+      "canonicalMaskSHA256": "30e664a5a5a19d3af784dede33ba506fcd350ca2827883466462e1d26e4e4e1d",
+      "variantMaskSHA256": "f83451c089b0ccec991ee0feb7fc3587fe9eab149a6054095c3f2c2402066735",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "sameArtVariant": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "view": "room",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "a3b018add1f52cf5913b3cac8a44ffaae53dc61f2f83ab4c736a59c02e1ef54d",
+      "rawDisplaySize": [
+        128,
+        94
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        4,
+        10,
+        120,
+        74
+      ],
+      "variantProjectedSilhouetteBox": [
+        4,
+        10,
+        120,
+        74
+      ],
+      "actualSilhouetteIoU": 0.9998670212765958,
+      "maximumExteriorSilhouetteDistancePixels": 1.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 7520,
+      "meanMaxRGBChannelDifference": 0.25585106382978723,
+      "p95MaxRGBChannelDifference": 2.0,
+      "fractionMaxRGB8": 0.0,
+      "canonicalRawRGBSHA256": "0bd1ba1f6382ed1d4d180e0901adbb47d0f8c9df0507f43d448e0fb9d8cbea3f",
+      "variantRawRGBSHA256": "417f3986f0b33a202e36c7c046b672b76c8fbce28155938770c6494050aec3b8",
+      "canonicalMaskSHA256": "80a4548fde0f347e3d1af9b6a0b16d392944de28f4e918c652cfb4db8acbbe8f",
+      "variantMaskSHA256": "ec93072e16412320eea9b3994a2d5fb61293abb4f292ed1d6f88cb360242923c",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "sameArtVariant": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "view": "secondary",
+      "nominalHorizontalSilhouetteScale": 240,
+      "fixedCanonicalFrozenCameraSHA256": "e272df412389520d6e414b88bb8f4aeb30ee8591cbc2ab10b20dad64e419d40c",
+      "rawDisplaySize": [
+        284,
+        208
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        22,
+        8,
+        240,
+        192
+      ],
+      "variantProjectedSilhouetteBox": [
+        22,
+        8,
+        240,
+        192
+      ],
+      "actualSilhouetteIoU": 0.999959120268171,
+      "maximumExteriorSilhouetteDistancePixels": 1.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 24462,
+      "meanMaxRGBChannelDifference": 0.6230071130733382,
+      "p95MaxRGBChannelDifference": 4.0,
+      "fractionMaxRGB8": 0.006050200310685962,
+      "canonicalRawRGBSHA256": "ca1ea194676c1d386d525ecf326a75a3c6117ffbd942efbd7fd2eb6dceeb95f5",
+      "variantRawRGBSHA256": "35238e54e2d97b20406f01cb4b7115ba1ea2a1831d180347575ae12e001bf92f",
+      "canonicalMaskSHA256": "1bca34817448d817355bca36d3f6a0bb7187474e351e1e62d026f7ff30210e78",
+      "variantMaskSHA256": "b211435c51e942be1a659620364d55c7c88b7e6650db8e67ee47289cbf2417c5",
+      "passFixedPredeclaredGates": true
+    },
+    {
+      "canonicalModel": "dry-grain-weighing-and-storage-hall.glb",
+      "sameArtVariant": "dry-grain-weighing-and-storage-hall-roof-profile-33.glb",
+      "view": "secondary",
+      "nominalHorizontalSilhouetteScale": 120,
+      "fixedCanonicalFrozenCameraSHA256": "e272df412389520d6e414b88bb8f4aeb30ee8591cbc2ab10b20dad64e419d40c",
+      "rawDisplaySize": [
+        142,
+        104
+      ],
+      "canonicalProjectedSilhouetteBox": [
+        11,
+        4,
+        120,
+        96
+      ],
+      "variantProjectedSilhouetteBox": [
+        11,
+        4,
+        120,
+        96
+      ],
+      "actualSilhouetteIoU": 1.0,
+      "maximumExteriorSilhouetteDistancePixels": 0.0,
+      "maxSilhouetteWidthHeightDifferencePixels": 0,
+      "unionPixels": 6096,
+      "meanMaxRGBChannelDifference": 0.5846456692913385,
+      "p95MaxRGBChannelDifference": 4.0,
+      "fractionMaxRGB8": 0.0022965879265091863,
+      "canonicalRawRGBSHA256": "e57da5d67898ea0b77fa9c544636d660f989dc965b6be111fd464bd5746c8af1",
+      "variantRawRGBSHA256": "488b7c71be7cf72a900b8bb3e9696ed6f6e8fb00485a41ef6bd12264e9241f8c",
+      "canonicalMaskSHA256": "5c96045336939838b33a84b0383c520e6ddb815824cffcf46e66ceb69fedbf69",
+      "variantMaskSHA256": "5c96045336939838b33a84b0383c520e6ddb815824cffcf46e66ceb69fedbf69",
+      "passFixedPredeclaredGates": true
+    }
+  ]
+}
