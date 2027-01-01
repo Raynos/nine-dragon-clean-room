@@ -1,5 +1,21 @@
 # Hands, feet and steel in Dragon Gate Square
 
+
+### Watch the steam
+
+![The blue and white bowl meets Ren Tao’s lips as rain falls on Dragon Gate Square.](porcelain.jpg)
+
+Watch a wisp rise as Ren Tao lowers the bowl. It starts on the moving tea surface, then drifts away from his hands. In this WebGL2 run the near rim came within 1.2, 2.6 and 2.2 mm of his lip seam as each sip sounded. The [vapour checks](../../../tests/zone/vapour.test.ts) compare the trail at 20 and 60 frames per second.
+
+### Try an egg tart
+
+![Ren Tao grips the fluted crust with his right hand and holds the other palm underneath.](tart.jpg)
+
+At **Eat**, select **Egg tart**, close the menu, then open it again. We still had 25 coins on the second visit. Buying the tart once left 23. Watch the crust disappear in three bites while the other hand waits underneath.
+
+The [grip checks](../../../tests/zone/crumbs.test.ts) follow the moving fingertips. The [bite checks](../../../tests/zone/bites.test.ts) measure the edge of the remaining pastry. In this run it came within 3.9, 2.7 and 3.1 mm of his lip seam.
+
+Watch his sword as he reaches for the tart and draws again. In an earlier run the tip crossed the front of the counter in 10 of 14 samples. With the hilt following the scabbard it crossed in none of 14 samples. He stood 79 cm from the shelf this time, up from 69 cm in the earlier run.
 [Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/) · [Back to the night walk](../README.md)
 
 ## Land on wet stone
