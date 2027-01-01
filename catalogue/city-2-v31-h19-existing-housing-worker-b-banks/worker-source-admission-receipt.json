@@ -1,8 +1,0 @@
-{
-  "source": "76438c94347052e73e1384f053cf29a1f3a42646",
-  "owners": 33,
-  "exactNoCoverArchiveClippedMatches": 816,
-  "openCoverAdmittedBays": 675,
-  "possibleReadyCoverOwners": 2,
-  "scope": "Do not force stale/inactive fronts into active near geometry; native FAR candidate remains cover-gated."
-}

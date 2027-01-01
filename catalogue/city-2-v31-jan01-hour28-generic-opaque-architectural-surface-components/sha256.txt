@@ -1,5 +1,0 @@
-e7918f069a124a1d42cd83887b6fe84dd29dfe4843886eef2980d685e9a20a0d  models/long-jade-mineral-spandrel-cassette.glb
-f442d51ed9067e0cf834ba96bc708b67aa6b7189df9a0b5f03e1790915927339  models/tapered-rain-shedding-opaque-pier-cladding.glb
-34b735d0a605224296046a21e8873b4ba90eaceaeef8dbdb2c0cd28c6019cf89  models/raked-stepped-opaque-revetment-course.glb
-38598197192fa93c1cbec487303e41f068e7b794d149b37d113897ef1d8027d3  models/long-blind-ribbed-utility-enclosure-skin.glb
-0932e5f2e08e9feb7c2d579ade72ea39f9c49fd0a11cb6a8d20cc5535bc14217  models/curved-opaque-mineral-parapet-coping.glb

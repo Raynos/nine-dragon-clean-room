@@ -1,5 +1,0 @@
-# Actual source native V5 material: reduced-resolution HOLD
-
-Generic aggregate-only source-native existing terrain test. Original source Day lighting/haze preserved; V5 changes existing original unoccupied steep LAND material only. No geometric assets, no new skyline, no gameplay/production. Independent actual native MSAA hardware-sample original unoccupied lot + original moss marker. 768x480 same authored source projection.
-
-110,165 actual source raw hardware sample changes, 110,157 on exact eligible source sample indices; 8 off-eligible, five same warmed stock-control drift indices, three unexplained. Zero ambiguous marker samples. Original GPU source geometry unchanged. 15,858 significant actual rendered display pixels. Strict overall HOLD, no source threshold relaxation: source stock/restored native drift, incomplete amount-zero/repeat matrix, earlier 1280 software no-op timeout. No real-device rendering performance claim. No private source geometry, camera coordinates, owner/triangle metadata or raw screenshot/mask data in this aggregate folder.

@@ -1,8 +1,0 @@
-zone-golden-carp admitted 135 target cells 10 context cells 39 tagged faces 540 rank 73824 area 38531 held 0 exclusions {
-  nearCells: 17,
-  coverRows: 1546,
-  skylineRows: 14,
-  notFarRows: 222663,
-  emptyCells: 3,
-  offFrustumCells: 261
-}

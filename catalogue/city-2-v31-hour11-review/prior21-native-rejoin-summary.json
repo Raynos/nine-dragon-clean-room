@@ -1,8 +1,0 @@
-{
-  "previousRows": 3464,
-  "currentExactRankSourceMatches": 3464,
-  "unjoinedOrAmbiguous": [],
-  "rowNumberDrift": 0,
-  "activeIndexDrift": 0,
-  "scope": "Current 33 view native rows compared to prior 21; source native mesh hash and physical identity+FAR flags match, no stale row assumptions."
-}

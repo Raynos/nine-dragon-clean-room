@@ -1,3 +1,0 @@
-# Existing lower-city backdrop: original neighborhood material alternative
-
-The existing source-instanced backdrop, not newly added skyline geometry, is the target. Reconcile the original source lot identities with the prior actual-source waterfront scope. Test a stronger coherent cluster material palette on original existing body surfaces while preserving original silhouette, layout, pane/lamp/roof/retail functions and foreground. A matched conservative CPU replay on actual original native stock color is useful visual evidence, not an actual native candidate or gameplay comparison. No new lot/owner/model count. Source-specific implementation, exact placements and images remain private; actual source Dark native validation is pending.

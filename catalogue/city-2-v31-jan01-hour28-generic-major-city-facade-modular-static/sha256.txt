@@ -1,5 +1,0 @@
-7fe150f7b00cfca7ae5f2d8ce73c454da2bd5e8939b5c3d68b5b4dfe061822f3  models/stepped-stairbridge-side-canopy-modular-static.glb
-d9bb432ae2d44a1cf98206917083ec3d19a14a3026be4ce45ed29e2e55e9d63c  models/ceremonial-processional-hall-frontage-modular-static.glb
-0aedc59e4dd06efb729b4e80039697b5e0364d0757b711120caf2fb4cf8df6e8  models/sawtooth-industrial-clerestory-bank-modular-static.glb
-024bd594428b84fc078e3287a152c06dda287910cb033012addc8eb2c1db88e8  models/stacked-glazed-alley-arcade-elevation-modular-static.glb
-6b79fecd7692a268209b02c4a38276468d0d6ee69e9559eabc17982bea116bf8  models/curved-retaining-gallery-arc-modular-static.glb

@@ -1,5 +1,0 @@
-28e0b0421098a9d1a69124ec2d7c3efb25f31f6292067742668b4ac4317318bb  models/three-storey-perforated-switchback-access-tower.glb
-7571b572ecb85e69f876f466d41d5e41fea2b1d0148a2b4d56db64ac18ba7714  models/five-level-external-access-utility-wall.glb
-98fc263429b79ce1274ce5c3b867a7b335c40ad0f58f889aad400eb8b22f0174  models/cliffside-cantilever-terrace-platform.glb
-6abdcfe73175ac7d1ecba5cf9264c1a978cd0fc8f09af0dcd056068ce4c9ee92  models/vented-rail-service-portal-wall.glb
-319a06d58dd66f5195f033a70274c3b3a8063ae5c2a0b17c581297297815bd90  models/three-tier-pedestrian-undercroft-gallery.glb

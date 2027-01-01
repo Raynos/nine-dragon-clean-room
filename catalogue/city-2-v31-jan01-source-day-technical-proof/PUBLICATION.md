@@ -1,3 +1,0 @@
-# Current source-Day proof — public technical summary only
-
-Current public source main 9354cb4. Original actual source Day camera, light graph and native geometry/bytes, same-source evening/noon comparison receipts and reproduction code included. Raw native captures and comparison boards are deliberately excluded from this public tree; publication review did not approve the lighting context board. The original noon matched comparison was provided in private chat, not uploaded publicly here. This is not an alternative encoding or transmission of withheld images. No full-game integration or strict source-Day pixel control claim.

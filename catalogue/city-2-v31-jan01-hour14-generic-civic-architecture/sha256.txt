@@ -1,5 +1,0 @@
-6a305f945564302f4584bb68e0c21977a219ab47737d0e725289d8a39022caff  models/monumental-three-flight-stair-plaza.glb
-d8c3a992c71846cb43ebe429483b633e887628d3bfa1ed86accbddb77a38658c  models/three-tier-open-arcaded-public-terrace.glb
-e3620d6ea298b6be0b35bfff646b85fb50a3b0d01bb7f03e26013383fa67f471  models/four-storey-hanging-garden-court-frame.glb
-b16773aff8d9c7aa6c8d98e259694c4235b54ff977260a3cc2a053d1930850d1  models/stacked-balcony-theater-masonry-volume.glb
-3a9fd3d7ce586f908953aa1269810c0800a03fc5235619e043d259f4199eecd1  models/long-ceremonial-double-eave-roof-arcade.glb

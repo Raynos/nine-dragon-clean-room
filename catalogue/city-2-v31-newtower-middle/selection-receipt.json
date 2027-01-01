@@ -1,9 +1,0 @@
-{
-  "allFourFaces": 840,
-  "middleHousingOwners": 210,
-  "selectedFaces": 210,
-  "sourceVisibleSelectedFaces": 90,
-  "sourceVisibleOwnerPixels": 30066,
-  "selectedSourceVisiblePixels": 30053,
-  "selection": "Every outward radial side plus exact source first-hit additional side faces with >=3 pixels; source-native CPU lens, no production."
-}

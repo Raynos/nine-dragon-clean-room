@@ -1,5 +1,0 @@
-{
-  "renderer": "Blender 4.3.2 Cycles, 64 samples, no denoising; actual original source plane vs candidate geometry and masked CPU preview texture; isolated model inspection, not game footage",
-  "pairs": 5,
-  "sourceImageSHA256": "76491ea987b65ccec54dde22ace72a0e5bed195c1a05817f44acd712d077209d"
-}

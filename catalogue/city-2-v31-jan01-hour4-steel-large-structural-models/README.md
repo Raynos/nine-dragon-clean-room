@@ -1,3 +1,0 @@
-# Existing-city structural steel module bank
-
-Three complete distinct GLB candidate designs: fabricated box transfer beam, long stiffened brace channel and diagonal collar web. Independently parsed, index bounds, normals, winding and nondegenerate geometry validated; no duplicate binary or normalized geometry in the recent cohort. Aggregate source fit tests admitted 16 original owner rows, and 25 unsafe/protected fits remain stock. Original-source CPU context showed modest local onscreen detail; not gameplay, not installed or a city-scale improvement claim. Detailed source records remain private.

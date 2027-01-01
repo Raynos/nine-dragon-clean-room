@@ -1,3 +1,0 @@
-# Sparse registered facade source optical reference parity — CPU
-
-A sparse source-record lookup evaluates original physical face carriers and material fields against the independent registered facade atlas reference. All original semantic output channels for the tested registered pages matched the reference in CPU evaluation. The source triangle bound pruning reduced the work while keeping original source source carrier/fixture/emitter and optical order exact. A read-only source storage and bounded-loop fragment graph was constructed and offline WGSL generated. Native sparse scene output and real GPU performance remain separate validations; no gameplay or production claim. This is not a new facade placement, window remaster count or model.

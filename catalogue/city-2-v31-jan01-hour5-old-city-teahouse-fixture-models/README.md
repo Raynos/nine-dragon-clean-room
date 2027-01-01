@@ -1,5 +1,0 @@
-# Traditional old-city tea room furnishing family
-
-Five original distinct complete standard indexed PBR GLBs: tea serving counter, ceramic storage cabinet, old elm square table, joinered stool, and original ink landscape hanging scroll. Original analytic wood, porcelain, lacquer and brass materials; deterministic standalone NumPy/Pillow baker included, no external or game-source image inputs. The scroll is original generic decorative art. Repeated tables, stools and scrolls are counted once per actual design.
-
-14 original existing fixture positions independently checked against actual original source local mesh bounds (zero local overrun); all 4,152 retained source room triangle-attribute records exactly unchanged, original source lamp/pane/board/bill arrays identical. Original interaction, collision and source scene untouched. Exact source fixture identities, positions and stock records remain private. Assets are model candidates, no gameplay or production integration claim. Full matched source room visual preview separate.

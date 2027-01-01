@@ -1,4 +1,0 @@
-6c9edbd7eeb57a34e2576c100d913e494db76e2fb1a7e686473eb280ffeb54cb  ./README.md
-9c3589a97a09b03e2ab65db03d7002825c951304bf9dea2310d48644402bab7e  ./aggregate-strict-native-validation.json
-a94f7ff72d1e69b53ce9cf73986fea197b7456601ecf664bc3aefcd60429ee1d  ./look.ts.optional-office-output-grade.diff
-c35c890a95932aafbcbbaf055fc0673dbb053e9d292caa48eb1bbf3c49c155ac  ./office-structural-glass.ts

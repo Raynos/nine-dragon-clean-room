@@ -1,3 +1,0 @@
-# Old-city hardware room large model assemblies
-
-Three complete distinct original standard indexed PBR local GLB assemblies: a stepped ironwares display, industrial hardware storage wall, and detailed delivery bicycle. Independent file/mesh structure, normal/winding integrity, and recent normalized geometry/binary deduplication verified. Existing source fixture bounds and original placement independently checked; original room context and collision/route/interaction/source lights untouched. Source-specific records and matched visuals remain private. These are source-fit model candidates, not new placements or production/gameplay integration.

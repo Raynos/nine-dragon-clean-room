@@ -1,9 +1,0 @@
-unqualified returns int: true
-0.1 old_drop=true correct_drop=false
-0.53 old_drop=true correct_drop=false
-0.9 old_drop=true correct_drop=false
-1.1 old_drop=false correct_drop=false
--0.1 old_drop=true correct_drop=false
--0.53 old_drop=true correct_drop=false
--0.9 old_drop=true correct_drop=false
--1.1 old_drop=false correct_drop=false

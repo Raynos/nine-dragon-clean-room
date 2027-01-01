@@ -1,4 +1,0 @@
-# Geological PBR texture motifs
-Seven freely authored, independent tileable material variants, 21 PNG maps total. Each is 256 × 256. The albedo PNG contains baked material color in sRGB, the normal map is tangent-space (+Y; linear), and the packed linear ORM file contains R ambient occlusion, G absolute roughness, B absolute metallicity. Base color, roughness, metallic and normal multipliers default to 1 when used with these already-baked maps. See the manifest for material-specific suggested physical repeat scale, exact file checksums and periodic-edge verification.
-
-These are independent reusable art textures, not source materials from an existing scene and not a replacement for scene-specific texture loading, lighting or collision. The compact generator accepts an optional path to the independent geological architecture generate.py tool, or finds it in the adjacent generic terrain assembly package.

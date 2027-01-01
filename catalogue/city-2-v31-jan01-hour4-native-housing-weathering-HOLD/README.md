@@ -1,5 +1,0 @@
-# Existing residential backwall weathering — native source HOLD
-
-An original existing housing substrate material was tested in the source native Day / Dark pipeline at a fixed original authored camera. The original background city is unchanged, not a newly modeled skyline. The first matched candidate changed only a modest visible area; the original unmodified source repeat showed a handful of hardware-sample differences. A bounded extra warmup rerun again reproduced an original stock drift before the candidate. Strict native acceptance remains held; do not promote this as a shipped façade remaster.
-
-The existing whole-wall material candidate preserves geometry, close-range rendering and original aperture/fixture semantics. A separate registered far-aperture material redesign targets meaningful optical improvements within original mapped addresses, rather than an increasingly subtle stock recolor. No new design count or gameplay integration. Detailed source records and private screenshots are not included.

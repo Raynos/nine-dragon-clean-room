@@ -1,3 +1,0 @@
-# Aged workshop painted steel / two original PBR material palettes
-
-Generic repeatable worn oxide-teal and muted petrol-blue painted steel for substantial industrial cabinets and service benches. Period world scale 0.6 × 0.6 m, 768×768 textures. Original procedural layered paint loss, oxide patches, grime, scratches and physically dimensioned surface normal. Basecolor sRGB, tangent normal linear, metallic-roughness packed linear (glTF G roughness, B metallic, R unused white). No source photographs, geometry, placement or source identifiers. Two material palettes, not new models. CPU standalone texture preflight only; actual source rendering/scene integration untested.

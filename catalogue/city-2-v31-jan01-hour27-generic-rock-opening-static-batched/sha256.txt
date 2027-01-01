@@ -1,5 +1,0 @@
-e734b9ec1d97b87686246c5cf859c89897e682e988c543e9bdd21720efc6962e  models/tiered-mineral-rock-opening-bank-static-batched.glb
-be9188d56bce9ffe5f651cb51ec56dc115999fe67cbc4c3387239eccb0fc8d4f  models/side-anchored-rock-opening-service-ledge-static-batched.glb
-9d86d94be68208ab17e37788d8d4df1755e0165d66484e9de0cb89a183e1b467  models/cut-face-terrace-bearing-rock-relief-static-batched.glb
-390146ceaa0185a908dc47aa8479a85d669d7ee1ad77015483b0824e265885de  models/tall-paired-rock-home-retaining-frame-static-batched.glb
-277810420fe652aa9eeb2af2216893c0515782eddbdee98182b0d260a18b6b68  models/rock-home-entry-rain-canopy-drain-frame-static-batched.glb

@@ -1,3 +1,0 @@
-# Matched original source interior proof — visual addendum
-
-The five distinct original high-detail furnishing GLBs and nine fitted stock source placements were validated in a same-camera, same-source-lamps offline CPU render using original current stock Shape geometry and original stock scan colours. Source shell and unselected fixtures are unchanged. Shelf and jar geometry and joinery visibly improve the original box-like stock furniture; more organic fruit/sacks and preservation of price placards are identified for a subsequent refinement, not more model counts. No native gameplay/production or performance proof. The exact original source fixture/room data and render images remain private.

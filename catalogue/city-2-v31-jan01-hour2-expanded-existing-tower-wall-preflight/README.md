@@ -1,7 +1,0 @@
-# Optional original radial ring and tower wall optical grade — CPU preflight only
-
-**Not production integrated; not native WebGPU verified; prior source-material mutation is HOLD.** No new models.
-
-Three existing high-area structural wall families are addressed using a coherent large-scale material field, not extra architecture. The candidate is explicitly output-only: unchanged original source material colour, opacity, apertures, fixture/shading, positive original emission, lighting/fog and original geometry; eligible opaque original FAR samples use a separate final source optical grade. Near geometry and caps are not targets. Static R8 conservative source guard plus dynamic original semantic and positive-emission guard are required. Original stock `cityWalls` calls without the optional argument do not enable this candidate.
-
-The three modified source files and imported dependencies typechecked; actual source camera WebGPU harness compiled; patch dry-runs passed. The CPU visual changes were modest, and do not prove the native source dynamic mask or a large visual city improvement. Do not integrate on this receipt alone. The exact guard texture and source per-face mapping are separate/private, so the compact publication is reviewable code and aggregate metrics only, not a drop-in finished integration. Actual raw scene controls, source gate proof, and independent visual review are outstanding.

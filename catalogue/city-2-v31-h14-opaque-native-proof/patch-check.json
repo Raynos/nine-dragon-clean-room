@@ -1,9 +1,0 @@
-{
-  "pin": "e6e76aec36c285e6da5d4933d765d9896be32165",
-  "patchSHA256": "5aad6af2ae4f1614ae44bc2557e4a5ee571f04e1efad1be009f3e969a78f95e6",
-  "gitApplyCheckPassed": true,
-  "mainWorktreeClean": true,
-  "patchApplied": false,
-  "sourceStreamGitBlob": "73b5cd1821ff6af9c57c6b01fa75d8db9615d37b",
-  "scope": "Read-only patch apply check. No main, runtime or GPU changes."
-}

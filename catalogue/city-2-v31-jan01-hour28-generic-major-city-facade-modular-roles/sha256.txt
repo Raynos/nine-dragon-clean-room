@@ -1,5 +1,0 @@
-c8b9cc4831f4b2e85d44490da34379cbce2c44680ef3f681672a2ad8f6002994  models/stepped-stairbridge-side-canopy-modular-roles.glb
-2656e7043aa5f70e3c2edd0fc51711480fa4073645ac1dfb86922fef46b72a13  models/ceremonial-processional-hall-frontage-modular-roles.glb
-cf2e37992411defc1774f77774729276c6fcf066614124d8765822b4636ac605  models/sawtooth-industrial-clerestory-bank-modular-roles.glb
-d99dc64cc43a2b2411686537670a43502fc32494811dcc56c1ba5b2f9ba6f469  models/stacked-glazed-alley-arcade-elevation-modular-roles.glb
-d3cab826fa3974ec6bbd6a94e1f5d64a57292ed26cf8eaf65e38549c1360636d  models/curved-retaining-gallery-arc-modular-roles.glb

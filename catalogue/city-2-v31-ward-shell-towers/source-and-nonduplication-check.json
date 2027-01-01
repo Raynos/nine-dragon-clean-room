@@ -1,9 +1,0 @@
-{
-  "sourceCommit": "1b237f686e71caf396917d14fcdac81e65257424",
-  "uniqueSourceBlobHashes": 657,
-  "workingFileByteChecks": 601,
-  "missingFromGit": [],
-  "previousAvailableHourPlacementPackagesChecked": 31,
-  "previousStablePieceIntersections": [],
-  "scope": "Unique source dependencies for this package verified directly against pinned Git tree. Available earlier hour placement ledgers scanned for overlap by stable piece ID; no intersections. No runtime integration claim."
-}

@@ -1,5 +1,0 @@
-b9674b030ab65ed109e82d65ea95826875dfd0d308c9adf5d85c41e41f88aedd  models/long-masonry-ice-distribution-cold-store-hall.glb
-e06c01579aca57526cb35ebb80402e0a9abda1d8e7f438d8576fb78d4c95a775  models/broad-industrial-casting-mould-gallery.glb
-c04f3927d1d57d4472f6c43a1828585b8e21980fe8e8e76a9197b026a68eaaf6  models/three-level-silk-paper-drying-hall.glb
-e87fadb6c54c53e024a73f454be9f946c0a89c5add3427d08a2f5ad83011ea94  models/stacked-communal-cooking-terrace-arcade.glb
-4f8d4d17e9fb0fbaaae13a2fd6d2be709dda9729613e4bda6ed9891c4224611d  models/twin-parcel-sorting-wing-bridge-hall.glb

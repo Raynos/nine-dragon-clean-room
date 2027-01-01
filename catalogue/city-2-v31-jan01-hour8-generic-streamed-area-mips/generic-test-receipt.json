@@ -1,7 +1,0 @@
-{
-  "syntheticCases": 9,
-  "independentOracleLevels": 66,
-  "matchingFloat32AndFloat16Words": 155775,
-  "allIndependentVectorSHA256Exact": true,
-  "invalidDimensionDuplicateMissingExtraRowGuards": true
-}

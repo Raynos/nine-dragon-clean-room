@@ -1,7 +1,0 @@
-# Native MSAA sample-level audit, aggregate-only technical note
-
-An actual current source scene using its original daylight/haze and original source base geometry rendered in native WebGPU. The optional existing-surface overlay diagnostic is not a game integration and is held under strict exact guard. This folder has only a generic read-only per-sample capture utility and aggregate measurements; no exact source owners, source coordinates, raw captures, meshes, model payload or metadata.
-
-The utility reads the original native scene-pass stored MSAA4 RGBA16F texture directly, using read-only GPU textureLoad at each actual sample index. The half-word values are compared exactly to the initial original source stock, then compact per-pixel nibble masks preserve individual sample identities. No hardware sample pattern is inferred. Marker audit uses high exact linear marker values to distinguish original eligible source samples and overlay samples. Mixed resolved MSAA pixels can then be audited without loosening the original source guard.
-
-Actual marker results: 87,784 visible overlay samples, each at the same original eligible source sample index; zero source geometry target violations; no ambiguous markers. Stock source original GPU buffers remained exact. However no-op, candidate repeat and restore exhibited tiny existing native source sample drift. Exact strict renderer-level guard remains HOLD; the technical utility is reusable independently of this specific private model experiment.

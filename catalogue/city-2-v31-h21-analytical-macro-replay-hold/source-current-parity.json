@@ -1,9 +1,0 @@
-{
-  "pin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
-  "currentNativeDependencyCount": 672,
-  "matchedPriorSourceDependencies": 672,
-  "nativeDependencyChanges": {},
-  "compiledDependenciesAllExact": true,
-  "sourceRegisterPartsRejoined": 22,
-  "scope": "Exact current source rejoin to previous immutable pin. Same pin, no H20 dependency drift. Source register independently exact owner/closed-address comparison."
-}

@@ -1,7 +1,0 @@
-{
-  "threeVersion": "0.187.0",
-  "result": "TSL JS graph constructed headlessly",
-  "gpuCompiled": false,
-  "gameIntegrated": false,
-  "scope": "Checks import/API names and construction only. Does not validate real WebGPU/WebGL shader compile, frame or performance."
-}

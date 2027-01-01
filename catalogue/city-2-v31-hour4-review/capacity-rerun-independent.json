@@ -1,8 +1,0 @@
-{
-  "independentRerunFullNativeHarness": true,
-  "matchingReceiptSemantic": true,
-  "publishedSHA256": "81aba677580f3e4122ef0a29ee744bd4ec4c201f94c41d93a5a2e4eaf3dcea9f",
-  "rerunSHA256": "81aba677580f3e4122ef0a29ee744bd4ec4c201f94c41d93a5a2e4eaf3dcea9f",
-  "scope": "Current exact native CityGround constructor + Cells + FarView + Whole + Three 0.187 CPU BatchedMesh test. Mock WebGPU queue only (bytes/slot offsets, retirement path), no live GPU, no full gameplay physics; true stock physical lists unchanged. Visibility is source-mask/near handoff, not proof of live picture.",
-  "outputBytes": 91500
-}

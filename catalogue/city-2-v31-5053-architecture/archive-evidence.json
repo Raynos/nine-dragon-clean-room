@@ -1,8 +1,0 @@
-{
-  "pin": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
-  "archivePath": "docs/media/golden/train-bridge-d.jpg",
-  "blobSHA1": "5c6912c0f4c3abb5854352146f9ab0dab3fe6acf",
-  "verifiedHistoricalBytesAlsoAtPriorPin": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
-  "historicalCaptureNotFresh": true,
-  "comparisonObservation": "Actual archived game frame shows central White Wards windows/emission-rich and dark, unlike blank grey offline source palette proxy. Do not infer current live ugliness from flat public geometry."
-}

@@ -1,5 +1,0 @@
-87ff16a65e463762626d6f187fd918d287ccbd148aff968aecb3df5c3fccdcd1  models/tiered-mineral-rock-opening-bank-modular-roles.glb
-5db1005c25be9c3b03043d0e9011bc656459baa55f95cabecccc80c116f06400  models/side-anchored-rock-opening-service-ledge-modular-roles.glb
-4deaebafffa6fcf535d74e0f786129c00f875d9fa444f4744d5bca6d30b335a7  models/cut-face-terrace-bearing-rock-relief-modular-roles.glb
-aa7e89195bea2d8955cabe9c60c66f4acd41cabe9ee8e7ddf4fb66614ac8bdcf  models/tall-paired-rock-home-retaining-frame-modular-roles.glb
-be2a9ee8eb1a6aa795c6f3a569ed9de435b19d746eab880c2d542dcdf48814cc  models/rock-home-entry-rain-canopy-drain-frame-modular-roles.glb

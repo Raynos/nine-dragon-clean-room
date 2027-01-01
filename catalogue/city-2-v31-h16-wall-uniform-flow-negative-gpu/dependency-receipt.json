@@ -1,9 +1,0 @@
-{
-  "parentPackage": "nd2-v31-hour16-new-wall-native",
-  "sourcePin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
-  "sameDataSHA256": "9ac31e19ac77316f2b09728cc3093b95da0a0678497191472e831b9b3b157bdd",
-  "unchangedParentPreviewSHA256": "bafabc4a16e66e2df5ba844f8f3a4fe6f06b50606f83ebd2a1a19d600b2ddab2",
-  "originalShaderPatchSHA256": "d1ef5a155b57523aae2c032303bb58dc0598753f37451bd9fb581a3ef99e9f7f",
-  "uniformFlowShaderPatchSHA256": "c94c79490ab25a192da509d5e061e1e56196f646ad2c8cf1b1af672342f79657",
-  "scope": "One controlled TSL tagged-result select uniformFlow change; same actual whole source geometry, cameras, MSAA and readback. Original frozen H16 package unchanged."
-}

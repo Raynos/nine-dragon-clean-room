@@ -1,3 +1,0 @@
-# Existing residential material hierarchy V3 — CPU candidate
-
-The stronger balanced color hierarchy differentiates original existing lots with warm masonry, slate and aged jade, using actual original far-wall/aperture semantics. The original geometry, source identity, near and emission remain unchanged. Two matched CPU source diagnostic comparisons improve color separation with small average luminance reduction; source-native original postprocessing proof remains pending. The design intentionally changes admitted FAR reflectance within mapped apertures rather than claiming old aperture final-pixel equality. No new models, source placement or game integration.

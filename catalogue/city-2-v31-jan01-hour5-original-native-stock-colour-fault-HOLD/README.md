@@ -1,5 +1,0 @@
-# Existing source Masks color fault — stock-only investigation
-
-The original source render has correct actual native geometry, original camera uploads, draw commands, batch matrix texture and depth occupancy, but the original stock color was predominantly a flat near-sky value. Direct original single-sample and four-sample source color also reproduce the failure; the direct four-sample full raw color and native depth exactly match the invalid source Dark stock. Capturing before and after ordinary CPU array retirement yields identical source raw color/depth, so that behavior does not explain the failure here.
-
-This establishes a stock-only visual context failure, not a model, material or source candidate failure. Do not treat exact stock repeats as a visual acceptance criterion when the original scene itself is invalid. A source color/horizon render path requires further diagnosis; original unmodified native source stock in a valid different authored scene remains usable for its own local matched candidate. No candidate, production integration or gameplay claim. No camera details or raw private source data included.
