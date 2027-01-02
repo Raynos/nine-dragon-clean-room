@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1136,
+  "canonicalDesignFamilies": 1137,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1298,
+  "standardGLBFilesInThisDeliveryIndex": 1299,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2075273504,
-  "totalCanonicalSceneInstanceTriangles": 19799804,
+  "totalCanonicalBytes": 2076062460,
+  "totalCanonicalSceneInstanceTriangles": 19805084,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -5720,6 +5720,20 @@
       "firstPublishedCommit": "dbb1f62857065ea8f886dab5e6392fe9ce6ad2ba",
       "variants": [],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour66-generic-inhabited-supported-rising-architecture/README.md"
+    },
+    {
+      "name": "three-sided-aged-jade-and-mineral-public-court-wall-wrap",
+      "category": "jade-mineral-sunken-court-retaining-wrap",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour87-generic-jade-mineral-sunken-court-retaining-wrap/models/three-sided-aged-jade-and-mineral-public-court-wall-wrap.glb",
+      "gitBlobSHA": "27e9bea6379909e2e8a6a4255c0abd2a1d5499e4",
+      "bytes": 788956,
+      "indexedMeshTriangles": 5280,
+      "sceneInstanceTriangles": 5280,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "5da107187b45994087c9db2952a63c35935e8eaa",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour87-generic-jade-mineral-sunken-court-retaining-wrap/README.md"
     },
     {
       "name": "long-open-sky-red-timber-lantern-frame-bridge-with-interrupted-side-rail-and-complete-underdeck",
