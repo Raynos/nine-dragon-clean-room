@@ -1,0 +1,65 @@
+{
+  "scope": "Three independent static generic architecture models in freely chosen local dimensions; no source geometry, placement or function.",
+  "distinctDesignFamilies": 3,
+  "triangles": 16760,
+  "bytes": 2689788,
+  "models": [
+    {
+      "file": "deep-pillared-mineral-bearing-hall-with-protected-arch-access.glb",
+      "sha256": "dc3c9c4f356c66a87d0a668ab06b91eabd244c09890a794c26f232215fe10e61",
+      "triangles": 6988,
+      "bytes": 1006520,
+      "localBounds": [
+        [
+          -10.734999656677246,
+          -0.30000001192092896,
+          -15.569999694824219
+        ],
+        [
+          10.734999656677246,
+          18.34000015258789,
+          15.279999732971191
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "deep-two-way-riveted-steel-grillage-and-elevated-deck.glb",
+      "sha256": "9fc9f9df11bf82f91a10af3f408dbd88b45ba6fe3de95ba1d0cdbdf842b909a8",
+      "triangles": 4636,
+      "bytes": 839264,
+      "localBounds": [
+        [
+          -11.126564025878906,
+          -0.30000001192092896,
+          -13.850000381469727
+        ],
+        [
+          11.126564025878906,
+          12.795999526977539,
+          13.850000381469727
+        ]
+      ],
+      "materials": 9
+    },
+    {
+      "file": "five-flight-offset-gorge-descent-and-articulated-bearing-landings.glb",
+      "sha256": "8b2a0c3c7368c1c35a5cec6ac33778aef6dd953b1e1635bc009fb1c8f378fb39",
+      "triangles": 5136,
+      "bytes": 844004,
+      "localBounds": [
+        [
+          -20.649999618530273,
+          -0.30000001192092896,
+          -2.369999885559082
+        ],
+        [
+          18.299999237060547,
+          15.326000213623047,
+          3.369999885559082
+        ]
+      ],
+      "materials": 8
+    }
+  ]
+}

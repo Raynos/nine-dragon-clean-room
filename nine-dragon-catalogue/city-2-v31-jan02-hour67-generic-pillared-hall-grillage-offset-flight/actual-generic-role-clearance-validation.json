@@ -1,0 +1,37 @@
+{
+  "scope": "Independent actual exported static geometry proof; true open grade transitions, bearing and positive closed construction contacts, exposed planes. Not source placement, engineering or gameplay.",
+  "models": [
+    {
+      "file": "deep-pillared-mineral-bearing-hall-with-protected-arch-access.glb",
+      "bearingTests": 63,
+      "roleTests": 405,
+      "closedVolumeContactTests": 93,
+      "exposedPlaneTests": 191,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "deep-two-way-riveted-steel-grillage-and-elevated-deck.glb",
+      "bearingTests": 20,
+      "roleTests": 1073,
+      "closedVolumeContactTests": 128,
+      "exposedPlaneTests": 462,
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "file": "five-flight-offset-gorge-descent-and-articulated-bearing-landings.glb",
+      "bearingTests": 12,
+      "roleTests": 1530,
+      "closedVolumeContactTests": 180,
+      "exposedPlaneTests": 675,
+      "failureCount": 0,
+      "failures": []
+    }
+  ],
+  "bearingTests": 95,
+  "roleTests": 3008,
+  "closedVolumeContactTests": 401,
+  "exposedPlaneTests": 1328,
+  "failureCount": 0
+}

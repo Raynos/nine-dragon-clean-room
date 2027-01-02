@@ -1,0 +1,174 @@
+{
+  "scope": "Fifteen actual GLB CPU embedded-PBR geometry views, no game source placement.",
+  "models": [
+    {
+      "file": "deep-pillared-mineral-bearing-hall-with-protected-arch-access.glb",
+      "sha256": "dc3c9c4f356c66a87d0a668ab06b91eabd244c09890a794c26f232215fe10e61",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 160478,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 24505,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 162779,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 79137,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 156405,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "deep-two-way-riveted-steel-grillage-and-elevated-deck.glb",
+      "sha256": "9fc9f9df11bf82f91a10af3f408dbd88b45ba6fe3de95ba1d0cdbdf842b909a8",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 107979,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 16678,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 92694,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 72426,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 118339,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    },
+    {
+      "file": "five-flight-offset-gorge-descent-and-articulated-bearing-landings.glb",
+      "sha256": "8b2a0c3c7368c1c35a5cec6ac33778aef6dd953b1e1635bc009fb1c8f378fb39",
+      "views": [
+        {
+          "view": "FRONT NEAR",
+          "visiblePixels": 26289,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "SAME ANGLE FAR",
+          "visiblePixels": 3988,
+          "cameraLook": [
+            0.3,
+            0.16,
+            1
+          ],
+          "fit": 0.34
+        },
+        {
+          "view": "REAR",
+          "visiblePixels": 33003,
+          "cameraLook": [
+            0.48,
+            0.21,
+            -1
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "EXPOSED TOP",
+          "visiblePixels": 22915,
+          "cameraLook": [
+            0.22,
+            1,
+            0.19
+          ],
+          "fit": 0.87
+        },
+        {
+          "view": "ACTUAL LOWER APPROACH",
+          "visiblePixels": 26643,
+          "cameraLook": [
+            0.22,
+            -0.15,
+            1
+          ],
+          "fit": 0.87
+        }
+      ]
+    }
+  ],
+  "humanReview": "Reviewed all five actual views for each independent model: near/far silhouette, rear articulation, unobstructed raised top and lower supports. The rear hall arch has a continuous interior path and the mineral pilasters, ceramic plinth and upper brick band are visibly differentiated. The gridded deck underside, individual bearing shoes and cross braces read clearly; the offset staircase has continuous independent flight and landing edges. Earlier versions held separately for physical coplanar checks, not counted twice. Pictures retained privately."
+}
