@@ -1,11 +1,11 @@
 {
   "scope": "Recent Jan 1 public standalone generic art deliveries only. Not the entire catalogue, not installed placements, not source replacement or native gameplay. Exact file/byte associations from published Git blobs; triangle counts decoded from these standard GLBs. Variants are optional substitutes, not additional unique model designs.",
-  "canonicalDesignFamilies": 1134,
+  "canonicalDesignFamilies": 1136,
   "optionalSameFamilyVariants": 162,
-  "standardGLBFilesInThisDeliveryIndex": 1296,
+  "standardGLBFilesInThisDeliveryIndex": 1298,
   "additionalGenericMaterialAndMethodReferences": 20,
-  "totalCanonicalBytes": 2074084172,
-  "totalCanonicalSceneInstanceTriangles": 19794636,
+  "totalCanonicalBytes": 2075273504,
+  "totalCanonicalSceneInstanceTriangles": 19799804,
   "models": [
     {
       "name": "aged-celadon-dado-hygienic-shop-wall-lining",
@@ -923,6 +923,20 @@
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour72-generic-ceremonial-hall-and-lantern-spine/README.md"
     },
     {
+      "name": "circular-rosewood-and-aged-buff-panel-hall-lower-lining",
+      "category": "circular-twelve-opening-lower-wall-lining",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour86-generic-circular-twelve-opening-lower-wall-lining/models/circular-rosewood-and-aged-buff-panel-hall-lower-lining.glb",
+      "gitBlobSHA": "1f6027767a6355d2e0ec46fc0106d1e34938cd15",
+      "bytes": 633024,
+      "indexedMeshTriangles": 2160,
+      "sceneInstanceTriangles": 2160,
+      "embeddedImageCount": 15,
+      "firstPublishedCommit": "9465ae6f1541149a0dd05bc01433695513d2ab59",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour86-generic-circular-twelve-opening-lower-wall-lining/README.md"
+    },
+    {
       "name": "bent-garden-footbridge-and-central-roofed-bearing-pavilion",
       "category": "city-bridge-lookout-underdeck-architecture",
       "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan01-hour46-generic-city-bridge-lookout-underdeck-architecture/bent-garden-footbridge-and-central-roofed-bearing-pavilion.glb",
@@ -1343,6 +1357,20 @@
         }
       ],
       "bankREADME": "nine-dragon-catalogue/city-2-v31-jan01-hour35-generic-civic-specialty-workcourt-architecture/README.md"
+    },
+    {
+      "name": "complete-paired-ivory-stone-jade-bronze-bridge-side-span-and-pilaster-bank",
+      "category": "clean-mineral-bridge-side-span",
+      "assetKind": "structural",
+      "canonicalPath": "nine-dragon-catalogue/city-2-v31-jan02-hour86-generic-clean-mineral-bridge-side-span/models/complete-paired-ivory-stone-jade-bronze-bridge-side-span-and-pilaster-bank.glb",
+      "gitBlobSHA": "abbfccdaf55806fd15ee13d9af8dfb77022f10cf",
+      "bytes": 556308,
+      "indexedMeshTriangles": 3008,
+      "sceneInstanceTriangles": 3008,
+      "embeddedImageCount": 27,
+      "firstPublishedCommit": "f46e13ddf052e29cba128b4ff75953eb4240c86a",
+      "variants": [],
+      "bankREADME": "nine-dragon-catalogue/city-2-v31-jan02-hour86-generic-clean-mineral-bridge-side-span/README.md"
     },
     {
       "name": "monumental-ribbed-iron-arch-end-closure",
